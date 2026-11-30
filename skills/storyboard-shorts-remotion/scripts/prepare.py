@@ -1,6 +1,6 @@
 """Prepare a storyboard + script for the Remotion Short template.
 
-Usage: python3 prepare.py BOARD.png SCRIPT.json PROJECT_DIR --grid COLSxROWS [--title "YOU — SEASON 1"] [--subtitle "..."] [--voice en-US-ChristopherNeural] [--rate +6%]
+Usage: python3 prepare.py BOARD.png SCRIPT.json PROJECT_DIR --grid COLSxROWS [--cols x0,x1,..] [--rows y0,y1,..] [--title "YOU — SEASON 1"] [--subtitle "..."] [--voice en-US-ChristopherNeural] [--rate +6%]
 
 SCRIPT.json: [{"label": "THE BOOKSTORE", "lines": ["Sentence one.", "Sentence two."]}, ...]
 One entry per storyboard panel, in reading order (left to right, top to bottom).
@@ -15,6 +15,10 @@ ap.add_argument("board"); ap.add_argument("script"); ap.add_argument("project")
 ap.add_argument("--grid", required=True, help="e.g. 3x4 = 3 columns, 4 rows")
 ap.add_argument("--voice", default="en-US-ChristopherNeural"); ap.add_argument("--rate", default="+6%")
 ap.add_argument("--title", default="TITLE"); ap.add_argument("--subtitle", default="")
+ap.add_argument("--rows", help="explicit row edges in pixels, e.g. 0,220,430,625,1536 (overrides --grid rows)")
+ap.add_argument("--cols", help="explicit column edges in pixels, e.g. 0,180,390,1024 (overrides --grid cols)")
+ap.add_argument("--lead", type=float, default=0.35, help="seconds of silence before each panel's narration")
+ap.add_argument("--tail", type=float, default=0.55, help="seconds of silence after each panel's narration")
 ap.add_argument("--gutter", type=int, default=6, help="pixels trimmed around each panel")
 a = ap.parse_args()
 cols, rows = map(int, a.grid.lower().split("x"))
@@ -23,10 +27,14 @@ for d in ("public/panels", "public/audio/lines", "src"):
     os.makedirs(os.path.join(P, d), exist_ok=True)
 scenes = json.load(open(a.script))
 board = Image.open(a.board).convert("RGB"); W, H = board.size
-cw, rh, g = W / cols, H / rows, a.gutter
+g = a.gutter
+xe = [int(v) for v in a.cols.split(",")] if a.cols else [round(k * W / cols) for k in range(cols + 1)]
+ye = [int(v) for v in a.rows.split(",")] if a.rows else [round(k * H / rows) for k in range(rows + 1)]
+ncols, nrows = len(xe) - 1, len(ye) - 1
+assert len(scenes) <= ncols * nrows, "more script entries than panels"
 for i in range(len(scenes)):
-    c, r = i % cols, i // cols
-    box = (round(c * cw + g), round(r * rh + g), round((c + 1) * cw - g), round((r + 1) * rh - g))
+    c, r = i % ncols, i // ncols
+    box = (xe[c] + g, ye[r] + g, xe[c + 1] - g, ye[r + 1] - g)
     board.crop(box).resize((960, 960), Image.LANCZOS).save(f"{P}/public/panels/p{i:02d}.jpg", quality=93)
 
 def dur(p):
@@ -34,7 +42,7 @@ def dur(p):
 
 gap = f"{P}/public/audio/gap.mp3"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.4", gap], check=True)
-FPS, LEAD, TAIL = 30, 0.35, 0.55
+FPS, LEAD, TAIL = 30, a.lead, a.tail
 t, segs = 0.0, []
 for i, sc in enumerate(scenes):
     words, parts, off = [], [], 0.0
