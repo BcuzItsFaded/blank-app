@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block;image-rendering:pixelated}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from "three";
+
+// PS1 look, vertical: scene renders at 360x640, vertices snap to that grid, textures are tiny and unfiltered,
+// animation steps at 15 fps, the frame is posterised with an ordered dither and scaled up nearest-neighbour.
+const W = 1080, H = 1920, RW = 360, RH = 640, DUR = 60, TX = 200;
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+let seed = 11;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+const hash = (x, y, s = 0) => {
+  let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+const rt = new THREE.WebGLRenderTarget(RW, RH, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x050403);
+scene.fog = new THREE.Fog(0x050403, 8, 30);
+const camera = new THREE.PerspectiveCamera(58, W / H, .05, 300);
+
+// ------------------------------------------------------------ painted textures
+function ptex(sz, fn, rep) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = sz;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(sz, sz);
+  for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) {
+    const p = fn(x, y), k = (y * sz + x) * 4;
+    img.data[k] = clamp(p[0], 0, 255); img.data[k + 1] = clamp(p[1], 0, 255); img.data[k + 2] = clamp(p[2], 0, 255); img.data[k + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  return finish(new THREE.CanvasTexture(cv));
+}
+function finish(t) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t; }
+function ctex(sz, draw) { const cv = document.createElement('canvas'); cv.width = cv.height = sz; draw(cv.getContext('2d'), sz); return finish(new THREE.CanvasTexture(cv)); }
+const T = {
+  sand: ptex(32, (x, y) => { let v = 170 + hash(x, y, 1) * 70; if (hash(x >> 1, y, 2) > .9) v -= 40; return [v, v * .82, v * .55]; }),
+  stone: ptex(32, (x, y) => { let v = 150 + hash(x, y, 3) * 60; if (x % 16 === 0 || y % 8 === 0) v -= 55; return [v, v * .9, v * .72]; }),
+  floor: ptex(32, (x, y) => { let v = 120 + hash(x, y, 4) * 50; if (x % 16 === 0 || y % 16 === 0) v -= 45; return [v, v * .88, v * .68]; }),
+  wrap: ptex(16, (x, y) => { let v = 170 + hash(x, y, 5) * 50; if ((x + y * 2) % 7 === 0) v -= 60; if (hash(x >> 1, y >> 1, 6) > .8) v -= 35; return [v, v * .84, v * .56]; }),
+  leather: ptex(16, (x, y) => { const h = hash(x, y, 7); let v = 95 + h * 60; if (hash(x, y >> 1, 8) > .85) v -= 30; return [v * 1.15, v * .82, v * .55]; }),
+  khaki: ptex(16, (x, y) => { const h = hash(x, y, 9) * 26; return [176 + h, 158 + h, 112 + h]; }),
+  cloth: ptex(16, (x, y) => { const h = hash(x, y, 10) * 20; return [208 + h, 192 + h, 150 + h]; }),
+  skin: ptex(16, (x, y) => { const h = hash(x, y, 11); return [215 + h * 30, 160 + h * 30, 120 + h * 25]; }),
+  gold: ptex(8, (x, y) => { const h = hash(x, y, 12) * 40; return [215 + h * .5, 170 + h, 50 + h * .5]; }),
+  jar: ptex(16, (x, y) => { const h = hash(x, y, 13) * 30; return [220 + h * .5, 205 + h * .5, 170 + h * .5]; }),
+};
+T.mural = ctex(64, (c, s) => {
+  c.fillStyle = '#c9a56a'; c.fillRect(0, 0, s, s);
+  for (let i = 0; i < 90; i++) { c.fillStyle = `rgba(110,80,40,${.08 + rnd() * .1})`; c.fillRect(rnd() * s, rnd() * s, 2, 2); }
+  const cols = ['#2f4f9a', '#a8321f', '#e0b84a', '#1b1b1b', '#3a7a4a'];
+  for (let row = 0; row < 3; row++) {
+    const y0 = 4 + row * 21;
+    c.fillStyle = '#7a5a30'; c.fillRect(0, y0 + 19, s, 1);
+    for (let k = 0; k < 4; k++) {                       // profile figures
+      const x0 = 3 + k * 16;
+      c.fillStyle = '#a8603a'; c.fillRect(x0 + 3, y0, 4, 4);      // head
+      c.fillStyle = '#111'; c.fillRect(x0 + 6, y0 + 1, 1, 1);     // eye
+      c.fillStyle = '#111'; c.fillRect(x0 + 2, y0, 2, 3);         // wig
+      c.fillStyle = '#a8603a'; c.fillRect(x0 + 3, y0 + 4, 4, 6);  // torso
+      c.fillStyle = '#efe6cf'; c.fillRect(x0 + 2, y0 + 10, 6, 5); // kilt
+      c.fillStyle = '#a8603a'; c.fillRect(x0 + 3, y0 + 15, 2, 4); c.fillRect(x0 + 6, y0 + 15, 2, 4);
+      c.fillRect(x0 + 7, y0 + 5, 5, 1);                           // arm out
+      c.fillStyle = cols[(k + row) % 5]; c.fillRect(x0 + 11, y0 + 3 + (k % 3) * 3, 2, 3);   // glyph
+    }
+    for (let g = 0; g < 7; g++) { c.fillStyle = cols[(g + row * 2) % 5]; c.fillRect(2 + g * 9, y0 + 16, 3, 2); }
+  }
+});
+T.stone.repeat.set(1, 1);
+
+// ------------------------------------------------------------ materials (vertex snapping)
+const SNAP = { value: new THREE.Vector2(RW / 2, RH / 2) };
+function mat(c, extra = {}) {
+  const m = new THREE.MeshPhongMaterial({ color: c, flatShading: true, shininess: 0, specular: 0x000000, ...extra });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uHalf = SNAP;
+    sh.vertexShader = 'uniform vec2 uHalf;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      vec2 ndc = gl_Position.xy / gl_Position.w;
+      gl_Position.xy = floor(ndc * uHalf + 0.5) / uHalf * gl_Position.w;`);
+  };
+  m.customProgramCacheKey = () => 'snap';
+  return m;
+}
+const MC = {};
+const mt = (c, map, rep) => { const k = c + '|' + (map ? map.uuid : '') + '|' + (rep || ''); if (MC[k]) return MC[k]; const m = mat(c, map ? { map } : {}); return (MC[k] = m); };
+const basic = (c, o = {}) => new THREE.MeshBasicMaterial({ color: c, fog: false, ...o });
+function repTex(t, rx, ry) { const c = t.clone(); c.needsUpdate = true; c.repeat.set(rx, ry); return c; }
+function mesh(parent, geo, m, x = 0, y = 0, z = 0) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; }
+function box(parent, w, h, d, m, x = 0, y = 0, z = 0) { return mesh(parent, new THREE.BoxGeometry(w, h, d), m, x, y, z); }
+const _up = new THREE.Vector3(0, 1, 0);
+function limb(parent, a, b, r0, r1, m, seg = 6) {
+  const d = new THREE.Vector3().subVectors(b, a), L = d.length();
+  const o = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, L, seg), m);
+  o.position.copy(a).addScaledVector(d, .5); o.quaternion.setFromUnitVectors(_up, d.normalize()); parent.add(o); return o;
+}
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// ------------------------------------------------------------ lights
+const hemi = new THREE.HemisphereLight(0x8a6a4a, 0x1a1008, .5);
+const sun = new THREE.DirectionalLight(0xff9a60, 0);
+sun.position.set(-30, 8, -20);
+const L1 = new THREE.PointLight(0xff9a3a, 0, 12, 1.2), L2 = new THREE.PointLight(0xff9a3a, 0, 12, 1.2), L3 = new THREE.PointLight(0xaad0ff, 0, 12, 1.2);
+scene.add(hemi, sun, L1, L2, L3);
+
+// ============================================================ EXTERIOR (origin): the 1935 dig site at dusk
+const EXT = new THREE.Group(); scene.add(EXT);
+const hAt = (x, z) => Math.sin(x * .13 + z * .07) * 1.1 * sm(18, 40, Math.hypot(x, z + 10)) + Math.cos(z * .11 - x * .05) * .7 * sm(15, 40, Math.hypot(x, z + 10));
+{
+  const g = new THREE.PlaneGeometry(200, 160, 50, 40); g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) p.setY(i, hAt(p.getX(i), p.getZ(i) - 0));
+  const tex = repTex(T.sand, 50, 40);
+  mesh(EXT, g, mat(0xffffff, { map: tex })).position.set(0, 0, -20);
+  // cliffs and the terraced temple behind the dig
+  const rockM = mt(0xc09a6a, T.stone);
+  const tiers = [[70, 5, 7, -41, 0], [56, 5, 7, -47, 5], [40, 5, 7, -53, 10]];
+  for (const [w, h, d, z, y] of tiers) {
+    box(EXT, w, h, d, rockM, 0, y + h / 2, z);
+    for (let k = -Math.floor(w / 6); k <= Math.floor(w / 6); k++) box(EXT, .9, h - .4, .9, mt(0xd8b684, T.stone), k * 5.5, y + h / 2, z + d / 2 + .5);
+  }
+  for (let i = 0; i < 9; i++) {                                    // desert cliffs
+    const c = mesh(EXT, new THREE.ConeGeometry(9 + rnd() * 8, 22 + rnd() * 16, 5), mt(0xa07848, T.stone), -70 + i * 17, 9, -78 - rnd() * 14);
+    c.rotation.y = rnd() * 3;
+  }
+  // tomb doorway in the lowest terrace
+  const frame = mt(0xe0c090, T.stone);
+  box(EXT, .8, 3.2, 1, frame, -1.5, 1.6, -37.6); box(EXT, .8, 3.2, 1, frame, 1.5, 1.6, -37.6); box(EXT, 3.8, .7, 1.1, frame, 0, 3.4, -37.6);
+  box(EXT, 2.2, 3, .1, basic(0x000000), 0, 1.5, -38.05);
+  // dig: pit edges, grid stakes, spoil heaps, crates
+  for (let k = 0; k < 6; k++) { const s = mesh(EXT, new THREE.CylinderGeometry(.04, .04, 1.1, 4), mt(0x8a6a44, T.stone), -4 + k * 1.6, .5, -6); s.rotation.z = (rnd() - .5) * .2; }
+  for (let k = 0; k < 4; k++) mesh(EXT, new THREE.ConeGeometry(1.6 + rnd(), 1.6, 6), mt(0xd0a870, T.sand), 6 + k * 2.3, .7, -17 - rnd() * 3);
+  for (let k = 0; k < 5; k++) box(EXT, .8, .6, .6, mt(0x8a6a44, T.stone), -6 + k * .9, .3 + (k % 2) * .55, -9 - (k % 2) * .2).rotation.y = rnd();
+  // tents
+  const tentM = mt(0xdac89a, T.cloth), roofG = new THREE.ConeGeometry(3.1, 2.2, 4); roofG.rotateY(Math.PI / 4);
+  for (const [x, z, ry] of [[-9, -12, .3], [9.5, -9, -.4]]) {
+    const g2 = new THREE.Group(); g2.position.set(x, 0, z); g2.rotation.y = ry; EXT.add(g2);
+    box(g2, 4, 1.6, 4, tentM, 0, .8, 0); mesh(g2, roofG, tentM, 0, 2.7, 0);
+    box(g2, 1.1, 1.4, .1, basic(0x120c08), 0, .7, 2.02);
+  }
+  // campfire
+  for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28; mesh(EXT, new THREE.IcosahedronGeometry(.18, 0), mt(0x8a8a88, T.stone), -3.0 + Math.cos(a) * .6, .1, -9.5 + Math.sin(a) * .6); }
+}
+function makeFlames(n, h, w, group, col2 = 0xffd23a) {
+  const arr = [];
+  for (let i = 0; i < n; i++) {
+    const cg = new THREE.ConeGeometry(w * (.8 + rnd() * .4), h * (.8 + rnd() * .5), 5); cg.translate(0, h * .45, 0);
+    const m = new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: i % 3 === 2 ? col2 : 0xff7a1a, fog: false }));
+    const a = i / n * Math.PI * 2; m.position.set(Math.cos(a) * w * .8, 0, Math.sin(a) * w * .8); group.add(m); arr.push({ m, ph: i * 1.7 });
+  }
+  return arr;
+}
+const campG = new THREE.Group(); campG.position.set(-3, .15, -9.5); EXT.add(campG);
+const campFlames = makeFlames(7, .7, .2, campG);
+const sunDisc = new THREE.Mesh(new THREE.CircleGeometry(14, 18), basic(0xff8a3a)); sunDisc.position.set(-30, 5, -150); EXT.add(sunDisc);
+{
+  const sa = new Float32Array(200 * 3);
+  for (let i = 0; i < 200; i++) { const a = rnd() * 6.28, el = .25 + rnd() * .6, r = 180; sa[i * 3] = Math.cos(a) * Math.cos(el) * r; sa[i * 3 + 1] = Math.sin(el) * r; sa[i * 3 + 2] = -Math.abs(Math.sin(a)) * Math.cos(el) * r - 20; }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sa, 3));
+  EXT.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xfff0d0, size: 1.4, sizeAttenuation: false, fog: false })));
+}
+
+// ============================================================ figures (archaeologists)
+const gTorso = new THREE.CylinderGeometry(.26, .2, .62, 6); gTorso.scale(1, 1, .62); gTorso.translate(0, .31, 0);
+const gHead = new THREE.SphereGeometry(.19, 7, 5); gHead.scale(.92, 1.12, 1); gHead.translate(0, .2, 0);
+const gUpper = new THREE.CylinderGeometry(.078, .062, .34, 5); gUpper.translate(0, -.17, 0);
+const gFore = new THREE.CylinderGeometry(.062, .05, .32, 5); gFore.translate(0, -.16, 0);
+const gHand = new THREE.IcosahedronGeometry(.07, 0);
+const gLeg = new THREE.CylinderGeometry(.118, .08, .8, 5); gLeg.translate(0, -.4, 0);
+const gFoot = new THREE.BoxGeometry(.15, .09, .27);
+const gShadow = new THREE.CircleGeometry(.5, 10); gShadow.rotateX(-Math.PI / 2);
+const shadowMat = new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .45, depthWrite: false });
+const eyeDark = new THREE.MeshBasicMaterial({ color: 0x17110c, fog: false }), gEye = new THREE.BoxGeometry(.07, .05, .02);
+function figure(o) {
+  const root = new THREE.Group(); root.rotation.order = 'YXZ';
+  const mSkin = mt(0xffffff, o.skin), mShirt = mt(o.tint || 0xffffff, o.shirt), mPants = mt(o.ptint || 0xffffff, o.pants), mBoot = mt(0x2a1d14);
+  const legL = new THREE.Group(), legR = new THREE.Group();
+  legL.position.set(-.13, .8, 0); legR.position.set(.13, .8, 0); root.add(legL, legR);
+  for (const l of [legL, legR]) { mesh(l, gLeg, mPants); mesh(l, gFoot, mBoot, 0, -.76, .05); }
+  const torso = new THREE.Group(); torso.position.set(0, .8, 0); root.add(torso); mesh(torso, gTorso, mShirt);
+  const head = new THREE.Group(); head.position.set(0, 1.46, 0); root.add(head);
+  mesh(head, gHead, mSkin); for (const ex of [-.075, .075]) mesh(head, gEye, eyeDark, ex, .22, .175);
+  const armL = new THREE.Group(), armR = new THREE.Group(); armL.position.set(-.32, 1.36, 0); armR.position.set(.32, 1.36, 0); root.add(armL, armR);
+  const elL = new THREE.Group(), elR = new THREE.Group(); elL.position.y = -.34; elR.position.y = -.34; armL.add(elL); armR.add(elR);
+  for (const [a, e] of [[armL, elL], [armR, elR]]) { mesh(a, gUpper, mShirt); mesh(e, gFore, mShirt); mesh(e, gHand, mSkin, 0, -.33, 0); }
+  const shadow = new THREE.Mesh(gShadow, shadowMat); shadow.position.y = .04; scene.add(shadow); scene.add(root);
+  root.visible = false; shadow.visible = false;
+  return { root, legL, legR, armL, armR, elL, elR, torso, head, shadow };
+}
+const archs = [];
+for (let i = 0; i < 3; i++) {
+  const f = figure({ skin: T.skin, shirt: T.khaki, tint: [0xffffff, 0xe8dcc0, 0xf0e0b8][i], pants: T.khaki, ptint: [0x9a8a64, 0x8a7a5a, 0xa09068][i] });
+  mesh(f.head, new THREE.SphereGeometry(.23, 7, 4, 0, Math.PI * 2, 0, 1.45), mt(0xe8d8b0, T.cloth), 0, .3, 0);        // pith helmet
+  mesh(f.head, new THREE.CylinderGeometry(.34, .34, .025, 8), mt(0xe8d8b0, T.cloth), 0, .31, 0);
+  archs.push(f);
+}
+const lantern = new THREE.Group(); archs[0].elL.add(lantern); lantern.position.set(0, -.36, .02);
+mesh(lantern, new THREE.CylinderGeometry(.03, .03, .1, 5), mat(0x2a2a2a), 0, .12, 0);
+box(lantern, .13, .17, .13, basic(0xffcf70), 0, -.05, 0);
+function poseArch(f, o) {
+  f.root.visible = true; f.root.position.set(o.x, o.y || 0, o.z); f.root.rotation.set(0, o.yaw || 0, 0);
+  const w = o.walk ? Math.sin(o.ph) : 0, cr = o.cr || 0;
+  f.legL.rotation.x = w * .8 - 1.2 * cr; f.legR.rotation.x = -w * .8 - 1.2 * cr;
+  f.armL.rotation.x = (o.aL !== undefined ? o.aL : .1) - w * .5; f.armR.rotation.x = (o.aR !== undefined ? o.aR : .1) + w * .5;
+  f.elL.rotation.x = -.3; f.elR.rotation.x = -.3; f.head.rotation.x = o.hd || 0;
+  if (cr) f.root.position.y = -.35 * cr + (o.y || 0);
+  f.shadow.visible = true; f.shadow.position.set(o.x, .05, o.z);
+}
+
+// ============================================================ TOMB (offset TX): chamber, slab, mummy
+const TOMB = new THREE.Group(); TOMB.position.x = TX; scene.add(TOMB);
+const mStone = mt(0xffffff, T.stone), mFloor = mt(0xffffff, repTex(T.floor, 7, 22)), mMural = mat(0xffffff, { map: repTex(T.mural, 12, 1.6) });
+{
+  const fl = new THREE.PlaneGeometry(14, 44); fl.rotateX(-Math.PI / 2); mesh(TOMB, fl, mFloor, 0, 0, 6);
+  const ce = new THREE.PlaneGeometry(14, 44); ce.rotateX(Math.PI / 2); mesh(TOMB, ce, mt(0xffffff, repTex(T.stone, 7, 22)), 0, 5, 6);
+  for (const sx of [-1, 1]) {
+    const w = new THREE.PlaneGeometry(44, 5); w.rotateY(-sx * Math.PI / 2); mesh(TOMB, w, mMural, sx * 7, 2.5, 6);
+    // sandstone band under the mural
+    box(TOMB, .3, .5, 44, mStone, sx * 6.9, .25, 6);
+  }
+  const bw = new THREE.PlaneGeometry(14, 5); mesh(TOMB, bw, mat(0xffffff, { map: repTex(T.mural, 3, 1.6) }), 0, 2.5, -16);
+  for (const pz of [4, -8]) for (const px of [-3.6, 3.6]) {
+    box(TOMB, .9, 5, .9, mStone, px, 2.5, pz); box(TOMB, 1.1, .3, 1.1, mt(0xe0b84a, T.gold), px, 4.6, pz); box(TOMB, 1.1, .25, 1.1, mStone, px, .12, pz);
+  }
+  // sand drifts in the corners
+  for (const [x, z, s] of [[-5.5, -13, 2], [5.5, -12, 1.6], [-5.8, 8, 1.4], [5.2, 14, 1.8]]) mesh(TOMB, new THREE.ConeGeometry(s, s * .6, 6), mt(0xd0a870, T.sand), x, .15, z);
+  // slab (sarcophagus base), gold trim, lid propped on the floor
+  box(TOMB, 1.5, .7, 2.9, mStone, 0, .35, -6); box(TOMB, 1.6, .08, 3.0, mt(0xffffff, T.gold), 0, .72, -6);
+  const lid = box(TOMB, 1.3, .22, 2.6, mt(0xe0c070, T.gold), 2.2, .45, -4.8); lid.rotation.z = -.25; lid.rotation.y = .25;
+  // blank cartouche on the end wall: her name has been lost
+  const cart = new THREE.Group(); cart.position.set(0, 2.0, -15.9); TOMB.add(cart);
+  box(cart, .9, 1.4, .06, mt(0xffffff, T.gold), 0, 0, 0); box(cart, .64, 1.08, .08, mat(0x2a1a0a), 0, 0, .03);
+  box(cart, 1.1, .12, .1, mt(0xffffff, T.gold), 0, -.76, .02);
+}
+// torches on the pillars
+const torchPos = [[-3.1, 2.7, 4], [3.1, 2.7, 4], [-3.1, 2.7, -8], [3.1, 2.7, -8]];
+const torchF = torchPos.map(([x, y, z]) => {
+  const g = new THREE.Group(); g.position.set(x, y, z); TOMB.add(g);
+  mesh(g, new THREE.CylinderGeometry(.04, .05, .7, 5), mat(0x4a3220), 0, -.1, 0).rotation.z = x < 0 ? -.2 : .2;
+  const fg = new THREE.Group(); fg.position.y = .25; g.add(fg);
+  return { g, fl: makeFlames(5, .5, .12, fg) };
+});
+// canopic jars, amulets and resin vessels (the "expensive materials")
+const jars = [];
+{
+  const ja = new THREE.CylinderGeometry(.2, .15, .5, 8), jm = mt(0xffffff, T.jar), gm = mt(0xffffff, T.gold);
+  const heads = [() => new THREE.SphereGeometry(.17, 7, 5), () => new THREE.ConeGeometry(.15, .32, 6), () => new THREE.ConeGeometry(.12, .3, 5), () => new THREE.SphereGeometry(.16, 6, 4)];
+  for (let i = 0; i < 4; i++) {
+    const g = new THREE.Group(); g.position.set(-2.2 + i * .75, 0, -3.0 + (i % 2) * .5); TOMB.add(g);
+    mesh(g, ja, jm, 0, .25, 0); const h = mesh(g, heads[i](), jm, 0, .62, 0); if (i > 0) h.rotation.x = i === 1 ? 1.4 : 1.1; h.position.y = .6 + (i === 1 ? .05 : 0);
+    mesh(g, new THREE.CylinderGeometry(.2, .2, .05, 8), gm, 0, .5, 0); box(g, .22, .05, .02, mat(0x1a2a6a), 0, .3, .17);
+    jars.push(g);
+  }
+  for (let i = 0; i < 3; i++) {                      // resin amphorae + bowls with frankincense
+    const g = new THREE.Group(); g.position.set(2.0 + i * .5, 0, -2.4 - i * .35); TOMB.add(g);
+    mesh(g, new THREE.CylinderGeometry(.13, .1, .4, 7), mt(0xc08a5a, T.stone), 0, .2, 0);
+    mesh(g, new THREE.SphereGeometry(.17, 7, 5), mt(0xc08a5a, T.stone), 0, .46, 0).scale.set(1, .8, 1);
+    mesh(g, new THREE.CylinderGeometry(.06, .08, .14, 6), mt(0xc08a5a, T.stone), 0, .72, 0);
+  }
+  for (let i = 0; i < 9; i++) { const a = mesh(TOMB, new THREE.TorusGeometry(.07, .02, 4, 6), gm, 0.9 + (i % 3) * .2, .74, -4.3 - Math.floor(i / 3) * .25); a.rotation.x = Math.PI / 2; }
+}
+
+// ---- the mummy (local: head at -z, face up, feet at +z; group yawed so the head is toward the entrance)
+const M = new THREE.Group(); M.position.set(0, .93, -6); M.rotation.y = Math.PI; TOMB.add(M);
+const wrapM = mat(0xffffff, { map: T.wrap });
+const wrapTorsoM = mat(0xffffff, { map: T.wrap, transparent: true, opacity: 1, depthWrite: true });
+const leatherM = mt(0xffffff, T.leather);
+const mTorso = new THREE.Mesh(new THREE.CylinderGeometry(.19, .16, .72, 8).rotateX(Math.PI / 2), wrapTorsoM); mTorso.position.set(0, 0, -.25); M.add(mTorso);
+const mLegs = new THREE.Mesh(new THREE.CylinderGeometry(.15, .09, .85, 8).rotateX(Math.PI / 2), wrapM); mLegs.position.set(0, -.04, .5); M.add(mLegs);
+box(M, .2, .08, .22, wrapM, 0, -.08, .98);
+for (const z of [-.5, -.3, -.1, .1]) { const r = mesh(M, new THREE.CylinderGeometry(.205, .205, .035, 8).rotateX(Math.PI / 2), wrapM, 0, 0, z); r.scale.set(1, .98, 1); }
+for (const z of [.3, .5, .7]) mesh(M, new THREE.CylinderGeometry(.155, .155, .03, 8).rotateX(Math.PI / 2), wrapM, 0, -.04, z);
+// arms crossed over the chest
+limb(M, V(-.22, .02, -.5), V(.06, .17, -.22), .06, .05, leatherM); limb(M, V(.22, .02, -.5), V(-.06, .17, -.2), .06, .05, leatherM);
+mesh(M, gHand, leatherM, .07, .18, -.2); mesh(M, gHand, leatherM, -.07, .18, -.18);
+// head: face toward +y after the x rotation
+const HD = new THREE.Group(); HD.position.set(0, .05, -.82); HD.rotation.x = -Math.PI / 2; M.add(HD);
+mesh(HD, new THREE.SphereGeometry(.17, 9, 7), leatherM).scale.set(.92, 1.12, 1.0);
+mesh(HD, new THREE.SphereGeometry(.18, 9, 6, 0, Math.PI * 2, 0, 2.0), mat(0x2a1a14), 0, .02, -.03).scale.set(1.05, 1.1, 1);          // hair
+for (let k = -2; k <= 2; k++) { const s = box(HD, .035, .34, .02, mat(0x2a1a14), k * .07, .3, -.06); s.rotation.z = k * .22; }
+for (const ex of [-.07, .07]) {                                                       // eyes tightly closed: dark slit, heavy lids, wrinkles
+  box(HD, .09, .016, .02, mat(0x140a06), ex, .05, .155).rotation.z = ex < 0 ? .12 : -.12;
+  box(HD, .1, .03, .02, mat(0x6a4a30), ex, .075, .155);
+  for (let w = 0; w < 3; w++) box(HD, .014, .04, .01, mat(0x3a2418), ex + (ex < 0 ? -.05 : .05) + (w - 1) * .012, .045 - w * .008, .15).rotation.z = (ex < 0 ? 1 : -1) * (.6 + w * .25);
+}
+box(HD, .04, .08, .06, leatherM, 0, -.01, .16);                                        // nose
+mesh(HD, new THREE.CircleGeometry(.5, 10), basic(0x050202), 0, -.1, .162).scale.set(.075, .115, 1);           // wide open mouth
+mesh(HD, new THREE.CircleGeometry(.5, 10), mat(0x4a1a14), 0, -.115, .161).scale.set(.095, .14, 1);
+for (let k = -2; k <= 2; k++) box(HD, .022, .03, .012, mat(0xe0d8b0), k * .026, -.045, .165);                  // upper teeth
+for (let k = -1; k <= 1; k++) box(HD, .02, .026, .012, mat(0xd0c8a0), k * .028, -.19, .165);                   // lower teeth
+const jaw = box(HD, .16, .06, .1, leatherM, 0, -.21, .1); jaw.rotation.x = .5;                                 // dropped jaw
+for (const cx of [-1, 1]) box(HD, .03, .1, .04, mat(0x4a3020), cx * .1, -.04, .13);                           // sunken cheeks
+// x-ray organs (hidden outside shot 7)
+const ORG = new THREE.Group(); M.add(ORG); ORG.visible = false;
+{
+  const om = (c) => basic(c, { transparent: true, opacity: .95 });
+  mesh(ORG, new THREE.IcosahedronGeometry(.06, 0), om(0xc01a1a), .02, 0, -.32);
+  for (const sx of [-1, 1]) { mesh(ORG, new THREE.SphereGeometry(.085, 6, 5), om(0xd88aa0), sx * .09, .01, -.4).scale.set(.8, .8, 1.5); }
+  mesh(ORG, new THREE.SphereGeometry(.09, 6, 5), om(0x7a3a1a), -.07, -.01, -.14).scale.set(1.3, .7, 1);
+  mesh(ORG, new THREE.SphereGeometry(.06, 6, 5), om(0xb8683a), .08, 0, -.12);
+  const tk = mesh(ORG, new THREE.TorusKnotGeometry(.06, .02, 20, 4), om(0xd0a0a0), 0, -.02, .06); tk.scale.set(1.3, .8, 1);
+  for (let k = 0; k < 6; k++) { const rb = mesh(ORG, new THREE.TorusGeometry(.15, .008, 3, 8, Math.PI), om(0xe8e0c8), 0, 0, -.48 + k * .06); rb.rotation.y = Math.PI / 2; rb.rotation.z = Math.PI / 2; }
+}
+// ghost replay of her final moments (hidden outside shot 8)
+const GH = new THREE.Group(); M.add(GH); GH.visible = false;
+const ghM = basic(0xff4a2a, { transparent: true, opacity: .4, depthWrite: false });
+const ghTorso = mesh(GH, new THREE.CylinderGeometry(.19, .15, .7, 7).rotateX(Math.PI / 2), ghM, 0, .2, -.2);
+const ghLegs = mesh(GH, new THREE.CylinderGeometry(.14, .08, .85, 7).rotateX(Math.PI / 2), ghM, 0, .08, .5);
+const ghHead = new THREE.Group(); GH.add(ghHead); mesh(ghHead, new THREE.SphereGeometry(.16, 7, 5), ghM); const ghJaw = box(ghHead, .13, .05, .1, basic(0x120404, { transparent: true, opacity: .8, depthWrite: false }), 0, -.12, .06);
+const ghArmL = mesh(GH, new THREE.CylinderGeometry(.05, .045, .55, 5), ghM), ghArmR = mesh(GH, new THREE.CylinderGeometry(.05, .045, .55, 5), ghM);
+
+// ankh (hovering over the slab during "unproven")
+const ANK = new THREE.Group(); TOMB.add(ANK); ANK.visible = false;
+{ const gm = basic(0xffc850, { transparent: true, opacity: .85 }); const r = mesh(ANK, new THREE.TorusGeometry(.2, .05, 4, 8), gm, 0, .3, 0); box(ANK, .09, .55, .06, gm, 0, -.12, 0); box(ANK, .4, .08, .06, gm, 0, .02, 0); }
+
+// ------------------------------------------------------------ dust (pure function of time)
+const ND = 160, dPos = new Float32Array(ND * 3), dGeo = new THREE.BufferGeometry();
+dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ color: 0xffd9a0, size: 1.6, sizeAttenuation: false, transparent: true, opacity: .7, fog: false }));
+dust.frustumCulled = false; scene.add(dust);
+const dBase = Array.from({ length: ND }, () => [rnd() * 2 - 1, rnd(), rnd() * 2 - 1, rnd() * 6.28]);
+function updDust(t, tomb) {
+  for (let i = 0; i < ND; i++) {
+    const b = dBase[i];
+    if (tomb) { dPos[i * 3] = TX + b[0] * 6 + Math.sin(t * .25 + b[3]) * .6; dPos[i * 3 + 1] = .3 + ((b[1] * 4.5 + t * .08 * (1 + b[3] * .1)) % 4.5); dPos[i * 3 + 2] = -14 + (b[2] * .5 + .5) * 30 + Math.cos(t * .21 + b[3]) * .6; }
+    else { dPos[i * 3] = ((b[0] * 40 + t * (3 + b[3])) % 80) - 40; dPos[i * 3 + 1] = .2 + b[1] * 5; dPos[i * 3 + 2] = -45 + (b[2] * .5 + .5) * 50; }
+  }
+  dGeo.attributes.position.needsUpdate = true;
+}
+
+// ------------------------------------------------------------ shots (tomb coords are local; TX is added)
+const fk = (t, s) => 1 + .12 * Math.sin(t * 21 + s) + .07 * Math.sin(t * 33.7 + s * 2);
+const HEAD = [0, .98, -5.22];
+// light spec: [pos, color, intensity, distance, flicker]
+const SHOTS = [
+  { t0: 0, t1: 8, set: 'tomb', cam: [[0, 1.5, 12], [0, 1.0, -6], [0, 1.3, 2.4], [0, .95, -6]], fov: 62,
+    L: [[[-3.1, 3, 3], 0xff9a3a, 3.6, 14, 1], [[3.1, 3, -5], 0xff9a3a, 3.6, 14, 1], [[0, 2.6, -4], 0x9ac0ff, 1.5, 7, 0]] },
+  { t0: 8, t1: 12, set: 'ext', cam: [[-14, 6, 14], [0, 1.5, -14], [-9, 3.4, 6], [-1, 1.4, -11]], fov: 62 },
+  { t0: 12, t1: 16, set: 'ext', cam: [[3.2, 1.9, -12], [0, 1.4, -34], [1.3, 1.8, -24], [0, 1.3, -38]], fov: 62 },
+  { t0: 16, t1: 20, set: 'tomb', cam: [[1.1, 1.1, -3.9], [0, .98, -5.22], [.62, 1.12, -4.5], [0, .98, -5.22]], fov: 58,
+    L: [[[-2.4, 2.4, -3.5], 0xff9a3a, 2.4, 9, 1], [[1.8, 1.5, -4.2], 0xffb070, 1.6, 6, 1], [[0, 2.0, -4.4], 0xaac8ff, .6, 5, 0]] },
+  { t0: 20, t1: 24, set: 'tomb', cam: [[0, 2.2, -4.9], [0, .95, -5.3], [0, 1.58, -5.1], [0, .95, -5.3]], fov: 58,
+    L: [[[-1.4, 2.0, -4.6], 0xff9a3a, 2.0, 8, 1], [[1.4, 2.0, -5.6], 0xffa060, 1.5, 8, 1], [[0, 1.8, -5.1], 0xc8d8ff, .8, 5, 0]] },
+  { t0: 24, t1: 28, set: 'tomb', cam: [[-2.6, 1.0, -1.2], [-1.45, .5, -3.0], [-1.4, 1.1, -2.0], [-.7, .5, -3.1]], fov: 60,
+    L: [[[-2.4, 2.0, -2.0], 0xffa040, 2.6, 9, 1], [[2.2, 1.4, -3.0], 0xffc060, 1.4, 7, 1], [[-.8, 1.2, -3.0], 0xffd890, 1.6, 4, 1]] },
+  { t0: 28, t1: 32, set: 'tomb', cam: [[.9, 1.7, -5.4], [0, .95, -6.2], [.5, 1.45, -5.8], [0, .95, -6.1]], fov: 56, xray: 1,
+    L: [[[-2.4, 2.0, -5.0], 0xff9a3a, 1.0, 9, 1], [[0, 1.5, -6], 0x40c8ff, 3.0, 5, 0], [[0, .6, -6], 0xff2a2a, 1.2, 4, 0]] },
+  { t0: 32, t1: 38, set: 'tomb', cam: [[-2.4, 2.0, -3.4], [0, 1.1, -6], [-1.0, 1.6, -8.4], [0, 1.1, -6]], fov: 60, ghost: 1,
+    L: [[[-3.1, 3, -5], 0xff7a3a, 2.4, 11, 1], [[3.1, 3, -7], 0xff7a3a, 2.0, 11, 1], [[0, 1.6, -6], 0xff3a2a, 1.4, 5, 0]] },
+  { t0: 38, t1: 44, set: 'tomb', cam: [[0, 3.0, 2.0], [0, 1.4, -6], [-2.2, 2.0, -.5], [0, 1.4, -6]], fov: 60, ankh: 1,
+    L: [[[-3.1, 3, -2], 0xff9a3a, 2.6, 12, 1], [[3.1, 3, -8], 0xff9a3a, 2.6, 12, 1], [[0, 2.2, -6], 0xffc850, 1.8, 6, 1]] },
+  { t0: 44, t1: 48, set: 'tomb', cam: [[5.4, 1.8, 3.6], [6.9, 1.8, -1.8], [5.4, 1.8, -3.0], [6.9, 1.9, -7.4]], fov: 56,
+    L: [[[3.1, 2.7, 4], 0xff9a3a, 3.2, 10, 1], [[3.1, 2.7, -8], 0xff9a3a, 3.2, 10, 1], [[4.8, 2.0, -2], 0xffb060, 1.2, 6, 0]] },
+  { t0: 48, t1: 52, set: 'tomb', cam: [[0, 1.2, -9.4], [0, 1.0, 4], [0, 1.9, -6.0], [0, 1.0, 6]], fov: 62, die: 1,
+    L: [[[-3.1, 2.9, 4], 0xff9a3a, 3.0, 12, 1], [[3.1, 2.9, 4], 0xff9a3a, 3.0, 12, 1], [[0, 1.4, -6], 0x9ac0ff, 1.0, 6, 0]] },
+  { t0: 52, t1: 56, set: 'tomb', cam: [[0, 2.0, -12.2], [0, 2.0, -15.9], [0, 2.1, -13.4], [0, 1.4, -15.9]], fov: 56, die: 1,
+    L: [[[-3.1, 2.9, -8], 0xff9a3a, 1.2, 8, 1], [[0, 3.0, -13], 0xffc850, 1.6, 6, 1], [[0, 2.0, -14.4], 0xffd890, 1.4, 4, 0]] },
+  { t0: 56, t1: 60.1, set: 'tomb', cam: [[0, 2.0, -5.0], [0, .95, -5.3], [0, 1.0, -5.12], [0, .96, -5.2]], fov: 50, die: 1,
+    L: [[[0, 1.6, -5.5], 0x9ac0ff, 2.6, 4, 0], [[0, 1.3, -4.8], 0xff7a4a, .5, 3, 1], [[0, 1.1, -5.0], 0xffffff, .6, 2, 0]] },
+];
+const TORCH_OUT = [49.0, 50.4, 51.6, 53.0];                    // torches die one by one
+function camAt(s, t) {
+  const e = sm(s.t0, s.t1, t), off = s.set === 'tomb' ? TX : 0;
+  const mk = (a) => [a[0] + off, a[1], a[2]];
+  const pA = mk(s.cam[0]), lA = mk(s.cam[1]), pB = mk(s.cam[2]), lB = mk(s.cam[3]);
+  return { p: pA.map((v, k) => lerp(v, pB[k], e)), l: lA.map((v, k) => lerp(v, lB[k], e)) };
+}
+
+// ------------------------------------------------------------ post pass
+const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const postMat = new THREE.ShaderMaterial({
+  uniforms: { tDiffuse: { value: rt.texture }, uRes: { value: new THREE.Vector2(RW, RH) }, uBlack: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uLevels: { value: 12.0 }, uPulse: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform vec2 uRes; uniform float uBlack, uLevels, uPulse; uniform vec3 uTint; varying vec2 vUv;
+    float Bayer2(vec2 a){ a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); }
+    float Bayer4(vec2 a){ return Bayer2(0.5 * a) * 0.25 + Bayer2(a); }
+    void main(){
+      vec3 c = texture2D(tDiffuse, vUv).rgb;
+      c = pow(max(c, vec3(0.0)), vec3(0.4545)) * uTint;
+      float d = Bayer4(vUv * uRes) - 0.5;
+      c = floor(c * uLevels + d + 0.5) / uLevels;
+      vec2 q = vUv - 0.5; float v = dot(q, q);
+      c = mix(c, vec3(0.7, 0.05, 0.03), uPulse * smoothstep(0.03, 0.2, v));
+      c *= 1.0 - v * 1.1;
+      c *= 1.0 - uBlack;
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+  depthTest: false, depthWrite: false,
+});
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+
+// ------------------------------------------------------------ frame
+const tmp = new THREE.Vector3();
+function setL(L, spec, t, off, k = 1) {
+  L.position.set(spec[0][0] + off, spec[0][1], spec[0][2]); L.color.set(spec[1]);
+  L.intensity = spec[2] * k * (spec[4] ? fk(t, spec[0][0] + spec[0][2]) : 1); L.distance = spec[3];
+}
+function renderAt(t) {
+  t = clamp(t, 0, DUR);
+  const ta = Math.floor(t * 15) / 15;
+  let s = SHOTS[SHOTS.length - 1]; for (const sh of SHOTS) if (t >= sh.t0 && t < sh.t1) { s = sh; break; }
+  const tomb = s.set === 'tomb', off = tomb ? TX : 0;
+  EXT.visible = !tomb; TOMB.visible = tomb;
+  if (tomb) {
+    scene.background.set(0x050403); scene.fog.color.set(0x050403); scene.fog.near = 6; scene.fog.far = 28;
+    hemi.color.set(0x8a6a4a); hemi.groundColor.set(0x1a1008); hemi.intensity = .55; sun.intensity = 0;
+    postMat.uniforms.uTint.value.set(1.04, .98, .9);
+  } else {
+    const dusk = sm(8, 16, t);
+    scene.background.set(0x2c1a30).lerp(new THREE.Color(0x120c1c), dusk); scene.fog.color.set(0x7a4a40).lerp(new THREE.Color(0x24161e), dusk);
+    scene.fog.near = 18; scene.fog.far = 120;
+    hemi.color.set(0x9a7a7a).lerp(new THREE.Color(0x4a4a7a), dusk); hemi.groundColor.set(0x3a2418); hemi.intensity = lerp(.8, .6, dusk);
+    sun.color.set(0xff8a50); sun.intensity = lerp(1.5, .3, dusk); sun.position.set(-30, 8 - dusk * 5, -60);
+    sunDisc.position.y = lerp(5, -6, sm(8, 16, t));
+    postMat.uniforms.uTint.value.set(1.05, .97, .95);
+  }
+  // torches (tomb)
+  const tf = (i) => 1 - sm(TORCH_OUT[i] - .5, TORCH_OUT[i], t);
+  torchF.forEach((tr, i) => {
+    const k = s.die || t > 48 ? tf(i) : 1;
+    tr.g.visible = true;
+    for (const f of tr.fl) { const sc = Math.max(.001, k * (.85 + .25 * Math.sin(ta * 13 + f.ph + i) + .1 * Math.sin(ta * 29 + f.ph * 2))); f.m.scale.set(sc, sc * 1.15, sc); }
+  });
+  // lights
+  const kDie = (t >= 48) ? Math.max(.02, (tf(0) + tf(1) + tf(2) + tf(3)) / 4) : 1;
+  if (tomb) {
+    const [a, b, c] = s.L;
+    setL(L1, a, ta, off, s.die && t < 52 ? tf(0) * .7 + .3 : (s.die ? .12 : 1)); setL(L2, b, ta, off, s.die ? (t < 52 ? tf(2) * .7 + .3 : .12) : 1); setL(L3, c, ta, off, 1);
+    if (s.t0 === 56) { L1.intensity *= 1 - sm(58.2, 59.2, t); L2.intensity *= 1 - sm(58.2, 59.2, t); L3.intensity *= 1 - sm(59.1, 59.7, t) * .0; }
+  } else {
+    const fl = 1 + .1 * Math.sin(ta * 17) + .06 * Math.sin(ta * 31);
+    setL(L1, [[-3 + off, 1.4, -9], 0xff8a30, 3.2, 14, 0], ta, 0, fl);
+    L1.position.set(-3, 1.4, -9);
+    const a0 = archs[0].root.position;
+    L2.position.set(a0.x, 1.5, a0.z + .2); L2.color.set(0xffc060); L2.intensity = 2.6 * fl; L2.distance = 10;
+    L3.intensity = 0;
+  }
+  // campfire flames
+  for (const f of campFlames) { const sc = Math.max(.001, .85 + .25 * Math.sin(ta * 13 + f.ph) + .1 * Math.sin(ta * 29 + f.ph * 2)); f.m.scale.set(sc, sc * 1.15, sc); }
+
+  // exterior actors
+  for (const f of archs) { f.root.visible = false; f.shadow.visible = false; }
+  if (!tomb) {
+    const ph = ta * 8;
+    if (s.t0 === 8) {
+      const k = sm(8, 12, t);
+      poseArch(archs[0], { x: -2.4, z: -9.8, yaw: .9, aL: -.9, aR: -.3 });                                              // stands at the fire with the lantern
+      poseArch(archs[1], { x: 2.4, z: -12.4, yaw: 3.0, cr: 1, aL: -.8, aR: -.9, hd: .3 });                               // kneels at the pit
+      poseArch(archs[2], { x: lerp(-9, -3.6, k), z: lerp(-3, -7.5, k), yaw: mot(-9, -3, -3.6, -7.5), walk: 1, ph, aL: -.4 });
+    } else {
+      const k = clamp((t - 12) / 4.2);
+      const P = (i, d) => { const kk = clamp(k * 1.1 - d); return { x: lerp(0, 0, kk) + (i - 1) * .9, z: lerp(-15 - i * 1.6, -38.8, kk) }; };
+      const p0 = P(0, 0), p1 = P(1, .1), p2 = P(2, .2);
+      const dark = (z) => z < -37.6 ? -1 : 1;
+      poseArch(archs[0], { x: p0.x - .3, z: p0.z, yaw: Math.PI, walk: 1, ph, aL: -.9 }); poseArch(archs[1], { x: p1.x, z: p1.z, yaw: Math.PI, walk: 1, ph: ph + 2 }); poseArch(archs[2], { x: p2.x + .3, z: p2.z, yaw: Math.PI, walk: 1, ph: ph + 4 });
+    }
+    updDust(t, false);
+  } else updDust(t, true);
+  dust.material.opacity = tomb ? .75 : .5;
+
+  // mummy features
+  const spasm = s.ghost ? (Math.sin(ta * 9) * .5 + .5) * (.55 + .45 * Math.sin(ta * 2.1)) : 0;
+  ORG.visible = !!s.xray; wrapTorsoM.opacity = s.xray ? lerp(.28, .18, Math.sin(ta * 6) * .5 + .5) : 1; wrapTorsoM.depthWrite = !s.xray;
+  GH.visible = !!s.ghost;
+  if (s.ghost) {
+    const f = sm(32, 33, t) * (1 - sm(37.2, 38, t));
+    ghM.opacity = .42 * f * (.75 + .25 * Math.sin(ta * 27));
+    GH.position.y = .38 + spasm * .06;
+    ghTorso.position.set(0, .22 + spasm * .3, -.2); ghTorso.rotation.x = Math.PI / 2 * 0 + (-spasm * .45);
+    ghLegs.position.set(0, .06 + spasm * .05, .52); ghLegs.rotation.x = spasm * .1;
+    ghHead.position.set(0, .12 + spasm * .06, -.85); ghHead.rotation.x = -Math.PI / 2 - spasm * .9;
+    ghJaw.rotation.x = .8 + spasm * .3;
+    ghArmL.position.set(-.26, .22 + spasm * .22, -.5); ghArmL.rotation.set(Math.PI / 2 + .3 + spasm * .4, 0, .2); ghArmR.position.set(.26, .22 + spasm * .22, -.5); ghArmR.rotation.set(Math.PI / 2 + .3 + spasm * .4, 0, -.2);
+    postMat.uniforms.uPulse.value = .35 * spasm * f;
+  } else postMat.uniforms.uPulse.value = 0;
+  ANK.visible = !!s.ankh;
+  if (s.ankh) { ANK.position.set(0, 1.9 + Math.sin(ta * 2) * .06, -6); ANK.rotation.y = ta * .8; const fl = (t > 41.5 && Math.sin(ta * 40) > .4) ? 0 : 1; ANK.visible = fl > 0; }
+  // her mouth "breathes" in the dark: eyes stay shut; tiny tremor on the final close-up
+  HD.rotation.z = (t > 56 ? Math.sin(ta * 31) * .01 * sm(56, 59, t) : 0);
+
+  // camera
+  const cam = camAt(s, t);
+  const sh = .006 + (s.xray ? .004 : 0);
+  camera.position.set(cam.p[0] + Math.sin(t * 1.7) * .02 + Math.sin(t * 53) * sh, cam.p[1] + Math.cos(t * 41) * sh, cam.p[2]);
+  camera.lookAt(cam.l[0], cam.l[1], cam.l[2]);
+  camera.fov = s.fov; camera.updateProjectionMatrix();
+
+  // fades
+  const b = Math.max(1 - sm(0, 1.4, t), sm(59.3, 59.95, t));
+  postMat.uniforms.uBlack.value = Math.max(b, (t > 7.7 && t < 8.1) ? 0 : 0);
+
+  renderer.setRenderTarget(rt); renderer.render(scene, camera);
+  renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+}
+function mot(x0, z0, x1, z1) { return Math.atan2(x1 - x0, z1 - z0); }
+window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+</script>
+</div></body></html>

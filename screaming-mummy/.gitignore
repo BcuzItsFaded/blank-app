@@ -1,0 +1,7 @@
+audio/
+.work/
+*.snaps/
+*.mp4
+render.log
+*.sheet.jpg
+__pycache__/
