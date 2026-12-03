@@ -1,0 +1,38 @@
+[
+ {
+  "i": 0,
+  "text": "If you put a tiger in a room with a zombie, what happens?",
+  "start": 0.0,
+  "dur": 3.257
+ },
+ {
+  "i": 1,
+  "text": "Some people think the zombie wins, because it can't feel pain.",
+  "start": 3.497,
+  "dur": 3.637
+ },
+ {
+  "i": 2,
+  "text": "But a tiger can weigh 260 kilos, and its jaws can crack bone.",
+  "start": 7.253,
+  "dur": 4.552
+ },
+ {
+  "i": 3,
+  "text": "It pins the zombie down and goes for the head.",
+  "start": 11.925,
+  "dur": 2.237
+ },
+ {
+  "i": 4,
+  "text": "In most zombie stories, that's the end.",
+  "start": 14.282,
+  "dur": 2.059
+ },
+ {
+  "i": 5,
+  "text": "So yes, the tiger wins.",
+  "start": 16.461,
+  "dur": 1.497
+ }
+]

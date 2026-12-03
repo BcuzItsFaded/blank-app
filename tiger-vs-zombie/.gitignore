@@ -1,0 +1,11 @@
+node_modules
+.work/
+stills/
+stills2/
+stills3/
+stills*-sheet.jpg
+stills2-sheet.jpg
+stills3-sheet.jpg
+silent.mp4
+render.log
+contact.jpg
