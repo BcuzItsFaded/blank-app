@@ -190,10 +190,11 @@ addScene(0, 7, () => {
   const wall = Ly(c => { c.fillRect(-100, -100, W + 200, H + 200); hole(c, c2 => { archPath(c2, 820, 420, 200, 330); c2.fill(); }); c.fillRect(710, 600, 220, 10);
     c.fillRect(80, 760, 320, 14); for (const [jx, jy, jr] of [[140, 740, 26], [220, 736, 32], [310, 742, 24]]) { c.beginPath(); c.ellipse(jx, jy, jr, jr * 1.3, 0, 0, TAU); c.fill(); c.fillRect(jx - jr * .5, jy - jr * 1.8, jr, jr * .7); }
     hole(c, c2 => { for (let r = 0; r < 14; r++) for (let k = 0; k < 8; k++) c2.fillRect(k * 160 + (r % 2) * 80, r * 130, 150, 3); }); c.fillRect(-100, 1500, W + 200, 500); }, '#120d1c', .12);
-  const cloak = Ly(c => { person(c, 540, 1300, 1.35, { cloak: true, arm2: false, arm: 'down' }); c.fillRect(528, 360, 24, 60); hole(c, c2 => { c2.fillRect(534, 372, 12, 30); }); }, '#0b0810', .45);
-  const hand = Ly(c => { poly(c, [[1080, 960], [920, 972], [840, 1006], [776, 1016], [760, 1040], [812, 1058], [890, 1040], [1080, 1072]]); for (let k = 0; k < 4; k++) limb(c, 780 - k * 6, 1004 + k * 14, 700 - k * 14, 1020 + k * 24, 9, 6); limb(c, 800, 1060, 730, 1100, 10, 7); }, '#06040a', .9);
+  const back1 = Ly(c => { glowDisc(c, 540, 1000, 420, '#c98a4a', 0.45); }, '#000', .3, { raw: true, noShadow: true });
+  const cloak = Ly(c => { person(c, 540, 1300, 1.35, { cloak: true, arm2: false, arm: 'down' }); c.fillRect(528, 360, 24, 60); hole(c, c2 => { c2.fillRect(534, 372, 12, 30); }); }, '#3a2e44', .45);
+  const hand = Ly(c => { poly(c, [[1080, 960], [920, 972], [840, 1006], [776, 1016], [760, 1040], [812, 1058], [890, 1040], [1080, 1072]]); for (let k = 0; k < 4; k++) limb(c, 780 - k * 6, 1004 + k * 14, 700 - k * 14, 1020 + k * 24, 9, 6); limb(c, 800, 1060, 730, 1100, 10, 7); }, '#2a2030', .9);
   const tab = Ly(c => { glowDisc(c, 540, 1440, 300, '#ffb060', .5); glowRectRaw(c, 470, 1420, 140, 92, '#ffc27a', .95); for (let k = 0; k < 5; k++) { c.fillStyle = rgba('#fff0c0', .9); c.beginPath(); c.arc(300 + k * 40, 1520 + (k % 2) * 14, 11, 0, TAU); c.fill(); } }, '#000', .05, { raw: true, noShadow: true });
-  return { layers: [bg, moon, wall, tab, cloak, hand], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.08, ss(seg(t, 0, 7))) }),
+  return { layers: [bg, moon, wall, back1, tab, cloak, hand], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.08, ss(seg(t, 0, 7))) }),
     over: (c, t) => strip(c, t, .4, 1.2, 'ROMAN BRITAIN · 2ND–4TH CENTURY', 540, 170, 40, { col: '#ffcf8a', t1: 6.9 }) };
 });
 
@@ -203,7 +204,7 @@ addScene(7, 15, () => {
   const temple = Ly(c => { c.fillRect(250, 740, 580, 44); c.fillRect(230, 784, 620, 28); poly(c, [[230, 740], [540, 580], [850, 740]]); for (let i = 0; i < 6; i++) column(c, 300 + i * 96, 812, 440, 40); c.fillRect(210, 1252, 660, 24); c.fillRect(190, 1276, 700, 24);
     hole(c, c2 => { c2.beginPath(); c2.arc(540, 700, 28, 0, TAU); c2.fill(); }); }, '#15243a', .15);
   const steam = Ly(c => cloudBand(c, 1080, 11, 80), '#2a3f5c', .42, { noShadow: true }); steam.alpha = .55; steam.drift = 30;
-  const crowd = Ly(c => { for (const [px, ps, pf] of [[130, .6, 1], [250, .66, 1], [880, .62, -1], [980, .58, -1]]) person(c, px, 1352, ps, { f: pf, hood: true, cloak: pf > 0, arm: 'hold' }); }, '#0a1626', .6);
+  const crowd = Ly(c => { for (const [px, ps, pf] of [[130, .6, 1], [250, .66, 1], [880, .62, -1], [980, .58, -1]]) person(c, px, 1352, ps, { f: pf, hood: true, cloak: pf > 0, arm: 'hold' }); }, '#2c4260', .6);
   const water = Ly(c => { const g = c.createLinearGradient(0, 1380, 0, 1920); g.addColorStop(0, '#ffd590'); g.addColorStop(1, '#8a4a20'); c.fillStyle = g; c.fillRect(-100, 1380, W + 200, 600); c.fillStyle = '#4a2410'; for (let i = 0; i < 18; i++) c.fillRect(-100 + (i * 83) % (W + 200), 1420 + (i * 37) % 420, 90 + (i % 3) * 30, 4); }, '#000', .8, { raw: true, noShadow: true });
   const rim = Ly(c => { c.fillRect(-100, 1352, W + 200, 46); c.fillRect(-100, 1398, 120, 520); c.fillRect(W - 20, 1398, 140, 520); }, '#050404', .9);
   return { layers: [bg, temple, steam, crowd, water, rim], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.07, ss(seg(t, 7, 15))) }),
@@ -221,10 +222,11 @@ addScene(15, 23, () => {
   const bg = Ly(SK('#18221f', '#060a08'), '#000', 0, { raw: true, noShadow: true });
   const trees = Ly(c => { treeSil(c, 120, 1480, 900, 31); treeSil(c, 980, 1480, 820, 37); treeSil(c, 760, 1480, 600, 41); }, '#0c140f', .25);
   const hut = Ly(c => { poly(c, [[560, 760], [1000, 760], [1080, 860], [540, 860]]); c.fillRect(580, 860, 440, 640); hole(c, c2 => { archPath(c2, 720, 1120, 130, 380); c2.fill(); c2.fillRect(900, 960, 70, 80); }); c.fillRect(780, 1000, 14, 90); c.fillRect(764, 996, 46, 12); }, '#0d1712', .45);   // a hut with a door, a window and the empty peg
-  const thief = Ly(c => person(c, 330, 1480, .62, { cloak: true, f: -1, arm: 'out' }), '#101a14', .3);
+  const thief = Ly(c => person(c, 330, 1480, .62, { cloak: true, f: -1, arm: 'out' }), '#33463a', .3);
   const path = Ly(c => ground(c, 1470, 6), '#0a100c', .5);
-  const man1 = Ly(c => person(c, 440, 1500, 1.5, { beard: true, arm: 'hug' }), '#26382e', .8);
-  return { layers: [bg, trees, thief, hut, path, man1], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.08, ss(seg(t, 15, 23))) }),
+  const back3 = Ly(c => { glowDisc(c, 440, 1180, 440, '#d9a060', 0.42); }, '#000', .3, { raw: true, noShadow: true });
+  const man1 = Ly(c => person(c, 440, 1500, 1.5, { beard: true, arm: 'hug' }), '#4a6656', .8);
+  return { layers: [bg, trees, thief, hut, path, back3, man1], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.08, ss(seg(t, 15, 23))) }),
     over: (c, t) => {
       strip(c, t, 15.4, 1.1, 'DOCILIANUS', 540, 260, 46, { col: '#cfe8c8', t1: 22.8 });
       const lx = 440 + 170 * 1.5, ly = 1500 - 190 * 1.5;
@@ -238,7 +240,7 @@ addScene(23, 32, () => {
   const throne = Ly(c => sulis(c, 540, 760, 1.28, 'throne'), '#0a0710', .15, { glow: [{ x: 540, y: 760, r: 620, col: '#ffb060', a: .45 }] });
   const goddess = Ly(c => sulis(c, 540, 760, 1.28, 'body'), '#34283a', .3, { glow: [{ x: 540, y: 800, r: 420, col: '#ffcf8a', a: .35 }] });
   const altar = Ly(c => { c.fillRect(300, 1300, 480, 40); c.fillRect(330, 1340, 420, 150); c.fillRect(300, 1490, 480, 30); hole(c, c2 => { for (let k = 0; k < 5; k++) c2.fillRect(360 + k * 70, 1360, 8, 110); }); }, '#0d0a14', .55);
-  const knee = Ly(c => person(c, 380, 1620, 1.45, { kneel: true, beard: true, arm: 'hold', f: 1 }), '#3a2a3c', .85, { glow: [{ x: 540, y: 1300, r: 460, col: '#ffb060', a: .4 }] });
+  const knee = Ly(c => person(c, 380, 1620, 1.45, { kneel: true, beard: true, arm: 'hold', f: 1 }), '#54405a', .85, { glow: [{ x: 540, y: 1300, r: 460, col: '#ffb060', a: .4 }] });
   return { layers: [bg, throne, goddess, altar, knee], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.07, ss(seg(t, 23, 32))) }),
     over: (c, t) => {
       strip(c, t, 23.4, 1.1, 'THE GODDESS SULIS', 540, 260, 44, { col: '#ffcf8a', t1: 31.8 });
@@ -271,9 +273,10 @@ addScene(41.5, 50.5, () => {
   const bg = Ly(SK('#1a140e', '#070504'), '#000', 0, { raw: true, noShadow: true });
   const arches = Ly(c => { for (let i = 0; i < 5; i++) { const x = 120 + i * 200; archPath(c, x, 620, 160, 620); c.fill(); } c.fillRect(-100, 1180, W + 200, 60); hole(c, c2 => { for (let r = 0; r < 6; r++) for (let k = 0; k < 12; k++) c2.fillRect(k * 100 + (r % 2) * 50, 700 + r * 90, 94, 3); }); }, '#110c08', .2);
   const trench = Ly(c => { c.fillRect(-100, 1300, W + 200, 620); hole(c, c2 => { for (let r = 0; r < 6; r++) c2.fillRect(-100, 1360 + r * 80, W + 200, 3); }); c.fillRect(920, 1160, 12, 140); for (let k = 0; k < 5; k++) c.fillRect(920, 1170 + k * 28, 12, 10); }, '#080605', .55);
-  const diggers = Ly(c => { person(c, 330, 1500, 1.5, { hat: true, arm: 'hold' }); person(c, 640, 1560, 1.35, { kneel: true, hat: true, arm: 'out', f: 1 }); c.beginPath(); c.ellipse(830, 1530, 52, 18, 0, 0, TAU); c.fill(); c.fillRect(780, 1440, 100, 90); }, '#070504', .8);
+  const back6 = Ly(c => { glowDisc(c, 500, 1280, 480, '#d9a060', 0.4); }, '#000', .3, { raw: true, noShadow: true });
+  const diggers = Ly(c => { person(c, 330, 1500, 1.5, { hat: true, arm: 'hold' }); person(c, 640, 1560, 1.35, { kneel: true, hat: true, arm: 'out', f: 1 }); c.beginPath(); c.ellipse(830, 1530, 52, 18, 0, 0, TAU); c.fill(); c.fillRect(780, 1440, 100, 90); }, '#3a2c20', .8);
   const tray = Ly(c => { c.fillRect(0, 0, 0, 0); }, '#000', .9, { raw: true, noShadow: true });
-  return { layers: [bg, arches, trench, diggers, tray], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.07, ss(seg(t, 41.5, 50.5))) }),
+  return { layers: [bg, arches, trench, back6, diggers, tray], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.07, ss(seg(t, 41.5, 50.5))) }),
     over: (c, t) => {
       strip(c, t, 41.9, 1.1, 'BENEATH THE ROMAN BATHS · EXCAVATED', 540, 260, 40, { col: '#ffcf8a', t1: 50.2 });
       const k = ss(seg(t, 43, 45.5));
@@ -287,10 +290,11 @@ addScene(50.5, 60.4, () => {
   const bg = Ly(SK('#0a1424', '#03050a'), '#000', 0, { raw: true, noShadow: true });
   const temple = Ly(c => { c.fillRect(300, 880, 480, 30); for (let i = 0; i < 5; i++) column(c, 340 + i * 100, 910, 300, 30); poly(c, [[280, 880], [540, 790], [800, 880]]); }, '#0f1a2c', .15);
   const mist = Ly(c => cloudBand(c, 1200, 17, 110), '#3a4c66', .6, { noShadow: true }); mist.alpha = .42; mist.drift = 46;
-  const figure = Ly(c => person(c, 540, 1250, 1.2, { cloak: true, f: -1, arm: 'down' }), '#101828', .35); figure.alpha = .85;
+  const back7 = Ly(c => { glowDisc(c, 540, 1000, 380, '#8fb0d8', 0.35); }, '#000', .3, { raw: true, noShadow: true });
+  const figure = Ly(c => person(c, 540, 1250, 1.2, { cloak: true, f: -1, arm: 'down' }), '#34486a', .35); figure.alpha = .95;
   const rim = Ly(c => { c.fillRect(-100, 1400, W + 200, 40); c.fillRect(-100, 1440, W + 200, 500); }, '#040609', .9);
   const tab = Ly(c => { glowDisc(c, 540, 1440, 240, '#ffb060', .4); }, '#000', .1, { raw: true, noShadow: true });
-  return { layers: [bg, temple, figure, mist, tab, rim], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.06, ss(seg(t, 50.5, 60.4))) }),
+  return { layers: [bg, temple, back7, figure, mist, tab, rim], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.06, ss(seg(t, 50.5, 60.4))) }),
     over: (c, t) => {
       strip(c, t, 51.0, 1.2, 'NEARLY TWO THOUSAND YEARS', 540, 260, 44, { col: '#cfe4ee', t1: 58.8 });
       glowRectRaw(c, 500, 1420, 80, 52, '#ffd08a', .85 + .1 * Math.sin(t * 6));
