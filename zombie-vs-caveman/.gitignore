@@ -1,0 +1,10 @@
+silent.mp4
+build.log
+stills/
+stills*/
+shots/
+*.work/
+.work/
+frames/
+stills-sheet.jpg
+check.jpg

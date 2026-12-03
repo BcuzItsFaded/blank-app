@@ -1,0 +1,8 @@
+file '/home/user/blank-app/zombie-vs-caveman/seg/shot_00.mp4'
+file '/home/user/blank-app/zombie-vs-caveman/seg/shot_01.mp4'
+file '/home/user/blank-app/zombie-vs-caveman/seg/shot_02.mp4'
+file '/home/user/blank-app/zombie-vs-caveman/seg/shot_03.mp4'
+file '/home/user/blank-app/zombie-vs-caveman/seg/shot_04.mp4'
+file '/home/user/blank-app/zombie-vs-caveman/seg/shot_05.mp4'
+file '/home/user/blank-app/zombie-vs-caveman/seg/shot_06.mp4'
+file '/home/user/blank-app/zombie-vs-caveman/seg/shot_07.mp4'
