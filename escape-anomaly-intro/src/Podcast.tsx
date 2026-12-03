@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame, continueRender, delayRender } from "remotion";
 import timing from "./timing.json";
 import { Host, smoothLevel } from "./Host";
-import { Defs, Txt, W, H, clamp, ease, INK } from "./art";
+import { Defs, Glow, Txt, W, H, clamp, ease, INK } from "./art";
 import { SCENES, SHOTS, Shot } from "./shots";
 
 export const FPS = 30;
@@ -127,25 +127,26 @@ export const Podcast: React.FC = () => {
 /* ------------------------------------------------------------------ thumbnail (1280×720) */
 export const Thumb: React.FC = () => {
   useFonts();
-  const hot = React.useMemo(() => { const lv = timing.level as number[]; const i = lv.findIndex((v, j) => j > 60 && v > 0.95 && lv[j + 1] > 0.9); return Math.max(60, i); }, []);
-  const Sc = SCENES.beam;
+  const hot = React.useMemo(() => { const lv = timing.level as number[]; const i = lv.findIndex((v, j) => j > 20 && v > 0.95 && lv[j + 1] > 0.9); return Math.max(20, i); }, []);
   return (
     <AbsoluteFill style={{ background: "#05070f" }}>
       <svg width={1280} height={720} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
         <Defs />
-        <g transform="translate(-600 -190) scale(1.18)"><Sc t={2.2} d={4} f={40} flashFrac={0.2} /></g>
+        <rect width={1920} height={1080} fill="#0a0d16" />
+        <g transform="translate(1250 540)">{Array.from({ length: 24 }, (_, i) => <path key={i} d={`M 0,0 L ${Math.cos((i / 24) * 6.283) * 2200},${Math.sin((i / 24) * 6.283) * 2200} L ${Math.cos(((i + 0.5) / 24) * 6.283) * 2200},${Math.sin(((i + 0.5) / 24) * 6.283) * 2200} Z`} fill={i % 2 ? "#3b0f14" : "#1a0b12"} />)}</g>
+        <Glow x={1250} y={540} r={900} k="R" o={0.5} />
+        <g transform="translate(1000 200) rotate(-10)"><rect x={-260} y={-62} width={520} height={124} rx={10} fill="none" stroke="#ff3b3b" strokeWidth={12} opacity={0.9} /><Txt x={0} y={30} s={92} c="#ff3b3b" stroke={0}>UNSOLVED</Txt></g>
         <rect width={1920} height={1080} fill="url(#vig)" />
+        <rect width={1920} height={1080} fill="#000" opacity={0.25} />
       </svg>
       <div style={{ position: "absolute", right: -100, top: 120, width: 820, height: 820 }}><Host f={hot} size={820} ring /></div>
       <svg width={1280} height={720} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
-        <g transform="translate(60 640)">
-          <Txt x={0} y={0} s={150} a="start" c="#fff3df" stroke={0.2}>SEVEN WENT IN.</Txt>
-          <Txt x={0} y={160} s={176} a="start" c="#ff3b3b" stroke={0.2}>SIX CAME OUT.</Txt>
+        <g transform="translate(60 330)">
+          <Txt x={4} y={-96} s={96} a="start" c="#fff3df" stroke={0.2}>WELCOME TO</Txt>
+          <Txt x={0} y={190} s={250} a="start" c="#fff3df" stroke={0.2}>ESCAPE</Txt>
+          <Txt x={0} y={420} s={250} a="start" c="#ff3b3b" stroke={0.2}>ANOMALY</Txt>
         </g>
-        <g transform="translate(60 60)">
-          <rect x={0} y={0} width={700} height={96} fill="#ffd23f" stroke={INK} strokeWidth={8} /><Txt x={350} y={70} s={64} a="middle" c="#10131f" stroke={0}>TRAVIS WALTON · 1975</Txt>
-        </g>
-        <g transform="translate(1860 100)"><Txt x={0} y={0} s={56} a="end" c="#fff3df">ESCAPE</Txt><Txt x={0} y={58} s={56} a="end" c="#ff6a5a">ANOMALY</Txt></g>
+        <g transform="translate(60 900)"><rect x={0} y={-72} width={820} height={104} fill="#ffd23f" stroke={INK} strokeWidth={8} /><Txt x={410} y={0} s={70} a="middle" c="#10131f" stroke={0}>REAL UNSOLVED CASES</Txt></g>
       </svg>
     </AbsoluteFill>
   );
