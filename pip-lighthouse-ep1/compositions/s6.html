@@ -1,0 +1,102 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #05070c; }
+    #s6-world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    #s6-root .abs { position: absolute; }
+    #s6-root svg { overflow: visible; }
+    #s6-root .abs > svg { width: 100%; height: 100%; }
+    #s6-root div[id] > svg { width: 100%; height: 100%; overflow: visible; }
+    #s6-card { position: absolute; left: 50%; top: 110px; width: max-content; max-width: 920px; padding: 16px 28px; background: #f4ede0; border: 5px solid #1b1a18; border-radius: 20px; z-index: 20; text-align: center; }
+    #s6-chip { display: inline-block; font-family: "Archivo Black", sans-serif; font-size: 26px; line-height: 1; color: #fff; background: #c8262b; padding: 8px 12px 6px; border-radius: 10px; margin-right: 12px; vertical-align: 6px; }
+    #s6-ttl { display: inline; font-family: "Archivo Black", sans-serif; font-size: 38px; line-height: 1.15; color: #1b1a18; }
+    #s6-cap { position: absolute; left: 0; top: 1500px; width: 1080px; height: 300px; z-index: 20; }
+    #s6-cap .chunk { position: absolute; left: 50%; top: 0; width: max-content; max-width: 960px; padding: 16px 34px 20px; background: #f4ede0; border: 5px solid #1b1a18; border-radius: 22px; text-align: center; font-family: "Inter", sans-serif; font-weight: 800; font-size: 58px; line-height: 1.12; color: #1b1a18; opacity: 0; }
+    #s6-cap .w { display: inline-block; margin: 0 0.12em; opacity: 0.3; }
+    #s6-cap .hl { color: #c9653f; }
+    #s6-flash { position: absolute; inset: 0; background: #fff7ea; opacity: 0; z-index: 30; }
+    #s6-dip { position: absolute; inset: 0; background: #05070c; opacity: 0; z-index: 30; }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <span id="s6-root" style="display:contents">
+    <div id="s6-world">
+      <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:#f6c77a"></div>
+      <svg id="s6-sun" class="abs" viewBox="0 0 1080 1920" style="left:0px;top:0px;width:1080px;height:1920px;overflow:visible;"><circle cx="820" cy="720" r="220" fill="#ffe08a" opacity="0.3"/><circle cx="820" cy="720" r="140" fill="#ffe08a"/></svg>
+      <div id="s6-sea" class="abs" style="left:0;top:1000px;width:1080px;height:920px;background:#2a6f8a"></div><svg id="s6-waves" class="abs" viewBox="0 0 1440 120" style="left:-120px;top:1010px;width:1440px;height:120px;overflow:visible;"><path d="M-120 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M-60 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M0 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M60 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M120 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M180 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M240 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M300 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M360 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M420 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M480 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M540 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M600 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M660 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M720 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M780 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M840 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M900 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M960 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M1020 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M1080 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M1140 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/><path d="M1200 40 q30 -26 60 0" fill="none" stroke="#cfe9f2" stroke-width="7" stroke-linecap="round" opacity="0.6"/></svg>
+      <div id="s6-pip" class="abs" style="left:390px;top:740px;width:300px;height:340px"></div>
+      <div id="s6-boat" class="abs" style="left:290px;top:1010px;width:500px;height:176px"><svg viewBox="0 0 340 120" style="width:100%;height:100%;overflow:visible"><path d="M0 40 L340 40 L300 100 L40 100 Z" fill="#e8e0d0" stroke="#1b1a18" stroke-width="6" stroke-linejoin="round"/><rect x="30" y="62" width="280" height="12" fill="#c8262b"/><rect x="120" y="4" width="90" height="36" rx="6" fill="#f4f1ea" stroke="#1b1a18" stroke-width="5"/><line x1="170" y1="4" x2="170" y2="-30" stroke="#1b1a18" stroke-width="5"/><path d="M170 -30 L200 -22 L170 -14 Z" fill="#c8262b"/></svg></div>
+      <div id="s6-ttl6" class="abs" style="left:80px;top:290px;width:920px;text-align:center;font-family:'Archivo Black',sans-serif;font-size:64px;color:#1b1a18;background:#f4ede0;border:8px solid #1b1a18;border-radius:20px;padding:22px 0;opacity:0">STAY CALM. FIND A WAY.</div>
+    </div>
+    <div id="s6-card"><span id="s6-chip">SCENE 6</span><span id="s6-ttl">SAFE</span></div>
+    <div id="s6-cap"><div class="chunk" id="s6-c0"><span class="w hl">Survived</span><span class="w">the</span><span class="w">storm.</span></div><div class="chunk" id="s6-c1"><span class="w hl">Escaped</span><span class="w">the</span><span class="w">island.</span></div><div class="chunk" id="s6-c2"><span class="w">Still</span><span class="w hl">eating</span><span class="w">this.</span></div></div>
+    <div id="s6-flash"></div>
+    <div id="s6-dip"></div>
+    </span>
+  </div>
+  <script>
+    (function () {
+// Pip: original chibi fox. viewBox -150..150 x -190..150; feet at y=150.
+var FOX_INK = "#1b1a18", FOX_OR = "#e8772e", FOX_CR = "#fff4e0", FOX_DK = "#3a2418";
+function foxSVG(o) {
+  o = o || {};
+  var I = FOX_INK, O = FOX_OR, C = FOX_CR, D = FOX_DK;
+  var ry = o.squint ? 10 : 24;
+  var s = '<svg viewBox="-150 -190 300 340">';
+  s += '<g class="tail"><path d="M70 90 C150 110 170 40 130 20 C120 40 110 60 90 70 Z" fill="' + O + '" stroke="' + I + '" stroke-width="6" stroke-linejoin="round"/><circle cx="136" cy="36" r="16" fill="' + C + '" stroke="' + I + '" stroke-width="4"/></g>';
+  s += '<ellipse cx="-40" cy="142" rx="30" ry="20" fill="' + D + '" stroke="' + I + '" stroke-width="6"/><ellipse cx="40" cy="142" rx="30" ry="20" fill="' + D + '" stroke="' + I + '" stroke-width="6"/>';
+  s += '<ellipse cx="0" cy="70" rx="88" ry="74" fill="' + O + '" stroke="' + I + '" stroke-width="7"/>';
+  s += '<ellipse cx="0" cy="92" rx="52" ry="50" fill="' + C + '"/>';
+  s += '<g class="armL"><path d="M-82 40 L-124 92" stroke="' + O + '" stroke-width="24" stroke-linecap="round"/><circle cx="-124" cy="96" r="20" fill="' + C + '" stroke="' + I + '" stroke-width="6"/></g>';
+  s += '<g class="armR"><path d="M82 40 L124 92" stroke="' + O + '" stroke-width="24" stroke-linecap="round"/><circle cx="124" cy="96" r="20" fill="' + C + '" stroke="' + I + '" stroke-width="6"/>';
+  if (o.flash) s += '<g transform="translate(124 96) rotate(-30)"><rect x="-4" y="-12" width="76" height="24" rx="8" fill="#2a2a30" stroke="' + I + '" stroke-width="4"/><rect x="66" y="-18" width="22" height="36" rx="6" fill="#c8c8d0" stroke="' + I + '" stroke-width="4"/></g>';
+  if (o.sandwich) s += '<g transform="translate(128 84)"><polygon points="-34,22 34,22 0,-24" fill="#f2c46a" stroke="' + I + '" stroke-width="5" stroke-linejoin="round"/><path d="M-20 4 L20 4" stroke="#7fb24a" stroke-width="6" stroke-linecap="round"/></g>';
+  s += '</g>';
+  s += '<g class="head">';
+  s += '<path d="M-84 -84 L-96 -190 L-16 -120 Z" fill="' + O + '" stroke="' + I + '" stroke-width="6" stroke-linejoin="round"/><path d="M-76 -100 L-84 -166 L-30 -116 Z" fill="' + D + '"/>';
+  s += '<path d="M84 -84 L96 -190 L16 -120 Z" fill="' + O + '" stroke="' + I + '" stroke-width="6" stroke-linejoin="round"/><path d="M76 -100 L84 -166 L30 -116 Z" fill="' + D + '"/>';
+  s += '<circle cx="0" cy="-30" r="104" fill="' + O + '" stroke="' + I + '" stroke-width="7"/>';
+  s += '<ellipse cx="0" cy="30" rx="78" ry="58" fill="' + C + '"/>';
+  s += '<ellipse cx="-72" cy="8" rx="16" ry="10" fill="#ff8a8a" opacity="0.6"/><ellipse cx="72" cy="8" rx="16" ry="10" fill="#ff8a8a" opacity="0.6"/>';
+  s += '<g class="eyes"><ellipse cx="-40" cy="-30" rx="18" ry="' + ry + '" fill="' + I + '"/><ellipse cx="40" cy="-30" rx="18" ry="' + ry + '" fill="' + I + '"/>';
+  s += '<circle cx="-34" cy="-38" r="7" fill="#fff"/><circle cx="46" cy="-38" r="7" fill="#fff"/></g>';
+  s += '<ellipse cx="0" cy="8" rx="12" ry="9" fill="' + I + '"/>';
+  if (o.mouth === "open") s += '<ellipse cx="0" cy="34" rx="14" ry="16" fill="' + I + '"/><ellipse cx="0" cy="44" rx="8" ry="6" fill="#ff8a8a"/>';
+  else s += '<path d="M-14 28 Q0 40 14 28" stroke="' + I + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  s += '</g></svg>';
+  return s;
+}
+function foxInit(id, o) {
+  var el = document.getElementById(id);
+  el.innerHTML = foxSVG(o);
+  gsap.set(el.querySelector(".armL"), { svgOrigin: "-82 40" });
+  gsap.set(el.querySelector(".armR"), { svgOrigin: "82 40" });
+  gsap.set(el.querySelector(".head"), { svgOrigin: "0 -30" });
+  gsap.set(el.querySelector(".eyes"), { svgOrigin: "0 -30" });
+}
+function foxBlink(tl, id, t) {
+  tl.fromTo("#" + id + " .eyes", { scaleY: 1 }, { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1 }, t);
+}
+
+      var P = "#s6-", D = 7.0;
+      var CH = [{"i": 0, "t0": 0.12, "t1": 2.263, "words": [0.2, 1.151, 1.573]}, {"i": 1, "t0": 2.263, "t1": 2.725, "words": [2.343, 2.537, 2.635]}, {"i": 2, "t0": 2.725, "t1": 6.8, "words": [2.805, 2.951, 3.121]}];
+      var tl = gsap.timeline({ paused: true });
+      gsap.set(P + "cap .chunk", { xPercent: -50 });
+      gsap.set(P + "card", { xPercent: -50 });
+      tl.fromTo(P + "flash", { opacity: 0.9 }, { opacity: 0, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo(P + "card", { opacity: 0, y: -30, rotation: -3, xPercent: -50 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, ease: "back.out(1.8)" }, 0.08);
+      CH.forEach(function (c) {
+        var el = document.getElementById("s6-c" + c.i), ws = el.querySelectorAll(".w");
+        tl.fromTo(el, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, Math.max(0, c.t0 + 0.02));
+        c.words.forEach(function (tt, k) { tl.fromTo(ws[k], { opacity: 0.3 }, { opacity: 1, duration: 0.08 }, tt); });
+        tl.to(el, { opacity: 0, duration: 0.06 }, c.t1 - 0.06);
+      });
+foxInit("s6-pip", {"sandwich": true, "mouth": "open"});
+  tl.fromTo("#s6-ttl6", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 3.6);
+  tl.fromTo("#s6-sun", { y: 260 }, { y: 0, duration: 6, ease: "sine.inOut" }, 0);
+  tl.to("#s6-pip .armR", { rotation: 110, duration: 0.8, ease: "power2.out" }, 1.0);
+  tl.to("#s6-pip .head", { rotation: 5, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, 1.8);
+  tl.fromTo("#s6-world", { scale: 1.05 }, { scale: 1.0, duration: D, ease: "sine.inOut", transformOrigin: "50% 50%" }, 0);
+
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>
