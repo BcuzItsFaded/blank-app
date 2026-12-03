@@ -2,6 +2,6 @@
 *.snaps/
 render.log
 *.sheet.jpg
-survival.ps1.mp4
-survival-share.mp4
+*.mp4
 work-*/
+audio/
