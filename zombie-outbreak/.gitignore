@@ -1,0 +1,4 @@
+.work/
+*.snaps/
+render.log
+*.sheet.jpg
