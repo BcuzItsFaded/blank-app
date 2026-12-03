@@ -390,7 +390,7 @@ function sceneSlice(t) {
   cut([[30, 640], [1050, 640], [1050, 1600], [30, 1600]], SEAD, { rim: 0, dots: 0.25, light: true, id: 5300, jitter: 0 });
   const u = clamp((t - 16.8) / 1.6);
   squid(540, 1140, 1.5, 5310, 1);
-  helico(960 - (1 - u) * 150, 1260, 1.1, 5320, { mouth: 0.9 - 0.2 * u, spin: t * 1.6 });
+  helico(800 - (1 - u) * 100, 1260, 0.95, 5320, { mouth: 0.9 - 0.2 * u, spin: t * 1.6 });
   if (t >= 16.8) typedCard('SOFT PREY?', 300, 820, 380, -0.04, 5330, CREAM, 44);
   if (t >= 18.0) typedCard('BELIEVED: CUTTING', 540, 1500, 700, 0.02, 5331, YEL, 36);
 }
@@ -417,7 +417,7 @@ function sceneSource(t) {
   cut(tornRect(100, 720, 980, 1230, 5600, 6), NEWS, { rim: 8, id: 5600 }); X.save(); X.globalAlpha = 0.6; X.fillStyle = CREAM; path(tornRect(100, 720, 980, 1230, 5600, 6)); X.fill(); X.restore(); tape(160, 735, 120, -0.5, 5601); tape(920, 735, 120, 0.5, 5602);
   if (t >= C.stamp) stamp('TRUE FACT', 540, 800, -0.04, seg(t, C.stamp, C.stamp + 0.09), 5603, RED);
   typed('Helicoprion', 540, 1000, 84, INK, 'center', '"Liberation Serif"', 'italic bold');
-  typed('PERMIAN OCEAN · 290 TO 250 MILLION YEARS AGO', 540, 1090, 36, '#5a4a38', 'center');
+  typed('PERMIAN OCEAN · 290 TO 250 MYA', 540, 1090, 34, '#5a4a38', 'center');
   stroke([[300, 1130], [780, 1130]], 3, 'rgba(60,50,40,0.5)');
   if (t >= C.source) typedCard('Research published in Biology Letters (2013)', 540, 1270, 860, -0.02, 5610, YEL, 30);
 }
