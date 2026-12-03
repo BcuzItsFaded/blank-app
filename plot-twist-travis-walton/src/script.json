@@ -1,0 +1,113 @@
+{
+ "show": "PLOT TWIST",
+ "sub": "with A&R",
+ "voice": "am_eric",
+ "speed": 1.0,
+ "gap": 0.5,
+ "secgap": 1.6,
+ "lead": 0.7,
+ "tail": 3.5,
+ "sections": [
+  {
+   "title": "THE HOOK",
+   "clock": "0:00",
+   "lines": [
+    "Imagine coming home from work with six of your coworkers when suddenly, a mysterious object appears in the middle of the forest.",
+    "You step outside to investigate.",
+    "Without warning, a powerful beam of light strikes you, knocking you to the ground.",
+    "Your friends panic and drive away. But when they return, you’re nowhere to be found.",
+    "Five days later, you mysteriously reappear with a terrifying story about creatures that weren’t human.",
+    "Sounds like a science fiction movie, right?",
+    "Well, this actually happened — at least, according to the people involved.",
+    "Welcome to Plot Twist with A&R."
+   ]
+  },
+  {
+   "title": "THE ENCOUNTER",
+   "clock": "0:30",
+   "lines": [
+    "On November 5, 1975, a 22-year-old forestry worker named Travis Walton was finishing a long day of work in the forests of Arizona.",
+    "As Travis and his six coworkers were driving home, they noticed a strange glowing object between the trees.",
+    "According to the men, it resembled a flying saucer hovering above the ground.",
+    "Instead of staying inside the truck, Travis decided to investigate.",
+    "As he approached the mysterious object, his coworkers claimed that a powerful bluish beam struck him, throwing him backward.",
+    "Terrified, the men drove away.",
+    "But after deciding to return for their friend, they discovered something disturbing.",
+    "Both Travis and the mysterious object were gone."
+   ]
+  },
+  {
+   "title": "THE DISAPPEARANCE",
+   "clock": "1:15",
+   "lines": [
+    "When the men reported what happened, authorities were understandably suspicious.",
+    "Seven men had entered the forest, but only six had returned.",
+    "Police investigated the possibility that Travis had been murdered and that the UFO story was simply a cover-up.",
+    "Search teams looked for Travis, but they couldn’t find him.",
+    "The six coworkers were given polygraph examinations. Five reportedly passed, while one received an inconclusive result.",
+    "Then, approximately five days after Travis disappeared, his family received an unexpected phone call.",
+    {
+     "t": "It was Travis.",
+     "pre": 1.5
+    },
+    "He was found at a telephone booth near Heber, Arizona, reportedly exhausted, confused and frightened.",
+    "But where had he been?"
+   ]
+  },
+  {
+   "title": "INSIDE THE CRAFT",
+   "clock": "1:55",
+   "lines": [
+    "According to Travis, after being struck by the mysterious light, he regained consciousness inside an unfamiliar room.",
+    "At first, he believed he was in a hospital.",
+    "But when he looked around, he realized that the beings surrounding him didn’t look human.",
+    "He described small creatures with unusually large heads, enormous dark eyes and pale skin.",
+    "Terrified, Travis claimed he attempted to defend himself before escaping into another part of the mysterious structure.",
+    "He eventually encountered a figure that appeared human.",
+    "Believing this person might help him, Travis followed.",
+    "However, he claimed that he was eventually restrained and that a mask was placed over his face.",
+    "He lost consciousness again.",
+    "His next recollection was waking beside a road and seeing a mysterious light disappearing into the sky.",
+    "Travis initially believed that only a short period had passed.",
+    "In reality, he had been missing for five days."
+   ]
+  },
+  {
+   "title": "WAS IT A HOAX?",
+   "clock": "2:50",
+   "lines": [
+    "The incident became one of the most famous alleged alien abductions in American history, eventually inspiring the 1993 movie Fire in the Sky.",
+    "But not everyone believed him.",
+    "Skeptics suggested that the disappearance could have been staged for publicity, financial rewards or problems involving the logging crew’s work contract.",
+    "Others questioned the reliability of the polygraph examinations.",
+    "And despite the witness accounts, no independently verified physical evidence has established that Travis was taken aboard an extraterrestrial spacecraft.",
+    "Travis, however, continued to maintain that his experience was real."
+   ]
+  },
+  {
+   "title": "THE ENDING",
+   "clock": "3:35",
+   "lines": [
+    "So what really happened in that Arizona forest?",
+    "Was Travis Walton the victim of an elaborate hoax? Did he experience something that he couldn’t properly explain?",
+    "Or did seven ordinary workers encounter something beyond our understanding?",
+    {
+     "t": "The disappearance was real.",
+     "pre": 0.9
+    },
+    "The explanation remains disputed.",
+    "And perhaps the most unsettling question is this:",
+    {
+     "t": "If you saw a mysterious object hovering in the middle of a dark forest, would you approach it?",
+     "pre": 0.6
+    },
+    "Or would you keep driving?",
+    {
+     "t": "Let me know what you think.",
+     "pre": 0.8
+    },
+    "This is Plot Twist with A&R, where reality can sometimes be stranger than fiction."
+   ]
+  }
+ ]
+}
