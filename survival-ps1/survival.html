@@ -6,7 +6,7 @@
 html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
 #root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:'Pixelify',monospace}
 #c{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;image-rendering:pixelated}
-#cap{position:absolute;left:960px;top:900px;transform:translate(-50%,-50%);white-space:nowrap;font:700 72px/1 'Pixelify',monospace;color:#ffd23f;text-shadow:-4px 0 0 #000,4px 0 0 #000,0 -4px 0 #000,0 4px 0 #000,-4px -4px 0 #000,4px 4px 0 #000,-4px 4px 0 #000,4px -4px 0 #000;opacity:0}
+#cap{position:absolute;left:960px;top:910px;transform:translate(-50%,-50%);white-space:nowrap;font:700 72px/1 'Pixelify',monospace;color:#ffd23f;text-shadow:-4px 0 0 #000,4px 0 0 #000,0 -4px 0 #000,0 4px 0 #000,-4px -4px 0 #000,4px 4px 0 #000,-4px 4px 0 #000,4px -4px 0 #000;opacity:0}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
@@ -17,8 +17,8 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
 <script type="module">
 import * as THREE from "three";
 
-// PS1 look: the scene renders at 480x270, vertices snap to that grid,
-// the frame is posterised with a 4x4 ordered dither and scaled up with nearest-neighbour.
+// PS1 look: scene renders at 480x270, vertices snap to that grid, textures are tiny and unfiltered,
+// characters animate at 15 fps, the frame is posterised with an ordered dither and scaled up nearest-neighbour.
 const W = 1920, H = 1080, RW = 480, RH = 270, DUR = 60;
 
 // ------------------------------------------------------------ helpers
@@ -37,6 +37,11 @@ const mot = (p, q) => Math.atan2(q[0] - p[0], q[1] - p[1]);
 const lerpP = (p, q, k) => [lerp(p[0], q[0], k), lerp(p[1], q[1], k)];
 let seed = 7;
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+const hash = (x, y, s = 0) => {
+  let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
 
 // ------------------------------------------------------------ renderer
 const canvas = document.getElementById('c');
@@ -48,10 +53,48 @@ const rt = new THREE.WebGLRenderTarget(RW, RH, { minFilter: THREE.NearestFilter,
 const scene = new THREE.Scene();
 const skyNight = new THREE.Color(0x0b1030), skyDawn = new THREE.Color(0xf29a62);
 scene.background = new THREE.Color(0x0b1030);
-scene.fog = new THREE.Fog(0x0b1030, 16, 60);
+scene.fog = new THREE.Fog(0x0b1030, 12, 50);
 const camera = new THREE.PerspectiveCamera(50, W / H, .1, 200);
 
-// vertex snapping: project, then round to the low-res pixel grid
+// ------------------------------------------------------------ painted textures (tiny, nearest filtered)
+function ptex(sz, fn) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = sz;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(sz, sz);
+  for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) {
+    const p = fn(x, y), k = (y * sz + x) * 4;
+    img.data[k] = clamp(p[0], 0, 255); img.data[k + 1] = clamp(p[1], 0, 255); img.data[k + 2] = clamp(p[2], 0, 255); img.data[k + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(cv);
+  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const T = {
+  grass: ptex(32, (x, y) => { let v = 150 + hash(x, y, 1) * 80; if (hash(x >> 1, y, 2) > .86) v -= 65; if (hash(x, y >> 1, 3) > .93) v += 25; return [v, v, v]; }),
+  bark: ptex(16, (x, y) => { const v = 120 + hash(x, 0, 3) * 110 - (hash(x, y >> 1, 4) > .78 ? 55 : 0); return [v, v, v]; }),
+  needle: ptex(16, (x, y) => { let v = 165 + hash(x, y, 5) * 80; if (hash(x, y, 6) > .78) v -= 75; return [v, v, v]; }),
+  wood: ptex(16, (x, y) => { const v = 150 + hash(x >> 1, y, 21) * 90 - (hash(x, y >> 2, 22) > .8 ? 50 : 0); return [v, v * .88, v * .7]; }),
+  rock: ptex(16, (x, y) => { const v = 120 + hash(x, y, 23) * 90; return [v, v, v * 1.05]; }),
+  skin: ptex(16, (x, y) => { const h = hash(x, y, 7); return [215 + h * 30, 160 + h * 30, 120 + h * 25]; }),
+  zskin: ptex(16, (x, y) => {
+    const h = hash(x, y, 8), blot = hash(x >> 1, y >> 1, 9) > .78, vein = hash(x, y, 24) > .93;
+    const b = blot ? [95, 85, 62] : vein ? [90, 110, 120] : [128, 158, 108];
+    return b.map((v) => v + h * 28 - 12);
+  }),
+  plaid: ptex(16, (x, y) => { const a = (x >> 2) & 1, b = (y >> 2) & 1; const c = a ^ b ? [200, 75, 42] : [120, 40, 30]; const h = hash(x, y, 10) * 24; return c.map((v) => v + h); }),
+  jeans: ptex(16, (x, y) => { const h = hash(x, y, 11) * 28, seam = (x === 0 || x === 8) ? -26 : 0; return [62 + h + seam, 84 + h + seam, 124 + h + seam]; }),
+  rags: ptex(16, (x, y) => {
+    const h = hash(x, y, 12);
+    if (h > .86) return [128, 158, 108];            // torn: skin shows through
+    const stain = hash(x >> 1, y >> 1, 13) > .68 ? -28 : 0;
+    return [64 + stain + h * 24, 94 + stain + h * 24, 100 + stain + h * 24];
+  }),
+  zpants: ptex(16, (x, y) => { const h = hash(x, y, 14) * 30; return hash(x, y >> 2, 15) > .86 ? [128, 158, 108] : [50 + h, 52 + h, 78 + h]; }),
+};
+T.grass.repeat.set(70, 70);
+
+// ------------------------------------------------------------ materials with vertex snapping
 const SNAP = { value: new THREE.Vector2(RW / 2, RH / 2) };
 function mat(c, extra = {}) {
   const m = new THREE.MeshPhongMaterial({ color: c, flatShading: true, shininess: 0, specular: 0x000000, ...extra });
@@ -65,7 +108,7 @@ function mat(c, extra = {}) {
   return m;
 }
 const MC = {};
-const mm = (c) => MC[c] || (MC[c] = mat(c));
+const mt = (c, map) => { const k = c + '|' + (map ? map.uuid : ''); return MC[k] || (MC[k] = mat(c, map ? { map } : {})); };
 
 // ------------------------------------------------------------ lights
 const hemiNight = new THREE.Color(0x8fa6ff), hemiDawn = new THREE.Color(0xffe0b0);
@@ -73,17 +116,17 @@ const sunNight = new THREE.Color(0x8ea4ff), sunDawn = new THREE.Color(0xffd08a);
 const hemi = new THREE.HemisphereLight(0x8fa6ff, 0x2a2420, .8);
 const sun = new THREE.DirectionalLight(0x8ea4ff, .5);
 sun.position.set(-24, 30, -18);
-const fire = new THREE.PointLight(0xff8a2a, 0, 10, 1.2);
-fire.position.set(0, 1.0, 0);
-scene.add(hemi, sun, fire);
+const fire = new THREE.PointLight(0xff8a2a, 0, 10, 1.2); fire.position.set(0, 1.0, 0);
+const torchLight = new THREE.PointLight(0xff9a3a, 0, 7, 1.2);
+const bruteLight = new THREE.PointLight(0xff7a2a, 0, 8, 1.2);
+scene.add(hemi, sun, fire, torchLight, bruteLight);
 
 // ------------------------------------------------------------ ground
 const gGeo = new THREE.PlaneGeometry(130, 130, 52, 52);
 gGeo.rotateX(-Math.PI / 2);
 const gP = gGeo.attributes.position;
 const gC = new Float32Array(gP.count * 3);
-const cDirt = new THREE.Color(0x5e4d32), cG1 = new THREE.Color(0x2e4a2b), cG2 = new THREE.Color(0x3d6232);
-const tmpC = new THREE.Color();
+const cDirt = new THREE.Color(0x6a5438), cG1 = new THREE.Color(0x2e4a2b), cG2 = new THREE.Color(0x3f6633), tmpC = new THREE.Color();
 for (let i = 0; i < gP.count; i++) {
   const x = gP.getX(i), z = gP.getZ(i), r = Math.hypot(x, z);
   const h = (Math.sin(x * .31 + z * .17) + Math.cos(z * .27 - x * .11)) * .32 * sm(5, 16, r) + sm(15, 32, r) * 1.6;
@@ -93,34 +136,28 @@ for (let i = 0; i < gP.count; i++) {
   gC[i * 3] = tmpC.r; gC[i * 3 + 1] = tmpC.g; gC[i * 3 + 2] = tmpC.b;
 }
 gGeo.setAttribute('color', new THREE.BufferAttribute(gC, 3));
-const ground = new THREE.Mesh(gGeo, mat(0xffffff, { vertexColors: true }));
-scene.add(ground);
+scene.add(new THREE.Mesh(gGeo, mat(0xffffff, { vertexColors: true, map: T.grass })));
 
 // ------------------------------------------------------------ sky objects
 const starArr = new Float32Array(300 * 3);
 for (let i = 0; i < 300; i++) {
   const a = rnd() * Math.PI * 2, el = .12 + rnd() * .6, r = 150;
-  starArr[i * 3] = Math.cos(a) * Math.cos(el) * r;
-  starArr[i * 3 + 1] = Math.sin(el) * r;
-  starArr[i * 3 + 2] = Math.sin(a) * Math.cos(el) * r;
+  starArr[i * 3] = Math.cos(a) * Math.cos(el) * r; starArr[i * 3 + 1] = Math.sin(el) * r; starArr[i * 3 + 2] = Math.sin(a) * Math.cos(el) * r;
 }
 const starGeo = new THREE.BufferGeometry();
 starGeo.setAttribute('position', new THREE.BufferAttribute(starArr, 3));
 const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.4, sizeAttenuation: false, transparent: true, fog: false }));
 scene.add(stars);
 const moon = new THREE.Mesh(new THREE.CircleGeometry(4, 14), new THREE.MeshBasicMaterial({ color: 0xf4f1d8, fog: false }));
-moon.position.set(-26, 22, -120);
-scene.add(moon);
+moon.position.set(-26, 22, -120); scene.add(moon);
 const sunDisc = new THREE.Mesh(new THREE.CircleGeometry(11, 18), new THREE.MeshBasicMaterial({ color: 0xffb347, fog: false }));
-sunDisc.position.set(12, -9, -110);
-sunDisc.visible = false;
-scene.add(sunDisc);
+sunDisc.position.set(12, -9, -110); sunDisc.visible = false; scene.add(sunDisc);
 
-// ------------------------------------------------------------ trees and props
+// ------------------------------------------------------------ trees, rocks, camp props
 const trunkG = new THREE.CylinderGeometry(.16, .22, 1.6, 5); trunkG.translate(0, .8, 0);
 const leaf1G = new THREE.ConeGeometry(1.05, 2.4, 6); leaf1G.translate(0, 2.3, 0);
 const leaf2G = new THREE.ConeGeometry(.72, 1.9, 6); leaf2G.translate(0, 3.3, 0);
-const mTrunk = mm(0x4a3220), mLeaf1 = mm(0x24452b), mLeaf2 = mm(0x2f5a33);
+const mTrunk = mt(0x6a4a30, T.bark), mLeaf1 = mt(0x2a5a32, T.needle), mLeaf2 = mt(0x356a38, T.needle);
 function tree(x, z, s) {
   const g = new THREE.Group();
   g.position.set(x, 0, z); g.scale.setScalar(s); g.rotation.y = rnd() * 6;
@@ -133,110 +170,181 @@ for (let i = 0; i < 170; i++) {
   if (z > 4 && Math.abs(x) < 14) continue;
   tree(x, z, .8 + rnd() * .6);
 }
+// dead trees
+const deadG = new THREE.CylinderGeometry(.08, .2, 3.4, 5); deadG.translate(0, 1.7, 0);
+const twigG = new THREE.CylinderGeometry(.03, .06, 1.1, 4); twigG.translate(0, .55, 0);
+for (let i = 0; i < 14; i++) {
+  const a = rnd() * Math.PI * 2, r = 9 + rnd() * 16;
+  const x = Math.cos(a) * r, z = Math.sin(a) * r;
+  if (z > 4 && Math.abs(x) < 14) continue;
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rnd() * 6;
+  g.add(new THREE.Mesh(deadG, mTrunk));
+  for (let k = 0; k < 3; k++) {
+    const tw = new THREE.Mesh(twigG, mTrunk); tw.position.y = 1.5 + k * .5; tw.rotation.z = (k % 2 ? 1 : -1) * (.8 + rnd() * .3); tw.rotation.y = k * 2; g.add(tw);
+  }
+  scene.add(g);
+}
+// rocks
+const rockG = new THREE.IcosahedronGeometry(.4, 0);
+const mRock = mt(0x9a9aa6, T.rock);
+function rock(x, y, z, s) { const m = new THREE.Mesh(rockG, mRock); m.position.set(x, y, z); m.scale.set(s, s * .7, s); m.rotation.set(rnd() * 3, rnd() * 3, 0); scene.add(m); }
+for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; rock(Math.cos(a) * .85, .12, Math.sin(a) * .85, .45); }   // fire ring
+for (let i = 0; i < 18; i++) { const a = rnd() * Math.PI * 2, r = 7 + rnd() * 16; rock(Math.cos(a) * r, .1, Math.sin(a) * r, .6 + rnd() * 1.4); }
 // lean-to shelter
 const shelter = new THREE.Group(); shelter.position.set(-2.6, 0, -4.8); scene.add(shelter);
-for (const px of [-1.4, 1.4]) {
-  const post = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.5, .12), mm(0x6b4a2a)); post.position.set(px, .75, 0); shelter.add(post);
-}
-const roof = new THREE.Mesh(new THREE.BoxGeometry(3.2, .1, 1.9), mat(0x7a5a34, { side: THREE.DoubleSide }));
+for (const px of [-1.4, 1.4]) { const post = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.5, .12), mt(0x8a6a44, T.wood)); post.position.set(px, .75, 0); shelter.add(post); }
+const roof = new THREE.Mesh(new THREE.BoxGeometry(3.2, .1, 1.9), mat(0x9a7a4a, { side: THREE.DoubleSide, map: T.wood }));
 roof.position.set(0, 1.3, .8); roof.rotation.x = -.6; shelter.add(roof);
-const bed = new THREE.Mesh(new THREE.BoxGeometry(2.4, .08, .9), mm(0x8e7a52)); bed.position.set(0, .12, .4); shelter.add(bed);
+const bed = new THREE.Mesh(new THREE.BoxGeometry(2.4, .08, .9), mt(0xb09a6a, T.grass)); bed.position.set(0, .12, .4); shelter.add(bed);
 // stump the survivor sits on
-const stump = new THREE.Mesh(new THREE.CylinderGeometry(.3, .33, .8, 7), mm(0x5a3c25));
+const stump = new THREE.Mesh(new THREE.CylinderGeometry(.3, .33, .8, 7), mt(0x8a6a44, T.bark));
 stump.position.set(1.4, .4, -.6); scene.add(stump);
 
 // logs
 const logG = new THREE.CylinderGeometry(.13, .13, 1, 6);
-const mLog = mm(0x7a5230);
+const mLog = mt(0xa57a4a, T.wood);
 const pileLogs = [
-  { x: -6.2, y: .13, z: -3.0, t0: 10.2 }, { x: -6.2, y: .13, z: -2.5, t0: 11.9 },
-  { x: -6.2, y: .13, z: -2.0, t0: 13.6 }, { x: -6.2, y: .37, z: -2.75, t0: 15.3 },
-  { x: -6.2, y: .37, z: -2.25, t0: 16.8 },
+  { x: -6.2, y: .13, z: -3.0, t0: 1.72 }, { x: -6.2, y: .13, z: -2.5, t0: 2.82 },
+  { x: -6.2, y: .13, z: -2.0, t0: 3.94 }, { x: -6.2, y: .37, z: -2.75, t0: 5.06 },
 ].map((L) => {
   const m = new THREE.Mesh(logG, mLog); m.position.set(L.x, L.y, L.z); m.rotation.z = Math.PI / 2;
   m.visible = false; scene.add(m); return { ...L, m };
 });
 const fireLogs = [
-  { x: 0, y: .1, z: -.1, rx: 0, rz: Math.PI / 2, t0: 20.8 },
-  { x: 0, y: .1, z: .12, rx: 0, rz: Math.PI / 2, t0: 21.6 },
-  { x: 0, y: .22, z: 0, rx: Math.PI / 2, rz: 0, t0: 22.4 },
+  { x: 0, y: .1, z: -.1, rx: 0, rz: Math.PI / 2, t0: 8.1 },
+  { x: 0, y: .1, z: .12, rx: 0, rz: Math.PI / 2, t0: 8.8 },
+  { x: 0, y: .22, z: 0, rx: Math.PI / 2, rz: 0, t0: 9.5 },
 ].map((L) => {
   const m = new THREE.Mesh(logG, mLog); m.rotation.set(L.rx, 0, L.rz); m.visible = false; scene.add(m);
   return { ...L, m };
 });
 
-// campfire flames (unlit, glowing)
-const flameG = new THREE.Group(); scene.add(flameG);
-const flames = [];
-for (let i = 0; i < 7; i++) {
-  const cg = new THREE.ConeGeometry(.15 + rnd() * .07, .55 + rnd() * .35, 5); cg.translate(0, .3, 0);
-  const m = new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: i < 4 ? 0xff7a1a : 0xffd23a, fog: false }));
-  const a = i / 7 * Math.PI * 2;
-  m.position.set(Math.cos(a) * .14, .1, Math.sin(a) * .14);
-  flameG.add(m); flames.push({ m, ph: i * 1.7 });
+// flame helper (unlit cones)
+function makeFlames(n, h, w, group) {
+  const arr = [];
+  for (let i = 0; i < n; i++) {
+    const cg = new THREE.ConeGeometry(w * (.8 + rnd() * .4), h * (.8 + rnd() * .5), 5); cg.translate(0, h * .45, 0);
+    const m = new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: i % 3 === 2 ? 0xffd23a : 0xff7a1a, fog: false }));
+    const a = i / n * Math.PI * 2;
+    m.position.set(Math.cos(a) * w * .8, 0, Math.sin(a) * w * .8);
+    group.add(m); arr.push({ m, ph: i * 1.7 });
+  }
+  return arr;
 }
+const flameG = new THREE.Group(); flameG.position.y = .1; scene.add(flameG);
+const flames = makeFlames(7, .6, .16, flameG);
 
-// ------------------------------------------------------------ figures
-function addBox(parent, w, h, d, col, x, y, z) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mm(col));
-  m.position.set(x, y, z); parent.add(m); return m;
-}
+// ------------------------------------------------------------ figures (tapered low-poly, painted textures)
+const gTorso = new THREE.CylinderGeometry(.26, .2, .62, 6); gTorso.scale(1, 1, .62); gTorso.translate(0, .31, 0);
+const gHead = new THREE.SphereGeometry(.19, 7, 5); gHead.scale(.92, 1.12, 1); gHead.translate(0, .2, 0);
+const gUpper = new THREE.CylinderGeometry(.078, .062, .34, 5); gUpper.translate(0, -.17, 0);
+const gFore = new THREE.CylinderGeometry(.062, .05, .32, 5); gFore.translate(0, -.16, 0);
+const gHand = new THREE.IcosahedronGeometry(.07, 0);
+const gLeg = new THREE.CylinderGeometry(.118, .08, .8, 5); gLeg.translate(0, -.4, 0);
+const gFoot = new THREE.BoxGeometry(.15, .09, .27);
+const gHair = new THREE.SphereGeometry(.2, 7, 5, 0, Math.PI * 2, 0, 2.0); gHair.translate(0, .22, -.07);
+const gCone = new THREE.ConeGeometry(.2, .22, 7);
+const gShadow = new THREE.CircleGeometry(.5, 10); gShadow.rotateX(-Math.PI / 2);
+const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .42, depthWrite: false });
 const eyeRed = new THREE.MeshBasicMaterial({ color: 0xff3b30, fog: false });
 const eyeDark = new THREE.MeshBasicMaterial({ color: 0x17110c, fog: false });
+const gEye = new THREE.BoxGeometry(.07, .05, .02);
+
+function mesh(parent, geo, m, x = 0, y = 0, z = 0) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; }
 function figure(o) {
-  const root = new THREE.Group();
-  root.rotation.order = 'YXZ';
+  const root = new THREE.Group(); root.rotation.order = 'YXZ';
+  const mSkin = mt(o.skinTint || 0xffffff, o.skinMap), mShirt = mt(o.shirtTint || 0xffffff, o.shirtMap), mPants = mt(o.pantsTint || 0xffffff, o.pantsMap);
+  const mBoot = mt(o.boot || 0x2a1d14);
   const legL = new THREE.Group(), legR = new THREE.Group();
-  legL.position.set(-.13, .8, 0); legR.position.set(.13, .8, 0);
-  root.add(legL, legR);
-  addBox(legL, .2, .8, .22, o.pants, 0, -.4, 0);
-  addBox(legR, .2, .8, .22, o.pants, 0, -.4, 0);
+  legL.position.set(-.13, .8, 0); legR.position.set(.13, .8, 0); root.add(legL, legR);
+  for (const l of [legL, legR]) { mesh(l, gLeg, mPants); mesh(l, gFoot, mBoot, 0, -.76, .05); }
   const torso = new THREE.Group(); torso.position.set(0, .8, 0); root.add(torso);
-  addBox(torso, .46, .62, .26, o.shirt, 0, .31, 0);
-  if (o.pack) addBox(torso, .4, .46, .16, o.pack, 0, .34, -.2);
+  const tm = mesh(torso, gTorso, mShirt); if (o.wide) tm.scale.set(o.wide, 1, 1.15);
   const head = new THREE.Group(); head.position.set(0, 1.46, 0); root.add(head);
-  addBox(head, .34, .34, .34, o.skin, 0, .17, 0);
-  if (o.hair) addBox(head, .36, .12, .36, o.hair, 0, .36, 0);
+  mesh(head, gHead, mSkin);
   const eye = o.eyes ? eyeRed : eyeDark;
-  for (const ex of [-.08, .08]) {
-    const e = new THREE.Mesh(new THREE.BoxGeometry(.07, .05, .02), eye); e.position.set(ex, .2, .175); head.add(e);
-  }
+  for (const ex of [-.075, .075]) mesh(head, gEye, eye, ex, .22, .175);
   const armL = new THREE.Group(), armR = new THREE.Group();
-  armL.position.set(-.31, 1.36, 0); armR.position.set(.31, 1.36, 0);
-  root.add(armL, armR);
-  for (const arm of [armL, armR]) {
-    addBox(arm, .16, .6, .16, o.shirt, 0, -.3, 0);
-    addBox(arm, .15, .14, .15, o.skin, 0, -.67, 0);
+  armL.position.set(-.32, 1.36, 0); armR.position.set(.32, 1.36, 0); root.add(armL, armR);
+  const elL = new THREE.Group(), elR = new THREE.Group();
+  elL.position.y = -.34; elR.position.y = -.34; armL.add(elL); armR.add(elR);
+  for (const [a, e] of [[armL, elL], [armR, elR]]) {
+    mesh(a, gUpper, mShirt);
+    mesh(e, gFore, o.sleeveSkin ? mSkin : mShirt);
+    mesh(e, gHand, mSkin, 0, -.33, 0);
   }
-  return { root, legL, legR, armL, armR, torso, head };
+  const shadow = new THREE.Mesh(gShadow, shadowMat); shadow.position.y = .04; scene.add(shadow);
+  scene.add(root);
+  if (o.scale) root.scale.setScalar(o.scale);
+  return { root, legL, legR, armL, armR, elL, elR, torso, head, shadow, scale: o.scale || 1 };
 }
 
-// survivor, with an axe in the right hand
-const S = figure({ skin: 0xd6956a, shirt: 0xb5552f, pants: 0x3b4a6b, hair: 0x3a2a1e, pack: 0x3f5a34, eyes: false });
-scene.add(S.root);
+// survivor: plaid shirt, jeans, beanie, beard, pack with bedroll, hatchet
+const S = figure({ skinMap: T.skin, shirtMap: T.plaid, pantsMap: T.jeans, sleeveSkin: true, eyes: false });
+mesh(S.head, gHair, mat(0x3a2a1e));
+mesh(S.head, gCone, mat(0xd9a83a), 0, .4, -.01).scale.set(.95, 1, .95);
+mesh(S.head, new THREE.BoxGeometry(.15, .08, .08), mat(0x3a2a1e), 0, .07, .15);
+mesh(S.torso, new THREE.BoxGeometry(.38, .44, .16), mt(0x4f6e3e, T.needle), 0, .34, -.2);
 {
-  const axe = new THREE.Group(); axe.position.set(0, -.66, .02); S.armR.add(axe);
-  const handle = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, .9, 4), mm(0x6b4a2a));
-  axe.add(handle);
-  const blade = new THREE.Mesh(new THREE.BoxGeometry(.05, .24, .16), mm(0x9aa3ad));
-  blade.position.set(0, .38, .08); axe.add(blade);
+  const roll = mesh(S.torso, new THREE.CylinderGeometry(.09, .09, .48, 6), mt(0xb5833a, T.wood), 0, .66, -.2); roll.rotation.z = Math.PI / 2;
+  const axe = new THREE.Group(); axe.position.set(0, -.33, .03); S.elR.add(axe);
+  mesh(axe, new THREE.CylinderGeometry(.025, .025, .85, 4), mat(0x6b4a2a));
+  mesh(axe, new THREE.BoxGeometry(.05, .22, .18), mat(0xb0b8c2), 0, .36, .1);
 }
+// torch held in the left hand (shown 32.8 - 41.2 s)
+const torch = new THREE.Group(); torch.position.set(0, -.33, .03); torch.visible = false; S.elL.add(torch);
+mesh(torch, new THREE.CylinderGeometry(.03, .035, .65, 5), mat(0x4a3220));
+const torchFlames = makeFlames(4, .26, .05, torch); for (const f of torchFlames) f.m.position.y += .32;
+const torchFlameG = torch;
 
 // zombies
-const SP = [-1.0, 1.1];   // fight spot, next to the fire
-const ZS = [[28.6, 195], [29.6, 240], [30.8, 275], [32.0, 300], [33.4, 340], [34.6, 355]];
-const Z = ZS.map(([t0, deg], i) => {
-  const a = deg * Math.PI / 180, R = 18, dur = 8;
+const SP0 = [-1.0, 1.1];
+function survPos(t) {
+  const CH = [-4.9, -1.3], FS = SP0, SEAT = [1.4, -.6];
+  if (t < 5.2) return CH;
+  if (t < 8) return lerpP(CH, FS, sm(5.2, 8, t));
+  if (t >= 52) return SEAT;
+  if (t >= 49.5) return lerpP(FS, SEAT, sm(49.5, 52, t));
+  const K = [[8, FS], [22.5, FS], [27.5, [-1.2, 1.3]], [29, [-.6, 1.8]], [31.5, [-1, 1.4]], [33, [-1, 1.1]], [34.5, [-.9, 1.2]], [43.5, [-1, 1.1]], [49.5, FS]];
+  for (let i = 0; i < K.length - 1; i++) if (t < K[i + 1][0]) return lerpP(K[i][1], K[i + 1][1], sm(K[i][0], K[i + 1][0], t));
+  return FS;
+}
+// [spawn time, angle, travel time, kind, hit times]
+const ZD = [
+  [12.6, 205, 6.0, 'walk', [19.2]], [13.5, 245, 6.0, 'walk', [20.1]], [14.4, 295, 6.0, 'walk', [21.0]], [15.3, 335, 6.0, 'walk', [21.9]],
+  [24.0, 215, 3.4, 'run', [28.0]], [24.4, 250, 3.4, 'run', [28.8]], [24.9, 280, 3.4, 'run', [29.6]], [25.4, 315, 3.4, 'run', [30.4]], [26.0, 345, 3.4, 'run', [31.2]],
+  [30.0, 262, 5.0, 'brute', [35.6, 37.0, 38.6, 40.2]],
+  [41.5, 225, 3.2, 'run', [45.0]], [42.0, 270, 3.2, 'run', [45.9]], [42.4, 320, 3.2, 'run', [46.8]],
+];
+const Z = ZD.map(([t0, deg, dur, kind, hits], i) => {
+  const a = deg * Math.PI / 180, R = kind === 'brute' ? 20 : 18, brute = kind === 'brute';
   const sx = Math.cos(a) * R, sz = Math.sin(a) * R;
-  const ux = sx - SP[0], uz = sz - SP[1], L = Math.hypot(ux, uz);
-  const tx = SP[0] + ux / L * 1.15, tz = SP[1] + uz / L * 1.15;
-  const g = figure({ skin: i % 2 ? 0x6f9150 : 0x7d9a5a, shirt: 0x2f5159, pants: 0x2a2d44, hair: 0x3d5a2f, eyes: true });
-  scene.add(g.root);
+  const sp = survPos(hits[0]);
+  const ux = sx - sp[0], uz = sz - sp[1], L = Math.hypot(ux, uz), gap = brute ? 1.5 : 1.15;
+  const tx = sp[0] + ux / L * gap, tz = sp[1] + uz / L * gap;
+  const g = figure({
+    skinMap: T.zskin, skinTint: brute ? 0xe0a890 : 0xffffff,
+    shirtMap: brute ? T.zskin : T.rags, shirtTint: brute ? 0xe0a890 : [0xffffff, 0xd8e0ff, 0xffd8c8][i % 3],
+    pantsMap: T.zpants, sleeveSkin: true, eyes: true, boot: 0x2b2430,
+    scale: brute ? 1.45 : 1, wide: brute ? 1.35 : 0,
+  });
+  mesh(g.head, new THREE.BoxGeometry(.15, .06, .13), mt(0xcfe0b8, T.zskin), 0, .03, .08).rotation.x = .5;   // slack jaw
+  if (!brute) for (let k = 0; k < 3; k++) { const c = mesh(g.head, new THREE.ConeGeometry(.04, .12, 4), mat(0x2d3a22), (k - 1) * .09, .4, 0); c.rotation.z = (k - 1) * .35; }
+  let fl = null;
+  if (brute) { const fg = new THREE.Group(); fg.position.set(0, .85, .24); g.root.add(fg); fl = { g: fg, flames: makeFlames(6, .6, .14, fg) }; }
   return {
-    t0, dur, hit: t0 + dur + .7, sx, sz, tx, tz, ax: ux / L, az: uz / L,
-    yawMove: Math.atan2(tx - sx, tz - sz), yawSP: Math.atan2(SP[0] - tx, SP[1] - tz), ph: i * 1.9, g,
+    t0, dur, run: kind === 'run', brute, hits, deathT: hits[hits.length - 1], sx, sz, tx, tz, ax: ux / L, az: uz / L,
+    yawMove: Math.atan2(tx - sx, tz - sz), yawSP: Math.atan2(sp[0] - tx, sp[1] - tz), ph: i * 1.9, g, fl,
   };
 });
+function zPos(z, t) {
+  const k = clamp((t - z.t0) / z.dur), e = z.run ? k : k * k * (3 - 2 * k);
+  return [lerp(z.sx, z.tx, e), lerp(z.sz, z.tz, e)];
+}
+const HITS = [];
+for (const z of Z) z.hits.forEach((t, i) => HITS.push({ t, z, arm: (z.brute && i === 0) ? 'L' : 'R', last: i === z.hits.length - 1 }));
+HITS.sort((a, b) => a.t - b.t);
+const DMG = [29.0, 30.8, 45.6];
 
 // ------------------------------------------------------------ particles (pure function of time)
 const PART = [];
@@ -247,42 +355,39 @@ function burst(t0, o, col, n, sp, life) {
     PART.push({ t0, o, v: [Math.cos(a) * Math.cos(e) * s, Math.sin(e) * s + .8, Math.sin(a) * Math.cos(e) * s], c, life: life * (.6 + rnd() * .6) });
   }
 }
-burst(24.2, [0, .35, 0], 0xffb94a, 36, 2.2, 1.1);
-for (const z of Z) {
-  burst(z.hit + .02, [z.tx, .35, z.tz], 0xa99a74, 18, 2.0, .9);
-  burst(z.hit + .02, [z.tx, .9, z.tz], 0x4f7a3a, 8, 2.4, .7);
+for (let n = 0; n < 5; n++) burst(.561 + 1.122 * n, [-5.75, .45, -1.95], 0xe0b87a, 8, 1.6, .5);   // chopping chips
+burst(10.2, [0, .35, 0], 0xffb94a, 36, 2.2, 1.1);                                                  // fire lights
+for (const h of HITS) {
+  const z = h.z, big = z.brute && h.last;
+  burst(h.t + .02, [z.tx, .35, z.tz], 0xa99a74, big ? 30 : 16, big ? 3 : 2, .9);
+  burst(h.t + .02, [z.tx, .9, z.tz], 0x4f7a3a, big ? 18 : 8, 2.4, .7);
+  burst(h.t + .02, [z.tx, 1.1, z.tz], 0xfff0a0, 6, 3.2, .3);
+  if (z.brute && h.t === z.hits[0]) burst(h.t + .02, [z.tx, 1.0, z.tz], 0xff8a2a, 40, 3.2, 1.0);   // torch ignites it
 }
 const PN = PART.length;
 const pPos = new Float32Array(PN * 3), pCol = new Float32Array(PN * 3);
 const pGeo = new THREE.BufferGeometry();
-pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
 scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true })));
-
 const EN = 40;
 const ePos = new Float32Array(EN * 3), eCol = new Float32Array(EN * 3);
 const eGeo = new THREE.BufferGeometry();
-eGeo.setAttribute('position', new THREE.BufferAttribute(ePos, 3));
-eGeo.setAttribute('color', new THREE.BufferAttribute(eCol, 3));
+eGeo.setAttribute('position', new THREE.BufferAttribute(ePos, 3)); eGeo.setAttribute('color', new THREE.BufferAttribute(eCol, 3));
 scene.add(new THREE.Points(eGeo, new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true })));
-
 function updParticles(t) {
   for (let i = 0; i < PN; i++) {
     const p = PART[i], tau = t - p.t0, k = i * 3;
     if (tau < 0 || tau > p.life) { pPos[k + 1] = -999; pCol[k] = pCol[k + 1] = pCol[k + 2] = 0; continue; }
-    const x = p.o[0] + p.v[0] * tau, y = p.o[1] + p.v[1] * tau - 3 * tau * tau, zq = p.o[2] + p.v[2] * tau;
-    const f = 1 - tau / p.life;
-    pPos[k] = x; pPos[k + 1] = y > .02 ? y : -999; pPos[k + 2] = zq;
+    const y = p.o[1] + p.v[1] * tau - 3 * tau * tau, f = 1 - tau / p.life;
+    pPos[k] = p.o[0] + p.v[0] * tau; pPos[k + 1] = y > .02 ? y : -999; pPos[k + 2] = p.o[2] + p.v[2] * tau;
     pCol[k] = p.c.r * f; pCol[k + 1] = p.c.g * f; pCol[k + 2] = p.c.b * f;
   }
   pGeo.attributes.position.needsUpdate = true; pGeo.attributes.color.needsUpdate = true;
 }
 function updEmbers(t, lit) {
   for (let i = 0; i < EN; i++) {
-    const ph = (t * .28 + i / EN) % 1, a = i * 2.399 + t * .5;
-    const r = .1 + .25 * ph, k = lit * (1 - ph);
-    const on = k > .03;
-    ePos[i * 3] = Math.cos(a) * r; ePos[i * 3 + 1] = on ? .3 + ph * 2.8 : -999; ePos[i * 3 + 2] = Math.sin(a) * r;
+    const ph = (t * .28 + i / EN) % 1, a = i * 2.399 + t * .5, r = .1 + .25 * ph, k = lit * (1 - ph);
+    ePos[i * 3] = Math.cos(a) * r; ePos[i * 3 + 1] = k > .03 ? .3 + ph * 2.8 : -999; ePos[i * 3 + 2] = Math.sin(a) * r;
     eCol[i * 3] = k; eCol[i * 3 + 1] = .55 * k; eCol[i * 3 + 2] = .2 * k;
   }
   eGeo.attributes.position.needsUpdate = true; eGeo.attributes.color.needsUpdate = true;
@@ -295,89 +400,87 @@ function swingCurve(p) {
   return lerp(-.2, -.9, sm(0, 1, (p - .6) / .4));
 }
 function swingAt(t) {
-  for (const z of Z) {
-    const a = z.hit - .32, b = z.hit + .35;
-    if (t >= a && t <= b) return { z, p: (t - a) / (b - a) };
-  }
+  for (const h of HITS) { const a = h.t - .32, b = h.t + .35; if (t >= a && t <= b) return { h, p: (t - a) / (b - a) }; }
   return null;
 }
-function survivorAt(t) {
-  const A = [3, 5], CH = [-4.9, -1.3], FS = SP, SEAT = [1.4, -.6];
-  const fireYaw = (p) => Math.atan2(-p[0], -p[1]);
-  const s = { x: 0, z: 0, yaw: 0, walk: 0, cr: 0, sit: 0, armL: .12, armR: .12, head: 0 };
-  let p;
-  if (t < 6) { p = A; s.yaw = mot(A, CH); }
-  else if (t < 9) { p = lerpP(A, CH, sm(6, 9, t)); s.walk = 1; s.yaw = mot(A, CH); }
-  else if (t < 17) {
-    p = CH; s.yaw = mot(CH, [-6.2, -2.5]);
+function survivorPose(t) {
+  const p = survPos(t), fireYaw = Math.atan2(-p[0], -p[1]);
+  const s = { x: p[0], z: p[1], yaw: fireYaw, walk: 0, cr: 0, sit: 0, armL: .12, armR: .12, head: 0 };
+  if (t < 5.3) {
+    s.yaw = mot([-4.9, -1.3], [-6.2, -2.5]);
     const c = Math.pow(.5 + .5 * Math.sin(t * 5.6 - 1.57), 3);
-    s.armR = lerp(-2.7, .5, c); s.armL = -.4;
-  }
-  else if (t < 19.5) { p = lerpP(CH, FS, sm(17, 19.5, t)); s.walk = 1; s.yaw = mot(CH, FS); }
-  else if (t < 21) { p = FS; s.yaw = lerpAng(mot(CH, FS), fireYaw(FS), sm(19.5, 21, t)); }
-  else if (t < 25) {
-    p = FS; s.yaw = fireYaw(FS);
-    s.cr = sm(20.8, 21.4, t) * (1 - sm(24.4, 25.2, t));
+    s.armR = lerp(-2.7, -.25, c); s.armL = -.4;
+  } else if (t < 8) { s.walk = 1; s.yaw = mot([-4.9, -1.3], SP0); }
+  else if (t < 10.8) {
+    s.cr = sm(8.0, 8.5, t) * (1 - sm(10.4, 11, t));
     s.armR = lerp(-.2, -1.3, s.cr); s.armL = s.armR;
-  }
-  else if (t < 33) { p = FS; s.yaw = fireYaw(FS); s.armL = s.armR = -.9 + Math.sin(t * 2) * .05; }
-  else if (t < 45.5) { p = FS; s.yaw = fireYaw(FS); s.armR = -.9; s.armL = -.55; }
-  else if (t < 52) { p = FS; s.yaw = fireYaw(FS); s.armR = .15; s.armL = .15; }
-  else if (t < 54.5) {
-    p = lerpP(FS, SEAT, sm(52, 54.5, t)); s.walk = 1;
-    s.yaw = lerpAng(mot(FS, SEAT), fireYaw(SEAT), sm(53, 54.5, t));
-  }
-  else { p = SEAT; s.sit = 1; s.yaw = fireYaw(SEAT); s.armL = s.armR = -.6; s.head = .25 + Math.sin(t * .8) * .03; }
-  s.x = p[0]; s.z = p[1];
+  } else if (t < 14) { s.armL = s.armR = -.9 + Math.sin(t * 2) * .05; }
+  else if (t < 47.6) {
+    s.armR = -.9; s.armL = -.55;
+    if (t >= 32.8 && t < 41.2) s.armL = -1.15 + Math.sin(t * 3) * .04;
+    let best = null, bd = 8;
+    for (const z of Z) {
+      if (t < z.t0 || t >= z.deathT) continue;
+      const q = zPos(z, t), d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (d < bd) { bd = d; best = q; }
+    }
+    if (best) s.yaw = mot(p, best);
+  } else if (t < 49.5) { s.armR = .15; s.armL = .15; }
+  else if (t < 52) {
+    s.walk = 1;
+    s.yaw = lerpAng(mot(SP0, [1.4, -.6]), Math.atan2(-1.4, .6), sm(50.5, 52, t));
+  } else { s.sit = 1; s.yaw = Math.atan2(-1.4, .6); s.armL = s.armR = -.6; s.head = .25 + Math.sin(t * .8) * .03; }
   return s;
 }
 
-const CAMK = [
-  [0, [-14, 3.0, 17], [0, 1.3, -2]],
-  [6, [-10, 2.4, 12], [-3, 1.3, -2]],
-  [16, [-7, 2.0, 5], [-4.5, 1.0, -1.5]],
-  [20, [-3.5, 1.8, 6.5], [-0.5, 1.0, 0.5]],
-  [26, [2.2, 1.9, 6.0], [-0.5, 1.0, 0.3]],
-  [33, [-1.5, 2.6, 8.5], [-0.8, 1.1, 0.5]],
-  [37, [-2.5, 2.2, 6.5], [-0.8, 1.0, 0.5]],
-  [45, [1.5, 2.0, 5.0], [-0.8, 1.0, -1]],
-  [52, [-2.0, 1.6, 4.0], [-0.5, 0.9, 0.5]],
-  [60, [3.5, 4.5, 10.0], [0.5, 1.2, -1.0]],
+// camera: hard cuts between shots; each shot eases from pose A to pose B
+const SHOTS = [
+  [0, 5.3, [-1.5, 2.0, 3.8], [-5, 1.1, -1.5], [-3.3, 1.4, 1.2], [-5.2, 1.1, -1.6]],
+  [5.3, 8.1, [-6.5, 1.8, 4.0], [-3.5, 1.0, 0], [-3.8, 1.7, 5.2], [-1.2, 1.0, 1.1]],
+  [8.1, 10.9, [0.9, 1.5, 3.6], [-0.6, 0.5, 0.8], [0.2, 1.3, 3.0], [-0.3, 0.4, 0.6]],
+  [10.9, 12.9, [1.9, 1.5, 3.3], [-0.9, 1.4, 1.1], [1.3, 1.5, 2.9], [-0.9, 1.4, 1.1]],
+  [12.9, 17.2, [-1.0, 1.6, 4.2], [-1.0, 1.8, -10], [-1.0, 1.8, 5.8], [-1.0, 1.8, -10]],
+  [17.2, 19.7, [-3.7, 1.6, 4.6], [-1.0, 1.0, -0.4], [-3.0, 1.5, 4.0], [-1.0, 1.0, -0.4]],
+  [19.7, 21.3, [1.3, 0.9, 3.3], [-1.0, 1.2, 0.6], [1.0, 1.0, 3.0], [-1.0, 1.2, 0.6]],
+  [21.3, 23.5, [2.6, 3.2, 7.6], [-0.8, 1.0, 0.5], [1.6, 2.6, 6.6], [-0.8, 1.0, 0.5]],
+  [23.5, 26.5, [-0.5, 1.3, 5.0], [-0.5, 1.5, -14], [-0.5, 1.3, 5.8], [-0.5, 1.5, -14]],
+  [26.5, 28.4, [4.0, 1.2, 4.0], [-1.0, 1.0, 0.5], [2.6, 1.3, 3.5], [-1.0, 1.0, 0.5]],
+  [28.4, 30.2, [-3.6, 1.8, 3.9], [-1.0, 1.1, 0.6], [-2.8, 1.7, 3.5], [-1.0, 1.1, 0.6]],
+  [30.2, 32.4, [0.0, 4.6, 8.2], [-1.0, 1.0, 0.5], [0.4, 3.8, 7.0], [-1.0, 1.0, 0.5]],
+  [32.4, 34.9, [2.2, 1.3, 3.4], [-1.6, 1.8, -4], [1.8, 1.4, 2.6], [-1.6, 1.8, -4]],
+  [34.9, 37.1, [1.7, 1.5, 3.0], [-1.0, 1.3, 0.2], [1.4, 1.5, 2.7], [-1.0, 1.3, 0.2]],
+  [37.1, 40.6, [2.8, 0.7, 3.8], [-1.0, 1.4, -0.6], [2.0, 0.9, 3.2], [-1.0, 1.4, -0.6]],
+  [40.6, 41.9, [-1.0, 5.0, 3.0], [-1.2, 0.5, -0.6], [-1.0, 5.0, 3.5], [-1.2, 0.5, -0.6]],
+  [41.9, 44.2, [0.5, 2.2, 6.6], [-1.0, 1.0, 0.0], [0.5, 2.2, 5.8], [-1.0, 1.0, 0.0]],
+  [44.2, 47.0, [-4.0, 1.6, 3.5], [-1.0, 1.1, 0.8], [-3.0, 1.5, -0.5], [-1.0, 1.1, 0.6]],
+  [47.0, 50.0, [-1.5, 1.4, 5.0], [-1.0, 1.0, 0.5], [-1.0, 1.5, 5.8], [-1.0, 1.0, 0.5]],
+  [50.0, 53.0, [-1.0, 1.1, 4.0], [3.0, 3.0, -30], [-1.0, 1.2, 4.5], [3.0, 3.5, -30]],
+  [53.0, 60.1, [-2.0, 1.8, 5.5], [-0.5, 1.0, 0.5], [3.5, 4.0, 10.5], [0.5, 1.2, -1.0]],
 ];
 function camAt(t) {
-  let i = 0;
-  while (i < CAMK.length - 2 && t > CAMK[i + 1][0]) i++;
-  const [t0, p0, l0] = CAMK[i], [t1, p1, l1] = CAMK[i + 1];
-  const e = sm(t0, t1, t);
-  return { p: p0.map((v, k) => lerp(v, p1[k], e)), l: l0.map((v, k) => lerp(v, l1[k], e)) };
+  let s = SHOTS[SHOTS.length - 1];
+  for (const sh of SHOTS) if (t >= sh[0] && t < sh[1]) { s = sh; break; }
+  const e = sm(s[0], s[1], t);
+  return { p: s[2].map((v, k) => lerp(v, s[4][k], e)), l: s[3].map((v, k) => lerp(v, s[5][k], e)) };
 }
 
 const CAPS = [
-  [0.3, 5.6, 'night in the woods'],
-  [6.4, 16.4, 'gather wood'],
-  [18.2, 25.0, 'light a fire'],
-  [26.2, 33.6, 'they heard it'],
-  [34.4, 44.6, 'hold the line'],
-  [45.6, 52.4, 'still standing'],
-  [54.2, 59.6, 'one more day'],
+  [0.4, 4.9, 'gather wood'], [5.7, 10.5, 'light a fire'], [11.0, 17.0, 'they found us'],
+  [17.4, 23.0, 'hold the line'], [23.6, 27.5, 'more are coming'], [27.8, 32.0, "don't stop"],
+  [32.6, 36.2, 'burn it'], [36.5, 41.4, 'one more swing'], [42.0, 47.4, 'last wave'],
+  [49.0, 52.2, 'still alive'], [53.2, 59.6, 'one more day'],
 ];
 const capEl = document.getElementById('cap');
 let lastCap = null;
 
-// ------------------------------------------------------------ post pass: sRGB, posterise, ordered dither, flash, vignette
+// ------------------------------------------------------------ post pass
 const postScene = new THREE.Scene();
 const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const postMat = new THREE.ShaderMaterial({
-  uniforms: {
-    tDiffuse: { value: rt.texture },
-    uRes: { value: new THREE.Vector2(RW, RH) },
-    uFlash: { value: 0 },
-    uLevels: { value: 10.0 },
-  },
-  vertexShader: `varying vec2 vUv;
-    void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  uniforms: { tDiffuse: { value: rt.texture }, uRes: { value: new THREE.Vector2(RW, RH) }, uFlash: { value: 0 }, uRed: { value: 0 }, uLevels: { value: 10.0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform vec2 uRes; uniform float uFlash; uniform float uLevels;
+    uniform sampler2D tDiffuse; uniform vec2 uRes; uniform float uFlash; uniform float uRed; uniform float uLevels;
     varying vec2 vUv;
     float Bayer2(vec2 a){ a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); }
     float Bayer4(vec2 a){ return Bayer2(0.5 * a) * 0.25 + Bayer2(a); }
@@ -388,7 +491,9 @@ const postMat = new THREE.ShaderMaterial({
       c = floor(c * uLevels + d + 0.5) / uLevels;
       c = mix(c, vec3(1.0, 0.93, 0.8), uFlash);
       vec2 q = vUv - 0.5;
-      c *= 1.0 - dot(q, q) * 0.9;
+      float v = dot(q, q);
+      c = mix(c, vec3(0.85, 0.08, 0.05), uRed * smoothstep(0.02, 0.35, v));
+      c *= 1.0 - v * 0.9;
       gl_FragColor = vec4(c, 1.0);
     }`,
   depthTest: false, depthWrite: false,
@@ -396,29 +501,30 @@ const postMat = new THREE.ShaderMaterial({
 postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
 
 // ------------------------------------------------------------ frame
+const tmpV = new THREE.Vector3();
 function renderAt(t) {
   t = clamp(t, 0, DUR);
-  const dawn = sm(51, 58, t);
+  const ta = Math.floor(t * 15) / 15;                 // characters and fire animate at 15 fps
+  const dawn = sm(49, 56, t);
 
-  // sky, fog, light
   const sky = skyNight.clone().lerp(skyDawn, dawn);
   scene.background.copy(sky); scene.fog.color.copy(sky);
-  hemi.color.copy(hemiNight).lerp(hemiDawn, dawn); hemi.intensity = lerp(.8, 1.0, dawn);
+  hemi.color.copy(hemiNight).lerp(hemiDawn, dawn); hemi.intensity = lerp(.95, 1.0, dawn);
   sun.color.copy(sunNight).lerp(sunDawn, dawn); sun.intensity = lerp(.5, 1.5, dawn);
   sun.position.set(-24 + 40 * dawn, lerp(30, 10, dawn), lerp(-18, -60, dawn));
   stars.material.opacity = (1 - dawn) * .9; stars.visible = dawn < .98;
   moon.visible = dawn < .9;
-  sunDisc.visible = t > 50;
-  sunDisc.position.y = lerp(-9, 13, sm(51, 59, t));
+  sunDisc.visible = t > 48;
+  sunDisc.position.y = lerp(-9, 13, sm(49, 57, t));
 
-  // fire
-  const lit = sm(24, 27, t) * (1 - .7 * sm(52, 58, t));
-  const flick = 1 + .12 * Math.sin(t * 21) + .07 * Math.sin(t * 33.7 + 1.3);
+  // campfire
+  const lit = sm(10, 12, t) * (1 - .7 * sm(50, 57, t));
+  const flick = 1 + .12 * Math.sin(ta * 21) + .07 * Math.sin(ta * 33.7 + 1.3);
   fire.intensity = lit * 4.2 * flick;
   flameG.visible = lit > .02;
   for (const f of flames) {
-    const s = lit * (.85 + .25 * Math.sin(t * 13 + f.ph) + .1 * Math.sin(t * 29 + f.ph * 2));
-    f.m.scale.set(Math.max(s, .001), Math.max(s, .001) * 1.15, Math.max(s, .001));
+    const s = Math.max(.001, lit * (.85 + .25 * Math.sin(ta * 13 + f.ph) + .1 * Math.sin(ta * 29 + f.ph * 2)));
+    f.m.scale.set(s, s * 1.15, s);
   }
   updEmbers(t, lit);
   for (const L of pileLogs) L.m.visible = t >= L.t0;
@@ -430,56 +536,86 @@ function renderAt(t) {
 
   // zombies
   for (const z of Z) {
-    const k = clamp((t - z.t0) / z.dur), e = k * k * (3 - 2 * k);
-    const moving = t >= z.t0 && t < z.t0 + z.dur;
-    const arrived = t >= z.t0 + z.dur;
-    const f = z.g;
-    f.root.visible = t >= z.t0;
-    let x = lerp(z.sx, z.tx, e), zz = lerp(z.sz, z.tz, e);
-    let yaw = arrived ? z.yawSP : z.yawMove;
-    let legA = 0, armA = -1.35, rx = 0, push = 0, headX = .18;
-    if (moving) legA = Math.sin((t - z.t0) * 7 + z.ph) * .9;
-    if (arrived && t < z.hit) armA = -1.35 + Math.sin(t * 6 + z.ph) * .05;
-    if (t >= z.hit) {
-      const q = easeOut((t - z.hit) / .5);
-      x = z.tx; zz = z.tz; yaw = z.yawSP;
-      rx = -1.5 * q; push = .5 * q; armA = lerp(-1.35, -2.2, q); headX = 0;
+    const f = z.g, q = zPos(z, ta);
+    const moving = ta >= z.t0 && ta < z.t0 + z.dur, arrived = ta >= z.t0 + z.dur, alive = ta < z.deathT;
+    f.root.visible = ta >= z.t0 - 2.5;
+    let x = q[0], zz = q[1], yaw = arrived ? z.yawSP : z.yawMove;
+    let legA = 0, armL = -1.35, armR = -1.35, rx = 0, headX = .18, lunge = 0;
+    const ph = (ta - z.t0) * (z.run ? 15 : z.brute ? 5 : 7) + z.ph;
+    if (moving) {
+      legA = Math.sin(ph) * (z.run ? 1.1 : .9);
+      if (z.run) { rx = .25; armL = -1.0 + Math.sin(ph) * .7; armR = -1.0 - Math.sin(ph) * .7; }
     }
-    f.root.position.set(x + push * z.ax, 0, zz + push * z.az);
+    if (arrived && alive) {            // clawing at the survivor
+      armL = -1.6 + Math.sin(ta * 9 + z.ph) * .5; armR = -1.6 - Math.sin(ta * 9 + z.ph) * .5;
+      lunge = .18 * Math.max(0, Math.sin(ta * 7 + z.ph)); headX = .3;
+    }
+    let push = 0;
+    z.hits.forEach((h, i) => {
+      if (ta < h) return;
+      if (i < z.hits.length - 1) push += .3 * easeOut((ta - h) / .25);
+      else { const k = easeOut((ta - h) / .5); rx = -1.5 * k; push += .5 * k; armL = armR = lerp(-1.35, -2.2, k); headX = 0; }
+    });
+    if (ta >= z.deathT) { x = z.tx; zz = z.tz; yaw = z.yawSP; legA = 0; }
+    const px = x + (push - lunge) * z.ax, pz = zz + (push - lunge) * z.az;
+    f.root.position.set(px, 0, pz);
     f.root.rotation.set(rx, yaw, 0);
     f.legL.rotation.x = legA; f.legR.rotation.x = -legA;
-    f.armL.rotation.x = armA; f.armR.rotation.x = armA;
+    f.armL.rotation.x = armL; f.armR.rotation.x = armR;
+    f.elL.rotation.x = -.25; f.elR.rotation.x = -.25;
     f.head.rotation.x = headX;
+    f.shadow.position.set(px, .04, pz);
+    f.shadow.scale.setScalar(f.scale * (ta >= z.deathT ? 1.6 : 1));
+    f.shadow.visible = f.root.visible;
+    if (z.fl) {
+      const ign = z.hits[0], burn = ta >= ign && ta < ign + 7 ? sm(ign, ign + .5, ta) * (1 - sm(ign + 5.5, ign + 7, ta)) : 0;
+      z.fl.g.visible = burn > .02;
+      for (const fl of z.fl.flames) {
+        const s = Math.max(.001, burn * (.85 + .3 * Math.sin(ta * 15 + fl.ph)));
+        fl.m.scale.set(s, s * 1.2, s);
+      }
+      bruteLight.intensity = burn * 3 * (1 + .15 * Math.sin(ta * 25));
+      f.root.updateMatrixWorld(true);
+      z.fl.g.getWorldPosition(tmpV); bruteLight.position.set(tmpV.x, tmpV.y + .6, tmpV.z);
+    }
   }
 
   // survivor
-  const s = survivorAt(t);
-  const sw = swingAt(t);
+  const s = survivorPose(ta), sw = swingAt(ta);
   if (sw) {
-    s.armR = swingCurve(sw.p); s.armL = -.6;
-    s.yaw = mot(SP, [sw.z.tx, sw.z.tz]);
+    const a = swingCurve(sw.p);
+    if (sw.h.arm === 'L') { s.armL = a; s.armR = -.9; } else { s.armR = a; s.armL = (ta >= 32.8 && ta < 41.2) ? -1.15 : -.6; }
+    s.yaw = mot([s.x, s.z], [sw.h.z.tx, sw.h.z.tz]);
   }
-  const swing = Math.sin(t * 9) * s.walk;
-  S.root.position.set(s.x, -.22 * s.cr + .01 * Math.sin(t * 2.6) * (1 - s.sit), s.z);
-  S.root.rotation.set(0, s.yaw, 0);
+  const dmg = DMG.reduce((acc, d) => (ta >= d ? acc + Math.exp(-(ta - d) * 5) : acc), 0);
+  const swing = Math.sin(ta * 9) * s.walk;
+  S.root.position.set(s.x, -.22 * s.cr + .01 * Math.sin(ta * 2.6) * (1 - s.sit), s.z);
+  S.root.rotation.set(-.35 * Math.min(1, dmg), s.yaw, 0);
   const legBend = 1.15 * s.cr + 1.45 * s.sit;
-  S.legL.rotation.x = swing * .8 - legBend;
-  S.legR.rotation.x = -swing * .8 - legBend;
-  S.armL.rotation.x = s.armL - swing * .5;
-  S.armR.rotation.x = s.armR + swing * .5;
+  S.legL.rotation.x = swing * .8 - legBend; S.legR.rotation.x = -swing * .8 - legBend;
+  S.armL.rotation.x = s.armL - swing * .5; S.armR.rotation.x = s.armR + swing * .5;
+  S.elL.rotation.x = -.3; S.elR.rotation.x = -.3;
   S.head.rotation.x = s.head;
+  S.shadow.position.set(s.x, .04, s.z);
+  const torchOn = ta >= 32.8 && ta < 41.2;
+  torch.visible = torchOn;
+  for (const f of torchFlames) { const k = Math.max(.001, .9 + .25 * Math.sin(ta * 17 + f.ph)); f.m.scale.set(k, k * 1.2, k); }
+  if (torchOn) { S.root.updateMatrixWorld(true); torch.getWorldPosition(tmpV); torchLight.position.set(tmpV.x, tmpV.y + .5, tmpV.z); }
+  torchLight.intensity = torchOn ? 2.2 * (1 + .15 * Math.sin(ta * 21)) : 0;
 
-  // particles
   updParticles(t);
 
   // camera
   const cam = camAt(t);
-  const shake = Z.reduce((acc, z) => (t >= z.hit ? acc + Math.exp(-(t - z.hit) * 7) : acc), 0) * .05;
-  camera.position.set(cam.p[0] + Math.sin(t * 61) * shake, cam.p[1] + Math.cos(t * 47) * shake, cam.p[2]);
+  const hitK = HITS.reduce((acc, h) => (t >= h.t ? acc + Math.exp(-(t - h.t) * 8) : acc), 0);
+  const dmgK = DMG.reduce((acc, d) => (t >= d ? acc + Math.exp(-(t - d) * 5) : acc), 0);
+  const shake = hitK * .045 + dmgK * .08;
+  camera.position.set(cam.p[0] + Math.sin(t * 61) * shake + Math.sin(t * 1.3) * .03, cam.p[1] + Math.cos(t * 47) * shake, cam.p[2]);
   camera.lookAt(cam.l[0], cam.l[1], cam.l[2]);
+  camera.fov = 50 - Math.min(5, hitK * 3.5); camera.updateProjectionMatrix();
 
-  const flash = Math.min(.4, Z.reduce((acc, z) => (t >= z.hit ? acc + Math.exp(-(t - z.hit) * 11) : acc), 0) * .4);
-  postMat.uniforms.uFlash.value = flash;
+  postMat.uniforms.uFlash.value = Math.min(.4, hitK * .35);
+  postMat.uniforms.uRed.value = Math.min(.9, dmgK * .8);
 
   renderer.setRenderTarget(rt);
   renderer.render(scene, camera);
@@ -490,7 +626,7 @@ function renderAt(t) {
   const c = CAPS.find(([a, b]) => t >= a && t <= b);
   if (c) {
     if (lastCap !== c[2]) { capEl.textContent = c[2]; lastCap = c[2]; }
-    const o = clamp(Math.min((t - c[0]) / .4, (c[1] - t) / .4));
+    const o = clamp(Math.min((t - c[0]) / .3, (c[1] - t) / .3));
     capEl.style.opacity = o.toFixed(3);
     capEl.style.transform = `translate(-50%,-50%) translateY(${((1 - o) * 14).toFixed(1)}px)`;
   } else capEl.style.opacity = 0;
