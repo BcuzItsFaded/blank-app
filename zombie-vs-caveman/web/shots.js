@@ -1,7 +1,52 @@
 const walkLegs = (t, sp = 9, amp = .55) => ({ L: [Math.sin(t * sp) * amp + .05, -Math.max(0, Math.sin(t * sp + 1)) * .7], R: [-Math.sin(t * sp) * amp + .05, -Math.max(0, -Math.sin(t * sp + 1)) * .7] });
 // ---------- characters: a caveman with a club or spear, and a zombie ----------
-const CAVE = { cols: ['#d9914f', '#a85f2c'], hat: 'bandana', hatCol: '#3b2616', dotCol: '#f5e7c8' };
-const ZOM = { cols: ['#8cc26f', '#5f9150'], hat: 'bandana', hatCol: '#3d4a3a', dotCol: '#c9e6ad' };
+// ---------- looks: a shaggy caveman with a club, and a rotting zombie ----------
+const FUR = '#6b4426', HAIR = '#4a2e18', INK_BR = '#221c22';
+const cavemanHair = (ctx, hx, hy, hr, lw) => {               // big shaggy mop, bumpy outline
+  ctx.beginPath();
+  const N = 12;
+  for (let i = 0; i <= N; i++) {
+    const a = Math.PI + i * Math.PI / N, r = hr * (1.22 + (i % 2 ? .06 : .18));
+    const x = hx + Math.cos(a) * r, y = hy - .03 + Math.sin(a) * r * .92;
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.lineTo(hx + hr * 1.12, hy + .07); ctx.lineTo(hx - hr * 1.12, hy + .07); ctx.closePath();
+  ctx.fillStyle = HAIR; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.stroke();
+};
+const cavemanBeard = (ctx, hx, hy, hr, lw) => {               // jagged beard under the mouth
+  ctx.beginPath();
+  ctx.moveTo(hx - .14, hy + .08); ctx.lineTo(hx - .1, hy + .2); ctx.lineTo(hx - .05, hy + .15);
+  ctx.lineTo(hx, hy + .23); ctx.lineTo(hx + .05, hy + .15); ctx.lineTo(hx + .1, hy + .2); ctx.lineTo(hx + .14, hy + .08);
+  ctx.closePath(); ctx.fillStyle = HAIR; ctx.fill(); ctx.lineWidth = lw * .8; ctx.strokeStyle = INK; ctx.stroke();
+};
+const cavemanLoin = (ctx) => {                                // fur loincloth over the hips
+  ctx.beginPath(); ctx.moveTo(-.14, -.36); ctx.lineTo(.14, -.36); ctx.lineTo(.16, -.22);
+  ctx.lineTo(.09, -.25); ctx.lineTo(.04, -.19); ctx.lineTo(-.02, -.25); ctx.lineTo(-.09, -.18); ctx.lineTo(-.16, -.24);
+  ctx.closePath(); ctx.fillStyle = FUR; ctx.fill(); ctx.lineWidth = .012; ctx.strokeStyle = INK; ctx.stroke();
+};
+const zombieHair = (ctx, hx, hy, hr) => {                     // thin, matted strands sticking out
+  ctx.lineCap = 'round';
+  for (const a of [-2.7, -2.35, -2.0, -1.6, -1.25, -.9, -.55, -.3]) {
+    const x0 = hx + Math.cos(a) * hr * .92, y0 = hy + Math.sin(a) * hr * .92;
+    const x1 = hx + Math.cos(a + .25) * hr * 1.38, y1 = hy + Math.sin(a + .25) * hr * 1.38 + .03;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.lineWidth = .035; ctx.strokeStyle = '#4c4a40'; ctx.stroke();
+  }
+};
+const zombieFace = (ctx, hx, hy, hr, lw) => {                 // stitched scar and dark bruise
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(hx + .02, hy - .15); ctx.lineTo(hx - .1, hy + .02); ctx.lineWidth = .02; ctx.strokeStyle = '#7a2a2a'; ctx.stroke();
+  for (let i = 0; i < 4; i++) { const x = hx + .02 - i * .03, y = hy - .15 + i * .0425; line(ctx, x - .012, y + .012, x + .012, y - .012, .008, INK); }
+  ctx.beginPath(); ctx.arc(hx + .11, hy + .08, .04, 0, Math.PI * 2); ctx.fillStyle = 'rgba(70,40,80,.55)'; ctx.fill();
+};
+const zombieTorso = (ctx) => {                                // torn shirt and a wound on the chest
+  ctx.fillStyle = '#3d4a3a';
+  for (const [x, y, r] of [[-.07, -.5, .03], [.08, -.36, .04], [-.02, -.4, .022]]) { ctx.beginPath(); ctx.ellipse(x, y, r, r * 1.3, .3, 0, Math.PI * 2); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(.04, -.52, .045, 0, Math.PI * 2); ctx.fillStyle = '#6e1b1b'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-.13, -.3); ctx.lineTo(-.09, -.24); ctx.lineTo(-.04, -.3); ctx.lineTo(.02, -.24); ctx.lineTo(.08, -.3); ctx.lineTo(.13, -.25); ctx.lineTo(.13, -.27); ctx.lineTo(-.13, -.27); ctx.closePath();
+  ctx.fillStyle = '#5a4a36'; ctx.fill();
+};
+const CAVE = { cols: ['#e8b07a', '#e8b07a'], hat: 'none', belt: false, overHead: cavemanHair, overFace: cavemanBeard, overTorso: cavemanLoin };
+const ZOM = { cols: ['#93b583', '#93b583'], hat: 'none', belt: false, overHead: zombieHair, overFace: zombieFace, overTorso: zombieTorso };
 const GY = 1120, S = 480;                       // ground line and figure scale (caption band stays clear below it)
 const idleLegs = { L: [.12, -.05], R: [.12, -.05] };
 const clubProp = (ctx, k, hx, hy, side) => {
@@ -21,7 +66,7 @@ const spearProp = (ctx, k, hx, hy, side) => {
 };
 // a stone axe would need its own prop; the club stands in for it in the reel
 const cave = (x, o = {}) => Object.assign({ ...CAVE, x, y: GY, s: S, flip: 1, legs: idleLegs, arms: { L: [.35, -.15], R: [.35, -.15] }, prop: clubProp, shadow: true }, o);
-const zom = (x, o = {}) => Object.assign({ ...ZOM, x, y: GY, s: S, flip: -1, legs: idleLegs, arms: { L: [.35, -.15], R: [.35, -.15] }, face: { eyes: 'normal', mouth: 'grin' }, shadow: true }, o);
+const zom = (x, o = {}) => { const r = Object.assign({ ...ZOM, x, y: GY, s: S, flip: -1, legs: idleLegs, arms: { L: [.35, -.15], R: [.35, -.15] }, face: { eyes: 'x', mouth: 'teeth' }, shadow: true }, o); r.face = { ...r.face, eyes: 'x' }; return r; };
 const ik2 = (x, y) => ({ ik: [x, y], bend: 1 });
 
 // the scene: sunny meadow, ground line below the caption band

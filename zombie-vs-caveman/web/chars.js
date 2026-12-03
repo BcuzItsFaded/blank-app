@@ -53,6 +53,7 @@ function drawStick(ctx, o) {
     if (o.belt !== false) { ctx.save(); torso(); ctx.clip(); ctx.fillStyle = '#4a2c1c'; ctx.fillRect(-tw, -.34, tw * 2, .035); ctx.fillStyle = '#e8c04a'; ctx.fillRect(-.022, -.343, .044, .041); ctx.restore(); }
     shadeShape(ctx, torso, 1, .18, .38, [-tw / 2, tTop, tw, tBot - tTop]);
     torso(); fillStroke(ctx, null, lw);
+    if (o.overTorso) o.overTorso(ctx);
   }
   // arms
   const handP = {};
@@ -87,7 +88,9 @@ function drawStick(ctx, o) {
   }
   if (!sil) { circle(ctx, hx, hy, hr); fillStroke(ctx, null, lw); }
   // face
+  if (!sil && o.overHead) o.overHead(ctx, hx, hy, hr, lw);
   drawFace(ctx, hx, hy, hr, o.face || {}, o, sil);
+  if (!sil && o.overFace) o.overFace(ctx, hx, hy, hr, lw);
   ctx.restore();
   ctx.restore();
 }
