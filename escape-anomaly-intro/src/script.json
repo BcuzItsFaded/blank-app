@@ -1,0 +1,27 @@
+{
+ "show": "ESCAPE ANOMALY",
+ "sub": "",
+ "voice": "am_eric",
+ "speed": 1.0,
+ "gap": 0.5,
+ "secgap": 1.6,
+ "lead": 0.7,
+ "tail": 3.0,
+ "sections": [
+  {
+   "title": "WELCOME",
+   "clock": "0:00",
+   "lines": [
+    "Welcome to my channel, Escape Anomaly.",
+    "This is a podcast about real, unsolved cases.",
+    "Every episode, we dig into one mystery: the facts, the claims, and the questions nobody has been able to answer.",
+    "And for my Shorts, I always upload Escape Survival motion comics.",
+    {
+     "t": "Check it out.",
+     "pre": 0.3
+    },
+    "And don't forget to like and subscribe."
+   ]
+  }
+ ]
+}
