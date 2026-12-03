@@ -60,7 +60,7 @@ const Hud: React.FC<{ t: number; f: number; shot: Shot; shotT0: number }> = ({ t
     <>
       <div style={{ position: "absolute", left: 40, top: 28, fontFamily: "Oswald", color: CREAM, display: "flex", alignItems: "center", gap: 14, textShadow: "0 2px 8px #000" }}>
         <span style={{ width: 18, height: 18, borderRadius: 18, background: RED, opacity: 0.55 + 0.45 * Math.sin(f / 9), boxShadow: `0 0 16px ${RED}` }} />
-        <span style={{ fontSize: 40, fontWeight: 700, letterSpacing: 3 }}>PLOT TWIST</span><span style={{ fontSize: 28, fontWeight: 500, color: "#ff8a7a", letterSpacing: 4 }}>with A&amp;R</span>
+        <span style={{ fontSize: 40, fontWeight: 700, letterSpacing: 3 }}>ESCAPE</span><span style={{ fontSize: 40, fontWeight: 700, letterSpacing: 3, color: "#ff6a5a" }}>ANOMALY</span>
       </div>
       <div style={{ position: "absolute", right: 40, top: 26, display: "flex", gap: 10, fontFamily: "Oswald" }}>
         {timing.sections.map((s, i) => (
@@ -102,7 +102,7 @@ export const Podcast: React.FC = () => {
   // host: corner (small, lower left) ⇄ center (brand + outro)
   const mode = (s: Shot) => (s.host === "center" ? 1 : 0);
   const m = prev >= 0 ? mode(SHOTS[prev]) + (mode(shot) - mode(SHOTS[prev])) * ease(clamp((t - t0) / 0.6)) : mode(shot);
-  const size = 540 + (650 - 540) * m, left = -20 + (635 - -20) * m, top = 560 + (345 - 560) * m;
+  const size = 540 + (620 - 540) * m, left = -20 + (650 - -20) * m, top = 560 + (390 - 560) * m;
   const capCx = 1215 + (960 - 1215) * m, capW = 1300 + (1500 - 1300) * m;
   const fade = interpolate(f, [TOTAL_FRAMES - 20, TOTAL_FRAMES - 1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const intro = interpolate(f, [0, 20], [0, 1], { extrapolateRight: "clamp" });
@@ -145,7 +145,7 @@ export const Thumb: React.FC = () => {
         <g transform="translate(60 60)">
           <rect x={0} y={0} width={700} height={96} fill="#ffd23f" stroke={INK} strokeWidth={8} /><Txt x={350} y={70} s={64} a="middle" c="#10131f" stroke={0}>TRAVIS WALTON · 1975</Txt>
         </g>
-        <g transform="translate(1860 100)"><Txt x={0} y={0} s={56} a="end" c="#fff3df">PLOT TWIST</Txt><Txt x={0} y={44} s={34} a="end" c="#ff8a7a" w={600} sp={6}>with A&amp;R</Txt></g>
+        <g transform="translate(1860 100)"><Txt x={0} y={0} s={56} a="end" c="#fff3df">ESCAPE</Txt><Txt x={0} y={58} s={56} a="end" c="#ff6a5a">ANOMALY</Txt></g>
       </svg>
     </AbsoluteFill>
   );

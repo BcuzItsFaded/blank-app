@@ -15,7 +15,7 @@ import path from "path";
 const ONES = process.argv.includes("--ones");
 const STEP = ONES ? 1 : 2;
 const CHUNK = 60;
-const OUT = process.env.OUT || "out/plot-twist-travis-walton.mp4";
+const OUT = process.env.OUT || "out/escape-anomaly-travis-walton.mp4";
 const FRAMES_DIR = process.env.FRAMES || "out/frames";
 const DIR = path.resolve(FRAMES_DIR);
 fs.mkdirSync(DIR, { recursive: true });

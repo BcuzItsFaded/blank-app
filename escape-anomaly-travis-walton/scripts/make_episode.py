@@ -17,7 +17,7 @@ rng = np.random.default_rng(7)
 
 # ------------------------------------------------------------------ voice
 def tts(k, text, voice, speed):
-    a, sr = k.create(text.replace("A&R", "A and R"), voice=voice, speed=speed, lang="en-us")
+    a, sr = k.create(text, voice=voice, speed=speed, lang="en-us")
     return signal.resample_poly(np.asarray(a, dtype=np.float64), SR, sr)
 
 def trim(x, thr=0.012, pad=0.04):

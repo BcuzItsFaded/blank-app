@@ -1,6 +1,6 @@
 {
- "show": "PLOT TWIST",
- "sub": "with A&R",
+ "show": "ESCAPE ANOMALY",
+ "sub": "",
  "voice": "am_eric",
  "speed": 1.0,
  "gap": 0.5,
@@ -19,7 +19,7 @@
     "Five days later, you mysteriously reappear with a terrifying story about creatures that weren’t human.",
     "Sounds like a science fiction movie, right?",
     "Well, this actually happened — at least, according to the people involved.",
-    "Welcome to Plot Twist with A&R."
+    "Welcome to Escape Anomaly."
    ]
   },
   {
@@ -106,7 +106,7 @@
      "t": "Let me know what you think.",
      "pre": 0.8
     },
-    "This is Plot Twist with A&R, where reality can sometimes be stranger than fiction."
+    "This is Escape Anomaly, where reality can sometimes be stranger than fiction."
    ]
   }
  ]

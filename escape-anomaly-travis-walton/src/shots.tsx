@@ -108,7 +108,7 @@ const brand: React.FC<SP> = ({ t, d, f }) => (
     <rect width={W} height={H} fill="#0a0d16" />
     <g transform="translate(960 480)">{Array.from({ length: 24 }, (_, i) => <path key={i} d={`M 0,0 L ${Math.cos((i / 24) * 6.283 + f / 160) * 1800},${Math.sin((i / 24) * 6.283 + f / 160) * 1800} L ${Math.cos(((i + 0.5) / 24) * 6.283 + f / 160) * 1800},${Math.sin(((i + 0.5) / 24) * 6.283 + f / 160) * 1800} Z`} fill={i % 2 ? "#3b0f14" : "#1a0b12"} />)}</g>
     <Glow x={960} y={480} r={760} k="R" o={0.5} />
-    <g transform={`translate(960 262) scale(${pop(t, 0.3, 0.45)})`}><Txt x={0} y={0} s={176} c="#fff3df" sp={4}>PLOT TWIST</Txt><Txt x={0} y={92} s={92} c="#ff6a5a" w={600} sp={8}>with A&amp;R</Txt></g>
+    <g transform={`translate(960 235) scale(${pop(t, 0.3, 0.45)})`}><Txt x={0} y={0} s={140} c="#fff3df" sp={4}>ESCAPE</Txt><Txt x={0} y={128} s={140} c="#ff6a5a" sp={4}>ANOMALY</Txt></g>
   </g>
 );
 
