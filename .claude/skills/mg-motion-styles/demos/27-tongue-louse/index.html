@@ -255,7 +255,7 @@ function qm(x, y, size, id, col = RED) {
   X.font = `900 ${size}px Inter`; X.textAlign = 'center'; X.lineJoin = 'round'; X.shadowColor = 'rgba(20,12,5,0.4)'; X.shadowBlur = 8; X.shadowOffsetY = 6;
   X.lineWidth = size * 0.12; X.strokeStyle = RIM; X.strokeText('?', 0, 0); X.shadowColor = 'transparent'; X.fillStyle = col; X.fillText('?', 0, 0); X.restore();
 }
-function hand(x, y, dir, id = 950) { img(A.manicule, dir > 0 ? x - 654 * 0.55 : x - (678 - 654) * 0.55, y - 71 * 0.55, 678 * 0.55, 372 * 0.55, { flip: dir < 0, id }); }
+function hand(x, y, dir, id = 950, k = 0.55) { img(A.manicule, dir > 0 ? x - 654 * k : x - (678 - 654) * k, y - 71 * k, 678 * k, 372 * k, { flip: dir < 0, id }); }
 
 // ---------------------------------------------------------------- ransom-note captions
 const HOT = new Set(C.hot);
@@ -302,7 +302,7 @@ function captions(t) {
 const SHEET = { x0: 40, y0: 650, x1: 1040, y1: 1600 };
 function sheet(fill, id, rot = 0, drop = 1) {
   const s = SHEET, pts = tornRect(s.x0, s.y0, s.x1, s.y1, id, 9), cx = (s.x0 + s.x1) / 2, cy = (s.y0 + s.y1) / 2;
-  X.translate(cx, cy); X.rotate(rot * drop + (1 - drop) * 0.12); X.scale(1 + 0.12 * (1 - drop), 1 + 0.12 * (1 - drop)); X.translate(-cx, -cy);
+  X.translate(0, (1 - drop) * 1000); X.translate(cx, cy); X.rotate(rot); X.translate(-cx, -cy);
   cut(pts, fill, { rim: 0, id, jitter: 0, dots: 0 }); return pts;
 }
 const SEA = '#2f7f86', SEA2 = '#256a73', SEA3 = '#1d555e', FISH = '#c7733a', FISH2 = '#e2a35a', PINK = '#e58a95', GREYT = '#8f8a86', LOUSE = '#cbb89c', CAV = '#4a1620', LIP = '#b8323a';
@@ -317,39 +317,62 @@ function bubbles(t, n, id, x0 = 80, x1 = 1000, y0 = 1560, y1 = 700) { for (let i
 // isopod parasite, top view facing right
 function louse(x, y, s, rot = 0, walk = 0) {
   X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s);
-  const segs = [[30, 34], [5, 37], [-20, 37], [-45, 35], [-68, 31], [-88, 25], [-104, 16]];
-  for (let i = 0; i < 7; i++) for (const sd of [-1, 1]) { const sw = ((walk + i + (sd > 0 ? 1 : 0)) % 2) ? 9 : -9, bx = segs[i][0]; cut([[bx - 4, sd * 28], [bx + 4, sd * 28], [bx + 12 + sw, sd * 56], [bx + 4 + sw, sd * 56]], '#a8977e', { rim: 3, shadow: 0, id: 1100 + i * 2 + (sd > 0 ? 1 : 0), jitter: 1 }); }
-  for (const sd of [-1, 1]) cut([[70, sd * 8], [74, sd * 10], [112 + ((walk % 2) ? 8 : 0), sd * 34], [106, sd * 36]], '#a8977e', { rim: 2, shadow: 0, id: 1130 + sd, jitter: 1 });
-  for (let i = 6; i >= 0; i--) cut(ell(segs[i][0], 0, 26, segs[i][1], 0, 6.29, 16), i % 2 ? '#d8c8ae' : LOUSE, { rim: 4, dots: 0.4, shadow: i === 0, id: 1140 + i, jitter: 1 });
+  const segs = [[30, 34], [5, 37], [-20, 37], [-45, 35], [-68, 31], [-88, 25], [-104, 16]], dk = '#8a7a62';
+  for (const sd of [-1, 1]) { const w = (walk % 2) ? 7 : -7; stroke([[78, sd * 8], [104 + w, sd * 24], [136, sd * 32 + w], [164, sd * 26]], 4, dk); stroke([[74, sd * 6], [96, sd * 14], [118, sd * 18 + w]], 3, dk); }
+  for (const a of [-0.6, 0, 0.6]) cut(ell(-112 - 26 * Math.cos(a), 30 * Math.sin(a), 22, 11, 0, 6.29, 10), '#bfae92', { rim: 3, dots: 0.3, shadow: 0, id: 1120 + Math.round(a * 10), jitter: 1 });
+  for (let i = 0; i < 7; i++) for (const sd of [-1, 1]) { const sw = ((walk + i + (sd > 0 ? 1 : 0)) % 2) ? 10 : -10, bx = segs[i][0];
+    cut([[bx - 5, sd * 26], [bx + 5, sd * 26], [bx + 8 + sw, sd * 44], [bx + 15 + sw, sd * 60], [bx + 7 + sw, sd * 60], [bx + 1 + sw, sd * 44]], '#a8977e', { rim: 3, shadow: 0, id: 1100 + i * 2 + (sd > 0 ? 1 : 0), jitter: 1 });
+    cut(ell(bx + 12 + sw, sd * 60, 5, 4, 0, 6.29, 8), dk, { rim: 0, shadow: 0, id: 1170 + i, jitter: 0 }); }
+  for (let i = 6; i >= 0; i--) { cut(ell(segs[i][0], 0, 26, segs[i][1], 0, 6.29, 16), i % 2 ? '#d8c8ae' : LOUSE, { rim: 4, dots: 0.4, shadow: i === 0, id: 1140 + i, jitter: 1 });
+    stroke(ell(segs[i][0] - 2, 0, 20, segs[i][1] * 0.82, -1.25, 1.25, 8), 3, '#a8957a'); stroke([[segs[i][0] - 8, -segs[i][1] * 0.55], [segs[i][0] - 10, segs[i][1] * 0.55]], 2.5, 'rgba(120,100,76,0.5)'); }
+  stroke([[40, 0], [-104, 0]], 3, 'rgba(120,100,76,0.45)');
   cut(ell(62, 0, 24, 26, 0, 6.29, 16), LOUSE, { rim: 4, dots: 0.4, id: 1150, jitter: 1 });
-  for (const sd of [-1, 1]) { cut(ell(72, sd * 13, 10, 10, 0, 6.29, 10), RIM, { rim: 2, shadow: 0, id: 1152 + sd, jitter: 1 }); cut(ell(75, sd * 13, 4, 4, 0, 6.29, 8), INK, { rim: 0, shadow: 0, id: 1155 + sd, jitter: 0 }); }
+  cut([[82, -9], [98, -4], [98, 4], [82, 9]], '#7a6a52', { rim: 0, shadow: 0, id: 1151, jitter: 0 });
+  for (const sd of [-1, 1]) { cut(ell(70, sd * 14, 11, 11, 0, 6.29, 10), RIM, { rim: 2, shadow: 0, id: 1152 + sd, jitter: 1 }); cut(ell(74, sd * 14, 6, 6, 0, 6.29, 8), INK, { rim: 0, shadow: 0, id: 1155 + sd, jitter: 0 }); cut(ell(76, sd * 12, 2, 2, 0, 6.29, 6), RIM, { rim: 0, shadow: 0, id: 1158 + sd, jitter: 0 }); }
   X.restore();
 }
 // side-view fish facing right. o: m mouth 0..1, cutaway, tongue {k, g}, inside {x,y,s,rot,w}
 const BODY = [[210, 2], [180, -30], [120, -70], [40, -96], [-50, -98], [-130, -66], [-185, -26], [-205, -20], [-262, -84], [-246, 0], [-262, 84], [-205, 20], [-185, 26], [-130, 66], [-50, 92], [40, 90], [120, 64], [180, 34]];
 function fish(x, y, s, o = {}) {
-  const { m = 0, cutaway = false, tongue = { k: 1, g: 0 }, inside = null, flip = 1, tail = 0 } = o;
+  const { m = 0, cutaway = false, tongue = { k: 1, g: 0 }, inside = null, flip = 1, tail = 0, blink = false } = o, rays = 'rgba(120,55,25,0.55)';
   X.save(); X.translate(x, y); X.scale(s * flip, s);
-  cut([[60, -90], [10, -158], [-70, -94]], FISH2, { rim: 5, dots: 0.3, id: 1200, jitter: 1 });
-  cut([[-30, 60], [-110, 120 + tail * 0.4], [-70, 40]], FISH2, { rim: 5, dots: 0.3, id: 1201, jitter: 1 });
-  const body = BODY.map(([a, b], i) => [a + (a < -200 ? tail : 0) * (b < 0 ? 1 : -1) * 0.0, b + (a < -200 ? tail * 0.6 * (i % 2 ? 1 : -1) * 0 : 0)]);
-  cut(body, FISH, { rim: 6, dots: 0.32, id: 1202, jitter: 1 });
-  for (let i = 0; i < 3; i++) stroke([[-120 + i * 36, -48 + i * 4], [-104 + i * 36, 0], [-120 + i * 36, 52 - i * 4]], 8, '#a8532a');
-  cut([[40, -64], [60, -20], [40, 36], [20, 60], [20, -64]], FISH2, { rim: 4, dots: 0.35, id: 1203, jitter: 1 });
+  cut([[70, -90], [40, -150], [0, -166], [-40, -142], [-80, -94]], FISH2, { rim: 5, dots: 0.3, id: 1200, jitter: 1 });
+  for (let i = 0; i < 6; i++) stroke([[60 - i * 24, -92], [44 - i * 22, -148 + Math.abs(i - 2.5) * 6]], 3, rays);
+  cut([[-20, 62], [-70, 132 + tail * 0.4], [-112, 66]], FISH2, { rim: 5, dots: 0.3, id: 1201, jitter: 1 });
+  for (let i = 0; i < 4; i++) stroke([[-40 - i * 14, 70], [-66 - i * 12, 120 + tail * 0.3]], 3, rays);
+  cut(BODY, FISH, { rim: 6, dots: 0.32, id: 1202, jitter: 1 });
+  { const [jx, jy] = jit(1202, 1); X.save(); X.translate(jx, jy); path(BODY); X.clip();
+    X.fillStyle = 'rgba(255,226,170,0.5)'; X.beginPath(); X.moveTo(214, 12); X.quadraticCurveTo(60, 36, -190, 14); X.lineTo(-300, 220); X.lineTo(260, 220); X.fill();
+    X.fillStyle = 'rgba(80,30,10,0.18)'; X.beginPath(); X.moveTo(190, -34); X.quadraticCurveTo(0, -78, -190, -26); X.lineTo(-300, -200); X.lineTo(260, -200); X.fill();
+    X.strokeStyle = 'rgba(120,55,25,0.42)'; X.lineWidth = 2.4;
+    for (let r = -3; r <= 3; r++) for (let c = 0; c < 9; c++) { const cx = -150 + c * 28 + (r % 2 ? 14 : 0), cy = r * 24; X.beginPath(); X.arc(cx, cy, 13, -1.2, 1.2); X.stroke(); }
+    for (let i = 0; i < 7; i++) { X.beginPath(); X.moveTo(-204, -2); X.lineTo(-262, -78 + i * 26 + (i % 2) * 2); X.stroke(); }
+    X.setLineDash([9, 7]); X.lineWidth = 3; X.beginPath(); X.moveTo(176, -8); X.quadraticCurveTo(0, -2, -200, -4); X.stroke(); X.setLineDash([]);
+    X.restore(); }
+  cut([[42, -66], [62, -20], [42, 38], [20, 62], [18, -66]], FISH2, { rim: 4, dots: 0.35, id: 1203, jitter: 1 });
+  for (let i = 0; i < 3; i++) stroke([[30 + i * 6, -52 + i * 6], [38 + i * 6, 0], [30 + i * 6, 44 - i * 6]], 2.5, rays);
+  cut([[22, 24], [-14, 70], [-52, 54], [-24, 10]], FISH2, { rim: 4, dots: 0.3, id: 1208, jitter: 1 });
+  for (let i = 0; i < 4; i++) stroke([[16 - i * 10, 24 + i * 4], [-18 - i * 8, 58 + i * 2]], 2, rays);
   if (cutaway) {
     cut([[214, 2], [150, -30], [60, -44], [-6, -26], [-6, 46], [60, 52], [150, 38]], CAV, { rim: 6, shadow: 0, id: 1204, jitter: 1 });
     for (let i = 0; i < 4; i++) stroke([[-2 + i * 11, -22 + i * 3], [4 + i * 11, 40 - i * 2]], 5, '#c2434c');
+    for (let i = 0; i < 4; i++) stroke([[-2 + i * 11, -22 + i * 3], [-8 + i * 11, -34 + i * 3]], 3, '#e8888f');
   } else cut([[214, 2], [150, -10 - 40 * m], [100, -6 - 30 * m], [100, 10 + 30 * m], [150, 18 + 40 * m]], CAV, { rim: 4, shadow: 0, id: 1204, jitter: 1 });
+  stroke([[214, 2], [150, -10 - (cutaway ? 30 : 40 * m)]], 6, '#8a3d1c'); stroke([[214, 2], [150, (cutaway ? 38 : 18 + 40 * m)]], 6, '#8a3d1c');
   const ty = cutaway ? 26 : 12 + 30 * m, tx = cutaway ? 112 : 148, tk = tongue.k;
-  if (tk > 0.04) cut(ell(tx, ty, (cutaway ? 62 : 44) * tk, (cutaway ? 15 : 12) * tk + 2, 0, 6.29, 18), lerpc(PINK, GREYT, tongue.g), { rim: 3, dots: 0.2, shadow: 0, id: 1205, jitter: 1 });
+  if (tk > 0.04) { cut(ell(tx, ty, (cutaway ? 62 : 44) * tk, (cutaway ? 15 : 12) * tk + 2, 0, 6.29, 18), lerpc(PINK, GREYT, tongue.g), { rim: 3, dots: 0.2, shadow: 0, id: 1205, jitter: 1 });
+    if (tk > 0.5) for (let i = 0; i < 5; i++) cut(ell(tx - 20 * tk + i * 11 * tk, ty - 2 + (i % 2) * 4, 2.2, 2.2, 0, 6.29, 6), lerpc('#b5606b', '#6e6a68', tongue.g), { rim: 0, shadow: 0, id: 1209 + i, jitter: 0 }); }
   if (inside) louse(inside.x, inside.y, inside.s, inside.rot || 0, inside.w || 0);
-  cut(ell(118, -34, 17, 17, 0, 6.29, 16), RIM, { rim: 3, shadow: 0, id: 1206, jitter: 1 }); cut(ell(122, -34, 8, 8, 0, 6.29, 12), INK, { rim: 0, shadow: 0, id: 1207, jitter: 0 });
-  stroke([[40, -60], [26, 0], [40, 56]], 6, '#a8532a');
+  cut(ell(118, -34, 21, 21, 0, 6.29, 18), '#e9c44a', { rim: 3, shadow: 0, id: 1206, jitter: 1 });
+  if (blink) stroke([[102, -34], [118, -28], [134, -34]], 6, INK);
+  else { cut(ell(119, -34, 14, 14, 0, 6.29, 16), RIM, { rim: 0, shadow: 0, id: 1214, jitter: 0 }); cut(ell(123, -34, 9, 9, 0, 6.29, 12), INK, { rim: 0, shadow: 0, id: 1207, jitter: 0 }); cut(ell(127, -39, 3, 3, 0, 6.29, 6), RIM, { rim: 0, shadow: 0, id: 1215, jitter: 0 }); }
+  cut(ell(172, -30, 3.5, 3.5, 0, 6.29, 6), '#8a3d1c', { rim: 0, shadow: 0, id: 1216, jitter: 0 });
   X.restore();
 }
 function typedCard(text, x, y, w, rot, id, col = CREAM, size = 40, fg = INK) {
   X.save(); X.translate(x, y); X.rotate(rot); cut(tornRect(-w / 2, -34, w / 2, 34, id, 4), col, { rim: 6, dots: col === CREAM ? 0.1 : 0.25, id }); typed(text, 0, size * 0.34, size, fg); X.restore();
 }
+function handUp(tx, ty, k = 0.8) { X.save(); X.translate(tx, ty); X.rotate(-Math.PI / 2); X.scale(k, k); X.shadowColor = 'rgba(20,12,5,0.4)'; X.shadowBlur = 10; X.shadowOffsetX = 5; X.shadowOffsetY = -7; X.drawImage(A.manicule, -654, -71); X.restore(); }
 function arrow(x0, y0, x1, y1, id) { const a = Math.atan2(y1 - y0, x1 - x0); stroke([[x0, y0], [x1 - Math.cos(a) * 22, y1 - Math.sin(a) * 22]], 9, RIM); stroke([[x0, y0], [x1 - Math.cos(a) * 22, y1 - Math.sin(a) * 22]], 5, RED);
   cut([[x1, y1], [x1 - Math.cos(a - 0.45) * 36, y1 - Math.sin(a - 0.45) * 36], [x1 - Math.cos(a + 0.45) * 36, y1 - Math.sin(a + 0.45) * 36]], RED, { rim: 4, shadow: 0, id, jitter: 1 }); }
 function stamp(text, x, y, rot, k, id, col = RED) {
@@ -359,47 +382,71 @@ function stamp(text, x, y, rot, k, id, col = RED) {
 }
 
 // ---- scene 1: your mouth
+function tooth(x, y, w, h, d, id) { cut([[x - w / 2, y], [x - w / 2 + 2, y + d * h * 0.78], [x - w * 0.3, y + d * h], [x + w * 0.3, y + d * h], [x + w / 2 - 2, y + d * h * 0.78], [x + w / 2, y]], RIM, { rim: 0, shadow: 0, id, jitter: 1 }); stroke([[x - w * 0.15, y + d * h * 0.25], [x - w * 0.15, y + d * h * 0.8]], 2, 'rgba(150,130,100,0.45)'); }
 function sceneMouth(t) {
   const cx = 540, cy = 1150, w1 = C.wither_a, li = C.louse_in, u = eIO(seg(t, li[0], li[1])), wk = eIO(seg(t, w1[0], w1[1]));
   cut(ell(cx, cy, 380, 250, 0, 6.29, 48), LIP, { rim: 8, dots: 0.3, id: 1300 });
   stroke(ell(cx, cy - 20, 330, 190, Math.PI * 1.1, Math.PI * 1.9, 20), 6, '#8c242c');
+  for (let i = 0; i < 14; i++) stroke([[cx - 330 + i * 48, cy - 215 + Math.abs(i - 6.5) * 6], [cx - 322 + i * 48, cy - 232 + Math.abs(i - 6.5) * 6]], 2.5, 'rgba(110,25,32,0.5)');
+  stroke(ell(cx - 60, cy - 214, 130, 14, Math.PI * 1.05, Math.PI * 1.95, 10), 6, 'rgba(255,200,200,0.45)');
   cut(ell(cx, cy + 10, 300, 168, 0, 6.29, 48), CAV, { rim: 6, shadow: 0, id: 1301 });
-  const tk = lerp(1, 0.28, wk), tg = wk;
-  cut(ell(cx, cy + 112 - 20 * wk, 200 * tk + 20, 72 * tk + 10, 0, 6.29, 28), lerpc(PINK, GREYT, tg), { rim: 4, dots: 0.2, shadow: 0, id: 1302, jitter: 1 });
-  stroke([[cx - 120 * tk, cy + 112 - 20 * wk], [cx + 120 * tk, cy + 112 - 20 * wk]], 5, lerpc('#b5606b', '#6e6a68', tg));
-  for (let i = 0; i < 8; i++) { cut([[cx - 270 + i * 70, cy - 150 + Math.abs(i - 3.5) * 9], [cx - 214 + i * 70, cy - 150 + Math.abs(i - 3.5) * 9], [cx - 214 + i * 70, cy - 82 + Math.abs(i - 3.5) * 14], [cx - 270 + i * 70, cy - 82 + Math.abs(i - 3.5) * 14]], RIM, { rim: 0, shadow: 0, id: 1310 + i, jitter: 1 }); }
-  for (let i = 0; i < 6; i++) { cut([[cx - 220 + i * 76, cy + 175 - Math.abs(i - 2.5) * 12], [cx - 166 + i * 76, cy + 175 - Math.abs(i - 2.5) * 12], [cx - 166 + i * 76, cy + 112 - Math.abs(i - 2.5) * 10], [cx - 220 + i * 76, cy + 112 - Math.abs(i - 2.5) * 10]], RIM, { rim: 0, shadow: 0, id: 1330 + i, jitter: 1 }); }
+  cut(ell(cx, cy - 36, 120, 62, 0, 6.29, 24), '#1d050a', { rim: 0, shadow: 0, id: 1303, jitter: 0 });
+  cut([[cx - 14, cy - 90], [cx + 14, cy - 90], [cx + 12, cy - 30], [cx, cy - 18], [cx - 12, cy - 30]], '#c2606b', { rim: 3, shadow: 0, id: 1304, jitter: 1 });
+  const tk = lerp(1, 0.28, wk), tg = wk, ty = cy + 112 - 20 * wk;
+  cut(ell(cx, ty, 200 * tk + 20, 72 * tk + 10, 0, 6.29, 28), lerpc(PINK, GREYT, tg), { rim: 4, dots: 0.2, shadow: 0, id: 1302, jitter: 1 });
+  stroke([[cx - 120 * tk, ty], [cx + 120 * tk, ty]], 5, lerpc('#b5606b', '#6e6a68', tg));
+  if (tk > 0.5) for (let i = 0; i < 16; i++) cut(ell(cx - 130 * tk + (i % 8) * 36 * tk, ty - 18 * tk + Math.floor(i / 8) * 34 * tk + (i % 3) * 3, 3.5, 3.5, 0, 6.29, 6), lerpc('#c0707a', '#77726f', tg), { rim: 0, shadow: 0, id: 1350 + i, jitter: 0 });
+  for (const [a0, d] of [[Math.PI, 1], [0, -1]]) {
+    const n = 14, outer = [], inner = [];
+    for (let i = 0; i <= n; i++) { const a = a0 + i / n * Math.PI; outer.push([cx + 298 * Math.cos(a), cy + 10 + 166 * Math.sin(a)]); }
+    for (let i = n; i >= 0; i--) { const a = a0 + i / n * Math.PI; inner.push([cx + 262 * Math.cos(a), cy + 10 + 134 * Math.sin(a)]); }
+    cut([...outer, ...inner], '#d77a86', { rim: 0, dots: 0.15, shadow: 0, id: 1360 + d, jitter: 1 });
+    for (let i = 1; i < 12; i++) { const a = a0 + (i / 12) * Math.PI, bx = cx + 262 * Math.cos(a), by = cy + 10 + 134 * Math.sin(a), tw = 46 - Math.abs(i - 6) * 3.5, th = (d > 0 ? 66 : 54) - Math.abs(i - 6) * 5; tooth(bx, by, tw, th, d, 1400 + i + (d > 0 ? 0 : 20)); }
+  }
+  const sw = Math.sin(t * 2.2) * 5; for (const sx of [-90, 50]) { stroke([[cx + sx, cy - 85], [cx + sx + 4 + sw, cy + 10], [cx + sx, cy + 68]], 3, 'rgba(255,255,255,0.55)'); cut(ell(cx + sx, cy + 68, 5, 7, 0, 6.29, 8), 'rgba(255,255,255,0.7)', { rim: 0, shadow: 0, id: 1380 + sx, jitter: 0 }); }
   if (t >= li[0]) {
     const path = [[1020, 930], [880, 1010], [760, 1090], [640, cy + 100], [560, cy + 118]], k = u * (path.length - 1), i0 = Math.min(path.length - 2, Math.floor(k)), f = k - i0;
     let x = lerp(path[i0][0], path[i0 + 1][0], f), y = lerp(path[i0][1], path[i0 + 1][1], f);
     const rot = Math.atan2(path[i0 + 1][1] - path[i0][1], path[i0 + 1][0] - path[i0][0]) + Math.PI;
     if (t >= w1[0]) { x = lerp(x, cx - 10, wk); y = lerp(y, cy + 100, wk); }
-    louse(x, y, lerp(0.95, 1.1, wk), t >= w1[0] ? lerp(rot, Math.PI, wk) : rot, Math.floor(t * 12));
+    louse(x, y, lerp(1.1, 1.25, wk), t >= w1[0] ? lerp(rot, Math.PI, wk) : rot, Math.floor(t * 12));
   }
   for (let i = 0; i < 3; i++) if (t >= C.wither_a[1] + 0.1) { const x = [300, 540, 780][i], y = 920 + (i % 2) * 40; if (t >= C.wither_a[1] + 0.1 + i * 0.15) qm(x, y, 110 - i * 14, 1340 + i, i === 1 ? RED : YEL); }
 }
 // ---- scene 2: the ocean
+function weed(x, base, h, id, t, col = '#4f8b4a') { for (let b = 0; b < 3; b++) { const bx = x + (b - 1) * 26, sw = Math.sin(t * 1.4 + id + b) * 18, hh = h * (0.7 + 0.15 * b), pts = []; for (let i = 0; i <= 6; i++) { const u = i / 6; pts.push([bx + Math.sin(u * 3 + b) * 12 + sw * u * u - 9 * (1 - u * 0.6), base - hh * u]); } for (let i = 6; i >= 0; i--) { const u = i / 6; pts.push([bx + Math.sin(u * 3 + b) * 12 + sw * u * u + 9 * (1 - u * 0.6), base - hh * u]); } cut(pts, b % 2 ? col : '#5e9c52', { rim: 4, dots: 0.3, id: id * 10 + b, jitter: 1 }); } }
+function coral(x, base, h, col, id) { const br = [[0, 0, 0], [-1, 0.5, -0.5], [1, 0.62, 0.5], [-1, 0.8, -0.3]]; for (const [d, hy, tilt] of br) { const bx = x + d * 18 * (hy + 0.2), top = base - h * (hy + 0.3); cut([[bx - 14, base], [bx - 9 + tilt * 30, top], [bx + 9 + tilt * 30, top], [bx + 14, base]], col, { rim: 4, dots: 0.35, id: id + Math.round(hy * 10), jitter: 1 }); cut(ell(bx + tilt * 30, top, 13, 13, 0, 6.29, 10), col, { rim: 3, dots: 0.35, shadow: 0, id: id + 50 + Math.round(hy * 10), jitter: 1 }); } }
+function jelly(x, y, r, id, t) { for (let i = 0; i < 5; i++) stroke([[x - r * 0.7 + i * r * 0.35, y], [x - r * 0.7 + i * r * 0.35 + Math.sin(t * 2 + i) * 10, y + r * 0.8], [x - r * 0.7 + i * r * 0.35 + Math.sin(t * 2 + i + 1) * 14, y + r * 1.5]], 4, 'rgba(240,200,235,0.75)'); cut([...ell(x, y, r, r * 0.8, Math.PI, Math.PI * 2, 14)], 'rgba(235,170,225,0.85)', { rim: 4, dots: 0.25, light: true, id, jitter: 1 }); }
 function sceneOcean(t) {
+  X.save(); X.globalAlpha = 0.13; for (const [bx, w] of [[150, 90], [380, 70], [640, 100], [860, 60]]) cut([[bx, 650], [bx + w, 650], [bx + w * 2.6 - 120, 1500], [bx - 150, 1500]], RIM, { rim: 0, shadow: 0, id: 1390 + bx, jitter: 0 }); X.restore();
   waves(760, SEA2, 1400, 22); waves(900, SEA3, 1410, 18);
-  for (let i = 0; i < 5; i++) { const x = ((1300 - (t * 55 + i * 270) % 1500)), y = 1020 + i * 70; fish(x, y, 0.32, { flip: -1 }); }
+  for (let i = 0; i < 18; i++) { const px = (hash(1450, i) * 1000 + t * 14 * (0.4 + hash(1451, i))) % 1000 + 40, py = 800 + hash(1452, i) * 650; cut(ell(px, py, 3, 3, 0, 6.29, 6), 'rgba(235,245,230,0.7)', { rim: 0, shadow: 0, id: 1460 + i, jitter: 1 }); }
+  jelly(870, 880 + Math.sin(t * 1.1) * 30, 52, 1470, t);
+  for (let i = 0; i < 6; i++) { const x = ((1300 - (t * 55 + i * 230) % 1500)), y = 1000 + i * 62 + Math.sin(t * 2 + i) * 8; fish(x, y, 0.3, { flip: -1, tail: Math.sin(t * 7 + i) * 10 }); }
   bubbles(t, 12, 1420);
-  const u = seg(t, C.pass[0], C.pass[1]), fx = lerp(-300, 1330, u), fy = 1260 + Math.sin(t * 3) * 14;
-  fish(fx, fy, 1.05, { m: t >= 8.6 ? 0.5 : 0.2, tail: Math.sin(t * 6) * 16 });
-  waves(1480, SEA, 1430, 20);
+  const u = seg(t, C.pass[0], C.pass[1]), fx = lerp(-300, 1330, u), fy = 1250 + Math.sin(t * 3) * 14;
+  fish(fx, fy, 1.05, { m: t >= 8.6 ? 0.5 : 0.2, tail: Math.sin(t * 6) * 16, blink: (Math.floor(t * 12) % 29) === 0 });
+  waves(1470, SEA, 1430, 20);
+  waves(1530, '#d9c28f', 1480, 14);
+  for (let i = 0; i < 9; i++) cut(ell(90 + i * 110 + rr(1490, i, -20, 20), 1575 + rr(1491, i, -10, 10), 12 + (i % 3) * 5, 8, 0, 6.29, 10), i % 2 ? '#c9b07a' : '#efe0b4', { rim: 3, dots: 0.3, shadow: 0, id: 1495 + i, jitter: 1 });
+  weed(130, 1560, 260, 150, t); weed(960, 1560, 300, 151, t); weed(520, 1570, 180, 152, t); coral(300, 1570, 130, '#d9566a', 1530); coral(740, 1570, 110, '#e88a4a', 1540);
   if (t >= 7.2 && fx < 1000 && fx > -50) { typedCard('TONGUE-EATING LOUSE', clamp(fx, 300, 780), fy - 280, 560, -0.04, 1440, CREAM, 36); arrow(clamp(fx, 300, 780), fy - 240, fx + 160, fy - 20, 1441); }
   if (t >= 8.6 && fx < 1000 && fx > -50) { typedCard('HOST FISH', clamp(fx - 80, 260, 700), fy + 200, 260, 0.05, 1442, YEL, 40); }
 }
 // ---- scene 3: anatomy
+function disc(n, x, y, id) { cut(ell(x, y, 26, 26, 0, 6.29, 16), RED, { rim: 4, shadow: 1, id, jitter: 1 }); typed(String(n), x, y + 12, 34, RIM, 'center', 'Inter', '900'); }
 function sceneAnat(t) {
   const fx = 520, fy = 1130, S = 1.55, W = (lx, ly) => [fx + lx * S, fy + ly * S], g0 = C.gill_path[0], g1 = C.gill_path[1], wk = eIO(seg(t, C.wither_b[0], C.wither_b[1]));
   for (let i = 0; i < 12; i++) stroke([[60, 700 + i * 80], [1020, 700 + i * 80]], 2, 'rgba(60,90,160,0.22)');
+  stroke([[100, 690], [100, 1590]], 3, 'rgba(200,70,70,0.4)');
+  typed('FIG. 1  HOST FISH, CUTAWAY', 120, 735, 26, '#7a6a52', 'left');
   const path = [[-70, 190], [-10, 90], [10, 40], [60, 20], [120, 28]], u = eIO(seg(t, g0, g1)), k = u * (path.length - 1), i0 = Math.min(path.length - 2, Math.floor(k)), f = k - i0;
   const lx = lerp(path[i0][0], path[i0 + 1][0], f), ly = lerp(path[i0][1], path[i0 + 1][1], f), lrot = Math.atan2(path[i0 + 1][1] - path[i0][1], path[i0 + 1][0] - path[i0][0]);
   const attached = t >= g1;
-  fish(fx, fy, S, { cutaway: true, m: 0.3, tongue: { k: lerp(1, 0.3, wk), g: wk }, inside: t >= g0 - 0.3 ? { x: lx, y: attached ? lerp(26, 22, wk) : ly, s: attached ? lerp(0.3, 0.37, wk) : 0.3, rot: attached ? 0 : lrot, w: Math.floor(t * 12) } : null, tail: Math.sin(t * 5) * 8 });
-  if (t >= g0) { const gp = W(10, 40); typedCard('ENTERS THROUGH THE GILLS', 360, 790, 560, -0.03, 1500); arrow(360, 830, gp[0], gp[1] - 40, 1501); }
-  if (t >= g1) { const tp = W(130, 30); typedCard('ATTACHES TO THE TONGUE', 700, 1470, 560, 0.03, 1502); arrow(700, 1430, tp[0], tp[1] + 30, 1503); }
-  if (t >= C.wither_b[0]) typedCard('TONGUE WITHERS', 770, 905, 440, 0.04, 1504, YEL, 38);
+  fish(fx, fy, S, { cutaway: true, m: 0.3, tongue: { k: lerp(1, 0.3, wk), g: wk }, inside: t >= g0 - 0.3 ? { x: lx, y: attached ? lerp(26, 22, wk) : ly, s: attached ? lerp(0.4, 0.46, wk) : 0.4, rot: attached ? 0 : lrot, w: Math.floor(t * 12) } : null, tail: Math.sin(t * 5) * 8, blink: (Math.floor(t * 12) % 31) === 0 });
+  if (t >= g0) { const gp = W(10, 40); disc(1, 110, 790, 1510); typedCard('ENTERS THROUGH THE GILLS', 390, 790, 560, -0.03, 1500); arrow(390, 830, gp[0], gp[1] - 40, 1501); }
+  if (t >= g1) { const tp = W(130, 30); disc(2, 400, 1470, 1511); typedCard('ATTACHES TO THE TONGUE', 720, 1470, 560, 0.03, 1502); arrow(720, 1430, tp[0], tp[1] + 30, 1503); }
+  if (t >= C.wither_b[0]) { disc(3, 560, 905, 1512); typedCard('TONGUE WITHERS', 800, 905, 440, 0.04, 1504, YEL, 38); }
 }
 // ---- scene 4: the replacement
 function sceneReplace(t) {
@@ -411,22 +458,39 @@ function sceneReplace(t) {
   if (t >= C.question) { qm(260, 1120, 240, 1606); qm(850, 1000, 160, 1607, YEL); }
 }
 // ---- scene 5: still alive
+function magnifier(cx, cy, r, k, t, id) {
+  if (k <= 0) return; X.save(); X.translate(cx, cy); X.scale(k, k); X.translate(-cx, -cy);
+  cut([[cx + r * 0.72, cy + r * 0.72], [cx + r * 1.1, cy + r * 1.05], [cx + r * 1.7, cy + r * 1.65], [cx + r * 1.5, cy + r * 1.85], [cx + r * 0.95, cy + r * 1.3], [cx + r * 0.62, cy + r * 0.92]], '#6b3a22', { rim: 5, dots: 0.3, id, jitter: 1 });
+  cut(ell(cx, cy, r + 14, r + 14, 0, 6.29, 36), '#b08a3e', { rim: 4, dots: 0.2, id: id + 1, jitter: 1 });
+  X.save(); X.beginPath(); X.arc(cx, cy, r, 0, 7); X.clip(); X.fillStyle = CAV; X.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+  X.fillStyle = '#1d050a'; X.beginPath(); X.ellipse(cx - 40, cy - r * 0.5, r * 0.7, r * 0.35, 0, 0, 7); X.fill();
+  cut(ell(cx, cy + r * 0.55, r * 0.85, r * 0.3, 0, 6.29, 20), GREYT, { rim: 0, shadow: 0, id: id + 2, jitter: 0 });
+  louse(cx + 10, cy + r * 0.25, 0.95, Math.PI + Math.sin(t * 3) * 0.05, Math.floor(t * 12)); X.restore();
+  stroke(ell(cx, cy, r, r, 0, 6.29, 36), 6, '#6b3a22'); stroke(ell(cx - 8, cy - 8, r - 18, r - 18, 3.7, 4.6, 10), 7, 'rgba(255,255,255,0.55)'); X.restore();
+}
 function sceneAlive(t) {
   waves(770, SEA2, 1700, 22); waves(920, SEA3, 1710, 18); bubbles(t, 16, 1720);
-  const fx = 540 + Math.sin(t * 1.4) * 80, fy = 1190 + Math.sin(t * 2.6) * 20, op = t < 25 ? 0.45 + 0.4 * Math.abs(Math.sin(t * 3)) : 0.5;
-  fish(fx, fy, 1.15, { m: op, inside: { x: 146, y: 12 + 30 * op - 2, s: 0.2, rot: 0, w: Math.floor(t * 12) }, tongue: { k: 0, g: 1 }, tail: Math.sin(t * 6) * 14 });
-  waves(1500, SEA, 1730, 20);
+  X.save(); X.globalAlpha = 0.12; for (const bx of [200, 520, 840]) cut([[bx, 650], [bx + 80, 650], [bx + 240, 1500], [bx - 110, 1500]], RIM, { rim: 0, shadow: 0, id: 1790 + bx, jitter: 0 }); X.restore();
+  const fx = 520 + Math.sin(t * 1.4) * 60, fy = 1160 + Math.sin(t * 2.6) * 20, op = t < 25 ? 0.45 + 0.4 * Math.abs(Math.sin(t * 3)) : 0.5;
+  fish(fx, fy, 1.15, { m: op, inside: { x: 146, y: 12 + 30 * op - 2, s: 0.26, rot: 0, w: Math.floor(t * 12) }, tongue: { k: 0, g: 1 }, tail: Math.sin(t * 6) * 14, blink: (Math.floor(t * 12) % 27) === 0 });
+  for (let i = 0; i < 4; i++) fish(((t * 40 + i * 300) % 1400) - 150, 1000 + i * 90, 0.26, { tail: Math.sin(t * 7 + i) * 10 });
+  waves(1500, SEA, 1730, 20); waves(1550, '#d9c28f', 1735, 12); weed(100, 1580, 200, 160, t); weed(990, 1580, 240, 161, t);
   typedCard('INSIDE ITS MOUTH', 330, 800, 520, -0.04, 1740, CREAM, 38); arrow(380, 840, fx + 150, fy - 30, 1741);
-  stamp('STILL ALIVE', 650, 935, -0.1, seg(t, C.stamp1, C.stamp1 + 0.09), 1750);
-  stamp('NATURE', 600, 1450, 0.07, seg(t, C.stamp2, C.stamp2 + 0.09), 1751, INK);
+  magnifier(790, 1380, 125, eBack(seg(t, 21.2, 21.5)), t, 1760);
+  stamp('STILL ALIVE', 590, 900, -0.1, seg(t, C.stamp1, C.stamp1 + 0.09), 1750);
+  stamp('NATURE', 300, 1430, 0.07, seg(t, C.stamp2, C.stamp2 + 0.09), 1751, INK);
 }
 // ---- scene 6: specimen card
 function sceneCard(t) {
   cut(tornRect(110, 700, 970, 1280, 1800, 6), '#ece0c3', { rim: 8, dots: 0.08, id: 1800 }); tape(150, 715, 120, -0.5, 1801); tape(930, 715, 120, 0.5, 1802);
-  louse(540, 960, 1.55, Math.sin(t * 0.9) * 0.08, Math.floor(t * 12));
+  X.save(); X.translate(250, 790); X.rotate(-0.1); X.strokeStyle = RED; X.lineWidth = 4; X.strokeRect(-92, -26, 184, 52); typed('SPECIMEN', 0, 12, 32, RED, 'center', 'Inter', '900'); X.restore();
+  X.save(); X.translate(840, 790); X.rotate(0.06); typed('No. 07', 0, 10, 30, '#7a6a52', 'center'); X.restore();
+  cut([[330, 1118], [750, 1118], [750, 1146], [330, 1146]], '#e8d69a', { rim: 3, shadow: 0, id: 1801, jitter: 0 });
+  for (let i = 0; i <= 21; i++) stroke([[330 + i * 20, 1146], [330 + i * 20, i % 5 === 0 ? 1128 : 1136]], 2, '#6b5a2a');
+  louse(540, 955, 1.55, Math.sin(t * 0.9) * 0.08, Math.floor(t * 12));
   for (const [px, py] of [[400, 880], [680, 880], [400, 1040], [680, 1040]]) { stroke([[px, py], [px + 16, py - 26]], 5, '#4a4a52'); cut(ell(px + 16, py - 26, 8, 8, 0, 6.29, 8), RED, { rim: 2, shadow: 0, id: 1810 + px, jitter: 0 }); }
-  typed('Cymothoa exigua', 540, 1190, 74, INK, 'center', '"Liberation Serif"', 'italic bold');
-  typed('the tongue-eating louse', 540, 1242, 36, '#5a4a38', 'center');
+  typed('Cymothoa exigua', 540, 1196, 70, INK, 'center', '"Liberation Serif"', 'italic bold');
+  typed('the tongue-eating louse · an isopod crustacean', 540, 1250, 30, '#5a4a38', 'center');
   if (t >= C.source) { typedCard('SOURCE: NATURAL HISTORY MUSEUM, LONDON', 540, 1400, 900, -0.02, 1820, YEL, 34); }
   typedCard('THE PARASITE THAT REPLACES YOUR TONGUE', 540, 1520, 940, 0.01, 1830, RED, 36, RIM);
 }
@@ -441,12 +505,12 @@ function frame(t) {
   X.save(); X.globalAlpha = 0.55; X.fillStyle = CREAM; path(tornRect(-30, 170, 1110, 600, 11, 10)); X.fill(); X.restore();
   let sh = 0; for (const e of [C.stamp1, C.stamp2, C.wither_a[0], C.wither_b[0]]) if (tq >= e && tq < e + 0.3) sh = 9;
   X.setTransform(1, 0, 0, 1, rr(91, T.f, -1, 1) * sh, rr(92, T.f, -1, 1) * sh);
-  const sc = C.wipe.filter(w => tq >= w + 0.3).length, scenes = [sceneMouth, sceneOcean, sceneAnat, sceneReplace, sceneAlive, sceneCard];
+  const sc = C.wipe.filter(w => tq >= w).length, scenes = [sceneMouth, sceneOcean, sceneAnat, sceneReplace, sceneAlive, sceneCard];
   const fills = [REDP, SEA, CREAM, '#f6e7b8', SEA, KRAFT], rots = [-0.012, 0.01, -0.008, 0.012, -0.006, 0.008];
-  X.save(); const drop = sc > 0 ? eOut(seg(tq, C.wipe[sc - 1] + 0.3, C.wipe[sc - 1] + 0.45)) : 1;
-  if (sc > 0 && drop < 1) { X.save(); sheet(fills[sc - 1], 40 + sc - 1, rots[sc - 1]); X.restore(); }
-  const pts = sheet(fills[sc], 40 + sc, rots[sc], drop); path(pts); X.clip(); scenes[sc](tq); X.restore();
-  C.wipe.forEach((w, i) => { const u = seg(tq, w, w + 0.45); if (u > 0 && u < 1) hand(lerp(1500, 760, eOut(Math.min(1, u * 1.6))) - (u > 0.7 ? (u - 0.7) * 1600 : 0), 1100, -1, 830 + i); });
+  const wt = sc > 0 ? C.wipe[sc - 1] : 0, drop = sc > 0 ? eOut(seg(tq, wt, wt + 0.5)) : 1;
+  if (sc > 0 && drop < 1) { X.save(); const p0 = sheet(fills[sc - 1], 40 + sc - 1, rots[sc - 1]); path(p0); X.clip(); scenes[sc - 1](tq); X.restore(); }
+  X.save(); const pts = sheet(fills[sc], 40 + sc, rots[sc], drop); path(pts); X.clip(); scenes[sc](tq); X.restore();
+  C.wipe.forEach((w, i) => { if (tq >= w && tq < w + 0.95) { const u = eOut(seg(tq, w, w + 0.5)), back = eIn(seg(tq, w + 0.5, w + 0.95)); handUp(660 + Math.sin(i * 2.1) * 120 + rr(830 + i, HOLD, -2, 2), SHEET.y1 + (1 - u) * 1000 + back * 520 + 14, 0.8); } });
   X.setTransform(1, 0, 0, 1, 0, 0);
   captions(tq);
   X.globalCompositeOperation = 'multiply'; X.globalAlpha = 0.12; X.drawImage(paperTex, 0, 0, W, H);
