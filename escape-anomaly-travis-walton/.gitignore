@@ -3,3 +3,4 @@ out/frames/
 out/still-*.png
 out/render.log
 public/audio/*.wav
+escape-anomaly-travis-walton/out/*.mp4
