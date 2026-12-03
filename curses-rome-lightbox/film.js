@@ -109,140 +109,194 @@ const poly0 = (c, pts) => { pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.mo
 function cutOn(c, fn, col, a) { c.save(); c.fillStyle = col; c.globalAlpha = a; fn(c); c.restore(); }
 function blob(c, pts) { const n = pts.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; c.beginPath(); const s = m(pts[n - 1], pts[0]); c.moveTo(s[0], s[1]); for (let i = 0; i < n; i++) { const p = pts[i], q = m(p, pts[(i + 1) % n]); c.quadraticCurveTo(p[0], p[1], q[0], q[1]); } c.closePath(); c.fill(); }
 // ---------- drawing helpers for this film (black shapes; the baker colours them) ----------
-function man(c, x, base, s, o = {}) {   // a standing or kneeling figure; its feet at (x, base)
-  c.save(); c.translate(x, base); c.scale(s, s);
-  if (o.kneel) {
-    poly(c, [[-66, -40], [62, -40], [70, 0], [-72, 0]]);
-    poly(c, [[-40, -150], [40, -150], [56, -60], [-56, -60]]);
-    poly(c, [[-40, -262], [40, -262], [50, -150], [-50, -150]]);
-    c.beginPath(); c.arc(0, -300, 30, 0, TAU); c.fill();
+function limb(c, x0, y0, x1, y1, w0, w1) {   // a tapered limb with a rounded end
+  const a = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(a), ny = Math.cos(a);
+  poly(c, [[x0 + nx * w0, y0 + ny * w0], [x1 + nx * w1, y1 + ny * w1], [x1 - nx * w1, y1 - ny * w1], [x0 - nx * w0, y0 - ny * w0]]);
+  c.beginPath(); c.arc(x1, y1, w1, 0, TAU); c.fill();
+}
+function person(c, x, base, s, o = {}) {   // a Roman-British figure: tunic, belt, sandals, arms and hands, optional hooded cloak and beard
+  const f = o.f ?? 1, kn = !!o.kneel; c.save(); c.translate(x, base); c.scale(f * s, s);
+  if (kn) {
+    limb(c, -10, -120, 74, -74, 28, 19); limb(c, 74, -74, 34, -6, 19, 13);      // front leg: thigh forward, shin down
+    limb(c, -14, -112, -92, -30, 28, 18); limb(c, -92, -30, -146, -8, 18, 12);   // back leg: the knee on the ground
+    poly(c, [[26, -12], [78, -12], [84, 0], [22, 0]]);
   } else {
-    c.fillRect(-26, -150, 22, 150); c.fillRect(4, -150, 22, 150);
-    poly(c, [[-46, -312], [46, -312], [54, -150], [-54, -150]]);
-    c.beginPath(); c.arc(0, -342, 30, 0, TAU); c.fill();
+    limb(c, -14, -172, -22, -88, 24, 17); limb(c, -22, -88, -20, -10, 17, 12);
+    limb(c, 18, -172, 24, -88, 24, 17); limb(c, 24, -88, 22, -10, 17, 12);
+    poly(c, [[-42, -12], [2, -12], [-4, 0], [-48, 0]]); poly(c, [[2, -12], [46, -12], [56, 0], [10, 0]]);   // sandals
+    hole(c, c2 => { for (let k = 0; k < 3; k++) { c2.fillRect(-36, -8 - k * 24, 28, 3); c2.fillRect(8, -8 - k * 24, 28, 3); } });   // sandal straps
   }
-  if (o.hood) { c.beginPath(); c.arc(0, -346, 44, Math.PI * 1.02, Math.PI * 1.98); c.lineTo(34, -302); c.lineTo(-34, -302); c.closePath(); c.fill(); }
-  if (o.cloak) poly(c, [[-64, -300], [-10, -300], [-22, -10], [-74, 0]]);
-  if (o.arm) poly(c, o.arm);
+  const ty = kn ? -270 : -340, hip = kn ? -120 : -170;
+  poly(c, [[-54, ty], [54, ty], [66, hip + 30], [-66, hip + 30]]);   // tunic
+  c.fillRect(-58, ty + 118, 116, 16); hole(c, c2 => { c2.fillRect(-9, ty + 121, 18, 10); for (const k of [-34, 0, 34]) c2.fillRect(k, ty + 20, 4, 90); c2.fillRect(-60, hip + 24, 120, 4); });   // belt, buckle, folds, hem line
+  c.fillRect(-14, ty - 18, 28, 22);   // neck
+  c.beginPath(); c.arc(0, ty - 52, 33, 0, TAU); c.fill();   // head
+  poly(c, [[26, ty - 56], [46, ty - 44], [26, ty - 38]]);   // nose
+  c.beginPath(); c.arc(-4, ty - 62, 36, Math.PI * 1.02, Math.PI * 1.95); c.lineTo(10, ty - 64); c.closePath(); c.fill();   // hair
+  if (o.beard) poly(c, [[-22, ty - 40], [30, ty - 40], [24, ty - 14], [0, ty - 8], [-18, ty - 20]]);
+  if (o.hat) { c.beginPath(); c.ellipse(0, ty - 80, 66, 14, 0, 0, TAU); c.fill(); c.beginPath(); c.roundRect(-34, ty - 122, 68, 46, 12); c.fill(); }   // a wide-brimmed hat
+  if (o.cloak) {   // a hooded cloak with folds and a clasp
+    c.beginPath(); c.arc(0, ty - 56, 54, Math.PI * .96, Math.PI * 2.04); c.lineTo(46, ty - 16); c.lineTo(-46, ty - 16); c.closePath(); c.fill();
+    poly(c, [[-64, ty - 8], [64, ty - 8], [118, hip + 60], [-118, hip + 60]]);
+    hole(c, c2 => { for (const k of [-70, -34, 0, 34, 70]) c2.fillRect(k, ty + 30, 4, hip - ty + 20); c2.beginPath(); c2.arc(0, ty + 16, 9, 0, TAU); c2.fill(); });
+  }
+  const sh = ty + 18, arm = o.arm || 'down';
+  if (arm === 'down') { limb(c, 56, sh, 72, sh + 96, 18, 14); limb(c, 72, sh + 96, 76, sh + 176, 14, 10); }
+  if (arm === 'out') { limb(c, 56, sh, 150, sh + 50, 18, 13); limb(c, 150, sh + 50, 232, sh + 28, 13, 10); }
+  if (arm === 'up') { limb(c, 56, sh, 122, sh - 60, 18, 13); limb(c, 122, sh - 60, 150, sh - 150, 13, 10); }
+  if (arm === 'hold') { limb(c, 56, sh, 110, sh + 70, 18, 13); limb(c, 110, sh + 70, 168, sh + 20, 13, 10); }
+  if (arm === 'hug') { limb(c, 56, sh, 70, sh + 84, 18, 14); limb(c, 70, sh + 84, -4, sh + 100, 14, 10); }
+  if (o.arm2 !== false) { limb(c, -56, sh, -76, sh + 96, 18, 14); limb(c, -76, sh + 96, -80, sh + 176, 14, 10); }
   c.restore();
 }
-function tablet(c, x, y, w, h, rot, n, seed) {   // a lead curse tablet: solid, with inscribed lines cut through it
+function sulis(c, x, y, s, part) {   // the goddess Sulis Minerva: seated, helmeted, with a gorgon shield, a spear and an owl
+  c.save(); c.translate(x, y); c.scale(s, s);
+  const TH = part !== 'body', BD = part !== 'throne';
+  if (TH) { archPath(c, 0, -330, 400, 600); c.fill(); c.fillRect(-230, 120, 60, 150); c.fillRect(170, 120, 60, 150); c.fillRect(-190, 270, 380, 40); }   // the throne: an arched back, arms and a seat
+  if (BD) {
+  poly(c, [[-80, -90], [80, -90], [190, 260], [-190, 260]]);   // the robe
+  hole(c, c2 => { for (const k of [-110, -60, -10, 40, 90, 140]) c2.fillRect(k, 10, 5, 240); });
+  c.beginPath(); c.arc(0, -150, 54, 0, TAU); c.fill();   // head
+  c.beginPath(); c.arc(0, -160, 66, Math.PI, 0); c.lineTo(58, -150); c.lineTo(-58, -150); c.closePath(); c.fill();   // helmet
+  poly(c, [[-14, -224], [14, -224], [70, -300], [30, -330], [-30, -330], [-70, -300]]); // crest
+  poly(c, [[-62, -140], [-54, -80], [-30, -96]]); poly(c, [[62, -140], [54, -80], [30, -96]]);   // cheek guards
+  c.beginPath(); c.arc(-190, 60, 110, 0, TAU); c.fill(); hole(c, c2 => { c2.beginPath(); c2.arc(-190, 60, 92, 0, TAU); c2.lineWidth = 8; c2.stroke(); c2.beginPath(); c2.arc(-190, 60, 24, 0, TAU); c2.fill(); for (let k = 0; k < 8; k++) { const a = k * TAU / 8; c2.beginPath(); c2.arc(-190 + Math.cos(a) * 62, 60 + Math.sin(a) * 62, 6, 0, TAU); c2.fill(); } });   // the shield: a rim, a boss and a ring of studs
+  c.fillRect(214, -300, 12, 580); poly(c, [[214, -300], [220, -360], [226, -300]]);   // the spear
+  c.beginPath(); c.ellipse(110, -116, 28, 40, .1, 0, TAU); c.fill(); poly(c, [[90, -150], [96, -176], [106, -150]]); poly(c, [[118, -150], [126, -176], [132, -150]]); hole(c, c2 => { c2.beginPath(); c2.arc(102, -124, 7, 0, TAU); c2.fill(); c2.beginPath(); c2.arc(122, -124, 7, 0, TAU); c2.fill(); });   // the owl
+  }
+  c.restore();
+}
+function tablet(c, x, y, w, h, rot, n, seed) {   // a lead curse tablet: solid, with inscribed lines and nail holes cut through it
   const R = mulberry(seed);
   c.save(); c.translate(x, y); c.rotate(rot);
   c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, 12); c.fill();
-  hole(c, c2 => { for (let i = 0; i < n; i++) { const ly = -h / 2 + 34 + i * (h - 68) / n; c2.fillRect(-w / 2 + 26, ly, (w - 52) * (.45 + R() * .5), 6); } });
+  hole(c, c2 => { for (let i = 0; i < n; i++) { const ly = -h / 2 + 34 + i * (h - 68) / n; let lx = -w / 2 + 26; while (lx < w / 2 - 40) { const wl = 14 + R() * 46; c2.fillRect(lx, ly, wl, 6); lx += wl + 10; if (R() < .12) break; } }
+    for (const [px, py] of [[-w / 2 + 14, -h / 2 + 14], [w / 2 - 14, -h / 2 + 14], [-w / 2 + 14, h / 2 - 14], [w / 2 - 14, h / 2 - 14]]) { c2.beginPath(); c2.arc(px, py, 4, 0, TAU); c2.fill(); } });
   c.restore();
+}
+function column(c, x, top, h, w) {   // a fluted column with a capital and a base
+  c.fillRect(x - w / 2, top, w, h); c.fillRect(x - w * .7, top - 18, w * 1.4, 22); c.fillRect(x - w * .7, top + h - 8, w * 1.4, 20);
+  hole(c, c2 => { for (let k = -2; k <= 2; k++) c2.fillRect(x + k * w / 6 - 1.5, top + 20, 3, h - 40); });
 }
 function glowRectRaw(c, x, y, w, h, col, a) { c.save(); c.fillStyle = rgba(col, a); c.fillRect(x, y, w, h); c.restore(); }
 function glowDisc(c, x, y, r, col, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(col, a)); g.addColorStop(1, rgba(col, 0)); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+function torch(c, x, y, t, k = 1) { c.save(); c.fillStyle = '#2a1a10'; c.fillRect(x - 5 * k, y, 10 * k, 90 * k); c.restore(); const fl = 1 + .12 * Math.sin(t * 11 + x); glowDisc(c, x, y - 10 * k, 120 * k * fl, '#ffb060', .55); c.save(); c.fillStyle = rgba('#ffe2a0', .95); c.beginPath(); c.ellipse(x, y - 8 * k, 10 * k, 22 * k * fl, 0, 0, TAU); c.fill(); c.restore(); }
 
 // ---------- scenes ----------
-// 1 · the hook (0–7 s): a hooded cloak hangs on a peg; a hand reaches for it; a lead tablet glows on the floor
+// 1 · the hook (0–7 s): a room in Roman Britain; a hooded cloak hangs on a peg; a hand reaches for it; a lead tablet glows on the floor
 addScene(0, 7, () => {
   const bg = Ly(SK('#1b1426', '#06040a'), '#000', 0, { raw: true, noShadow: true });
-  const cloak = Ly(c => { c.beginPath(); c.arc(540, 520, 118, Math.PI, 0); c.lineTo(690, 1240); c.lineTo(390, 1240); c.closePath(); c.fill(); c.fillRect(530, 380, 20, 56); hole(c, c2 => { for (let k = 0; k < 5; k++) c2.fillRect(430 + k * 60, 640 + (k % 2) * 40, 6, 420); }); }, '#0b0810', .45);
-  const hand = Ly(c => { poly(c, [[1080, 960], [900, 972], [820, 1010], [760, 1020], [748, 1046], [800, 1060], [880, 1040], [1080, 1070]]); for (let k = 0; k < 3; k++) c.fillRect(760 - k * 4, 1010 + k * 16, 90, 14); }, '#06040a', .9);
-  const tab = Ly(c => { glowDisc(c, 540, 1440, 300, '#ffb060', .5); glowRectRaw(c, 470, 1420, 140, 92, '#ffc27a', .95); }, '#000', .05, { raw: true, noShadow: true });
-  return { layers: [bg, tab, cloak, hand], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.08, ss(seg(t, 0, 7))) }),
+  const moon = Ly(c => { glowDisc(c, 820, 560, 420, '#8fb0d8', .28); }, '#000', .05, { raw: true, noShadow: true });
+  const wall = Ly(c => { c.fillRect(-100, -100, W + 200, H + 200); hole(c, c2 => { archPath(c2, 820, 420, 200, 330); c2.fill(); }); c.fillRect(710, 600, 220, 10);
+    c.fillRect(80, 760, 320, 14); for (const [jx, jy, jr] of [[140, 740, 26], [220, 736, 32], [310, 742, 24]]) { c.beginPath(); c.ellipse(jx, jy, jr, jr * 1.3, 0, 0, TAU); c.fill(); c.fillRect(jx - jr * .5, jy - jr * 1.8, jr, jr * .7); }
+    hole(c, c2 => { for (let r = 0; r < 14; r++) for (let k = 0; k < 8; k++) c2.fillRect(k * 160 + (r % 2) * 80, r * 130, 150, 3); }); c.fillRect(-100, 1500, W + 200, 500); }, '#120d1c', .12);
+  const cloak = Ly(c => { person(c, 540, 1300, 1.35, { cloak: true, arm2: false, arm: 'down' }); c.fillRect(528, 360, 24, 60); hole(c, c2 => { c2.fillRect(534, 372, 12, 30); }); }, '#0b0810', .45);
+  const hand = Ly(c => { poly(c, [[1080, 960], [920, 972], [840, 1006], [776, 1016], [760, 1040], [812, 1058], [890, 1040], [1080, 1072]]); for (let k = 0; k < 4; k++) limb(c, 780 - k * 6, 1004 + k * 14, 700 - k * 14, 1020 + k * 24, 9, 6); limb(c, 800, 1060, 730, 1100, 10, 7); }, '#06040a', .9);
+  const tab = Ly(c => { glowDisc(c, 540, 1440, 300, '#ffb060', .5); glowRectRaw(c, 470, 1420, 140, 92, '#ffc27a', .95); for (let k = 0; k < 5; k++) { c.fillStyle = rgba('#fff0c0', .9); c.beginPath(); c.arc(300 + k * 40, 1520 + (k % 2) * 14, 11, 0, TAU); c.fill(); } }, '#000', .05, { raw: true, noShadow: true });
+  return { layers: [bg, moon, wall, tab, cloak, hand], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.08, ss(seg(t, 0, 7))) }),
     over: (c, t) => strip(c, t, .4, 1.2, 'ROMAN BRITAIN · 2ND–4TH CENTURY', 540, 170, 40, { col: '#ffcf8a', t1: 6.9 }) };
 });
 
-// 2 · the ritual (7–15 s): the sacred spring at night; tablets sink into the lit water and ripple
+// 2 · the ritual (7–15 s): the sacred spring at night; worshippers on the steps; tablets sink into the lit water
 addScene(7, 15, () => {
   const bg = Ly(SK('#0f1a2e', '#050812'), '#000', 0, { raw: true, noShadow: true });
-  const temple = Ly(c => { c.fillRect(300, 760, 480, 40); c.fillRect(280, 800, 520, 24); for (let i = 0; i < 6; i++) c.fillRect(320 + i * 84, 824, 34, 440); poly(c, [[280, 760], [540, 620], [800, 760]]); c.fillRect(260, 1264, 560, 26); }, '#15243a', .15);
+  const temple = Ly(c => { c.fillRect(250, 740, 580, 44); c.fillRect(230, 784, 620, 28); poly(c, [[230, 740], [540, 580], [850, 740]]); for (let i = 0; i < 6; i++) column(c, 300 + i * 96, 812, 440, 40); c.fillRect(210, 1252, 660, 24); c.fillRect(190, 1276, 700, 24);
+    hole(c, c2 => { c2.beginPath(); c2.arc(540, 700, 28, 0, TAU); c2.fill(); }); }, '#15243a', .15);
   const steam = Ly(c => cloudBand(c, 1080, 11, 80), '#2a3f5c', .42, { noShadow: true }); steam.alpha = .55; steam.drift = 30;
+  const crowd = Ly(c => { for (const [px, ps, pf] of [[130, .6, 1], [250, .66, 1], [880, .62, -1], [980, .58, -1]]) person(c, px, 1352, ps, { f: pf, hood: true, cloak: pf > 0, arm: 'hold' }); }, '#0a1626', .6);
   const water = Ly(c => { const g = c.createLinearGradient(0, 1380, 0, 1920); g.addColorStop(0, '#ffd590'); g.addColorStop(1, '#8a4a20'); c.fillStyle = g; c.fillRect(-100, 1380, W + 200, 600); c.fillStyle = '#4a2410'; for (let i = 0; i < 18; i++) c.fillRect(-100 + (i * 83) % (W + 200), 1420 + (i * 37) % 420, 90 + (i % 3) * 30, 4); }, '#000', .8, { raw: true, noShadow: true });
   const rim = Ly(c => { c.fillRect(-100, 1352, W + 200, 46); c.fillRect(-100, 1398, 120, 520); c.fillRect(W - 20, 1398, 140, 520); }, '#050404', .9);
-  return { layers: [bg, temple, steam, water, rim], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.07, ss(seg(t, 7, 15))) }),
-    front: null,
+  return { layers: [bg, temple, steam, crowd, water, rim], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.07, ss(seg(t, 7, 15))) }),
     over: (c, t) => {
       strip(c, t, 7.3, 1.1, 'THE SACRED SPRING · AQUAE SULIS', 540, 300, 40, { col: '#ffcf8a', t1: 14.8 });
+      torch(c, 190, 1180, t, 1); torch(c, 890, 1180, t, 1);
       for (let k = 0; k < 4; k++) { const t0 = 8.4 + k * 1.5, p = seg(t, t0, t0 + 1.3), y = lerp(520, 1400, ss(p)), x = 400 + k * 110;
         if (p > 0 && p < 1) glowRectRaw(c, x - 26, y - 18, 52, 36, '#ffd08a', .95);
         if (p >= 1 && t < t0 + 2.6) { const r = 20 + 60 * seg(t, t0 + 1.3, t0 + 2.6); c.save(); c.strokeStyle = rgba('#ffe2b0', .6 * (1 - seg(t, t0 + 1.3, t0 + 2.6))); c.lineWidth = 3; c.beginPath(); c.ellipse(x, 1400, r * 1.2, r * .35, 0, 0, TAU); c.stroke(); c.restore(); } }
     } };
 });
 
-// 3 · the victim (15–23 s): Docilianus on a forest path with a lamp; his hooded cloak is stolen, and the empty peg shows it
+// 3 · the victim (15–23 s): Docilianus shivers on a night path, his cloak gone; the empty peg on the hut wall; the thief slips away with it
 addScene(15, 23, () => {
   const bg = Ly(SK('#18221f', '#060a08'), '#000', 0, { raw: true, noShadow: true });
-  const trees = Ly(c => { treeSil(c, 160, 1480, 900, 31); treeSil(c, 960, 1480, 820, 37); treeSil(c, 720, 1480, 640, 41); }, '#0c140f', .25);
+  const trees = Ly(c => { treeSil(c, 120, 1480, 900, 31); treeSil(c, 980, 1480, 820, 37); treeSil(c, 760, 1480, 600, 41); }, '#0c140f', .25);
+  const hut = Ly(c => { poly(c, [[560, 760], [1000, 760], [1080, 860], [540, 860]]); c.fillRect(580, 860, 440, 640); hole(c, c2 => { archPath(c2, 720, 1120, 130, 380); c2.fill(); c2.fillRect(900, 960, 70, 80); }); c.fillRect(780, 1000, 14, 90); c.fillRect(764, 996, 46, 12); }, '#0d1712', .45);   // a hut with a door, a window and the empty peg
+  const thief = Ly(c => person(c, 330, 1480, .62, { cloak: true, f: -1, arm: 'out' }), '#101a14', .3);
   const path = Ly(c => ground(c, 1470, 6), '#0a100c', .5);
-  const peg = Ly(c => { c.fillRect(846, 900, 26, 560); c.fillRect(816, 900, 86, 20); c.fillRect(856, 880, 6, 30); }, '#070b08', .62);
-  const man1 = Ly(c => man(c, 500, 1500, 2.2, { hood: true, cloak: true }), '#1c2a22', .8);
-  const lamp = Ly(c => { c.fillRect(0, 0, 0, 0); }, '#000', .8, { raw: true, noShadow: true });
-  return { layers: [bg, trees, path, peg, man1, lamp], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.08, ss(seg(t, 15, 23))) }),
-    front: null,
+  const man1 = Ly(c => person(c, 440, 1500, 1.5, { beard: true, arm: 'hug' }), '#26382e', .8);
+  return { layers: [bg, trees, thief, hut, path, man1], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.08, ss(seg(t, 15, 23))) }),
     over: (c, t) => {
       strip(c, t, 15.4, 1.1, 'DOCILIANUS', 540, 260, 46, { col: '#cfe8c8', t1: 22.8 });
-      const lx = 500 + 28 * 2.2 + 0, ly = 1500 - 240 * 2.2;
-      glowDisc(c, lx, ly, 120, '#ffcf8a', .4 + .05 * Math.sin(t * 9));
-      glowRectRaw(c, lx - 10, ly - 16, 20, 30, '#ffe6b8', .95);
+      const lx = 440 + 170 * 1.5, ly = 1500 - 190 * 1.5;
+      glowDisc(c, lx, ly, 140, '#ffcf8a', .42 + .05 * Math.sin(t * 9)); glowRectRaw(c, lx - 9, ly - 16, 18, 30, '#ffe6b8', .95);
     } };
 });
 
-// 4 · the curse (23–32 s): the goddess Sulis in lamplight; Docilianus kneels and offers the tablet
+// 4 · the curse (23–32 s): the goddess Sulis in lamplight, with a flame on her altar; Docilianus kneels and offers the tablet
 addScene(23, 32, () => {
   const bg = Ly(SK('#1c1224', '#07050c'), '#000', 0, { raw: true, noShadow: true });
-  const goddess = Ly(c => { c.beginPath(); c.arc(540, 620, 92, 0, TAU); c.fill(); for (let i = 0; i < 9; i++) { const a = -Math.PI + i * Math.PI / 8; c.fillRect(540 + Math.cos(a) * 100 - 6, 620 + Math.sin(a) * 100 - 6, 12, 40); }
-    poly(c, [[430, 720], [650, 720], [760, 1200], [320, 1200]]); c.fillRect(260, 1200, 560, 60); c.fillRect(470, 1140, 140, 40); }, '#0a0710', .2, { glow: [{ x: 540, y: 700, r: 520, col: '#ffb060', a: .5 }] });
-  const knee = Ly(c => man(c, 520, 1600, 2.1, { kneel: true, hood: true }), '#2a1d2c', .85, { glow: [{ x: 520, y: 1250, r: 420, col: '#ffb060', a: .35 }] });
-  return { layers: [bg, goddess, knee], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.07, ss(seg(t, 23, 32))) }),
+  const throne = Ly(c => sulis(c, 540, 760, 1.28, 'throne'), '#0a0710', .15, { glow: [{ x: 540, y: 760, r: 620, col: '#ffb060', a: .45 }] });
+  const goddess = Ly(c => sulis(c, 540, 760, 1.28, 'body'), '#34283a', .3, { glow: [{ x: 540, y: 800, r: 420, col: '#ffcf8a', a: .35 }] });
+  const altar = Ly(c => { c.fillRect(300, 1300, 480, 40); c.fillRect(330, 1340, 420, 150); c.fillRect(300, 1490, 480, 30); hole(c, c2 => { for (let k = 0; k < 5; k++) c2.fillRect(360 + k * 70, 1360, 8, 110); }); }, '#0d0a14', .55);
+  const knee = Ly(c => person(c, 380, 1620, 1.45, { kneel: true, beard: true, arm: 'hold', f: 1 }), '#3a2a3c', .85, { glow: [{ x: 540, y: 1300, r: 460, col: '#ffb060', a: .4 }] });
+  return { layers: [bg, throne, goddess, altar, knee], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.07, ss(seg(t, 23, 32))) }),
     over: (c, t) => {
       strip(c, t, 23.4, 1.1, 'THE GODDESS SULIS', 540, 260, 44, { col: '#ffcf8a', t1: 31.8 });
-      const tx = 520, ty = 1260, p = seg(t, 26, 30.5);
+      torch(c, 540, 1290, t, 1.4);
+      const tx = 590, ty = 1280, p = seg(t, 26, 30.5);
       glowRectRaw(c, tx - 40, ty - 24, 80, 56, '#ffd08a', .95 * (.4 + .6 * p));
-      if (p > 0) { c.save(); c.strokeStyle = rgba('#ffd08a', .5 * p); c.lineWidth = 3; c.setLineDash([12, 14]); c.beginPath(); c.moveTo(tx, ty); c.lineTo(540, 700); c.stroke(); c.restore(); }
+      if (p > 0) { c.save(); c.strokeStyle = rgba('#ffd08a', .5 * p); c.lineWidth = 3; c.setLineDash([12, 14]); c.beginPath(); c.moveTo(tx, ty); c.lineTo(540, 640); c.stroke(); c.restore(); }
     } };
 });
 
 // 5 · the other tablets (32–41.5 s): many lead tablets, inscribed; one bears an eye, one a spiral of madness, one a drop of blood
 addScene(32, 41.5, () => {
   const bg = Ly(SK('#0e1622', '#04060a'), '#000', 0, { raw: true, noShadow: true });
-  const glow = Ly(c => { glowDisc(c, 540, 960, 620, '#ffb060', .25); }, '#000', .1, { raw: true, noShadow: true });
-  const row = Ly(c => { tablet(c, 220, 760, 260, 340, -.08, 7, 51); tablet(c, 520, 700, 260, 340, .04, 6, 52); tablet(c, 820, 770, 260, 340, .1, 8, 53); tablet(c, 360, 1160, 260, 340, .05, 5, 54); tablet(c, 720, 1190, 260, 340, -.06, 7, 55); }, '#0c0a10', .5);
-  const eye = Ly(c => { c.beginPath(); c.ellipse(540, 930, 120, 60, 0, 0, TAU); c.fill(); }, '#0c0a10', .85);
-  return { layers: [bg, glow, row, eye], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.07, ss(seg(t, 32, 41.5))) }),
+  const glow = Ly(c => { glowDisc(c, 540, 960, 640, '#ffb060', .28); }, '#000', .1, { raw: true, noShadow: true });
+  const back = Ly(c => { tablet(c, 120, 1030, 210, 290, .12, 6, 61); tablet(c, 960, 1020, 210, 290, -.12, 6, 62); }, '#090812', .3);
+  const row = Ly(c => { tablet(c, 220, 760, 260, 340, -.08, 7, 51); tablet(c, 520, 700, 260, 340, .04, 6, 52); tablet(c, 820, 770, 260, 340, .1, 8, 53); tablet(c, 360, 1180, 260, 340, .05, 5, 54); tablet(c, 720, 1210, 260, 340, -.06, 7, 55); }, '#0c0a10', .55);
+  const eye = Ly(c => { c.beginPath(); c.ellipse(540, 960, 120, 60, 0, 0, TAU); c.fill(); }, '#0c0a10', .85);
+  return { layers: [bg, glow, back, row, eye], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.07, ss(seg(t, 32, 41.5))) }),
     over: (c, t) => {
       strip(c, t, 32.4, 1.1, 'OTHER TABLETS · OTHER REQUESTS', 540, 260, 40, { col: '#cfe4ee', t1: 41.2 });
       const k = seg(t, 33.5, 36.5);
-      c.save(); c.globalAlpha = k * .9; c.strokeStyle = rgba('#ffd08a', .9); c.lineWidth = 4; for (let i = 0; i < 3; i++) { c.beginPath(); c.ellipse(540, 930, 52 + i * 14, 24 + i * 8, 0, 0, TAU); c.stroke(); } c.restore();
-      if (t > 37.5) { const q = ss(seg(t, 37.5, 39.5)); c.save(); c.globalAlpha = .9 * q; c.fillStyle = '#c0392b'; c.beginPath(); c.arc(920, 1110, 26 * q, 0, TAU); c.fill(); c.restore(); }
+      c.save(); c.globalAlpha = k * .9; c.strokeStyle = rgba('#ffd08a', .9); c.lineWidth = 4; for (let i = 0; i < 3; i++) { c.beginPath(); c.ellipse(540, 960, 52 + i * 14, 24 + i * 8, 0, 0, TAU); c.stroke(); } c.restore();
+      if (t > 35.6) { const q = ss(seg(t, 35.6, 38)); c.save(); c.globalAlpha = .9 * q; c.strokeStyle = rgba('#ffd08a', .9); c.lineWidth = 4; c.beginPath(); for (let a = 0; a < 18 * q; a += .2) { const r = 6 + a * 5; const px = 220 + Math.cos(a) * r, py = 1140 + Math.sin(a) * r; a ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); c.restore(); }
+      if (t > 37.5) { const q = ss(seg(t, 37.5, 39.5)); c.save(); c.globalAlpha = .9 * q; c.fillStyle = '#c0392b'; c.beginPath(); c.arc(920, 1110, 26 * q, 0, TAU); c.fill(); poly(c, [[920 - 18 * q, 1104], [920 + 18 * q, 1104], [920, 1070 - 20 * q]]); c.restore(); }
     } };
 });
 
-// 6 · the evidence (41.5–50.5 s): archaeologists in a trench beneath the Roman baths, lamplight on recovered tablets
+// 6 · the evidence (41.5–50.5 s): archaeologists in a trench beneath the Roman baths; one brushes the earth; a lantern lights the recovered tablets
 addScene(41.5, 50.5, () => {
   const bg = Ly(SK('#1a140e', '#070504'), '#000', 0, { raw: true, noShadow: true });
-  const arches = Ly(c => { for (let i = 0; i < 5; i++) { const x = 120 + i * 200; archPath(c, x, 620, 160, 620); c.fill(); } c.fillRect(-100, 1180, W + 200, 60); }, '#110c08', .2);
-  const trench = Ly(c => { c.fillRect(-100, 1300, W + 200, 620); }, '#080605', .55);
-  const diggers = Ly(c => { man(c, 380, 1500, 1.9, { hood: false }); c.save(); c.translate(780, 1500); c.scale(1.9, 1.9); c.fillRect(-18, -160, 14, 160); c.fillRect(6, -160, 14, 160); poly(c, [[-40, -310], [40, -310], [46, -160], [-46, -160]]); c.beginPath(); c.arc(0, -340, 30, 0, TAU); c.fill(); c.restore(); }, '#070504', .8);
-  const tray = Ly(c => { glowRectRaw(c, 0, 0, 0, 0, '#000', 0); }, '#000', .9, { raw: true, noShadow: true });
+  const arches = Ly(c => { for (let i = 0; i < 5; i++) { const x = 120 + i * 200; archPath(c, x, 620, 160, 620); c.fill(); } c.fillRect(-100, 1180, W + 200, 60); hole(c, c2 => { for (let r = 0; r < 6; r++) for (let k = 0; k < 12; k++) c2.fillRect(k * 100 + (r % 2) * 50, 700 + r * 90, 94, 3); }); }, '#110c08', .2);
+  const trench = Ly(c => { c.fillRect(-100, 1300, W + 200, 620); hole(c, c2 => { for (let r = 0; r < 6; r++) c2.fillRect(-100, 1360 + r * 80, W + 200, 3); }); c.fillRect(920, 1160, 12, 140); for (let k = 0; k < 5; k++) c.fillRect(920, 1170 + k * 28, 12, 10); }, '#080605', .55);
+  const diggers = Ly(c => { person(c, 330, 1500, 1.5, { hat: true, arm: 'hold' }); person(c, 640, 1560, 1.35, { kneel: true, hat: true, arm: 'out', f: 1 }); c.beginPath(); c.ellipse(830, 1530, 52, 18, 0, 0, TAU); c.fill(); c.fillRect(780, 1440, 100, 90); }, '#070504', .8);
+  const tray = Ly(c => { c.fillRect(0, 0, 0, 0); }, '#000', .9, { raw: true, noShadow: true });
   return { layers: [bg, arches, trench, diggers, tray], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.07, ss(seg(t, 41.5, 50.5))) }),
     over: (c, t) => {
       strip(c, t, 41.9, 1.1, 'BENEATH THE ROMAN BATHS · EXCAVATED', 540, 260, 40, { col: '#ffcf8a', t1: 50.2 });
       const k = ss(seg(t, 43, 45.5));
-      glowDisc(c, 240, 1500, 260, '#ffd08a', .35 * k);
-      for (let i = 0; i < 4; i++) { const x = 330 + i * 130, a = ss(seg(t, 44 + i * .4, 45.2 + i * .4)); glowRectRaw(c, x - 40, 1440, 80, 52, '#ffd9a0', .95 * a); }
+      glowDisc(c, 450, 1330, 300, '#ffd08a', .38 * k); glowRectRaw(c, 430, 1318, 20, 34, '#ffe6b8', .95 * k);
+      for (let i = 0; i < 4; i++) { const x = 650 + i * 100, a = ss(seg(t, 44 + i * .4, 45.2 + i * .4)); glowRectRaw(c, x - 36, 1400, 72, 46, '#ffd9a0', .95 * a); }
     } };
 });
 
 // 7 · the ending (50.5–60.4 s): the spring at night; a hooded figure fades into the mist; one tablet still glows
 addScene(50.5, 60.4, () => {
   const bg = Ly(SK('#0a1424', '#03050a'), '#000', 0, { raw: true, noShadow: true });
+  const temple = Ly(c => { c.fillRect(300, 880, 480, 30); for (let i = 0; i < 5; i++) column(c, 340 + i * 100, 910, 300, 30); poly(c, [[280, 880], [540, 790], [800, 880]]); }, '#0f1a2c', .15);
   const mist = Ly(c => cloudBand(c, 1200, 17, 110), '#3a4c66', .6, { noShadow: true }); mist.alpha = .42; mist.drift = 46;
-  const figure = Ly(c => man(c, 540, 1250, 1.45, { hood: true, cloak: true }), '#080a12', .35); figure.alpha = .85;
+  const figure = Ly(c => person(c, 540, 1250, 1.2, { cloak: true, f: -1, arm: 'down' }), '#101828', .35); figure.alpha = .85;
   const rim = Ly(c => { c.fillRect(-100, 1400, W + 200, 40); c.fillRect(-100, 1440, W + 200, 500); }, '#040609', .9);
   const tab = Ly(c => { glowDisc(c, 540, 1440, 240, '#ffb060', .4); }, '#000', .1, { raw: true, noShadow: true });
-  return { layers: [bg, figure, mist, tab, rim], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.06, ss(seg(t, 50.5, 60.4))) }),
+  return { layers: [bg, temple, figure, mist, tab, rim], cam: t => ({ x: 0, y: 0, z: lerp(1, 1.06, ss(seg(t, 50.5, 60.4))) }),
     over: (c, t) => {
       strip(c, t, 51.0, 1.2, 'NEARLY TWO THOUSAND YEARS', 540, 260, 44, { col: '#cfe4ee', t1: 58.8 });
       glowRectRaw(c, 500, 1420, 80, 52, '#ffd08a', .85 + .1 * Math.sin(t * 6));
       if (t > 58.4) { c.save(); c.globalAlpha = ss(seg(t, 58.4, 60.2)); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.restore(); }
     } };
 });
-
 
 // ---------- compositing ----------
 const CACHE = new Map();
