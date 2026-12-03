@@ -1,0 +1,6 @@
+out/
+stills/
+*.lock
+voices/*.mp3
+*.mp4
+thumbnail.jpg
