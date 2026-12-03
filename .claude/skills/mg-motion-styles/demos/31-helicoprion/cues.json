@@ -1,0 +1,15 @@
+{
+ "duration": 30, "bpm": 80, "hold": 28.8,
+ "pages": [
+  {"t": 0.2,  "lines": [[0.2, "Before dinosaurs even existed,"], [2.0, "the oceans were home to a terrifying"], [3.6, "predator with a circular saw"], [4.8, "inside its mouth."]]},
+  {"t": 6.2,  "lines": [[6.2, "Known as Helicoprion, this prehistoric fish"], [7.8, "lived approximately 290 to 250"], [9.2, "million years ago."]]},
+  {"t": 11.0, "lines": [[11.0, "Unlike modern sharks, it retained"], [12.4, "older teeth as new ones grew,"], [13.8, "forming a bizarre spiral"], [14.8, "inside its lower jaw."]]},
+  {"t": 16.6, "lines": [[16.6, "Scientists believe this horrifying structure"], [18.0, "helped it slice through soft-bodied prey."]]},
+  {"t": 20.6, "lines": [[20.6, "Imagine encountering a creature"], [22.0, "with a living buzz saw for teeth."]]},
+  {"t": 24.0, "lines": [[24.0, "Nature created this nightmare"], [25.4, "millions of years before humans existed."]]},
+  {"t": 27.2, "lines": [[27.2, "Source: Research published in"], [28.2, "Biology Letters (2013)."]]}
+ ],
+ "hot": ["predator", "circular", "saw", "Helicoprion", "290", "spiral", "horrifying", "slice", "buzz", "nightmare", "humans", "Biology"],
+ "wipe": [5.8, 10.8, 15.6, 20.4, 24.0, 27.0],
+ "reveal": 20.6, "stamp": 27.2, "source": 27.6
+}
