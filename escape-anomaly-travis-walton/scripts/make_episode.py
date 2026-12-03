@@ -20,6 +20,16 @@ def tts(k, text, voice, speed):
     a, sr = k.create(text, voice=voice, speed=speed, lang="en-us")
     return signal.resample_poly(np.asarray(a, dtype=np.float64), SR, sr)
 
+PITCH = float(os.environ.get("PITCH", "1.10"))   # >1 = younger voice (pitch + formants up, tempo unchanged)
+def younger(x):
+    import subprocess, tempfile
+    if abs(PITCH - 1) < 1e-3: return x
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
+        sf.write(a, x, SR, subtype="FLOAT")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a, "-af", f"rubberband=pitch={PITCH}:formant=shifted:pitchq=quality", b], check=True)
+        y, _ = sf.read(b); return y
+
 def trim(x, thr=0.012, pad=0.04):
     idx = np.where(np.abs(x) > thr * np.max(np.abs(x)))[0]
     return x[max(0, idx[0] - int(pad * SR)): idx[-1] + int(pad * SR)]
@@ -179,7 +189,7 @@ def main():
             text, pre = (ln, 0) if isinstance(ln, str) else (ln["t"], ln.get("pre", 0))
             if li: t += sc["gap"]
             t += pre
-            c = trim(tts(k, text, sc["voice"], speed)); d = len(c) / SR
+            c = trim(younger(tts(k, text, sc["voice"], speed))); d = len(c) / SR
             words = align(text.split(), c, t)
             sec["lines"].append({"text": text, "start": round(t, 3), "end": round(t + d, 3), "words": words})
             clips.append((t, c)); t += d
