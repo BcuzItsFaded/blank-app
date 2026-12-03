@@ -1,0 +1,4 @@
+kit/node_modules/
+kit/vendor/
+kit/.venv/
+kit/models/
