@@ -1,0 +1,16 @@
+{
+ "duration": 30, "bpm": 84, "hold": 28.8,
+ "pages": [
+  {"t": 0.2,  "lines": [[0.2, "Imagine being swallowed whole"], [2.2, "by a dinosaur…"], [3.8, "and remaining trapped inside its"], [5.6, "stomach for millions of years."]]},
+  {"t": 6.6,  "lines": [[6.6, "In China, scientists discovered"], [8.0, "a fossil of a feathered dinosaur"], [9.6, "called Microraptor."]]},
+  {"t": 11.4, "lines": [[11.4, "Inside its stomach were the remains"], [12.8, "of an ancient bird."]]},
+  {"t": 14.2, "lines": [[14.2, "Other Microraptor fossils contained"], [15.6, "fish, mammals and lizards."]]},
+  {"t": 17.6, "lines": [[17.6, "This tiny, four-winged predator"], [19.0, "was an opportunistic hunter"], [20.4, "that lived approximately"], [21.4, "120 million years ago."]]},
+  {"t": 22.6, "lines": [[22.6, "The terrifying part?"]]},
+  {"t": 23.8, "lines": [[23.8, "Its fossil preserved evidence of"], [25.2, "what it ate shortly before"], [26.4, "its own death."]]},
+  {"t": 27.0, "lines": [[27.0, "Source: Research published in"], [28.0, "Proceedings of the National Academy"], [28.9, "of Sciences (2011) and Journal"]]}
+ ],
+ "hot": ["swallowed", "dinosaur", "stomach", "Microraptor", "bird", "fish", "mammals", "lizards", "four-winged", "predator", "120", "terrifying", "death.", "Source:"],
+ "wipe": [6.2, 11.2, 14.0, 17.4, 22.2, 26.4],
+ "reveal": 22.6, "source": 27.0, "stamp": 26.6
+}
