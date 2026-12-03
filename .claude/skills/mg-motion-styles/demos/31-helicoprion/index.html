@@ -320,38 +320,8 @@ function sheet(fill, id, rot = 0, drop = 1) {
 }
 const SEAD = '#1d4a5a', SEAM = '#2f6f7e', FISHB = '#6f7f8a', FISHD = '#4a5862', TOOTH = '#efe6cf', PERM = '#c9b98a', SKINH = '#e8d3b9', FIGC = '#26242c';
 // tooth whorl: spiral of cream teeth; s scale; turns; spin 0..2pi (rotation of the teeth)
-function whorl(cx, cy, s, id, spin = 0, turns = 2.4) {
-  const N = 60, pts = [];
-  for (let i = 0; i <= N; i++) { const u = i / N, a = u * turns * 2 * Math.PI + spin, r = (14 + 46 * u) * s; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.9]); }
-  for (let i = 0; i < N; i += 2) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], nx = (y1 - y0), ny = -(x1 - x0), l = Math.hypot(nx, ny) || 1, h = 8 * s;
-    cut([[x0, y0], [x1, y1], [x1 + nx / l * h, y1 + ny / l * h]], TOOTH, { rim: 2, shadow: 0, id: id + i, jitter: 0 }); }
-  stroke(pts, 3, INK);
-}
 // Helicoprion, side view facing right, whorl in the lower jaw
-function helico(cx, cy, s, id, o = {}) {
-  const { mouth = 0, spin = 0 } = o;
-  X.save(); X.translate(cx, cy); X.scale(s, s);
-  cut([[-150, -6], [-230, -60], [-214, 0], [-230, 60]], FISHD, { rim: 5, dots: 0.2, id: id + 1, jitter: 1 });
-  cut([[-40, -62], [-10, -110], [40, -54]], FISHD, { rim: 4, shadow: 0, id: id + 2, jitter: 1 });
-  cut(ell(0, 0, 170, 66, 0, 6.29, 40), FISHB, { rim: 6, dots: 0.3, id: id + 3, jitter: 1 });
-  for (let i = 0; i < 5; i++) stroke([[-120 + i * 46, -54], [-100 + i * 46, -20]], 3, 'rgba(40,50,58,0.45)');
-  cut(ell(118, -6, 46, 40, 0, 6.29, 22), FISHB, { rim: 5, dots: 0.3, id: id + 4, jitter: 1 });
-  // upper jaw (opens with mouth)
-  cut([[110, -10 - 26 * mouth], [186, -6 - 20 * mouth], [186, 6], [110, 10]], FISHD, { rim: 4, shadow: 0, id: id + 5, jitter: 1 });
-  // lower jaw with the spiral whorl hanging in front
-  cut([[110, 10], [186, 6], [182, 30], [120, 36]], FISHD, { rim: 4, shadow: 0, id: id + 6, jitter: 1 });
-  whorl(176, 40 + 6 * mouth, 0.9, id + 40, spin, 2.2);
-  cut(ell(136, -18, 9, 9, 0, 6.29, 10), RIM, { rim: 2, shadow: 0, id: id + 7, jitter: 1 }); cut(ell(139, -18, 5, 5, 0, 6.29, 8), INK, { rim: 0, shadow: 0, id: id + 8, jitter: 0 });
-  X.restore();
-}
 // soft-bodied prey: a squid-like blob
-function squid(x, y, s, id, cut_ = 0) {
-  const body = [];
-  for (let i = 0; i <= 30; i++) { const a = i / 30 * 6.28; body.push([x + Math.cos(a) * 70 * s, y + Math.sin(a) * 90 * s]); }
-  cut(body, '#e7c0c8', { rim: 5, dots: 0.15, id, jitter: 1 });
-  for (let i = 0; i < 4; i++) stroke([[x - 40 * s + i * 26 * s, y + 80 * s], [x - 46 * s + i * 26 * s, y + 130 * s]], 4, '#c7939f');
-  if (cut_ > 0) { X.save(); X.beginPath(); X.rect(x - 200, y - 200 + 0, 400, 400); X.restore(); stroke([[x - 110 + cut_ * 0, y - 120], [x + 110 - cut_ * 0, y + 120]], 4, RED); }
-}
 function fig(x, gy, s, id, cloth = FIGC) {
   for (const sd of [-1, 1]) cut([[x + sd * 6 * s - 5 * s, gy - 60 * s], [x + sd * 6 * s + 5 * s, gy - 60 * s], [x + sd * 6 * s + 5 * s, gy], [x + sd * 6 * s - 5 * s, gy]], FIGC, { rim: 2, shadow: 0, id: id + (sd > 0 ? 1 : 2), jitter: 1 });
   cut([[x - 14 * s, gy - 60 * s], [x + 14 * s, gy - 60 * s], [x + 14 * s, gy - 110 * s], [x - 14 * s, gy - 110 * s]], cloth, { rim: 2, shadow: 0, id: id + 3, jitter: 1 });
@@ -363,14 +333,108 @@ function timeline(t, y, u) {
   cut(ell(120 + 840 * u, y - 6, 12, 12, 0, 6.29, 10), RED, { rim: 2, shadow: 0, id: 4900, jitter: 0 });
 }
 
-// ---- 1: the ocean, a predator
+let CURT = 0;
+// tooth whorl: spiral of cream teeth; turns controls how many teeth the whorl has
+function whorl(cx, cy, s, id, spin = 0, turns = 2.2) {
+  const N = 72, pts = [];
+  for (let i = 0; i <= N; i++) { const u = i / N, a = u * turns * 2 * Math.PI + spin, r = (12 + 48 * u) * s; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.9]); }
+  for (let i = 0; i < N - 1; i += 2) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], nx = (y1 - y0), ny = -(x1 - x0), l = Math.hypot(nx, ny) || 1, h = 11 * s;
+    cut([[x0, y0], [x1, y1], [x1 + nx / l * h, y1 + ny / l * h]], TOOTH, { rim: 2, shadow: 0, id: id + i, jitter: 0 });
+    stroke([[x0, y0], [x1 + nx / l * h * 0.5, y1 + ny / l * h * 0.5]], 1.2, 'rgba(90,70,60,0.5)'); }
+  stroke(pts, 3, INK);
+}
+// Helicoprion, side view facing right. Swims: tail + fins move with time; bob up and down.
+function helico(cx, cy, s, id, o = {}) {
+  const { mouth = 0, spin = 0, turns = 2.2, swim = CURT } = o;
+  const bob = Math.sin(swim * 1.6) * 10, wag = Math.sin(swim * 3.2);
+  X.save(); X.translate(cx, cy + bob); X.scale(s, s);
+  // tail: pivots at the body end and wags
+  X.save(); X.translate(-150, 0); X.rotate(wag * 0.28);
+  cut([[0, -8], [-74, -62], [-58, 0], [-74, 62], [0, 8]], FISHD, { rim: 5, dots: 0.2, id: id + 1, jitter: 1 });
+  for (let i = -2; i <= 2; i++) stroke([[-6, i * 6], [-60, i * 20]], 2, 'rgba(20,30,36,0.5)');
+  X.restore();
+  // dorsal fin
+  cut([[-40, -62], [-6, -116], [40, -56]], FISHD, { rim: 4, shadow: 0, id: id + 2, jitter: 1 });
+  for (let i = 0; i < 4; i++) stroke([[-30 + i * 14, -64], [-14 + i * 14, -104 + i * 6]], 2, 'rgba(20,30,36,0.5)');
+  // body with belly light, scales and lateral line
+  X.save(); const [jx, jy] = jit(id + 3, 1); X.translate(jx, jy);
+  cut(ell(0, 0, 170, 66, 0, 6.29, 44), FISHB, { rim: 6, dots: 0.22, id: id + 3, jitter: 1 });
+  X.save(); path(ell(0, 0, 164, 60, 0, 6.29, 44)); X.clip();
+  X.fillStyle = 'rgba(235,240,225,0.35)'; X.beginPath(); X.ellipse(0, 40, 150, 34, 0, 0, 7); X.fill();
+  X.strokeStyle = 'rgba(30,40,48,0.32)'; X.lineWidth = 2;
+  for (let r = -3; r <= 3; r++) for (let c = -6; c <= 6; c++) { const sx = c * 26 + (r % 2 ? 13 : 0), sy = r * 16; X.beginPath(); X.arc(sx, sy, 12, 0.3, 2.8); X.stroke(); }
+  X.restore();
+  X.setLineDash([8, 7]); stroke([[-150, -4], [120, -8]], 2.4, 'rgba(230,240,230,0.55)'); X.setLineDash([]);
+  X.restore();
+  // gill slits (four curved cuts)
+  for (let i = 0; i < 4; i++) { X.beginPath(); X.arc(78 + i * 11, 0, 22, -1.1, 1.1); X.strokeStyle = INK; X.lineWidth = 3; X.stroke(); }
+  // pectoral fin flapping
+  X.save(); X.translate(40, 34); X.rotate(0.4 + Math.sin(swim * 4) * 0.35);
+  cut([[0, 0], [-56, 8], [-46, 40], [-14, 26]], FISHD, { rim: 4, shadow: 0, id: id + 4, jitter: 1 }); X.restore();
+  // lower jaw with whorl, upper jaw, head
+  cut(ell(118, -6, 46, 40, 0, 6.29, 26), FISHB, { rim: 5, dots: 0.3, id: id + 5, jitter: 1 });
+  cut([[110, -10 - 26 * mouth], [186, -6 - 20 * mouth], [186, 6], [110, 10]], FISHD, { rim: 4, shadow: 0, id: id + 6, jitter: 1 });
+  cut([[110, 10], [186, 6], [182, 30], [120, 36]], FISHD, { rim: 4, shadow: 0, id: id + 7, jitter: 1 });
+  whorl(176, 40 + 6 * mouth, 0.9, id + 40, spin, turns);
+  cut(ell(136, -18, 11, 11, 0, 6.29, 12), RIM, { rim: 2, shadow: 0, id: id + 8, jitter: 1 });
+  cut(ell(139, -18, 6, 6, 0, 6.29, 10), INK, { rim: 0, shadow: 0, id: id + 9, jitter: 0 });
+  cut(ell(141, -20, 2.5, 2.5, 0, 6.29, 6), RIM, { rim: 0, shadow: 0, id: id + 10, jitter: 0 });
+  X.restore();
+}
+// squid-like prey: mantle, fins, eight wavy arms; k = how far the two halves have parted (0..1)
+function squid(x, y, s, id, k = 0) {
+  const halves = k > 0.001 ? [-1, 1] : [0];
+  for (const h of halves) {
+    X.save();
+    if (k > 0.001) { X.beginPath(); X.rect(h < 0 ? x - 400 : x, y - 400, 400, 800); X.clip(); X.translate(h * k * 70, -k * 20 * Math.abs(h)); X.rotate(h * k * 0.08); }
+    const body = []; for (let i = 0; i <= 36; i++) { const a = i / 36 * 6.28; body.push([x + Math.cos(a) * 70 * s, y + Math.sin(a) * 92 * s]); }
+    cut(body, '#e7c0c8', { rim: 5, dots: 0.15, id: id + h * 3, jitter: 1 });
+    for (let i = 0; i < 5; i++) stroke([[x - 40 * s + i * 20 * s, y - 50 * s], [x - 40 * s + i * 20 * s, y + 40 * s]], 2, 'rgba(160,80,100,0.35)');
+    if (h === 0 || k > 0.001) cut([[x - 74 * s, y - 40 * s], [x - 96 * s, y - 10 * s], [x - 70 * s, y + 20 * s]], '#e7c0c8', { rim: 3, shadow: 0, id: id + 9 + h, jitter: 1 });
+    for (let a = 0; a < 8; a++) { const bx = x + (a - 3.5) * 14 * s, sway = Math.sin(CURT * 4 + a) * 14 * s; X.beginPath(); X.moveTo(bx, y + 80 * s); X.bezierCurveTo(bx + sway, y + 120 * s, bx - sway, y + 150 * s, bx + sway * 0.5, y + 186 * s + Math.sin(CURT * 3 + a) * 8);
+      X.strokeStyle = '#c7939f'; X.lineWidth = 8 - a * 0.5; X.lineCap = 'round'; X.stroke(); }
+    X.restore();
+  }
+}
+// serrated buzz-saw blade, spinning; two blades with motion arcs
+function saw(cx, cy, r, rot, id) {
+  const n = 18, outer = [], inner = [];
+  for (let i = 0; i < n; i++) { const a = rot + i / n * 6.283, b = rot + (i + 0.5) / n * 6.283; outer.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); inner.push([cx + Math.cos(b) * (r * 0.78), cy + Math.sin(b) * (r * 0.78)]); }
+  const pts = []; for (let i = 0; i < n; i++) { pts.push(outer[i], inner[i]); }
+  cut(pts, '#c9ced4', { rim: 4, dots: 0.1, id, jitter: 0 });
+  cut(ell(cx, cy, r * 0.3, r * 0.3, 0, 6.29, 16), '#4a5862', { rim: 4, id: id + 1, jitter: 0 });
+  for (let i = 0; i < 4; i++) { const a = rot + i * 1.57; cut(ell(cx + Math.cos(a) * r * 0.16, cy + Math.sin(a) * r * 0.16, 5, 5, 0, 6.29, 8), '#2e363d', { rim: 0, shadow: 0, id: id + 2 + i, jitter: 0 }); }
+}
+function sceneSaw(t) {
+  cut([[30, 640], [1050, 640], [1050, 1600], [30, 1600]], SEAD, { rim: 0, dots: 0.25, light: true, id: 5400, jitter: 0 });
+  for (let i = 0; i < 3; i++) { X.save(); X.globalAlpha = 0.25; X.strokeStyle = '#c9ced4'; X.lineWidth = 4; X.beginPath(); X.arc(540, 1130, 220 + i * 26, -2.2 + t * 2.5 + i, -1.0 + t * 2.5 + i); X.stroke(); X.restore(); }
+  saw(540, 1130, 190, t * 2.4, 5410);
+  saw(540, 1130, 120, -t * 3.6, 5440);
+  if (t >= 20.8) typedCard('A LIVING BUZZ SAW', 540, 760, 640, -0.03, 5431, YEL, 44);
+  bubbles(t, 6, 5460, 120, 960, 1560, 800);
+}
+function bubble(x, y, r, id) { cut(ell(x, y, r, r, 0, 6.29, 14), '#cfe9ea', { rim: 3, dots: 0, shadow: 0, id, jitter: 1 }); stroke(ell(x - r * 0.3, y - r * 0.3, r * 0.45, r * 0.45, 3.9, 5.0, 6), 2, 'rgba(255,255,255,0.8)'); }
+function bubbles(t, n, id, x0 = 80, x1 = 1000, y0 = 1560, y1 = 700) { for (let i = 0; i < n; i++) { const u = ((t * 0.12 + i / n) % 1), x = lerp(x0, x1, hash(id, i)) + Math.sin(u * 9 + i) * 18; bubble(x, lerp(y0, y1, u), 7 + 10 * hash(id, i + 9), id + i); } }
 function sceneOcean(t) {
   cut([[30, 640], [1050, 640], [1050, 1600], [30, 1600]], SEAD, { rim: 0, dots: 0.25, light: true, id: 5000, jitter: 0 });
-  for (let i = 0; i < 6; i++) stroke([[60 + i * 150, 680], [90 + i * 150, 1560]], 2, 'rgba(120,180,190,0.18)');
-  const x = lerp(-260, 540, eOut(seg(t, 0.5, 4.0)));
-  helico(x, 1120, 1.6, 5010, { mouth: 0.5 + 0.5 * Math.sin(t * 2), spin: t * 1.2 });
-  if (t >= 2.4) typedCard('PERMIAN OCEAN', 540, 760, 540, -0.03, 5020, YEL, 44);
+  for (let i = 0; i < 6; i++) { X.save(); X.globalAlpha = 0.5; cut([[60 + i * 150, 650], [96 + i * 150, 650], [160 + i * 150, 1600], [120 + i * 150, 1600]], 'rgba(180,230,230,0.08)', { rim: 0, shadow: 0, id: 5001 + i, jitter: 0 }); X.restore(); }
+  cut(ell(540, 1600, 620, 120, Math.PI, 2 * Math.PI, 40), '#3a4a4f', { rim: 0, dots: 0.3, id: 5010, jitter: 0 });
+  bubbles(t, 8, 5020, 80, 1000, 1560, 780);
+  const x = lerp(-300, 540, eOut(seg(t, 0.5, 4.0)));
+  helico(x, 1120, 1.6, 5030, { mouth: 0.5 + 0.5 * Math.sin(t * 2), spin: t * 1.2, swim: t });
+  if (t >= 2.4) typedCard('PERMIAN OCEAN', 540, 760, 540, -0.03, 5040, YEL, 44);
 }
+function sceneSlice(t) {
+  cut([[30, 640], [1050, 640], [1050, 1600], [30, 1600]], SEAD, { rim: 0, dots: 0.25, light: true, id: 5300, jitter: 0 });
+  const u = clamp((t - 16.8) / 1.6), split = clamp((t - 17.8) / 1.4);
+  squid(440, 1130, 1.5, 5310, split);
+  helico(900 - (1 - u) * 180, 1200, 0.95, 5320, { mouth: 0.9 - 0.2 * u, spin: t * 1.6, swim: t });
+  for (let i = 0; i < 4; i++) { const k = clamp((t - 16.8 - i * 0.2) / 0.3); if (k > 0 && split < 0.5) stroke([[440 - 40 + i * 26, 1100], [440 - 30 + i * 26, 1100 - 40 * k]], 4, RED); }
+  if (t >= 16.8) typedCard('SOFT PREY?', 300, 820, 380, -0.04, 5330, CREAM, 44);
+  if (t >= 18.0) typedCard('BELIEVED: CUTTING', 540, 1500, 700, 0.02, 5331, YEL, 36);
+}
+
+// ---- 1: the ocean, a predator
 // ---- 2: the fish and its era
 function sceneFish(t) {
   cut([[30, 640], [1050, 640], [1050, 1600], [30, 1600]], SEAM, { rim: 0, dots: 0.2, light: true, id: 5100, jitter: 0 });
@@ -382,27 +446,11 @@ function sceneFish(t) {
 // ---- 3: the spiral inside the lower jaw
 function sceneJaw(t) {
   cut([[30, 640], [1050, 640], [1050, 1600], [30, 1600]], PERM, { rim: 0, dots: 0.12, id: 5200, jitter: 0 });
-  helico(430, 1110, 2.1, 5210, { mouth: 0.8, spin: t * 0.9 });
+  helico(560, 1110, 2.0, 5210, { mouth: 0.8, spin: t * 0.9, turns: 1.4 + 0.9 * eIO(seg(t, 11.0, 14.6)), swim: t });
   for (let k = 0; k < 3; k++) { const u = clamp((t - 11.4 - k * 0.6) / 0.5); if (u > 0) typedCard(['OLD TEETH', 'NEW TEETH', 'SPIRAL'][k], 780, 810 + k * 140, 300, [-0.04, 0.03, -0.02][k], 5220 + k, [CREAM, YEL, RED][k], 36, k === 2 ? RIM : INK); }
 }
 // ---- 4: scientists believe: slicing soft prey
-function sceneSlice(t) {
-  cut([[30, 640], [1050, 640], [1050, 1600], [30, 1600]], SEAD, { rim: 0, dots: 0.25, light: true, id: 5300, jitter: 0 });
-  const u = clamp((t - 16.8) / 1.6);
-  squid(540, 1140, 1.5, 5310, 1);
-  helico(800 - (1 - u) * 100, 1260, 0.95, 5320, { mouth: 0.9 - 0.2 * u, spin: t * 1.6 });
-  if (t >= 16.8) typedCard('SOFT PREY?', 300, 820, 380, -0.04, 5330, CREAM, 44);
-  if (t >= 18.0) typedCard('BELIEVED: CUTTING', 540, 1500, 700, 0.02, 5331, YEL, 36);
-}
 // ---- 5: living buzz saw
-function sceneSaw(t) {
-  cut([[30, 640], [1050, 640], [1050, 1600], [30, 1600]], SEAD, { rim: 0, dots: 0.25, light: true, id: 5400, jitter: 0 });
-  X.save(); X.translate(540, 1130); X.rotate(t * 1.6); X.translate(-540, -1130);
-  for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28; cut([[540 + Math.cos(a) * 190, 1130 + Math.sin(a) * 190], [540 + Math.cos(a + 0.22) * 150, 1130 + Math.sin(a + 0.22) * 150], [540 + Math.cos(a + 0.44) * 190, 1130 + Math.sin(a + 0.44) * 190]], TOOTH, { rim: 3, shadow: 0, id: 5410 + i, jitter: 0 }); }
-  X.restore();
-  cut(ell(540, 1130, 90, 90, 0, 6.29, 24), '#4a5862', { rim: 5, id: 5430, jitter: 0 });
-  if (t >= 20.8) typedCard('A LIVING BUZZ SAW', 540, 760, 640, -0.03, 5431, YEL, 44);
-}
 // ---- 6: before humans
 function sceneTime(t) {
   cut([[30, 640], [1050, 640], [1050, 1600], [30, 1600]], PERM, { rim: 0, dots: 0.12, id: 5500, jitter: 0 });
@@ -426,6 +474,7 @@ function sceneSource(t) {
 const kraftBG = document.createElement('canvas'); kraftBG.width = W; kraftBG.height = H;
 { const p = kraftBG.getContext('2d'); p.drawImage(A.page_kraft, 0, 0, 1920, 1080, -420, 0, 1920 * 1.78, 1920); p.globalCompositeOperation = 'multiply'; p.globalAlpha = 0.35; p.drawImage(paperTex, 0, 0, W, H); }
 function frame(t) {
+  CURT = t;
   const T = timing(t); HOLD = T.hold; const tq = T.tq;
   X.setTransform(1, 0, 0, 1, 0, 0); X.drawImage(kraftBG, 0, 0);
   cut(tornRect(-30, 170, 1110, 600, 11, 10), NEWS, { rim: 0, id: 11, jitter: 1 });
