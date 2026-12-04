@@ -165,7 +165,7 @@
     for (let i = 0; i < n; i++) {
       const sp = html(parent, `<line x1="0" y1="0" x2="${rnd(8, 22)}" y2="0" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity="0"/>`).firstChild;
       const a = rnd(0, Math.PI * 2), r = rnd(r0, r1); gsap.set(sp, { x, y, rotation: a * 180 / Math.PI });
-      tl.fromTo(sp, { opacity: 1, x, y }, { x: x + Math.cos(a) * r, y: y + Math.sin(a) * r + 40, opacity: 0, duration: rnd(.35, .7), ease: 'power2.out' }, t + (i % 5) * .02);
+      tl.fromTo(sp, { opacity: 1, x, y }, { immediateRender: false, x: x + Math.cos(a) * r, y: y + Math.sin(a) * r + 40, opacity: 0, duration: rnd(.35, .7), ease: 'power2.out' }, t + (i % 5) * .02);
     }
   }
   function smoke(parent, x, y, t, n, step, life = 3, col = '#8b93a7', op = .3) {
@@ -361,7 +361,7 @@
       .fromTo(alien.pendGlow, { scale: 1 }, { scale: 1.6, duration: .4, yoyo: true, repeat: 7, transformOrigin: '50% 50%' }, S + 12.5);
     for (let i = 0; i < 4; i++) {
       const r = html(sc, `<circle r="30" fill="none" stroke="#7ef0ff" stroke-width="5" opacity="0"/>`).firstChild; gsap.set(r, { x: 965, y: 590 });
-      tl.fromTo(r, { opacity: .9, scale: .4 }, { opacity: 0, scale: 3.4, duration: 1.1, ease: 'power1.out', transformOrigin: '50% 50%' }, S + 12.2 + i * .7);
+      tl.fromTo(r, { opacity: .9, scale: .4 }, { immediateRender: false, opacity: 0, scale: 3.4, duration: 1.1, ease: 'power1.out', transformOrigin: '50% 50%' }, S + 12.2 + i * .7);
     }
     // the line
     sub("Please... help me.", S + 16.2, 2.0, 'a');
@@ -667,8 +667,8 @@
     tl.to(you.armR, { rotation: -90, transformOrigin: TOP, duration: .3 }, S + 9.8).to(you.pos, { x: 940, duration: .5 }, S + 9.4);
     // launch
     tl.to(suits.map(c => c.pos), { x: '-=70', duration: .35, ease: 'power3.out' }, S + 12.5)
-      .fromTo('#shock', { opacity: .9, attr: { r: 10 } }, { opacity: 0, attr: { r: 520 }, duration: .9, ease: 'power2.out' }, S + 12.5)
-      .fromTo('#shock2', { opacity: .9, attr: { rx: 20, ry: 6 } }, { opacity: 0, attr: { rx: 900, ry: 90 }, duration: 1.0, ease: 'power2.out' }, S + 12.5)
+      .fromTo('#shock', { opacity: .9, attr: { r: 10 } }, { immediateRender: false, opacity: 0, attr: { r: 520 }, duration: .9, ease: 'power2.out' }, S + 12.5)
+      .fromTo('#shock2', { opacity: .9, attr: { rx: 20, ry: 6 } }, { immediateRender: false, opacity: 0, attr: { rx: 900, ry: 90 }, duration: 1.0, ease: 'power2.out' }, S + 12.5)
       .to('#podY', { y: -1100, duration: 1.1, ease: 'power3.in' }, S + 12.5)
       .fromTo('#launchTrail', { opacity: 0 }, { opacity: 1, duration: .2 }, S + 12.5).to('#launchTrail', { opacity: 0, duration: 1.6 }, S + 13.2)
       .fromTo('#flash', { opacity: 0 }, { opacity: .6, duration: .08, ease: 'none' }, S + 12.5).to('#flash', { opacity: 0, duration: .8 }, S + 12.58)
