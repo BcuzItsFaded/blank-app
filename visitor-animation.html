@@ -297,7 +297,7 @@
     for (let i = 0; i < 20; i++) { const d = html(bedG, `<circle r="${rnd(2, 5)}" fill="#cbb89a" opacity="0"/>`).firstChild; tl.fromTo(d, { x: rnd(100, 1500), y: 0, opacity: .8 }, { y: rnd(200, 700), opacity: 0, duration: rnd(1, 2), ease: 'power1.in' }, 4.5 + rnd(0, .8)); }
     // run out
     tl.to(youBed.pos, { x: 1750, duration: 1.6, ease: 'power1.in' }, 5.9); run(youBed, 5.9, 1.6);
-    tl.to(bedG, { opacity: 0, duration: .45, ease: 'none' }, 6.9).to(yardG, { opacity: 1, duration: .45, ease: 'none' }, 6.8);
+    tl.to(bedG, { opacity: 0, duration: .25, ease: 'none' }, 7.0).to(yardG, { opacity: 1, duration: .25, ease: 'none' }, 7.0);
     // yard
     tl.fromTo(youYard.pos, { x: -200 }, { x: 540, duration: 2.0, ease: 'power1.out' }, 7.0); run(youYard, 7.0, 2.0); rest(youYard, 9.0); scare(youYard, 9.0);
     sub("You rush into your backyard... and discover a small spacecraft, buried in your garden.", 8.5, 5.0);
@@ -365,9 +365,9 @@
     }
     // the line
     sub("Please... help me.", S + 16.2, 2.0, 'a');
-    html(sc, `<g id="bubble2" opacity="0"><rect x="700" y="380" width="360" height="104" rx="26" fill="#07161d" stroke="#7ef0ff" stroke-width="4"/><path d="M880 484 L900 524 L930 484Z" fill="#07161d" stroke="#7ef0ff" stroke-width="4"/><text x="880" y="446" text-anchor="middle" class="orb" font-weight="700" font-size="38" fill="#7ef0ff" filter="url(#glow)">Please… help me.</text>
+    html(sc, `<g id="bubble2" opacity="0"><rect x="700" y="380" width="360" height="104" rx="26" fill="#07161d" stroke="#7ef0ff" stroke-width="4"/><path d="M880 484 L900 524 L930 484Z" fill="#07161d" stroke="#7ef0ff" stroke-width="4"/><text x="880" y="436" text-anchor="middle" class="orb" font-weight="700" font-size="34" fill="#7ef0ff" filter="url(#glow)">Please… help me.</text>
       ${Array.from({ length: 14 }, (_, i) => `<rect class="wv" x="${742 + i * 22}" y="466" width="8" height="10" rx="3" fill="#7ef0ff" opacity=".8"/>`).join('')}</g>`);
-    tl.fromTo('#bubble2', { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)', transformOrigin: '880px 500px' }, S + 16.2).to('#bubble2', { opacity: 0, duration: .3 }, S + 18.6)
+    tl.fromTo('#bubble2', { opacity: 0, scale: .8, svgOrigin: '880 500' }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)', svgOrigin: '880 500' }, S + 16.2).to('#bubble2', { opacity: 0, duration: .3 }, S + 18.6)
       .fromTo('.wv', { scaleY: 1 }, { scaleY: 3.4, duration: .12, yoyo: true, repeat: 11, ease: 'none', stagger: { each: .02, from: 'random' }, transformOrigin: '50% 100%' }, S + 16.4);
     tl.to(you.pos, { x: 470, duration: 1.4 }, S + 18.8); calm(you, S + 19.5);
     blinks([you, alien], S + 8, S + 23);
@@ -463,7 +463,7 @@
       <text id="holoEta" x="1160" y="520" text-anchor="middle" class="orb" font-weight="900" font-size="34" fill="#ff5252" opacity="0" filter="url(#glow)">ETA  00:06:00</text></g>`).firstChild;
     sub("The alien explains that its spacecraft was attacked while traveling through Earth's atmosphere.", S + .8, 5.4);
     tl.fromTo(alien.pendGlow, { opacity: .3 }, { keyframes: { opacity: [.3, 1, .5, 1] }, duration: .6, ease: 'none' }, S + .5)
-      .fromTo(holo, { opacity: 0, scaleY: .1 }, { opacity: 1, scaleY: 1, duration: .5, ease: 'back.out(1.5)', transformOrigin: '990px 640px' }, S + .8)
+      .fromTo(holo, { opacity: 0, scaleY: .1, svgOrigin: '990 640' }, { opacity: 1, scaleY: 1, duration: .5, ease: 'back.out(1.5)', svgOrigin: '990 640' }, S + .8)
       .to(alien.armR, { rotation: -80, transformOrigin: TOP, duration: .4 }, S + 1.2)
       .to('#holoShip', { attr: { transform: 'translate(940,300)' }, duration: 3.2, ease: 'none' }, S + 1.4)
       .fromTo('#holoHunter', { opacity: 0, x: 0 }, { opacity: 1, x: -40, duration: .5 }, S + 3.4).to('#holoHunter', { x: -420, y: 150, duration: 1.6, ease: 'power2.in', rotation: -10 }, S + 4.0)
@@ -541,7 +541,7 @@
     suits.forEach(c => tl.to(c.pos, { x: '+=0', duration: .01 }, S + 10.3));
     tl.to(suits.map(c => c.root), { rotation: 3, duration: .3, transformOrigin: '50% 100%' }, S + 11.0).to(suits.map(c => c.root), { rotation: -3, duration: .4, transformOrigin: '50% 100%' }, S + 12.5).to(suits.map(c => c.root), { rotation: 0, duration: .3 }, S + 14);
     sub("Those aren't humans.", S + 15.5, 1.9, 'w');
-    tl.fromTo('#hallEyes', { scale: 1 }, { scale: 1.06, duration: .3, yoyo: true, repeat: 5, transformOrigin: '380px 520px' }, S + 15.5);
+    tl.fromTo('#hallEyes', { scale: 1, svgOrigin: '380 520' }, { scale: 1.06, duration: .3, yoyo: true, repeat: 5, svgOrigin: '380 520' }, S + 15.5);
     // the reveal: glitch
     suits.forEach((c, i) => {
       tl.fromTo(c.pos, { skewX: 0 }, { keyframes: { skewX: [0, 14, -10, 18, -6, 0, 10, 0] }, duration: .7, ease: 'none' }, S + 17.5)
@@ -714,14 +714,14 @@
     const orbGlow = sc.querySelector('#orbTable .orbGlow');
     html(sc, `<g id="orbHalo" opacity="0"><circle cx="1100" cy="560" r="150" fill="url(#glowC)"/></g>
       <g id="holo8" opacity="0"><polygon points="1085,545 1115,545 1230,300 970,300" fill="url(#beamV)"/><rect x="900" y="150" width="400" height="150" rx="20" fill="#06141c" fill-opacity=".8" stroke="#7ef0ff" stroke-width="4"/>
-        <text x="1100" y="204" text-anchor="middle" class="orb" font-weight="900" font-size="34" fill="#7ef0ff" filter="url(#glow)">GET UNDERGROUND</text><text id="cd8" x="1100" y="268" text-anchor="middle" class="orb" font-weight="900" font-size="56" fill="#ff5252" filter="url(#glow)">06:00</text></g>
+        <text x="1100" y="204" text-anchor="middle" class="orb" font-weight="900" font-size="27" fill="#7ef0ff" filter="url(#glow)">GET UNDERGROUND</text><text id="cd8" x="1100" y="268" text-anchor="middle" class="orb" font-weight="900" font-size="56" fill="#ff5252" filter="url(#glow)">06:00</text></g>
       <rect id="end8" width="1600" height="900" fill="#000" opacity="0"/><text id="endTxt" x="800" y="470" text-anchor="middle" class="bang" font-size="170" fill="#fff" opacity="0" letter-spacing="14">END.</text>`);
     caption(sc, 'SCENE 8 · THE TWIST');
     // morning: waking, cereal
     tl.fromTo('#tick', { x: 0 }, { x: 0, duration: .01 }, S);
     sub("The following morning, everything seems normal. You turn on the television.", S + .8, 4.7);
     tl.fromTo(you.pos, { x: -150 }, { x: 760, duration: 2.0, ease: 'power1.out' }, S + .2); walk(you, S + .2, 2.0); rest(you, S + 2.2);
-    tl.fromTo('#tvContent', { opacity: 0 }, { opacity: 1, duration: .5 }, S + 3.2).fromTo('#tvScr', { fill: '#fff' }, { fill: '#142b4d', duration: .4 }, S + 3.2);
+    tl.fromTo('#tvContent', { opacity: 0 }, { opacity: 1, duration: .5 }, S + 3.2);
     tl.fromTo('.tvMouth', { scaleY: 1 }, { scaleY: 2.2, duration: .14, yoyo: true, repeat: 28, ease: 'none', transformOrigin: '50% 50%' }, S + 6.2);
     tl.to('.obj', { opacity: .95, duration: .25, stagger: { each: .06, from: 'random' } }, S + 6.4);
     sub("Breaking news. Thousands of mysterious objects have entered Earth's atmosphere.", S + 6.2, 4.6, 'tv');
@@ -731,18 +731,17 @@
     sub("Suddenly... the metallic device begins glowing.", S + 11.4, 3.0);
     tl.fromTo(orbGlow, { opacity: 0 }, { keyframes: { opacity: [0, 1, .3, 1] }, duration: .6, ease: 'none' }, S + 11.4)
       .fromTo(orbGlow, { scale: 1 }, { scale: 1.5, duration: .5, yoyo: true, repeat: 13, transformOrigin: '50% 50%' }, S + 12)
-      .to('#orbHalo', { opacity: .9, duration: 1.2 }, S + 11.6).fromTo('#orbHalo', { scale: 1 }, { scale: 1.1, duration: .5, yoyo: true, repeat: 11, transformOrigin: '1100px 560px' }, S + 12.8);
+      .to('#orbHalo', { opacity: .9, duration: 1.2 }, S + 11.6).fromTo('#orbHalo', { scale: 1, svgOrigin: '1100 560' }, { scale: 1.1, duration: .5, yoyo: true, repeat: 11, svgOrigin: '1100 560' }, S + 12.8);
     tl.to(you.pos, { x: 900, duration: .6 }, S + 12.4); tl.to(you.armR, { rotation: -100, transformOrigin: TOP, duration: .3 }, S + 12.8);
     sub("You helped me. Now let me help you.", S + 15.0, 2.4, 'a');
     sub("Get underground. You have six minutes.", S + 18.0, 2.5, 'a');
-    tl.fromTo('#holo8', { opacity: 0, scaleY: .1 }, { opacity: 1, scaleY: 1, duration: .5, ease: 'back.out(1.5)', transformOrigin: '1100px 545px' }, S + 15.0);
+    tl.fromTo('#holo8', { opacity: 0, scaleY: .1, svgOrigin: '1100 545' }, { opacity: 1, scaleY: 1, duration: .5, ease: 'back.out(1.5)', svgOrigin: '1100 545' }, S + 15.0);
     const cd = { s: 360 };
     tl.fromTo(cd, { s: 360 }, { s: 354, duration: 6, ease: 'none', onUpdate() { const v = Math.max(0, Math.round(cd.s)); $('#cd8').textContent = String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0'); } }, S + 17.8);
-    tl.fromTo('#red8', { opacity: 0 }, { opacity: 0, duration: .01 }, S);
     html(sc, `<rect id="red8" width="1600" height="900" fill="#ff0000" opacity="0" pointer-events="none"/>`);
     tl.fromTo('#red8', { opacity: 0 }, { keyframes: { opacity: [0, .16, 0, .2, 0, .26, 0.14] }, duration: 4.2, ease: 'none' }, S + 18.2);
     scare(you, S + 15); tl.to(you.root, { rotation: -6, duration: .6, transformOrigin: '50% 100%' }, S + 15);
-    tl.to('#end8', { opacity: 1, duration: .15, ease: 'none' }, S + 21.5).to('#endTxt', { opacity: 1, duration: .15, ease: 'none' }, S + 21.6)
+    tl.set('#red8', { opacity: 0 }, S + 21.4).to('#end8', { opacity: 1, duration: .15, ease: 'none' }, S + 21.5).to('#endTxt', { opacity: 1, duration: .15, ease: 'none' }, S + 21.6)
       .to('#subs', { opacity: 0, duration: .1 }, S + 21.5);
     blinks([you], S + 3, S + 21);
   }
