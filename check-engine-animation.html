@@ -114,27 +114,34 @@
   };
 
   function mk(name, parent, x, y, o = {}) {
-    const c = CAST[name], dir = o.dir || 1, sc = o.scale || 1;
-    const arm = (side, extra = '') => `<g transform="translate(${side * 26},-104)"><g class="arm${side < 0 ? 'L' : 'R'}"><line x1="0" y1="0" x2="0" y2="46" stroke="${c.top}" stroke-width="15" stroke-linecap="round"/>${extra}<circle cx="0" cy="49" r="8.5" fill="${c.skin}"/></g></g>`;
-    const leg = side => `<g transform="translate(${side * 11},-44)"><g class="leg${side < 0 ? 'L' : 'R'}"><line x1="0" y1="0" x2="0" y2="38" stroke="${c.pants}" stroke-width="17" stroke-linecap="round"/><ellipse cx="${side < 0 ? 0 : 0}" cy="42" rx="13" ry="7" fill="${c.shoe}"/></g></g>`;
-    const bar = name === 'karen' ? `<line x1="0" y1="44" x2="0" y2="172" stroke="#8b95a5" stroke-width="9" stroke-linecap="round"/><line x1="0" y1="150" x2="0" y2="174" stroke="#4b5563" stroke-width="13" stroke-linecap="round"/>` : '';
-    const w = html(parent, `<g class="pos"><g class="flip" transform="scale(${dir * sc} ${sc})"><g class="root"><g class="bob">
+    const c = CAST[name], dir = o.dir || 1, sc = o.scale || 1, ink = '#3a2a22';
+    const arm = (side, extra = '') => `<g transform="translate(${side * 26},-104)"><g class="arm${side < 0 ? 'L' : 'R'}"><line x1="0" y1="0" x2="0" y2="46" stroke="${c.top}" stroke-width="15" stroke-linecap="round"/><rect x="-7.5" y="30" width="15" height="6" rx="3" fill="#000" opacity=".13"/>${extra}<circle cx="0" cy="49" r="8.5" fill="${c.skin}"/></g></g>`;
+    const leg = side => `<g transform="translate(${side * 11},-44)"><g class="leg${side < 0 ? 'L' : 'R'}"><line x1="0" y1="0" x2="0" y2="38" stroke="${c.pants}" stroke-width="17" stroke-linecap="round"/><ellipse cx="0" cy="42" rx="13" ry="7" fill="${c.shoe}"/><rect x="-13" y="45" width="26" height="3" rx="1.5" fill="#000" opacity=".28"/></g></g>`;
+    const bar = (name === 'karen' && o.bar) ? `<line x1="0" y1="44" x2="0" y2="172" stroke="#8b95a5" stroke-width="9" stroke-linecap="round"/><line x1="0" y1="150" x2="0" y2="174" stroke="#4b5563" stroke-width="13" stroke-linecap="round"/><line x1="-2" y1="60" x2="-2" y2="150" stroke="#fff" stroke-width="2" opacity=".35"/>` : '';
+    const w = html(parent, `<g class="pos">${o.shadow === false ? '' : '<ellipse class="shadow" cx="0" cy="3" rx="48" ry="9" fill="#000" opacity=".28"/>'}<g class="flip" transform="scale(${dir * sc} ${sc})"><g class="root"><g class="bob">
       ${arm(-1)}${leg(-1)}${leg(1)}
       <rect x="-29" y="-114" width="58" height="74" rx="26" fill="${c.top}"/>
       <rect x="-29" y="-66" width="58" height="24" rx="10" fill="${c.pants}" opacity=".35"/>
-      <g transform="translate(0,-152)">${c.back}<circle r="44" fill="${c.skin}"/>${c.front}
-        <ellipse cx="-16" cy="5" rx="5.5" ry="8" fill="#1b1b1b"/><ellipse cx="16" cy="5" rx="5.5" ry="8" fill="#1b1b1b"/>
-        <circle cx="-14" cy="2" r="2.4" fill="#fff"/><circle cx="18" cy="2" r="2.4" fill="#fff"/>
+      <path d="M0 -108 V-60" stroke="#000" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+      <rect x="-29" y="-62" width="58" height="6" fill="#111827" opacity=".35"/><rect x="-5" y="-63" width="10" height="8" rx="2" fill="#e5e7eb" opacity=".7"/>
+      <path d="M-24 -100 Q-14 -112 -4 -104" stroke="#fff" stroke-opacity=".22" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g transform="translate(0,-152)">${c.back}<circle r="44" fill="${c.skin}"/><path d="M26 -30 Q44 -6 30 26" stroke="#000" stroke-opacity=".08" stroke-width="12" fill="none"/>${c.front}
+        <g class="eyes"><ellipse cx="-16" cy="5" rx="5.5" ry="8" fill="#1b1b1b"/><ellipse cx="16" cy="5" rx="5.5" ry="8" fill="#1b1b1b"/>
+        <circle cx="-14" cy="2" r="2.6" fill="#fff"/><circle cx="18" cy="2" r="2.6" fill="#fff"/><circle cx="-18" cy="9" r="1.4" fill="#fff" opacity=".8"/><circle cx="14" cy="9" r="1.4" fill="#fff" opacity=".8"/></g>
+        <g class="bCalm"><path d="M-23 -10 Q-16 -14 -9 -10 M9 -10 Q16 -14 23 -10" stroke="${ink}" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+        <g class="bWorry" opacity="0"><path d="M-25 -4 L-8 -14 M25 -4 L8 -14" stroke="${ink}" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>
         <circle cx="-28" cy="18" r="6" fill="#ff8aa0" opacity=".55"/><circle cx="28" cy="18" r="6" fill="#ff8aa0" opacity=".55"/>
         ${c.face}
         <path class="mS" d="M-9 20 Q0 28 9 20" stroke="#5a1020" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <ellipse class="mO" cx="0" cy="24" rx="7" ry="10" fill="#5a1020" opacity="0"/>
+        <ellipse class="mO" cx="0" cy="24" rx="7" ry="10" fill="#5a1020" opacity="0"/><ellipse cx="0" cy="28" rx="4" ry="3" fill="#ff7b8f" opacity="0" class="tongue"/>
+        <path class="sweat" d="M40 -22 Q32 -6 40 2 Q48 -6 40 -22Z" fill="#8fd3ff" stroke="#e6f6ff" stroke-width="1.5" opacity="0"/>
       </g>
       ${arm(1, bar)}
     </g></g></g></g>`).firstChild;
     gsap.set(w, { x, y });
     const q = s => w.querySelector(s);
-    return { pos: w, root: q('.root'), bob: q('.bob'), legL: q('.legL'), legR: q('.legR'), armL: q('.armL'), armR: q('.armR'), mS: q('.mS'), mO: q('.mO') };
+    return { pos: w, root: q('.root'), bob: q('.bob'), legL: q('.legL'), legR: q('.legR'), armL: q('.armL'), armR: q('.armR'), mS: q('.mS'), mO: q('.mO'),
+      bCalm: q('.bCalm'), bWorry: q('.bWorry'), sweat: q('.sweat'), eyes: q('.eyes'), shadow: q('.shadow') };
   }
 
   /* ------------------------------------------------------------------ *
@@ -157,8 +164,23 @@
     tl.to([c.legL, c.legR, c.armL, c.armR], { rotation: 0, duration: .18, transformOrigin: TOP }, t)
       .to(c.bob, { y: 0, duration: .15 }, t);
   }
-  function scare(c, t) { tl.set(c.mS, { opacity: 0 }, t).set(c.mO, { opacity: 1 }, t); }
-  function calm(c, t) { tl.set(c.mS, { opacity: 1 }, t).set(c.mO, { opacity: 0 }, t); }
+  function scare(c, t) { tl.set(c.mS, { opacity: 0 }, t).set(c.mO, { opacity: 1 }, t).set(c.bCalm, { opacity: 0 }, t).set(c.bWorry, { opacity: 1 }, t).set(c.sweat, { opacity: .9 }, t); }
+  function calm(c, t) { tl.set(c.mS, { opacity: 1 }, t).set(c.mO, { opacity: 0 }, t).set(c.bCalm, { opacity: 1 }, t).set(c.bWorry, { opacity: 0 }, t).set(c.sweat, { opacity: 0 }, t); }
+  function blinks(cs, t0, t1) {
+    cs.forEach((c, i) => { for (let t = t0 + .5 + i * .45; t < t1; t += 2.1 + (i % 3) * .5) tl.fromTo(c.eyes, { scaleY: 1 }, { scaleY: .08, duration: .07, yoyo: true, repeat: 1, ease: 'none', transformOrigin: '50% 50%' }, t); });
+  }
+  function beacon(parent, x, y, t, d) {
+    const g = html(parent, `<g transform="translate(${x},${y})" opacity="0"><g class="wedge"><polygon points="0,0 1000,-150 1000,150" fill="#ff2b2b" opacity=".2"/><polygon points="0,0 -1000,-150 -1000,150" fill="#ff2b2b" opacity=".2"/></g><circle r="20" fill="#ff3b3b" filter="url(#glow)"/><rect x="-26" y="14" width="52" height="12" rx="4" fill="#4b5563"/></g>`).firstChild;
+    tl.set(g, { opacity: 1 }, t).fromTo(g.querySelector('.wedge'), { rotation: 0 }, { rotation: 360 * Math.max(1, Math.round(d / 1.4)), duration: d, ease: 'none', transformOrigin: '50% 50%' }, t).set(g, { opacity: 0 }, t + d);
+  }
+  function burst(parent, x, y, t, n = 18, col = '#ffb347', r0 = 80, r1 = 260) {
+    for (let i = 0; i < n; i++) {
+      const sp = html(parent, `<line x1="0" y1="0" x2="${rnd(8, 22)}" y2="0" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity="0"/>`).firstChild;
+      const a = rnd(0, Math.PI * 2), r = rnd(r0, r1);
+      gsap.set(sp, { x, y, rotation: a * 180 / Math.PI });
+      tl.fromTo(sp, { opacity: 1, x, y }, { x: x + Math.cos(a) * r, y: y + Math.sin(a) * r + 40, opacity: 0, duration: rnd(.35, .7), ease: 'power2.out' }, t + (i % 5) * .02);
+    }
+  }
   function cover(c, t) { tl.to([c.armL, c.armR], { rotation: 165, duration: .15, transformOrigin: TOP }, t); }
   function shake(el, t, amp = 14, d = .45) {
     tl.fromTo(el, { x: 0, y: 0 }, { keyframes: { x: [0, -amp, amp, -amp * .6, amp * .5, 0], y: [0, amp * .5, -amp * .4, amp * .3, -amp * .2, 0] }, duration: d, ease: 'none' }, t);
@@ -210,12 +232,22 @@
       ${Array.from({ length: 12 }, (_, i) => `<line x1="${i * 140}" y1="900" x2="${300 + i * 90}" y2="724" stroke="#8a91a1" stroke-width="2" opacity=".6"/>`).join('')}
       <rect x="470" y="130" width="560" height="96" rx="14" fill="#d62828"/><text x="750" y="200" text-anchor="middle" class="bang" font-size="78" fill="#fff" letter-spacing="8">${STORE}</text>`);
     shelves(sc, 60, 420, 280, 716, 4); shelves(sc, 520, 1100, 320, 716, 3, .9);
+    html(sc, `<g transform="translate(110,118)"><rect width="78" height="110" rx="5" fill="#ffd166" stroke="#7a5a00" stroke-width="4"/><circle cx="39" cy="42" r="20" fill="#ef476f"/><rect x="12" y="72" width="54" height="9" fill="#333"/><rect x="12" y="88" width="36" height="7" fill="#333"/></g>
+      <g transform="translate(220,128)"><rect width="92" height="96" rx="5" fill="#06d6a0" stroke="#04694f" stroke-width="4"/><text x="46" y="48" text-anchor="middle" class="bang" font-size="44" fill="#fff">SALE</text><text x="46" y="82" text-anchor="middle" class="bang" font-size="28" fill="#04442f">50% OFF</text></g>
+      <g transform="translate(330,122)"><rect width="84" height="104" rx="5" fill="#118ab2" stroke="#0a5570" stroke-width="4"/><path d="M14 74 L42 24 L70 74Z" fill="#fff"/><rect x="36" y="40" width="12" height="20" fill="#118ab2"/></g>
+      <g transform="translate(1070,128)"><rect width="70" height="90" rx="5" fill="#f4a261" stroke="#8a4b1f" stroke-width="4"/><circle cx="35" cy="40" r="18" fill="#264653"/><circle cx="35" cy="40" r="7" fill="#f4a261"/></g>
+      ${[0, 1, 2].map(i => `<g transform="translate(${436 + i * 28},${716 - 40})"><rect width="26" height="38" rx="5" fill="#d62828" stroke="#7a1111" stroke-width="3"/><rect y="12" width="26" height="12" fill="#fff"/></g>`).join('')}
+      <g transform="translate(450,640)"><rect width="26" height="38" rx="5" fill="#d62828" stroke="#7a1111" stroke-width="3"/><rect y="12" width="26" height="12" fill="#fff"/></g>
+      ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<polygon points="${60 + i * 190 + 10},94 ${60 + i * 190 + 140},94 ${60 + i * 190 + 220},720 ${60 + i * 190 - 70},720" fill="#fffef0" opacity=".05"/><ellipse cx="${60 + i * 190 + 75}" cy="790" rx="96" ry="13" fill="#fff" opacity=".2"/>`).join('')}`);
     html(sc, `<rect x="1160" y="280" width="300" height="456" rx="10" fill="#27303f"/>
       <g clip-path="url(#doorClip)"><rect x="1180" y="300" width="260" height="420" fill="url(#night)"/>
         <rect x="1180" y="640" width="260" height="80" fill="url(#asphalt)"/><circle cx="1330" cy="380" r="40" fill="#ffe9a0" opacity=".6" filter="url(#soft)"/>
         <g id="dL"><rect x="1180" y="300" width="130" height="420" fill="#9fd4ff" opacity=".35" stroke="#e5e7eb" stroke-width="8"/></g>
         <g id="dR"><rect x="1310" y="300" width="130" height="420" fill="#9fd4ff" opacity=".35" stroke="#e5e7eb" stroke-width="8"/></g></g>
-      <g id="bolt" opacity="0"><rect x="1160" y="480" width="300" height="34" rx="6" fill="#4b5563" stroke="#111" stroke-width="5"/><rect x="1270" y="470" width="80" height="54" rx="8" fill="#9ca3af" stroke="#111" stroke-width="5"/><circle cx="1310" cy="497" r="9" fill="#111"/></g>`);
+      <g id="bolt" opacity="0"><rect x="1160" y="480" width="300" height="34" rx="6" fill="#4b5563" stroke="#111" stroke-width="5"/><rect x="1270" y="470" width="80" height="54" rx="8" fill="#9ca3af" stroke="#111" stroke-width="5"/><circle cx="1310" cy="497" r="9" fill="#111"/></g>
+      <g id="openS"><rect x="1250" y="382" width="120" height="46" rx="10" fill="#16a34a" stroke="#fff" stroke-width="4"/><text x="1310" y="414" text-anchor="middle" class="bang" font-size="32" fill="#fff" letter-spacing="3">OPEN</text></g>
+      <g id="closedS"><rect x="1250" y="382" width="120" height="46" rx="10" fill="#dc2626" stroke="#fff" stroke-width="4"/><text x="1310" y="414" text-anchor="middle" class="bang" font-size="30" fill="#fff" letter-spacing="2">CLOSED</text></g>`);
+    gsap.set('#closedS', { scaleX: 0, transformOrigin: '50% 50%' });
     gsap.set('#dL', { x: -130 }); gsap.set('#dR', { x: 130 });
     const names = ['arthur', 'james', 'chloe', 'karen'], fin = [380, 530, 680, 830];
     const cs = names.map((n, i) => mk(n, sc, 1850, GROUND, { dir: -1 }));
@@ -241,6 +273,9 @@
       .fromTo('#red1', { opacity: 0 }, { keyframes: { opacity: [0, .6, 0, .65, 0, .6, 0, .65, .35] }, duration: 3, ease: 'none' }, 5.7)
       .fromTo(sc, { scale: 1 }, { scale: 1.06, transformOrigin: '50% 60%', duration: 4.2, ease: 'power1.in' }, 5.5);
     sfx(sc, 'LOCKED IN', 800, 330, 6.9, { size: 100, fill: '#ff4d4d', hold: 1.4, rot: 3 });
+    tl.to('#openS', { scaleX: 0, duration: .1, transformOrigin: '50% 50%', ease: 'none' }, 5.32).to('#closedS', { scaleX: 1, duration: .1, transformOrigin: '50% 50%', ease: 'none' }, 5.42);
+    beacon(sc, 1310, 252, 5.7, 4.2); blinks(cs, 1.5, 10);
+    burst(sc, 1310, 497, 5.32, 12, '#ffe08a', 30, 130);
   }
 
   /* ================================================================== *
@@ -254,8 +289,8 @@
     // back aisle headlight pairs
     const hx = [1020, 1160, 1300, 1440];
     const hl = hx.map(x => html(sc, `<g opacity="0">
-      <polygon points="${x - 34},548 ${x - 1100},330 ${x - 1100},820" fill="url(#beamL)" opacity=".42"/>
-      <circle cx="${x - 34}" cy="560" r="64" fill="url(#hlGlow)"/><circle cx="${x + 34}" cy="560" r="64" fill="url(#hlGlow)"/>
+      <polygon points="${x - 34},548 ${x - 1100},330 ${x - 1100},820" fill="url(#beamL)" opacity=".6"/><rect x="${x - 260}" y="556" width="520" height="9" rx="4" fill="#fff" opacity=".55" filter="url(#soft)"/>
+      <circle cx="${x - 34}" cy="560" r="100" fill="url(#hlGlow)"/><circle cx="${x + 34}" cy="560" r="100" fill="url(#hlGlow)"/>
       <circle cx="${x - 34}" cy="560" r="21" fill="#fffde0"/><circle cx="${x + 34}" cy="560" r="21" fill="#fffde0"/>
       <path d="M${x - 62} 528 L${x - 8} 546 M${x + 62} 528 L${x + 8} 546" stroke="#0b0710" stroke-width="9" stroke-linecap="round"/></g>`).firstChild);
     const names = ['arthur', 'james', 'chloe', 'karen'], xs = [230, 350, 470, 590];
@@ -266,11 +301,13 @@
     // missiles
     const miss = [];
     for (let i = 0; i < 16; i++) {
-      const el = html(sc, `<g opacity="0">${i % 2 ? rotor(rnd(24, 36)) : filt()}</g>`).firstChild;
-      miss.push(el); gsap.set(el, { x: rnd(1050, 1500), y: rnd(300, 640) });
-      const tx = rnd(120, 700), ty = rnd(420, 800);
-      tl.fromTo(el, { opacity: 1, rotation: 0 }, { x: tx, y: ty, rotation: rnd(-900, 900), duration: rnd(.75, 1.05), ease: 'power1.in' }, S + 1.1 + i * .16)
-        .to(el, { opacity: 0, duration: .08 }, S + 2.0 + i * .16 + .02);
+      const shape = i % 2 ? rotor(rnd(24, 36)) : filt();
+      const x0 = rnd(1050, 1500), y0 = rnd(300, 640), tx = rnd(120, 700), ty = rnd(420, 800), rot = rnd(-900, 900), dur = rnd(.75, 1.05), st = S + 1.1 + i * .16;
+      [[1, 0], [.22, .045], [.1, .09]].forEach(([op, dl]) => {
+        const el = html(sc, `<g opacity="0">${shape}</g>`).firstChild; gsap.set(el, { x: x0, y: y0 });
+        tl.fromTo(el, { opacity: op, rotation: 0 }, { x: tx, y: ty, rotation: rot, duration: dur, ease: 'power1.in' }, st + dl)
+          .to(el, { opacity: 0, duration: .08 }, S + 2.02 + i * .16 + dl);
+      });
     }
     [[1.9, 0], [2.6, 2], [3.3, 1], [3.9, 3]].forEach(([t, k]) => {
       const c = cs[k];
@@ -278,6 +315,12 @@
       cover(c, S + t); tl.to([c.armL, c.armR], { rotation: 0, duration: .2, transformOrigin: TOP }, S + t + .6);
     });
     shake(sc, S + 2.0, 8, .3); shake(sc, S + 3.4, 8, .3);
+    beacon(sc, 800, 96, S, 9.7); blinks(cs, S + .5, S + 10);
+    for (let i = 0; i < 34; i++) {
+      const d = html(sc, `<circle r="${rnd(1.5, 3.5)}" fill="#fff" opacity="0"/>`).firstChild, x0 = rnd(300, 1100), y0 = rnd(400, 720);
+      tl.fromTo(d, { x: x0, y: y0, opacity: 0 }, { x: x0 - rnd(60, 200), y: y0 - rnd(20, 90), opacity: rnd(.35, .7), duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, S + 5.0 + rnd(0, 1.5));
+    }
+    burst(sc, 560, 520, S + 2.0, 8, '#ffd9a0', 30, 120);
     sfx(sc, 'WHOOSH!', 520, 300, S + 1.5, { size: 96, fill: '#fff', rot: -10 });
     // headlights roar on
     hl.forEach((g, i) => {
@@ -296,7 +339,7 @@
   {
     const S = 20, sc = $('#s3');
     sceneIn(3, S);
-    html(sc, `<rect width="1600" height="900" fill="#1a0f1c"/><rect y="720" width="1600" height="180" fill="#2a2433"/><rect y="716" width="1600" height="6" fill="#3d3450"/>`);
+    html(sc, `<rect width="1600" height="900" fill="#1a0f1c"/><rect y="118" width="1600" height="16" fill="#2a2433"/><rect y="150" width="1600" height="10" fill="#2a2433"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<rect x="${i * 190 + 40}" y="110" width="12" height="60" fill="#2a2433"/>`).join("")}<rect y="720" width="1600" height="180" fill="#2a2433"/><rect y="716" width="1600" height="6" fill="#3d3450"/>`);
     shelves(sc, 60, 520, 300, 716, 3, .5); shelves(sc, 620, 900, 330, 716, 3, .5);
     html(sc, `<ellipse cx="800" cy="812" rx="600" ry="52" fill="url(#oilG)"/><ellipse cx="620" cy="800" rx="170" ry="9" fill="#9b8cff" opacity=".35"/><ellipse cx="1000" cy="820" rx="120" ry="7" fill="#ff7ad9" opacity=".3"/>`);
     html(sc, `<rect id="red3" width="1600" height="900" fill="#ff0000" opacity=".12"/>`);
@@ -344,7 +387,7 @@
     const cartSVG = `<g><path d="M-62 -92 L62 -92 L46 -30 L-46 -30Z" fill="#cbd5e1" stroke="#64748b" stroke-width="4"/>${[-70, -50, -30].map(y => `<line x1="-56" x2="56" y1="${y - 10}" y2="${y - 10}" stroke="#94a3b8" stroke-width="3"/>`).join('')}${[-30, 0, 30].map(x => `<line x1="${x}" x2="${x * .8}" y1="-92" y2="-30" stroke="#94a3b8" stroke-width="3"/>`).join('')}
       <path d="M62 -92 L88 -116" stroke="#64748b" stroke-width="7" stroke-linecap="round"/><circle cx="-34" cy="-12" r="13" fill="#1e293b"/><circle cx="34" cy="-12" r="13" fill="#1e293b"/>
       <circle cx="-32" cy="-66" r="9" fill="#ff2b2b" filter="url(#glow)"/><circle cx="-6" cy="-66" r="9" fill="#ff2b2b" filter="url(#glow)"/>
-      <path d="M-44 -82 L-24 -74 M10 -82 L-12 -74" stroke="#1a0f1c" stroke-width="5" stroke-linecap="round"/></g>`;
+      <path d="M-44 -82 L-24 -74 M10 -82 L-12 -74" stroke="#1a0f1c" stroke-width="5" stroke-linecap="round"/><g stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"><line x1="100" y1="-84" x2="215" y2="-84"/><line x1="96" y1="-58" x2="250" y2="-58"/><line x1="90" y1="-32" x2="195" y2="-32"/></g></g>`;
     const cartEls = [0, 1, 2, 3].map(i => { const g = html(sc, `<g>${cartSVG}</g>`).firstChild; gsap.set(g, { x: 1900 + i * 150, y: GROUND + 4 }); return g; });
     cartEls.forEach((g, i) => {
       tl.fromTo(g, { x: 1900 + i * 150 }, { x: 1085, duration: 2.5 - i * .1, ease: 'none' }, S + 2.2 + i * .12)
@@ -357,6 +400,9 @@
     });
     cartEls.forEach((g, i) => { tl.to(g, { x: -300, duration: 2.0 + i * .1, ease: 'power1.in' }, S + 5.0 + i * .08); });
     sfx(sc, 'CRASH!', 1050, 380, S + 5.0, { size: 130, fill: '#ff9d3d' });
+    burst(sc, 1000, 720, S + 5.0, 26, '#ffb347', 60, 320); beacon(sc, 800, 96, S, 9.7);
+    tl.set(chloe.shadow, { opacity: 0 }, S + 4.5).set(chloe.shadow, { opacity: .28 }, S + 5.3);
+    blinks([james], S + 3.6, S + 10);
     caption(sc, 'ACT II · UNDER THE HOOD', '');
     tl.fromTo('#red3', { opacity: .12 }, { keyframes: { opacity: [.12, .3, .1, .32, .12] }, duration: 1.4, ease: 'none', repeat: 4 }, S);
   }
@@ -369,6 +415,9 @@
     sceneIn(4, S);
     html(sc, `<rect width="1600" height="900" fill="#130d1b"/><rect y="720" width="1600" height="180" fill="#241d30"/><rect y="716" width="1600" height="6" fill="#3d3450"/>`);
     shelves(sc, 40, 640, 300, 716, 3, .4);
+    html(sc, `${[0, 1, 2, 3, 4, 5, 6].map(i => `<g class="fx4"><rect x="${40 + i * 230}" y="60" width="150" height="14" rx="7" fill="#fffef0"/><polygon points="${50 + i * 230},74 ${180 + i * 230},74 ${250 + i * 230},700 ${-20 + i * 230},700" fill="#fffef0" opacity=".05"/></g>`).join('')}
+      <g transform="translate(780,520)"><rect width="150" height="90" rx="8" fill="#fbbf24" stroke="#111" stroke-width="5"/>${[0, 1, 2, 3, 4].map(i => `<polygon points="${i * 34},0 ${i * 34 + 17},0 ${i * 34 - 17 + 17},90 ${i * 34 - 17},90" fill="#111" opacity=".85"/>`).join('')}<text x="75" y="58" text-anchor="middle" class="bang" font-size="34" fill="#111" stroke="#fbbf24" stroke-width="3" paint-order="stroke">DANGER</text></g>`);
+    gsap.set('.fx4', { opacity: .5 });
     // storefront window (right)
     html(sc, `<rect x="1290" y="170" width="300" height="548" fill="#0a1226"/><rect x="1290" y="170" width="300" height="548" fill="none" stroke="#6b7280" stroke-width="12"/>
       <circle cx="1440" cy="300" r="60" fill="#dbe7ff" opacity=".12" filter="url(#soft)"/>`);
@@ -378,7 +427,7 @@
     html(sc, `<g transform="translate(1030,430)"><rect x="-70" y="-50" width="140" height="190" rx="12" fill="#6b7280" stroke="#1f2937" stroke-width="6"/><rect x="-50" y="-30" width="100" height="70" rx="6" fill="#111827"/>
       <rect id="lever" x="-10" y="-22" width="20" height="54" rx="6" fill="#ef4444"/><text y="80" text-anchor="middle" class="bang" font-size="32" fill="#facc15">MAIN</text><text y="115" text-anchor="middle" class="bang" font-size="26" fill="#facc15">⚠ 480V</text>
       <circle cx="82" cy="-6" r="9" fill="#d1d5db" stroke="#111" stroke-width="3"/><circle cx="82" cy="30" r="9" fill="#d1d5db" stroke="#111" stroke-width="3"/></g>`);
-    const karen = mk('karen', sc, 420, GROUND, { dir: 1 });
+    const karen = mk('karen', sc, 420, GROUND, { dir: 1, bar: true });
     const arthur = mk('arthur', sc, 860, GROUND, { dir: 1 });
     const james = mk('james', sc, 220, GROUND, { dir: 1, scale: .92 }), chloe = mk('chloe', sc, 120, GROUND, { dir: 1, scale: .92 });
     html(sc, `<rect id="lights4" width="1600" height="900" fill="#05020a" opacity=".25"/>`);
@@ -437,6 +486,14 @@
       .to('#lever', { y: 18, duration: .12 }, S + 4.8)
       .to([james.pos, chloe.pos, karen.pos, arthur.pos], { rotation: -5, duration: .5, ease: 'sine.inOut', yoyo: true, repeat: 7 }, S + 4.8);
     sfx(sc, 'ZZZAAP!', 1030, 300, S + 4.8, { size: 130, fill: '#fff27a', hold: .9 });
+    for (let k = 0; k < 5; k++) {
+      let pts = [[1112, 440]], a = rnd(Math.PI * .5, Math.PI * 1.5) + (k % 2 ? 0 : Math.PI * .1);
+      for (let j = 0; j < 7; j++) { const [px, py] = pts[pts.length - 1]; a += rnd(-.7, .7); pts.push([px + Math.cos(a) * rnd(18, 34), py + Math.sin(a) * rnd(18, 34)]); }
+      const arc = html(sc, `<polyline points="${pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="#cfeaff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0" filter="url(#glow)"/>`).firstChild;
+      tl.fromTo(arc, { opacity: 0 }, { keyframes: { opacity: [0, 1, 0, .8, 0, 1, 0, .9, 0, 1, 0, .7, 0, 1, 0] }, duration: 1.6, ease: 'none' }, S + 4.8 + k * .07);
+    }
+    tl.fromTo('.fx4', { opacity: .5 }, { keyframes: { opacity: [.5, 1, .1, .9, 0, .8, 0, .6, 0] }, duration: 1.0, ease: 'none' }, S + 4.8);
+    beacon(sc, 800, 96, S + 4.8, 4.9); blinks([james, chloe, karen, arthur], S + 1.6, S + 10);
     // glass blows out
     tl.fromTo('#flash', { opacity: 0 }, { opacity: .95, duration: .08, ease: 'none' }, S + 6.4).to('#flash', { opacity: 0, duration: .7, ease: 'power2.out' }, S + 6.48);
     shards.forEach((s, i) => {
@@ -466,8 +523,20 @@
       <rect x="-20" y="676" width="820" height="12" fill="#12182b"/>`);
     const sign = html(sc, `<g id="sign5"><rect x="130" y="120" width="560" height="96" rx="14" fill="#d62828"/><text x="410" y="192" text-anchor="middle" class="bang" font-size="76" fill="#fff" letter-spacing="8">${STORE}</text></g>
       <rect id="signDim" x="130" y="120" width="560" height="96" rx="14" fill="#05070f" opacity="0"/>`);
+    const cracks = [...html(sc, `${[[-1, 0], [1, 0], [-1, 1], [1, 1], [0, 1]].map(([dx, dy], k) => { let x = 1115, y = 818 + dy * 18, d = `M${x} ${y}`; for (let j = 0; j < 6; j++) { x += dx * rnd(40, 90) + (dx ? 0 : rnd(-40, 40)); y += rnd(-12, 16) + dy * 6; d += ` L${x} ${y}`; } return `<path d="${d}" stroke="#ff2b4d" stroke-width="${3 + (k % 2)}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".12" filter="url(#glow)"/>`; }).join('')}`).querySelectorAll('path')];
+    html(sc, `<g transform="translate(1500,330)"><rect x="-6" width="12" height="360" fill="#374151"/><rect x="-60" y="-8" width="80" height="14" rx="7" fill="#374151"/><polygon points="-58,6 18,6 120,350 -160,350" fill="#ffe9a0" opacity=".12"/><circle cx="-40" cy="2" r="16" fill="#ffe9a0" filter="url(#glow)"/></g>`);
     const names = ['arthur', 'james', 'chloe', 'karen'], land = [920, 1050, 1180, 1310];
-    const cs = names.map((n, i) => mk(n, sc, 560 + i * 36, 600, { dir: 1 }));
+    const cs = names.map((n, i) => mk(n, sc, 560 + i * 36, 600, { dir: 1, bar: n === 'karen' }));
+    for (let i = 0; i < 16; i++) {
+      const sm = html(sc, `<circle r="${rnd(26, 52)}" fill="#8b93a7" opacity="0" filter="url(#soft)"/>`).firstChild, x0 = rnd(450, 740);
+      tl.fromTo(sm, { x: x0, y: 560, opacity: 0, scale: .6 }, { x: x0 + rnd(-60, 100), y: 560 - rnd(160, 300), opacity: rnd(.2, .35), scale: 1.6, duration: 3.2, ease: 'sine.out' }, S + .3 + i * .55)
+        .to(sm, { opacity: 0, duration: 1.2 }, S + 2.3 + i * .55);
+    }
+    for (let i = 0; i < 12; i++) {
+      const g = html(sc, `<polygon points="0,0 ${rnd(8, 18)},${rnd(2, 8)} ${rnd(2, 8)},${rnd(14, 26)}" fill="#bfe3ff" opacity="0"/>`).firstChild, x0 = rnd(440, 750);
+      tl.fromTo(g, { x: x0, y: rnd(340, 420), opacity: .9, rotation: 0 }, { y: 680 + rnd(0, 120), rotation: rnd(-360, 360), opacity: .9, duration: rnd(.9, 1.5), ease: 'power2.in' }, S + .1 + i * .08)
+        .to(g, { opacity: 0, duration: .4 }, S + 2.5);
+    }
     cs.forEach(c => scare(c, S));
     caption(sc, 'ACT III · THE TWIST', '');
     // heartbeat rings
@@ -484,6 +553,7 @@
         .set(c.root, { rotation: 0 }, t0 + .92)
         .to(c.bob, { y: 24, duration: .1 }, t0 + .9).to(c.bob, { y: 0, duration: .35 }, t0 + 1.05)
         .to([c.legL, c.legR], { rotation: 0, duration: .01 }, t0 + .9);
+      tl.set(c.shadow, { opacity: 0 }, t0).set(c.shadow, { opacity: .28 }, t0 + .92);
       tl.to([c.legL, c.legR], { rotation: 40, transformOrigin: TOP, duration: .3 }, t0).to([c.armL, c.armR], { rotation: -160, transformOrigin: TOP, duration: .3 }, t0)
         .to([c.armL, c.armR, c.legL, c.legR], { rotation: 0, duration: .25, transformOrigin: TOP }, t0 + .95);
     });
@@ -502,6 +572,7 @@
     beats.forEach((b, i) => {
       tl.fromTo(rings[i], { opacity: .9, attr: { rx: 20, ry: 5 } }, { opacity: 0, attr: { rx: 420, ry: 70 }, duration: 1.1, ease: 'power2.out' }, S + b);
       cs.forEach(c => { tl.fromTo(c.bob, { y: 0 }, { y: -9, duration: .09, yoyo: true, repeat: 1, ease: 'power2.out' }, S + b); });
+      tl.fromTo(cracks, { opacity: .12 }, { keyframes: { opacity: [.12, .95, .35, .9, .12] }, duration: .6, ease: 'none' }, S + b);
       tl.fromTo('#dead5', { opacity: .55 }, { opacity: .38, duration: .08, yoyo: true, repeat: 1, ease: 'none' }, S + b);
     });
     sfx(sc, 'thump-thump', 1200, 650, S + 4.8, { size: 70, fill: '#ff4d6d', stroke: '#1a0710', hold: .8, rot: 0 });
@@ -509,6 +580,7 @@
     sfx(sc, 'THUMP-THUMP', 1200, 650, S + 8.0, { size: 100, fill: '#ff4d6d', stroke: '#1a0710', hold: 1.2, rot: 0 });
     cs.forEach(c => { calm(c, S + 3.9); scare(c, S + 5.5); });
     tl.fromTo(sc, { scale: 1 }, { scale: 1.1, transformOrigin: '70% 90%', duration: 9, ease: 'power1.in' }, S + .5);
+    blinks(cs, S + 4, S + 10);
   }
 
   /* ================================================================== *
@@ -536,17 +608,17 @@
         <path d="M-92 -176 L-70 -186 L-20 -186" stroke="#7db3ff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/><path d="M30 -186 L92 -186" stroke="#7db3ff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/>
         <path d="M-210 -92 Q-120 -108 -30 -96" stroke="#7db3ff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".5"/>
       </g></g>
-      <g transform="translate(-190,-22)"><circle r="52" fill="#0f172a"/><circle r="30" fill="#cbd5e1"/><circle r="10" fill="#475569"/></g>
+      <rect x="-298" y="-62" width="46" height="18" rx="3" fill="#f8fafc" stroke="#12315c" stroke-width="3"/><text x="-275" y="-49" text-anchor="middle" class="sans" font-weight="800" font-size="9" fill="#12315c">CHK ENG</text><circle id="carGlow" cx="300" cy="-80" r="120" fill="url(#hlGlow)" opacity="0"/><g transform="translate(-190,-22)"><circle r="52" fill="#0f172a"/><circle r="30" fill="#cbd5e1"/><circle r="10" fill="#475569"/></g>
       <g transform="translate(190,-22)"><circle r="52" fill="#0f172a"/><circle r="30" fill="#cbd5e1"/><circle r="10" fill="#475569"/></g></g></g>`).firstChild.firstChild;
     // glowing sign
-    html(sc, `<g id="sign6" opacity="0"><ellipse cx="800" cy="170" rx="720" ry="150" fill="url(#redGlow)" opacity=".7"/>
+    html(sc, `<g id="sign6" opacity="0"><ellipse cx="800" cy="170" rx="720" ry="150" fill="url(#redGlow)" opacity=".7"/><g class="gear" transform="translate(110,170)"><circle r="26" fill="none" stroke="#ff6b6b" stroke-width="12" stroke-dasharray="9 7"/><circle r="9" fill="#ff6b6b"/></g><g class="gear" transform="translate(1490,170)"><circle r="26" fill="none" stroke="#ff6b6b" stroke-width="12" stroke-dasharray="9 7"/><circle r="9" fill="#ff6b6b"/></g>
       <rect x="170" y="100" width="1260" height="140" rx="22" fill="#12040a" stroke="#ff4d4d" stroke-width="8" filter="url(#glow)"/>
       <text x="800" y="205" text-anchor="middle" class="bang" font-size="104" fill="#ff6b6b" letter-spacing="8" filter="url(#glow)">INSTALLATION COMPLETE</text></g>
       <text id="storeS" x="800" y="76" text-anchor="middle" class="sans" font-weight="800" font-size="22" letter-spacing="10" fill="#ff9a9a" opacity="0">${STORE}</text>`);
     html(sc, `<rect id="tint6" width="1600" height="900" fill="#ff0000" opacity="0"/>`);
     caption(sc, 'ACT III · INSTALLATION COMPLETE', '');
     const names = ['arthur', 'james', 'chloe', 'karen'], stand = [500, 620, 740, 860];
-    const cs = names.map((n, i) => mk(n, sc, -200 - i * 120, 868, { dir: 1, scale: .96 }));
+    const cs = names.map((n, i) => mk(n, sc, -200 - i * 120, 868, { dir: 1, scale: .96, bar: n === 'karen' }));
     cs.forEach((c, i) => {
       const t0 = S + .2 + i * .15, d = 2.6;
       tl.fromTo(c.pos, { x: -200 - i * 120 }, { x: stand[i], duration: d, ease: 'power1.out' }, t0);
@@ -567,6 +639,16 @@
     tl.fromTo('#paintRect', { attr: { width: 0 } }, { attr: { width: 700 }, duration: 1.6, ease: 'power1.inOut' }, S + 5.4)
       .to(cs.map(c => c.root), { scale: .95, transformOrigin: '50% 100%', duration: .5 }, S + 5.4);
     sfx(sc, 'NO DOORS?!', 800, 480, S + 5.5, { size: 120, fill: '#fff', hold: 1.3, rot: -3 });
+    // progress bar: INSTALLING...
+    html(sc, `<g id="inst" opacity="0"><text id="instTxt" x="800" y="118" text-anchor="middle" class="sans" font-weight="800" font-size="30" letter-spacing="6" fill="#ff9a9a">INSTALLING… 0%</text>
+      <rect x="500" y="136" width="600" height="28" rx="14" fill="#12040a" stroke="#ff6b6b" stroke-width="3"/><rect id="instBar" x="505" y="141" width="0" height="18" rx="9" fill="#ff6b6b"/></g>`);
+    const prog = { v: 0 };
+    tl.fromTo('#inst', { opacity: 0 }, { opacity: 1, duration: .3 }, S + 5.2)
+      .fromTo(prog, { v: 0 }, { v: 100, duration: 1.7, ease: 'none', onUpdate() { const v = Math.round(prog.v); $('#instBar').setAttribute('width', 590 * v / 100); $('#instTxt').textContent = 'INSTALLING… ' + v + '%'; } }, S + 5.3)
+      .to('#inst', { opacity: 0, duration: .15 }, S + 7.05)
+      .fromTo('.gear', { rotation: 0 }, { rotation: 360, duration: 3, ease: 'none', transformOrigin: '50% 50%' }, S + 7.1)
+      .to('#carGlow', { opacity: .9, duration: .5 }, S + 7.4);
+    blinks(cs, S + 3, S + 10);
     // sign buzzes on
     tl.fromTo('#sign6', { opacity: 0 }, { keyframes: { opacity: [0, 1, 0, .8, .1, 1, .3, 1, .6, 1, .85, 1] }, duration: 1.8, ease: 'none' }, S + 7.1)
       .fromTo('#tint6', { opacity: 0 }, { keyframes: { opacity: [0, .3, 0, .22, 0, .3, .14] }, duration: 1.8, ease: 'none' }, S + 7.1)
@@ -582,6 +664,7 @@
   tl.set(['#s2', '#s3', '#s4', '#s5', '#s6'], { autoAlpha: 0 }, 0).set('#s1', { autoAlpha: 1 }, 0);
   tl.set({}, {}, 60.4);
   window.tl = tl;
+  if (/[?&]render/.test(location.search)) { gsap.ticker.lagSmoothing(0); tl.pause(0); document.body.classList.add('clean'); }
 
   /* ---------------- Controls ---------------- */
   const playBtn = $('#play'), scrub = $('#scrub'), timeEl = $('#time'), loopBox = $('#loop');
