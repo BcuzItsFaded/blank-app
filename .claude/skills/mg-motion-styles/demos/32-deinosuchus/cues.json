@@ -1,0 +1,16 @@
+{
+ "duration": 30, "bpm": 76, "hold": 28.8,
+ "pages": [
+  {"t": 0.2,  "lines": [[0.2, "Imagine standing beside a river"], [2.0, "when a crocodile the size of a school bus"], [3.8, "suddenly emerges from the water."]]},
+  {"t": 6.2,  "lines": [[6.2, "Around 80 million years ago, a monstrous"], [7.6, "crocodilian called Deinosuchus"], [8.8, "terrorized prehistoric waterways."]]},
+  {"t": 10.8, "lines": [[10.8, "It could grow over 30 feet long,"], [12.2, "with massive teeth capable of crushing bones."]]},
+  {"t": 15.4, "lines": [[15.4, "Scientists have discovered dinosaur fossils"], [16.8, "bearing bite marks attributed"], [18.0, "to this enormous predator."]]},
+  {"t": 20.2, "lines": [[20.2, "Even dinosaurs weren’t safe near the water."]]},
+  {"t": 23.2, "lines": [[23.2, "And the most terrifying part?"]]},
+  {"t": 24.4, "lines": [[24.4, "You could be standing just feet away"], [25.8, "from it without ever knowing it was there."]]},
+  {"t": 27.6, "lines": [[27.6, "Source: Research published in the"], [28.4, "Journal of Vertebrate Paleontology (2020)."]]}
+ ],
+ "hot": ["river", "crocodile", "school", "bus", "Deinosuchus", "30", "feet", "bone", "bite", "dinosaur", "terrifying", "feet", "Journal"],
+ "wipe": [5.6, 10.4, 14.6, 19.2, 23.6, 27.4],
+ "rise": [1.0, 3.6], "bite_close": [16.0, 17.2], "eyes": [23.8, 26.2], "stamp": 27.8
+}
