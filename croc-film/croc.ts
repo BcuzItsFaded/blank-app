@@ -143,11 +143,11 @@ const boneParts = () => {
 };
 
 // ---------------------------------------------------------------- the dinosaur drinking
-const DINO: P[] = [[60, 1072], [150, 1010], [230, 944], [330, 922], [420, 940], [480, 968], [540, 1020], [586, 1082], [622, 1090], [668, 1108], [684, 1130], [640, 1142], [600, 1134], [556, 1094], [510, 1050], [470, 1030], [440, 1070], [420, 1096], [330, 1090], [250, 1074], [160, 1072], [100, 1082]];
+const DINO: P[] = [[40, 1100], [140, 1030], [230, 962], [320, 930], [400, 934], [470, 950], [540, 990], [600, 1048], [648, 1086], [694, 1106], [736, 1134], [700, 1152], [650, 1150], [608, 1140], [578, 1118], [540, 1082], [498, 1056], [458, 1070], [440, 1100], [330, 1096], [240, 1092], [150, 1090], [86, 1098]];
 
 // ---------------------------------------------------------------- the passes
 type Pass = { id: string; a: number; b: number; steps: () => Step[] };
-const EYES_G: P[] = [[498, 1268], [538, 1266]];
+const EYES_G: P[] = [[486, 1268], [550, 1266]];
 const PASSES = (): Pass[] => {
   const headA = crocHead([170, 1000], 0.22, 1.3, 100), fullC = crocFull([42, 1090], 0.04, 0.92, 200), bone = boneParts(), dino = smooth(DINO, true, 8);
   const lurk = crocHead([760, 1236], 0.02, 0.5, 300);
@@ -209,7 +209,7 @@ const PASSES = (): Pass[] => {
     ] },
     { id: "e_dino", a: 650, b: 690, steps: () => [
       { o: VINE, m: [...tone(dino, -0.35, 6, 10, 0.36, 620, 700), ...tone(dino, 0.9, 7, 8, 0.22, 621, 700)] },
-      { o: COMP, m: [sk([...dino, dino[0]], 5, 4, 0.9, 622, { rough: 1 }, 0.7, 700), fl(smooth([[222, 1030], [312, 1020], [304, 1090], [284, 1150], [316, 1168], [226, 1170], [248, 1100]], true, 5), 0.92, 0.5), fl(smooth([[420, 1050], [462, 1054], [458, 1110], [454, 1150], [478, 1166], [424, 1166], [436, 1110]], true, 5), 0.9, 0.4), sk(resample(smooth([[150, 1050], [260, 1060], [380, 1070]], false, 6), 12), 30, 22, 0.45, 625, { rough: 2 }, 0.3, 500), { t: 0.2, d: (g, p) => { if (p > 0) fillShape(g, blob(624, 1100, 6, 5, 626, 0.2, 8), INK, 0.97); } }] },
+      { o: COMP, m: [sk([...dino, dino[0]], 5, 4, 0.9, 622, { rough: 1 }, 0.7, 700), fl(smooth([[222, 1030], [312, 1020], [304, 1090], [284, 1150], [316, 1168], [226, 1170], [248, 1100]], true, 5), 0.92, 0.5), fl(smooth([[420, 1050], [462, 1054], [458, 1110], [454, 1150], [478, 1166], [424, 1166], [436, 1110]], true, 5), 0.9, 0.4), { t: 0.2, d: (g, p) => { if (p > 0) fillShape(g, blob(660, 1112, 7, 6, 626, 0.2, 8), INK, 0.97); } }] },
       { o: ERASE(0.5, 2.4), m: [rubMark(smooth([[210, 950], [330, 936], [430, 952]], false, 8), 12, 1)] },
     ] },
     { id: "e_lurk", a: 690, b: 720, steps: () => {
@@ -221,14 +221,14 @@ const PASSES = (): Pass[] => {
     } },
     // ---- F: the dark comes in ----
     { id: "f_dark", a: 720, b: 780, steps: () => [
-      { o: STUMP(14), m: [...sideMarks(ALL, { angle: 0.3, gap: 8, w: 34, alpha: 0.2, seed: 700, keep: (x, y) => rag(705)(x, y) && Math.hypot((x - 540) * 0.9, (y - 1050) * 0.8) > 260 + 90 * noiseAt(701, x, y, 0.01), per: 2200 }), ...sideMarks(ALL, { angle: -0.4, gap: 9, w: 34, alpha: 0.2, seed: 702, keep: (x, y) => rag(707)(x, y) && Math.hypot((x - 540) * 0.9, (y - 1050) * 0.8) > 300 + 90 * noiseAt(703, x, y, 0.01), per: 2200 })] },
-      { o: STUMP(10), m: zigzag({ x0: -40, y0: 640, x1: 1120, y1: 1420 }, 40, 40, 704, 0.2).map((r) => rubMark(r, 70, 0.1, INK, [[-40, 640], [1120, 640], [1120, 1420], [-40, 1420]], 2800)) },
+      { o: STUMP(14), m: [...sideMarks(ALL, { angle: 0.3, gap: 8, w: 34, alpha: 0.2, seed: 700, keep: (x, y) => Math.hypot((x - 540) * 0.85, y - 1050) < 560 + 110 * noiseAt(706, x, y, 0.01) && Math.hypot((x - 540) * 0.9, (y - 1050) * 0.8) > 260 + 90 * noiseAt(701, x, y, 0.01), per: 2200 }), ...sideMarks(ALL, { angle: -0.4, gap: 9, w: 34, alpha: 0.2, seed: 702, keep: (x, y) => Math.hypot((x - 540) * 0.85, y - 1050) < 580 + 110 * noiseAt(708, x, y, 0.01) && Math.hypot((x - 540) * 0.9, (y - 1050) * 0.8) > 300 + 90 * noiseAt(703, x, y, 0.01), per: 2200 })] },
+      { o: STUMP(10), m: zigzag({ x0: -40, y0: 640, x1: 1120, y1: 1420 }, 40, 40, 704, 0.2).map((r) => rubMark(r, 70, 0.1, INK, blob(540, 1050, 620, 470, 709, 0.06, 28), 2800)) },
     ] },
     // ---- G: the same river, and two eyes ----
     { id: "g_erase", a: 780, b: 805, steps: () => [...eraseAll(800, ALL, 0.97), ...eraseAll(802, ALL, 0.9)] },
     { id: "g_tone", a: 805, b: 820, steps: () => [{ o: STUMP(9), m: [...sideMarks(SKY, { angle: -0.05, gap: 8, w: 22, alpha: 0.08, seed: 811, keep: (x, y) => y > 650 + 90 * noiseAt(13, x, 0, 0.012), per: 2400 }), ...sideMarks(RIVER, { angle: 0.02, gap: 8, w: 18, alpha: 0.09, seed: 812, per: 2400 })] }, { o: COMP, m: [sk([[-20, HZ], [540, HZ - 2], [1100, HZ + 1]], 3, 2.4, 0.85, 813)] }] },
     { id: "g_bank", a: 820, b: 845, steps: () => [{ o: COMP, m: [...bank(820), ...figure(150, 1424, 1.5, 830)] }, { o: VINE, m: ripples(HZ + 24, 1390, 36, 840) }] },
-    { id: "g_eyes", a: 845, b: 870, steps: () => EYES_G.flatMap((e, i): Step[] => [{ o: COMP, m: [{ t: 0.25, d: (g, p) => { if (p > 0) fillShape(g, blob(e[0], e[1], 15, 9, 850 + i, 0.1, 10), INK, 0.97); } }, { t: 0.15, d: (g, p) => { if (p > 0) fillShape(g, blob(e[0] + (i ? 40 : -40), e[1] + 8, 6, 4, 855 + i, 0.1, 8), INK, 0.9); } }] }, { o: ERASE(0.9, 0.8), m: [rubMark(spiral(e[0] + 3, e[1] - 2, 1, 5, 1.2, 860 + i), 3.4, 1)] }]).concat([{ o: COMP, m: [sk([[EYES_G[0][0] - 8, EYES_G[0][1] + 18], [518, 1296], [EYES_G[1][0] + 8, EYES_G[1][1] + 18]], 20, 20, 0.28, 870, { rough: 1.5 }, 0.3, 300)] }]) },
+    { id: "g_eyes", a: 845, b: 870, steps: () => EYES_G.flatMap((e, i): Step[] => [{ o: COMP, m: [sk([[e[0] - 24, e[1] - 6], [e[0], e[1] - 14], [e[0] + 24, e[1] - 6]], 6, 3, 0.9, 880 + i, { rough: 0.6, ends: 0.1 }, 0.15, 300), { t: 0.25, d: (g, p) => { if (p > 0) fillShape(g, blob(e[0], e[1], 22, 9, 850 + i, 0.1, 10), INK, 0.97); } }, { t: 0.15, d: (g, p) => { if (p > 0) fillShape(g, blob(e[0] + (i ? 32 : -32), e[1] + 12, 7, 5, 855 + i, 0.1, 8), INK, 0.9); } }] }, { o: ERASE(0.9, 0.8), m: [rubMark(spiral(e[0] + 4, e[1] - 2, 1, 4, 1.2, 860 + i), 2.6, 1)] }]).concat([{ o: COMP, m: [...EYES_G.map((e, i) => sk([[e[0] + 4, e[1] - 6], [e[0] + 4, e[1] + 6]], 2.6, 1.2, 0.95, 890 + i, {}, 0.1, 200)), sk([[EYES_G[0][0] - 8, EYES_G[0][1] + 18], [518, 1296], [EYES_G[1][0] + 8, EYES_G[1][1] + 18]], 20, 20, 0.28, 870, { rough: 1.5 }, 0.3, 300)] }]) },
   ];
 };
 
@@ -284,7 +284,7 @@ const drawCaption = (ctx: Ctx, f: number, env: Env) => {
 // the ripples round the two eyes, widening for the last four seconds
 const drawRipples = (ctx: Ctx, f: number, env: Env) => {
   if (f < 840) return; const k = env.scale; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.strokeStyle = INK; ctx.lineWidth = 2.2 * k;
-  for (let j = 0; j < 3; j++) { const t = (((f - 840) * 0.9 + j * 22) % 66) / 66, rx = (26 + 150 * t) * k, ry = (7 + 36 * t) * k; ctx.globalAlpha = 0.45 * (1 - t) * clamp((f - 840) / 12); ctx.beginPath(); ctx.ellipse(518 * k, 1286 * k, rx, ry, 0, 0, Math.PI * 2); ctx.stroke(); }
+  for (let j = 0; j < 3; j++) { const t = (((f - 840) * 0.9 + j * 22) % 66) / 66, rx = (26 + 150 * t) * k, ry = (7 + 36 * t) * k; ctx.globalAlpha = 0.45 * (1 - t) * clamp((f - 840) / 12); ctx.beginPath(); ctx.ellipse(518 * k, 1284 * k, rx, ry, 0, 0, Math.PI * 2); ctx.stroke(); }
   ctx.restore();
 };
 
