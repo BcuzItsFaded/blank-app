@@ -311,6 +311,7 @@ function stamp(text, x, y, rot, k, id, col = RED) {
   X.lineWidth = 9; X.strokeStyle = col; X.strokeRect(-w / 2 + 10, -70, w - 20, 120); typed(text, 0, 22, 92, col, 'center', 'Inter', '900'); X.restore();
 }
 function handUp(tx, ty, k = 0.8) { X.save(); X.translate(tx, ty); X.rotate(-Math.PI / 2); X.scale(k, k); X.shadowColor = 'rgba(20,12,5,0.4)'; X.shadowBlur = 10; X.shadowOffsetX = 5; X.shadowOffsetY = -7; X.drawImage(A.manicule, -654, -71); X.restore(); }
+let CURT = 0;
 // ---------------------------------------------------------------- scene sheets
 const SHEET = { x0: 40, y0: 650, x1: 1040, y1: 1600 };
 function sheet(fill, id, rot = 0, drop = 1) {
@@ -322,24 +323,42 @@ const SLAB = '#b9ad98', SLAB2 = '#8f8474', DINO = '#8a5a2e', DINO2 = '#c98a4a', 
 // stone slab with a few cracks
 function slab(x, y, w, h, id) { cut(tornRect(x, y, x + w, y + h, id, 6), SLAB, { rim: 6, dots: 0.18, id, jitter: 1 }); for (let i = 0; i < 4; i++) stroke([[x + w * (0.15 + i * 0.2), y + 20], [x + w * (0.2 + i * 0.2), y + h - 20]], 2, 'rgba(70,60,50,0.4)'); }
 // Microraptor, side view, facing left, four long wings; flap 0..1
+function feather(x, y, a, len, w, col, id) {
+  const ca = Math.cos(a), sa = Math.sin(a), tx = x + ca * len, ty = y + sa * len;
+  cut([[x, y], [x + ca * len * 0.5 - sa * w, y + sa * len * 0.5 + ca * w], [tx, ty], [x + ca * len * 0.5 + sa * w, y + sa * len * 0.5 - ca * w]], col, { rim: 2, shadow: 0, dots: 0.12, id, jitter: 0 });
+  stroke([[x, y], [tx, ty]], 1.5, 'rgba(10,20,30,0.55)');
+}
 function raptor(cx, cy, s, id, flap = 0) {
+  const t = CURT, sway = Math.sin(t * 2.4) * 0.1, FD = '#2a3b55', FM = '#3d5a80', FT = '#9db4d0', BODYC = '#1f2c40';
   X.save(); X.translate(cx, cy); X.scale(s, s);
-  // tail
-  cut([[-110, -4], [-230, 8], [-236, 2], [-120, 14]], DINO, { rim: 3, shadow: 0, id: id + 1, jitter: 1 });
-  // back wing + front wing (feather fans)
-  const wingUp = -70 - flap * 60;
-  for (let k = 0; k < 4; k++) { const a = -0.25 - k * 0.2; cut([[30 - k * 6, -30], [-40 - k * 8, -30], [-120 - k * 22, wingUp + k * 16], [-30 - k * 16, wingUp + 20 + k * 14]], FEATH, { rim: 3, dots: 0.2, id: id + 10 + k, jitter: 1 }); }
-  // body
-  cut(ell(0, 0, 100, 34, 0, 6.29, 28), DINO, { rim: 6, dots: 0.3, id: id + 2, jitter: 1 });
-  // belly feathers
-  for (let i = 0; i < 5; i++) stroke([[-60 + i * 26, 20], [-48 + i * 26, 36]], 3, 'rgba(255,230,190,0.5)');
-  // legs wings (lower pair)
-  for (let k = 0; k < 3; k++) cut([[-40, 20], [-70 - k * 10, 46 + flap * 10], [-110 - k * 16, 60 + k * 10], [-100 - k * 16, 66 + k * 10]], FEATH, { rim: 3, dots: 0.2, id: id + 20 + k, jitter: 1 });
-  // neck and head
-  cut([[70, -8], [120, -20], [140, 0], [100, 16]], DINO, { rim: 5, id: id + 3, jitter: 1 });
-  cut(ell(140, -4, 30, 24, 0, 6.29, 18), DINO2, { rim: 5, dots: 0.25, id: id + 4, jitter: 1 });
-  cut(ell(158, -10, 6, 6, 0, 6.29, 8), INK, { rim: 0, shadow: 0, id: id + 5, jitter: 0 });
-  stroke([[140, 6], [176, 10]], 3, INK);
+  // long tail: bony core, two ribbon feathers and a diamond fan at the end
+  X.save(); X.translate(-100, 0); X.rotate(sway);
+  cut([[0, -9], [-130, -6], [-250, 5], [-256, 12], [-130, 15], [0, 13]], BODYC, { rim: 4, dots: 0.2, id: id + 1, jitter: 1 });
+  for (let i = 0; i < 6; i++) feather(-120 - i * 20, 2, Math.PI + (i % 2 ? 0.45 : -0.45), 54, 6, FM, id + 100 + i);
+  cut([[-250, 8], [-336, -16], [-342, -6], [-262, 16]], FT, { rim: 3, shadow: 0, id: id + 2, jitter: 1 }); cut([[-250, 10], [-336, 30], [-342, 22], [-262, 14]], FT, { rim: 3, shadow: 0, id: id + 3, jitter: 1 });
+  cut([[-300, 0], [-346, -14], [-396, 0], [-346, 14]], '#5a7a9a', { rim: 3, shadow: 0, dots: 0.2, id: id + 4, jitter: 1 });
+  X.restore();
+  // hind wing: feathers on the legs, fanning back and down
+  for (let i = 0; i < 9; i++) feather(-44 + i * 2, 20, 2.45 + i * 0.09 + flap * 0.08, 118 - i * 3, 9, i % 2 ? FM : FD, id + 10 + i);
+  // far forewing, behind the body
+  for (let i = 0; i < 8; i++) feather(48, -22, -2.7 - i * 0.07 - flap * 0.3, 136 - i * 4, 10, i % 2 ? FD : FM, id + 20 + i);
+  // body: feathered chest, pale belly, wing coverts
+  cut(ell(0, 0, 104, 36, 0, 6.29, 28), BODYC, { rim: 6, dots: 0.3, id: id + 30, jitter: 1 });
+  cut(ell(6, 14, 88, 18, 0, Math.PI, 16), '#c9d2de', { rim: 0, shadow: 0, dots: 0.12, id: id + 31, jitter: 1 });
+  for (let i = 0; i < 7; i++) feather(-70 + i * 18, -12, 0.2, 26, 6, FM, id + 120 + i);
+  // legs and talons
+  cut([[-34, 24], [-8, 24], [-2, 62], [-26, 62]], BODYC, { rim: 4, shadow: 0, id: id + 32, jitter: 1 });
+  for (let k = 0; k < 3; k++) cut([[-30 + k * 8, 60], [-22 + k * 8, 60], [-20 + k * 8, 76]], '#d8d2c0', { rim: 2, shadow: 0, id: id + 33 + k, jitter: 0 });
+  // near forewing, flapping
+  for (let i = 0; i < 8; i++) feather(52, -20, -2.55 - i * 0.09 - flap * 0.45, 146 - i * 4, 11, i % 2 ? FM : FD, id + 40 + i);
+  for (let i = 0; i < 8; i++) feather(52 - i * 2, -20 - i, -2.55 - i * 0.09 - flap * 0.45, 40, 7, FT, id + 50 + i);
+  // neck, head, beak with small teeth, eye ring, head crest of feathers
+  cut([[70, -8], [112, -22], [138, -2], [102, 18]], BODYC, { rim: 5, dots: 0.2, id: id + 60, jitter: 1 });
+  cut(ell(144, -6, 30, 24, 0, 6.29, 18), FM, { rim: 5, dots: 0.25, id: id + 61, jitter: 1 });
+  cut([[160, -10], [196, -2], [192, 6], [160, 8]], '#d8a85a', { rim: 3, shadow: 0, id: id + 62, jitter: 1 });
+  for (let k = 0; k < 4; k++) cut([[166 + k * 8, 6], [170 + k * 8, 6], [168 + k * 8, 13]], RIM, { rim: 0, shadow: 0, id: id + 63 + k, jitter: 0 });
+  for (let k = 0; k < 4; k++) feather(132 + k * 6, -24 + k, -1.9 - k * 0.2, 40, 5, FT, id + 130 + k);
+  cut(ell(152, -12, 9, 9, 0, 6.29, 10), '#e9c44a', { rim: 3, shadow: 0, id: id + 70, jitter: 1 }); cut(ell(153, -12, 5, 5, 0, 6.29, 8), INK, { rim: 0, shadow: 0, id: id + 71, jitter: 0 });
   X.restore();
 }
 function bird(x, y, s, id) { cut(ell(x, y, 40 * s, 18 * s, 0, 6.29, 18), BIRDC, { rim: 4, dots: 0.2, id, jitter: 1 }); cut([[x - 10 * s, y - 6 * s], [x - 40 * s, y - 36 * s], [x - 20 * s, y + 2 * s]], BIRDC, { rim: 3, shadow: 0, id: id + 1, jitter: 1 }); cut(ell(x + 40 * s, y - 8 * s, 12 * s, 11 * s, 0, 6.29, 12), BIRDC, { rim: 3, shadow: 0, id: id + 2, jitter: 1 }); cut([[x + 50 * s, y - 8 * s], [x + 66 * s, y - 4 * s], [x + 50 * s, y - 2 * s]], YEL, { rim: 2, shadow: 0, id: id + 3, jitter: 0 }); }
@@ -419,6 +438,7 @@ function sceneSource(t) {
 const kraftBG = document.createElement('canvas'); kraftBG.width = W; kraftBG.height = H;
 { const p = kraftBG.getContext('2d'); p.drawImage(A.page_kraft, 0, 0, 1920, 1080, -420, 0, 1920 * 1.78, 1920); p.globalCompositeOperation = 'multiply'; p.globalAlpha = 0.35; p.drawImage(paperTex, 0, 0, W, H); }
 function frame(t) {
+  CURT = t;
   const T = timing(t); HOLD = T.hold; const tq = T.tq;
   X.setTransform(1, 0, 0, 1, 0, 0); X.drawImage(kraftBG, 0, 0);
   cut(tornRect(-30, 170, 1110, 600, 11, 10), NEWS, { rim: 0, id: 11, jitter: 1 });

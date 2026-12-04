@@ -366,12 +366,40 @@ function croc(x, y, s, id, o = {}) {
 }
 // dinosaur at the water: hadrosaur-style silhouette drinking
 function hadro(x, y, s, id, bend = 0) {
+  const t = CURT, st = Math.sin(t * 2.4), sway = Math.sin(t * 1.6) * 0.07, dark = '#6a4a2e', belly = '#d4b47e';
   X.save(); X.translate(x, y); X.scale(s, s);
-  cut(ell(0, 0, 110, 60, 0, 6.29, 26), HADRO, { rim: 5, dots: 0.25, id, jitter: 1 });
-  cut([[-80, -20], [-120, -150 + bend * 20], [-140, -170 + bend * 20], [-100, -180 + bend * 20], [-60, -40]], HADRO, { rim: 4, shadow: 0, id: id + 1, jitter: 1 });
-  cut(ell(-130, -180 + bend * 20, 40, 22, 0, 6.29, 16), HADRO, { rim: 4, shadow: 0, id: id + 2, jitter: 1 });
-  cut([[90, -10], [230, 20], [240, 40], [90, 40]], HADRO, { rim: 4, shadow: 0, id: id + 3, jitter: 1 });
-  for (let i = 0; i < 4; i++) cut([[-40 + i * 36, -30], [-24 + i * 36, -54], [-8 + i * 36, -30]], '#6a4a2e', { rim: 0, shadow: 0, id: id + 10 + i, jitter: 0 });
+  // far legs (darker) behind the body
+  cut([[-6, 40], [24, 40], [28 - st * 8, 150], [4 - st * 8, 150]], dark, { rim: 4, shadow: 0, id: id + 1, jitter: 1 });
+  for (let k = 0; k < 3; k++) cut(ell(14 - st * 8 + (k - 1) * 12, 156, 8, 5, 0, 6.29, 8), '#3a2a1c', { rim: 0, shadow: 0, id: id + 40 + k, jitter: 0 });
+  // tail, swaying, with dark bands
+  X.save(); X.translate(100, -4); X.rotate(sway);
+  cut([[0, -28], [120, -22], [250, 6], [260, 16], [120, 34], [0, 36]], HADRO, { rim: 6, dots: 0.28, id: id + 2, jitter: 1 });
+  cut([[10, 10], [120, 20], [250, 12], [120, 34], [0, 36]], belly, { rim: 0, shadow: 0, dots: 0.12, id: id + 3, jitter: 1 });
+  for (let i = 0; i < 6; i++) stroke([[16 + i * 40, -24 + i * 5], [24 + i * 40, 14]], 6, 'rgba(70,45,25,0.5)');
+  X.restore();
+  // body: skin, pale belly, dark back bands, bumpy texture
+  cut(ell(0, 0, 130, 68, 0, 6.29, 32), HADRO, { rim: 6, dots: 0.3, id: id + 10, jitter: 1 });
+  cut(ell(0, 4, 118, 56, 0, Math.PI, 24), belly, { rim: 0, shadow: 0, dots: 0.12, id: id + 11, jitter: 1 });
+  for (let i = 0; i < 8; i++) stroke([[-104 + i * 28, -50 + Math.abs(i - 3.5) * 2], [-96 + i * 28, -4]], 7, 'rgba(70,45,25,0.55)');
+  for (let i = 0; i < 14; i++) cut(ell(-100 + (i % 7) * 32, -36 + Math.floor(i / 7) * 26, 4, 3, 0, 6.29, 6), 'rgba(60,40,24,0.5)', { rim: 0, shadow: 0, id: id + 60 + i, jitter: 0 });
+  // forelegs
+  cut([[-84, 44], [-58, 44], [-54, 116], [-80, 116]], HADRO, { rim: 4, dots: 0.25, id: id + 12, jitter: 1 });
+  for (let k = 0; k < 3; k++) cut(ell(-67 + (k - 1) * 9, 122, 6, 4, 0, 6.29, 8), '#3a2a1c', { rim: 0, shadow: 0, id: id + 44 + k, jitter: 0 });
+  // neck and head; bend lowers the head to the water
+  const hx = -168 - bend * 12, hy = -126 + bend * 84;
+  cut([[-72, -52], [-118, -96 + bend * 30], [hx + 40, hy - 20], [hx + 44, hy + 32], [-106, -24], [-66, 26]], HADRO, { rim: 6, dots: 0.28, id: id + 13, jitter: 1 });
+  for (let i = 0; i < 5; i++) stroke([[-86 - i * 14, -62 - i * 8 + bend * i * 5], [-82 - i * 14, -30 - i * 8 + bend * i * 5]], 5, 'rgba(70,45,25,0.5)');
+  // head: skull, flat duck bill, crest, eye, nostril, mouth
+  cut(ell(hx + 20, hy, 36, 30, 0, 6.29, 20), HADRO, { rim: 5, dots: 0.25, id: id + 14, jitter: 1 });
+  cut([[hx - 6, hy - 10], [hx - 96, hy - 6], [hx - 104, hy + 12], [hx - 6, hy + 24]], '#a07a52', { rim: 5, dots: 0.2, id: id + 15, jitter: 1 });
+  stroke([[hx - 98, hy + 6], [hx - 10, hy + 12]], 3, '#3a2a1c');
+  cut([[hx + 14, hy - 26], [hx + 62, hy - 70], [hx + 78, hy - 44], [hx + 46, hy - 18]], '#c0504a', { rim: 4, dots: 0.2, shadow: 0, id: id + 16, jitter: 1 });
+  cut(ell(hx + 10, hy - 8, 9, 9, 0, 6.29, 10), RIM, { rim: 3, shadow: 0, id: id + 17, jitter: 1 }); cut(ell(hx + 8, hy - 8, 4.5, 4.5, 0, 6.29, 8), INK, { rim: 0, shadow: 0, id: id + 18, jitter: 0 });
+  cut(ell(hx - 76, hy - 2, 4, 3, 0, 6.29, 6), '#3a2a1c', { rim: 0, shadow: 0, id: id + 19, jitter: 0 });
+  // near hind leg: thigh, shin, foot with three toes, steps
+  cut(ell(34, 42, 48, 54, 0, 6.29, 20), HADRO, { rim: 5, dots: 0.28, id: id + 20, jitter: 1 });
+  cut([[16, 78], [52, 78], [58 + st * 8, 152], [28 + st * 8, 152]], HADRO, { rim: 5, dots: 0.25, id: id + 21, jitter: 1 });
+  for (let k = 0; k < 3; k++) { cut([[28 + st * 8 + k * 11, 150], [40 + st * 8 + k * 11, 150], [44 + st * 8 + k * 11, 168], [24 + st * 8 + k * 11, 168]], '#3a2a1c', { rim: 2, shadow: 0, id: id + 24 + k, jitter: 1 }); }
   X.restore();
 }
 // bone with bite pits; p = 0..1 how many bites are visible
@@ -427,7 +455,7 @@ function sceneBite(t) {
 function sceneNear(t) {
   cut([[30, 640], [1050, 640], [1050, 1600], [30, 1600]], RIVER2, { rim: 0, dots: 0.2, light: true, id: 6400, jitter: 0 });
   cut([[30, 1040], [1050, 1040], [1050, 1600], [30, 1600]], BANK, { rim: 0, dots: 0.3, id: 6401, jitter: 0 });
-  hadro(260, 1000, 1.25, 6410, Math.sin(t * 1.5));
+  hadro(410, 1010, 1.2, 6410, Math.sin(t * 1.5));
   waves(1180, RIVER, 6420, 14); waves(1360, RIVER, 6421, 20);
   croc(780, 1250, 1.2, 6430, { eyesOnly: true, step: t });
   for (let i = 0; i < 3; i++) { const u = (t * 0.5 + i / 3) % 1; stroke(ell(780, 1250, 40 + u * 120, 16 + u * 30, 0, 6.29, 14), 3, 'rgba(230,245,240,' + (0.7 - u * 0.6).toFixed(2) + ')'); }
