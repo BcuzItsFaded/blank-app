@@ -55,3 +55,28 @@ Text: ZOMBIE CHEF! / He wanted sprinkles too
 - Set the thumbnail after upload (YouTube Shorts uses the first frame by default, so the custom image helps when the Short is shared outside the feed).
 - Mark the video as "Made for kids" in YouTube Studio.
 - Keep the title under 100 characters, with "#Shorts" included.
+
+---
+
+## 3. Kevin & Julian: Disneyland After Dark
+**Title:** Kevin & Julian: Theme Park After Dark 🏰🧟 Zombie Parade! #shorts
+**Description:** The fireworks stop. The lights go out. And the parade starts moving… on its own. Kevin and Julian escape a zombie parade, undead pirates, a haunted mansion and a runaway rocket ride, until they find the glowing crystal behind it all. They made it home… or did they? 🐭 Watch to the very end! Follow for more Kevin & Julian.
+**Hashtags:** #shorts #kevinandjulian #zombiecartoon #themepark #animation
+**Tags:** kevin and julian, theme park zombies, zombie parade, kids cartoon, spooky cartoon, haunted mansion cartoon, pirate zombies, rocket ride, animated short, chibi cartoon, brothers adventure, family friendly spooky, cliffhanger cartoon, shorts for kids
+
+## 4. Kevin & Julian: Backyard Portal to the Dinosaur Age (Ep. 1)
+**Title:** Backyard Portal to the DINOSAUR Age! 🦖 Kevin & Julian Ep. 1 #shorts
+**Description:** One glowing portal in the backyard, and Kevin and Julian land 66 million years in the past! Raptors, a T-Rex, giant bugs and a cave tribe. Can the brothers find the way home before the portal closes? 🌋 Follow for Episode 2!
+**Hashtags:** #shorts #dinosaurs #trex #kevinandjulian #animation
+**Tags:** kevin and julian, dinosaur cartoon, backyard portal, t rex cartoon, raptors, time travel cartoon, kids adventure, dinosaur shorts, animated short, prehistoric adventure, cavemen cartoon, brothers adventure, episode 1, cartoon for kids
+
+## 5. Chibi Twilight Zone: Check Engine
+**Title:** Check Engine ⚠️ The Store That Was Never Open | Chibi Twilight Zone #shorts
+**Description:** Four friends. One ordinary afternoon. And a store that was never really open. Carts roll with no one pushing, the shelves strike back, and something beneath their feet has a heartbeat. The doors were never doors… Installation complete. 👁️ Follow for more Chibi Twilight Zone.
+**Hashtags:** #shorts #twilightzone #creepy #animation #mystery
+**Tags:** chibi twilight zone, check engine, creepy store, spooky animation, mystery short, twist ending, animated horror short, creepy cartoon, scary story shorts, haunted store, plot twist, 2d animation, storytime animation
+
+## 6. Don't Open the Window (Part 1)
+**Title:** Don't Open the Window 👀 Part 1 | Kevin & Julian Spooky Story #shorts
+**Hashtags:** #shorts #spookystory #kevinandjulian #cliffhanger #animation
+(Full description and tags are in the chat message.)
