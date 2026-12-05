@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame, continueRender, delayRender } from "remotion";
 import timing from "./timing.json";
 import { Host, smoothLevel } from "./Host";
-import { Defs, Txt, W, H, clamp, ease, INK } from "./art";
+import { Defs, Txt, W, H, clamp, ease, INK, rand } from "./art";
 import { SCENES, SHOTS, Shot } from "./shots";
 
 export const FPS = 30;
@@ -89,8 +89,15 @@ const SceneView: React.FC<{ shot: Shot; t0: number; t1: number; t: number; f: nu
       <Defs />
       <g transform={`translate(960 540) scale(${z}) translate(${-960 + dx} -540)`}><Sc t={local} d={d} f={f} /></g>
       <rect width={W} height={H} fill="url(#vig)" />
+      <Grain f={f} />
     </svg>
   );
+};
+/** film grain + dust specks, re-seeded every other frame */
+const Grain: React.FC<{ f: number }> = ({ f }) => {
+  const r = rand(Math.floor(f / 2) * 7919 + 13);
+  return <g style={{ mixBlendMode: "screen" }}>{Array.from({ length: 220 }, (_, i) => <rect key={i} x={r() * W} y={r() * H} width={1.5 + r() * 2} height={1.5 + r() * 2} fill={i % 3 ? "#ffffff" : "#9fc4ff"} opacity={0.04 + r() * 0.07} />)}
+    {r() < 0.12 && <path d={`M ${r() * W},0 l ${(r() - 0.5) * 40},${H}`} stroke="#fff" strokeWidth={1.2} opacity={0.08} />}</g>;
 };
 
 export const Podcast: React.FC = () => {

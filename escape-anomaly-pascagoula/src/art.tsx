@@ -108,17 +108,39 @@ export const Person: React.FC<{ x: number; y: number; s?: number; f?: number; po
   ({ x, y, s = 1, f = 0, pose = "stand", shirt = "#3a6aa8", pants = "#2a2f45", hat, flip = false, ang = 0, mask = false, look = 0 }) => {
     const ph = pose === "walk" ? Math.sin(f / 5) : pose === "run" ? Math.sin(f / 2.6) : 0, amp = pose === "run" ? 30 : 16;
     const rot = pose === "lie" ? 90 : pose === "fall" ? ang : 0;
+    const lx = -9 + ph * amp, rx = 9 - ph * amp, al = -30 - ph * 10, ar = 30 + ph * 10;
+    const blink = Math.floor((f + x) % 97) < 3;
     return (
       <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s}) rotate(${rot})`}>
-        <ellipse cx={0} cy={2} rx={34} ry={7} fill="#000" opacity={0.3} />
-        <path d={`M -9,-72 L ${-9 + ph * amp},-4`} stroke={pants} strokeWidth={17} strokeLinecap="round" /><path d={`M 9,-72 L ${9 - ph * amp},-4`} stroke={pants} strokeWidth={17} strokeLinecap="round" />
-        <path d={`M -9,-72 L ${-9 + ph * amp},-4 M 9,-72 L ${9 - ph * amp},-4`} stroke={INK} strokeWidth={1} opacity={0} />
+        <ellipse cx={0} cy={2} rx={34} ry={7} fill="#000" opacity={0.35} />
+        {/* legs + boots */}
+        <path d={`M -9,-72 L ${lx},-6`} stroke={INK} strokeWidth={21} strokeLinecap="round" /><path d={`M 9,-72 L ${rx},-6`} stroke={INK} strokeWidth={21} strokeLinecap="round" />
+        <path d={`M -9,-72 L ${lx},-6`} stroke={pants} strokeWidth={15} strokeLinecap="round" /><path d={`M 9,-72 L ${rx},-6`} stroke={pants} strokeWidth={15} strokeLinecap="round" />
+        <path d={`M -7,-70 L ${lx + 2},-10`} stroke="#fff" strokeWidth={2} opacity={0.12} />
+        <path d={`M ${lx - 9},-2 q 0,-12 10,-12 h 6 q 8,2 8,12 Z`} fill="#3a2a1e" stroke={INK} strokeWidth={3} /><path d={`M ${rx - 9},-2 q 0,-12 10,-12 h 6 q 8,2 8,12 Z`} fill="#3a2a1e" stroke={INK} strokeWidth={3} />
+        {/* torso with shading, collar, buttons, pocket, belt */}
         <rect x={-19} y={-136} width={38} height={68} rx={14} fill={shirt} stroke={INK} strokeWidth={4} />
-        <path d={`M -19,-124 L ${-30 - ph * 10},-82`} stroke={shirt} strokeWidth={13} strokeLinecap="round" /><path d={`M 19,-124 L ${30 + ph * 10},-82`} stroke={shirt} strokeWidth={13} strokeLinecap="round" />
+        <path d="M 4,-134 Q 17,-132 17,-118 L 17,-80 Q 16,-72 6,-71 Z" fill="#000" opacity={0.18} />
+        <path d="M -10,-136 L 0,-124 L 10,-136" fill="none" stroke={INK} strokeWidth={3} /><path d="M -12,-136 L -3,-127 L -8,-121 M 12,-136 L 3,-127 L 8,-121" fill="#fff" opacity={0.18} stroke={INK} strokeWidth={2} />
+        {[-114, -102, -90].map((yy) => <circle key={yy} cx={0} cy={yy} r={1.8} fill={INK} opacity={0.7} />)}
+        <rect x={-14} y={-118} width={9} height={8} rx={1.5} fill="none" stroke={INK} strokeWidth={1.6} opacity={0.6} />
+        <rect x={-19} y={-78} width={38} height={7} fill="#2a1d14" stroke={INK} strokeWidth={2} /><rect x={-3} y={-78} width={7} height={7} fill="#c9a24a" />
+        {/* arms + hands */}
+        <path d={`M -19,-124 L ${al},-82`} stroke={INK} strokeWidth={17} strokeLinecap="round" /><path d={`M 19,-124 L ${ar},-82`} stroke={INK} strokeWidth={17} strokeLinecap="round" />
+        <path d={`M -19,-124 L ${al},-82`} stroke={shirt} strokeWidth={12} strokeLinecap="round" /><path d={`M 19,-124 L ${ar},-82`} stroke={shirt} strokeWidth={12} strokeLinecap="round" />
+        <circle cx={al} cy={-78} r={6.5} fill="#e9a874" stroke={INK} strokeWidth={2.5} /><circle cx={ar} cy={-78} r={6.5} fill="#e9a874" stroke={INK} strokeWidth={2.5} />
+        {/* neck + head */}
+        <rect x={-6} y={-142} width={12} height={10} fill="#d89660" />
         <circle cx={0} cy={-158} r={22} fill="#f2b27a" stroke={INK} strokeWidth={4} />
+        <path d="M 6,-178 Q 22,-170 20,-150 Q 14,-140 4,-137 Q 16,-152 6,-178 Z" fill="#c9824e" opacity={0.45} />
+        <ellipse cx={-20} cy={-157} rx={4} ry={6} fill="#e19a62" stroke={INK} strokeWidth={2} />
         <path d="M -22,-162 Q -20,-186 2,-184 Q 22,-184 22,-162 Q 10,-172 -22,-162 Z" fill="#3a2418" stroke={INK} strokeWidth={3} />
-        {hat && <path d="M -24,-170 L 24,-170 L 30,-164 L -24,-164 Z" fill={hat} stroke={INK} strokeWidth={3} />}
-        <circle cx={7 + look} cy={-158} r={3} fill={INK} /><circle cx={-6 + look} cy={-158} r={3} fill={INK} />
+        <path d="M -12,-176 q 6,-4 12,-2 M 2,-178 q 6,-2 12,2" stroke="#5a3a26" strokeWidth={1.6} fill="none" />
+        {hat && <g><path d="M -21,-168 Q -20,-190 2,-190 Q 22,-190 22,-168 Z" fill={hat} stroke={INK} strokeWidth={3} /><path d="M 8,-169 L 34,-166 Q 36,-162 30,-162 L 8,-164 Z" fill={hat} stroke={INK} strokeWidth={3} /><circle cx={1} cy={-190} r={2.5} fill={INK} /></g>}
+        <path d={`M ${-10 + look},-166 l 7,1 M ${4 + look},-165 l 7,-1`} stroke={INK} strokeWidth={2.4} strokeLinecap="round" />
+        {blink ? <path d={`M ${-9 + look},-158 h 6 M ${4 + look},-158 h 6`} stroke={INK} strokeWidth={2.2} /> : <g><circle cx={7 + look} cy={-158} r={3} fill={INK} /><circle cx={-6 + look} cy={-158} r={3} fill={INK} /><circle cx={8 + look} cy={-159} r={0.9} fill="#fff" /><circle cx={-5 + look} cy={-159} r={0.9} fill="#fff" /></g>}
+        <path d={`M ${1 + look},-156 q 4,5 0,7`} stroke="#b8703e" strokeWidth={2} fill="none" />
+        <path d={`M ${-5 + look},-146 q 6,2 11,0`} stroke={INK} strokeWidth={2} fill="none" strokeLinecap="round" />
         {mask && <g><rect x={-14} y={-154} width={28} height={18} rx={8} fill="#cfd8de" stroke={INK} strokeWidth={3} /><path d="M -14,-148 L -26,-152 M 14,-148 L 26,-152" stroke={INK} strokeWidth={3} /></g>}
       </g>
     );

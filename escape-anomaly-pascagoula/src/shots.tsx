@@ -31,19 +31,66 @@ const Bugs: React.FC<{ f: number; n?: number; seed?: number; c?: string }> = ({ 
     const x = bx + Math.sin((f + ph) / 22) * 50, y = by + Math.cos((f + ph) / 17) * 34, o = 0.25 + 0.75 * Math.max(0, Math.sin((f + ph * 2) / 13));
     return <g key={i}><Glow x={x} y={y} r={22} k="Y" o={o * 0.8} /><circle cx={x} cy={y} r={3.5} fill={c} opacity={o} /></g>; })}</g>;
 };
+const Clouds: React.FC<{ f: number; y?: number; seed?: number; o?: number }> = ({ f, y = 120, seed = 6, o = 1 }) => {
+  const r = rand(seed);
+  return <g opacity={o}>{Array.from({ length: 6 }, (_, i) => { const w = 260 + r() * 340, cy = y + r() * 220, x = ((r() * (W + 800) + f * (0.25 + r() * 0.3)) % (W + 800)) - 400;
+    return <g key={i} transform={`translate(${x} ${cy})`}>
+      <ellipse cx={0} cy={0} rx={w * 0.5} ry={w * 0.09} fill="#1d2a52" opacity={0.85} />
+      <ellipse cx={-w * 0.15} cy={-w * 0.06} rx={w * 0.25} ry={w * 0.08} fill="#22315e" opacity={0.85} />
+      <ellipse cx={w * 0.12} cy={-w * 0.05} rx={w * 0.22} ry={w * 0.07} fill="#22315e" opacity={0.8} />
+      <path d={`M ${-w * 0.42},${-w * 0.03} Q ${-w * 0.15},${-w * 0.16} ${w * 0.2},${-w * 0.1}`} stroke="#6f86c8" strokeWidth={3} fill="none" opacity={0.35} />
+    </g>; })}</g>;
+};
+/** far shore: Pascagoula shipyard silhouettes, cranes and work lights, reflected in the river */
+const FarShore: React.FC<{ f: number; y?: number }> = ({ f, y = 548 }) => {
+  const lights = [[180, -40], [260, -22], [520, -60], [560, -24], [880, -30], [1640, -36], [1720, -70], [1800, -26], [960, -18], [1210, -28]];
+  return (
+    <g>
+      <path d={`M -100,${y} L -100,${y - 24} L 140,${y - 24} L 140,${y - 46} L 320,${y - 46} L 320,${y - 20} L 460,${y - 20} L 460,${y - 70} L 640,${y - 70} L 640,${y - 18} L 1500,${y - 14} L 1580,${y - 50} L 1860,${y - 50} L 1860,${y - 22} L 2020,${y - 22} L 2020,${y} Z`} fill="#070c20" />
+      {[[400, 170, 1], [700, 210, -1], [1620, 190, 1]].map(([cx, h, d], i) => (
+        <g key={i} stroke="#070c20" strokeWidth={8} fill="none"><path d={`M ${cx},${y - 20} L ${cx},${y - h}`} /><path d={`M ${cx - 40 * d},${y - h + 10} L ${cx + 180 * d},${y - h + 10}`} /><path d={`M ${cx},${y - h} L ${cx + 120 * d},${y - h + 10} M ${cx},${y - h} L ${cx - 30 * d},${y - h + 10}`} strokeWidth={4} /><path d={`M ${cx + 150 * d},${y - h + 10} L ${cx + 150 * d},${y - h + 70}`} strokeWidth={2} />
+          <circle cx={cx} cy={y - h - 6} r={4} fill="#ff4a4a" stroke="none" opacity={0.4 + 0.6 * (Math.floor(f / 20 + i) % 2)} /></g>
+      ))}
+      {lights.map(([lx, ly], i) => <g key={i}><Glow x={lx} y={y + ly} r={26} k="O" o={0.7} /><circle cx={lx} cy={y + ly} r={3} fill="#ffd98a" />
+        <rect x={lx - 2.5} y={y + 6} width={5} height={70 + (i % 3) * 30} fill="#ffcf7a" opacity={0.12 + 0.06 * Math.sin((f + i * 9) / 9)} /></g>)}
+    </g>
+  );
+};
+/** the old wooden pier the men fished from */
+const Pier: React.FC<{ x0?: number; x1?: number; y?: number }> = ({ x0 = 640, x1 = 1560, y = 742 }) => (
+  <g>
+    {Array.from({ length: Math.floor((x1 - x0) / 90) + 1 }, (_, i) => <rect key={i} x={x0 + i * 90} y={y - 6} width={14} height={60} fill="#1e140e" stroke={INK} strokeWidth={3} />)}
+    <rect x={x0 - 10} y={y - 22} width={x1 - x0 + 30} height={18} fill="#3a2818" stroke={INK} strokeWidth={4} />
+    {Array.from({ length: Math.floor((x1 - x0) / 46) }, (_, i) => <path key={i} d={`M ${x0 + i * 46},${y - 22} v 18`} stroke={INK} strokeWidth={1.5} opacity={0.6} />)}
+    <path d={`M ${x0 - 10},${y - 20} H ${x1 + 20}`} stroke="#8a6a48" strokeWidth={2} opacity={0.5} />
+    {[x0 + 30, x1 - 20].map((px) => <g key={px}><rect x={px - 6} y={y - 70} width={12} height={56} fill="#2a1c12" stroke={INK} strokeWidth={3} /><path d={`M ${px - 6},${y - 60} h 12 M ${px - 6},${y - 50} h 12`} stroke="#c9b08a" strokeWidth={2} opacity={0.5} /></g>)}
+  </g>
+);
+const Tackle: React.FC<{ x: number; y: number; f: number }> = ({ x, y, f }) => (
+  <g>
+    <rect x={x} y={y - 26} width={54} height={26} rx={3} fill="#2f5a3a" stroke={INK} strokeWidth={3} /><rect x={x + 20} y={y - 32} width={14} height={7} rx={2} fill="none" stroke={INK} strokeWidth={3} />
+    <path d={`M ${x + 72},${y} l 6,-34 h 32 l 6,34 Z`} fill="#8a8f98" stroke={INK} strokeWidth={3} /><path d={`M ${x + 78},${y - 34} q 16,-18 32,0`} fill="none" stroke={INK} strokeWidth={2.5} />
+    <path d={`M ${x + 82},${y - 30} h 24`} stroke="#5a7ab0" strokeWidth={4} opacity={0.7 + 0.2 * Math.sin(f / 8)} />
+  </g>
+);
+
 /** the river bank at night. blue = alien light spill, fog = low mist */
-const Bank: React.FC<{ f: number; blue?: number; shift?: number; fog?: number; moon?: boolean; children?: React.ReactNode; front?: React.ReactNode; dim?: number; top?: React.ReactNode }> = ({ f, blue = 0, shift = 0, fog = 0.25, moon = true, children, front, dim = 0, top }) => (
+const Bank: React.FC<{ f: number; blue?: number; shift?: number; fog?: number; moon?: boolean; children?: React.ReactNode; front?: React.ReactNode; dim?: number; top?: React.ReactNode; pier?: boolean }> = ({ f, blue = 0, shift = 0, fog = 0.25, moon = true, children, front, dim = 0, top, pier = true }) => (
   <g>
     <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="url(#skyN)" />
     <Stars f={f} n={120} h={430} />
-    {moon && <g><Glow x={1530} y={170} r={230} k="C" o={0.45} /><circle cx={1530} cy={170} r={60} fill="#eaf6ff" stroke={INK} strokeWidth={5} /><circle cx={1514} cy={156} r={11} fill="#cfe0f0" /><circle cx={1550} cy={188} r={8} fill="#cfe0f0" /></g>}
+    {moon && <g><Glow x={1530} y={170} r={230} k="C" o={0.45} /><circle cx={1530} cy={170} r={60} fill="#eaf6ff" stroke={INK} strokeWidth={5} /><circle cx={1514} cy={156} r={11} fill="#cfe0f0" /><circle cx={1550} cy={188} r={8} fill="#cfe0f0" /><circle cx={1538} cy={150} r={6} fill="#d8e6f2" /><path d="M 1478,190 Q 1500,226 1546,228" stroke="#b9cce0" strokeWidth={6} fill="none" opacity={0.6} /></g>}
+    <Clouds f={f} />
     <Pines y={560} n={30} h={230} seed={4} fill="#0a1432" shift={shift * 0.2} f={f} ink={false} />
+    <FarShore f={f} />
     <Water f={f} />
-    <Pines y={575} n={22} h={150} seed={11} fill="#060d22" shift={shift * 0.35} f={f} ink={false} />
+        {pier && <Pier />}
     <rect x={-200} y={760} width={W + 400} height={400} fill="#070b14" /><path d={`M -200,760 Q 600,742 1200,764 T ${W + 200},752`} stroke={INK} strokeWidth={5} fill="#0a0f1b" />
     {Array.from({ length: 3 }, (_, i) => <ellipse key={i} cx={(f * (0.4 + i * 0.2) + i * 700) % (W + 700) - 350} cy={650 + i * 60} rx={560} ry={36} fill="#6f86b8" opacity={fog * (0.18 - i * 0.04)} />)}
     {children}
     <Reeds f={f} y={H + 10} seed={3} n={26} />
+    <Reeds f={f + 40} y={790} seed={13} n={18} fill="#0b1222" />
+    {Array.from({ length: 26 }, (_, i) => { const r0 = rand(100 + i)(); const x = ((r0 * W + f * (0.6 + (i % 4) * 0.3)) % (W + 40)) - 20, y = 420 + ((i * 53) % 520) + Math.sin((f + i * 17) / 30) * 14; return <circle key={i} cx={x} cy={y} r={1.6 + (i % 3)} fill="#cfe2ff" opacity={0.08 + 0.1 * Math.sin((f + i * 11) / 20) ** 2} />; })}
     {front}
     {blue > 0 && <rect x={0} y={0} width={W} height={H} fill="#2a6bff" opacity={blue * 0.18 * (0.75 + 0.25 * Math.sin(f / 3))} />}
     {dim > 0 && <rect x={0} y={0} width={W} height={H} fill="#000" opacity={dim} />}
@@ -58,6 +105,8 @@ const Fisher: React.FC<{ x: number; y: number; s?: number; f: number; shirt: str
       <path d={`M ${x + 26 * s * (flip ? -1 : 1)},${y - 90 * s} L ${x + (flip ? -1 : 1) * (26 * s + 270)},${y - 90 * s - 190}`} stroke="#5b3a22" strokeWidth={6} strokeLinecap="round" />
       <path d={`M ${x + (flip ? -1 : 1) * (26 * s + 270)},${y - 90 * s - 190} L ${x + (flip ? -1 : 1) * (26 * s + 285)},${y + 4}`} stroke="#9bb0d8" strokeWidth={1.6} opacity={0.7} />
       <circle cx={x + (flip ? -1 : 1) * (26 * s + 285)} cy={y + 8 + Math.sin(f / 12) * 3} r={7} fill="#ff4a4a" stroke={INK} strokeWidth={2} />
+      <circle cx={x + (flip ? -1 : 1) * (26 * s + 30)} cy={y - 90 * s - 18} r={9} fill="#9aa0ac" stroke={INK} strokeWidth={2.5} />
+      <ellipse cx={x + (flip ? -1 : 1) * (26 * s + 285)} cy={y + 12} rx={14 + 6 * Math.sin(f / 12)} ry={3} fill="none" stroke="#9bb0d8" strokeWidth={1.5} opacity={0.5} />
     </g>}
     {tint > 0 && <ellipse cx={x} cy={y - 80 * s} rx={46 * s} ry={110 * s} fill="#3a7bff" opacity={0.4 * tint} />}
   </g>
@@ -75,6 +124,11 @@ const Craft: React.FC<{ x: number; y: number; s?: number; f: number; open?: numb
       <ellipse cx={0} cy={0} rx={270} ry={150} fill="#5c6a86" stroke={INK} strokeWidth={8} />
       <path d="M -270,0 Q 0,160 270,0 Q 0,300 -270,0 Z" fill="#3b4660" opacity={0.55} />
       <path d="M -190,-80 Q -80,-140 40,-130" stroke="#aebbd6" strokeWidth={12} fill="none" strokeLinecap="round" opacity={0.55} />
+      {[-0.55, -0.2, 0.2, 0.55].map((k) => <path key={k} d={`M ${k * 270},${-150 * Math.sqrt(1 - k * k)} Q ${k * 300},0 ${k * 270},${150 * Math.sqrt(1 - k * k)}`} stroke={INK} strokeWidth={2.5} fill="none" opacity={0.45} />)}
+      <ellipse cx={0} cy={-10} rx={268} ry={40} fill="none" stroke={INK} strokeWidth={3} opacity={0.5} />
+      {Array.from({ length: 22 }, (_, i) => { const a = (i / 22) * Math.PI * 2; return <circle key={i} cx={Math.cos(a) * 240} cy={-10 + Math.sin(a) * 34} r={2.4} fill="#c9d3e8" opacity={Math.sin(a) > 0 ? 0.7 : 0.3} />; })}
+      <ellipse cx={0} cy={-70} rx={120} ry={46} fill="#7c8aa8" stroke={INK} strokeWidth={4} opacity={0.8} /><path d="M -90,-80 Q -40,-108 30,-104" stroke="#d8e2f4" strokeWidth={5} fill="none" opacity={0.6} />
+      <ellipse cx={0} cy={118} rx={150 + 18 * Math.sin(f / 6)} ry={22} fill="#7fb8ff" opacity={0.25 * glow} />
       {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI - Math.PI; const px = Math.cos(a) * 232, py = 40 + Math.sin(a) * -40;
         return <g key={i}>{on(i) && <Glow x={px} y={py} r={70} k="B" o={0.95} />}<circle cx={px} cy={py} r={13} fill={on(i) ? "#bfe0ff" : "#243866"} stroke={INK} strokeWidth={3} /></g>; })}
       <g transform="translate(0 70)">
@@ -104,6 +158,10 @@ const Being: React.FC<{ x: number; y: number; s?: number; f: number; ph?: number
       <rect x={-12} y={-190} width={24} height={30} fill={skin} />
       <path d="M 0,-292 C 56,-292 62,-214 30,-186 Q 0,-170 -30,-186 C -62,-214 -56,-292 0,-292 Z" fill={skin} stroke={dark ? rim : INK} strokeWidth={dark ? 3 : 5} />
       {!dark && <g>
+        <path d="M 10,-288 C 52,-280 60,-216 30,-188 Q 14,-178 4,-178 C 36,-210 40,-262 10,-288 Z" fill="#000" opacity={0.18} />
+        <path d="M 8,-168 Q 34,-120 26,-10 L 12,-10 Q 22,-110 4,-168 Z" fill="#000" opacity={0.16} />
+        {[-140, -116, -92, -68, -44].map((yy, i) => <path key={yy} d={`M ${-26 + (i % 2) * 6},${yy} q 14,${i % 2 ? 5 : -5} 26,0 q 8,4 18,-2`} stroke={shade} strokeWidth={2.4} fill="none" opacity={0.7} />)}
+        <path d="M -36,-170 Q -46,-60 -28,-10" stroke="#cfe6ff" strokeWidth={3} fill="none" opacity={0.35} />
         <path d="M -34,-262 q 14,8 28,-2 M 6,-266 q 14,8 28,2 M -28,-236 q 12,6 22,-2 M 8,-240 q 12,6 22,2 M -18,-206 q 10,6 18,0" stroke={shade} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.8} />
         <path d="M -36,-240 q 12,10 24,8 M 36,-240 q -12,10 -24,8" stroke="#05060a" strokeWidth={9} fill="none" strokeLinecap="round" />
         <path d="M -52,-246 l -16,-8 l 4,16 Z M 52,-246 l 16,-8 l -4,16 Z M 0,-230 l -5,14 h 10 Z" fill={skin} stroke={INK} strokeWidth={2.5} />
@@ -125,7 +183,7 @@ const Flash: React.FC<{ t: number; at: number }> = ({ t, at }) => { const k = t 
 /* ============================ SECTION 0 — THE HOOK ============================ */
 const riverNight: React.FC<SP> = ({ t, d, f }) => (
   <Bank f={f} front={<G><Bugs f={f} /></G>}>
-    <Lantern x={1090} y={796} f={f} />
+    <Tackle x={1340} y={816} f={f} /><Lantern x={1090} y={796} f={f} />
     <Fisher x={930} y={804} f={f} shirt="#b5532e" hat="#6a7a8a" /><Fisher x={1260} y={810} f={f} shirt="#3a6aa8" rod flip look={-2} />
   </Bank>
 );
@@ -175,7 +233,17 @@ const Sit: React.FC<{ x: number; y: number; s?: number; shirt: string; flip?: bo
     <rect x={-24} y={-170} width={48} height={160} rx={18} fill={shirt} stroke={INK} strokeWidth={4} />
     <circle cx={0} cy={-200 + (down ? 12 : 0) + Math.sin(f / 30) * 2} r={28} fill="#e8a870" stroke={INK} strokeWidth={4} />
     <path d="M -28,-206 Q -24,-236 2,-232 Q 28,-230 28,-206 Q 12,-218 -28,-206 Z" fill="#3a2418" stroke={INK} strokeWidth={3} />
-    <path d="M 20,-140 L 70,-84" stroke={shirt} strokeWidth={16} strokeLinecap="round" />
+    <g transform={`translate(0 ${(down ? 12 : 0) + Math.sin(f / 30) * 2})`}>
+      <path d="M 8,-226 Q 30,-216 26,-192 Q 18,-178 6,-174 Q 22,-196 8,-226 Z" fill="#c9824e" opacity={0.45} />
+      <path d="M 2,-210 l 8,1 M 14,-209 l 8,-1" stroke={INK} strokeWidth={2.6} strokeLinecap="round" />
+      <circle cx={8} cy={down ? -200 : -202} r={3.4} fill={INK} /><circle cx={19} cy={down ? -200 : -202} r={3.4} fill={INK} />
+      <path d="M 14,-198 q 6,5 1,8" stroke="#b8703e" strokeWidth={2.2} fill="none" />
+      <path d={down ? "M 6,-182 q 7,-4 14,0" : "M 6,-184 q 7,3 14,0"} stroke={INK} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+      <ellipse cx={-24} cy={-200} rx={5} ry={8} fill="#e19a62" stroke={INK} strokeWidth={2} />
+    </g>
+    <path d="M -24,-170 L -8,-152 L 0,-168 L 8,-152 L 24,-170" fill="none" stroke={INK} strokeWidth={3} />
+    <path d="M 4,-166 Q 22,-160 22,-120 L 22,-20 L 6,-14 Z" fill="#000" opacity={0.16} />
+    <path d="M 20,-140 L 70,-84" stroke={INK} strokeWidth={21} strokeLinecap="round" /><path d="M 20,-140 L 70,-84" stroke={shirt} strokeWidth={15} strokeLinecap="round" /><circle cx={74} cy={-80} r={10} fill="#e9a874" stroke={INK} strokeWidth={3} />
   </g>
 );
 const tapeSecret: React.FC<SP> = ({ t, d, f }) => (
@@ -219,7 +287,7 @@ const titleCard: React.FC<SP> = ({ t, d, f }) => (
 /* ============================ SECTION 1 — THE ENCOUNTER ============================ */
 const dateCard: React.FC<SP> = ({ t, d, f }) => (
   <Bank f={f} front={<G><Bugs f={f} /></G>}>
-    <Lantern x={1090} y={796} f={f} />
+    <Tackle x={1340} y={816} f={f} /><Lantern x={1090} y={796} f={f} />
     <Fisher x={930} y={804} f={f} shirt="#b5532e" hat="#6a7a8a" /><Fisher x={1260} y={810} f={f} shirt="#3a6aa8" rod flip look={-2} />
     <g transform={`translate(1180 280) scale(${pop(t, 0.3, 0.4)})`}>
       <Paper x={0} y={0} w={800} h={170}><Txt x={0} y={22} s={84} c="#1a1d2b" stroke={0}>OCTOBER 11, 1973</Txt><Txt x={0} y={62} s={38} c="#b3202a" stroke={0} w={600} sp={3}>PASCAGOULA, MISSISSIPPI</Txt></Paper>
@@ -405,6 +473,9 @@ const Interior: React.FC<{ f: number; children?: React.ReactNode }> = ({ f, chil
     <ellipse cx={1180} cy={560} rx={1100} ry={620} fill="#101c3a" stroke="#1c2f5c" strokeWidth={14} />
     {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${1180 + Math.cos((i / 9) * 6.283) * 1100},${560 + Math.sin((i / 9) * 6.283) * 620} L 1180,560`} stroke="#18285a" strokeWidth={3} opacity={0.6} />)}
     <Glow x={1180} y={560} r={700} k="B" o={0.28} />
+    {Array.from({ length: 10 }, (_, i) => { const a = Math.PI * (0.08 + i * 0.094) + Math.PI; const px = 1180 + Math.cos(a) * 960, py = 560 + Math.sin(a) * 540; const on = Math.floor(f / 7 + i * 3) % 4;
+      return <g key={i} transform={`translate(${px} ${py}) rotate(${(a * 180) / Math.PI + 90})`}><rect x={-46} y={-14} width={92} height={28} rx={8} fill="#0a1430" stroke="#2a4a90" strokeWidth={3} />{[0, 1, 2, 3].map((k) => <rect key={k} x={-38 + k * 20} y={-6} width={14} height={12} rx={3} fill={k === on ? "#9fe8ff" : "#1f3a78"} />)}</g>; })}
+    {Array.from({ length: 4 }, (_, i) => <ellipse key={i} cx={1180} cy={560} rx={300 + i * 200} ry={170 + i * 115} fill="none" stroke="#2a4a90" strokeWidth={2} opacity={0.25} strokeDasharray="14 22" transform={`rotate(${(f * (i % 2 ? 0.2 : -0.2)) % 360} 1180 560)`} />)}
     {children}
   </g>
 );
@@ -493,6 +564,11 @@ const Room: React.FC<{ f: number; children?: React.ReactNode }> = ({ f, children
   <g>
     <rect width={W} height={H} fill="#10141f" /><rect x={420} y={120} width={1400} height={560} fill="#1b2233" /><rect x={420} y={680} width={1400} height={400} fill="#0d1018" /><path d="M 420,680 H 1820" stroke={INK} strokeWidth={6} />
     <g transform="translate(1560 300)"><rect x={-110} y={-110} width={220} height={220} fill="#0d1224" stroke={INK} strokeWidth={6} /><path d="M 0,-110 V 110 M -110,0 H 110" stroke={INK} strokeWidth={5} /><rect x={-110} y={-110} width={220} height={220} fill="#2a6bff" opacity={0.08} /></g>
+    {Array.from({ length: 9 }, (_, i) => <rect key={i} x={1450} y={192 + i * 24} width={220} height={9} fill="#9fb4d8" opacity={0.18} />)}
+    <polygon points="1450,190 1670,190 1820,680 1500,680" fill="#9fb4d8" opacity={0.05} />
+    <g transform="translate(1100 200)"><circle r={40} fill="#e8e0cf" stroke={INK} strokeWidth={5} /><path d={`M 0,0 L 0,-26`} stroke={INK} strokeWidth={4} transform={`rotate(${f * 0.5})`} strokeLinecap="round" /><path d="M 0,0 L 16,0" stroke={INK} strokeWidth={5} transform={`rotate(${f * 0.04 - 60})`} strokeLinecap="round" /><circle r={4} fill={INK} /></g>
+    <g transform="translate(560 420)"><rect x={-90} y={-70} width={180} height={140} fill="#6a4a2a" stroke={INK} strokeWidth={5} />{[[-50, -30, "#f4ead2"], [20, -36, "#ffe27a"], [-30, 26, "#cfe0f0"], [40, 24, "#f4ead2"]].map(([px, py, c], i) => <g key={i}><rect x={(px as number) - 22} y={(py as number) - 18} width={44} height={36} fill={c as string} stroke={INK} strokeWidth={2} transform={`rotate(${(i % 2 ? 4 : -5)} ${px} ${py})`} /><circle cx={px as number} cy={(py as number) - 16} r={3.5} fill="#ff4a4a" /></g>)}</g>
+    <g transform="translate(1760 560)"><rect x={-60} y={-120} width={120} height={240} fill="#5a6070" stroke={INK} strokeWidth={5} />{[-80, 0, 80].map((yy) => <g key={yy}><rect x={-50} y={yy - 34} width={100} height={68} fill="#6a7080" stroke={INK} strokeWidth={3} /><rect x={-14} y={yy - 4} width={28} height={8} fill="#c9c9d0" /></g>)}</g>
     <g transform="translate(700 300)"><Glow x={0} y={-30} r={300} k="O" o={0.28} /><path d="M -50,-100 H 50 L 70,-40 H -70 Z" fill="#444a5a" stroke={INK} strokeWidth={5} /><rect x={-4} y={-140} width={8} height={40} fill="#444a5a" /></g>
     {children}
   </g>
