@@ -65,12 +65,12 @@ const lying = (x: number, y: number, len: number, seed: number): Mark[] => [
   sk([[x - len / 2, y], [x + len / 2, y]], 26, 18, 0.95, seed, { rough: 0.8 }, 0.3, 400),
   blobM(x - len / 2 - 16, y - 2, 22, 17, seed + 1),
 ];
-const horse = (x: number, y: number, seed: number): Mark[] => [
-  blobM(x, y, 84, 34, seed, 0.9),
-  sk([[x + 60, y - 22], [x + 104, y - 74]], 13, 9, 0.9, seed + 1, {}, 0.2, 260),
-  blobM(x + 118, y - 84, 22, 15, seed + 2),
-  ...[-58, -22, 32, 66].map((dx, i) => sk([[x + dx, y + 24], [x + dx - 6, y + 96]], 9, 6, 0.9, seed + 3 + i, {}, 0.2, 260)),
-  ...figure(x - 6, y - 36, 0.9, seed + 10),
+const horse = (x: number, y: number, seed: number, S = 1.7): Mark[] => [
+  blobM(x, y, 84 * S, 34 * S, seed, 0.9),
+  sk([[x + 60 * S, y - 22 * S], [x + 104 * S, y - 74 * S]], 13 * S, 9 * S, 0.9, seed + 1, {}, 0.2, 260),
+  blobM(x + 118 * S, y - 84 * S, 22 * S, 15 * S, seed + 2),
+  ...[-58, -22, 32, 66].map((dx, i) => sk([[x + dx * S, y + 24 * S], [x + (dx - 6) * S, y + 96 * S]], 9 * S, 6 * S, 0.9, seed + 3 + i, {}, 0.2, 260)),
+  ...figure(x - 6 * S, y - 36 * S, 0.9 * S, seed + 10),
 ];
 const ringOf = (cx: number, cy: number, rx: number, n: number, k: number, seed: number): Mark[] =>
   flat(Array.from({ length: n }, (_, i) => { const a = (i / n) * TAU; return figure(cx + Math.cos(a) * rx, cy + Math.sin(a) * rx * 0.45, k, seed + i * 6); }));
@@ -135,7 +135,7 @@ const RAW: Scene[] = [
     draw: () => [
       { o: STUMP(12), m: sideMarks(rect(100, 900, 1000, 1500), { angle: 0.2, gap: 9, w: 26, alpha: 0.12, seed: 500, per: 1800 }) },
       { o: COMP, m: [
-        ...horse(560, 1300, 510), ...horse(560, 1300, 510).slice(0, 0),
+        ...horse(560, 1330, 510),
         box(rect(170, 1000, 230, 1400), 6, 0.9, 520),
         sk([[170, 1000], [300, 1000]], 5, 4, 0.9, 521, {}, 0.3, 500),
         box(rect(860, 1000, 920, 1400), 6, 0.9, 522),
