@@ -110,20 +110,20 @@
     const zp = mk('zPirate', w, 120, 1128, { scale: 1.3, dir: 1 }); tl.set(zp.pos, { opacity: 0 }, 0); tl.set(zp.pos, { opacity: 1 }, S + 6.8);
     p1.pos.style.display = 'none'; tl.set(p1.pos, { display: 'block' }, 0);
     tl.set(zp.pos.querySelector('.flip'), { scaleX: 1.456 }, 0);
-    reach(zp, L('3a') - 2.2); tl.to(zp.pos, { x: 330, duration: 2.6, ease: 'power1.in' }, L('3a') - 2.2); walk(zp, L('3a') - 2.2, 2.6, .34, 18);
+    reach(zp, L('3a') - 2.2); tl.to(zp.pos, { x: 200, duration: 2.6, ease: 'power1.in' }, L('3a') - 2.2); walk(zp, L('3a') - 2.2, 2.6, .34, 18);
     scare(kev, L('3a') - .6); scare(jul, L('3a') - .5);
     tl.set(kev.pos.querySelector('.flip'), { scaleX: -1.35 }, L('3a') - .9);
     talk(kev, '3a', true); bubble(w, "Those aren't\ndecorations\nanymore!", 330, 520, '3a', { size: 46 });
     tl.set(jul.pos.querySelector('.flip'), { scaleX: -1.0976 * .9 }, E('3a') + .3);
     const hat = hatFly(w);
     tl.set(hat, { opacity: 1 }, E('3a') + 1.2);
-    tl.fromTo(hat, { x: 520, y: 1100, rotation: 0 }, { keyframes: { x: [520, 420, 345], y: [1100, 960, 1010] }, rotation: 720, duration: .7, ease: 'none', immediateRender: false }, E('3a') + 1.2);
+    tl.fromTo(hat, { x: 520, y: 1100, rotation: 0 }, { keyframes: { x: [520, 380, 235], y: [1100, 960, 1010] }, rotation: 720, duration: .7, ease: 'none', immediateRender: false }, E('3a') + 1.2);
     tl.set(hat, { opacity: 0 }, E('3a') + 1.95);
     tl.to(jul.armR, { rotation: -170, duration: .18, transformOrigin: TOP }, E('3a') + 1.05); tl.to(jul.armR, { rotation: 20, duration: .18, transformOrigin: TOP }, E('3a') + 1.3);
     const hit = E('3a') + 1.95;
     tl.to(zp.root, { keyframes: { rotation: [0, -28, 0] }, duration: .35, transformOrigin: '50% 100%' }, hit);
-    sfx(w, 'BONK!', 330, 900, hit, { size: 110, fill: '#ffd23f', hold: .9 }); burst(w, 340, 1010, hit, 14, '#ffd23f', 40, 160);
-    tl.to(zp.pos, { x: 150, y: 1520, rotation: 40, opacity: 0, duration: .6, ease: 'power2.in' }, hit + .45);
+    sfx(w, 'BONK!', 250, 900, hit, { size: 110, fill: '#ffd23f', hold: .9 }); burst(w, 235, 1010, hit, 14, '#ffd23f', 40, 160);
+    tl.to(zp.pos, { x: 120, y: 1520, rotation: 40, opacity: 0, duration: .6, ease: 'power2.in' }, hit + .45);
     for (let i = 0; i < 16; i++) { const d = html(w, '<circle r="7" fill="#bfeaf2"/>').firstChild; tl.fromTo(d, { x: 160, y: 1250, opacity: 1 }, { x: 160 + rnd(-90, 90), y: 1180 - rnd(40, 160), opacity: 0, duration: rnd(.5, .9), ease: 'power2.out', immediateRender: false }, hit + .8); }
     calm(kev, hit + 1.2); calm(jul, hit + 1.2);
     blinks([kev, jul], S + 3, S + 15);

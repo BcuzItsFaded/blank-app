@@ -109,7 +109,7 @@
       .forEach(([x, y, c], i) => firework(w, x, y, S + .2 + i * .95, c, 1.2));
     // gate + emergency crew on the right
     const ex = entrance(w, 480, 1250);
-    const cop = mk('police', w, 840, 1345, { scale: 1.3, dir: -1 }), fire = mk('fire', w, 780, 1345, { scale: 1.3, dir: -1 }), nrs = mk('nurse', w, 880, 1345, { scale: 1.2, dir: -1 });
+    const cop = mk('police', w, 760, 1345, { scale: 1.3, dir: -1 }), fire = mk('fire', w, 700, 1345, { scale: 1.3, dir: -1 }), nrs = mk('nurse', w, 810, 1345, { scale: 1.2, dir: -1 });
     [cop, fire, nrs].forEach((c, i) => { tl.fromTo(c.armR, { rotation: -150 }, { rotation: -100, duration: .3, yoyo: true, repeat: 40, ease: 'sine.inOut', transformOrigin: TOP, immediateRender: false }, S + i * .1); scare(c, S); });
     const amb = html(w, '<g transform="translate(850,1130)"><circle r="120" fill="#ff1a1a" opacity="0"/><circle r="120" fill="#2a6bff" opacity="0"/></g>').firstChild; const ac = amb.children;
     tl.fromTo(ac[0], { opacity: 0 }, { opacity: .35, duration: .35, yoyo: true, repeat: 40, ease: 'none', immediateRender: false }, S); tl.fromTo(ac[1], { opacity: .35 }, { opacity: 0, duration: .35, yoyo: true, repeat: 40, ease: 'none', immediateRender: false }, S);
@@ -121,18 +121,18 @@
     const kev = mk('kevin', w, -140, 1345, { scale: 1.45, dir: 1 }), jul = mk('julianH', w, -210, 1262, { scale: .98, dir: 1 });
     scare(kev, S); scare(jul, S);
     const run0 = S + .8, run1 = S + 8.2;
-    run(kev, run0, run1 - run0); tl.fromTo(kev.pos, { x: -140 }, { x: 640, duration: run1 - run0, ease: 'power1.inOut', immediateRender: false }, run0);
-    tl.fromTo(jul.pos, { x: -210, y: 1262 }, { x: 570, duration: run1 - run0, ease: 'power1.inOut', immediateRender: false }, run0);
+    run(kev, run0, run1 - run0); tl.fromTo(kev.pos, { x: -140 }, { x: 500, duration: run1 - run0, ease: 'power1.inOut', immediateRender: false }, run0);
+    tl.fromTo(jul.pos, { x: -210, y: 1262 }, { x: 420, duration: run1 - run0, ease: 'power1.inOut', immediateRender: false }, run0);
     tl.fromTo(jul.bob, { y: 0 }, { y: -9, duration: .12, yoyo: true, repeat: 60, ease: 'sine.out', immediateRender: false }, run0);
     shake(w, S, 8, .4); for (let k = 0; k < 8; k++) shake(w, S + .6 + k * 1.0, 7, .45);
     // gate swings shut behind them
     const gT = S + 8.35;
     tl.to(ex.l, { scaleX: 1, duration: .45, ease: 'power3.in' }, gT); tl.to(ex.r, { scaleX: 1, duration: .45, ease: 'power3.in' }, gT);
-    sfx(w, 'CLANG!', 480, 760, gT + .4, { size: 120, fill: '#ffd23f', hold: .9 }); shake(w, gT + .4, 14, .6);
+    sfx(w, 'CLANG!', 250, 980, gT + .4, { size: 120, fill: '#ffd23f', hold: .9 }); shake(w, gT + .4, 14, .6);
     zs.forEach((c, i) => { tl.to(c.pos, { x: 430 - i * 4, duration: .01 }, gT + .5); });
     // safe
     rest(kev, run1 + .1); calm(kev, E('7a') - .6); calm(jul, E('7a') - .6); rest(jul, run1 + .1);
-    tl.to(jul.pos, { y: 1345, x: 700, duration: .4 }, E('7a') - .4); tl.to(kev.pos, { x: 660, duration: .3 }, E('7a') - .4);
+    tl.to(jul.pos, { y: 1345, x: 580, duration: .4 }, E('7a') - .4); tl.to(kev.pos, { x: 500, duration: .3 }, E('7a') - .4);
     talk(kev, '7a', true); bubble(w, 'We made it!', 440, 640, '7a', { size: 60, fill: '#16a34a' });
     talk(jul, '7b', true); bubble(w, 'Go again?', 640, 560, '7b', { size: 56, fill: '#ec4899' });
     talk(kev, '7c', true); bubble(w, 'Absolutely\nnot!', 420, 600, '7c', { size: 60, fill: '#ef4444' }); scare(kev, L('7c'));
@@ -159,7 +159,7 @@
     gsap.set(mh, { svgOrigin: '0 -110' }); gsap.set(fa, { svgOrigin: '0 0' }); gsap.set(egs, { opacity: 0 });
     // beds
     html(w, `<rect x="30" y="1390" width="400" height="190" rx="14" fill="#3a2a5a" stroke="#1c1030" stroke-width="6"/><rect x="470" y="1390" width="400" height="190" rx="14" fill="#2a3a6a" stroke="#1c1030" stroke-width="6"/><rect x="20" y="1300" width="30" height="280" rx="10" fill="#5a3a1c"/><rect x="850" y="1300" width="30" height="280" rx="10" fill="#5a3a1c"/>`);
-    const k = sleeper(w, 120, 1480, '#f8dcc4', '#6a3b1e', '#3b82f6', 1.2, 'k'), j = sleeper(w, 560, 1480, '#f8dcc4', '#c9a06a', '#facc15', 1.1, 'j');
+    const k = sleeper(w, 230, 1480, '#f8dcc4', '#6a3b1e', '#3b82f6', 1.05, 'k'), j = sleeper(w, 650, 1480, '#f8dcc4', '#c9a06a', '#facc15', 1.0, 'j');
     zzz(w, 260, 1380, S + .3, 5); zzz(w, 700, 1390, S + .8, 5);
     tl.fromTo(k.querySelector('.sl'), { y: 0 }, { y: -5, duration: 1.4, yoyo: true, repeat: 8, ease: 'sine.inOut', immediateRender: false }, S);
     // night-light & dark vignette
