@@ -80,3 +80,27 @@ Text: ZOMBIE CHEF! / He wanted sprinkles too
 **Title:** Don't Open the Window 👀 Part 1 | Kevin & Julian Spooky Story #shorts
 **Hashtags:** #shorts #spookystory #kevinandjulian #cliffhanger #animation
 (Full description and tags are in the chat message.)
+
+---
+
+## Samurai Zombies — Survival Rules
+
+**Title:** Samurai Zombies: 4 Rules to Survive the Night ⚔️🧟 #shorts
+
+**Description:**
+They died in armor. They came back in formation.
+Samurai zombies still flank, still listen, still swing a blade — so here are the rules that keep you alive:
+1️⃣ Lose the open street
+2️⃣ Silence is your armor
+3️⃣ Never fight the blade — break the grip
+4️⃣ Water and stairs are your friends
+And the last rule… stay high, stay quiet, and DON'T PEEK.
+
+Which rule would you break first? 👇
+Follow for more survival guides.
+
+#shorts #zombies #samurai #survivalguide #animation #horror #zombieapocalypse #samuraizombies #animatedshorts #japan
+
+**Tags:** samurai zombies, zombie survival guide, samurai, zombies, zombie apocalypse, survival rules, animated short, horror animation, how to survive zombies, undead samurai, katana, feudal japan, zombie shorts, cartoon horror, scary animation, survival tips, youtube shorts
+
+**Thumbnail:** thumbnails/samurai-zombies-thumb-A.png
