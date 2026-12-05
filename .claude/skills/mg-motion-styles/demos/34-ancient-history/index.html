@@ -424,11 +424,11 @@ function sceneBeer(t) {
   cut([[30, 640], [1050, 640], [1050, 1600], [30, 1600]], '#e8d2a8', { rim: 0, dots: 0.15, id: 8000, jitter: 0 });
   const k = seg(t, C.tab[0], C.tab[1]);
   tablet(540, 1000, 740, 520, k, 8010);
-  if (t >= 5.0 && t < 14.0) typedCard('SUMER · SOUTHERN IRAQ', 540, 740, 700, -0.02, 8200, YEL, 38);
+  if (t >= 5.0 && t < 14.0) typedCard('URUK · SOUTHERN IRAQ', 540, 740, 700, -0.02, 8200, YEL, 38);
   if (t >= 9.0) typedCard('5,000+ YEARS AGO', 540, 1330, 520, 0.02, 8201, CREAM, 36);
   if (t >= 13.0) typedCard('ACCOUNTS, NOT POEMS', 300, 1420, 520, -0.03, 8202, CREAM, 30);
   if (t >= C.jug) { for (let i = 0; i < 3; i++) grainEar(610 + i * 36, 1560, 1.1, 8210 + i * 10); jug(840, 1450, 1.0, 8250); typedCard('BEER RATIONS', 840, 1565, 300, 0.03, 8260, YEL, 30); }
-  if (t >= C.nink) { const u = eBack(seg(t, C.nink, C.nink + 0.5)); X.save(); X.translate(250, 1180); X.scale(u, u); X.translate(-250, -1180); person(250, 1300, 0.9, 8300, { cloth: '#2f6f73', k: 0, dress: true }); cut([[218, 1000], [228, 970], [250, 992], [272, 970], [282, 1000]], YEL, { rim: 3, shadow: 0, id: 8310, jitter: 1 }); X.restore(); typedCard('NINKASI, GODDESS OF BREWING', 540, 780, 760, 0.02, 8320, RED, 34, RIM); }
+  if (t >= C.nink) { const u = eBack(seg(t, C.nink, C.nink + 0.5)); X.save(); X.translate(250, 1180); X.scale(u, u); X.translate(-250, -1180); person(250, 1300, 0.9, 8300, { cloth: '#2f6f73', k: 0, dress: true }); cut([[218, 1000], [228, 970], [250, 992], [272, 970], [282, 1000]], YEL, { rim: 3, shadow: 0, id: 8310, jitter: 1 }); X.restore(); typedCard('NINKASI, GODDESS OF BEER', 540, 780, 760, 0.02, 8320, RED, 34, RIM); }
 }
 // ---- the seismoscope
 function dragonHead(x, y, dir, id, ballDrop = 0) {
@@ -461,9 +461,9 @@ function sceneSeismo(t) {
   const ground = 1480 + (inQ ? Math.sin(CURT * 33) * 5 : 0); cut([[30, ground], [1050, ground], [1050, 1600], [30, 1600]], '#b9a77a', { rim: 0, dots: 0.3, id: 8401, jitter: 0 });
   const u = eBack(seg(t, C.urn, C.urn + 0.6));
   X.save(); X.translate(540, 1240); X.scale(u, u); X.translate(-540, -1240); urn(540, 1240, 1.5, 8410, { shake, drop: t >= C.drop ? seg(t, C.drop, C.drop + 1.0) : -1, tremor: inQ ? 1 : 0 }); X.restore();
-  if (t >= 28.0) typedCard('132 AD · LUOYANG', 540, 740, 600, -0.02, 8500, YEL, 40);
+  if (t >= 28.0 && t < C.miles) typedCard('132 AD · LUOYANG', 540, 740, 600, -0.02, 8500, YEL, 40);
   if (t >= 31.0) typedCard('8 DRAGONS · 8 TOADS', 300, 1500, 520, -0.03, 8501, CREAM, 30);
-  if (t >= q0) typedCard('A QUAKE FAR AWAY…', 790, 1500, 520, 0.03, 8502, RED, 30, RIM);
+  if (t >= C.q138) typedCard('138 AD · A QUAKE FAR AWAY', 790, 1500, 520, 0.03, 8502, RED, 30, RIM);
   if (t >= C.drop) typedCard('A BALL DROPS', 540, 860, 420, 0.02, 8503, YEL, 38);
   if (t >= C.miles) typedCard('HUNDREDS OF MILES', 540, 780, 640, -0.02, 8504, RED, 36, RIM);
 }
@@ -475,7 +475,7 @@ function sceneOtzi(t) {
   cut([[30, 1380], [1050, 1380], [1050, 1600], [30, 1600]], '#e4eef4', { rim: 4, dots: 0.15, id: 8630, jitter: 0 });
   X.save(); X.translate(560, 1420); X.rotate(-Math.PI / 2 * 0.97); person(0, 0, 1.25, 8640, { cloth: '#8a6a4a', k: 0 }); X.restore();
   if (t >= C.ice) typedCard('FOUND FROZEN IN THE ALPS', 540, 760, 760, -0.02, 8700, YEL, 34);
-  if (t >= C.storm) typedCard('A STORM?', 330, 1530, 280, -0.03, 8701, CREAM, 36);
+  if (t >= C.storm) typedCard('FROZEN TO DEATH?', 330, 1530, 280, -0.03, 8701, CREAM, 36);
   if (t >= C.ct) { const k = eOut(seg(t, C.ct, C.ct + 0.5)); X.save(); X.translate(740, 1150); X.scale(k, k); X.translate(-740, -1150);
     cut(tornRect(560, 870, 960, 1430, 8710, 4), '#10161c', { rim: 7, id: 8710 });
     for (let i = 0; i < 4; i++) stroke(ell(760, 1140 + i * 36, 110 - i * 8, 40, Math.PI * 0.1, Math.PI * 0.9, 10), 6, 'rgba(190,220,235,0.8)');
@@ -486,7 +486,7 @@ function sceneOtzi(t) {
     typedCard('CT SCAN', 760, 900 - 70, 260, 0.03, 8740, CREAM, 32); }
   if (t >= C.arrow) typedCard('ARROWHEAD', 340, 1130, 340, -0.04, 8741, RED, 36, RIM);
   if (t >= C.artery) typedCard('TORN ARTERY', 340, 1250, 360, 0.03, 8742, YEL, 34);
-  if (t >= C.blood) typedCard('LIKELY BLOOD LOSS', 540, 1560, 640, -0.02, 8743, RED, 32, RIM);
+  if (t >= C.blood) typedCard('BLED OUT IN MINUTES?', 540, 1560, 640, -0.02, 8743, RED, 32, RIM);
 }
 // ---- the timeline
 function sceneTimeline(t) {
@@ -495,9 +495,9 @@ function sceneTimeline(t) {
   stroke([[X0, y], [X1, y]], 8, INK); for (let i = 0; i <= 10; i++) stroke([[X0 + i * (X1 - X0) / 10, y - 10], [X0 + i * (X1 - X0) / 10, y + 10]], 3, INK);
   if (t >= C.pyr) { const k = eBack(seg(t, C.pyr, C.pyr + 0.5)); X.save(); X.translate(pyr + 60, y); X.scale(k, k); X.translate(-pyr - 60, -y); cut([[pyr - 20, y - 14], [pyr + 60, y - 150], [pyr + 140, y - 14]], '#d9b86a', { rim: 5, dots: 0.25, id: 8810 }); for (let i = 1; i < 5; i++) stroke([[pyr - 20 + i * 14, y - 14 - i * 28], [pyr + 140 - i * 14, y - 14 - i * 28]], 2, 'rgba(120,90,40,0.5)'); X.restore(); typedCard('GIZA PYRAMIDS', pyr + 60, y + 70, 300, -0.03, 8820, CREAM, 28); }
   if (t >= C.cle) { const k = eBack(seg(t, C.cle, C.cle + 0.5)); X.save(); X.translate(cle, y); X.scale(k, k); X.translate(-cle, -y); person(cle, y, 0.55, 8830, { cloth: '#3a6a8a', k: 0, dress: true }); cut([[cle - 22, y - 168], [cle - 12, y - 190], [cle, y - 172], [cle + 12, y - 190], [cle + 22, y - 168]], YEL, { rim: 3, shadow: 0, id: 8840, jitter: 1 }); X.restore(); typedCard('CLEOPATRA', cle, y + 70, 260, 0.03, 8841, YEL, 30); }
-  if (t >= C.phn) { const k = eBack(seg(t, C.phn, C.phn + 0.5)); X.save(); X.translate(phn - 40, y); X.scale(k, k); X.translate(-phn + 40, -y); cut(tornRect(phn - 80, y - 150, phn, y - 10, 8850, 3), '#2a2f3a', { rim: 5, id: 8850 }); cut([[phn - 70, y - 138], [phn - 10, y - 138], [phn - 10, y - 40], [phn - 70, y - 40]], '#8ac8e8', { rim: 2, shadow: 0, id: 8851, jitter: 0 }); X.restore(); typedCard('SMARTPHONES', phn - 40, y + 70, 300, -0.03, 8852, CREAM, 28); }
-  if (t >= C.cle + 1.2) { stroke(ell((pyr + cle) / 2 + 30, y - 40, (cle - pyr) / 2 - 30, 90, Math.PI * 1.05, Math.PI * 1.95, 12), 5, RED); typedCard('LONGER GAP', (pyr + cle) / 2 + 30, 950, 300, 0.02, 8860, RED, 32, RIM); }
-  if (t >= C.phn + 1.2) { stroke(ell((cle + phn) / 2 - 20, y - 40, (phn - cle) / 2 - 40, 70, Math.PI * 1.05, Math.PI * 1.95, 12), 5, '#2f7f86'); typedCard('SHORTER GAP', (cle + phn) / 2 - 20, 1060, 300, -0.02, 8861, YEL, 32); }
+  if (t >= C.phn) { const k = eBack(seg(t, C.phn, C.phn + 0.5)); X.save(); X.translate(phn - 40, y); X.scale(k, k); X.translate(-phn + 40, -y); cut(tornRect(phn - 80, y - 150, phn, y - 10, 8850, 3), '#2a2f3a', { rim: 5, id: 8850 }); cut([[phn - 70, y - 138], [phn - 10, y - 138], [phn - 10, y - 40], [phn - 70, y - 40]], '#8ac8e8', { rim: 2, shadow: 0, id: 8851, jitter: 0 }); X.restore(); typedCard('FIRST iPHONE', phn - 40, y + 70, 300, -0.03, 8852, CREAM, 28); }
+  if (t >= C.phn + 1.0) { stroke(ell((pyr + cle) / 2 + 30, y - 40, (cle - pyr) / 2 - 30, 90, Math.PI * 1.05, Math.PI * 1.95, 12), 5, RED); typedCard('LONGER GAP', (pyr + cle) / 2 + 30, 950, 300, 0.02, 8860, RED, 32, RIM); }
+  if (t >= C.phn + 2.0) { stroke(ell((cle + phn) / 2 - 20, y - 40, (phn - cle) / 2 - 40, 70, Math.PI * 1.05, Math.PI * 1.95, 12), 5, '#2f7f86'); typedCard('SHORTER GAP', (cle + phn) / 2 - 20, 1060, 300, -0.02, 8861, YEL, 32); }
   typedCard('TIMELINES BEND OUR INTUITION', 540, 740, 880, -0.02, 8870, CREAM, 34);
 }
 // ---- Caligula
@@ -519,7 +519,7 @@ function sceneCaligula(t) {
   typedCard('ABOUT 40 AD · COAST OF GAUL', 540, 740, 820, -0.02, 9100, YEL, 34);
   if (t >= C.shells) typedCard('“SPOILS OF THE OCEAN”', 400, 860, 640, 0.02, 9101, CREAM, 32);
   if (t >= C.light) typedCard('A LIGHTHOUSE', 800, 960 - 40, 360, -0.03, 9102, RED, 34, RIM);
-  if (t >= 112) typedCard('HISTORIANS STILL ARGUE', 540, 1530, 760, 0.02, 9103, CREAM, 32);
+  if (t >= C.argue) typedCard('HISTORIANS STILL ARGUE', 540, 1530, 760, 0.02, 9103, CREAM, 32);
 }
 
 // ---------------------------------------------------------------- the film
