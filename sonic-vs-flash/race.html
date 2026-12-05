@@ -124,11 +124,11 @@ const sFace = mkTex((c) => {
   px(c, 2, 3, 5, 6, '#ffffff'); px(c, 9, 3, 5, 6, '#ffffff'); px(c, 4, 4, 3, 4, '#2fb050'); px(c, 9, 4, 3, 4, '#2fb050'); px(c, 5, 5, 2, 2, '#10110f'); px(c, 9, 5, 2, 2, '#10110f');
   px(c, 2, 2, 5, 1, '#1a2f7a'); px(c, 9, 2, 5, 1, '#1a2f7a');
 });
-const sBlue = mkTex((c) => noisy(c, [38, 92, 214], .06, 22));
+const sBlue = mkTex((c) => { noisy(c, [38, 92, 214], .06, 22); px(c, 0, 13, 16, 3, 'rgba(10,20,70,.35)'); px(c, 0, 0, 16, 1, 'rgba(255,255,255,.18)'); for (let k = 0; k < 4; k++) px(c, 2 + k * 4, 4 + (k % 2) * 3, 1, 4, 'rgba(10,30,110,.35)'); });
 const sBelly = mkTex((c) => { noisy(c, [38, 92, 214], .06, 23); px(c, 3, 3, 10, 12, '#f1c796'); });
-const sArm = mkTex((c) => { noisy(c, [38, 92, 214], .06, 24); px(c, 0, 9, 16, 7, '#f4f4f4'); px(c, 0, 9, 16, 1, '#b8b8c0'); });
-const sLeg = mkTex((c) => { noisy(c, [38, 92, 214], .06, 25); px(c, 0, 10, 16, 3, '#f4f4f4'); });
-const fSuit = (s) => mkTex((c) => noisy(c, [205, 30, 38], .06, s));
+const sArm = mkTex((c) => { noisy(c, [241, 199, 150], .05, 24); px(c, 0, 0, 16, 3, '#265cd6'); px(c, 0, 9, 16, 7, '#f4f4f4'); px(c, 0, 9, 16, 1, '#b8b8c0'); });
+const sLeg = mkTex((c) => { noisy(c, [38, 92, 214], .06, 25); px(c, 0, 9, 16, 4, '#f4f4f4'); px(c, 0, 10, 16, 1, '#c8c8d0'); px(c, 0, 0, 16, 2, 'rgba(10,20,70,.3)'); });
+const fSuit = (s) => mkTex((c) => { noisy(c, [205, 30, 38], .06, s); for (let y = 0; y < 16; y += 4) px(c, 0, y, 16, 1, 'rgba(90,0,10,.45)'); for (let x = 3; x < 16; x += 6) px(c, x, 0, 1, 16, 'rgba(90,0,10,.35)'); px(c, 0, 14, 16, 2, 'rgba(60,0,5,.3)'); });
 const fFace = mkTex((c) => {
   noisy(c, [205, 30, 38], .05, 31); px(c, 3, 6, 10, 9, '#f0be96'); px(c, 3, 6, 10, 1, '#8a1a20'); px(c, 4, 8, 3, 2, '#ffffff'); px(c, 9, 8, 3, 2, '#ffffff'); px(c, 5, 9, 1, 1, '#111'); px(c, 10, 9, 1, 1, '#111');
   px(c, 5, 12, 6, 1, '#7a3a2a'); px(c, 3, 6, 1, 6, '#8a1a20'); px(c, 12, 6, 1, 6, '#8a1a20');
@@ -136,10 +136,10 @@ const fFace = mkTex((c) => {
 const fChest = mkTex((c) => {
   noisy(c, [205, 30, 38], .06, 32); c.fillStyle = '#ffd23a'; c.beginPath(); c.arc(8, 7, 6, 0, 7); c.fill();
   c.fillStyle = '#c81e26'; c.beginPath(); c.moveTo(9.5, 2); c.lineTo(4.5, 8); c.lineTo(8, 8); c.lineTo(6.2, 13); c.lineTo(11.5, 6); c.lineTo(8, 6); c.closePath(); c.fill();
-  px(c, 0, 14, 16, 2, '#ffd23a');
+  px(c, 0, 14, 16, 2, '#ffd23a'); px(c, 3, 3, 1, 9, 'rgba(90,0,10,.35)'); px(c, 12, 3, 1, 9, 'rgba(90,0,10,.35)'); px(c, 4, 13, 8, 1, 'rgba(90,0,10,.4)');
 });
-const fArm = mkTex((c) => { noisy(c, [205, 30, 38], .06, 33); px(c, 0, 8, 16, 3, '#ffd23a'); });
-const fLeg = mkTex((c) => { noisy(c, [205, 30, 38], .06, 34); px(c, 0, 8, 16, 2, '#ffd23a'); });
+const fArm = mkTex((c) => { noisy(c, [205, 30, 38], .06, 33); for (let y = 0; y < 16; y += 4) px(c, 0, y, 16, 1, 'rgba(90,0,10,.45)'); px(c, 7, 0, 1, 3, '#ffd23a'); px(c, 8, 3, 1, 3, '#ffd23a'); px(c, 7, 6, 1, 2, '#ffd23a'); px(c, 0, 9, 16, 3, '#ffd23a'); px(c, 0, 10, 16, 1, '#e0a020'); });
+const fLeg = mkTex((c) => { noisy(c, [205, 30, 38], .06, 34); for (let y = 0; y < 16; y += 4) px(c, 0, y, 16, 1, 'rgba(90,0,10,.45)'); px(c, 7, 0, 1, 4, '#ffd23a'); px(c, 8, 4, 1, 3, '#ffd23a'); px(c, 7, 7, 1, 2, '#ffd23a'); px(c, 0, 10, 16, 2, '#ffd23a'); });
 const mm = (t) => lam(t);
 function boxM(w, h, d, mats, y = 0, x = 0, z = 0, pivotTop = false) {
   const geo = new THREE.BoxGeometry(w, h, d); if (pivotTop) geo.translate(0, -h / 2, 0);
@@ -166,6 +166,9 @@ function runner(kind) {
     for (const sx of [-.12, .12]) head.add(boxM(.16, .19, .03, bas(0xffffff, { fog: true }), .36, sx, hs / 2 + .02));           // raised eyes
     for (const sx of [-.1, .1]) head.add(boxM(.08, .12, .035, bas(0x2fb050, { fog: true }), .36, sx * 1.05, hs / 2 + .04));
     for (const sx of [-.1, .1]) head.add(boxM(.04, .07, .04, bas(0x0a0a0a, { fog: true }), .36, sx * 1.05, hs / 2 + .06));
+    head.add(boxM(.13, .03, .03, bas(0x5a2a1a, { fog: true }), .14, .05, hs / 2 + .13)); head.add(boxM(.04, .05, .03, bas(0x5a2a1a, { fog: true }), .16, .12, hs / 2 + .13));   // smirk
+    for (const sx of [-.1, .1]) head.add(boxM(.025, .03, .02, bas(0xffffff, { fog: true }), .39, sx * 1.05 + .015, hs / 2 + .085));        // eye shine
+    for (const sx of [-.27, .27]) head.add(boxM(.03, .3, .3, bas(0x1d48b0, { fog: true }), .28, sx, 0));                                    // darker cheek sides
     body.add(boxM(.3, .5, .05, bas(0xf1c796, { fog: true }), .38, 0, .14));                                                     // belly patch
     for (const sx of [-.12, .12]) body.add(boxM(.04, .5, .27, mm(sBlue), .5, sx * 2.1, 0));                                     // hip-back spines
     const tail = boxM(.1, .1, .22, sBlue, .15, 0, -.22); tail.rotation.x = .5; body.add(tail);
@@ -177,6 +180,9 @@ function runner(kind) {
     head.add(boxM(.26, .08, .08, bas(0xf0be96, { fog: true }), .06, 0, hs / 2 + .02));                                           // jaw
     for (const sx of [-.1, .1]) { const l = boxM(.14, .06, .03, bas(0xffffff, { fog: true }), .27, sx, hs / 2 + .02); l.rotation.z = -sx * 1.4; head.add(l); }   // white lenses
     head.add(boxM(.5, .05, .04, bas(0x8a1a20, { fog: true }), .36, 0, hs / 2 + .01));
+    head.add(boxM(.14, .025, .03, bas(0x7a2a20, { fog: true }), .12, 0, hs / 2 + .05));                                       // mouth
+    head.add(boxM(.06, .52, .52, mm(fSuit(41)), .27, 0, -.02).translateY(0)); head.children[head.children.length - 1].scale.set(1, 1.02, 1.02);   // cowl ridge
+    head.add(boxM(.5, .04, .04, bas(0xe0a080, { fog: true }), .03, 0, hs / 2 + .03));
     const em = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .04, 10), bas(0xffd23a, { fog: true })); em.rotation.x = Math.PI / 2; em.position.set(0, .5, .15); body.add(em);
     for (const [bx, by, br] of [[0, .53, -.2], [-.03, .48, -.9], [.03, .43, -.2]]) { const b = boxM(.05, .13, .03, bas(0xc81e26, { fog: true }), by, bx, .175); b.rotation.z = br; body.add(b); }
     body.add(boxM(.52, .08, .28, bas(0xffd23a, { fog: true }), .06, 0, 0)); body.add(boxM(.12, .1, .05, bas(0xfff08a, { fog: true }), .06, 0, .14));
@@ -188,14 +194,16 @@ function runner(kind) {
     const hand = boxM(.28, .2, .28, sonic ? bas(0xf4f4f4, { fog: true }) : mm(fSuit(37)), -.72); a.add(hand);
     if (!sonic) { a.add(boxM(.3, .14, .3, bas(0xffd23a, { fog: true }), -.6)); const bo = boxM(.05, .13, .06, bas(0xffd23a, { fog: true }), -.4, sx * .13, .06); bo.rotation.z = .5; a.add(bo); }
     else { a.add(boxM(.29, .05, .29, bas(0xdddde4, { fog: true }), -.55)); }
+    a.add(boxM(.09, .12, .1, sonic ? bas(0xf4f4f4, { fog: true }) : mm(fSuit(42)), -.68, -sx * .15, .08));                 // thumb
+    for (let f = 0; f < 3; f++) a.add(boxM(.06, .04, .02, bas(sonic ? 0xc8c8d0 : 0x8a1a20, { fog: true }), -.78 + f * .045, 0, .145));   // finger creases
     const l = new THREE.Group(); l.position.set(sx * .13, 0, 0); body.add(l); l.add(boxM(.25, .75, .25, T.leg, 0, 0, 0, true)); legs.push(l);
     l.add(boxM(.29, .17, sonic ? .44 : .38, sonic ? mm(sBlue) : mm(fSuit(38)), -.7, 0, .06));
-    if (!sonic) { const bt = boxM(.3, .26, .4, mm(fSuit(39)), -.62, 0, .04); l.add(bt); l.add(boxM(.31, .05, .41, bas(0xffd23a, { fog: true }), -.5, 0, .04)); const bl = boxM(.04, .16, .04, bas(0xffd23a, { fog: true }), -.65, sx * .15, .06); bl.rotation.z = sx * .5; l.add(bl); }
+    if (!sonic) { const bt = boxM(.3, .26, .4, mm(fSuit(39)), -.62, 0, .04); l.add(bt); l.add(boxM(.31, .05, .41, bas(0xffd23a, { fog: true }), -.5, 0, .04)); l.add(boxM(.31, .05, .41, bas(0x4a0a10, { fog: true }), -.76, 0, .04)); const bl = boxM(.04, .16, .04, bas(0xffd23a, { fog: true }), -.65, sx * .15, .06); bl.rotation.z = sx * .5; l.add(bl); }
     if (sonic) {
       const red = lam(texLog, { color: 0xff3030 });
       l.children[l.children.length - 1].material = red;                                  // the shoe box added above
       l.add(boxM(.3, .14, .3, red, -.6, 0, .0)); l.add(boxM(.31, .05, .2, bas(0xf4f4f4, { fog: true }), -.66, 0, .02));
-      l.add(boxM(.32, .045, .1, bas(0xf4f4f4, { fog: true }), -.55, 0, .12)); l.add(boxM(.07, .07, .04, bas(0xffd23a, { fog: true }), -.55, 0, .18));
+      l.add(boxM(.32, .045, .1, bas(0xf4f4f4, { fog: true }), -.55, 0, .12)); l.add(boxM(.31, .05, .48, bas(0x8a8a92, { fog: true }), -.79, 0, .06)); l.add(boxM(.31, .03, .1, bas(0xffffff, { fog: true }), -.73, 0, .3)); l.add(boxM(.07, .07, .04, bas(0xffd23a, { fog: true }), -.55, 0, .18));
     }
   }
   const sc = sonic ? .82 : 1; g.scale.setScalar(sc);
