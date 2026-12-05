@@ -54,38 +54,51 @@ tt = T(N); race = ((tt > 1.6) & (tt < 9.0)).astype(float)
 wind_env = np.clip((tt - 1.6) / 1.5, 0, 1) * (tt < 9.0) * (1 - np.clip((tt - 8.3) / .7, 0, 1) * .6)
 w = bp(noise(N), 200, 3500) * (.6 + .4 * np.sin(2 * np.pi * .8 * tt)); fx.l += w * wind_env * .16; fx.r += w * wind_env * .16
 t = 1.7; i = 0
-while t < 7.4:
+while t < 7.0:
     for who, pan in ((0, -.35), (1, .35)):
         fx.add(thump(100 + 25 * who, .09, .8) + hp(noise(int(.06 * SR)), 1500)[:int(.09 * SR)].tolist().__len__() * 0, t + who * .035, .22, pan)
     t += .068 + .02 * (i % 2); i += 1
 # footsteps in slow motion after 7.0
-t = 7.4
-while t < 9.0: fx.add(thump(80, .14, 1.0), t, .25, -.3); fx.add(thump(95, .14, 1.0), t + .09, .25, .3); t += .36
+t = 9.0
+while t < 10.25: fx.add(thump(110, .1, .9), t, .25, .3); t += .17
 # flash lightning crackle (right), sonic rings (left)
 t = 1.7
-while t < 8.6: fx.add(crackle(.1) + tone(rng.uniform(900, 1700), .06, 'saw', .3, .001, 6)[:int(.1 * SR)].tolist().__len__() * 0 if False else crackle(.1), t, .5, .6); t += .05 + rng.random() * .05
+while t < 10.2:
+    if 7.0 <= t < 9.0: t += .05; continue
+    fx.add(crackle(.1) + tone(rng.uniform(900, 1700), .06, 'saw', .3, .001, 6)[:int(.1 * SR)].tolist().__len__() * 0 if False else crackle(.1), t, .5, .6); t += .05 + rng.random() * .05
 for k in range(40):
     ts = 1.7 + k * .16
     if ts < 7.0: fx.add(coin(1318 + (k % 4) * 110), ts, .22, -.55)
 # camera cuts: swishes
-for tc_ in (1.6, 4.6, 6.4, 7.4): fx.add(whoosh(.45, tc_ != 6.4, 1.1), tc_ - .05, .7, 0)
+for tc_ in (1.6, 4.6, 6.4, 7.0, 9.6): fx.add(whoosh(.45, tc_ != 6.4, 1.1), tc_ - .05, .7, 0)
 # passes (3/4 chase whooshes)
 for k in range(5): fx.add(whoosh(.35, False, 1.0), 4.8 + k * .33, .5, .7 if k % 2 else -.7)
 # ---- finish: crowd swell, tape, confetti, pass-by, slam
-fx.add(crowd(2.6, .9), 7.4, .6, 0)
-fx.add(whoosh(.9, True, 1.3), 8.0, .6, -.5); fx.add(whoosh(.5, False, 1.4), 8.78, .8, .4)
-fx.add(hp(noise(int(.25 * SR)), 3000) * env(int(.25 * SR), .001, .1, 6), 8.7, .6, 0)         # tape snap
-for k in range(14): fx.add(tone(rng.uniform(500, 1600), .08, 'sin', .4, .001, 5) + hp(noise(int(.08 * SR)), 4000) * .5 * env(int(.08 * SR), .001, .05, 5), 8.72 + k * .055, .25, rng.uniform(-.8, .8))
-fx.add(thump(55, .9, 1.6) + lp(noise(int(.9 * SR)), 900) * env(int(.9 * SR), .002, .5, 5) * .8, 9.0, .95)   # slam
-fx.add(hp(noise(int(1.4 * SR)), 5000) * env(int(1.4 * SR), .002, 1.0, 4) * .5, 9.0, .45)                       # cymbal wash
-for i, f in enumerate([523, 659, 784, 1047, 1319]): fx.add(tone(f, .5, 'sq', .5, .002, 4), 9.05 + i * .07, .22, 0)
-fx.add(crowd(1.9, .8), 9.1, .45, 0)
+fx.add(hp(noise(int(.25 * SR)), 3000) * env(int(.25 * SR), .001, .1, 6), 10.0, .6, 0)         # tape snap
+fx.add(whoosh(.5, False, 1.4), 9.95, .8, .4)
+# ---- THUNDER ATTACK
+n = int(1.3 * SR); tz = T(n); f = 60 + 900 * (tz / 1.3) ** 2                                  # charge: rising electric buzz
+buzz = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .5 + hp(noise(n), 3000) * (np.random.default_rng(3).random(n) > .97) * 2
+fx.add(buzz * np.minimum(1, tz / .3) * (.3 + .7 * tz / 1.3), 7.0, .28, .2)
+fx.add(lp(noise(int(1.6 * SR)), 120) * env(int(1.6 * SR), .4, 1.2, 1), 7.1, .9, 0)          # storm rumble builds
+for k in range(10): fx.add(crackle(.08), 7.15 + k * .11 + rng.random() * .05, .35, .3)
+fx.add(whoosh(.35, True, 1.4), 8.1, .8, 0)                                                     # bolt shoots up
+crack = hp(noise(int(.35 * SR)), 1500) * env(int(.35 * SR), .0005, .12, 7) * 1.4             # THUNDER CRACK
+boom = lp(noise(int(2.2 * SR)), 180) * env(int(2.2 * SR), .01, 1.6, 2.2) * 2.2 + thump(40, 1.2, 2.0)[:int(2.2 * SR)].tolist().__len__() * 0
+fx.add(crack, 8.3, 1.0, 0); fx.add(boom, 8.3, 1.0, 0); fx.add(thump(45, 1.0, 2.2), 8.3, 1.0, 0)
+zz = int(.7 * SR); tzz = T(zz); zapw = np.sign(np.sin(2 * np.pi * 120 * tzz)) * (np.sin(2 * np.pi * 24 * tzz) > 0)    # electrocution buzz
+fx.add((zapw * .6 + bp(noise(zz), 2000, 7000) * .5) * env(zz, .002, .7, 1.5), 8.32, .5, -.3)
+fx.add(tone(900, .5, 'sq', .4, .002, 1) * np.linspace(1, .3, int(.5 * SR))[:len(tone(900, .5, 'sq', .4, .002, 1))], 8.95, .15, -.3)
+fx.add(thump(70, .3, 1.4), 9.25, .8, -.3)                                                      # sonic hits the ground
+fx.add(lp(noise(int(1.2 * SR)), 1500) * env(int(1.2 * SR), .05, 1.0, 2) * .4, 9.3, .3, -.3)   # sizzle
+
 # ---- music: chiptune race beat 160 bpm from 1.6 s to 9.0, then a hanging chord
 bpm = 160; step = 60 / bpm / 4
 bass = [110, 110, 165, 110, 131, 131, 196, 131, 147, 147, 220, 147, 98, 98, 147, 98]
 lead = [[659, 784, 988, 784], [698, 880, 1047, 880], [784, 988, 1175, 988], [587, 740, 880, 740]]
 t0 = 1.6; k = 0
-while t0 + k * step < 9.0:
+while t0 + k * step < 10.3:
+    if 7.0 <= t0 + k * step < 9.0: k += 1; continue
     t = t0 + k * step; b = bass[(k // 2) % 16] if True else 110
     fx_ = mus
     if k % 4 == 0: fx_.add(kick(), t, .55, 0)
@@ -96,8 +109,7 @@ while t0 + k * step < 9.0:
     if k % 2 == 0: fx_.add(tone(lead[bar][(k // 2) % 4] / 2, step * 1.9, 'sin', .5, .002, 3), t, .2, 0)
     k += 1
 # breakdown into slow-mo: filtered
-mus.l[int(7.4 * SR):int(9.0 * SR)] = lp(mus.l[int(7.4 * SR):int(9.0 * SR)], 1800); mus.r[int(7.4 * SR):int(9.0 * SR)] = lp(mus.r[int(7.4 * SR):int(9.0 * SR)], 1800)
-for f, g in ((220, .5), (261.6, .4), (329.6, .4), (392, .3)): mus.add(tone(f, 2.0, 'saw', g, .02, 1.5) * .5, 9.0, .18, 0)
+
 def pika(t0, g=1.0):
     # three squeaky syllables "pi-ka-chu": pitched buzz through vowel formants
     out = []
@@ -108,6 +120,12 @@ def pika(t0, g=1.0):
         y *= np.minimum(1, t / .01) * np.minimum(1, (d - t) / .04); out.append(y); out.append(np.zeros(int(.03 * SR)))
     fx.add(np.concatenate(out) * 1.6, t0, g, .3)
 pika(.9, .5); pika(10.36, .7)
+def syl(f0, fm, d, t0, g):
+    n = int(d * SR); t = T(n); f = f0 * (1 + .1 * np.sin(2 * np.pi * 7 * t)) * (1 + .25 * t / d)
+    x = 2 * ((np.cumsum(f) / SR) % 1) - 1; y = bp(x, fm[0] * .7, fm[0] * 1.4) * 1.2 + bp(x, fm[1] * .8, fm[1] * 1.25)
+    fx.add(y * np.minimum(1, t / .01) * np.minimum(1, (d - t) / .06) * 1.6, t0, g, .3)
+syl(620, (330, 2300), .14, 7.2, .7); syl(560, (820, 1300), .26, 7.38, .7)
+syl(760, (360, 900), .75, 8.12, .9)
 fx.add(thump(55, .9, 1.6) + lp(noise(int(.9 * SR)), 900) * env(int(.9 * SR), .002, .5, 5) * .8, 10.3, .9)
 for i, f in enumerate([659, 784, 988, 1319, 988, 1319, 1568]): fx.add(tone(f, .3 if i < 6 else .9, 'sq', .5, .002, 3), 10.3 + i * .12, .22, 0)
 fx.add(crowd(2.2, .9), 10.3, .55, 0)

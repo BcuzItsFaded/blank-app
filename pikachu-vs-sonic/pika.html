@@ -12,16 +12,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#86b3f5}
 #cap3{font-size:128px;top:330px;text-shadow:10px 10px 0 #2f2a25;color:#ffe14a}
 #cap2{font-size:170px;top:330px;text-shadow:10px 10px 0 #2f2a25,0 0 26px rgba(20,30,50,.25);color:#ffe14a}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}
+#dark{position:absolute;inset:0;background:#0b0f2a;opacity:0}
+#cap4{font-size:150px;top:330px;text-shadow:10px 10px 0 #2f2a25,0 0 40px rgba(255,230,60,.8);color:#ffe14a}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
 <canvas id="c" width="1080" height="1920"></canvas>
+<div id="dark"></div>
 <div id="flash"></div>
 <div class="cap" id="cap1"></div>
 <div class="cap" id="cap2"></div>
 <div class="cap" id="cap3">pikachu wins!</div>
+<div class="cap" id="cap4"></div>
 <script type="module">
 import * as THREE from "three";
 const W = 1080, H = 1920, DUR = 12.5, F = 260, TGO = 1.6, TFIN = 7.8;
@@ -245,9 +249,14 @@ function pikachu() {
   return { g, body, head, arms, legs, shadow, sc, sonic: false, pika: true, tail };
 }
 const S = runner('sonic'), FL = pikachu();
+const sMeshes = []; S.g.traverse((o) => { if (o.isMesh) sMeshes.push([o, o.material]); });
+const zapY = new THREE.MeshBasicMaterial({ color: 0xfff6a0 }), zapK = new THREE.MeshBasicMaterial({ color: 0x15151c });
+let sMode = 0; function sonicMat(m) { if (m === sMode) return; sMode = m; sMeshes.forEach(([o, orig]) => o.material = m === 1 ? zapY : m === 2 ? zapK : orig); }
+const cheeks = []; FL.head.children.forEach((c) => { if (c.material && c.material.color && c.material.color.getHex() === 0xe5332a) cheeks.push(c); });
 
 // ------------------------------------------------------------ race maths (character time vs film time)
-const tcOf = (t) => t < 7 ? t : t < 9 ? 7 + .4 * (t - 7) : t < 9.35 ? 7.8 : 7.8 + .4 * (t - 9.35);
+const tcOf = (t) => t < 7 ? t : t < 8.3 ? 7 + .06 * (t - 7) : t < 9 ? 7.078 + .15 * (t - 8.3) : 7.183 + .5 * (t - 9);
+const TZ = 8.3, TCZ = 7.078;
 const A = .0055;
 function xS(tc) {
   const u = (tc - TGO) / (TFIN - TGO); if (u <= 0) return 0;
@@ -261,6 +270,7 @@ function xF(tc) {
 }
 const ZS = .95, ZF = -.95;
 const TCROSS = 7.69;
+const xSz = (t, tc) => t < TZ ? xS(tc) : xS(TCZ) + 1.3 * (1 - Math.exp(-(t - TZ) * 3));
 function posePika(R, tc, x, z) {
   const run = tc > TGO ? 1 : 0, ph = (tc - TGO) * 16;
   R.g.position.set(x, 0, z); R.shadow.position.set(x, .03, z);
@@ -302,6 +312,19 @@ const NC = 90, conf = new THREE.InstancedMesh(boxG, new THREE.MeshBasicMaterial(
 { const cc = new THREE.Color(), cols = ['#ff3b30', '#ffd60a', '#34c759', '#0a84ff', '#ff9f0a', '#ffffff', '#bf5af2']; for (let i = 0; i < NC; i++) conf.setColorAt(i, cc.set(cols[i % 7])); }
 const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e4 = new THREE.Euler(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 const confD = Array.from({ length: NC }, () => ({ a: rnd() * 6.28, up: 5 + rnd() * 7, sp: 1.5 + rnd() * 5, sz: .12 + rnd() * .14, sx: (rnd() - .5) * 6, sy: rnd() * 4 }));
+const NZ = 90, zap = new THREE.InstancedMesh(boxG, bas(0xfff27a), NZ); zap.frustumCulled = false; scene.add(zap);
+const NSm = 24, smoke = new THREE.InstancedMesh(boxG, new THREE.MeshLambertMaterial({ color: 0x55555c }), NSm); smoke.frustumCulled = false; scene.add(smoke);
+function zseg(i, x0, y0, z, x1, y1, th) {
+  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+  q4.setFromEuler(e4.set(0, 0, Math.atan2(dy, dx))); zap.setMatrixAt(i, m4.compose(v3.set((x0 + x1) / 2, (y0 + y1) / 2, z), q4, s3.set(L + th * .6, th, th)));
+}
+function zbolt(i0, n, x0, y0, x1, y1, z, th, seed, jit) {      // zigzag from (x0,y0) to (x1,y1)
+  let px0 = x0, py0 = y0;
+  for (let i = 0; i < n; i++) {
+    const u = (i + 1) / n, nx = i === n - 1 ? x1 : lerp(x0, x1, u) + (hash2(seed, i, 3) - .5) * jit, ny = i === n - 1 ? y1 : lerp(y0, y1, u) + (hash2(seed, i, 5) - .5) * jit * .4;
+    zseg(i0 + i, px0, py0, z, nx, ny, th); px0 = nx; py0 = ny;
+  }
+}
 function boltSeg(i, x0, y0, z, x1, y1, th) {
   const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
   q4.setFromEuler(e4.set(0, 0, Math.atan2(dy, dx))); bolts.setMatrixAt(i, m4.compose(v3.set((x0 + x1) / 2, (y0 + y1) / 2, z), q4, s3.set(L, th, th)));
@@ -316,18 +339,76 @@ const T_SLAM = 9.0;
 
 function renderAt(t) {
   t = clamp(t, 0, DUR);
-  const tc = tcOf(t), xs = xS(tc), xf = xF(tc);
+  const tc = tcOf(t), xs = xSz(t, tc), xf = xF(tc), xs0 = xS(TCZ);
   pose(S, tc, xs, ZS); pose(FL, tc, xf, ZF);
+  // ---- THUNDER ATTACK: charge 7.0-8.3, strike 8.3, Sonic fried 8.3-9.0, down after
+  const ch = smooth(7.0, 7.5, t) * (1 - smooth(8.35, 8.7, t));
+  if (t >= 7.0 && t < 8.45) {                                     // Pikachu plants, crouches, cheeks crackle
+    const k = smooth(7.0, 7.35, t), q = Math.sin(t * 70) * .03 * k;
+    FL.body.rotation.x = lerp(FL.body.rotation.x, .25, k) + q; FL.head.rotation.x = lerp(FL.head.rotation.x, -.1, k);
+    FL.legs[0].rotation.x = lerp(FL.legs[0].rotation.x, -.6, k); FL.legs[1].rotation.x = lerp(FL.legs[1].rotation.x, .3, k);
+    const up = smooth(8.05, 8.25, t);                               // arms fling up as he calls the thunder
+    FL.arms[0].rotation.x = FL.arms[1].rotation.x = lerp(lerp(FL.arms[0].rotation.x, .9, k), -2.9, up); FL.arms[0].rotation.z = -.35 * up; FL.arms[1].rotation.z = .35 * up;
+    FL.tail.rotation.x = .2 + Math.sin(t * 40) * .25 * k;
+  }
+  const cs = 1 + ch * (.35 + Math.abs(Math.sin(t * 38)) * .5); cheeks.forEach((c) => c.scale.set(cs, cs, 1));
+  S.g.rotation.set(0, 0, 0); S.g.position.y = 0; sonicMat(0);
+  if (t >= TZ && t < 9.0) {                                       // electrocuted: arms and legs out, skeleton-flicker
+    const a = t - TZ, f = Math.floor(t * 24) % 2;
+    sonicMat(a < .55 ? (f ? 1 : 2) : 2);
+    S.g.position.y = .25 + Math.sin(a * 60) * .05; S.g.rotation.z = Math.sin(a * 47) * .08;
+    S.body.rotation.x = -.15; S.head.rotation.x = .2;
+    S.arms[0].rotation.x = S.arms[1].rotation.x = -.3; S.arms[0].rotation.z = -1.3; S.arms[1].rotation.z = 1.3;
+    S.legs[0].rotation.x = -.5; S.legs[1].rotation.x = .5;
+  } else if (t >= 9.0) {                                          // charred and flat on his back
+    const k = smooth(9.0, 9.35, t);
+    sonicMat(t < 9.6 ? 2 : 0);
+    S.g.rotation.z = lerp(0, 1.45, k); S.g.position.y = lerp(.25, .32, k) + (k > .95 ? Math.abs(Math.sin((t - 9.35) * 9)) * .06 * Math.exp(-(t - 9.35) * 5) : 0);
+    S.body.rotation.x = 0; S.head.rotation.x = .3; S.arms[0].rotation.x = S.arms[1].rotation.x = -.2; S.arms[0].rotation.z = -1.0; S.arms[1].rotation.z = 1.0;
+    S.legs[0].rotation.x = .2; S.legs[1].rotation.x = -.2;
+  }
+  S.shadow.visible = !(t >= TZ && t < 9.0);
+  // bolts: charge sparks around Pikachu, rising bolt to the sky, giant sky bolt onto Sonic
+  const zk = Math.floor(t * 24); let zi = 0;
+  for (let b = 0; b < 6; b++) {
+    const on = ch > .3 && hash2(zk, b, 21) < .55 + ch * .3;
+    if (!on) { for (let i = 0; i < 4; i++) zap.setMatrixAt(zi + i, ZERO); zi += 4; continue; }
+    const a0 = hash2(zk, b, 22) * 6.28, r0 = .35, r1 = .9 + hash2(zk, b, 23) * .5, cy = .75;
+    zbolt(zi, 4, xf + Math.cos(a0) * r0, cy + Math.sin(a0) * r0, xf + Math.cos(a0) * r1, cy + Math.sin(a0) * r1, ZF + (hash2(zk, b, 24) - .5) * .6, .06, zk * 7 + b, .35); zi += 4;
+  }
+  const rise = t >= 8.12 && t < 8.35;                             // bolt shoots up from Pikachu
+  if (rise) { const h = .9 + smooth(8.12, 8.25, t) * 18; zbolt(zi, 12, xf, .9, xf + .4, h, ZF, .16, zk, 1.2); } else for (let i = 0; i < 12; i++) zap.setMatrixAt(zi + i, ZERO);
+  zi += 12;
+  const strike = t >= TZ && t < 8.95 && (t < 8.5 || hash2(zk, 1, 31) > .35);
+  if (strike) {
+    const h = 22 * smooth(TZ - .02, TZ + .05, t);
+    zbolt(zi, 16, xs0 + 1.2, 23, xs0, 23 - h + .9, ZS, .42 * (t < 8.6 ? 1 : .6), zk, 2.4);
+    zbolt(zi + 16, 7, xs0 + 1.4, 15, xs0 + 4.5, 7, ZS - .5, .16, zk + 50, 1.6);
+    zbolt(zi + 23, 7, xs0 + .8, 10, xs0 - 3, 4, ZS + .3, .14, zk + 90, 1.4);
+    for (let r = 0; r < 6; r++) { const a0 = hash2(zk, r, 41) * 6.28, L = .7 + hash2(zk, r, 42) * .8; zbolt(zi + 30 + r * 3, 3, xs0, 1.0, xs0 + Math.cos(a0) * L, 1.0 + Math.sin(a0) * L, ZS + .3, .07, zk + r * 13, .4); }
+  } else for (let i = 0; i < 48; i++) zap.setMatrixAt(zi + i, ZERO);
+  zi += 48; for (; zi < NZ; zi++) zap.setMatrixAt(zi, ZERO);
+  zap.instanceMatrix.needsUpdate = true;
+  for (let i = 0; i < NSm; i++) {                                 // smoke curling off Sonic
+    const per = 1.4, age = ((t - TZ) + i / NSm * per) % per, born = t - age;
+    if (t < TZ + .2 || born < TZ) { smoke.setMatrixAt(i, ZERO); continue; }
+    const sz = (.12 + age * .22) * (1 - age / per * .6), y = .7 + age * 1.3, x = xs + (hash2(i, 0, 51) - .5) * .8 + age * .3;
+    smoke.setMatrixAt(i, m4.compose(v3.set(x, y, ZS + (hash2(i, 0, 52) - .5) * .6), q4.identity(), s3.set(sz, sz, sz)));
+  }
+  smoke.instanceMatrix.needsUpdate = true;
+  // storm: darken the sky while the thunder builds
+  const dk = smooth(7.1, 7.9, t) * (1 - smooth(8.6, 9.3, t));
+  scene.background.copy(SKY).lerp(new THREE.Color(0x1a1f45), dk * .85); scene.fog.color.setHex(0xcfe4ff).lerp(new THREE.Color(0x2a2f55), dk * .8);
+  document.getElementById('dark').style.opacity = (dk * .32).toFixed(3);
   tape.visible = tc < TCROSS;
   if (t >= 10.3) {                                                    // Pikachu celebrates, Sonic can't believe it
     const b = Math.abs(Math.sin((t - 10.3) * 7));
     FL.g.position.y = b * .35; FL.body.rotation.x = 0; FL.head.rotation.x = -.15; FL.legs[0].rotation.x = FL.legs[1].rotation.x = 0;
     FL.arms[0].rotation.x = FL.arms[1].rotation.x = -2.9; FL.arms[0].rotation.z = -.4; FL.arms[1].rotation.z = .4; FL.tail.rotation.x = Math.sin(t * 14) * .3;
-    S.body.rotation.x = .1; S.arms[0].rotation.x = S.arms[1].rotation.x = -.9; S.arms[0].rotation.z = -.6; S.arms[1].rotation.z = .6; S.head.rotation.x = .1;
-  } else { S.arms[0].rotation.z = S.arms[1].rotation.z = 0; }
+  } else if (t < TZ) { S.arms[0].rotation.z = S.arms[1].rotation.z = 0; }
 
   // Flash: zigzag lightning + red-yellow arcs; Sonic: blue streak + shed rings
-  const run = tc > TGO && tc < TFIN + .6, fk = Math.floor(t * 20);
+  const run = tc > TGO && tc < TFIN + .6 && !(t >= 7.0 && t < 8.6), fk = Math.floor(t * 20);
   for (let b = 0; b < 2; b++) {
     let px0 = xf - .5, py0 = .6 + b * .35;
     for (let i = 0; i < 11; i++) {
@@ -337,12 +418,12 @@ function renderAt(t) {
     }
   }
   bolts.instanceMatrix.needsUpdate = true;
-  trails.forEach((tr, i) => { const L = run ? 6 + i * 3 : 0.001; tr.visible = run; tr.scale.set(L, .55 - i * .08, .5); tr.position.set(xs - .8 - L / 2, .95, ZS); });
+  const runS = run && t < TZ; trails.forEach((tr, i) => { const L = runS ? 6 + i * 3 : 0.001; tr.visible = runS; tr.scale.set(L, .55 - i * .08, .5); tr.position.set(xs - .8 - L / 2, .95, ZS); });
   for (let k = 0; k < NR; k++) {                                      // shed rings
     const ts = TGO + .1 + k * .16, age = tc - ts;
     for (let j = 0; j < ringN; j++) {
       const i = k * ringN + j;
-      if (age < 0 || age > .55 || ts > TFIN) { rings.setMatrixAt(i, ZERO); continue; }
+      if (age < 0 || age > .55 || ts > TCZ - .3) { rings.setMatrixAt(i, ZERO); continue; }
       const a = j / ringN * 6.283, r = .35 + age * 2.0, sx = xS(ts);
       q4.setFromEuler(e4.set(a, 0, 0)); rings.setMatrixAt(i, m4.compose(v3.set(sx - .4, .95 + Math.cos(a) * r, ZS + Math.sin(a) * r), q4, s3.set(.05, .1, .1 * (1 - age / .55) + .02)));
     }
@@ -351,6 +432,7 @@ function renderAt(t) {
   for (let w = 0; w < 2; w++) for (let i = 0; i < ND; i++) {            // dust kicked up at the feet
     const per = .8, age = (((tc * 1) + i / ND * per) % per), ts = tc - age, i2 = w * ND + i;
     if (ts < TGO || ts > TFIN + .4) { dustS.setMatrixAt(i2, ZERO); continue; }
+    if (!w && ts > TCZ) { dustS.setMatrixAt(i2, ZERO); continue; }
     const ox = (w ? xF(ts) : xS(ts)), oz = w ? ZF : ZS, hr = hash2(i, w, 3), sz = .2 * (1 - age / per);
     const y = .1 + (2.2 + hr * 2) * age - 5 * age * age;
     if (y < .04) { dustS.setMatrixAt(i2, ZERO); continue; }
@@ -359,7 +441,7 @@ function renderAt(t) {
   dustS.instanceMatrix.needsUpdate = true;
   const ac = t - T_SLAM;                                              // finish confetti (film time, so it slows nothing)
   confD.forEach((c, i) => {
-    const fin2 = t >= 10.3, a = fin2 ? t - 10.3 - (i % 4) * .04 : t - (T_SLAM - .32);
+    const fin2 = t >= 10.3, a = fin2 ? t - 10.3 - (i % 4) * .04 : -1;
     if (a < 0 || a > 2.2) { conf.setMatrixAt(i, ZERO); return; }
     const x = (fin2 ? xf : F + 1) + Math.cos(c.a) * c.sp * a * .6 + c.sx * a * .3, z = Math.sin(c.a) * c.sp * a * .9, y = 1.5 + c.up * a - 4 * a * a;
     q4.setFromEuler(e4.set(a * 5 + i, a * 4, 0)); conf.setMatrixAt(i, y < .05 ? ZERO : m4.compose(v3.set(x, y, z), q4, s3.set(c.sz, c.sz, c.sz)));
@@ -371,13 +453,16 @@ function renderAt(t) {
   if (t < 1.6) { const k = smooth(0, 1.6, t); cp = [lerp(3.6, 3.0, k), lerp(.8, 1.1, k), lerp(5.6, 4.4, k)]; cl = [0, 1.0, 0]; }
   else if (t < 4.6) { const k = smooth(1.6, 4.6, t); cp = [lead + .9, lerp(1.3, 1.7, k), lerp(9.2, 10.4, k)]; cl = [lead + 1.0, 1.1, 0]; }
   else if (t < 6.4) { cp = [lead + 7.4 + Math.sin(t * 1.5) * .5, 1.0, 5.2]; cl = [lead - .2, 1.2, 0]; }
-  else if (t < 7.4) { const k = smooth(6.4, 7.4, t); cp = [lead + 1.0, lerp(1.6, 2.4, k), lerp(8, 11, k)]; cl = [lead + 1.4, 1.15, 0]; }
+  else if (t < 7.0) { const k = smooth(6.4, 7.0, t); cp = [lead + 1.0, lerp(1.6, 2.2, k), lerp(8, 10, k)]; cl = [lead + 1.4, 1.15, 0]; }
+  else if (t < 8.12) { const k = smooth(7.0, 8.12, t); cp = [xf + lerp(3.4, 2.3, k), lerp(1.1, .8, k), lerp(.6, -.1, k)]; cl = [xf, .8, ZF]; }
+  else if (t < TZ) { const k = smooth(8.12, TZ, t); cp = [xf + 2.3 + k * .6, lerp(.8, .5, k), lerp(-.1, .3, k)]; cl = [xf, lerp(.9, 3.0, k), ZF]; }
+  else if (t < 9.6) { const k = smooth(TZ, 9.6, t); cp = [xs0 - lerp(2.6, 2.2, k), lerp(2.2, 1.6, k), lerp(7.5, 5.2, k)]; cl = [xs0 + .5, lerp(3.2, .9, k), .3]; }
   else if (t >= 10.3) { const k = smooth(10.3, 12.5, t); cp = [xf + lerp(1.6, 1.2, k), lerp(1.3, 1.2, k), ZF + lerp(4.4, 3.6, k)]; cl = [xf - .3, .95, ZF]; }
-  else { const k = smooth(7.4, 11, t); cp = [F - lerp(7.5, 4.0, k), lerp(1.5, 1.35, k), lerp(8.2, 6.4, k)]; cl = [F + lerp(.6, 1.6, k), 1.35, 0]; }
-  const shake = (tc > TGO && t < 7.4 ? .018 : 0) + (ac > -.3 ? Math.exp(-Math.max(0, ac) * 9) * .12 : 0);
+  else { const k = smooth(9.6, 10.3, t); cp = [F + lerp(3.5, 2.6, k), lerp(1.1, 1.3, k), lerp(4.5, 4.2, k)]; cl = [F - lerp(2.5, .6, k), .9, ZF * .6]; }
+  const az = t - TZ; const shake = (tc > TGO && t < 7.0 ? .018 : 0) + (t > 7.4 && t < TZ ? .012 + .03 * smooth(7.6, 8.3, t) : 0) + (az > 0 ? Math.exp(-az * 4) * .35 : 0);
   camera.position.set(cp[0] + Math.sin(t * 61) * shake, cp[1] + Math.cos(t * 53) * shake, cp[2]);
   camera.lookAt(cl[0], cl[1], cl[2]);
-  camera.fov = 50 + (t >= 1.6 && t < 4.6 ? 8 : 0) + (t >= 6.4 && t < 7.4 ? 6 : 0) + (t >= 4.6 && t < 6.4 ? 8 : 0) + (t > 8.7 && t < 9.0 ? -smooth(8.7, 9.0, t) * 8 : 0); camera.updateProjectionMatrix();
+  camera.fov = 50 + (t >= 1.6 && t < 4.6 ? 8 : 0) + (t >= 6.4 && t < 7.0 ? 6 : 0) + (t >= 4.6 && t < 6.4 ? 8 : 0) + (t >= 8.12 && t < 9.6 ? 14 : 0); camera.updateProjectionMatrix();
   renderer.render(scene, camera);
 
   // captions + flash on the photo finish
@@ -390,10 +475,15 @@ function renderAt(t) {
   });
   const a2 = t - T_SLAM; let s2 = 0;
   if (a2 >= 0) s2 = a2 < .05 ? lerp(1.6, .86, a2 / .05) : a2 < .1 ? lerp(.86, 1.07, (a2 - .05) / .05) : a2 < .16 ? lerp(1.07, 1, (a2 - .1) / .06) : 1;
-  cap2.style.opacity = a2 >= 0 && t < 10.3 ? 1 : 0; cap2.style.transform = `translate(-50%,-50%) scale(${(a2 >= 0 ? step(s2, .02) : 1.6).toFixed(2)})`;
+  cap2.style.opacity = 0; cap2.style.transform = `translate(-50%,-50%) scale(${(a2 >= 0 ? step(s2, .02) : 1.6).toFixed(2)})`;
   const a3 = t - 10.3; let k3 = 1.6; if (a3 >= 0) k3 = a3 < .05 ? lerp(1.6, .86, a3 / .05) : a3 < .1 ? lerp(.86, 1.07, (a3 - .05) / .05) : a3 < .16 ? lerp(1.07, 1, (a3 - .1) / .06) : 1;
   const c3 = document.getElementById('cap3'); c3.style.opacity = a3 >= 0 ? 1 : 0; c3.style.transform = `translate(-50%,-50%) scale(${step(k3, .02).toFixed(2)})`;
-  const fl1 = a2 >= -.04 && t < 10.3 ? Math.max(0, .85 * Math.exp(-Math.max(0, a2 + .04) * 7)) : 0, fl2 = a3 >= 0 ? .85 * Math.exp(-a3 * 7) : 0;
+  const c4 = document.getElementById('cap4'), a4 = t - 7.2, b4 = t - 8.12;
+  c4.textContent = b4 >= 0 ? 'chuuu!!' : 'pika...';
+  const k4 = b4 >= 0 ? (b4 < .05 ? lerp(1.8, .86, b4 / .05) : b4 < .1 ? lerp(.86, 1.12, (b4 - .05) / .05) : 1.08 + Math.sin(t * 50) * .03) : 1 + Math.sin(t * 30) * .02;
+  c4.style.opacity = a4 >= 0 && t < 9.3 ? 1 : 0; c4.style.fontSize = b4 >= 0 ? '190px' : '150px';
+  c4.style.transform = `translate(-50%,-50%) translate(${(Math.sin(t * 61) * (b4 >= 0 ? 8 : 3)).toFixed(0)}px,0) scale(${step(k4, .02).toFixed(2)})`;
+  const fl1 = az >= 0 && t < 10 ? (az < .2 && Math.floor(t * 24) % 2 ? .7 : .55 * Math.exp(-az * 8)) : 0, fl2 = a3 >= 0 ? .85 * Math.exp(-a3 * 7) : 0;
   flashEl.style.opacity = Math.max(fl1, fl2).toFixed(3);
 }
 window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
