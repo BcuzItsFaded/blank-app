@@ -1,0 +1,57 @@
+# Kevin & Julian: YouTube Shorts Package
+
+Format: vertical 9:16, under 3 minutes (Zombie Zoo 2:05, Zombie Jail 2:08). Kid-friendly comedy, no gore.
+
+---
+
+## 1. Kevin & Julian: Escape from Zombie Zoo
+
+**Title (primary, 70 characters):**
+Kevin & Julian Escape the Zombie Zoo! | Funny Cartoon for Kids #Shorts
+
+**Alternate titles:**
+- Julian Steals the Zombie Show! | Kevin & Julian Cartoon #Shorts
+- Zombie Monkey in Julian's Backpack?! | Kids Cartoon #Shorts
+
+**Description:**
+Kevin and Julian were just watching the monkeys at the zoo when the sirens went off! Now the zookeepers, the monkeys, the gorilla and even the hippos are zombies. Can the brothers escape with a giraffe ride, a runaway paddleboat, and a popcorn-machine crash? Watch until the very end for a surprise!
+
+**Hashtags (put these at the end of the description, 3 to 5 max):**
+#Shorts #KidsCartoon #ZombieCartoon #FunnyForKids #KevinAndJulian
+
+**Tags:**
+kevin and julian, kids cartoon, zombie cartoon, funny cartoon for kids, zombie zoo, animated short, cartoon for kids, kids adventure, funny kids video, family friendly cartoon, brothers cartoon, zombie monkey, comedy for kids, chibi cartoon, shorts for kids
+
+**Thumbnail:** `thumbnails/kevin-julian-zoo-thumb-A.png`
+Text: ZOMBIE MONKEY! / It came out of Julian's backpack
+
+---
+
+## 2. Kevin & Julian: Escape from Zombie Jail
+
+**Title (primary, 75 characters):**
+Kevin & Julian: Escape from Zombie Jail! | Funny Cartoon for Kids #Shorts
+
+**Alternate titles:**
+- Kevin & Julian Escape the Zombie Jail (Funny Cartoon for Kids) #Shorts
+- Zombie Chef Wants Sprinkles! | Kevin & Julian Cartoon #Shorts
+
+**Description:**
+Kevin and Julian wake up in Zombie Jail! They tiptoe past a snoring guard, a squeaky rubber duck wakes up the whole cell block, and they race to a giant door with a red and a green button. Which one will Julian press? Stick around for the ice cream surprise at the end!
+
+**Hashtags:**
+#Shorts #KidsCartoon #ZombieCartoon #FunnyForKids #KevinAndJulian
+
+**Tags:**
+kevin and julian, kids cartoon, zombie cartoon, funny cartoon for kids, zombie jail, animated short, cartoon for kids, kids adventure, funny kids video, family friendly cartoon, brothers cartoon, zombie chef, comedy for kids, chibi cartoon, shorts for kids
+
+**Thumbnail:** `thumbnails/kevin-julian-thumb-A.png`
+Text: ZOMBIE CHEF! / He wanted sprinkles too
+
+---
+
+## Posting checklist
+- Upload the MP4 as a vertical video (`kevin-julian-zoo.mp4`, `kevin-julian.mp4`).
+- Set the thumbnail after upload (YouTube Shorts uses the first frame by default, so the custom image helps when the Short is shared outside the feed).
+- Mark the video as "Made for kids" in YouTube Studio.
+- Keep the title under 100 characters, with "#Shorts" included.
