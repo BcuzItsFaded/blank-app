@@ -145,3 +145,45 @@ Illustrations, voice and music are original and AI-assisted. Scenes are dramatiz
 ```
 Pascagoula abduction, Pascagoula UFO, Pascagoula River, Charles Hickson, Calvin Parker, 1973 UFO, Mississippi UFO, alien abduction, UFO abduction, secret police recording, unsolved mysteries, unexplained mysteries, real unsolved cases, true story, UFO cases, paranormal, mystery podcast, Escape Anomaly, Escape Anomaly Stories
 ```
+
+---
+
+## 4. Utsuro-bune: The Hollow Ship (Japan, 1803)
+
+**Title:**
+```
+The Hollow Ship: The Woman Who Washed Ashore in Japan, 1803 (Utsuro-bune)
+```
+**Description:**
+```
+In 1803, villagers on the coast of Hitachi Province, Japan, reportedly found a strange round vessel drifting ashore, with a glass-like top, a metal-reinforced hull and unreadable symbols inside. A young woman sat inside. She spoke a language nobody understood, and she would not let anyone touch the wooden box in her arms. Then, according to the legend, the villagers pushed her back out to sea.
+
+This is the legend of the Utsuro-bune, sometimes called Japan's 200-year-old "UFO" case.
+
+CHAPTERS
+0:00 The Hook
+0:36 The Discovery
+1:16 The Woman
+1:55 The Symbols
+2:36 The Decision
+3:10 The Records
+3:49 The Ending
+
+What we can say: the story is preserved in several Edo-period manuscripts and illustrations, and researchers such as Kazuo Tanaka have studied them closely. The accounts disagree on dates and places, and no physical evidence of the vessel or the woman has ever been found. Comparisons to a "flying saucer" are modern interpretations. This episode retells the legend; it is not a claim that the events are established fact. Each claim is labeled on screen as DOCUMENTED, REPORTED, CLAIM or DISPUTED.
+
+A foreign shipwreck survivor, a folktale that changed over time, or something else? Tell us in the comments. 👇
+
+🎬 New to the channel? Escape Anomaly is a podcast about real, unsolved cases.
+
+👍 Like and subscribe so you don't miss the next case.
+
+Illustrations, voice and music are original and AI-assisted. Scenes are dramatizations, not historical images.
+```
+**Hashtags:**
+```
+#UtsuroBune #Japan #Unsolved #EscapeAnomaly #UFO #EdoPeriod #JapaneseFolklore #MysteryPodcast #HollowShip
+```
+**Tags:**
+```
+Utsuro-bune, utsuro bune, hollow ship, Japan 1803, Hitachi Province, Edo period mystery, Japanese UFO legend, 1803 UFO, woman in the box, Japanese folklore, Kazuo Tanaka, historical mysteries, unsolved mysteries, unexplained mysteries, ancient UFO, mystery podcast, Escape Anomaly, Escape Anomaly Stories
+```
