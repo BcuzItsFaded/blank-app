@@ -22,8 +22,8 @@ const Water: React.FC<{ f: number; y0?: number; y1?: number; moonX?: number; tin
 };
 const Reeds: React.FC<{ f: number; y: number; seed?: number; n?: number; fill?: string }> = ({ f, y, seed = 2, n = 60, fill = "#04070f" }) => {
   const r = rand(seed);
-  return <g>{Array.from({ length: n }, (_, i) => { const x = r() * (W + 100) - 50, h = 70 + r() * 150, sw = Math.sin((f + i * 13) / 34) * 8;
-    return <path key={i} d={`M ${x},${y} Q ${x + sw * 0.4},${y - h * 0.5} ${x + sw + 6},${y - h}`} stroke={fill} strokeWidth={5 + r() * 4} fill="none" strokeLinecap="round" />; })}</g>;
+  return <g>{Array.from({ length: n }, (_, i) => { const x = r() * (W + 100) - 50, h = 30 + r() * 60, sw = Math.sin((f + i * 13) / 34) * 8;
+    return <path key={i} d={`M ${x},${y} Q ${x + sw * 0.4},${y - h * 0.5} ${x + sw + 6},${y - h}`} stroke={fill} strokeWidth={3 + r() * 2.5} fill="none" strokeLinecap="round" />; })}</g>;
 };
 const Bugs: React.FC<{ f: number; n?: number; seed?: number; c?: string }> = ({ f, n = 22, seed = 8, c = "#c7ff7a" }) => {
   const r = rand(seed);
