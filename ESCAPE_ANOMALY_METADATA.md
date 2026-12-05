@@ -1,7 +1,7 @@
 # Escape Anomaly: titles, descriptions, hashtags & tags
 
 YouTube shows the first three hashtags above the title. Tags go in the "Tags" box in YouTube Studio (comma-separated, 500 characters max).
-Thumbnails: `escape-anomaly-travis-walton/out/thumbnail.jpg` and `escape-anomaly-intro/out/thumbnail.jpg` (both 1280×720).
+Thumbnails: `escape-anomaly-travis-walton/out/thumbnail.jpg`, `escape-anomaly-intro/out/thumbnail.jpg` and `escape-anomaly-pascagoula/out/thumbnail.jpg` (all 1280×720).
 
 ---
 
@@ -89,4 +89,59 @@ Illustrations, voice and music are original and AI-assisted.
 **Tags:**
 ```
 Escape Anomaly, Escape Anomaly intro, channel intro, channel trailer, welcome to Escape Anomaly, unsolved mysteries, real unsolved cases, mystery podcast, unexplained mysteries, true story podcast, Escape Survival, Escape Survival motion comic, motion comic, survival stories, YouTube Shorts
+```
+
+---
+
+## 3. Two Fishermen Abducted by Aliens? The 1973 Pascagoula Case (4:17, 16:9)
+`escape-anomaly-pascagoula/out/escape-anomaly-pascagoula.mp4` · thumbnail text: "THEY TOOK US"
+
+**Title (main):**
+```
+Two Fishermen Abducted by Aliens? The Terrifying 1973 Pascagoula Case
+```
+Alternates:
+- `They Took Us: The Pascagoula Abduction (1973) | Escape Anomaly Stories`
+- `What Police Secretly Recorded After the Pascagoula Abduction | Escape Anomaly`
+
+**Description:**
+```
+On October 11, 1973, two men went fishing on the Pascagoula River in Mississippi. They say a blue light appeared behind them, three creatures emerged from an oval craft, and they were taken against their will.
+
+But the most disturbing part isn't the encounter itself. It's what police secretly recorded afterward, when the two men believed nobody was listening.
+
+This is the story of Charles Hickson and Calvin Parker: their testimony, the hidden recording at the sheriff's department, the skeptics' explanations, and why no one has ever proven what happened that night.
+
+⏱ CHAPTERS
+0:00 The Hook
+0:37 The Encounter
+1:14 The Creatures
+1:48 Inside the Unknown
+2:25 The Secret Recording
+3:05 The Unanswered Questions
+3:41 The Ending
+
+What we can say: the men reported the encounter to authorities, and the case has been discussed for decades. The abduction itself rests on their account; it has never been scientifically verified, and the recording does not prove that extraterrestrial beings were involved. This episode is a dramatized retelling of a documented report, not a claim that it is established fact. Each claim is labeled on screen as DOCUMENTED, REPORTED, CLAIM or DISPUTED.
+
+Was it a psychological experience, an elaborate hoax, or something we still don't understand? Tell us in the comments. 👇
+
+🎬 New to the channel? Escape Anomaly is a podcast about real, unsolved cases. For Shorts, I upload Escape Survival motion comics, so check those out too.
+
+👍 Like and subscribe so you don't miss the next case.
+
+SOURCES
+• University of Southern Mississippi historical records
+• The Washington Post (coverage of the Pascagoula encounter)
+• Sun Herald (Calvin Parker's account)
+• Skeptical Inquirer (alternative explanations)
+
+Illustrations, voice and music are original and AI-assisted. Scenes are dramatizations, not footage.
+```
+**Hashtags** (put 3 in the description, they show above the title):
+```
+#PascagoulaAbduction #UFO #Unsolved #EscapeAnomaly #AlienAbduction #1973 #CharlesHickson #CalvinParker #MysteryPodcast
+```
+**Tags:**
+```
+Pascagoula abduction, Pascagoula UFO, Pascagoula River, Charles Hickson, Calvin Parker, 1973 UFO, Mississippi UFO, alien abduction, UFO abduction, secret police recording, unsolved mysteries, unexplained mysteries, real unsolved cases, true story, UFO cases, paranormal, mystery podcast, Escape Anomaly, Escape Anomaly Stories
 ```

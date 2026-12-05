@@ -1,0 +1,151 @@
+{
+ "show": "ESCAPE ANOMALY STORIES",
+ "sub": "",
+ "voice": "am_eric",
+ "speed": 1.0,
+ "gap": 0.5,
+ "secgap": 1.6,
+ "lead": 0.7,
+ "tail": 3.5,
+ "sections": [
+  {
+   "title": "THE HOOK",
+   "clock": "",
+   "lines": [
+    "Imagine going fishing with a friend, expecting nothing more than a quiet evening by the river.",
+    "Then, out of nowhere, a strange blue light appears behind you.",
+    "Three creatures emerge from an unidentified craft. Your body becomes paralyzed, and you’re taken somewhere against your will.",
+    "But the most disturbing part of this story isn’t the encounter itself.",
+    {
+     "t": "It’s what police secretly recorded afterward, when the two men believed nobody was listening.",
+     "pre": 0.4
+    },
+    {
+     "t": "Welcome to Escape Anomaly Stories.",
+     "pre": 0.9
+    },
+    "Don’t forget to like and subscribe.",
+    "Tonight, we’re investigating the mysterious Pascagoula abduction of 1973."
+   ]
+  },
+  {
+   "title": "THE ENCOUNTER",
+   "clock": "",
+   "lines": [
+    "On October 11, 1973, in Pascagoula, Mississippi, 42-year-old Charles Hickson and 19-year-old Calvin Parker were fishing along the Pascagoula River.",
+    "What began as an ordinary evening would reportedly become the most terrifying experience of their lives.",
+    "According to their testimony, the men heard a strange buzzing sound behind them.",
+    "When they turned around, they noticed flashing blue lights coming from an unusual, oval-shaped object.",
+    "At first, Parker thought it might be the police.",
+    "But what they described next was nothing resembling a police vehicle.",
+    "An opening appeared in the mysterious craft, and three strange beings emerged."
+   ]
+  },
+  {
+   "title": "THE CREATURES",
+   "clock": "",
+   "lines": [
+    "Hickson described the creatures as having grayish, wrinkled skin, unusual facial features and claw-like hands.",
+    "They appeared to move without walking normally, almost as though they were floating.",
+    "According to Hickson, the creatures approached the two fishermen and grabbed them.",
+    "He claimed that his body suddenly became completely immobilized.",
+    {
+     "t": "He couldn’t fight back.",
+     "pre": 0.4
+    },
+    {
+     "t": "He couldn’t escape.",
+     "pre": 0.3
+    },
+    "The beings allegedly lifted him into the mysterious craft.",
+    "Parker initially reported losing consciousness during the encounter.",
+    "What happened inside, according to Hickson, was even more disturbing."
+   ]
+  },
+  {
+   "title": "INSIDE THE UNKNOWN",
+   "clock": "",
+   "lines": [
+    "Hickson claimed he was suspended inside the craft while a strange, eye-like device examined his body.",
+    "He described being inspected as though he were some kind of laboratory specimen.",
+    {
+     "t": "There was no explanation.",
+     "pre": 0.4
+    },
+    {
+     "t": "No recognizable conversation.",
+     "pre": 0.3
+    },
+    {
+     "t": "No indication of what these beings wanted.",
+     "pre": 0.3
+    },
+    "Eventually, according to their account, the creatures returned both men to the riverbank.",
+    "The mysterious object disappeared, leaving the fishermen shaken and confused.",
+    "Rather than simply going home, the men decided to report their experience to local law enforcement.",
+    {
+     "t": "And that’s where this case becomes particularly interesting.",
+     "pre": 0.4
+    }
+   ]
+  },
+  {
+   "title": "THE SECRET RECORDING",
+   "clock": "",
+   "lines": [
+    "When Hickson and Parker arrived at the sheriff’s department, officers were skeptical.",
+    "After all, two men were claiming that strange creatures had abducted them near a river.",
+    "To test their story, authorities left them alone in a room with a hidden recording device.",
+    "If the two men had invented everything, perhaps they would privately discuss their lies.",
+    {
+     "t": "But the recorded conversation revealed something different.",
+     "pre": 0.4
+    },
+    "Both men continued expressing fear and distress, even though they believed nobody was listening.",
+    "There was no obvious admission that the encounter had been fabricated.",
+    {
+     "t": "The recording doesn’t prove that aliens abducted them.",
+     "pre": 0.6
+    },
+    "However, it remains one of the most compelling elements of this unusual case."
+   ]
+  },
+  {
+   "title": "THE UNANSWERED QUESTIONS",
+   "clock": "",
+   "lines": [
+    "Over the following decades, their story attracted journalists, UFO investigators and skeptics.",
+    "Hickson maintained his account until his death in 2011.",
+    "Parker spent years largely avoiding publicity before eventually publishing his own account.",
+    "Skeptics have suggested psychological explanations, including dreamlike experiences and suggestibility.",
+    "Others believe the men encountered something genuinely unexplained.",
+    "In 2019, a historical marker was installed near the reported encounter site.",
+    "Yet no conclusive physical evidence has ever established that extraterrestrial beings were responsible."
+   ]
+  },
+  {
+   "title": "THE ENDING",
+   "clock": "",
+   "lines": [
+    "So, what really happened beside the Pascagoula River that October night?",
+    "Was it an extraordinary psychological experience?",
+    "An elaborate hoax?",
+    "Or did two ordinary fishermen encounter something humanity still doesn’t understand?",
+    "More than five decades later, the mystery remains.",
+    "And somewhere between their testimony and that secret police recording lies a question we still cannot definitively answer.",
+    {
+     "t": "Are we really alone?",
+     "pre": 1.0
+    },
+    {
+     "t": "This is Escape Anomaly Stories.",
+     "pre": 0.7
+    },
+    {
+     "t": "Until next time, question the unknown.",
+     "pre": 0.5
+    }
+   ]
+  }
+ ]
+}
