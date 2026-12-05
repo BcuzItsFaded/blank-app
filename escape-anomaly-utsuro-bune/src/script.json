@@ -1,0 +1,199 @@
+{
+ "show": "ESCAPE ANOMALY STORIES",
+ "sub": "",
+ "voice": "am_eric",
+ "speed": 1.0,
+ "gap": 0.5,
+ "secgap": 1.6,
+ "lead": 0.7,
+ "tail": 3.5,
+ "sections": [
+  {
+   "title": "THE HOOK",
+   "clock": "",
+   "lines": [
+    "Imagine discovering a strange, circular vessel floating toward your village.",
+    "Its exterior is unlike anything you’ve ever seen. Strange symbols decorate its interior, and inside sits a mysterious woman speaking a language nobody understands.",
+    "In her hands is a wooden box that she refuses to let anyone touch.",
+    {
+     "t": "This sounds like something straight out of a science-fiction movie.",
+     "pre": 0.4
+    },
+    {
+     "t": "Except this story appears in Japanese manuscripts from the nineteenth century.",
+     "pre": 0.5
+    },
+    {
+     "t": "Welcome to Escape Anomaly Stories.",
+     "pre": 0.9
+    },
+    "Don’t forget to like and subscribe.",
+    "Tonight, we’re exploring the mysterious legend of Utsuro-bune."
+   ]
+  },
+  {
+   "title": "THE DISCOVERY",
+   "clock": "",
+   "lines": [
+    "Our story takes us back to 1803, during Japan’s Edo period, when the country maintained strict restrictions on contact with much of the outside world.",
+    "According to historical accounts, fishermen along the coast of Hitachi Province noticed an unfamiliar object floating offshore.",
+    "Curious, they brought the object toward land.",
+    {
+     "t": "But this was no ordinary fishing boat.",
+     "pre": 0.4
+    },
+    "The vessel was circular, approximately eighteen feet across, with windows along its upper section and a lower exterior reinforced with metal.",
+    "Its unusual appearance would later draw comparisons to a modern flying saucer.",
+    {
+     "t": "But what the fishermen reportedly discovered inside was even stranger.",
+     "pre": 0.4
+    }
+   ]
+  },
+  {
+   "title": "THE WOMAN",
+   "clock": "",
+   "lines": [
+    "Inside the vessel was a young woman believed to be around twenty years old.",
+    "She reportedly had pale skin, reddish hair and unusual white strands woven into her hairstyle.",
+    "Her clothing was unfamiliar to the villagers.",
+    "When they attempted to communicate with her, they couldn’t understand a single word she said.",
+    {
+     "t": "But there was something else.",
+     "pre": 0.5
+    },
+    "The woman carried a rectangular box, which she guarded closely.",
+    "According to the accounts, she refused to allow anyone near it.",
+    {
+     "t": "Nobody knew what it contained.",
+     "pre": 0.3
+    },
+    {
+     "t": "Was it something valuable?",
+     "pre": 0.3
+    },
+    {
+     "t": "Something dangerous?",
+     "pre": 0.3
+    },
+    {
+     "t": "Or something the villagers simply wouldn’t have understood?",
+     "pre": 0.3
+    },
+    {
+     "t": "The answer would remain a mystery.",
+     "pre": 0.4
+    }
+   ]
+  },
+  {
+   "title": "THE SYMBOLS",
+   "clock": "",
+   "lines": [
+    "The villagers reportedly discovered unusual markings inside the vessel.",
+    "These symbols didn’t resemble any writing they recognized.",
+    "Historical illustrations preserved some of these mysterious characters alongside drawings of the vessel and its passenger.",
+    "For modern UFO enthusiasts, these details are particularly fascinating.",
+    {
+     "t": "A disc-shaped craft.",
+     "pre": 0.3
+    },
+    {
+     "t": "An unidentified passenger.",
+     "pre": 0.2
+    },
+    {
+     "t": "An unknown language.",
+     "pre": 0.2
+    },
+    {
+     "t": "And mysterious symbols.",
+     "pre": 0.2
+    },
+    "It sounds remarkably similar to elements found in modern extraterrestrial encounter stories.",
+    {
+     "t": "But remember, this story describes an alleged encounter in 1803, long before the modern UFO phenomenon.",
+     "pre": 0.4
+    }
+   ]
+  },
+  {
+   "title": "THE DECISION",
+   "clock": "",
+   "lines": [
+    "According to one version of the story, the villagers speculated that the woman might have been a foreign princess who had been banished from her homeland.",
+    "Some even suggested that the mysterious box contained the severed head of her deceased lover.",
+    {
+     "t": "However, this was only speculation.",
+     "pre": 0.3
+    },
+    "The villagers reportedly decided against involving local authorities, partly because of the potential expense and complications.",
+    "Instead, they returned the woman and her mysterious vessel to the sea.",
+    {
+     "t": "According to the legend, she drifted away.",
+     "pre": 0.4
+    },
+    "Her identity, destination and eventual fate were never established."
+   ]
+  },
+  {
+   "title": "THE RECORDS",
+   "clock": "",
+   "lines": [
+    "What makes Utsuro-bune particularly interesting is that it appears in multiple Japanese historical manuscripts.",
+    "Japanese researcher Kazuo Tanaka has extensively investigated these records.",
+    "One possible explanation is that the woman was a foreign passenger who survived a maritime accident.",
+    "Another possibility is that the entire encounter was a traditional Japanese folktale that evolved as people copied and retold it.",
+    "The surviving accounts even disagree about the exact date and location.",
+    {
+     "t": "And although the historical manuscripts are real, there is no verified physical evidence that the vessel or its mysterious passenger ever existed.",
+     "pre": 0.3
+    }
+   ]
+  },
+  {
+   "title": "THE ENDING",
+   "clock": "",
+   "lines": [
+    "So, what exactly was Utsuro-bune?",
+    {
+     "t": "An unfamiliar foreign vessel?",
+     "pre": 0.3
+    },
+    {
+     "t": "A forgotten maritime tragedy?",
+     "pre": 0.3
+    },
+    {
+     "t": "An elaborate piece of Japanese folklore?",
+     "pre": 0.3
+    },
+    {
+     "t": "Or, as some believe, an encounter with a visitor from somewhere beyond our world?",
+     "pre": 0.3
+    },
+    {
+     "t": "More than two centuries later, the illustrations remain.",
+     "pre": 0.6
+    },
+    "But the woman, her mysterious box and the strange vessel have disappeared into history.",
+    {
+     "t": "Perhaps the greatest mystery isn’t where she came from.",
+     "pre": 0.6
+    },
+    {
+     "t": "It’s where she went.",
+     "pre": 0.6
+    },
+    {
+     "t": "This is Escape Anomaly Stories.",
+     "pre": 0.9
+    },
+    {
+     "t": "Until next time, question the unknown.",
+     "pre": 0.5
+    }
+   ]
+  }
+ ]
+}
