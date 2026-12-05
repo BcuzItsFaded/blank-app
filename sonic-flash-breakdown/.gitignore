@@ -1,0 +1,7 @@
+.work/
+*.snaps/
+*.mp4
+*.log
+*.sheet.jpg
+audio/
+*.part
