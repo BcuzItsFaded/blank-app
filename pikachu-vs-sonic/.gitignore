@@ -1,0 +1,10 @@
+.work/
+*.snaps/
+*.mp4
+render.log
+*.sheet.jpg
+snap.log
+audio/
+race-*.mp4
+pika-*.mp4
+audio/
