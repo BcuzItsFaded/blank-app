@@ -87,9 +87,9 @@ const Bank: React.FC<{ f: number; blue?: number; shift?: number; fog?: number; m
         {pier && <Pier />}
     <rect x={-200} y={760} width={W + 400} height={400} fill="#070b14" /><path d={`M -200,760 Q 600,742 1200,764 T ${W + 200},752`} stroke={INK} strokeWidth={5} fill="#0a0f1b" />
     {Array.from({ length: 3 }, (_, i) => <ellipse key={i} cx={(f * (0.4 + i * 0.2) + i * 700) % (W + 700) - 350} cy={650 + i * 60} rx={560} ry={36} fill="#6f86b8" opacity={fog * (0.18 - i * 0.04)} />)}
+    <Reeds f={f + 40} y={772} seed={13} n={18} fill="#0b1222" />
     {children}
     <Reeds f={f} y={H + 10} seed={3} n={26} />
-    <Reeds f={f + 40} y={790} seed={13} n={18} fill="#0b1222" />
     {Array.from({ length: 26 }, (_, i) => { const r0 = rand(100 + i)(); const x = ((r0 * W + f * (0.6 + (i % 4) * 0.3)) % (W + 40)) - 20, y = 420 + ((i * 53) % 520) + Math.sin((f + i * 17) / 30) * 14; return <circle key={i} cx={x} cy={y} r={1.6 + (i % 3)} fill="#cfe2ff" opacity={0.08 + 0.1 * Math.sin((f + i * 11) / 20) ** 2} />; })}
     {front}
     {blue > 0 && <rect x={0} y={0} width={W} height={H} fill="#2a6bff" opacity={blue * 0.18 * (0.75 + 0.25 * Math.sin(f / 3))} />}
