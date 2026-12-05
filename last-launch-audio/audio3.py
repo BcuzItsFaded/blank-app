@@ -153,6 +153,7 @@ def L(k): return Ls[k]
 def E(k): return Ls[k]+Ds[k]
 def D(k): return Ds[k]
 def S(t0,x,g=1.0,pan=0.0): place(SFX,x,t0,g,pan)
+def fit(a,n): return np.pad(a,(0,max(0,n-len(a))))[:n]
 def beep(f,d=.09,g=1.0): return sine(f,d)*env(d,.003,d/2)*g
 def tick(g=1.0): return (hp(noise(.03),3000)*env(.03,.0005,.008)+sine(1500,.03)*env(.03,.0005,.01)*.3)*g
 def charge(d,f0,f1,g=1.0): return gsine(f0,f1,d,2.0)*np.linspace(.2,1,int(d*SR))*g
@@ -310,9 +311,9 @@ for name,mm in meta.items():
     if name=='6m':   # weak whisper
         x=lp(x,5000,1)*.8; g=.95
     elif name=='9m': # radio
-        x=bp(x,350,3200)*1.6; x=np.tanh(x*1.5); x=x+staticb(len(x)/SR,.1)[:len(x)]*np.abs(x).max(); g=.85; pan=.1
+        x=bp(x,350,3200)*1.6; x=np.tanh(x*1.5); x=x+fit(staticb(len(x)/SR+.05,.1),len(x))*np.abs(x).max(); g=.85; pan=.1
     elif name=='11m': # corrupted transmission
-        x=bp(x,400,3000)*1.5; gate=(rng.random(len(x)//2200+1)>.4).repeat(2200)[:len(x)]; x=x*gate+staticb(len(x)/SR,.25)[:len(x)]*.3; g=.9
+        x=bp(x,400,3000)*1.5; gate=(rng.random(len(x)//2200+1)>.4).repeat(2200)[:len(x)]; x=x*gate+fit(staticb(len(x)/SR+.05,.25),len(x))*.3; g=.9
     else: g=1.0
     place(VOX,x,Ls[name],g,pan)
 VOXr=reverb(VOX,.12,1.2,5000)
