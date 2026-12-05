@@ -4,7 +4,7 @@ import numpy as np, soundfile as sf
 from scipy import signal
 
 SR = 44100
-DUR = 100.0
+DUR = 160.0
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 T = np.arange(N) / SR
