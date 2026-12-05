@@ -785,6 +785,7 @@
     const bt = boat(w, 450, 1330, 1);
     const kev = mk('kevin', bt, -70, -36, { scale: 1.2, dir: 1 }), jul = mk('julianH', bt, 80, -36, { scale: .9, dir: 1, hold: '' });
     boatFront(bt, 1);
+    tl.set(kev.pos, { x: -620 }, 0); tl.set(jul.pos, { x: -700 }, 0);
     tl.fromTo(kev.pos, { x: -620, y: -36 }, { x: -70, duration: 2.4, ease: 'power1.out', immediateRender: false }, S + .2); run(kev, S + .2, 2.2); rest(kev, S + 2.5);
     tl.fromTo(jul.pos, { x: -700, y: -36 }, { x: 80, duration: 2.5, ease: 'power1.out', immediateRender: false }, S + .1); run(jul, S + .1, 2.4); rest(jul, S + 2.6);
     tl.fromTo(kev.pos, { y: -36 }, { keyframes: { y: [-36, -150, -36] }, duration: .5, ease: 'sine.inOut', immediateRender: false }, S + 2.0);
