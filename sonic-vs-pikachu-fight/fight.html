@@ -27,12 +27,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#86b3f5}
 #bub{position:absolute;left:540px;top:1530px;transform:translate(-50%,-50%);opacity:0;background:#fff;border:10px solid #2f2a25;padding:26px 50px;font:700 76px/1 'Pixelify',monospace;color:#2f2a25;white-space:nowrap}
 #bub:after{content:'';position:absolute;left:120px;bottom:-46px;border:22px solid transparent;border-top:24px solid #2f2a25}
 #dim{position:absolute;inset:0;background:#000;opacity:0}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 55%,rgba(0,0,0,.38) 100%)}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
 <canvas id="c" width="1080" height="1920"></canvas>
+<div id="vig"></div>
 <div id="dim"></div>
 <div id="flash"></div>
 <div id="caps"></div>
@@ -124,7 +126,7 @@ function inst(geo, mat, items) {
   inst(boxG, lam(texCloud, { emissive: 0x6a7a90 }), clouds);
   // flowers
   const fl = []; const cols = ['#e53935', '#fdd835', '#fff', '#ab47bc'];
-  for (let k = 0; k < 220; k++) { const x = rnd() * (F + 50), z = (rnd() < .5 ? -1 : 1) * (1.5 + rnd() * 9); fl.push({ p: [x, .18, z], s: [.22, .36, .22], c: cols[Math.floor(rnd() * 4)] }); }
+  for (let k = 0; k < 140; k++) { const x = rnd() * (F + 50), z = (rnd() < .5 ? -1 : 1) * (6 + rnd() * 8); fl.push({ p: [x, .12, z], s: [.14, .24, .14], c: cols[Math.floor(rnd() * 4)] }); }
   inst(boxG, new THREE.MeshLambertMaterial({ color: 0xffffff }), fl);
   // air streaks that whip past the camera
   const st = [];
@@ -269,17 +271,35 @@ function pikachu() {
 // ============================================================ cast
 const S = runner('sonic'), SS = runner('super'), PK = pikachu();
 const CAST = [S, SS, PK];
+const OL = new THREE.MeshBasicMaterial({ color: 0x14121c, side: THREE.BackSide });
+function outline(root, e) {                       // inverted-hull cartoon outline on every chunky box
+  const ms = []; root.traverse((o) => { if (o.isMesh && !o.userData.ol) ms.push(o); });
+  ms.forEach((o) => { const g = o.geometry; g.computeBoundingBox(); const bb = g.boundingBox, sz = new THREE.Vector3(), c = new THREE.Vector3(); bb.getSize(sz); bb.getCenter(c);
+    if (Math.min(sz.x, sz.y, sz.z) < .06) return;
+    const g2 = g.clone(); g2.translate(-c.x, -c.y, -c.z); g2.scale((sz.x + e) / sz.x, (sz.y + e) / sz.y, (sz.z + e) / sz.z); g2.translate(c.x, c.y, c.z);
+    const m = new THREE.Mesh(g2, OL); m.userData.ol = true; o.add(m); });
+}
 const cheeks = [], tailM = []; PK.head.children.forEach((c) => { if (c.material && c.material.color && c.material.color.getHex() === 0xe5332a) cheeks.push(c); });
 PK.tail.traverse((o) => { if (o.isMesh) tailM.push([o, o.material]); });
+CAST.forEach((R) => outline(R.g, R.pika ? .07 : .06));
 const steel = new THREE.MeshLambertMaterial({ color: 0xd8dce8, emissive: 0x8090b0, emissiveIntensity: .6 });
 const zapY = bas(0xfff6a0), zapK = bas(0x15151c);
-const swaps = {}; function matMode(R, m) { const key = CAST.indexOf(R); if (!swaps[key]) { swaps[key] = []; R.g.traverse((o) => { if (o.isMesh) swaps[key].push([o, o.material]); }); } swaps[key].forEach(([o, orig]) => o.material = m === 1 ? zapY : m === 2 ? zapK : orig); }
+const swaps = {}; function matMode(R, m) { const key = CAST.indexOf(R); if (!swaps[key]) { swaps[key] = []; R.g.traverse((o) => { if (o.isMesh && !o.userData.ol) swaps[key].push([o, o.material]); }); } swaps[key].forEach(([o, orig]) => o.material = m === 1 ? zapY : m === 2 ? zapK : orig); }
 // the giant shadow beast (stands in for the legendary opponents)
 const giant = new THREE.Group(); const gEyes = bas(0xffe14a);
 { const k = new THREE.MeshLambertMaterial({ color: 0x2a2238 }); giant.add(boxM(3, 3.4, 2.4, k, 3.2)); giant.add(boxM(2, 1.8, 2, k, 5.6, 0, .6)); giant.add(boxM(1.2, .7, 1.2, k, 5.2, 0, 1.8));
   for (const x of [-.55, .55]) giant.add(boxM(.45, .25, .1, gEyes, 6.0, x, 1.62)); for (const x of [-1, 1]) { giant.add(boxM(.9, 2.2, .9, k, 1.1, x * .9)); const w = boxM(3.6, 2.6, .25, k, 5.0, x * 2.8, -.6); w.rotation.z = x * .5; giant.add(w); }
-  giant.add(boxM(.6, .6, 2.6, k, 2.2, 0, -2)); scene.add(giant); }
+  giant.add(boxM(.6, .6, 2.6, k, 2.2, 0, -2)); outline(giant, .12); scene.add(giant); }
 const trophy = new THREE.Group(); { const g = new THREE.MeshLambertMaterial({ color: 0xffd23a, emissive: 0x6a4a00 }); trophy.add(boxM(.9, .2, .9, g, .1)); trophy.add(boxM(.25, .6, .25, g, .5)); trophy.add(boxM(1.1, .9, 1.1, g, 1.2)); for (const x of [-.7, .7]) trophy.add(boxM(.2, .5, .2, g, 1.3, x)); scene.add(trophy); }
+// battle arena: packed-dirt floor with stone rim so the fighters stand out
+const texDirt = mkTex((c) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const k = .85 + hash2(x, y, 81) * .3; px(c, x, y, 1, 1, `rgb(${(128 * k) | 0},${(96 * k) | 0},${(66 * k) | 0})`); } px(c, 3, 5, 2, 1, '#6e5038'); px(c, 11, 12, 2, 1, '#6e5038'); }, { rep: [16, 10] });
+const texStone = mkTex((c) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const k = .8 + hash2(x, y, 82) * .35; px(c, x, y, 1, 1, `rgb(${(128 * k) | 0},${(128 * k) | 0},${(134 * k) | 0})`); } px(c, 0, 7, 16, 1, '#5a5a60'); px(c, 7, 0, 1, 7, '#5a5a60'); px(c, 3, 8, 1, 8, '#5a5a60'); });
+{ const fl = new THREE.Mesh(new THREE.PlaneGeometry(32, 20).rotateX(-Math.PI / 2), lam(texDirt)); fl.position.set(100, .02, 0); scene.add(fl);
+  const st = []; for (let k = 0; k < 64; k++) { const an = k / 64 * 6.283, x = 100 + Math.cos(an) * 16.5, z = Math.sin(an) * 10.5; st.push({ p: [x, .3, z], s: [1.4, .6 + hash2(k, 1, 83) * .5, 1.4], ry: an }); }
+  for (let k = 0; k < 14; k++) { const an = rnd() * 6.283, r = 18 + rnd() * 4; st.push({ p: [100 + Math.cos(an) * r, .5, Math.sin(an) * r * .7], s: [1 + rnd(), .8 + rnd() * 1.4, 1 + rnd()], ry: rnd() * 3 }); }
+  inst.to = scene; inst(boxG, lam(texStone), st); inst.to = null;
+  const tufts = []; for (let k = 0; k < 260; k++) { const x = 20 + rnd() * 200, z = (rnd() - .5) * 30; if (Math.abs(x - 100) < 17 && Math.abs(z) < 11) continue; tufts.push({ p: [x, .12, z], s: [.08, .24 + rnd() * .2, .08], c: ['#3f7d2a', '#4f8f33', '#5c9b3b'][k % 3] }); }
+  inst.to = scene; inst(boxG, new THREE.MeshLambertMaterial({ color: 0xffffff }), tufts); inst.to = null; }
 const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(.55, 0), new THREE.MeshLambertMaterial({ color: 0x2a5ad8, flatShading: true })); scene.add(ball);
 const gball = new THREE.Mesh(new THREE.IcosahedronGeometry(.6, 0), new THREE.MeshLambertMaterial({ color: 0xffd23a, emissive: 0x8a6000, flatShading: true })); scene.add(gball);
 const targets = [0, 1, 2].map(() => { const m = new THREE.Mesh(boxG, new THREE.MeshLambertMaterial({ color: 0xc83a3a })); m.scale.set(.8, .8, .8); scene.add(m); return m; });
@@ -330,7 +350,7 @@ function poseThumb(R, t) { poseStand(R, t); R.arms[0].rotation.z = -.55; R.arms[
 function poseCharge(R, t) { poseStand(R, t); R.arms[0].rotation.z = -1.05; R.arms[1].rotation.z = 1.05; R.head.rotation.x = -.25; }
 function poseFly(R) { R.body.rotation.x = 1.35; R.head.rotation.x = -1.1; R.arms[1].rotation.x = -2.9; R.arms[0].rotation.x = .4; R.legs[0].rotation.x = .15; R.legs[1].rotation.x = -.1; }
 function poseHurt(R, t) { R.body.rotation.x = -.35; R.head.rotation.x = .35; R.arms[0].rotation.z = -1.2; R.arms[1].rotation.z = 1.2; R.legs[0].rotation.x = -.4; R.legs[1].rotation.x = .4; }
-function poseWobble(R, t) { poseStand(R, t); R.body.rotation.x = .45 + Math.sin(t * 3) * .08; R.body.rotation.z = Math.sin(t * 2.4) * .12; R.head.rotation.x = .2; R.arms[0].rotation.x = R.arms[1].rotation.x = .3; }
+function poseWobble(R, t) { poseStand(R, t); R.body.rotation.x = .25 + Math.sin(t * 3) * .06; R.body.rotation.z = Math.sin(t * 2.4) * .06; R.head.rotation.x = .2; R.arms[0].rotation.x = R.arms[1].rotation.x = .3; }
 function poseKO(R) { R.g.rotation.z = R.pika ? 1.5 : 1.45; R.g.position.y += R.pika ? .32 : .3; R.arms[0].rotation.z = -1.0; R.arms[1].rotation.z = 1.0; R.head.rotation.x = .3; }
 function poseWin(R, t) { R.arms[0].rotation.x = R.arms[1].rotation.x = -2.9; R.arms[0].rotation.z = -.35; R.arms[1].rotation.z = .35; R.g.position.y += Math.abs(Math.sin(t * 6)) * .3; }
 function ironTail(on) { tailM.forEach(([o, m]) => o.material = on ? steel : m); }
@@ -388,23 +408,23 @@ function renderAt(t) {
   let flash = 0, dim = 0, statsO = 0, bubO = 0, timerO = 0, discO = 0;
   const fk = Math.floor(t * 20), X = 100;
   const pikaZap = (k) => { const s = 1 + k * (.3 + Math.abs(Math.sin(t * 38)) * .4); cheeks.forEach((c) => c.scale.set(s, s, 1)); };
-  const ssAura = (x, y, z) => { aura.visible = true; aura.position.set(x, y + 1.1, z); aura.scale.setScalar(1 + Math.sin(t * 9) * .05); for (let k = 0; k < 30; k++) { const u = (t * 1.2 + k / 30) % 1, an = k * 2.4; pt(x + Math.cos(an) * .7, y + .2 + u * 2.6, z + Math.sin(an) * .7, .1 * (1 - u), k % 2 ? 0xffe14a : 0xfff7c0); } };
+  const ssAura = (x, y, z) => { aura.visible = false; aura.position.set(x, y + 1.1, z); aura.scale.setScalar(1 + Math.sin(t * 9) * .05); for (let k = 0; k < 30; k++) { const u = (t * 1.2 + k / 30) % 1, an = k * 2.4; pt(x + Math.cos(an) * .7, y + .2 + u * 2.6, z + Math.sin(an) * .7, .1 * (1 - u), k % 2 ? 0xffe14a : 0xfff7c0); } };
   world(0);
 
   if (sc === 'intro') {
-    place(S, X, 0, 1.5, Math.PI / 2 - .25); place(PK, X, 0, -1.5, -Math.PI / 2 + .25);
-    poseFight(S, t); poseFight(PK, t + 1); pikaZap(.6); sparks([X, .7, -1.5], 6, .8, fk, 0xfff27a);
+    place(S, X, 0, 1.05, Math.PI / 2 - .25); place(PK, X, 0, -1.05, -Math.PI / 2 + .25);
+    poseFight(S, t); poseFight(PK, t + 1); pikaZap(.6); sparks([X, .7, -1.05], 6, .8, fk, 0xfff27a);
     if (t > W2(0, 'fought')) { world(.6); for (let k = 0; k < 3; k++) zbolt([X, 1.1 + k * .2, 1.2], [X, .8 + k * .2, -1.2], 5, .05, fk * 3 + k, .4, k % 2 ? 0x5fb2ff : 0xfff27a); }
-    const k = smooth(0, d, a); cam([X + lerp(9, 6.2, k), lerp(2.4, 1.3, k), lerp(2.5, .4, k)], [X, 1.0, 0], 50);
+    const k = smooth(0, d, a); cam([X + lerp(7.2, 5.4, k), lerp(1.8, 1.2, k), lerp(1.6, .3, k)], [X, .95, 0], 50);
   } else if (sc === 'pika') {
     place(PK, 40, 0, 0); poseStand(PK, t); PK.arms[1].rotation.x = -2.6; pikaZap(.5); sparks([40, .7, 0], 5, .7, fk, 0xfff27a);
     const k = smooth(0, d, a); cam([lerp(42.6, 41.8, k), .75, lerp(1.2, .5, k)], [40, .7, 0], 44);
   } else if (sc === 'feats') {
     const t1 = W2(3, 'Tapu') - B[2], t2 = W2(3, 'and defeated Leon') - B[2], t3 = W2(3, 'helping') - B[2];
     place(PK, X, 0, 0); poseCharge(PK, t); pikaZap(1);
-    if (a < t3) { const local = a < t2 ? a - t1 : a - t2, fall = smooth(1.6, 2.4, local); giant.visible = true; gEyes.color.setHex(a < t2 ? 0xffe14a : 0xff7a20); giant.position.set(X + 9, 0, -1); giant.rotation.set(0, -Math.PI / 2, -fall * 1.3); world(.4);
+    if (a < t3) { const local = a < t2 ? a - t1 : a - t2, fall = smooth(1.6, 2.4, local); giant.visible = true; PK.g.rotation.y = 0; gEyes.color.setHex(a < t2 ? 0xffe14a : 0xff7a20); giant.position.set(X + 9, 0, -1); giant.rotation.set(0, -Math.PI / 2, -fall * 1.3); world(.4);
       if (local > .3 && local < 1.7) { for (let b = 0; b < 3; b++) zbolt([X + .3, .8, 0], [X + 8, 4 + b * .6, -1], 9, .14, fk * 3 + b, 1.2); SHK = .04; matMode(PK, 0); } if (local > 1.6 && local < 1.9) SHK = .15;
-      const k = smooth(0, 1, local); cam([X - 3.5, 1.4, 6.5], [X + 4.5, 3.2, -.5], 56);
+      cam([X - 3.2, 1.1, 1.0], [X + 5, 2.6, -.6], 60);
     } else { const q = a - t3; trophy.visible = true; trophy.scale.setScalar(.55); trophy.position.set(X + 1.3, lerp(-1.5, 0, smooth(0, .5, q)), -.6); trophy.rotation.y = t; PK.arms[0].rotation.x = PK.arms[1].rotation.x = -2.8; PK.g.position.y = Math.abs(Math.sin(q * 6)) * .25; burst([X + 1.3, 1.2, -.6], (q % 1.2), 60, 0xffe14a, 3); cam([X + 3.0, 1.1, 3.2], [X + .7, .8, -.2], 50); }
   } else if (sc === 'moves') {
     const m1 = W2(4, 'Thunderbolt') - B[3], m2 = W2(4, 'Quick') - B[3], m3 = W2(4, 'Iron') - B[3], m4_ = W2(4, 'Electroweb') - B[3], m5 = W2(4, 'making') - B[3];
@@ -416,7 +436,7 @@ function renderAt(t) {
     else if (a < m4_) { const q = a - m3; poseFight(PK, t); PK.g.rotation.y = q * 14; ironTail(true); PK.tail.scale.setScalar(1.4); sparks([px, .9, 0], 4, .6, fk, 0xffffff); targets[0].position.y += q * 3; targets[0].position.x += q * 4; }
     else { const q = a - m4_; poseCharge(PK, t); for (let k = 0; k < 2; k++) web([lerp(px + .5, X + 6.5, smooth(0, .6, q)), 1.0, 0], .5 + smooth(0, .6, q) * 1.0, .85, fk + k * 33); }
     PK.tail.scale.setScalar(a >= m3 && a < m4_ ? 1.4 : 1);
-    cam([px - 1.6, 1.2, 3.6], [px + 2.6, .7, -.3], 56);
+    cam([X - 3.0, 1.3, .9], [X + 4, .8, -.3], 56);
   } else if (sc === 'volt') {
     const th = W2(5, 'However') - B[4];
     world(.7, .4); place(PK, X, 0, 0); pikaZap(1.4); poseCharge(PK, t); PK.arms[0].rotation.z = -.4; PK.arms[1].rotation.z = .4; PK.arms[0].rotation.x = PK.arms[1].rotation.x = -1.6;
@@ -426,7 +446,7 @@ function renderAt(t) {
       for (let b = 0; b < 4; b++) zbolt([X + 12.5, 7.2, -.6], [mid, 2.4 + (b - 2) * .2, -.5], 6, .3, fk * 5 + b, .5, b % 2 ? 0xff6a10 : 0xffb030);
       burst([mid, 2.4, -.5], (t * 2) % 1, 70, 0xffffff, 3); burst([mid, 2.4, -.5], (t * 2 + .5) % 1, 50, 0xffc040, 3); SHK = .05; }
     dim = a > th ? .35 : 0;
-    if (a < th) cam([X + 6, 2.5, 18], [X + 6.5, 3, 0], 60); else cam([X + 2.2, .8, 2.6], [X, .7, 0], 46);
+    if (a < th) cam([X - 3.8, 1.4, 1.7], [X + 7, 3.0, -.5], 62); else cam([X + 2.2, .8, 2.6], [X, .7, 0], 46);
     giant.scale.setScalar(1);
     if (true) { giant.scale.setScalar(1.4); }
   } else if (sc === 'sonic') {
@@ -458,7 +478,7 @@ function renderAt(t) {
   // ---------------- the fight (arena at X, Pikachu on the left, Sonic on the right)
   else if (sc === 'how') {
     world(.3); place(PK, X, 0, 0); place(S, X + 6, 0, 0, Math.PI); poseFight(PK, t); poseFight(S, t + 1); pikaZap(.6); discO = 1;
-    const k = smooth(0, d, a); cam([X + 3 - k, 3 + k, 11 - k * 2], [X + 3, .8, 0], 52);
+    const k = smooth(0, d, a); cam([X + 10.2 - k, 1.8, 1.2], [X + 1, .8, 0], 52);
   } else if (sc === 'f1') {
     discO = 1; world(.3);
     const a1 = W2(11, 'Pikachu opens') - B[10], a2 = W2(11, 'Sonic closes') - B[10], a3 = W2(11, 'counters') - B[10], a4 = W2(11, 'attempts') - B[10];
@@ -476,7 +496,7 @@ function renderAt(t) {
     if (a < a2) fightCam([px, 0, 0], [X + 6, 0, 0], 3.6, 1); else fightCam([sx + .2, 0, sz], [px, 0, 0], 3.0, 1);
   } else if (sc === 'f2') {
     discO = 1; world(.3); const sx = X + 4.5; place(PK, X, 0, 0); place(S, sx, .15 + Math.sin(t * 40) * .03, 0, Math.PI); poseHurt(S, t); poseCharge(PK, t); pikaZap(1.2);
-    web([sx, 1.0, 0], 1.1, .95, fk); matMode(S, Math.floor(t * 16) % 2 ? 1 : 2); for (let b = 0; b < 2; b++) zbolt([X + .3, .8, 0], [sx, 1 + b * .3, 0], 8, .08, fk * 2 + b, .6);
+    web([sx, 1.0, 0], 1.1, .95, fk); matMode(S, fk % 3 === 0 ? 1 : 0); for (let b = 0; b < 2; b++) zbolt([X + .3, .8, 0], [sx, 1 + b * .3, 0], 8, .08, fk * 2 + b, .6);
     const k = smooth(0, d, a); cam([sx + lerp(3.2, 2.4, k), 1.5, 3.2], [sx - .3, 1.0, 0], 52); SHK = .03;
   } else if (sc === 'f3') {
     discO = 1; const sx = X + 4.5, tf = W2(13, 'transforms') - B[12] - .3; place(PK, X, 0, 0); poseFight(PK, t);
@@ -510,7 +530,7 @@ function renderAt(t) {
     world(.6 + smooth(0, tf, a) * .3, smooth(0, tf, a) * .5);
     if (a < te) { place(PK, px, 0, 0); poseWobble(PK, t); }
     else { const q = a - te; place(PK, px - smooth(0, .6, q) * 4, Math.max(0, Math.sin(clamp(q / .6) * Math.PI) * 1.6), 0); if (q > .6) poseKO(PK); else { poseHurt(PK, t); PK.g.rotation.z = q * 8; } }
-    if (a < te - .15) { place(SS, X - 1, up, 0, Math.PI, false); poseCharge(SS, t); ssAura(X - 1, up, 0); aura.scale.setScalar(1 + smooth(0, te, a) * 1.2); sparks([X - 1, 1.5, 0], 8, 1.2 + smooth(0, te, a), fk, 0xffe14a, .08); cam([X + 1.4, .9, 3.6], [X - 1.5, 1.4, 0], 54); }
+    if (a < te - .15) { place(SS, X - 1, up, 0, Math.PI, false); poseCharge(SS, t); ssAura(X - 1, up, 0); aura.scale.setScalar(1 + smooth(0, te, a) * 1.2); sparks([X - 1, 1.5, 0], 8, 1.2 + smooth(0, te, a), fk, 0xffe14a, .08); cam([X - 8.8, 1.3, 1.0], [X - 1.8, 1.2, 0], 54); }
     else { const q = a - te + .15; gball.visible = q < .35; gball.position.set(lerp(X - 1, px, smooth(0, .15, q)), 1, 0); gball.rotation.z = q * 40; streak(X - 1, 1, 0, gball.position.x, 1, 0, 0xffe14a, .6);
       if (q > .15) { flash = Math.exp(-(q - .15) * 3) * .95; SHK = .25 * Math.exp(-(q - .15) * 2); burst([px, 1, 0], (q - .15) * 1.2, 160, 0xffe14a, 7); burst([px, 1, 0], (q - .15) * 1.0, 80, 0xffffff, 5); }
       if (q > .35) { place(SS, px + 2, up, .4, Math.PI, false); poseStand(SS, t); ssAura(px + 2, up, .4); }
