@@ -155,20 +155,48 @@ function runner(kind) {
   const head = new THREE.Group(); head.position.y = 1.0; body.add(head);
   const hs = sonic ? .56 : .5; const hm = boxM(hs, hs, hs, T.head, hs / 2); head.add(hm);
   if (sonic) {
-    for (const [sx, sy, rz, L] of [[0, .46, 0, .34], [-.22, .34, .55, .3], [.22, .34, -.55, .3], [-.14, .14, 1.1, .36], [.14, .14, -1.1, .36]]) {
-      const q = boxM(.14, .14, L, sBlue, sy, sx, -.28 - L / 2 + .1); q.rotation.x = .4 + (sy < .3 ? .2 : 0); q.rotation.z = rz * .0; head.add(q);
+    for (const [sx, sy, L, r] of [[0, .46, .5, .55], [-.17, .40, .46, .5], [.17, .40, .46, .5], [-.1, .22, .5, .75], [.1, .22, .5, .75], [-.2, .08, .4, .9], [.2, .08, .4, .9], [0, .32, .44, .65]]) {
+      const q = boxM(.15, .13, L, sBlue, sy, sx, -.26 - L * .3); q.rotation.x = r; head.add(q);                  // swept-back quills
+      const tip = boxM(.09, .08, .14, sBlue, sy - Math.sin(r) * L * .55, sx, -.26 - L * .3 - Math.cos(r) * L * .5); tip.rotation.x = r + .35; head.add(tip);
     }
-    for (const sx of [-.2, .2]) head.add(boxM(.13, .16, .13, sBlue, hs + .06, sx, 0));       // ears
+    for (const sx of [-.17, .17]) { head.add(boxM(.14, .2, .13, sBlue, hs + .08, sx, -.02)); head.add(boxM(.08, .12, .04, bas(0xf1c796, { fog: true }), hs + .07, sx, .05)); }   // ears with inner
+    head.add(boxM(.3, .21, .16, bas(0xf1c796, { fog: true }), .2, 0, hs / 2 + .05));                                           // muzzle
+    head.add(boxM(.09, .07, .06, bas(0x111111, { fog: true }), .29, 0, hs / 2 + .13));                                          // nose
+    for (const sx of [-.12, .12]) head.add(boxM(.17, .04, .04, bas(0x172a70, { fog: true }), .5, sx, hs / 2 + .01));            // brows
+    for (const sx of [-.12, .12]) head.add(boxM(.16, .19, .03, bas(0xffffff, { fog: true }), .36, sx, hs / 2 + .02));           // raised eyes
+    for (const sx of [-.1, .1]) head.add(boxM(.08, .12, .035, bas(0x2fb050, { fog: true }), .36, sx * 1.05, hs / 2 + .04));
+    for (const sx of [-.1, .1]) head.add(boxM(.04, .07, .04, bas(0x0a0a0a, { fog: true }), .36, sx * 1.05, hs / 2 + .06));
+    body.add(boxM(.3, .5, .05, bas(0xf1c796, { fog: true }), .38, 0, .14));                                                     // belly patch
+    for (const sx of [-.12, .12]) body.add(boxM(.04, .5, .27, mm(sBlue), .5, sx * 2.1, 0));                                     // hip-back spines
+    const tail = boxM(.1, .1, .22, sBlue, .15, 0, -.22); tail.rotation.x = .5; body.add(tail);
   } else {
-    for (const sx of [-1, 1]) { const w = boxM(.05, .24, .2, bas(0xffffff, { fog: true }), .36, sx * (hs / 2 + .03), -.02); w.rotation.z = -sx * .25; head.add(w); }   // wing ears
+    for (const sx of [-1, 1]) {
+      for (let k = 0; k < 3; k++) { const w = boxM(.05, .2 - k * .03, .22 - k * .04, bas(k === 1 ? 0xffd23a : 0xffffff, { fog: true }), .38 + k * .05, sx * (hs / 2 + .04 + k * .05), -.02 - k * .03); w.rotation.z = -sx * (.25 + k * .22); head.add(w); }   // winged cowl
+    }
+    head.add(boxM(.06, .09, .07, bas(0xf0be96, { fog: true }), .2, 0, hs / 2 + .04));                                          // nose
+    head.add(boxM(.26, .08, .08, bas(0xf0be96, { fog: true }), .06, 0, hs / 2 + .02));                                           // jaw
+    for (const sx of [-.1, .1]) { const l = boxM(.14, .06, .03, bas(0xffffff, { fog: true }), .27, sx, hs / 2 + .02); l.rotation.z = -sx * 1.4; head.add(l); }   // white lenses
+    head.add(boxM(.5, .05, .04, bas(0x8a1a20, { fog: true }), .36, 0, hs / 2 + .01));
+    const em = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .04, 10), bas(0xffd23a, { fog: true })); em.rotation.x = Math.PI / 2; em.position.set(0, .5, .15); body.add(em);
+    for (const [bx, by, br] of [[0, .53, -.2], [-.03, .48, -.9], [.03, .43, -.2]]) { const b = boxM(.05, .13, .03, bas(0xc81e26, { fog: true }), by, bx, .175); b.rotation.z = br; body.add(b); }
+    body.add(boxM(.52, .08, .28, bas(0xffd23a, { fog: true }), .06, 0, 0)); body.add(boxM(.12, .1, .05, bas(0xfff08a, { fog: true }), .06, 0, .14));
+    for (const sx of [-1, 1]) body.add(boxM(.28, .08, .3, bas(0xffd23a, { fog: true }), .73, sx * .37, 0));                     // shoulder trim
   }
   const arms = [], legs = [];
   for (const sx of [-1, 1]) {
     const a = new THREE.Group(); a.position.set(sx * .375, .72, 0); body.add(a); a.add(boxM(.25, .72, .25, T.arm, 0, 0, 0, true)); arms.push(a);
     const hand = boxM(.28, .2, .28, sonic ? bas(0xf4f4f4, { fog: true }) : mm(fSuit(37)), -.72); a.add(hand);
+    if (!sonic) { a.add(boxM(.3, .14, .3, bas(0xffd23a, { fog: true }), -.6)); const bo = boxM(.05, .13, .06, bas(0xffd23a, { fog: true }), -.4, sx * .13, .06); bo.rotation.z = .5; a.add(bo); }
+    else { a.add(boxM(.29, .05, .29, bas(0xdddde4, { fog: true }), -.55)); }
     const l = new THREE.Group(); l.position.set(sx * .13, 0, 0); body.add(l); l.add(boxM(.25, .75, .25, T.leg, 0, 0, 0, true)); legs.push(l);
     l.add(boxM(.29, .17, sonic ? .44 : .38, sonic ? mm(sBlue) : mm(fSuit(38)), -.7, 0, .06));
-    if (sonic) { l.children[l.children.length - 1].material = lam(texLog, { color: 0xff3030 }); l.add(boxM(.3, .06, .2, bas(0xf4f4f4, { fog: true }), -.62, 0, .0)); }
+    if (!sonic) { const bt = boxM(.3, .26, .4, mm(fSuit(39)), -.62, 0, .04); l.add(bt); l.add(boxM(.31, .05, .41, bas(0xffd23a, { fog: true }), -.5, 0, .04)); const bl = boxM(.04, .16, .04, bas(0xffd23a, { fog: true }), -.65, sx * .15, .06); bl.rotation.z = sx * .5; l.add(bl); }
+    if (sonic) {
+      const red = lam(texLog, { color: 0xff3030 });
+      l.children[l.children.length - 1].material = red;                                  // the shoe box added above
+      l.add(boxM(.3, .14, .3, red, -.6, 0, .0)); l.add(boxM(.31, .05, .2, bas(0xf4f4f4, { fog: true }), -.66, 0, .02));
+      l.add(boxM(.32, .045, .1, bas(0xf4f4f4, { fog: true }), -.55, 0, .12)); l.add(boxM(.07, .07, .04, bas(0xffd23a, { fog: true }), -.55, 0, .18));
+    }
   }
   const sc = sonic ? .82 : 1; g.scale.setScalar(sc);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.4, .8).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .32, depthWrite: false })); shadow.position.y = .03; scene.add(shadow);
