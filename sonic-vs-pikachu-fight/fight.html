@@ -301,6 +301,8 @@ const texStone = mkTex((c) => { for (let y = 0; y < 16; y++) for (let x = 0; x <
   const tufts = []; for (let k = 0; k < 260; k++) { const x = 20 + rnd() * 200, z = (rnd() - .5) * 30; if (Math.abs(x - 100) < 17 && Math.abs(z) < 11) continue; tufts.push({ p: [x, .12, z], s: [.08, .24 + rnd() * .2, .08], c: ['#3f7d2a', '#4f8f33', '#5c9b3b'][k % 3] }); }
   inst.to = scene; inst(boxG, new THREE.MeshLambertMaterial({ color: 0xffffff }), tufts); inst.to = null; }
 const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(.55, 0), new THREE.MeshLambertMaterial({ color: 0x2a5ad8, flatShading: true })); scene.add(ball);
+{ const qm = new THREE.MeshLambertMaterial({ color: 0x1d48b0, flatShading: true }); for (let k = 0; k < 7; k++) { const sp = new THREE.Mesh(new THREE.ConeGeometry(.2, .5, 4), qm); const an = k / 7 * 6.283; sp.position.set(Math.cos(an) * .55, Math.sin(an) * .55, 0); sp.rotation.z = an - Math.PI / 2; ball.add(sp); } ball.add(boxM(.3, .2, .12, bas(0xf1c796), 0, .1, .5)); }
+outline(ball, .07);
 const gball = new THREE.Mesh(new THREE.IcosahedronGeometry(.6, 0), new THREE.MeshLambertMaterial({ color: 0xffd23a, emissive: 0x8a6000, flatShading: true })); scene.add(gball);
 const targets = [0, 1, 2].map(() => { const m = new THREE.Mesh(boxG, new THREE.MeshLambertMaterial({ color: 0xc83a3a })); m.scale.set(.8, .8, .8); scene.add(m); return m; });
 
@@ -460,7 +462,7 @@ function renderAt(t) {
       const seg = Math.min(2, Math.floor(q / .45)), u = (q % .45) / .45, p0 = seg ? [X + seg * 2, 2.2 + (seg - 1) * .7 + .9, 0] : [X - 1, .8, 0], p1 = [X + 2 + seg * 2, 2.2 + seg * .7 + .9, 0];
       ball.visible = true; ball.position.set(lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u) + Math.sin(u * Math.PI) * .8, 0); ball.rotation.z = -q * 30; streak(p0[0], p0[1], 0, ball.position.x, ball.position.y, 0, 0x5fb2ff, .25);
       cam([X + 2.5, 2.4, 8], [X + 2.5, 2.2, 0], 56); }
-    else { const q = a - m4_, x = X + 10 + q * 14; ball.visible = true; ball.position.set(x, .55, 0); ball.rotation.z = -q * 40; trails.forEach((tr, i) => { const L = 3 + i * 2; tr.visible = true; tr.scale.set(L, .45 - i * .07, .5); tr.position.set(x - .6 - L / 2, .55, 0); }); for (let k = 0; k < 30; k++) { const u = (q * 2 + k / 30) % 1; pt(x - u * 3, .1 + u * 1.2 - u * u * 1.4, (hash2(k, 1, 1) - .5) * 1.2, .14 * (1 - u), 0xd8c9a0); } cam([x + 3, .8, 3.2], [x, .6, 0], 56); SHK = .04; }
+    else { const q = a - m4_, x = 48 + q * 14; ball.visible = true; ball.position.set(x, .55, 0); ball.rotation.z = -q * 40; trails.forEach((tr, i) => { const L = 3 + i * 2; tr.visible = true; tr.scale.set(L, .45 - i * .07, .5); tr.position.set(x - .6 - L / 2, .55, 0); }); for (let k = 0; k < 30; k++) { const u = (q * 2 + k / 30) % 1; pt(x - u * 3, .1 + u * 1.2 - u * u * 1.4, (hash2(k, 1, 1) - .5) * 1.2, .14 * (1 - u), 0xd8c9a0); } cam([x + 3, .8, 3.2], [x, .6, 0], 56); SHK = .04; }
   } else if (sc === 'emer') {
     world(.6); place(S, 60, 0, 0); poseCharge(S, t);
     emer.forEach((e, i) => { const ti = .2 + i * .25; if (a < ti) return; const an = a * 2.2 + i * .897; e.visible = true; e.position.set(60 + Math.cos(an) * 1.8, 1.1 + Math.sin(a * 3 + i) * .15, Math.sin(an) * 1.8); e.rotation.y = a * 3; e.scale.set(1, 1.4, 1).multiplyScalar(smooth(ti, ti + .2, a)); });
