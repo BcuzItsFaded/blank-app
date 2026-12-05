@@ -301,7 +301,7 @@ const dread: React.FC<SP> = ({ t, d, f }) => (
   <Bank f={f} fog={0.7} blue={0.1}>
     <Lantern x={1090} y={796} f={f} />
     <Fisher x={930} y={804} f={f} shirt="#b5532e" hat="#6a7a8a" /><Fisher x={1260} y={810} f={f} shirt="#3a6aa8" rod flip look={-2} />
-    <Nameplate x={930} y={560} label="CHARLES HICKSON" sub="AGE 42" t={t} at={0.5} c="#ffb12a" /><Nameplate x={1300} y={640} label="CALVIN PARKER" sub="AGE 19" t={t} at={1.1} c="#9fe8ff" />
+    <Nameplate x={880} y={470} label="CHARLES HICKSON" sub="AGE 42" t={t} at={0.5} c="#ffb12a" /><Nameplate x={1340} y={470} label="CALVIN PARKER" sub="AGE 19" t={t} at={1.1} c="#9fe8ff" /><path d="M 900,522 L 930,570 M 1320,522 L 1270,575" stroke="#fff3df" strokeWidth={3} opacity={0.7} />
   </Bank>
 );
 const buzz: React.FC<SP> = ({ t, d, f }) => {
@@ -372,9 +372,9 @@ const Labels: React.FC<{ items: { x: number; y: number; tx: number; ty: number; 
 const creatureClose: React.FC<SP> = ({ t, d, f }) => (
   <g>
     <Dark c="#070a14" /><Glow x={1000} y={540} r={720} k="B" o={0.22} />
-    <g transform="translate(1000 1000)"><Being x={0} y={0} s={2.7} f={f} /></g>
+    <g transform="translate(1000 900)"><Being x={0} y={0} s={2.4} f={f} /></g>
     <Labels t={t} at={0.6} gap={1.1} items={[
-      { x: 900, y: 330, tx: 1260, ty: 270, l: "GREY, WRINKLED SKIN" }, { x: 1000, y: 460, tx: 1200, ty: 410, l: "UNUSUAL FACIAL FEATURES" }, { x: 760, y: 700, tx: 1200, ty: 640, l: "CLAW-LIKE HANDS" },
+      { x: 940, y: 300, tx: 1260, ty: 270, l: "GREY, WRINKLED SKIN" }, { x: 1010, y: 400, tx: 1220, ty: 420, l: "UNUSUAL FACIAL FEATURES" }, { x: 1140, y: 800, tx: 1300, ty: 680, l: "CLAW-LIKE HANDS" },
     ]} />
   </g>
 );
@@ -647,9 +647,9 @@ const notProof: React.FC<SP> = ({ t, d, f }) => (
 const compelling: React.FC<SP> = ({ t, d, f }) => (
   <g>
     <Dark c="#090b13" /><Glow x={1180} y={500} r={760} k="O" o={0.22} />
-    <Recorder x={1180} y={470} s={1.3} f={f} />
-    <Wave f={f} y={850} amp={0.7} c="#ffb12a" />
-    <g transform={`translate(1180 150) scale(${pop(t, 0.3, 0.5)})`}><Txt x={0} y={0} s={96} c="#fff3df">STILL ONE OF THE</Txt><Txt x={0} y={96} s={96} c="#ffd23f">MOST COMPELLING PARTS</Txt></g>
+    <Recorder x={1180} y={540} s={1.2} f={f} />
+    <Wave f={f} y={860} amp={0.7} c="#ffb12a" />
+    <g transform={`translate(1180 200) scale(${pop(t, 0.3, 0.5)})`}><Txt x={0} y={0} s={84} c="#fff3df">STILL ONE OF THE</Txt><Txt x={0} y={88} s={84} c="#ffd23f">MOST COMPELLING PARTS</Txt></g>
   </g>
 );
 
@@ -700,14 +700,13 @@ const believers: React.FC<SP> = ({ t, d, f }) => (
   </Bank>
 );
 const marker: React.FC<SP> = ({ t, d, f }) => (
-  <Bank f={f} fog={0.15}>
-    <g transform={`translate(1180 ${810 - 0}) scale(${pop(t, 0.3, 0.5)})`}>
+  <Bank f={f} fog={0.15} front={<g transform={`translate(1180 ${810 - 0}) scale(${pop(t, 0.3, 0.5)})`}>
       <rect x={-20} y={-80} width={40} height={90} fill="#2a2f3e" stroke={INK} strokeWidth={5} />
       <rect x={-330} y={-420} width={660} height={350} rx={16} fill="#2a3552" stroke={INK} strokeWidth={8} /><rect x={-300} y={-392} width={600} height={294} rx={8} fill="none" stroke="#d9c37a" strokeWidth={4} />
       <Txt x={0} y={-310} s={50} c="#e8d28a" stroke={0} sp={5}>HISTORICAL MARKER</Txt>
       <Txt x={0} y={-230} s={76} c="#fff3df" stroke={0}>PASCAGOULA</Txt><Txt x={0} y={-164} s={76} c="#fff3df" stroke={0}>ABDUCTION</Txt>
       <Txt x={0} y={-112} s={42} c="#e8d28a" stroke={0} sp={4}>DEDICATED 2019</Txt>
-    </g>
+    </g>}>
     <Lantern x={760} y={800} f={f} />
   </Bank>
 );
@@ -733,7 +732,7 @@ const Choice: React.FC<{ x: number; y: number; t: number; at: number; title: str
 );
 const psych: React.FC<SP> = ({ t, d, f }) => (
   <g><Dark c="#0a0d1a" />
-    <Choice x={1200} y={520} t={t} at={0.3} title="AN EXTRAORDINARY" sub="PSYCHOLOGICAL EXPERIENCE?" ico={<g transform="scale(1.2)"><path d="M -100,70 C -170,-10 -140,-130 -40,-140 C 0,-210 110,-200 130,-130 C 200,-120 190,0 110,70 Z" fill="#1b2a52" stroke="#6fb0ff" strokeWidth={6} /><circle cx={-20} cy={-30} r={10} fill="#6fb0ff" /><circle cx={30} cy={-60} r={8} fill="#6fb0ff" opacity={0.7} /></g>} /></g>
+    <Choice x={1200} y={520} t={t} at={0.3} title="PSYCHOLOGICAL" sub="ALL IN THE MIND?" ico={<g transform="scale(0.9)"><path d="M -100,70 C -170,-10 -140,-130 -40,-140 C 0,-210 110,-200 130,-130 C 200,-120 190,0 110,70 Z" fill="#1b2a52" stroke="#6fb0ff" strokeWidth={6} /><circle cx={-20} cy={-30} r={10} fill="#6fb0ff" /><circle cx={30} cy={-60} r={8} fill="#6fb0ff" opacity={0.7} /></g>} /></g>
 );
 const hoax: React.FC<SP> = ({ t, d, f }) => (
   <g><Dark c="#0a0d1a" />
@@ -754,17 +753,23 @@ const decades: React.FC<SP> = ({ t, d, f }) => (
     <g transform={`translate(1180 250) scale(${pop(t, 0.3, 0.5)})`}><Txt x={0} y={0} s={180} c="#fff3df">50+ YEARS LATER</Txt><Txt x={0} y={110} s={84} c="#ff6a5a" w={600}>THE MYSTERY REMAINS</Txt></g>
   </Bank>
 );
-const balance: React.FC<SP> = ({ t, d, f }) => (
-  <g>
-    <Dark c="#080a14" />
-    <g transform="translate(1180 580)">
-      <path d="M -380,-60 L 380,-60" stroke="#9aa6c8" strokeWidth={10} strokeLinecap="round" transform={`rotate(${Math.sin(f / 40) * 2.5} 0 -60)`} /><path d="M 0,-60 V 300" stroke="#9aa6c8" strokeWidth={12} /><rect x={-120} y={296} width={240} height={26} fill="#9aa6c8" stroke={INK} strokeWidth={4} />
+const balance: React.FC<SP> = ({ t, d, f }) => {
+  const tilt = Math.sin(f / 40) * 3, rad = (tilt * Math.PI) / 180;
+  const end = (side: number) => ({ x: 1180 + side * 380 * Math.cos(rad), y: 500 + side * 380 * Math.sin(rad) });
+  const Pan: React.FC<{ side: number; label: string; c: string; at: number }> = ({ side, label, c, at }) => { const e = end(side); return (
+    <g><path d={`M ${e.x},${e.y} L ${e.x - 150},${e.y + 170} M ${e.x},${e.y} L ${e.x + 150},${e.y + 170}`} stroke="#9aa6c8" strokeWidth={4} />
+      <path d={`M ${e.x - 180},${e.y + 170} Q ${e.x},${e.y + 250} ${e.x + 180},${e.y + 170} Z`} fill="#2a3352" stroke="#9aa6c8" strokeWidth={6} />
+      <g transform={`translate(${e.x} ${e.y + 135}) scale(${pop(t, at, 0.4)})`}><rect x={-200} y={-40} width={400} height={70} fill="#10162a" stroke={c} strokeWidth={5} /><Txt x={0} y={12} s={side < 0 ? 42 : 34} c="#fff3df" stroke={0}>{label}</Txt></g></g>); };
+  return (
+    <g>
+      <Dark c="#080a14" /><Glow x={1180} y={520} r={700} k="B" o={0.15} />
+      <path d="M 1180,500 V 860" stroke="#9aa6c8" strokeWidth={14} /><path d="M 1060,870 H 1300 L 1270,850 H 1090 Z" fill="#9aa6c8" stroke={INK} strokeWidth={4} />
+      <path d={`M ${end(-1).x},${end(-1).y} L ${end(1).x},${end(1).y}`} stroke="#c3cce4" strokeWidth={12} strokeLinecap="round" /><circle cx={1180} cy={500} r={16} fill="#ffd23f" stroke={INK} strokeWidth={4} />
+      <Pan side={-1} label="THEIR TESTIMONY" c="#6fb0ff" at={0.3} /><Pan side={1} label="THE SECRET RECORDING" c="#ffb12a" at={1.2} />
+      <g transform={`translate(1180 400) scale(${pop(t, 2.4, 0.5)})`}><Txt x={0} y={0} s={200} c="#ffd23f">?</Txt></g>
     </g>
-    <g transform={`translate(800 340) scale(${pop(t, 0.3, 0.4)})`}><rect x={-240} y={-50} width={480} height={100} fill="#10162a" stroke="#6fb0ff" strokeWidth={5} /><Txt x={0} y={16} s={50} c="#fff3df" stroke={0}>THEIR TESTIMONY</Txt></g>
-    <g transform={`translate(1560 330) scale(${pop(t, 1.2, 0.4)})`}><rect x={-260} y={-50} width={520} height={100} fill="#10162a" stroke="#ffb12a" strokeWidth={5} /><Txt x={0} y={16} s={50} c="#fff3df" stroke={0}>THE SECRET RECORDING</Txt></g>
-    <g transform={`translate(1180 430) scale(${pop(t, 2.4, 0.5)})`}><Txt x={0} y={0} s={200} c="#ffd23f" o={0.95}>?</Txt></g>
-  </g>
-);
+  );
+};
 const alone: React.FC<SP> = ({ t, d, f }) => (
   <g>
     <rect width={W} height={H} fill="#030510" /><Stars f={f} n={220} h={1080} seed={21} />
@@ -775,7 +780,7 @@ const alone: React.FC<SP> = ({ t, d, f }) => (
 const outro: React.FC<SP> = ({ t, d, f }) => (
   <g>
     <Dark c="#0a0d16" /><Burst f={f} /><Glow x={960} y={480} r={800} k="R" o={0.45} />
-    <g transform={`translate(960 180) scale(${pop(t, 0.3, 0.45)})`}><Txt x={0} y={0} s={130} c="#fff3df" sp={4}>ESCAPE ANOMALY</Txt><Txt x={0} y={100} s={74} c="#ff6a5a" sp={12}>STORIES</Txt></g>
+    <g transform={`translate(960 210) scale(${pop(t, 0.3, 0.45)})`}><Txt x={0} y={0} s={120} c="#fff3df" sp={4}>ESCAPE ANOMALY</Txt><Txt x={0} y={92} s={70} c="#ff6a5a" sp={12}>STORIES</Txt></g>
   </g>
 );
 const questionUnknown: React.FC<SP> = ({ t, d, f }) => (
