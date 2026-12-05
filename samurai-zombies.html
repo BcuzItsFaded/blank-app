@@ -821,7 +821,7 @@
     const bT = L('3b') + 1.5;
     const sh = sam(w, 450, 1240, { dir: -1, arm: -100 }); tl.set(sh.pos, { opacity: 0 }, 0).set(sh.pos, { opacity: 1 }, bT);
     tl.to([scr, silh], { opacity: 0, duration: .05 }, bT);
-    for (let i = 0; i < 22; i++) { const pc = html(w, `<rect width="${rnd(30, 70)}" height="${rnd(30, 70)}" fill="#f1e8d0" stroke="#5a3a1e" stroke-width="5"/>`).firstChild;
+    for (let i = 0; i < 22; i++) { const pc = html(w, `<rect width="${rnd(30, 70)}" height="${rnd(30, 70)}" fill="#f1e8d0" stroke="#5a3a1e" stroke-width="5" opacity="0"/>`).firstChild;
       tl.fromTo(pc, { x: rnd(200, 700), y: rnd(600, 1150), opacity: 0, rotation: 0 }, { x: '+=' + rnd(-300, 300), y: '+=' + rnd(100, 400), rotation: rnd(-360, 360), opacity: 1, duration: .9, ease: 'power2.out', immediateRender: false }, bT); tl.to(pc, { opacity: 0, duration: .3 }, bT + 1.2); }
     bang(w, 'CRASH!', 450, 520, bT, { size: 120, fill: '#ef4444' }); shake(w, bT, 16, .5);
     tl.to(yo.pos, { x: 700, duration: .4 }, bT + .1);
