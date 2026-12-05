@@ -13,7 +13,7 @@ import { LORA_BOLD } from "./loraBold";
 // MOTION: strokes grow, tone arrives drag by drag, light is lifted; drum rings pulse at the festival;
 // dust drifts through every scene; captions are typed on.
 
-const W = 1080, H = 1920, FPS = 30, N = 3600, HOLD = 30, END = N - HOLD;
+const W = 1080, H = 1920, FPS = 30, HOLD = 30;
 const CHAR_M: Medium = { nib: 1, taper: 1, pressure: 0.6, retrace: false, wobble: 1, rough: 1 };
 const CREAM = "#ece5d5";
 const ALL: P[] = [[-60, 380], [1140, 380], [1140, 1720], [-60, 1720]];
@@ -70,8 +70,15 @@ const horse = (x: number, y: number, seed: number, S = 1.7): Mark[] => [
   sk([[x + 60 * S, y - 22 * S], [x + 104 * S, y - 74 * S]], 13 * S, 9 * S, 0.9, seed + 1, {}, 0.2, 260),
   blobM(x + 118 * S, y - 84 * S, 22 * S, 15 * S, seed + 2),
   ...[-58, -22, 32, 66].map((dx, i) => sk([[x + dx * S, y + 24 * S], [x + (dx - 6) * S, y + 96 * S]], 9 * S, 6 * S, 0.9, seed + 3 + i, {}, 0.2, 260)),
-  ...figure(x - 6 * S, y - 36 * S, 0.9 * S, seed + 10),
+  ...rider(x - 6 * S, y - 30 * S, 0.9 * S, seed + 10),
 ];
+// a rider seated astride: torso upright over the horse's back, the near leg bent down its flank, hands forward on the reins
+function rider(hx: number, hy: number, k: number, seed: number): Mark[] { return [
+  sk([[hx, hy], [hx + 3 * k, hy - 34 * k], [hx + 5 * k, hy - 64 * k]], 15 * k, 11 * k, 0.92, seed, {}, 0.2, 260),
+  blobM(hx + 7 * k, hy - 86 * k, 16 * k, 18 * k, seed + 1),
+  sk([[hx, hy], [hx + 26 * k, hy + 22 * k], [hx + 18 * k, hy + 66 * k]], 11 * k, 7 * k, 0.9, seed + 2, { rough: 0.4 }, 0.2, 260),
+  sk([[hx + 5 * k, hy - 56 * k], [hx + 30 * k, hy - 32 * k], [hx + 58 * k, hy - 36 * k]], 7 * k, 5 * k, 0.9, seed + 3, {}, 0.2, 260),
+]; }
 const ringOf = (cx: number, cy: number, rx: number, n: number, k: number, seed: number): Mark[] =>
   flat(Array.from({ length: n }, (_, i) => { const a = (i / n) * TAU; return figure(cx + Math.cos(a) * rx, cy + Math.sin(a) * rx * 0.45, k, seed + i * 6); }));
 
@@ -215,12 +222,9 @@ const RAW: Scene[] = [
 ];
 
 // lengths scaled so the whole film is END frames (about 2 minutes)
-const LENS = (() => {
-  const raw = RAW.map((s) => s.len), sum = raw.reduce((a, b) => a + b, 0);
-  const out = raw.map((l) => Math.round((l * END) / sum));
-  out[out.length - 1] += END - out.reduce((a, b) => a + b, 0);
-  return out;
-})();
+// each scene as long as its narration (measured), never shorter than its drawn length
+const LENS = [399, 303, 198, 291, 174, 225, 174, 302, 193, 138, 464, 139, 259, 326, 430, 299, 248];
+const END = LENS.reduce((a, b) => a + b, 0), N = END + HOLD;
 const STARTS = LENS.map((_, i) => LENS.slice(0, i).reduce((a, b) => a + b, 0));
 const sceneAt = (f: number): number => { let k = 0; for (let j = 0; j < STARTS.length; j++) if (f >= STARTS[j]) k = j; return k; };
 
@@ -280,7 +284,7 @@ const drawWords = (ctx: Ctx, f: number, env: Env) => {
 const drawMotes = (ctx: Ctx, f: number, env: Env) => {
   const k = env.scale, r = rng(4242), onDark = f < END && !!RAW[sceneAt(f)].dark;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = onDark ? CREAM : INK;
-  for (let i = 0; i < 34; i++) { const x0 = r() * W, y0 = 520 + r() * 980, sx = (r() - 0.5) * 0.5, sy = -0.12 - r() * 0.35, ph = r() * 6.3, rad = 2.2 + r() * 2.4;
+  for (let i = 0; i < 60; i++) { const x0 = r() * W, y0 = 520 + r() * 980, sx = (r() - 0.5) * 0.8, sy = -0.45 - r() * 0.6, ph = r() * 6.3, rad = 2.2 + r() * 2.4;
     const x = ((x0 + sx * f + Math.sin(f * 0.03 + ph) * 18) % W + W) % W, y = 520 + ((((y0 - 520) + sy * f) % 980) + 980) % 980;
     ctx.globalAlpha = onDark ? 0.4 : 0.28; ctx.beginPath(); ctx.arc(x * k, y * k, rad * k, 0, Math.PI * 2); ctx.fill(); }
   ctx.restore();

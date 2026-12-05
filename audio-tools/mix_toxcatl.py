@@ -3,12 +3,11 @@ import re, subprocess, numpy as np, soundfile as sf
 from scipy import signal
 from kokoro_onnx import Kokoro
 
-SR, FPS, END, VOICE = 44100, 30, 3570, "bm_george"
-RAW = [330, 270, 240, 330, 210, 270, 210, 300, 210, 150, 330, 150, 240, 240, 300, 240, 300]
-raw_sum = sum(RAW)
-LENS = [round(l * END / raw_sum) for l in RAW]; LENS[-1] += END - sum(LENS)
+SR, FPS, VOICE = 44100, 30, "bm_george"
+LENS = [399, 303, 198, 291, 174, 225, 174, 302, 193, 138, 464, 139, 259, 326, 430, 299, 248]
+END = sum(LENS)
 STARTS = [sum(LENS[:i]) for i in range(len(LENS))]
-TOTAL_S = 3600 / FPS
+TOTAL_S = (END + 30) / FPS
 SEC = lambda f: f / FPS
 total = int(TOTAL_S * SR); tt = np.arange(total) / SR
 rng = np.random.default_rng(11)
@@ -53,7 +52,7 @@ voice = np.zeros(total); spans = []; prev_end = 0.0
 for i, text in enumerate(NARR):
     start = max(SEC(STARTS[i]) + 0.1, prev_end + 0.15)
     avail = SEC(STARTS[i] + LENS[i]) - start
-    sp = 1.0
+    sp = 1.05
     parts = [speak(s, sp) for s in re.findall(r"[^.?!]+[.?!]", text)]
     dur = sum(len(p) for p in parts) / SR + 0.25 * (len(parts) - 1)
     if dur > avail:
