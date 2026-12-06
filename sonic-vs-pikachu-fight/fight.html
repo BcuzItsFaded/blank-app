@@ -300,9 +300,15 @@ const texStone = mkTex((c) => { for (let y = 0; y < 16; y++) for (let x = 0; x <
   inst.to = scene; inst(boxG, lam(texStone), st); inst.to = null;
   const tufts = []; for (let k = 0; k < 260; k++) { const x = 20 + rnd() * 200, z = (rnd() - .5) * 30; if (Math.abs(x - 100) < 17 && Math.abs(z) < 11) continue; tufts.push({ p: [x, .12, z], s: [.08, .24 + rnd() * .2, .08], c: ['#3f7d2a', '#4f8f33', '#5c9b3b'][k % 3] }); }
   inst.to = scene; inst(boxG, new THREE.MeshLambertMaterial({ color: 0xffffff }), tufts); inst.to = null; }
-const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(.55, 0), new THREE.MeshLambertMaterial({ color: 0x2a5ad8, flatShading: true })); scene.add(ball);
-{ const qm = new THREE.MeshLambertMaterial({ color: 0x1d48b0, flatShading: true }); for (let k = 0; k < 7; k++) { const sp = new THREE.Mesh(new THREE.ConeGeometry(.2, .5, 4), qm); const an = k / 7 * 6.283; sp.position.set(Math.cos(an) * .55, Math.sin(an) * .55, 0); sp.rotation.z = an - Math.PI / 2; ball.add(sp); } ball.add(boxM(.3, .2, .12, bas(0xf1c796), 0, .1, .5)); }
-outline(ball, .07);
+const ball = new THREE.Group(); scene.add(ball);          // curled-up Sonic: smooth blue ball with radiating quills
+{ const bodyM = new THREE.MeshLambertMaterial({ color: 0x2458d6 }), quillM = new THREE.MeshLambertMaterial({ color: 0x1d48b0 });
+  ball.add(new THREE.Mesh(new THREE.IcosahedronGeometry(.5, 2), bodyM));
+  const up = new THREE.Vector3(0, 1, 0), dirs = [];
+  for (let k = 0; k < 10; k++) { const an = k / 10 * 6.283; dirs.push(new THREE.Vector3(Math.cos(an), Math.sin(an), 0)); }
+  for (let k = 0; k < 8; k++) { const an = k / 8 * 6.283; dirs.push(new THREE.Vector3(Math.cos(an) * .7, Math.sin(an) * .35, Math.sin(an) * .6).normalize()); }
+  dirs.forEach((d) => { const q = new THREE.Mesh(new THREE.ConeGeometry(.13, .42, 6), quillM); q.position.copy(d).multiplyScalar(.62); q.quaternion.setFromUnitVectors(up, d); ball.add(q); });
+}
+outline(ball, .06);
 const gball = new THREE.Mesh(new THREE.IcosahedronGeometry(.6, 0), new THREE.MeshLambertMaterial({ color: 0xffd23a, emissive: 0x8a6000, flatShading: true })); scene.add(gball);
 const targets = [0, 1, 2].map(() => { const m = new THREE.Mesh(boxG, new THREE.MeshLambertMaterial({ color: 0xc83a3a })); m.scale.set(.8, .8, .8); scene.add(m); return m; });
 
