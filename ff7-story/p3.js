@@ -9,7 +9,7 @@ const spirit = new THREE.Group(); scene.add(spirit); spirit.visible = false; ico
 // ------------------------------------------------------------ post pass
 const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const postMat = new THREE.ShaderMaterial({
-  uniforms: { tDiffuse: { value: rt.texture }, uRes: { value: new THREE.Vector2(RW, RH) }, uBlack: { value: 0 }, uWhite: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uLevels: { value: 12.0 } },
+  uniforms: { tDiffuse: { value: rt.texture }, uRes: { value: new THREE.Vector2(RW, RH) }, uBlack: { value: 0 }, uWhite: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uLevels: { value: MCM ? 40.0 : 8.0 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
   fragmentShader: `
     uniform sampler2D tDiffuse; uniform vec2 uRes; uniform float uBlack, uWhite, uLevels; uniform vec3 uTint; varying vec2 vUv;

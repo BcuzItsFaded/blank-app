@@ -16,5 +16,5 @@ DUR = round(V[-1]['t'] + V[-1]['dur'] + 2.0, 2)
 
 if __name__ == '__main__':
     (HERE / 'ff7.html').write_text(''.join((HERE / f).read_text() for f in ('head.html', 'p1.js', 'p2.js', 'p3.js', 'tail.html')))
-    spec = {'v': [{'t': v['t'], 'dur': v['dur'], 'text': v['text']} for v in V], 'dur': DUR}
+    spec = {'mc': False, 'v': [{'t': v['t'], 'dur': v['dur'], 'text': v['text']} for v in V], 'dur': DUR}
     anim.build(HERE / 'ff7.html', spec, duration=lambda s: DUR, three=True)

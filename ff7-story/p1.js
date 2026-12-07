@@ -2,7 +2,8 @@ import * as THREE from "three";
 // PS1 look, vertical: the scene renders at 360x640 with vertex snapping, tiny unfiltered textures, 15 fps animation steps,
 // then an ordered-dither posterise pass scales it up nearest-neighbour. Everything is built from boxes, cones and cylinders.
 const SPEC = __SPEC__, V = SPEC.v, DUR = SPEC.dur;
-const W = 1080, H = 1920, RW = 360, RH = 640, PI = Math.PI;
+const MCM = !!SPEC.mc;
+const W = 1080, H = 1920, RW = MCM ? 540 : 270, RH = MCM ? 960 : 480, PI = Math.PI;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -39,7 +40,7 @@ const T = {
 const RC = new Map(); function rep(t, rx, ry) { const k = t.uuid + rx + '_' + ry; if (RC.has(k)) return RC.get(k); const c = t.clone(); c.needsUpdate = true; c.repeat.set(rx, ry); RC.set(k, c); return c; }
 
 // ------------------------------------------------------------ materials with PS1 vertex snapping
-const SNAP = { value: new THREE.Vector2(RW / 2, RH / 2) };
+const SNAP = { value: MCM ? new THREE.Vector2(1e5, 1e5) : new THREE.Vector2(RW / 2.6, RH / 2.6) };
 function snap(m) {
   m.onBeforeCompile = (sh) => { sh.uniforms.uHalf = SNAP; sh.vertexShader = 'uniform vec2 uHalf;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
     vec2 ndc = gl_Position.xy / gl_Position.w; gl_Position.xy = floor(ndc * uHalf + 0.5) / uHalf * gl_Position.w;`); };
@@ -50,7 +51,8 @@ function mt(c, map, o = {}) { const k = c + '|' + (map ? map.uuid : '') + '|' + 
 const BC = new Map();
 function bs(c, o = {}) { const k = c + '|' + JSON.stringify(o) + (o.map ? o.map.uuid : ''); if (BC.has(k)) return BC.get(k); const m = snap(new THREE.MeshBasicMaterial({ color: c, fog: false, ...o })); BC.set(k, m); return m; }
 const gl = (c, op) => bs(c, { transparent: true, opacity: op, depthWrite: false });
-function add(parent, geo, m, x = 0, y = 0, z = 0) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; }
+function add(parent, geo, m, x = 0, y = 0, z = 0) {
+  if (MCM && !/^(Box|Plane|Circle)Geometry$/.test(geo.type) && !geo.isBufferGeometry === false && geo.type !== 'BufferGeometry') { geo.computeBoundingBox(); const b = geo.boundingBox, sz = new THREE.Vector3(), c = new THREE.Vector3(); b.getSize(sz); b.getCenter(c); geo = new THREE.BoxGeometry(Math.max(sz.x, .02), Math.max(sz.y, .02), Math.max(sz.z, .02)); geo.translate(c.x, c.y, c.z); } const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; }
 const box = (p, w, h, d, m, x, y, z) => add(p, new THREE.BoxGeometry(w, h, d), m, x, y, z);
 const cyl = (p, r0, r1, h, m, x, y, z, seg = 7) => add(p, new THREE.CylinderGeometry(r1, r0, h, seg), m, x, y, z);
 const cone = (p, r, h, m, x, y, z, seg = 5) => add(p, new THREE.ConeGeometry(r, h, seg), m, x, y, z);
@@ -107,7 +109,7 @@ function spikes(head, col, n, len, back = .5) {
   }
 }
 function shortHair(head, col, tuft = 5) { const m = mt(col); add(head, new THREE.SphereGeometry(.212, 7, 5, 0, PI * 2, 0, 1.7), m, 0, .21, -.01); for (let k = 0; k < tuft; k++) { const a = k / tuft * PI * 2; box(head, .1, .06, .12, m, Math.sin(a) * .13, .38, Math.cos(a) * .12).rotation.y = a; } box(head, .3, .07, .07, m, 0, .35, .16); }
-function hood(head, col) { const m = mt(col); add(head, new THREE.SphereGeometry(.25, 7, 5, 0, PI * 2, 0, 1.9), m, 0, .2, -.03); box(head, .5, .5, .1, m, 0, .05, -.2); }
+function hood(head, col) { const m = mt(col); box(head, .48, .1, .46, m, 0, .45, -.01); box(head, .48, .5, .1, m, 0, .2, -.2); for (const x of [-.22, .22]) box(head, .06, .46, .4, m, x, .22, -.01); box(head, .48, .06, .06, m, 0, .38, .2); }
 function longHair(head, col, len, w = .42, fringe = true) {
   const m = mt(col); add(head, new THREE.SphereGeometry(.21, 7, 5, 0, PI * 2, 0, 1.9), m, 0, .2, -.01);
   box(head, w, len, .15, m, 0, .3 - len / 2, -.16);
@@ -120,7 +122,7 @@ function buster() { const g = new THREE.Group(), st = mt(0xc4ccd8), dk = mt(0x4a
 function masamune() { const g = new THREE.Group(), dk = mt(0x15151c); box(g, .1, 1.1, .03, mt(0x3a2a4a), 0, .8, 0); cone(g, .07, .2, mt(0x3a2a4a), 0, 1.45, 0, 4); box(g, .07, .3, .07, dk, 0, .06, 0); box(g, .3, .06, .1, mt(0x7a1a2a), 0, .24, 0); return g; }
 const eyeBlue = 0x5ae8ff, eyeGreen = 0x7aff5a;
 const A = {};
-A.cloud = person({ skin: 0xf3d2b4, top: 0x3e5a3a, bottom: 0x5a4a38, boots: 0x3a2a1c, sleeve: 0x3e5a3a, glove: 0x6a4a2a, eye: 0x2a1a10, hair: (h) => shortHair(h, 0xd8b060, 6),
+A.cloud = person({ skin: 0xf3d2b4, top: 0x3e5a3a, bottom: 0x5a4a38, boots: 0x3a2a1c, sleeve: 0x3e5a3a, glove: 0x6a4a2a, eye: 0x2a1a10, hair: (h) => { const m = mt(0x8a2a1a); add(h, new THREE.SphereGeometry(.212, 7, 5, 0, PI * 2, 0, 1.75), m, 0, .21, -.01); for (let k = 0; k < 6; k++) { const c = new THREE.ConeGeometry(.07, .3 + (k % 2) * .08, 4); c.translate(0, .15, 0); const sp = add(h, c, m, (k - 2.5) * .06, .34, -.06); sp.rotation.set(-.55 - (k % 2) * .25, 0, (k - 2.5) * -.22); } box(h, .44, .06, .4, mt(0x2a3a5a), 0, .3, 0); },
   extra: (P) => { box(P.torso, .46, .08, .3, mt(0x6a4a2a), 0, .05, 0); box(P.torso, .1, .62, .32, mt(0x6a4a2a), .1, .32, 0).rotation.z = .6; const sb = buster(); sb.position.set(-.3, .12, -.08); sb.rotation.z = PI - .25; box(P.torso, .22, .16, .26, mt(0x6a4a2a), .2, .08, .02); box(P.torso, .08, .08, .03, mt(0xd8b860), 0, .06, .16); for (const s of [-1, 1]) box(P.torso, .2, .08, .24, mt(0x8a8f98), s * .3, .58, 0).rotation.z = s * -.35; P.torso.add(sb); P.swordBack = sb; const sh = buster(); sh.position.set(0, 0, 0); sh.rotation.x = -1.2; P.handR.add(sh); P.swordHand = sh; sh.visible = false; } });
 A.tifa = person({ skin: 0xf6d8c0, top: 0x5a7aa0, bottom: 0x3a3a48, boots: 0x4a3a2a, sleeve: 0x5a7aa0, eye: 0x3a2a1a, hair: (h) => longHair(h, 0x2a1a14, .32, .4, true) } );
 A.barret = person({ skin: 0x7a4a2e, top: 0x2f3a2a, bottom: 0x6a604a, boots: 0x1c1814, sleeve: null, fore: 0x7a4a2e, w: 1.4, s: 1.12, eye: 0x15110c,
