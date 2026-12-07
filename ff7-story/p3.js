@@ -1,8 +1,8 @@
 
 // ------------------------------------------------------------ sky props for Midgar (Meteor, Holy, Lifestream rising)
 const SKY = new THREE.Group(); scene.add(SKY); SKY.visible = false;
-const skyMet = new THREE.Group(); SKY.add(skyMet); ico(skyMet, 22, mt(0xffffff, T.meteor, { emissive: 0x601a08 }), 0, 0, 0, 1); ico(skyMet, 30, gl(0xff5a20, .35), 0, 0, 0, 1); ico(skyMet, 44, gl(0xff3a10, .16), 0, 0, 0, 1);
-const skyHoly = new THREE.Group(); SKY.add(skyHoly); ico(skyHoly, 16, bs(0xffffff), 0, 0, 0, 1); ico(skyHoly, 26, gl(0xd8f0ff, .3), 0, 0, 0, 1);
+const skyMet = new THREE.Group(); SKY.add(skyMet); ico(skyMet, 22, mt(0xffffff, T.meteor, { emissive: 0x601a08 }), 0, 0, 0, 1); ico(skyMet, 28, gl(0xff5a20, .25), 0, 0, 0, 1);
+const skyHoly = new THREE.Group(); SKY.add(skyHoly); ico(skyHoly, 16, bs(0xffffff), 0, 0, 0, 1); ico(skyHoly, 24, gl(0xd8f0ff, .15), 0, 0, 0, 1);
 const skyLife = []; for (let k = 0; k < 10; k++) { const a = k / 10 * PI * 2, m = cyl(SKY, 2.4, 1.2, 140, gl(0x7affb8, .35), Math.cos(a) * 70, 70, Math.sin(a) * 70, 6); m.rotation.z = -Math.cos(a) * .35; m.rotation.x = Math.sin(a) * .35; skyLife.push(m); }
 const spirit = new THREE.Group(); scene.add(spirit); spirit.visible = false; ico(spirit, 1.6, gl(0xc8ffe0, .1), 0, 1.2, 0, 1);
 
@@ -16,7 +16,7 @@ const postMat = new THREE.ShaderMaterial({
     float Bayer2(vec2 a){ a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); }
     float Bayer4(vec2 a){ return Bayer2(0.5 * a) * 0.25 + Bayer2(a); }
     void main(){
-      vec3 c = texture2D(tDiffuse, vUv).rgb;
+      vec3 c = texture2D(tDiffuse, vUv).rgb; vec3 bl = vec3(0.0); for (int i = 0; i < 8; i++) { float a = float(i) * 0.785; vec2 o = vec2(cos(a), sin(a)) * 3.0 / uRes; bl += max(texture2D(tDiffuse, vUv + o).rgb - 0.55, 0.0) + max(texture2D(tDiffuse, vUv + o * 2.5).rgb - 0.55, 0.0); } c += bl * 0.09;
       c = pow(max(c, vec3(0.0)), vec3(0.4545)) * uTint;
       float d = Bayer4(vUv * uRes) - 0.5;
       c = floor(c * uLevels + d + 0.5) / uLevels;
@@ -39,8 +39,8 @@ const WK = (P, x0, z0, x1, z1, u, o = {}) => placeP(P, { x: lerp(x0, x1, u), z: 
 const hair = (ta, P, k = 1) => { P.head.rotation.z = Math.sin(ta * 1.3) * .03 * k; };
 
 // 0 identity / god
-S(0, 0, .52, 'void', [[0, 1.6, 3.4], [0, 1.52, 0], [.3, 1.58, 1.4], [0, 1.6, 0]], { fov: 50, fn: (u, ta) => { placeP(A.cloud, { x: 0, z: 0, yaw: Math.sin(ta * .4) * .1, hd: -.05, aL: 0, aR: 0 }); } });
-S(0, .52, 1, 'nibel', [[-2.5, .35, 9], [0, 3.2, -6], [0, .7, 3.5], [0, 3.6, -6]], { fov: 60, lbl: 'SEPHIROTH', fn: (u, ta) => { placeP(A.seph, { x: 0, z: -6, yaw: 0, aR: -.3, eR: -.4, zR: .3, hd: .05 }); } });
+S(0, 0, .52, 'void', [[0, 1.6, 3.4], [0, 1.52, 0], [.3, 1.58, 1.4], [0, 1.6, 0]], { fov: 50, fn: (u, ta) => { placeP(A.cloud, { x: 0, z: 0, yaw: Math.sin(ta * .4) * .1, hd: -.05, aL: 0, aR: 0, sw: 'none' }); } });
+S(0, .52, 1, 'nibel', [[-1.5, .5, 2.5], [0, 2.6, -6], [0, 1.4, -2.6], [0, 2.5, -6]], { fov: 60, lbl: 'SEPHIROTH', fn: (u, ta) => { placeP(A.seph, { x: 0, z: -6, yaw: 0, aR: -.3, eR: -.4, zR: .3, hd: .05 }); } });
 // 1 title
 S(1, 0, 1, 'midgar', [[0, 70, 190], [0, 38, 0], [0, 54, 130], [0, 50, 0]], { fov: 55, title: true });
 // 2 Midgar, Shinra, mako
@@ -69,15 +69,15 @@ S(9, 0, 1, 'nibel', [[-1, 1.8, 9], [0, 2, 0], [2, 2.2, 7], [0, 2.2, 0]], { lbl: 
 // 10 Meteor summoned
 S(10, 0, 1, 'space', [[0, 8, 70], [0, -10, -120], [10, 14, 54], [0, -10, -120]], { fov: 60, lbl: 'METEOR', lbl2: 'the black materia', fn: (u, ta, o) => { o.mx = lerp(-120, 20, u); o.my = lerp(90, 28, u); o.mz = lerp(-420, -110, u); o.ms = lerp(.7, 1.2, u); } });
 // 11 Lifestream / godhood
-S(11, 0, 1, 'life', [[0, .5, 4], [0, .3, -6], [4.5, 2, 1.5], [0, .5, -6]], { lbl: 'THE LIFESTREAM', lbl2: 'the planet’s life force', fn: (u, ta) => { placeP(A.seph, { x: 0, y: -1.2 + Math.sin(ta) * .1, z: -6, yaw: 0, aL: -.2, zL: -1.3, aR: -.2, zR: 1.3, eL: 0, eR: 0, hd: -.25, noShadow: true, sw: 'none' }); } });
+S(11, 0, 1, 'life', [[0, .6, -2.5], [0, .3, -6], [1.8, 1.2, -3], [0, .5, -6]], { lbl: 'THE LIFESTREAM', lbl2: 'the planet’s life force', fn: (u, ta) => { placeP(A.seph, { x: 0, y: -1.2 + Math.sin(ta) * .1, z: -6, yaw: 0, aL: -.2, zL: -1.3, aR: -.2, zR: 1.3, eL: 0, eR: 0, hd: -.25, noShadow: true, sw: 'none' }); } });
 // 12 Holy
-S(12, 0, 1, 'forgot', [[0, 3, 9], [0, 3, 0], [0, 2.6, 5.5], [0, 5, 0]], { lbl: 'HOLY', lbl2: 'the ultimate white magic', fn: (u, ta, o) => { o.holy = sm(.1, 1, u) * .9; placeP(A.aerith, { x: 0, y: 1.6, z: 1.6, yaw: 0, cr: 1, aL: -1, aR: -1, eL: -1.3, eR: -1.3, zL: .45, zR: -.45, hd: .15 }); } });
+S(12, 0, 1, 'forgot', [[0, 3, 9], [0, 3, 0], [0, 2.6, 5.5], [0, 5, 0]], { lbl: 'HOLY', lbl2: 'the ultimate white magic', fn: (u, ta, o) => { o.holy = sm(.1, 1, u) * .7; placeP(A.aerith, { x: 0, y: 1.6, z: 1.6, yaw: 0, cr: 1, aL: -1, aR: -1, eL: -1.3, eR: -1.3, zL: .45, zR: -.45, hd: .15 }); } });
 // 13 Sephiroth descends
-S(13, 0, 1, 'forgot', [[3.4, 2.2, 7], [0, 3.2, 1.6], [1.6, 2.4, 5], [0, 2.6, 1.6]], { fadeOut: [.82, 1], fn: (u, ta, o) => { const hit = .52; o.holy = .9 * (1 - sm(hit, hit + .2, u)); const fall = sm(hit + .08, hit + .38, u);
+S(13, 0, 1, 'forgot', [[3.4, 2.2, 7], [0, 3.2, 1.6], [1.6, 2.4, 5], [0, 2.6, 1.6]], { fadeOut: [.82, 1], fn: (u, ta, o) => { const hit = .52; o.holy = .55 * (1 - sm(hit, hit + .2, u)); const fall = sm(hit + .08, hit + .38, u);
   placeP(A.aerith, { x: 0, y: 1.6, z: 1.6, yaw: 0, cr: 1, aL: -1 + fall * .9, aR: -1 + fall * .9, eL: -1.3 * (1 - fall), eR: -1.3 * (1 - fall), zL: .45, zR: -.45, hd: .15 + fall * .4, lean: fall * .5, roll: fall * .2 });
   const y = lerp(18, 2.1, sm(0, hit, u)); placeP(A.seph, { x: 0, y, z: .6, yaw: 0, aR: -2.6 + sm(hit - .1, hit, u) * 1.6, eR: -.2, zR: .1, legs: 0, noShadow: true, hd: .3 }); } });
 // 14 questioning memories
-S(14, 0, 1, 'void', [[-1.4, 1.6, 3], [0, 1.55, 0], [1.4, 1.55, 2.6], [0, 1.55, 0]], { fov: 52, fadeIn: .18, lbl: 'WHO IS CLOUD?', fn: (u, ta) => { placeP(A.cloud, { x: 0, z: 0, yaw: 0, hd: .1, aL: -.4, eL: -2.1, zL: -.2 }); } });
+S(14, 0, 1, 'void', [[-1.4, 1.6, 3], [0, 1.55, 0], [1.4, 1.55, 2.6], [0, 1.55, 0]], { fov: 52, fadeIn: .18, lbl: 'WHO IS CLOUD?', fn: (u, ta) => { placeP(A.cloud, { x: 0, z: 0, yaw: 0, hd: .1, aL: -.4, eL: -2.1, zL: -.2, sw: 'none' }); } });
 // 15 the truth: infantryman + Zack
 S(15, 0, 1, 'cliff', [[0, 1.6, 9], [0, 1.5, 0], [-1.2, 1.6, 7], [0, 1.5, 0]], { lbl: 'ZACK FAIR', lbl2: 'SOLDIER 1st class', lbl3: 'cloud: shinra infantry', fn: (u, ta) => { WK(A.zack, -1, -9, -1, 2, u, { ph: ta * 9, sw: 'back' }); WK(A.inf, 1.2, -11, 1.2, 0, u, { ph: ta * 9 + 2, aR: -.5, eR: -.5 }); } });
 // 16 Cloud beats Sephiroth in the reactor
@@ -94,20 +94,20 @@ S(18, 0, 1, 'void', [[0, 1.7, 8], [0, 1.4, 0], [0, 1.55, 4.2], [0, 1.45, 0]], { 
 // 19 Tifa in the Lifestream
 S(19, 0, 1, 'life', [[0, 1.2, 1.5], [0, .2, -4], [-3.4, 1.6, -.6], [0, .2, -4]], { lbl: 'WITH TIFA’S HELP', lbl2: 'his true memories return', fn: (u, ta) => { placeP(A.cloud, { x: -.4, y: -.2 + Math.sin(ta) * .1, z: -4, yaw: .4, roll: .3 * (1 - u), lean: .2, aR: -.6, eR: -.4, noShadow: true }); placeP(A.tifa, { x: .8, y: -.1 + Math.sin(ta + 1) * .1, z: -4.2, yaw: -.8, aL: -1.2, eL: -.2, aR: -.2, noShadow: true }); } });
 // 20 Northern Crater
-S(20, 0, 1, 'crater', [[1, 2.6, 10], [0, 3, -6], [3, 2, 7.5], [0, 3.4, -6]], { lbl: 'THE NORTHERN CRATER', shake: .3, fn: (u, ta) => { placeP(A.seph, { x: 0, y: 2.4 + Math.sin(ta * 1.4) * .3, z: -7, yaw: 0, aR: -1.6 + Math.sin(ta * 2) * .4, zR: .3, noShadow: true });
+S(20, 0, 1, 'crater', [[0, 2.2, 6.5], [0, 2.8, -5], [2, 2, 5], [0, 3.2, -6]], { lbl: 'THE NORTHERN CRATER', shake: .3, fn: (u, ta) => { placeP(A.seph, { x: 0, y: 2.4 + Math.sin(ta * 1.4) * .3, z: -7, yaw: 0, aR: -1.6 + Math.sin(ta * 2) * .4, zR: .3, noShadow: true });
   const j = Math.sin(clamp(u * 1.6 - .2) * PI); placeP(A.cloud, { x: 0, y: .7 + j * 3, z: lerp(2, -4, sm(.1, .7, u)), yaw: PI, sw: 'hand', aR: -2.4 + sm(.45, .6, u) * 2.6, eR: -.2, lean: .3, cr: j > .1 ? .5 : 0 });
   placeP(A.tifa, { x: -2.6, y: .7, z: 2, yaw: PI + .3, aL: -1.5, eL: -.3, aR: -.6, eR: -1.4 }); placeP(A.barret, { x: 2.8, y: .7, z: 2.4, yaw: PI - .3, aR: -1.5, eR: 0 }); }, flash: (u) => (u > .58 && u < .63 ? .55 : 0) });
 // 21 Meteor over Midgar
 S(21, 0, 1, 'midgar', [[0, 8, 140], [0, 60, 0], [0, 14, 120], [0, 70, 0]], { sky: { met: 1 }, fire: true, tint: [1.15, .9, .82], shake: .4, fn: (u, ta) => { skyMet.position.set(30, lerp(190, 130, u), lerp(-160, -70, u)); skyMet.scale.setScalar(lerp(1.4, 2.2, u)); skyMet.rotation.y = ta * .3; } });
 // 22 Lifestream rises, Aerith
-S(22, 0, .5, 'midgar', [[0, 10, 160], [0, 70, 0], [-20, 30, 140], [0, 90, 0]], { sky: { met: 1, holy: 1, life: 1 }, lbl: 'THE LIFESTREAM RISES', fn: (u, ta) => { skyMet.position.set(30, 120, -60); skyMet.scale.setScalar(2.2 - u * .8); skyHoly.position.set(10, 100, -40); skyHoly.scale.setScalar(1 + u * .8); skyLife.forEach((m, i) => { m.scale.set(1, .2 + sm(0, 1, u) * .8, 1); m.position.y = 14 * (.2 + sm(0, 1, u) * .8) * 5; m.material.opacity = .25 + .15 * Math.sin(ta * 4 + i); }); }, flash: (u) => sm(.85, 1, u) * .7 });
-S(22, .5, 1, 'life', [[0, 1.6, 4.5], [0, 1.5, -3], [0, 1.6, 2.6], [0, 1.7, -3]], { fov: 54, lbl: 'AERITH', lbl2: 'still protecting the planet', fn: (u, ta) => { placeP(A.aerith, { x: 0, y: Math.sin(ta) * .15, z: -3, yaw: 0, aL: -.3, zL: -.7, aR: -.3, zR: .7, eL: -.2, eR: -.2, noShadow: true, hd: -.05 }); spirit.visible = true; spirit.position.set(0, Math.sin(ta) * .15, -3); } , flash: (u) => (1 - sm(0, .2, u)) * .7 });
+S(22, 0, .5, 'midgar', [[0, 10, 160], [0, 70, 0], [-20, 30, 140], [0, 90, 0]], { sky: { met: 1, holy: 1, life: 1 }, lbl: 'THE LIFESTREAM RISES', fn: (u, ta) => { skyMet.position.set(30, 120, -60); skyMet.scale.setScalar(2.2 - u * .8); skyHoly.position.set(10, 100, -40); skyHoly.scale.setScalar(1 + u * .8); skyLife.forEach((m, i) => { m.scale.set(1, .2 + sm(0, 1, u) * .8, 1); m.position.y = 14 * (.2 + sm(0, 1, u) * .8) * 5; m.material.opacity = .25 + .15 * Math.sin(ta * 4 + i); }); }, flash: (u) => sm(.9, 1, u) * .35 });
+S(22, .5, 1, 'life', [[0, 1.6, 4.5], [0, 1.5, -3], [0, 1.6, 2.6], [0, 1.7, -3]], { fov: 54, lbl: 'AERITH', lbl2: 'still protecting the planet', fn: (u, ta) => { placeP(A.aerith, { x: 0, y: Math.sin(ta) * .15, z: -3, yaw: 0, aL: -.3, zL: -.7, aR: -.3, zR: .7, eL: -.2, eR: -.2, noShadow: true, hd: -.05 }); spirit.visible = true; spirit.position.set(0, Math.sin(ta) * .15, -3); } , flash: (u) => (1 - sm(0, .15, u)) * .35 });
 // 23 five hundred years later
 S(23, 0, 1, 'ruins', [[-5, 5.2, 7], [0, 4.2, -1], [0, 5.4, 8], [0, 8, -60]], { fadeIn: .1, lbl: '500 YEARS LATER', fn: (u, ta) => { placeQ(A.red, { x: 0, y: 3.4, z: 0, yaw: PI, hd: -.1, ta }); placeQ(A.cubs[0], { x: -1.6, y: 3.4, z: .6, yaw: PI - .2, ta: ta + 1, walk: u > .5, ph: ta * 8 }); placeQ(A.cubs[1], { x: 1.5, y: 3.4, z: 1.2, yaw: PI + .3, ta: ta + 2 }); } });
 // 24 not simply saving the world
 S(24, 0, 1, 'cliff', [[0, 1.1, 11], [0, 1.5, 0], [0, 1.5, 7.5], [0, 1.6, 0]], { fn: (u, ta) => { placeP(A.barret, { x: -3.8, z: .4, yaw: .2, aR: -.2, eR: -.3 }); placeP(A.tifa, { x: -1.7, z: 0, yaw: .1 }); placeP(A.cloud, { x: 0, z: -.3, yaw: 0, sw: 'back' }); placeP(A.aerith, { x: 1.7, z: 0, yaw: -.1, aL: -.2, aR: -.2, eL: -1, eR: -1 }); placeQ(A.red, { x: 3.8, z: .4, yaw: -.3, ta }); } });
 // 25 themes
-S(25, 0, .2, 'void', [[0, 1.6, 3], [0, 1.55, 0], [0, 1.6, 2], [0, 1.6, 0]], { fov: 50, big: 'IDENTITY', fn: (u, ta) => placeP(A.cloud, { x: 0, z: 0, yaw: 0 }) });
+S(25, 0, .2, 'void', [[0, 1.6, 3], [0, 1.55, 0], [0, 1.6, 2], [0, 1.6, 0]], { fov: 50, big: 'IDENTITY', fn: (u, ta) => placeP(A.cloud, { x: 0, z: 0, yaw: 0, sw: 'none' }) });
 S(25, .2, .38, 'church', [[0, 1, 5], [0, .6, 0], [0, 1.6, 3], [0, .6, -1]], { big: 'GRIEF', fn: () => {} });
 S(25, .38, .56, 'midgar', [[40, 40, 60], [0, 50, 0], [20, 60, 70], [0, 70, 0]], { big: 'CORPORATE GREED' });
 S(25, .56, .74, 'nibel', [[-1, 1.6, 10], [0, 3, 0], [2, 2.2, 7.5], [0, 3.5, 0]], { big: 'ENVIRONMENTAL DESTRUCTION', tint: [1.1, .95, .85] });

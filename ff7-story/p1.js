@@ -81,13 +81,13 @@ const shadowMat = new THREE.MeshBasicMaterial({ color: 0, transparent: true, opa
 const gEye = new THREE.BoxGeometry(.07, .05, .02);
 function person(o) {
   const root = new THREE.Group(); root.rotation.order = 'YXZ';
-  const SK = o.skin ?? 0xf0c4a0, sk = mt(SK), tp = mt(o.top), bt = mt(o.bottom), bo = mt(o.boots ?? 0x2a1d14), sl = o.sleeve === null ? sk : mt(o.sleeve ?? o.top), gv = mt(o.glove ?? SK);
+  const SK = o.skin ?? 0xf0c4a0, sk = mt(SK, null, { emissive: 0x3a2418 }), tp = mt(o.top), bt = mt(o.bottom), bo = mt(o.boots ?? 0x2a1d14), sl = o.sleeve === null ? sk : mt(o.sleeve ?? o.top), gv = mt(o.glove ?? SK);
   const w = o.w || 1;
   const legL = new THREE.Group(), legR = new THREE.Group(); legL.position.set(-.13, .8, 0); legR.position.set(.13, .8, 0); root.add(legL, legR);
   for (const l of [legL, legR]) { add(l, gLeg, bt); add(l, gFoot, bo, 0, -.76, .05); }
   const torso = new THREE.Group(); torso.position.set(0, .8, 0); root.add(torso); add(torso, gTorso, tp).scale.x = w;
   const head = new THREE.Group(); head.position.set(0, 1.46, 0); root.add(head); add(head, gHead, sk);
-  const eyeM = bs(o.eye ?? 0x15110c); for (const ex of [-.075, .075]) add(head, gEye, eyeM, ex, .22, .175);
+  const eyeM = bs(o.eye ?? 0x15110c); for (const ex of [-.075, .075]) { add(head, gEye, eyeM, ex, .22, .175); box(head, .09, .022, .02, mt(o.brow ?? 0x2a1a10), ex, .285, .172); } box(head, .045, .07, .05, sk, 0, .16, .19); box(head, .08, .018, .02, mt(0x8a3a32), 0, .085, .17);
   const armL = new THREE.Group(), armR = new THREE.Group(); armL.position.set(-.32 * w, 1.36, 0); armR.position.set(.32 * w, 1.36, 0); root.add(armL, armR);
   const elL = new THREE.Group(), elR = new THREE.Group(); elL.position.y = -.34; elR.position.y = -.34; armL.add(elL); armR.add(elR);
   for (const [a, e] of [[armL, elL], [armR, elR]]) { add(a, gUpper, sl); add(e, gFore, o.fore ? mt(o.fore) : sl); add(e, gHand, gv, 0, -.33, 0); }
@@ -121,7 +121,7 @@ function masamune() { const g = new THREE.Group(), dk = mt(0x15151c); box(g, .1,
 const eyeBlue = 0x5ae8ff, eyeGreen = 0x7aff5a;
 const A = {};
 A.cloud = person({ skin: 0xf3d2b4, top: 0x3e5a3a, bottom: 0x5a4a38, boots: 0x3a2a1c, sleeve: 0x3e5a3a, glove: 0x6a4a2a, eye: 0x2a1a10, hair: (h) => shortHair(h, 0xd8b060, 6),
-  extra: (P) => { box(P.torso, .46, .08, .3, mt(0x6a4a2a), 0, .05, 0); box(P.torso, .1, .62, .32, mt(0x6a4a2a), .1, .32, 0).rotation.z = .6; const sb = buster(); sb.position.set(0, .45, -.22); sb.rotation.z = .5; P.torso.add(sb); P.swordBack = sb; const sh = buster(); sh.position.set(0, 0, 0); sh.rotation.x = -1.2; P.handR.add(sh); P.swordHand = sh; sh.visible = false; } });
+  extra: (P) => { box(P.torso, .46, .08, .3, mt(0x6a4a2a), 0, .05, 0); box(P.torso, .1, .62, .32, mt(0x6a4a2a), .1, .32, 0).rotation.z = .6; const sb = buster(); sb.position.set(-.3, .12, -.08); sb.rotation.z = PI - .25; box(P.torso, .22, .16, .26, mt(0x6a4a2a), .2, .08, .02); box(P.torso, .08, .08, .03, mt(0xd8b860), 0, .06, .16); for (const s of [-1, 1]) box(P.torso, .2, .08, .24, mt(0x8a8f98), s * .3, .58, 0).rotation.z = s * -.35; P.torso.add(sb); P.swordBack = sb; const sh = buster(); sh.position.set(0, 0, 0); sh.rotation.x = -1.2; P.handR.add(sh); P.swordHand = sh; sh.visible = false; } });
 A.tifa = person({ skin: 0xf6d8c0, top: 0x5a7aa0, bottom: 0x3a3a48, boots: 0x4a3a2a, sleeve: 0x5a7aa0, eye: 0x3a2a1a, hair: (h) => longHair(h, 0x2a1a14, .32, .4, true) } );
 A.barret = person({ skin: 0x7a4a2e, top: 0x2f3a2a, bottom: 0x6a604a, boots: 0x1c1814, sleeve: null, fore: 0x7a4a2e, w: 1.4, s: 1.12, eye: 0x15110c,
   hair: (h) => { add(h, new THREE.SphereGeometry(.215, 7, 5, 0, PI * 2, 0, 1.4), mt(0x2a4a7a), 0, .22, 0); box(h, .3, .04, .18, mt(0x2a4a7a), 0, .33, .2); },
@@ -131,7 +131,7 @@ A.aerith = person({ skin: 0xf6dcc4, top: 0x8ab07a, bottom: 0x8ab07a, boots: 0x5a
 A.seph = person({ skin: 0xd8ccc4, top: 0x2a1a36, bottom: 0x2a1a36, boots: 0x0c0c10, sleeve: 0x2a1a36, eye: eyeGreen, s: 1.08, hair: (h) => hood(h, 0x2a1a36),
   extra: (P) => { cone(P.root, .5, 1.5, mt(0x2a1a36), 0, .95, 0, 8).position.y = .95; box(P.torso, .5, .08, .34, mt(0x7a1a2a), 0, .1, 0); const m = masamune(); m.position.set(0, 0, 0); m.rotation.x = -1.3; P.handR.add(m); P.sword = m; } });
 A.zack = person({ skin: 0xf0cdb0, top: 0x303a52, bottom: 0x303a52, boots: 0x1a1a20, sleeve: null, glove: 0x303a52, fore: 0x6a6a76, eye: 0x2a1a10, hair: (h) => shortHair(h, 0x1a1a20, 7),
-  extra: (P) => { box(P.torso, .56, .1, .34, mt(0x6a6a76), 0, .52, 0); const sb = buster(); sb.scale.setScalar(1.05); sb.position.set(0, .45, -.22); sb.rotation.z = -.5; P.torso.add(sb); P.swordBack = sb; const sh = buster(); sh.rotation.x = -1.2; P.handR.add(sh); P.swordHand = sh; sh.visible = false; } });
+  extra: (P) => { box(P.torso, .56, .1, .34, mt(0x6a6a76), 0, .52, 0); const sb = buster(); sb.position.set(.3, .12, -.08); sb.rotation.z = PI + .25; box(P.torso, .08, .08, .03, mt(0xb0b4bc), 0, .06, .16); P.torso.add(sb); P.swordBack = sb; const sh = buster(); sh.rotation.x = -1.2; P.handR.add(sh); P.swordHand = sh; sh.visible = false; } });
 const troopers = []; for (let i = 0; i < 6; i++) { const P = person({ skin: 0xe8c8a8, top: 0x26365a, bottom: 0x26365a, boots: 0x101418, hair: (h) => helmet(h), extra: (P) => { const r = new THREE.Group(); box(r, .1, .1, .8, mt(0x1c1c22), 0, 0, .3); box(r, .08, .24, .1, mt(0x1c1c22), 0, -.14, .05); P.handR.add(r); r.rotation.x = -1.4; P.rifle = r; } }); troopers.push(P); }
 A.inf = person({ skin: 0xf3d2b4, top: 0x26365a, bottom: 0x26365a, boots: 0x101418, eye: 0x2a1a10, hair: (h) => helmet(h), extra: (P) => { const r = new THREE.Group(); box(r, .1, .1, .8, mt(0x1c1c22), 0, 0, .3); P.handR.add(r); r.rotation.x = -1.4; P.rifle = r; } });
 A.cub = [];

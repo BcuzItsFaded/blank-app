@@ -18,7 +18,7 @@ function stars(g, n, R, cols = [0xffffff, 0xaaccff, 0xffddaa]) { const items = [
   // central Shinra tower
   bld(g, 8, 70, 8, 0, 0, T.win, 0x8a96b0); bld(g, 6, 20, 6, 0, 70, T.win, 0xa0acc8); cone(g, 2, 8, mt(0xaab4cc), 0, 94, 0, 4); box(g, 11, 1.4, 11, mt(0x5a6070), 0, 30, 0);
   const reactors = [];
-  for (let k = 0; k < 6; k++) { const a = k / 6 * PI * 2 + .3, r = 30 + (k % 2) * 14, x = Math.cos(a) * r, z = Math.sin(a) * r; cyl(g, 4.2, 4.6, 10, mt(0x56607a, T.metal), x, 5, z, 8); cyl(g, 3, 3, 1.2, bs(0x6aff9a), x, 10.6, z, 8); for (let q = 0; q < 3; q++) { const px = x + Math.cos(q * 2.1) * 3.4, pz = z + Math.sin(q * 2.1) * 3.4; cyl(g, .7, .7, 14, mt(0x4a5068, T.metal), px, 14, pz, 6); } const beam = cyl(g, 2.6, 2.6, 60, gl(0x5aff9a, .12), x, 40, z, 8); reactors.push(beam); }
+  for (let k = 0; k < 6; k++) { const a = k / 6 * PI * 2 + .3, r = 30 + (k % 2) * 14, x = Math.cos(a) * r, z = Math.sin(a) * r; cyl(g, 4.2, 4.6, 10, mt(0x56607a, T.metal), x, 5, z, 8); cyl(g, 3, 3, 1.2, bs(0x6aff9a), x, 10.6, z, 8); for (let q = 0; q < 3; q++) { const px = x + Math.cos(q * 2.1) * 3.4, pz = z + Math.sin(q * 2.1) * 3.4; cyl(g, .7, .7, 14, mt(0x4a5068, T.metal), px, 14, pz, 6); } const beam = cyl(g, 1.1, 1.6, 60, gl(0x5aff9a, .1), x, 40, z, 8); reactors.push(beam); }
   for (let k = 0; k < 14; k++) { const a = rnd() * PI * 2, r = 16 + rnd() * 30; const sx = Math.cos(a) * r, sz = Math.sin(a) * r; cyl(g, .9, 1.2, 14 + rnd() * 8, mt(0x3a4050), sx, 8, sz, 6); }
   e.smoke = []; for (let k = 0; k < 10; k++) { const m = ico(g, 2 + rnd() * 2, gl(0x30343e, .55), Math.cos(k) * 40, 20 + k * 3, Math.sin(k * 1.7) * 40); e.smoke.push(m); }
   e.fire = new THREE.Group(); e.fire.visible = false; g.add(e.fire); e.fireArr = []; for (let k = 0; k < 7; k++) { const f = new THREE.Group(); f.position.set(Math.cos(k * 1.3) * 26 + 3, 0, Math.sin(k * 1.3) * 26); e.fire.add(f); e.fireArr.push(...flames(f, 5, 7, 1.6)); }
@@ -39,7 +39,7 @@ function stars(g, n, R, cols = [0xffffff, 0xaaccff, 0xffddaa]) { const items = [
 
 // REACTOR interior (catwalk, core, bomb, explosion)
 {
-  const e = mkEnv('reactor', { bg: 0x041008, fog: [0x061a10, 8, 60], hemi: [0x3a8a60, 0x0a1810, .7], sun: [0x88ffbb, .25, [0, 10, 5]], pts: [[[0, 4, -16], 0x5aff9a, 3.0, 50], [[0, 6, 6], 0xffe0a0, .8, 30], [[8, 4, 0], 0x5aff9a, 1.2, 30]] });
+  const e = mkEnv('reactor', { bg: 0x041008, fog: [0x061a10, 8, 60], hemi: [0x3a8a60, 0x0a1810, .7], sun: [0x88ffbb, .25, [0, 10, 5]], pts: [[[0, 4, -16], 0x5aff9a, 3.0, 50], [[0, 4, 8], 0xfff0d0, 2.0, 30], [[8, 4, 0], 0x5aff9a, 1.2, 30]] });
   const g = e.g; gnd(g, T.metal, 200, 5, 0x384a40, -14);
   box(g, 4.2, .3, 40, mt(0x6a7480, T.metal), 0, 0, -4); for (const x of [-2, 2]) { box(g, .12, 1.0, 40, mt(0x9aa4b0), x, .8, -4); for (let z = -22; z < 14; z += 4) cyl(g, .06, .06, 1, mt(0x9aa4b0), x, .8, z, 4); }
   const core = ico(g, 6, bs(0x5aff9a), 0, 2, -28, 1); e.core = core; ico(g, 8.6, gl(0x5aff9a, .22), 0, 2, -28, 1);
@@ -94,7 +94,7 @@ function stars(g, n, R, cols = [0xffffff, 0xaaccff, 0xffddaa]) { const items = [
   for (let s = 0; s < 3; s++) cyl(g, 7 - s * 1.7, 7.4 - s * 1.7, .6, mt(0x9aa8b8, T.rock), 0, .1 + s * .6, 0, 10);
   for (let k = 0; k < 8; k++) { const a = k / 8 * PI * 2, x = Math.cos(a) * 11, z = Math.sin(a) * 11; cyl(g, .9, 1.0, 13 + (k % 3) * 2, mt(0x8a98a8, T.rock), x, 6, z, 6); }
   for (let k = 0; k < 12; k++) { const a = k * .8, r = 20 + k * 3; cyl(g, 1.4, 1.8, 6 + (k % 4) * 3, mt(0x6a7888, T.rock), Math.cos(a) * r, 3, Math.sin(a) * r, 5); }
-  const holy = new THREE.Group(); holy.position.set(0, 5, 0); g.add(holy); e.holy = holy; ico(holy, 3.2, bs(0xffffff), 0, 0, 0, 1); ico(holy, 5, gl(0xbfe8ff, .35), 0, 0, 0, 1); ico(holy, 8, gl(0x9ad0ff, .18), 0, 0, 0, 1); for (let k = 0; k < 8; k++) { const a = k / 8 * PI * 2; const b = box(holy, .5, 14, .5, gl(0xffffff, .3), Math.cos(a) * 3, 0, Math.sin(a) * 3); b.rotation.z = Math.cos(a) * .6; b.rotation.x = Math.sin(a) * .6; }
+  const holy = new THREE.Group(); holy.position.set(0, 5, 0); g.add(holy); e.holy = holy; ico(holy, 3.2, bs(0xffffff), 0, 0, 0, 1); ico(holy, 4.6, gl(0xbfe8ff, .22), 0, 0, 0, 1); ico(holy, 6.4, gl(0x9ad0ff, .08), 0, 0, 0, 1); for (let k = 0; k < 8; k++) { const a = k / 8 * PI * 2; const b = box(holy, .25, 9, .25, gl(0xffffff, .14), Math.cos(a) * 3, 0, Math.sin(a) * 3); b.rotation.z = Math.cos(a) * .6; b.rotation.x = Math.sin(a) * .6; }
   e.sp = []; for (let k = 0; k < 30; k++) e.sp.push(box(g, .14, .14, .14, bs(0xcaf0ff), 0, 0, 0));
   e.upd = (ta, o) => { holy.visible = o.holy > 0; holy.scale.setScalar(Math.max(.01, (o.holy || 0)) * (1 + .05 * Math.sin(ta * 6))); holy.rotation.y = ta * .8; e.sp.forEach((m, i) => { const t2 = (ta * .35 + i * .23) % 1; m.position.set(Math.cos(i * 2.1) * (3 + i % 5), t2 * 12, Math.sin(i * 2.1) * (3 + i % 4)); }); };
 }
