@@ -143,13 +143,26 @@ function redxiii(sc) {
   const body = new THREE.Group(); body.position.y = .75; root.add(body); box(body, .55, .5, 1.3, fur, 0, 0, 0); box(body, .6, .3, .5, dark, 0, .14, .5); box(body, .4, .1, .5, cream, 0, -.22, .2);
   const head = new THREE.Group(); head.position.set(0, .3, .72); body.add(head); box(head, .42, .4, .44, fur, 0, 0, .05); box(head, .26, .2, .3, fur, 0, -.08, .34); box(head, .09, .07, .06, mt(0x15110c), 0, -.03, .5);
   for (const s of [-1, 1]) { const e = cone(head, .1, .42, fur, s * .15, .34, -.02, 4); e.rotation.z = -s * .25; box(head, .07, .06, .03, bs(0x2a1a10), s * .12, .08, .27); }
-    box(head, .18, .12, .3, dark, 0, .24, .02);
+    box(head, .18, .12, .3, dark, 0, .24, .02); box(head, .3, .1, .04, mt(0xece0c8), 0, -.12, .4); for (let k = 0; k < 3; k++) box(body, .58, .08, .2, dark, 0, .26, -.2 - k * .3); box(tail, .16, .2, .16, cream, 0, .82, -.55);
   const legs = []; for (const [x, z] of [[-.2, .5], [.2, .5], [-.2, -.5], [.2, -.5]]) { const l = new THREE.Group(); l.position.set(x, .52, z); root.add(l); const lg = new THREE.CylinderGeometry(.09, .06, .55, 5); lg.translate(0, -.27, 0); add(l, lg, fur); box(l, .13, .06, .2, dark, 0, -.55, .05); legs.push(l); }
   const tail = new THREE.Group(); tail.position.set(0, .15, -.65); body.add(tail); const tg = new THREE.CylinderGeometry(.06, .1, .9, 5); tg.translate(0, .4, 0); const tm = add(tail, tg, fur); tm.rotation.x = -1.0; const fl = new THREE.Group(); fl.position.set(0, .75, -.5); tail.add(fl); const ff = [];
   const shadow = new THREE.Mesh(gShadow, shadowMat); scene.add(shadow); shadow.visible = false; scene.add(root); root.visible = false; root.scale.setScalar(sc); shadow.scale.setScalar(sc * 1.4);
   return { root, body, head, legs, tail, ff, shadow, sc };
 }
-A.red = redxiii(1); A.cubs = [redxiii(.5), redxiii(.42)];
+A.red = redxiii(1);
+// ---- extra detail on the original stand-in designs (all boxes so both styles keep it)
+function faceKit(P, iris = 0x2a1a10) { const W_ = bs(0xf4f0e8); for (const ex of [-.075, .075]) { box(P.head, .085, .06, .012, W_, ex, .22, .183); box(P.head, .04, .05, .014, bs(iris), ex + .012, .215, .187); } }
+{ const C = A.cloud, t = C.torso; const jk = mt(0x2e4a2c), tr = mt(0x6a4a2a), mtl = mt(0xb8bcc4);
+  box(t, .5, .14, .3, jk, 0, .66, 0); box(t, .22, .12, .06, mt(0x4a6a44), 0, .62, .15); for (const s of [-1, 1]) { box(t, .04, .5, .27, tr, s * .1, .32, .01).rotation.z = s * .35; box(t, .1, .1, .1, tr, s * .2, .02, .13); }
+  box(t, .3, .05, .28, mt(0x3a2a1c), 0, .22, 0); for (const e of [C.elL, C.elR]) { box(e, .14, .1, .14, tr, 0, -.2, 0); box(e, .11, .06, .11, mtl, 0, -.26, 0); }
+  for (const l of [C.legL, C.legR]) { box(l, .19, .2, .19, mt(0x2a1d14), 0, -.62, 0); box(l, .2, .05, .2, mtl, 0, -.5, 0); box(l, .17, .1, .17, mt(0x4a3a28), 0, -.3, .02); }
+  faceKit(C, 0x3a6a4a); }
+{ const P = A.tifa, t = P.torso; box(t, .44, .1, .3, mt(0x2a2a3a), 0, .12, 0); box(t, .1, .38, .05, mt(0xd8d0c0), 0, .4, .14); for (const e of [P.elL, P.elR]) box(e, .13, .14, .13, mt(0x6a3a2a), 0, -.22, 0); for (const l of [P.legL, P.legR]) box(l, .18, .3, .18, mt(0x4a3a2a), 0, -.6, 0); faceKit(P, 0x5a3a22); }
+{ const P = A.barret, t = P.torso; for (const y of [.2, .42]) for (const s of [-1, 1]) box(t, .14, .12, .05, mt(0x6a5030), s * .17, y, .22); for (const a of [P.armL, P.armR]) box(a, .17, .08, .17, mt(0xb8a888), 0, -.1, 0); for (const e of [P.elL, P.elR]) box(e, .14, .12, .14, mt(0x3a3a44), 0, -.2, 0); for (const l of [P.legL, P.legR]) box(l, .21, .26, .23, mt(0x1c1814), 0, -.62, 0); faceKit(P, 0x2a1a10); }
+{ const P = A.aerith, t = P.torso; box(P.root, .74, .06, .74, mt(0xe8e0c8), 0, .2, 0); box(t, .58, .14, .34, mt(0xc87a5a), 0, .58, 0); box(t, .07, .07, .03, bs(0xff8ab0), .12, .45, .17); const bk = new THREE.Group(); bk.position.set(0, -.36, .1); P.elL.add(bk); box(bk, .22, .12, .16, mt(0x9a7040), 0, 0, 0); for (let k = 0; k < 3; k++) box(bk, .05, .05, .05, bs([0xffe040, 0xff8ab0, 0xffffff][k]), -.06 + k * .06, .08, 0); faceKit(P, 0x3a8a5a); }
+{ const P = A.seph, t = P.torso; for (const s of [-1, 1]) { box(t, .2, .08, .3, mt(0x55505e), s * .3, .62, 0); box(t, .03, .8, .03, mt(0xb08a3a), s * .14, .3, .16); } box(t, .34, .05, .03, mt(0xb08a3a), 0, .62, .16); for (const e of [P.elL, P.elR]) box(e, .13, .1, .13, mt(0x55505e), 0, -.22, 0); }
+{ const P = A.zack; box(P.torso, .4, .1, .3, mt(0x1a1a22), 0, .2, 0); for (const s of [-1, 1]) box(P.torso, .2, .1, .26, mt(0x6a6a76), s * .3, .6, 0); faceKit(P, 0x3a3a5a); }
+ A.cubs = [redxiii(.5), redxiii(.42)];
 
 function placeP(a, o) {
   a.root.visible = true; const cr = o.cr || 0; a.root.position.set(o.x, (o.y || 0) - .45 * cr * a.s, o.z); a.root.rotation.set(o.lean || 0, o.yaw || 0, o.roll || 0);
