@@ -1,0 +1,72 @@
+[
+{
+"text": "Would you follow a robot into a burning building?",
+"s": 0.3,
+"e": 2.05
+},
+{
+"text": "Scientists discovered something disturbing.",
+"s": 2.33,
+"e": 3.74
+},
+{
+"text": "In December twenty twenty-six, researchers at the University of California, Merced, revealed the results of an experiment involving two hundred ninety-eight college students.",
+"s": 4.02,
+"e": 11.57
+},
+{
+"text": "Using virtual reality, participants were guided through buildings by an A.I.-powered robot that deliberately made navigation mistakes.",
+"s": 11.85,
+"e": 17.93
+},
+{
+"text": "Then, suddenly, an emergency unfolded.",
+"s": 18.21,
+"e": 20.04
+},
+{
+"text": "Instead of directing participants toward safety, the robot led them toward danger.",
+"s": 20.32,
+"e": 23.72
+},
+{
+"text": "Despite knowing the machine was unreliable, fifty-nine percent of those given robot guidance followed it toward potentially deadly situations.",
+"s": 24.0,
+"e": 30.35
+},
+{
+"text": "But here's where it gets even creepier.",
+"s": 30.63,
+"e": 32.06
+},
+{
+"text": "When the robot resembled a human, that number increased to sixty-nine percent.",
+"s": 32.34,
+"e": 35.35
+},
+{
+"text": "Even more surprising, when the robot stopped providing guidance, participants successfully sought safety on their own.",
+"s": 35.63,
+"e": 40.43
+},
+{
+"text": "Researchers call this phenomenon catastrophic overtrust.",
+"s": 40.71,
+"e": 42.91
+},
+{
+"text": "The frightening part isn't that artificial intelligence can make mistakes.",
+"s": 43.19,
+"e": 46.13
+},
+{
+"text": "It's that humans might ignore their own judgment simply because a machine tells them what to do.",
+"s": 46.41,
+"e": 50.02
+},
+{
+"text": "So, if an A.I. told you to ignore an emergency exit, would you trust the machine or yourself?",
+"s": 50.3,
+"e": 54.65
+}
+]
