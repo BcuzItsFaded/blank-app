@@ -65,3 +65,15 @@ function beast(x, y, s) { push(x, y, 0, s); const st = Math.sin(T * 3) * 6; cons
   for (let i = 0; i < 7; i++) poly([110, -200, 120 + Math.cos(i * 0.6 + 2) * 110, -180 + Math.sin(i * 0.6 + 2) * 90 + st, 170, -150], '#e8e0c8');
   ell(170, -175, 70, 58, 0.1, c); ell(225, -155, 42, 28, 0.15, d); circ(255, -160, 9, '#1a1010'); poly([140, -225, 160, -290, 180, -222], c); circ(185, -190, 9, '#f2e08a'); circ(187, -190, 4, '#1a1010');
   rect(120, -215, 90, 12, '#e8d8a8'); for (let i = 0; i < 3; i++) poly([135 + i * 25, -215, 147 + i * 25, -255, 159 + i * 25, -215], ['#d83a3a', '#3a8af2', '#f2c832'][i]); pop(); }
+// --- Cloud's oversized greatsword (original design)
+function sword(x, y, a, s = 1) { push(x, y, a, s); poly([-46, -40, 46, -40, 46, -600, 10, -660, -46, -640], '#aab4c4'); poly([20, -40, 46, -40, 46, -600, 10, -660, 20, -630], '#dfe6ef'); line(-30, -60, -30, -600, 6, '#8a94a4');
+  rrect(-70, -44, 140, 34, 8, '#3a3a46'); circ(0, -27, 10, GOLD); rect(-14, -10, 28, 150, '#2a1e1a'); for (let i = 0; i < 5; i++) line(-14, 10 + i * 26, 14, 22 + i * 26, 5, '#5a4030'); circ(0, 148, 16, '#3a3a46'); pop(); }
+// --- Cloud: blonde spiky hair
+CH.hero.hairC = '#e8c860'; CH.hero.spiky = true;
+function spikes(hx, hy, hr, v, f) { const c = '#e8c860', d = '#c8a040'; const n = 9, off = v === 'side' ? -f * 0.3 : 0;
+  for (let i = 0; i < n; i++) { const a = Math.PI * (1.05 + i / (n - 1) * 0.95) + off, len = hr * (0.55 + 0.25 * ((i * 7) % 3) / 2) + Math.sin(T * 2 + i) * hr * 0.03; const bx = hx + Math.cos(a) * hr * 0.85, by = hy + Math.sin(a) * hr * 0.85;
+    const tx = hx + Math.cos(a - 0.12) * (hr + len), ty = hy + Math.sin(a - 0.12) * (hr + len) - hr * 0.1;
+    poly([bx + Math.cos(a + 1.57) * hr * 0.22, by + Math.sin(a + 1.57) * hr * 0.22, tx, ty, bx - Math.cos(a + 1.57) * hr * 0.22, by - Math.sin(a + 1.57) * hr * 0.22], i % 2 ? d : c); }
+  ctx.save(); ctx.beginPath(); ctx.arc(hx, hy, hr * 1.02, Math.PI * 1.02, Math.PI * 1.98); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); ctx.restore();
+  for (let i = 0; i < 4; i++) poly([hx - hr * 0.6 + i * hr * 0.35, hy - hr * 0.45, hx - hr * 0.5 + i * hr * 0.35, hy - hr * 0.05, hx - hr * 0.35 + i * hr * 0.35, hy - hr * 0.45], c); }
+const _person = person; person = function (o) { if (o.spiky) { const fe = o.faceExtra; o = { ...o, faceExtra: (hx, hy, hr, v, f) => { if (fe) fe(hx, hy, hr, v, f); spikes(hx, hy, hr, v, f); } }; } return _person(o); };
