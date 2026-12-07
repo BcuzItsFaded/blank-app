@@ -25,7 +25,7 @@
     tl.set(kev.armR, { rotation: -70, transformOrigin: TOP }, S).set(kev.armL, { rotation: -70, transformOrigin: TOP }, S);
     tl.set(man.armR, { rotation: -50, transformOrigin: TOP }, S);
     tl.fromTo(kev.bob, { y: 0 }, { y: 5, duration: .2, yoyo: true, repeat: 60, ease: 'sine.inOut', immediateRender: false }, S);
-    blinks([kev, jul, man], S + 1, S + 13);
+    blinks([kev, jul, man], S + 1, S + 13); motes(w, 22, 5, 40, 860, 300, 1300, S, 14);
     zoomTo(w, S + .5, 6, 1, 1.22, 290, 600, 'sine.inOut');
     talk(jul, '4b', true); bubble(ov, 'Bad people!', 330, 1050, '4b', { size: 56, fill: '#ef4444' });
     tl.to(jul.armR, { rotation: -100, duration: .3, transformOrigin: TOP }, L('4b') - .2);
@@ -109,6 +109,11 @@
     // the portal opening: our bedroom in warm light
     const pg = html(w, `<g transform="translate(450,760)"><defs><clipPath id="pc7"><ellipse rx="400" ry="560"/></clipPath></defs><ellipse rx="440" ry="600" fill="url(#glow)" opacity=".7"/><ellipse rx="410" ry="570" fill="#e8ecf4"/><g clip-path="url(#pc7)"><g transform="translate(-450,-760)" class="room7"></g></g><ellipse rx="400" ry="560" fill="none" stroke="#fff" stroke-width="14" opacity=".8"/></g>`).firstChild;
     const rm = pg.querySelector('.room7');
+    const rings = html(pg, `<g><ellipse rx="420" ry="580" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="40 30" opacity=".7"/><ellipse rx="440" ry="600" fill="none" stroke="#cfd6e6" stroke-width="4" stroke-dasharray="14 40" opacity=".6"/></g>`).firstChild;
+    tl.fromTo(rings.children[0], { rotation: 0, transformOrigin: '0 0' }, { rotation: 360, transformOrigin: '0 0', duration: 12, ease: 'none', immediateRender: false }, S);
+    tl.fromTo(rings.children[1], { rotation: 0, transformOrigin: '0 0' }, { rotation: -360, transformOrigin: '0 0', duration: 9, ease: 'none', immediateRender: false }, S);
+    tl.fromTo(pg, { scale: 1 }, { scale: 1.03, duration: .8, yoyo: true, repeat: 8, ease: 'sine.inOut', transformOrigin: '0 0', immediateRender: false }, S);
+    motes(w, 24, 7, 40, 860, 200, 1400, S, 8);
     html(rm, `<rect width="900" height="1600" fill="#f2d8b8"/><path d="M0 0 V1100 M100 0 V1100 M200 0 V1100 M300 0 V1100 M400 0 V1100 M500 0 V1100 M600 0 V1100 M700 0 V1100 M800 0 V1100" stroke="#e8c8a0" stroke-width="30" opacity=".5"/><rect y="1050" width="900" height="550" fill="#b8805a"/><path d="M0 1130 H900 M0 1240 H900 M0 1370 H900" stroke="#9a6a46" stroke-width="5"/><rect y="1030" width="900" height="30" fill="#8a5a3a"/>
       <rect x="90" y="360" width="200" height="260" fill="#2a3a5a" stroke="#fff" stroke-width="14"/><circle cx="220" cy="460" r="22" fill="#f3e9d2"/><path d="M190 360 V620 M90 490 H290" stroke="#fff" stroke-width="8"/>
       <rect x="560" y="780" width="300" height="270" fill="#4a7ac0" stroke="#2a4a80" stroke-width="7"/><rect x="560" y="780" width="300" height="60" fill="#e8f0fa"/><rect x="590" y="760" width="90" height="40" rx="18" fill="#fff"/>

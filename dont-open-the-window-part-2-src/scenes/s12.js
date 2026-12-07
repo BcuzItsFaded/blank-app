@@ -9,6 +9,8 @@
     tl.fromTo(c.bob, { y: 0 }, { y: 7, duration: .14, yoyo: true, repeat: Math.max(1, Math.round(d / .14)), ease: 'sine.inOut', immediateRender: false }, t + ph);
   };
   const paleArm = (x0, y0, x1, y1, w = 24) => `<path d="M${x0} ${y0} Q${(x0 + x1) / 2 + 14} ${(y0 + y1) / 2} ${x1} ${y1}" stroke="#7d7a74" stroke-width="${w + 6}" fill="none" stroke-linecap="round"/><path d="M${x0} ${y0} Q${(x0 + x1) / 2 + 14} ${(y0 + y1) / 2} ${x1} ${y1}" stroke="#e9e5dc" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  const motes = (p, n, sd, x0, x1, y0, y1, t0, d) => { for (let i = 0; i < n; i++) { const m = html(p, `<circle r="${rnd(1.5, 4)}" fill="#cfd6e6" opacity="0"/>`).firstChild, x = rnd(x0, x1), y = rnd(y0, y1), tt = t0 + rnd(0, d - 3);
+      tl.fromTo(m, { x, y, opacity: 0 }, { x: x + rnd(-60, 60), y: y + rnd(30, 120), opacity: rnd(.25, .6), duration: 1.5, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, tt); } };
   const smileOverlay = '<path d="M-26 10 Q0 52 26 10 Q0 24 -26 10Z" fill="#5a0c18"/><path d="M-22 13 Q0 22 22 13 L20 19 Q0 27 -20 19Z" fill="#fff"/>';
 
   /* ============ 1 — THE GRAB (0–20) ============ */
@@ -28,13 +30,21 @@
     html(w, `<g transform="translate(400,1232)"><rect x="-110" y="0" width="220" height="170" fill="#6a4a30" stroke="#2a1a10" stroke-width="7"/><path d="M-110 56 H110 M-110 112 H110 M-70 0 V170 M70 0 V170" stroke="#3e2a1c" stroke-width="6"/></g>`);
     const kev = mk('kevin', w, -250, 1400, { scale: 1.45, dir: 1 }), jul = jul2(mk('julian', w, 400, 1232, { scale: 1.3, dir: 1 })), man = mk('man', w, 1150, 1420, { scale: 1.6, dir: -1 });
     scare(jul, S); scare(kev, S); scare(man, S); tl.set(man.sweat, { opacity: 0 }, S);
-    tl.set(jul.armR, { rotation: -150, transformOrigin: TOP }, 0).set(jul.armL, { rotation: 20, transformOrigin: TOP }, 0);
-    // creature arm: clipped to the window, wrapped fingers on Julian's wrist
-    const cr = html(w, `<g clip-path="url(#w2c1b)"><g class="cr">${paleArm(520, 820, 492, 1012, 26)}
-      <g class="fing" fill="none" stroke-linecap="round"><path d="M468 996 q28 -22 56 -6" stroke="#7d7a74" stroke-width="20"/><path d="M468 996 q28 -22 56 -6" stroke="#e9e5dc" stroke-width="14"/><path d="M466 1012 q28 -22 58 -6" stroke="#7d7a74" stroke-width="20"/><path d="M466 1012 q28 -22 58 -6" stroke="#e9e5dc" stroke-width="14"/><path d="M468 1028 q28 -22 56 -6" stroke="#7d7a74" stroke-width="20"/><path d="M468 1028 q28 -22 56 -6" stroke="#e9e5dc" stroke-width="14"/><path d="M526 1010 q-14 -30 4 -40" stroke="#7d7a74" stroke-width="18"/><path d="M526 1010 q-14 -30 4 -40" stroke="#e9e5dc" stroke-width="12"/></g></g></g>`).firstChild.firstChild;
-    const fing = cr.querySelector('.fing');
-    tl.fromTo(fing, { scale: 1.2 }, { scale: 1, duration: .5, ease: 'power2.in', svgOrigin: '495 1010', immediateRender: false }, S + .3);
-    tl.fromTo(fing, { scale: 1.1 }, { scale: 1, duration: .25, yoyo: true, repeat: 7, ease: 'sine.inOut', svgOrigin: '495 1010', immediateRender: false }, S + 3.2);
+    tl.set(jul.armR, { rotation: -122, transformOrigin: TOP }, 0).set(jul.armL, { rotation: 20, transformOrigin: TOP }, 0);
+    // creature arm: long pale arm from the window, big bony hand clamped around Julian's wrist (wrist = 505,1030)
+    const fgr = (i) => `<path d="M30 ${-12 + i * 15} q-44 -16 -62 ${4 + i * 3}" stroke="#6e6a64" stroke-width="19" fill="none" stroke-linecap="round"/><path d="M30 ${-12 + i * 15} q-44 -16 -62 ${4 + i * 3}" stroke="#ece8df" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M${-26 - i * 2} ${-8 + i * 15 + i * 3} q-8 4 -12 10" stroke="#2a2630" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="2" cy="${-16 + i * 15}" r="3.5" fill="#c9c4ba"/>`;
+    const cr = html(w, `<g clip-path="url(#w2c1b)"><g class="cr"><g transform="translate(505,1030)">
+      <g class="armw"><path d="M92 -200 Q70 -90 14 -22" stroke="#6e6a64" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M92 -200 Q70 -90 14 -22" stroke="#ece8df" stroke-width="32" fill="none" stroke-linecap="round"/><path d="M60 -150 q8 30 -6 56 M76 -120 q4 24 -8 40" stroke="#b4afa4" stroke-width="3" fill="none"/></g>
+      <ellipse cx="14" cy="-8" rx="34" ry="30" fill="#ece8df" stroke="#6e6a64" stroke-width="6" transform="rotate(-25 14 -8)"/>
+      <g class="fing">${[0, 1, 2, 3].map(fgr).join('')}<path d="M-8 -38 q26 -36 52 -14" stroke="#6e6a64" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M-8 -38 q26 -36 52 -14" stroke="#ece8df" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+      </g></g></g>`).firstChild.firstChild;
+    const fing = cr.querySelector('.fing'), armw = cr.querySelector('.armw');
+    tl.fromTo(fing, { scale: 1.25, transformOrigin: '0 0' }, { scale: 1, transformOrigin: '0 0', duration: .5, ease: 'power2.in', immediateRender: false }, S + .3);
+    tl.fromTo(fing, { scale: 1.12, transformOrigin: '0 0' }, { scale: 1, transformOrigin: '0 0', duration: .22, yoyo: true, repeat: 15, ease: 'sine.inOut', immediateRender: false }, S + 1.2);
+    tl.fromTo(armw, { rotation: -3, transformOrigin: '14px -22px' }, { rotation: 4, transformOrigin: '14px -22px', duration: .3, yoyo: true, repeat: 30, ease: 'sine.inOut', immediateRender: false }, S);
+    tl.to(cam1, { scale: 1.34, duration: 6.5, ease: 'sine.inOut' }, S);
+    tl.to(cam1, { scale: 1.2, duration: 2, ease: 'sine.inOut' }, S + 7.5);
+    motes(w, 26, 1, 120, 800, 480, 1400, S, 14);
     // pulled up off the crate
     tl.to([jul.pos], { y: 1190, duration: .7, ease: 'power2.in' }, S + .3).to(cr, { y: -42, duration: .7, ease: 'power2.in' }, S + .3);
     talk(jul, '1a', true); bubble(w, 'Kevin!\nKevin!', 330, 760, '1a', { size: 52, fill: '#ef4444' });
@@ -120,12 +130,14 @@
     tl.to(man.armR, { rotation: -30, duration: .5, transformOrigin: TOP }, S + 1.2).to(man.armR, { rotation: 0, duration: .4, transformOrigin: TOP }, S + 2);
     tl.fromTo(jul.root, { x: 0 }, { x: 3, duration: .08, yoyo: true, repeat: 200, ease: 'none', immediateRender: false }, S);
     tl.fromTo(kev.bob, { y: 0 }, { y: 4, duration: .3, yoyo: true, repeat: 80, ease: 'sine.inOut', immediateRender: false }, S);
-    blinks([kev, jul, man], S + 1, S + 24);
+    blinks([kev, jul, man], S + 1, S + 24); motes(w, 22, 2, 80, 860, 300, 1300, S, 24);
+    tl.to(cam, { x: -14, duration: 8, yoyo: true, repeat: 2, ease: 'sine.inOut' }, S + 2);
+    tl.fromTo(kev.root, { rotation: -1.5 }, { rotation: 1.5, duration: .6, yoyo: true, repeat: 40, ease: 'sine.inOut', transformOrigin: '50% 100%', immediateRender: false }, S);
     talk(kev, '2a', true); bubble(ov, 'What are those\nthings?', 600, 900, '2a', { size: 44 });
-    talk(man, '2b', false); bubble(ov, "Nobody knows. They watch us.\nListen to us.\nLearn everything about us.", 330, 780, '2b', { size: 40, fill: '#2f3542' });
+    talk(man, '2b', true); bubble(ov, "Nobody knows. They watch us.\nListen to us.\nLearn everything about us.", 330, 780, '2b', { size: 40, fill: '#2f3542' });
     tl.to(headOf(man), { rotation: 8, duration: 1, ease: 'sine.inOut' }, L('2b'));
     talk(kev, '2c', true); bubble(ov, 'How do we get home?', 560, 900, '2c', { size: 44 });
-    talk(man, '2d', false); bubble(ov, "I've been asking myself that\nfor seventeen years.", 330, 780, '2d', { size: 40, fill: '#2f3542' });
+    talk(man, '2d', true); bubble(ov, "I've been asking myself that\nfor seventeen years.", 330, 780, '2d', { size: 40, fill: '#2f3542' });
     sfx(ov, '17 YEARS', 450, 540, L('2d') + 2.2, { size: 100, fill: '#cfd6e6', stroke: '#0b0d14', hold: 1.2, rot: -4 });
     tl.to(man.armR, { rotation: -70, duration: .3, transformOrigin: TOP }, L('2d') + .6).to(man.armR, { rotation: 0, duration: .3, transformOrigin: TOP }, L('2d') + 2.6);
     // Kevin notices the wall: camera pushes onto the backyard photo

@@ -9,6 +9,11 @@
     const gap = html(w, `<circle cx="198" cy="745" r="60" fill="url(#glowC)" opacity="0"/>`).firstChild; tl.to(gap, { opacity: .5, duration: 1, yoyo: true, repeat: 40, ease: 'sine.inOut' }, S);
     // front door (right)
     const door = html(w, `<g><rect x="640" y="600" width="210" height="550" fill="#4a3424" stroke="#1e130b" stroke-width="10"/><rect x="670" y="650" width="150" height="190" fill="none" stroke="#3a2618" stroke-width="7"/><rect x="670" y="880" width="150" height="200" fill="none" stroke="#3a2618" stroke-width="7"/><circle cx="672" cy="960" r="13" fill="#d8c070" stroke="#6a5a20" stroke-width="3"/><rect x="654" y="860" width="26" height="12" rx="4" fill="#d8d8e0"/><rect x="640" y="590" width="210" height="14" fill="#2a1c12"/></g>`).firstChild;
+    const knob = html(w, `<g transform="translate(672,960)"><g class="kn"><circle r="13" fill="#d8c070" stroke="#6a5a20" stroke-width="3"/><rect x="-3" y="-3" width="30" height="6" rx="3" fill="#d8c070" stroke="#6a5a20" stroke-width="2"/></g></g>`).firstChild.firstChild;
+    [S + 7.8, S + 8.2, S + 8.6, S + 10.2, S + 10.5].forEach(t => tl.fromTo(knob, { rotation: 0, transformOrigin: '0 0' }, { rotation: 35, transformOrigin: '0 0', duration: .12, yoyo: true, repeat: 1, immediateRender: false }, t));
+    const gapL = html(w, `<g opacity="0"><rect x="644" y="1136" width="202" height="14" fill="#7ea0d0" opacity=".85"/><path d="M690 1136 h26 v14 h-26Z M770 1136 h30 v14 h-30Z" fill="#050407"/></g>`).firstChild;
+    tl.set(gapL, { opacity: 1 }, S + 6); tl.fromTo(gapL.lastChild, { x: 0 }, { x: -18, duration: 1.2, yoyo: true, repeat: 8, ease: 'sine.inOut', immediateRender: false }, S + 6);
+    motes(w, 20, 3, 80, 860, 300, 1300, S, 24);
     for (let i = 0; i < 3; i++) { const kt = S + 1.0 + i * .7; shake(door, kt, 5, .25); thud(ov, 'knock', 740, 560, kt, { size: 56, hold: .45, fill: '#e8dcc0' }); }
     // cast
     const man = mk('man', w, 560, 1420, { scale: 1.6, dir: 1 }), kev = mk('kevin', w, 350, 1420, { scale: 1.45, dir: -1 }), jul = jul2(mk('julian', w, 470, 1440, { scale: .98, dir: 1 }));
@@ -17,7 +22,9 @@
     tl.fromTo(jul.legL, { rotation: -88 }, { rotation: -62, duration: .35, yoyo: true, repeat: 80, ease: 'sine.inOut', transformOrigin: TOP, immediateRender: false }, S);
     tl.fromTo(jul.legR, { rotation: -62 }, { rotation: -88, duration: .35, yoyo: true, repeat: 80, ease: 'sine.inOut', transformOrigin: TOP, immediateRender: false }, S);
     tl.fromTo(jul.armR, { rotation: -55 }, { rotation: -80, duration: .35, yoyo: true, repeat: 80, ease: 'sine.inOut', transformOrigin: TOP, immediateRender: false }, S);
-    calm(jul, S); scare(kev, S); scare(man, S); tl.set(man.sweat, { opacity: 0 }, S);
+    calm(jul, S); scare(kev, S); scare(man, S);
+    tl.fromTo(man.root, { rotation: -1 }, { rotation: 1, duration: .5, yoyo: true, repeat: 40, ease: 'sine.inOut', transformOrigin: '50% 100%', immediateRender: false }, S);
+ tl.set(man.sweat, { opacity: 0 }, S);
     tl.set(kev.armR, { rotation: -30, transformOrigin: TOP }, S);
     tl.set(man.armR, { rotation: -170, transformOrigin: TOP }, S + 2.2).to(man.armR, { rotation: -150, duration: .4, yoyo: true, repeat: 3, transformOrigin: TOP }, S + 2.4);
     sfx(ov, 'shhh...', 560, 760, S + 2.5, { size: 52, fill: '#cfd6e6', stroke: '#0b0d14', hold: 1.2, rot: -3 });
