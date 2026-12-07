@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Pix';font-weight:700;src:url(fonts/PixelifySans-700-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block;image-rendering:pixelated}
+.o{text-shadow:-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,4px 4px 0 #000,0 -4px 0 #000,0 4px 0 #000,-4px 0 0 #000,4px 0 0 #000,0 6px 0 #000}
+#cap{position:absolute;left:70px;width:940px;top:1270px;text-align:center;font:700 58px/1.12 'Pix';color:#fff21a;letter-spacing:.03em}
+#lbl{position:absolute;left:70px;width:940px;top:250px;text-align:center;font:700 40px/1.2 'Pix';color:#fff;opacity:0}
+#lbl b{display:block;font-size:54px;color:#fff;letter-spacing:.08em}
+#lbl i{display:block;font-style:normal;font-size:36px;color:#9fe8ff;margin-top:6px}
+#big{position:absolute;left:40px;width:1000px;top:760px;text-align:center;font:700 104px/1.05 'Pix';color:#fff21a;opacity:0;letter-spacing:.04em}
+#ttl{position:absolute;left:40px;width:1000px;top:420px;text-align:center;font:700 112px/1 'Pix';color:#fff;opacity:0;letter-spacing:.06em}
+#ttl i{display:block;font-style:normal;font-size:150px;color:#7ad0ff;margin-top:10px}
+#ttl small{display:block;font-size:38px;color:#fff21a;margin-top:26px;letter-spacing:.12em}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="lbl" class="o"></div>
+<div id="ttl" class="o">FINAL FANTASY<i>VII</i><small>THE FULL STORY &middot; 1997</small></div>
+<div id="big" class="o"></div>
+<div id="cap" class="o"></div>
+<script type="module">

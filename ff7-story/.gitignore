@@ -1,0 +1,9 @@
+.work/
+*.snaps/
+*.mp4
+*.log
+*.sheet.jpg
+sheet*.jpg
+audio/
+ff7.html
+work-*/
