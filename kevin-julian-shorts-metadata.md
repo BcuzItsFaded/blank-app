@@ -104,3 +104,26 @@ Follow for more survival guides.
 **Tags:** samurai zombies, zombie survival guide, samurai, zombies, zombie apocalypse, survival rules, animated short, horror animation, how to survive zombies, undead samurai, katana, feudal japan, zombie shorts, cartoon horror, scary animation, survival tips, youtube shorts
 
 **Thumbnail:** thumbnails/samurai-zombies-thumb-A.png
+
+---
+
+## The Endless Hotel (Escape Anomaly Stories)
+
+**Title:** Every Hotel Room Contains a Different Version of Your Life #shorts
+
+**Thumbnail text:** DON'T OPEN THE WRONG DOOR  (thumbnails/endless-hotel-thumb-A.png)
+
+**Description:**
+You check into an isolated hotel. The receptionist hands you a golden key to Room 207 and warns you: "Whatever happens, don't enter another room."
+
+At midnight, the hallway changes. Hundreds of doors. Every one hides a different version of your life: a mansion, a prison cell, a Christmas with relatives who died years ago… and one with your own coffin.
+
+You have five minutes to find your way back. But what if the "you" waiting behind the last door wants your life more than you do?
+
+Which reality would you choose? 👇
+
+#EscapeAnomalyStories #TheEndlessHotel #PsychologicalHorror #LiminalSpaces #AlternateReality #AnimatedHorror #ScaryStories #shorts
+
+**TikTok caption:** Imagine discovering every life you could have lived. Which reality would you choose? And could you ever find your way back? #EscapeAnomalyStories #TheEndlessHotel #PsychologicalHorror #LiminalSpaces #AlternateReality #AnimatedHorror #ScaryStories
+
+**Tags:** the endless hotel, escape anomaly stories, psychological horror, alternate reality, liminal spaces, scary story, animated horror, creepy hotel, parallel universe, horror shorts, second person story, backrooms, doppelganger, hotel horror, animated short, youtube shorts
