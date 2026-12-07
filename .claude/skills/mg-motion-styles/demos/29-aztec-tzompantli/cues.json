@@ -1,0 +1,17 @@
+{
+ "duration": 30, "bpm": 72, "hold": 28.8,
+ "pages": [
+  {"t": 0.2,  "lines": [[0.2, "Imagine walking through an ancient city"], [2.6, "and discovering a tower built"], [4.2, "from real human skulls."]]},
+  {"t": 6.0,  "lines": [[6.0, "During the Aztec Empire,"], [7.4, "human skulls were displayed"], [8.8, "on enormous racks as part"], [9.9, "of religious rituals."]]},
+  {"t": 11.4, "lines": [[11.4, "Some were later incorporated"], [12.8, "into towers using lime mortar."]]},
+  {"t": 15.0, "lines": [[15.0, "In 2015, archaeologists uncovered"], [16.6, "remains of one of these structures"], [18.2, "beneath Mexico City."]]},
+  {"t": 19.6, "lines": [[19.6, "Among the skulls were those"], [21.0, "of men, women and children."]]},
+  {"t": 22.8, "lines": [[22.8, "The most disturbing part?"]]},
+  {"t": 24.0, "lines": [[24.0, "This wasn’t an ancient legend."], [25.6, "The tower actually existed."]]},
+  {"t": 27.0, "lines": [[27.0, "True fact: The Huey Tzompantli"], [28.0, "of Tenochtitlan."]]},
+  {"t": 28.6, "lines": [[28.6, "Source: Mexico’s National Institute"], [29.4, "of Anthropology and History (INAH)."]]}
+ ],
+ "hot": ["skulls", "tower", "racks", "lime", "archaeologists", "children", "disturbing", "existed", "Tzompantli", "Tenochtitlan", "INAH"],
+ "wipe": [5.8, 11.2, 14.8, 19.2, 26.6],
+ "stamp": 27.0, "rack_in": 6.2, "tower_in": 11.6, "dig": [15.2, 18.6], "question": 22.8, "source": 27.2
+}

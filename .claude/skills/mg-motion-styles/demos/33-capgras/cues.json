@@ -1,0 +1,408 @@
+{
+ "duration": 120,
+ "bpm": 72,
+ "hold": 117.5,
+ "pages": [
+  {
+   "t": 0.3,
+   "lines": [
+    [
+     0.3,
+     "Imagine looking at the person you"
+    ],
+    [
+     2.14,
+     "love most in the world—your partner,"
+    ],
+    [
+     3.98,
+     "your mom, even your dog."
+    ]
+   ]
+  },
+  {
+   "t": 5.51,
+   "lines": [
+    [
+     5.51,
+     "You recognize every freckle, every wrinkle,"
+    ],
+    [
+     7.35,
+     "the exact way they smile."
+    ],
+    [
+     8.88,
+     "Yet when you look at them,"
+    ]
+   ]
+  },
+  {
+   "t": 10.72,
+   "lines": [
+    [
+     10.72,
+     "you feel… nothing. No warmth."
+    ],
+    [
+     12.25,
+     "No familiarity. Just a cold,"
+    ],
+    [
+     13.79,
+     "terrifying blankness."
+    ]
+   ]
+  },
+  {
+   "t": 15.3,
+   "lines": [
+    [
+     15.3,
+     "This isn’t the plot of a"
+    ],
+    [
+     17.66,
+     "sci-fi thriller. It’s a real,"
+    ],
+    [
+     19.63,
+     "rare neurological condition called Capgras Delusion—and"
+    ]
+   ]
+  },
+  {
+   "t": 21.99,
+   "lines": [
+    [
+     21.99,
+     "it convinces people that their closest"
+    ],
+    [
+     24.34,
+     "loved ones have been replaced by"
+    ],
+    [
+     26.7,
+     "identical imposters. Here’s how your brain"
+    ]
+   ]
+  },
+  {
+   "t": 29.06,
+   "lines": [
+    [
+     29.06,
+     "tricks you into believing it. Normally,"
+    ],
+    [
+     31.42,
+     "when you see someone you love,"
+    ],
+    [
+     33.78,
+     "two parts of your brain fire"
+    ]
+   ]
+  },
+  {
+   "t": 36.14,
+   "lines": [
+    [
+     36.14,
+     "together: the fusiform gyrus,"
+    ],
+    [
+     37.71,
+     "which recognizes their face,"
+    ],
+    [
+     39.29,
+     "and the amygdala, which triggers that"
+    ]
+   ]
+  },
+  {
+   "t": 41.65,
+   "lines": [
+    [
+     41.65,
+     "instant rush of emotional warmth and"
+    ],
+    [
+     44.01,
+     "familiarity."
+    ]
+   ]
+  },
+  {
+   "t": 45.3,
+   "lines": [
+    [
+     45.3,
+     "In Capgras Delusion, brain damage or"
+    ],
+    [
+     47.12,
+     "a neurological disconnect severs the wire"
+    ],
+    [
+     48.94,
+     "between those two regions."
+    ]
+   ]
+  },
+  {
+   "t": 50.15,
+   "lines": [
+    [
+     50.15,
+     "Your eyes still work perfectly."
+    ],
+    [
+     51.67,
+     "You look at your spouse and"
+    ],
+    [
+     53.48,
+     "know intellectually that it’s their face."
+    ]
+   ]
+  },
+  {
+   "t": 55.3,
+   "lines": [
+    [
+     55.3,
+     "But because the emotional signal never"
+    ],
+    [
+     57.12,
+     "arrives, your brain hits a massive"
+    ],
+    [
+     58.94,
+     "contradiction: “This looks exactly like my"
+    ]
+   ]
+  },
+  {
+   "t": 60.76,
+   "lines": [
+    [
+     60.76,
+     "partner, so why do they feel"
+    ],
+    [
+     62.58,
+     "like a complete stranger?”"
+    ],
+    [
+     63.79,
+     "And the brain hates unanswered questions."
+    ]
+   ]
+  },
+  {
+   "t": 65.61,
+   "lines": [
+    [
+     65.61,
+     "So, to rationalize the mismatch,"
+    ],
+    [
+     67.12,
+     "it invents a terrifying explanation:"
+    ],
+    [
+     68.64,
+     "The real person must be gone—abducted,"
+    ]
+   ]
+  },
+  {
+   "t": 70.46,
+   "lines": [
+    [
+     70.46,
+     "or worse—and this thing standing in"
+    ],
+    [
+     72.28,
+     "front of me is a sinister"
+    ],
+    [
+     74.1,
+     "lookalike."
+    ]
+   ]
+  },
+  {
+   "t": 75.3,
+   "lines": [
+    [
+     75.3,
+     "In documented medical cases,"
+    ],
+    [
+     78.05,
+     "patients have refused to sleep in"
+    ],
+    [
+     82.19,
+     "the same house as their partners,"
+    ]
+   ]
+  },
+  {
+   "t": 86.32,
+   "lines": [
+    [
+     86.32,
+     "demanded “proof” of their family’s identity,"
+    ],
+    [
+     90.45,
+     "and in tragic cases,"
+    ],
+    [
+     93.2,
+     "even attacked loved ones trying to"
+    ]
+   ]
+  },
+  {
+   "t": 97.33,
+   "lines": [
+    [
+     97.33,
+     "expose the “imposter.”"
+    ]
+   ]
+  },
+  {
+   "t": 100.3,
+   "lines": [
+    [
+     100.3,
+     "But here is the strangest part"
+    ],
+    [
+     101.99,
+     "of all: the delusion often vanishes"
+    ],
+    [
+     103.67,
+     "the second they pick up the"
+    ]
+   ]
+  },
+  {
+   "t": 105.36,
+   "lines": [
+    [
+     105.36,
+     "phone. Because the brain’s auditory pathways"
+    ],
+    [
+     107.04,
+     "to the emotional center stay completely"
+    ],
+    [
+     108.73,
+     "intact, a patient can violently reject"
+    ]
+   ]
+  },
+  {
+   "t": 110.41,
+   "lines": [
+    [
+     110.41,
+     "their own mother standing right in"
+    ],
+    [
+     112.1,
+     "front of them—and then,"
+    ],
+    [
+     113.22,
+     "five minutes later, hear her voice"
+    ]
+   ]
+  },
+  {
+   "t": 114.91,
+   "lines": [
+    [
+     114.91,
+     "on a phone call and talk"
+    ],
+    [
+     116.59,
+     "to her as warmly as ever."
+    ],
+    [
+     118.28,
+     "Same person. Different wire."
+    ]
+   ]
+  }
+ ],
+ "hot": [
+  "nothing",
+  "blankness.",
+  "Capgras",
+  "Delusion",
+  "imposters.",
+  "imposter.”",
+  "fusiform",
+  "gyrus,",
+  "amygdala,",
+  "wire",
+  "contradiction:",
+  "stranger?”",
+  "lookalike.",
+  "phone",
+  "voice",
+  "wire."
+ ],
+ "wipe": [
+  15,
+  30,
+  45,
+  60,
+  75,
+  100
+ ],
+ "blank": [
+  9.0,
+  14.0
+ ],
+ "imposter": 19.0,
+ "flow": [
+  32.0,
+  44.0
+ ],
+ "fusiform": 33.0,
+ "amygdala": 38.0,
+ "snip": [
+  47.0,
+  51.4
+ ],
+ "nowarmth": 53.0,
+ "bubble1": 61.0,
+ "bubble2": 67.0,
+ "cards": [
+  76.5,
+  83.0,
+  90.0
+ ],
+ "ring": [
+  104.0,
+  108.0
+ ],
+ "voice": 108.0,
+ "wire_line": 114.0,
+ "outro": 118.0
+}
