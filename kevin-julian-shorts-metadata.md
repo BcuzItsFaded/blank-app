@@ -127,3 +127,24 @@ Which reality would you choose? 👇
 **TikTok caption:** Imagine discovering every life you could have lived. Which reality would you choose? And could you ever find your way back? #EscapeAnomalyStories #TheEndlessHotel #PsychologicalHorror #LiminalSpaces #AlternateReality #AnimatedHorror #ScaryStories
 
 **Tags:** the endless hotel, escape anomaly stories, psychological horror, alternate reality, liminal spaces, scary story, animated horror, creepy hotel, parallel universe, horror shorts, second person story, backrooms, doppelganger, hotel horror, animated short, youtube shorts
+
+---
+
+## Don't Open the Window (Part 2): The Boy Outside
+
+**Title:** He Looks Exactly Like My Brother… But He's Outside #shorts
+
+**Thumbnail text:** THE BOY OUTSIDE — "that's not your brother"  (thumbnails/dont-open-the-window-part-2-thumb-A.png)
+
+**Description:**
+Part 2. The pale fingers have Julian by the wrist. A stranger slams the window shut, but three black marks are already spreading on his skin. "Now it knows him."
+
+Trapped in a house seventeen years of missing people couldn't escape, Kevin hears a knock. A voice at the door. Julian's voice. But the real Julian is sitting right beside him…
+
+Don't open the window. Don't open the door. And whatever you hear… don't stop. 👇 Follow for Part 3.
+
+#DontOpenTheWindow #TheBoyOutside #HorrorShorts #CreepyStory #AnimatedHorror #ScaryStories #SupernaturalHorror #Part2 #shorts
+
+**TikTok caption:** The thing outside has Julian's face, Julian's voice, even Julian's shoes. So who's sitting next to you? Part 3 coming soon. #DontOpenTheWindow #TheBoyOutside #HorrorShorts #AnimatedHorror
+
+**Tags:** don't open the window, the boy outside, part 2, animated horror, scary story, creepy animation, doppelganger, horror shorts, supernatural horror, missing persons, portal horror, kevin and julian, cliffhanger, scary stories animated
