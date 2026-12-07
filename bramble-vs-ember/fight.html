@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Pix';font-weight:700;src:url(fonts/PixelifySans-700-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+.o{text-shadow:-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,4px 4px 0 #000,0 -4px 0 #000,0 4px 0 #000,-4px 0 0 #000,4px 0 0 #000,0 6px 0 #000}
+#cap{position:absolute;left:70px;width:940px;top:1290px;text-align:center;font:700 56px/1.15 'Pix';color:#fff21a;opacity:0}
+.nm{position:absolute;width:300px;margin-left:-150px;text-align:center;font:700 40px/1 'Pix';color:#fff;opacity:0}
+#ttl{position:absolute;left:40px;width:1000px;top:330px;text-align:center;font:700 96px/1.05 'Pix';color:#fff;opacity:0}
+#ttl i{display:block;font-style:normal;font-size:52px;color:#ffd45a;margin-top:24px}
+#big{position:absolute;left:40px;width:1000px;top:700px;text-align:center;font:700 120px/1.05 'Pix';color:#fff21a;opacity:0}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="ttl" class="o">BRAMBLE<i>vs EMBER</i></div>
+<div id="big" class="o"></div>
+<div class="nm o" id="nmB" style="color:#c8f07a">BRAMBLE</div>
+<div class="nm o" id="nmE" style="color:#7af0e6">EMBER</div>
+<div id="cap" class="o"></div>
+<div id="flash"></div>
+<script type="module">
+import * as THREE from "three";
+const SPEC = __SPEC__, V = SPEC.v, DUR = SPEC.dur;
+const W = 1080, H = 1920;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const hash = (x, y, s = 0) => { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: false });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8ad0ff); scene.fog = new THREE.Fog(0x8ad0ff, 38, 110);
+const camera = new THREE.PerspectiveCamera(50, W / H, .1, 400);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x3a5a2a, 1.25); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff0d0, 1.5); sun.position.set(8, 14, 10); scene.add(sun);
+
+// ---- voxel helpers: every block is a cube, one shared geometry per size, one material per colour
+const MC = new Map(), GC = new Map();
+function mat(c, o) { const k = c + (o ? JSON.stringify(o) : ''); if (!MC.has(k)) MC.set(k, new THREE.MeshLambertMaterial({ color: c, ...(o || {}) })); return MC.get(k); }
+function geo(w, h, d) { const k = w + ',' + h + ',' + d; if (!GC.has(k)) GC.set(k, new THREE.BoxGeometry(w, h, d)); return GC.get(k); }
+function B(p, w, h, d, c, x = 0, y = 0, z = 0, o) { const m = new THREE.Mesh(geo(w, h, d), mat(c, o)); m.position.set(x, y, z); p.add(m); return m; }
+function G(p, x = 0, y = 0, z = 0) { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; }
+const shade = (c, k) => { const col = new THREE.Color(c); col.offsetHSL(0, 0, k); return col.getHex(); };
+
+// ---- arena: a floating voxel island (grass top, dirt, stone), a stone platform, crates, trees, clouds
+const arena = G(scene);
+for (let x = -9; x <= 9; x++) for (let z = -7; z <= 7; z++) {
+  const d = Math.hypot(x / 1.08, z / .9); if (d > 8.4) continue;
+  const edge = d > 7.3 ? 0.04 : 0;
+  B(arena, 1, 1, 1, shade(0x5cc247, (hash(x, z, 1) - .5) * .12 - edge), x, -.5, z);
+  if (d < 7.6) for (let y = 1; y <= 2; y++) B(arena, 1, 1, 1, shade(0x7a5232, (hash(x, z, y + 3) - .5) * .1), x, -.5 - y, z);
+}
+for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) { if (Math.hypot(x / 1.08, z / .9) > 8 && hash(x, z, 9) > .5) B(arena, 1, 1, 1, 0x777c84, x, -3.5, z); }
+// stone platform (top at y=2)
+for (const x of [-6, -5]) for (const z of [-4, -3]) { B(arena, 1, 1, 1, 0x8a9098, x + .5, .5, z + .5); B(arena, 1, 1, 1, shade(0x9aa0a8, (hash(x, z, 4) - .5) * .1), x + .5, 1.5, z + .5); }
+// crates scattered
+for (const [x, z] of [[6.5, -3.5], [6.5, -2.5], [7.5, -3.5], [-2.5, 5.5]]) B(arena, 1, 1, 1, 0xa0692e, x, .5, z, undefined);
+for (const [x, z] of [[6.5, -2.5]]) B(arena, 1, 1, 1, 0xb87a3a, x, 1.5, z);
+// voxel trees on the back edge
+function tree(x, z, s = 1) { const t = G(arena, x, 0, z); for (let y = 0; y < 3; y++) B(t, .8 * s, 1 * s, .8 * s, 0x6a4422, 0, .5 + y * s, 0); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = 0; k < 2; k++) { if (Math.abs(i) + Math.abs(j) + k > 3) continue; B(t, s, s, s, shade(0x3f9a3a, (hash(i, j, k) - .5) * .1), i * s, 3.3 * s + k * s, j * s); } }
+tree(-7, -6, 1.1); tree(7, -5.5, .9); tree(-6.5, 5, .9); tree(8, 4, 1);
+// clouds
+const clouds = G(scene); for (let k = 0; k < 9; k++) { const c = G(clouds, -30 + k * 8 + hash(k, 1) * 4, 13 + hash(k, 2) * 6, -40 - hash(k, 3) * 30); for (let i = 0; i < 4; i++) B(c, 3 + hash(k, i) * 2, 1, 2.2, 0xffffff, i * 2.1 - 2.5, hash(k, i + 5) * .5, 0, { transparent: true, opacity: .95 }); }
+
+// ---- Bramble: olive critter, tan belly, red bandana, carries a crate (original design)
+const OL = 0x6f9a3c, OLL = 0x8fbb55, TAN = 0xe8cf9a, RED = 0xc8362b, BR = 0x6a3e1e;
+const bra = { root: G(scene) };
+{ const r = bra.root;
+  bra.hip = G(r, 0, .7, 0);
+  B(bra.hip, 1, 1, .8, OL, 0, .5, 0); B(bra.hip, .9, .5, .05, TAN, 0, .45, .42); B(bra.hip, 1.02, .16, .82, BR, 0, .05, 0);
+  bra.head = G(bra.hip, 0, 1.12, 0);
+  B(bra.head, 1.1, 1.0, 1.0, OLL, 0, .5, 0);
+  B(bra.head, .5, .32, .34, TAN, 0, .32, .62);
+  B(bra.head, .14, .1, .06, 0x222222, 0, .4, .8);
+  for (const s of [-1, 1]) { B(bra.head, .3, .34, .08, 0xffffff, s * .26, .58, .52); B(bra.head, .14, .16, .05, 0x111111, s * .26, .56, .57); B(bra.head, .24, .06, .1, 0x3c5a22, s * .26, .8, .5); B(bra.head, .24, .32, .14, OL, s * .5, .9, 0); B(bra.head, .14, .2, .1, TAN, s * .5, .9, .06); }
+  B(bra.head, 1.14, .18, 1.04, RED, 0, .92, 0);
+  B(bra.head, .24, .32, .1, RED, .66, .65, -.45).rotation.z = .6;
+  bra.armL = G(bra.hip, -.68, .9, 0); B(bra.armL, .3, .8, .3, OL, 0, -.4, 0); B(bra.armL, .32, .3, .32, TAN, 0, -.9, 0);
+  bra.armR = G(bra.hip, .68, .9, 0); B(bra.armR, .3, .8, .3, OL, 0, -.4, 0); B(bra.armR, .32, .3, .32, TAN, 0, -.9, 0);
+  bra.crate = B(bra.armR, .62, .62, .62, 0xb07a3a, 0, -1.0, .25); bra.crate.visible = false; B(bra.crate.parent, .66, .08, .66, 0x6a4422, 0, -.3, .25).visible = false;
+  bra.legL = G(r, -.3, .7, 0); B(bra.legL, .42, .7, .42, OL, 0, -.35, 0); B(bra.legL, .46, .2, .62, BR, 0, -.8, .1);
+  bra.legR = G(r, .3, .7, 0); B(bra.legR, .42, .7, .42, OL, 0, -.35, 0); B(bra.legR, .46, .2, .62, BR, 0, -.8, .1);
+  bra.tail = G(bra.hip, 0, .3, -.5); B(bra.tail, .3, .3, .35, OL, 0, 0, -.1);
+  bra.shield = G(r, 0, 1.4, 0); // tiki spirit mask, floats in front of Bramble
+  B(bra.shield, .9, .9, .5, 0x8a5a2a, 0, 0, 0); B(bra.shield, .5, .18, .06, 0xffd23a, 0, .2, .27); B(bra.shield, .18, .18, .06, 0xff3a2a, -.22, .16, .27); B(bra.shield, .18, .18, .06, 0xff3a2a, .22, .16, .27); bra.shield.visible = false;
+}
+// ---- Ember: teal dragon with a gold belly and horns, wings, tail (original design)
+const TE = 0x2aa6a0, BEL = 0xf2d27a, HO = 0xe8b43a, DT = 0x17605c;
+const emb = { root: G(scene) };
+{ const r = emb.root;
+  emb.body = G(r, 0, 1.2, 0);
+  B(emb.body, 1, .9, 1.5, TE, 0, 0, 0); B(emb.body, .7, .4, 1.2, BEL, 0, -.22, .05);
+  for (const [x, z, n] of [[-.35, .5, 'fLA'], [.35, .5, 'fRA'], [-.35, -.5, 'bLA'], [.35, -.5, 'bRA']]) { const L = G(emb.body, x, -.45, z); B(L, .3, .65, .3, TE, 0, -.32, 0); B(L, .34, .14, .42, HO, 0, -.7, .06); emb[n] = L; }
+  emb.neck = G(emb.body, 0, .45, .6); B(emb.neck, .6, .6, .5, TE, 0, .15, .15);
+  emb.head = G(emb.neck, 0, .45, .3);
+  B(emb.head, .95, .8, .9, TE, 0, .15, .1); B(emb.head, .55, .34, .7, TE, 0, .02, .75); B(emb.head, .5, .16, .6, BEL, 0, -.1, .72);
+  for (const s of [-1, 1]) { B(emb.head, .24, .4, .14, HO, s * .32, .58, -.2).rotation.z = -s * .35; B(emb.head, .24, .22, .06, 0xfff3c0, s * .26, .3, .48); B(emb.head, .12, .14, .05, 0x111111, s * .26, .3, .52); B(emb.head, .3, .08, .06, DT, s * .26, .45, .45); }
+  B(emb.head, .1, .1, .08, 0xffe080, 0, .02, 1.08);
+  emb.wingL = G(emb.body, -.5, .5, -.1); B(emb.wingL, 1.6, .06, 1.2, 0xbff3f0, -.8, 0, 0, { transparent: true, opacity: .85 });
+  emb.wingR = G(emb.body, .5, .5, -.1); B(emb.wingR, 1.6, .06, 1.2, 0xbff3f0, .8, 0, 0, { transparent: true, opacity: .85 });
+  emb.tailG = G(emb.body, 0, -.1, -.8);
+  let tp = emb.tailG; for (let k = 0; k < 4; k++) { const seg = G(tp, 0, 0, -.35); B(seg, .6 - k * .12, .5 - k * .08, .4, TE, 0, 0, -.15); if (k === 3) B(seg, .26, .26, .3, HO, 0, 0, -.35); tp = seg; }
+}
+// fire breath pool (voxel flames)
+const FIRE = []; for (let k = 0; k < 40; k++) { const m = B(scene, 1, 1, 1, 0xffb030, 0, -50, 0, { transparent: true, opacity: .95 }); FIRE.push(m); }
+// Glint the dragonfly
+const glint = G(scene);
+{ B(glint, .6, .12, .14, 0xffe14a, 0, 0, 0); B(glint, .14, .14, .14, 0x222222, .3, .02, 0); const wl = G(glint, -.1, .1, 0), wr = G(glint, .1, .1, 0); B(wl, .5, .02, .24, 0xf4fbff, -.25, 0, 0, { transparent: true, opacity: .7 }); B(wr, .5, .02, .24, 0xf4fbff, .25, 0, 0, { transparent: true, opacity: .7 }); glint.wl = wl; glint.wr = wr; }
+// fruit projectile and hit flash
+const fruit = B(scene, .32, .32, .32, 0xff9a1a, 0, -50, 0);
+const brokenBits = G(scene); const bits = []; for (let k = 0; k < 14; k++) bits.push(B(brokenBits, .2, .2, .2, 0x8a5a2a, 0, -50, 0));
+
+// ---- dark inverted-hull outlines on every block, same look as the Sonic vs Pikachu fight
+const OLM = new THREE.MeshBasicMaterial({ color: 0x14121c, side: THREE.BackSide });
+function outline(root, e) {
+  const ms = []; root.traverse((o) => { if (o.isMesh && !o.userData.ol) ms.push(o); });
+  ms.forEach((o) => { const g = o.geometry; g.computeBoundingBox(); const bb = g.boundingBox, sz = new THREE.Vector3(), c = new THREE.Vector3(); bb.getSize(sz); bb.getCenter(c);
+    if (Math.min(sz.x, sz.y, sz.z) < .06) return;
+    const g2 = g.clone(); g2.translate(-c.x, -c.y, -c.z); g2.scale((sz.x + e) / sz.x, (sz.y + e) / sz.y, (sz.z + e) / sz.z); g2.translate(c.x, c.y, c.z);
+    const m = new THREE.Mesh(g2, OLM); m.userData.ol = true; o.add(m); });
+}
+outline(bra.root, .07); outline(emb.root, .08); outline(glint, .03);
+
+// ---- camera keys per narration line: [pos0, look0, pos1, look1]
+const CAM = [
+ [[0, 4.5, 16], [0, 1.6, 0], [0, 5, 13], [0, 1.6, 0]],
+ [[-9, 4.5, 11], [0, 1.4, 0], [9, 4.5, 11], [0, 1.4, 0]],
+ [[4, 3, 6], [3, 1.8, 0], [3.5, 2.8, 5], [3, 1.8, 0]],
+ [[-3, 2.6, 7], [-3, 1.4, 0], [-3.4, 2.2, 6], [-3, 1.4, 0]],
+ [[-3, 2, 6.5], [-3.2, 1.3, 0], [-3.6, 1.8, 5.5], [-3.2, 1.3, 0]],
+ [[-3, 2, 6.5], [-3.2, 1.6, 0], [-3, 2.2, 6], [-3.2, 1.6, 0]],
+ [[-1.5, 2.2, 6], [-3, 1.6, 0], [-2, 2.4, 6], [-3, 1.5, 0]],
+ [[4, 2.6, 6], [3, 1.6, 0], [3.6, 2.6, 6], [3, 1.6, 0]],
+ [[4.8, 3, 5], [3.2, 1.8, 0], [4, 3, 5.2], [3.2, 1.8, 0]],
+ [[2, 3.4, 6], [3, 2, 0], [1.5, 3.8, 6], [3, 2, 0]],
+ [[0, 4.2, 13], [-1, 1.5, 0], [0, 4, 12], [-1, 1.5, 0]],
+ [[-2, 3.2, 10], [0, 1.4, 0], [2, 3.4, 9], [1, 1.4, 0]],
+ [[-2, 2.6, 8], [-2.5, 1.5, 0], [-2.5, 2.8, 8], [-2.5, 1.5, 0]],
+ [[1, 2.6, 6], [0, 1.3, 0], [0, 2.4, 6], [0, 1.3, 0]],
+ [[0, 2.4, 7], [0, 1.2, 0], [-1.5, 2.8, 5], [-1.5, 1.4, 0]],
+ [[-4, 4.5, 8], [-4, 1.8, -2], [-4.5, 4.5, 6], [-4.5, 2, -2]],
+ [[-3, 3.6, 4], [-5.5, 2, -3.5], [-3.5, 4, 4], [-5.5, 2, -3.5]],
+ [[-1, 4.5, 6], [-4.5, 2, -2.5], [-2, 4.2, 5], [-5, 2, -3]],
+ [[-6, 4, 6], [-4, 1.5, -2], [-3.5, 3, 7], [-4.8, 1.5, -2]],
+ [[-6, 2.2, 3], [-5.5, 1.2, -3.5], [-5.5, 2.2, 5], [-5.5, 1, -3.5]],
+ [[0, 3, 10], [-5.5, 1, -3.5], [0, 4, 12], [-2, 1.2, 0]],
+ [[8, 4, 6], [0, 1.2, 0], [-8, 4, 6], [0, 1.2, 0]],
+ [[6, 3.5, 9], [3, 1.5, 0], [4, 3.5, 8], [3, 1.5, 0]],
+ [[0, 4.5, 11], [0, 2, 0], [0, 4.5, 10], [0, 2, 0]],
+ [[0, 2.6, 8], [0, 1.4, 0], [0, 2.6, 7.4], [0, 1.4, 0]],
+];
+
+function placeChar(c, o) {
+  c.root.position.set(o.x, o.y, o.z); c.root.rotation.set(o.pitch || 0, o.yaw || 0, o.roll || 0, 'YXZ');
+}
+const yawTo = (dx, dz) => Math.atan2(dx, dz);
+
+// ---- choreography: pose(line, u, t) fills the state
+function pose(i, u, t) {
+  const S = {
+    b: { x: -3.2, y: 0, z: 0, yaw: PI_2, roll: 0, pitch: 0, spin: 0, walk: 0, armR: 0, shield: 0, crate: false, fall: 0 },
+    e: { x: 3.2, y: 0, z: 0, yaw: -PI_2, roll: 0, pitch: 0, wing: Math.sin(t * 2) * .05, fire: 0, fx: 0, fy: 0, fz: 0, fdx: -1, fdz: 0, walk: 0, tail: Math.sin(t * 2.3) * .25 },
+    fruit: null, flash: 0, big: null, win: false, glintR: 1.8, glintH: 2.6, glintC: [3, 0, 0],
+  };
+  const idleB = Math.sin(t * 3) * .05, idleE = Math.sin(t * 2.5) * .05;
+  S.b.y = idleB; S.e.y = idleE;
+  if (i === 0 || i === 1 || i === 2) { S.glintC = [3, 2.6, 0]; S.glintR = 2.8; }
+  if (i >= 3 && i <= 6) { S.b.walk = (i === 4 ? Math.sin(t * 8) * .6 : 0); S.b.armR = i === 6 ? -1.2 : 0; S.b.crate = i === 6; S.b.shield = i === 5 ? 1 : 0; S.glintC = [3, 2.2, 0]; }
+  if (i >= 7 && i <= 9) { S.e.fire = i === 8 ? sm(.2, .6, u) * .7 : 0; S.e.fdx = -1; S.glintC = [3.4, 3.2, 0]; S.glintR = 1.6; }
+  if (i === 10) { const k = sm(0, 1, u); S.b.x = lerp(-3.2, -1.4, k); S.b.spin = u * PI * 6; S.b.walk = 1; }
+  if (i === 11) { S.b.x = -1.4; S.b.yaw = PI_2; S.e.x = lerp(3.2, 4.4, sm(0, .5, u)); S.e.y = Math.sin(u * PI) * 1.2 + idleE; S.e.fire = sm(.05, .3, u) * (1 - sm(.85, 1, u)); S.e.fdx = -1; S.e.fdz = 0; S.glintC = [4, 3.6, 0]; }
+  if (i === 12) { S.b.x = -1.4; S.b.shield = sm(0, .2, u) * (1 - sm(.85, 1, u)); S.b.armR = -1.4 * sm(.3, .5, u); S.fruit = { from: [-1.4, 1.8, 0], to: [3.8, 1.6, 0], p: sm(.2, .9, u) }; S.e.x = 4.4; }
+  if (i === 13) { S.b.x = -1.4; S.e.x = lerp(4.4, 5.6, sm(0, .4, u)); S.e.roll = sm(0, .5, u) * .9 * (1 - sm(.7, 1, u) * .5); S.e.y = idleE + Math.sin(u * PI) * .6; S.e.pitch = 0; S.flash = (u < .05 ? .35 : 0); }
+  if (i === 14) { const k = sm(0, .45, u); S.e.x = lerp(5.6, .3, sm(0, .5, u)); S.e.yaw = -PI_2; S.b.x = lerp(-1.4, -5, sm(.45, 1, u)); S.b.roll = sm(.45, 1, u) * 1.2; S.b.y = sm(.45, 1, u) * .2; S.flash = (u > .49 && u < .53) ? .35 : 0; S.e.walk = 1; }
+  if (i === 15) { S.b.x = lerp(-5, -5.5, sm(0, 1, u)); S.b.z = lerp(0, -3.5, sm(0, 1, u)); S.b.y = lerp(0, 2, sm(0, 1, u)) + Math.sin(u * PI) * 1.6; S.b.spin = u * PI * 2; S.e.x = lerp(.3, -1.2, sm(0, 1, u)); S.e.z = 0; S.e.walk = 1; S.b.walk = 1; }
+  if (i === 16) { S.b.x = -5.5; S.b.z = -3.5; S.b.y = 2; S.e.x = lerp(-1.2, -2.2, u); S.e.z = lerp(0, 3, u); S.e.y = sm(0, .6, u) * 2.5; S.e.wing = Math.sin(t * 14) * .8; S.e.yaw = yawTo(-1, 1); S.glintC = [-2, 4, 2]; S.glintR = 2; }
+  if (i === 17) { S.b.x = -5.5; S.b.z = -3.5; S.b.y = 2; S.b.shield = 1 - sm(.3, .6, u); S.e.x = -2.2; S.e.z = 3; S.e.y = 2.5; S.e.yaw = yawTo(-3.3, -6.5); S.e.wing = Math.sin(t * 10) * .4; S.e.fire = sm(.1, .3, u) * (1 - sm(.85, 1, u)); S.e.fx = -2.2; S.e.fy = 2.5 + .3; S.e.fz = 3; S.e.fdx = -3.3; S.e.fdz = -6.5; S.glintC = [-3, 4, 2]; }
+  if (i === 18) { const dash = sm(0, .6, u); S.b.x = -5.5; S.b.z = -3.5; S.b.y = 2; S.b.spin = u * PI * 8 * (1 - sm(.6, 1, u) * .5); S.e.x = lerp(-2.2, -4.2, dash); S.e.z = lerp(3, -2.8, dash); S.e.y = lerp(2.5, 2, dash); S.e.yaw = yawTo(-1, -2.5); S.e.wing = 0; S.flash = (u > .59 && u < .64) ? .5 : 0; }
+  if (i === 19) { S.e.x = -4.2; S.e.z = -2.8; S.e.y = 2; S.e.yaw = yawTo(-1, -2.5); S.b.x = -5.5; S.b.z = -3.5; S.b.y = 2 - sm(0, 1, u) * .8; S.b.pitch = 0; S.b.roll = -sm(0, .7, u) * PI / 2; S.b.spin = 0; S.e.wing = 0; S.glintC = [-4, 3.6, -2]; }
+  if (i === 20) { S.b.x = -5.5; S.b.z = -3.5; S.b.y = 1.2; S.b.roll = -PI / 2; S.e.x = lerp(-4.2, 0, sm(0, 1, u)); S.e.z = lerp(-2.8, 0, sm(0, 1, u)); S.e.y = lerp(2, 0, sm(0, 1, u)); S.e.yaw = yawTo(0, 1); S.glintC = [0, 2.6, 0]; }
+  if (i === 21) { S.b.x = -5.5; S.b.z = -3.5; S.b.y = 1.2; S.b.roll = -PI / 2; S.e.x = 0; S.e.z = 0; S.e.yaw = yawTo(-1, 0); S.e.wing = Math.sin(t * 3) * .2; S.glintC = [0, 2.6, 0]; }
+  if (i === 22) { S.b.x = -5.5; S.b.z = -3.5; S.b.y = 1.2; S.b.roll = -PI / 2; S.e.x = 0; S.e.z = 0; S.e.yaw = yawTo(-1, 0); S.e.wing = Math.sin(t * 2) * .3; S.glintC = [0, 2.6, 0]; }
+  if (i === 23) { S.b.x = -5.5; S.b.z = -3.5; S.b.y = 1.2; S.b.roll = -PI / 2; S.e.x = 0; S.e.z = 0; S.e.yaw = 0; S.e.wing = .5 + .5 * sm(0, .5, u) + Math.sin(t * 2) * .1; S.big = 'EMBER WINS'; S.glintC = [0, 3.2, 0]; }
+  if (i === 24) { S.b.x = -5.5; S.b.z = -3.5; S.b.y = 1.2; S.b.roll = -PI / 2; S.e.x = 0; S.e.z = 0; S.e.yaw = yawTo(-.2, 1); S.e.wing = Math.sin(t * 2) * .3; S.glintC = [0, 3.2, 0]; }
+  return S;
+}
+const PI = Math.PI, PI_2 = Math.PI / 2;
+
+// ---- frame
+function lineOf(t) { let i = 0; for (let k = 0; k < V.length; k++) if (t >= V[k].t) i = k; return i; }
+const cap = document.getElementById('cap'), ttl = document.getElementById('ttl'), big = document.getElementById('big'), flash = document.getElementById('flash');
+const nmB = document.getElementById('nmB'), nmE = document.getElementById('nmE');
+let lastCap = -1;
+const sky = [0x2a1d4a, 0x8ad0ff, 0xffb070, 0xffd07a];
+function renderAt(t) {
+  t = clamp(t, 0, DUR);
+  const i = lineOf(t), v = V[i], u = clamp((t - v.t) / v.dur);
+  const S = pose(i, u, t);
+  // characters
+  placeChar(bra, { x: S.b.x, y: S.b.y, z: S.b.z, yaw: S.b.yaw + S.b.spin, roll: S.b.roll, pitch: S.b.pitch });
+  bra.hip.position.y = .7 + Math.abs(Math.sin(t * 9)) * .05 * (S.b.walk ? 1 : 0);
+  bra.legL.rotation.x = Math.sin(t * 9) * .7 * S.b.walk; bra.legR.rotation.x = -Math.sin(t * 9) * .7 * S.b.walk;
+  bra.armL.rotation.x = -Math.sin(t * 9) * .5 * S.b.walk; bra.armR.rotation.x = S.b.armR - Math.sin(t * 9) * .4 * S.b.walk;
+  bra.shield.visible = S.b.shield > .02; bra.shield.position.set(0, 1.4, 0); bra.shield.scale.setScalar(Math.max(.001, S.b.shield));
+  bra.shield.position.set(0, 1.4, .95);
+  bra.crate.parent.visible = true; bra.crate.visible = S.b.crate; bra.crate.parent.children[bra.crate.parent.children.length - 1].visible = S.b.crate;
+  bra.tail.rotation.y = Math.sin(t * 3) * .4;
+  placeChar(emb, { x: S.e.x, y: S.e.y, z: S.e.z, yaw: S.e.yaw, roll: S.e.roll || 0, pitch: S.e.pitch || 0 });
+  emb.body.position.y = 1.2;
+  emb.fLA.rotation.x = Math.sin(t * 9) * .5 * S.e.walk; emb.bRA.rotation.x = Math.sin(t * 9) * .5 * S.e.walk;
+  emb.fRA.rotation.x = -Math.sin(t * 9) * .5 * S.e.walk; emb.bLA.rotation.x = -Math.sin(t * 9) * .5 * S.e.walk;
+  emb.wingL.rotation.z = S.e.wing * .6 + .25; emb.wingR.rotation.z = -S.e.wing * .6 - .25;
+  emb.wingL.position.x = -.5; emb.wingR.position.x = .5;
+  emb.tailG.rotation.y = S.e.tail;
+  // fire breath: voxel flames along a line from the mouth
+  const fo = new THREE.Vector3(); emb.head.getWorldPosition(fo);
+  const ex = S.e.fx || S.e.x, ey = S.e.fy || (S.e.y + 1.9), ez = S.e.fz || S.e.z;
+  const dir = new THREE.Vector3(S.e.fdx, 0, S.e.fdz).normalize();
+  if (S.e.fdx === -1 && !S.e.fdz) dir.set(-1, 0, 0);
+  FIRE.forEach((m, k) => {
+    const on = S.e.fire > .05 && k < Math.round(S.e.fire * 40);
+    if (!on) { m.position.set(0, -50, 0); return; }
+    const d = (k / 40) * 5.2 * S.e.fire + .6 + hash(k, Math.floor(t * 15), 2) * .5;
+    const sway = (hash(k, Math.floor(t * 15), 7) - .5) * .8 * (k / 40);
+    m.position.set(fo.x + dir.x * d, fo.y + (S.e.fy ? 0 : 0) + sway, fo.z + dir.z * d + sway * .5);
+    if (S.e.fx) m.position.set(ex + dir.x * d, ey + sway, ez + dir.z * d + sway * .5);
+    const s = (.45 + (k / 40) * .8) * (1 + hash(k, Math.floor(t * 15), 3) * .4);
+    m.scale.setScalar(s); m.material.color.set(k % 3 === 0 ? 0xffe070 : k % 3 === 1 ? 0xffa030 : 0xff6020);
+  });
+  // fruit
+  if (S.fruit) { const f = S.fruit; const p = f.p; fruit.position.set(lerp(f.from[0], f.to[0], p), lerp(f.from[1], f.to[1], p) + Math.sin(p * PI) * 1.4, lerp(f.from[2], f.to[2], p)); fruit.rotation.y = t * 8; } else fruit.position.set(0, -50, 0);
+  // Glint orbits Ember
+  const ga = t * 4; glint.position.set(S.glintC[0] + Math.cos(ga) * S.glintR, S.glintC[1] + Math.sin(ga * .5) * .4, S.glintC[2] + Math.sin(ga) * S.glintR * .6);
+  glint.rotation.y = -ga + PI / 2; glint.wl.rotation.z = Math.sin(t * 40) * .9; glint.wr.rotation.z = -Math.sin(t * 40) * .9;
+  // hit debris
+  bits.forEach((m, k) => { const ph = hash(k, 5, 1), on = S.flash > 0 && i === 18 && u > .6; if (on) { const tt = (u - .6) * 6; m.position.set(-5 + Math.cos(k * 1.7) * tt * 1.6, 2 + tt * .6 - tt * tt * .3 + ph, -3.5 + Math.sin(k * 1.7) * tt * 1.6); } else m.position.set(0, -50, 0); });
+  // sky by section
+  const sk = i <= 2 ? sky[0] : i <= 9 ? sky[1] : i <= 18 ? sky[2] : sky[3];
+  scene.background.set(sk); scene.fog.color.set(sk);
+  hemi.intensity = i <= 2 ? .7 : 1.25; sun.intensity = i <= 2 ? .4 : 1.5;
+  // camera
+  const c = CAM[i] || CAM[CAM.length - 1], ce = sm(0, 1, u);
+  const sh = i === 14 || i === 18 ? .06 * (S.flash > 0 ? 1 : 0) : 0;
+  camera.position.set(lerp(c[0][0], c[2][0], ce) + Math.sin(t * 60) * sh, lerp(c[0][1], c[2][1], ce), lerp(c[0][2], c[2][2], ce));
+  camera.lookAt(lerp(c[1][0], c[3][0], ce), lerp(c[1][1], c[3][1], ce), lerp(c[1][2], c[3][2], ce));
+  // name tags follow the fighters
+  const proj = (x, y, z, el) => { const p = new THREE.Vector3(x, y, z).project(camera); el.style.left = ((p.x + 1) / 2 * W) + 'px'; el.style.top = ((1 - p.y) / 2 * H) + 'px'; };
+  proj(bra.root.position.x, 3.2, bra.root.position.z, nmB); nmB.style.opacity = i >= 3 && i !== 20 && !(i === 15) ? 1 : (i >= 15 && i <= 19 ? 0 : (i >= 3 ? .9 : 0));
+  proj(emb.root.position.x, 3.6, emb.root.position.z, nmE); nmE.style.opacity = i >= 7 && i <= 14 ? 1 : (i >= 21 ? 0 : 0.9 * (i >= 7 ? 1 : 0));
+  if (i <= 2) { nmB.style.opacity = 0; nmE.style.opacity = 0; }
+  // text
+  ttl.style.opacity = i === 0 ? sm(0, .2, t) * (1 - sm(7, 8, t)) : 0;
+  if (lastCap !== i) { lastCap = i; cap.textContent = v.text; }
+  cap.style.opacity = i === 0 && t < 7 ? 0 : 1;
+  big.style.opacity = S.big ? sm(0, .15, u) * (1 - sm(.9, 1, u)) : 0; if (S.big) big.textContent = S.big;
+  flash.style.opacity = S.flash || 0;
+  renderer.render(scene, camera);
+}
+window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+</script>
+</div></body></html>
