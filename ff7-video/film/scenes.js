@@ -12,7 +12,7 @@ const CH = {
   zack: { hair: 'short', hairC: '#141414', top: '#3a5a9a', pants: '#2a2a3a', shoes: '#1a1a1a', h: 790, seed: 936, skin: '#ecc8a8' },
   troop: { hair: 'helmet', hairC: '#4a5a6a', top: '#3a4a5a', pants: '#2a3440', shoes: '#141418', h: 770, seed: 937, skin: '#c8c8d0' },
 };
-const f1 = (o = {}) => face(o);
+let f1 = (o = {}) => face(o);
 function cam(lt, d, z = 0.07) { const k = clamp(lt / Math.max(d, 0.5)); camera(lt, d, { z0: 1.0, z1: 1.0 + z * k, x0: 540, x1: 540, y0: 960, y1: 960 }); }
 function bg(c1, c2) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600); }
 function stars(n = 40) { for (let i = 0; i < n; i++) { ctx.globalAlpha = 0.4 + 0.4 * Math.sin(T * 2 + i); circ(hash(i) * W, hash(i + 9) * 900, 3, '#ffffff'); } ctx.globalAlpha = 1; }
@@ -34,7 +34,7 @@ function flash(t0, c = '#ffffff') { if (T > t0 && T < t0 + 0.15) { ctx.globalAlp
 function bubble(x, y, w, h, c = '#ffffff') { ell(x + w / 2, y + h / 2, w / 2, h / 2, 0, c); circ(x + w * 0.15, y + h + 40, 22, c); circ(x + w * 0.08, y + h + 90, 12, c); }
 function pod(x, y, s, who, fo, on = 1) { push(x, y, 0, s); rrect(-120, -500, 240, 540, 40, 'rgba(90,242,168,0.25)'); ctx.strokeStyle = MAKO; ctx.lineWidth = 8; ctx.strokeRect(-120, -500, 240, 540); rect(-140, 40, 280, 40, '#3a4058'); rect(-140, -540, 280, 40, '#3a4058'); if (on) { ctx.save(); ctx.beginPath(); ctx.rect(-120, -500, 240, 540); ctx.clip(); person({ ...who, x: 0, y: -30, h: 480, noArms: true, faceExtra: fo }); ctx.restore(); } for (let i = 0; i < 6; i++) { const q = (T * 0.4 + i / 6) % 1; ctx.globalAlpha = 0.6; circ(-80 + hash(i) * 160, 20 - q * 520, 8, MAKO); } ctx.globalAlpha = 1; pop(); }
 function puzzle(x, y, k) { for (let i = 0; i < 6; i++) { const tx = x + (i % 3) * 190 - 190, ty = y + Math.floor(i / 3) * 190 - 95, a = (1 - k) * (hash(i) * 2 - 1); push(tx + (1 - k) * (hash(i + 4) - 0.5) * 900, ty + (1 - k) * (hash(i + 8) - 0.5) * 900, a * 3, 1); rrect(-90, -90, 180, 180, 16, ['#6a8ab8', '#e88aa8', '#f2d878', '#5af2a8', '#c8a0e8', '#f28a32'][i]); pop(); } }
-const P1 = (o, x, y, extra = {}) => person({ ...o, x, y, ...extra });
+let P1 = (o, x, y, extra = {}) => person({ ...o, x, y, ...extra });
 const SHOTS = []; const shot = (start, fn) => SHOTS.push({ start, fn });
 function build() {
   SHOTS.length = 0;
@@ -117,7 +117,7 @@ function build() {
     sign(60, 160, 960, 130, 'THE LIFESTREAM RISES', S(25) + 0.1, { size: 58 }); if (T > ta) sign(60, 330, 960, 130, "AERITH'S PRESENCE", ta, { size: 56, color: '#e88aa8' }); });
   // 26 — 500 years later
   shot(S(26), (lt, d) => { cam(lt, d); bg('#a8d8e8', '#e8f0d8'); circ(860, 380, 120, '#fff0b0'); rect(0, 1500, W, 420, '#4a8a4a'); for (let i = 0; i < 6; i++) { const x = i * 190 - 20, h2 = 300 + hash(i + 60) * 400; rect(x, 1500 - h2, 150, h2, '#6a6a68'); for (let r = 0; r < 5; r++) circ(x + 30 + (r * 17) % 90, 1500 - h2 + 60 + r * 70, 12, '#3a8a3a'); poly([x, 1500 - h2, x + 150, 1500 - h2, x + 75, 1500 - h2 - 40], '#4a8a4a'); }
-    push(300, 1760, 0, 1.2); ell(0, -100, 150, 70, 0, '#c84a2a'); circ(150, -140, 50, '#c84a2a'); for (const lx of [-90, -30, 60, 120]) line(lx, -50, lx, 30, 20, '#a83a1e'); line(-150, -110, -230, -60, 18, '#f28a32'); circ(150, -150, 8, '#1a1a1a'); pop();
+    beast(300, 1760, 1.3);
     sign(60, 160, 960, 130, '500 YEARS LATER', S(26) + 0.1, { size: 70 }); if (T > at(26, 'ruins')) sign(60, 330, 960, 130, 'NATURE RECLAIMS MIDGAR', at(26, 'ruins'), { size: 50, color: '#2a6a3a' }); });
   // 27 — not simply about saving the world
   shot(S(27), (lt, d) => { cam(lt, d, 0.1); bg('#10141e', '#2a2040'); swirl(540, 960, 600, MAKO, 0.25); stars(30); meteor(540, 760, 0.9, 0.7); sign(60, 160, 960, 140, 'NOT JUST ABOUT\nSAVING THE WORLD', S(27) + 0.1, { size: 62 }); });
