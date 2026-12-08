@@ -148,3 +148,19 @@ Don't open the window. Don't open the door. And whatever you hear… don't stop.
 **TikTok caption:** The thing outside has Julian's face, Julian's voice, even Julian's shoes. So who's sitting next to you? Part 3 coming soon. #DontOpenTheWindow #TheBoyOutside #HorrorShorts #AnimatedHorror
 
 **Tags:** don't open the window, the boy outside, part 2, animated horror, scary story, creepy animation, doppelganger, horror shorts, supernatural horror, missing persons, portal horror, kevin and julian, cliffhanger, scary stories animated
+
+---
+
+## Stonehenge Apocalypse: The Dead Shall Rise (2:07)
+
+**Title:** Stonehenge Apocalypse: The Dead Shall Rise 🗿🧟 #Shorts
+
+**Description:**
+4,000 years ago, a tribe uncovered a black stone beneath Stonehenge… and woke something that should never have been buried. The dead rise. A druid named Eogan has one night to finish the circle before the eclipse — and the price is his life. But the story doesn't end there… 👁️
+Fictional alternate history: Stonehenge's original construction predates the earliest historical accounts of druids by thousands of years.
+
+**Hashtags:** #Stonehenge #Zombies #HorrorShorts #AncientHorror #Druids #AnimatedHorror #Shorts #ZombieApocalypse #Mythology #Supernatural
+
+**Tags:** stonehenge, stonehenge apocalypse, zombie apocalypse, ancient horror, druids, animated horror story, horror shorts, zombie survival, alternate history, supernatural, eogan the druid, the dead shall rise
+
+**TikTok caption:** The dead rose at Stonehenge… and one druid paid the ultimate price 🗿🧟 #stonehenge #zombies #horrorstory #fyp
