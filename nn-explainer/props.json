@@ -1,0 +1,469 @@
+{
+ "theme": "flat-motion-graphics",
+ "cuts": [
+  {
+   "id": "hook",
+   "type": "hero_title",
+   "in_seconds": 0,
+   "out_seconds": 4,
+   "text": "How Neural Networks Learn",
+   "subtitle": "In 30 seconds",
+   "backgroundColor": "#0F172A"
+  },
+  {
+   "id": "guess",
+   "type": "callout",
+   "in_seconds": 4,
+   "out_seconds": 9,
+   "title": "Step 1: Guess",
+   "text": "Show the network a photo. With random weights, it guesses: \"dog\". The photo is a cat.",
+   "callout_type": "info",
+   "accentColor": "#22D3EE",
+   "backgroundColor": "#0F172A"
+  },
+  {
+   "id": "error",
+   "type": "stat_card",
+   "in_seconds": 9,
+   "out_seconds": 13,
+   "stat": "92% wrong",
+   "subtitle": "Step 2: Measure the error with a loss function",
+   "accentColor": "#F97316",
+   "backgroundColor": "#0F172A"
+  },
+  {
+   "id": "backprop",
+   "type": "callout",
+   "in_seconds": 13,
+   "out_seconds": 18,
+   "title": "Step 3: Backpropagate",
+   "text": "Trace the blame backward. Nudge every weight a tiny step in the direction that shrinks the error.",
+   "callout_type": "tip",
+   "accentColor": "#A78BFA",
+   "backgroundColor": "#0F172A"
+  },
+  {
+   "id": "loss",
+   "type": "line_chart",
+   "in_seconds": 18,
+   "out_seconds": 25,
+   "title": "Repeat millions of times: loss falls",
+   "chartSeries": [
+    {
+     "label": "Loss",
+     "data": [
+      {
+       "x": 0,
+       "y": 2.48
+      },
+      {
+       "x": 2,
+       "y": 2.002
+      },
+      {
+       "x": 4,
+       "y": 1.619
+      },
+      {
+       "x": 6,
+       "y": 1.312
+      },
+      {
+       "x": 8,
+       "y": 1.067
+      },
+      {
+       "x": 10,
+       "y": 0.87
+      },
+      {
+       "x": 12,
+       "y": 0.713
+      },
+      {
+       "x": 14,
+       "y": 0.587
+      },
+      {
+       "x": 16,
+       "y": 0.486
+      },
+      {
+       "x": 18,
+       "y": 0.405
+      },
+      {
+       "x": 20,
+       "y": 0.34
+      },
+      {
+       "x": 22,
+       "y": 0.288
+      },
+      {
+       "x": 24,
+       "y": 0.247
+      },
+      {
+       "x": 26,
+       "y": 0.214
+      },
+      {
+       "x": 28,
+       "y": 0.187
+      },
+      {
+       "x": 30,
+       "y": 0.166
+      },
+      {
+       "x": 32,
+       "y": 0.149
+      },
+      {
+       "x": 34,
+       "y": 0.135
+      },
+      {
+       "x": 36,
+       "y": 0.124
+      },
+      {
+       "x": 38,
+       "y": 0.115
+      },
+      {
+       "x": 40,
+       "y": 0.108
+      }
+     ]
+    }
+   ],
+   "chartColors": [
+    "#34D399"
+   ],
+   "showGrid": true,
+   "xLabel": "Training steps",
+   "yLabel": "Loss",
+   "backgroundColor": "#0F172A"
+  },
+  {
+   "id": "close",
+   "type": "text_card",
+   "in_seconds": 25,
+   "out_seconds": 30,
+   "text": "Guess. Measure. Adjust. Repeat.",
+   "color": "#F8FAFC",
+   "backgroundColor": "#0F172A"
+  }
+ ],
+ "overlays": [],
+ "captions": [
+  {
+   "word": "Neural",
+   "startMs": 400,
+   "endMs": 760,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "networks",
+   "startMs": 760,
+   "endMs": 1120,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "learn",
+   "startMs": 1120,
+   "endMs": 1480,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "by",
+   "startMs": 1480,
+   "endMs": 1839,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "trial",
+   "startMs": 1839,
+   "endMs": 2199,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "and",
+   "startMs": 2199,
+   "endMs": 2560,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "error.",
+   "startMs": 2560,
+   "endMs": 2920,
+   "pageBreakAfter": true
+  },
+  {
+   "word": "First,",
+   "startMs": 4200,
+   "endMs": 4560,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "they",
+   "startMs": 4560,
+   "endMs": 4920,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "guess.",
+   "startMs": 4920,
+   "endMs": 5280,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "With",
+   "startMs": 5280,
+   "endMs": 5640,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "random",
+   "startMs": 5640,
+   "endMs": 6000,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "weights,",
+   "startMs": 6000,
+   "endMs": 6360,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "the",
+   "startMs": 6360,
+   "endMs": 6720,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "answer",
+   "startMs": 6720,
+   "endMs": 7080,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "is",
+   "startMs": 7080,
+   "endMs": 7439,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "wrong.",
+   "startMs": 7439,
+   "endMs": 7800,
+   "pageBreakAfter": true
+  },
+  {
+   "word": "Next,",
+   "startMs": 9200,
+   "endMs": 9559,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "a",
+   "startMs": 9559,
+   "endMs": 9920,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "loss",
+   "startMs": 9920,
+   "endMs": 10280,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "function",
+   "startMs": 10280,
+   "endMs": 10639,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "measures",
+   "startMs": 10639,
+   "endMs": 11000,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "just",
+   "startMs": 11000,
+   "endMs": 11360,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "how",
+   "startMs": 11360,
+   "endMs": 11719,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "wrong.",
+   "startMs": 11719,
+   "endMs": 12079,
+   "pageBreakAfter": true
+  },
+  {
+   "word": "Then",
+   "startMs": 13200,
+   "endMs": 13559,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "backpropagation",
+   "startMs": 13559,
+   "endMs": 13920,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "traces",
+   "startMs": 13920,
+   "endMs": 14280,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "the",
+   "startMs": 14280,
+   "endMs": 14639,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "blame",
+   "startMs": 14639,
+   "endMs": 15000,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "backward,",
+   "startMs": 15000,
+   "endMs": 15360,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "nudging",
+   "startMs": 15360,
+   "endMs": 15719,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "every",
+   "startMs": 15719,
+   "endMs": 16079,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "weight",
+   "startMs": 16079,
+   "endMs": 16439,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "a",
+   "startMs": 16439,
+   "endMs": 16799,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "little.",
+   "startMs": 16799,
+   "endMs": 17160,
+   "pageBreakAfter": true
+  },
+  {
+   "word": "Repeat",
+   "startMs": 18200,
+   "endMs": 18560,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "that",
+   "startMs": 18560,
+   "endMs": 18919,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "millions",
+   "startMs": 18919,
+   "endMs": 19280,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "of",
+   "startMs": 19280,
+   "endMs": 19640,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "times,",
+   "startMs": 19640,
+   "endMs": 20000,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "and",
+   "startMs": 20000,
+   "endMs": 20360,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "the",
+   "startMs": 20360,
+   "endMs": 20720,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "loss",
+   "startMs": 20720,
+   "endMs": 21080,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "keeps",
+   "startMs": 21080,
+   "endMs": 21439,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "falling.",
+   "startMs": 21439,
+   "endMs": 21799,
+   "pageBreakAfter": true
+  },
+  {
+   "word": "Guess.",
+   "startMs": 25500,
+   "endMs": 25860,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "Measure.",
+   "startMs": 25860,
+   "endMs": 26220,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "Adjust.",
+   "startMs": 26220,
+   "endMs": 26580,
+   "pageBreakAfter": false
+  },
+  {
+   "word": "Repeat.",
+   "startMs": 26580,
+   "endMs": 26940,
+   "pageBreakAfter": true
+  }
+ ],
+ "audio": {},
+ "captionStyle": {
+  "wordsPerPage": 4,
+  "fontSize": 44,
+  "bottomOffset": 30
+ }
+}
