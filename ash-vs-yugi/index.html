@@ -63,7 +63,9 @@ function ring(cx,cy,r,c,w=2){for(let a=0;a<PI*2;a+=1/Math.max(r,4)){R(cx+cs(a)*r
 function ln(x1,y1,x2,y2,c,w=1){const n=Math.max(Math.abs(x2-x1),Math.abs(y2-y1),1);for(let i=0;i<=n;i++)R(x1+(x2-x1)*i/n,y1+(y2-y1)*i/n,w,w,c)}
 function spark(x,y,s,c='#fff'){R(x-s,y,s*2+1,1,c);R(x,y-s,1,s*2+1,c);R(x-1,y-1,3,3,'#fff')}
 function bolt(x1,y1,x2,y2,t,c='#fff36b',w=3){let px=x1,py=y1;for(let i=1;i<=8;i++){const nx=lp(x1,x2,i/8),ny=lp(y1,y2,i/8)+(i<8?(rnd(fl(t*16)+i*3)-.5)*22:0);ln(px,py,nx,ny,'#ff9a1f',w+2);ln(px,py,nx,ny,c,w);px=nx;py=ny}}
-function label(s,x,y,c='#fff',size=10,al='center'){g.font=`${size}px "Press Start 2P"`;g.textAlign=al;g.fillStyle='#000';g.fillText(s,x+1,y+2);g.fillStyle=c;g.fillText(s,x,y)}
+let LQ=[],DEF=false;
+function label(s,x,y,c='#fff',size=10,al='center'){if(DEF){LQ.push([s,x,y,c,size,al]);return}drawLabel(s,x,y,c,size,al)}
+function drawLabel(s,x,y,c,size,al){g.font=`${size}px "Press Start 2P"`;g.textAlign=al;g.fillStyle='#000';g.fillText(s,x+1,y+2);g.fillStyle=c;g.fillText(s,x,y)}
 function banner(s,y,c='#f6c945',size=12,k=1){const w=g.measureText?0:0;g.font=`${size}px "Press Start 2P"`;const tw=g.measureText(s).width+24;R(W/2-tw/2*k,y-size-6,tw*k,size+14,'rgba(10,6,30,.82)');R(W/2-tw/2*k,y-size-6,tw*k,2,c);R(W/2-tw/2*k,y+6,tw*k,2,c);if(k>.98)label(s,W/2,y,c,size)}
 function typed(s,p){return s.slice(0,Math.max(0,Math.ceil(s.length*cl(p,0,1))))}
 /* sprite factory: draws rects into an offscreen canvas, then adds outline + edge shading */
@@ -358,9 +360,14 @@ const TOTAL=TL.total;
 const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tg=tmp.getContext('2d');
 let playing=false,tNow=0,base=0,t0=0,last=-1,lastW=-2,seeking=false,vox=true;const aud=$('aud');
 const idxAt=t=>{let i=0;while(i<S.length-1&&t>=S[i+1].start)i++;return i};
-function render(t){const i=idxAt(t),s=S[i],p=cl((t-s.start)/s.dur,0,1);SHK=0;g.clearRect(0,0,W,H);SCN[s.k](p,t,t-s.start);
- if(SHK){const sx=Math.round((rnd(fl(t*30))-.5)*SHK*2),sy=Math.round((rnd(fl(t*30)+9)-.5)*SHK*2);tg.clearRect(0,0,W,H);tg.drawImage(cv,0,0);g.clearRect(0,0,W,H);g.drawImage(tmp,sx,sy)}
- scan();vignette();return i}
+const sm=document.createElement('canvas');sm.width=W/2;sm.height=H/2;const sg=sm.getContext('2d',{willReadFrequently:true});sg.imageSmoothingEnabled=false;
+const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function pixelate(){const w=W/2,h=H/2,L=7;sg.drawImage(cv,0,0,w,h);const im=sg.getImageData(0,0,w,h),d=im.data;
+ for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k+=4){const b=(BAY[(j&3)*4+(i&3)]/16-.5)*(255/L)*.8;for(let c=0;c<3;c++)d[k+c]=Math.round(cl(d[k+c]+b,0,255)/255*L)*255/L}
+ sg.putImageData(im,0,0);g.clearRect(0,0,W,H);g.drawImage(sm,0,0,W,H)}
+function render(t){const i=idxAt(t),s=S[i],p=cl((t-s.start)/s.dur,0,1);SHK=0;g.clearRect(0,0,W,H);LQ=[];DEF=true;SCN[s.k](p,t,t-s.start);DEF=false;
+ if(SHK){const sx=Math.round((rnd(fl(t*30))-.5)*SHK)*2,sy=Math.round((rnd(fl(t*30)+9)-.5)*SHK)*2;tg.clearRect(0,0,W,H);tg.drawImage(cv,0,0);g.clearRect(0,0,W,H);g.drawImage(tmp,sx,sy)}
+ pixelate();for(const a of LQ)drawLabel(...a);scan();vignette();return i}
 function draw(t){const i=render(t);
  if(i!==last){last=i;lastW=-2;$('cap').innerHTML=S[i].t.split(/\s+/).map(w=>`<span>${w}&nbsp;</span>`).join('')}
  const ws=TL.words[i],sp=$('cap').children;let cur=-1;for(let j=0;j<ws.length;j++)if(t>=ws[j])cur=j;if(t>=TL.vend[i])cur=ws.length;
