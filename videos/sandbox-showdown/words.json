@@ -1,0 +1,1266 @@
+{
+ "provider": "Kokoro-82M (local)",
+ "voice": "am_fenrir",
+ "words": [
+  {
+   "word": "Two",
+   "start": 0.275,
+   "end": 0.6
+  },
+  {
+   "word": "legendary",
+   "start": 0.6,
+   "end": 1.325
+  },
+  {
+   "word": "sandbox",
+   "start": 1.325,
+   "end": 1.962
+  },
+  {
+   "word": "warriors",
+   "start": 1.962,
+   "end": 2.75
+  },
+  {
+   "word": "Both",
+   "start": 2.837,
+   "end": 3.15
+  },
+  {
+   "word": "have",
+   "start": 3.15,
+   "end": 3.388
+  },
+  {
+   "word": "conquered",
+   "start": 3.388,
+   "end": 3.875
+  },
+  {
+   "word": "monsters",
+   "start": 3.875,
+   "end": 4.525
+  },
+  {
+   "word": "explored",
+   "start": 4.575,
+   "end": 5.162
+  },
+  {
+   "word": "dangerous",
+   "start": 5.162,
+   "end": 5.75
+  },
+  {
+   "word": "dimensions",
+   "start": 5.75,
+   "end": 6.425
+  },
+  {
+   "word": "and",
+   "start": 6.425,
+   "end": 6.55
+  },
+  {
+   "word": "defeated",
+   "start": 6.55,
+   "end": 7.05
+  },
+  {
+   "word": "their",
+   "start": 7.05,
+   "end": 7.25
+  },
+  {
+   "word": "world's",
+   "start": 7.25,
+   "end": 7.662
+  },
+  {
+   "word": "strongest",
+   "start": 7.662,
+   "end": 8.275
+  },
+  {
+   "word": "bosses",
+   "start": 8.275,
+   "end": 9.1
+  },
+  {
+   "word": "But",
+   "start": 9.175,
+   "end": 9.325
+  },
+  {
+   "word": "what",
+   "start": 9.325,
+   "end": 9.525
+  },
+  {
+   "word": "happens",
+   "start": 9.525,
+   "end": 10.025
+  },
+  {
+   "word": "when",
+   "start": 10.025,
+   "end": 10.2
+  },
+  {
+   "word": "Minecraft's",
+   "start": 10.2,
+   "end": 10.887
+  },
+  {
+   "word": "Steve",
+   "start": 10.887,
+   "end": 11.338
+  },
+  {
+   "word": "faces",
+   "start": 11.338,
+   "end": 11.8
+  },
+  {
+   "word": "the",
+   "start": 11.8,
+   "end": 11.912
+  },
+  {
+   "word": "Terrarian",
+   "start": 11.912,
+   "end": 12.575
+  },
+  {
+   "word": "in",
+   "start": 12.575,
+   "end": 12.662
+  },
+  {
+   "word": "a",
+   "start": 12.662,
+   "end": 12.762
+  },
+  {
+   "word": "battle",
+   "start": 12.762,
+   "end": 13.15
+  },
+  {
+   "word": "to",
+   "start": 13.15,
+   "end": 13.275
+  },
+  {
+   "word": "the",
+   "start": 13.275,
+   "end": 13.412
+  },
+  {
+   "word": "death",
+   "start": 13.412,
+   "end": 14.2
+  },
+  {
+   "word": "Steve",
+   "start": 14.75,
+   "end": 15.213
+  },
+  {
+   "word": "is",
+   "start": 15.213,
+   "end": 15.375
+  },
+  {
+   "word": "a",
+   "start": 15.375,
+   "end": 15.475
+  },
+  {
+   "word": "resourceful",
+   "start": 15.475,
+   "end": 16.238
+  },
+  {
+   "word": "survivalist",
+   "start": 16.238,
+   "end": 17.25
+  },
+  {
+   "word": "With",
+   "start": 17.35,
+   "end": 17.562
+  },
+  {
+   "word": "enchanted",
+   "start": 17.562,
+   "end": 18.238
+  },
+  {
+   "word": "Netherite",
+   "start": 18.238,
+   "end": 18.925
+  },
+  {
+   "word": "armor",
+   "start": 18.925,
+   "end": 19.4
+  },
+  {
+   "word": "powerful",
+   "start": 19.488,
+   "end": 20.062
+  },
+  {
+   "word": "potions",
+   "start": 20.062,
+   "end": 20.675
+  },
+  {
+   "word": "golden",
+   "start": 20.762,
+   "end": 21.212
+  },
+  {
+   "word": "apples",
+   "start": 21.212,
+   "end": 21.7
+  },
+  {
+   "word": "and",
+   "start": 21.7,
+   "end": 21.812
+  },
+  {
+   "word": "the",
+   "start": 21.812,
+   "end": 21.913
+  },
+  {
+   "word": "Totem",
+   "start": 21.913,
+   "end": 22.262
+  },
+  {
+   "word": "of",
+   "start": 22.262,
+   "end": 22.375
+  },
+  {
+   "word": "Undying",
+   "start": 22.375,
+   "end": 23.025
+  },
+  {
+   "word": "he's",
+   "start": 23.1,
+   "end": 23.325
+  },
+  {
+   "word": "incredibly",
+   "start": 23.325,
+   "end": 24.038
+  },
+  {
+   "word": "difficult",
+   "start": 24.038,
+   "end": 24.475
+  },
+  {
+   "word": "to",
+   "start": 24.475,
+   "end": 24.625
+  },
+  {
+   "word": "eliminate",
+   "start": 24.625,
+   "end": 25.425
+  },
+  {
+   "word": "His",
+   "start": 25.525,
+   "end": 25.737
+  },
+  {
+   "word": "Elytra",
+   "start": 25.737,
+   "end": 26.225
+  },
+  {
+   "word": "and",
+   "start": 26.225,
+   "end": 26.362
+  },
+  {
+   "word": "fireworks",
+   "start": 26.362,
+   "end": 27.012
+  },
+  {
+   "word": "also",
+   "start": 27.012,
+   "end": 27.375
+  },
+  {
+   "word": "give",
+   "start": 27.375,
+   "end": 27.562
+  },
+  {
+   "word": "him",
+   "start": 27.562,
+   "end": 27.788
+  },
+  {
+   "word": "aerial",
+   "start": 27.788,
+   "end": 28.225
+  },
+  {
+   "word": "mobility",
+   "start": 28.225,
+   "end": 29.35
+  },
+  {
+   "word": "But",
+   "start": 29.775,
+   "end": 29.887
+  },
+  {
+   "word": "the",
+   "start": 29.887,
+   "end": 29.988
+  },
+  {
+   "word": "Terrarian",
+   "start": 29.988,
+   "end": 30.662
+  },
+  {
+   "word": "operates",
+   "start": 30.662,
+   "end": 31.275
+  },
+  {
+   "word": "on",
+   "start": 31.275,
+   "end": 31.425
+  },
+  {
+   "word": "another",
+   "start": 31.425,
+   "end": 31.825
+  },
+  {
+   "word": "level",
+   "start": 31.825,
+   "end": 32.425
+  },
+  {
+   "word": "After",
+   "start": 32.562,
+   "end": 32.875
+  },
+  {
+   "word": "defeating",
+   "start": 32.875,
+   "end": 33.425
+  },
+  {
+   "word": "the",
+   "start": 33.425,
+   "end": 33.562
+  },
+  {
+   "word": "Moon",
+   "start": 33.562,
+   "end": 33.85
+  },
+  {
+   "word": "Lord",
+   "start": 33.85,
+   "end": 34.225
+  },
+  {
+   "word": "he",
+   "start": 34.275,
+   "end": 34.4
+  },
+  {
+   "word": "can",
+   "start": 34.4,
+   "end": 34.612
+  },
+  {
+   "word": "wield",
+   "start": 34.612,
+   "end": 35.013
+  },
+  {
+   "word": "weapons",
+   "start": 35.013,
+   "end": 35.5
+  },
+  {
+   "word": "that",
+   "start": 35.5,
+   "end": 35.712
+  },
+  {
+   "word": "unleash",
+   "start": 35.712,
+   "end": 36.237
+  },
+  {
+   "word": "storms",
+   "start": 36.237,
+   "end": 36.763
+  },
+  {
+   "word": "of",
+   "start": 36.763,
+   "end": 36.875
+  },
+  {
+   "word": "projectiles",
+   "start": 36.875,
+   "end": 37.725
+  },
+  {
+   "word": "summon",
+   "start": 37.85,
+   "end": 38.325
+  },
+  {
+   "word": "autonomous",
+   "start": 38.325,
+   "end": 39.013
+  },
+  {
+   "word": "fighters",
+   "start": 39.013,
+   "end": 39.487
+  },
+  {
+   "word": "and",
+   "start": 39.487,
+   "end": 39.625
+  },
+  {
+   "word": "deliver",
+   "start": 39.625,
+   "end": 40.087
+  },
+  {
+   "word": "devastating",
+   "start": 40.087,
+   "end": 40.8
+  },
+  {
+   "word": "attacks",
+   "start": 40.8,
+   "end": 41.275
+  },
+  {
+   "word": "from",
+   "start": 41.275,
+   "end": 41.438
+  },
+  {
+   "word": "a",
+   "start": 41.438,
+   "end": 41.5
+  },
+  {
+   "word": "distance",
+   "start": 41.5,
+   "end": 42.525
+  },
+  {
+   "word": "Steve",
+   "start": 43.025,
+   "end": 43.425
+  },
+  {
+   "word": "immediately",
+   "start": 43.425,
+   "end": 44.038
+  },
+  {
+   "word": "uses",
+   "start": 44.038,
+   "end": 44.475
+  },
+  {
+   "word": "his",
+   "start": 44.475,
+   "end": 44.663
+  },
+  {
+   "word": "greatest",
+   "start": 44.663,
+   "end": 45.15
+  },
+  {
+   "word": "advantage",
+   "start": 45.15,
+   "end": 45.975
+  },
+  {
+   "word": "creativity",
+   "start": 46.112,
+   "end": 47.175
+  },
+  {
+   "word": "He",
+   "start": 47.275,
+   "end": 47.438
+  },
+  {
+   "word": "builds",
+   "start": 47.438,
+   "end": 47.837
+  },
+  {
+   "word": "cover",
+   "start": 47.837,
+   "end": 48.3
+  },
+  {
+   "word": "launches",
+   "start": 48.413,
+   "end": 48.913
+  },
+  {
+   "word": "arrows",
+   "start": 48.913,
+   "end": 49.425
+  },
+  {
+   "word": "and",
+   "start": 49.425,
+   "end": 49.55
+  },
+  {
+   "word": "prepares",
+   "start": 49.55,
+   "end": 50.075
+  },
+  {
+   "word": "an",
+   "start": 50.075,
+   "end": 50.175
+  },
+  {
+   "word": "explosive",
+   "start": 50.175,
+   "end": 50.837
+  },
+  {
+   "word": "counterattack",
+   "start": 50.837,
+   "end": 51.85
+  },
+  {
+   "word": "But",
+   "start": 51.95,
+   "end": 52.087
+  },
+  {
+   "word": "the",
+   "start": 52.087,
+   "end": 52.188
+  },
+  {
+   "word": "Terrarian's",
+   "start": 52.188,
+   "end": 52.938
+  },
+  {
+   "word": "Zenith",
+   "start": 52.938,
+   "end": 53.388
+  },
+  {
+   "word": "sends",
+   "start": 53.388,
+   "end": 53.8
+  },
+  {
+   "word": "multiple",
+   "start": 53.8,
+   "end": 54.35
+  },
+  {
+   "word": "swords",
+   "start": 54.35,
+   "end": 54.837
+  },
+  {
+   "word": "flying",
+   "start": 54.837,
+   "end": 55.275
+  },
+  {
+   "word": "through",
+   "start": 55.275,
+   "end": 55.5
+  },
+  {
+   "word": "solid",
+   "start": 55.5,
+   "end": 55.9
+  },
+  {
+   "word": "blocks",
+   "start": 55.9,
+   "end": 56.425
+  },
+  {
+   "word": "making",
+   "start": 56.5,
+   "end": 56.837
+  },
+  {
+   "word": "ordinary",
+   "start": 56.837,
+   "end": 57.425
+  },
+  {
+   "word": "cover",
+   "start": 57.425,
+   "end": 57.787
+  },
+  {
+   "word": "practically",
+   "start": 57.787,
+   "end": 58.412
+  },
+  {
+   "word": "useless",
+   "start": 58.412,
+   "end": 59.4
+  },
+  {
+   "word": "Steve",
+   "start": 59.9,
+   "end": 60.288
+  },
+  {
+   "word": "takes",
+   "start": 60.288,
+   "end": 60.6
+  },
+  {
+   "word": "the",
+   "start": 60.6,
+   "end": 60.7
+  },
+  {
+   "word": "battle",
+   "start": 60.7,
+   "end": 61.1
+  },
+  {
+   "word": "into",
+   "start": 61.1,
+   "end": 61.375
+  },
+  {
+   "word": "the",
+   "start": 61.375,
+   "end": 61.538
+  },
+  {
+   "word": "air",
+   "start": 61.538,
+   "end": 62.075
+  },
+  {
+   "word": "Unfortunately",
+   "start": 62.188,
+   "end": 63.075
+  },
+  {
+   "word": "the",
+   "start": 63.125,
+   "end": 63.237
+  },
+  {
+   "word": "Terrarian",
+   "start": 63.237,
+   "end": 63.9
+  },
+  {
+   "word": "combines",
+   "start": 63.9,
+   "end": 64.487
+  },
+  {
+   "word": "exceptional",
+   "start": 64.487,
+   "end": 65.237
+  },
+  {
+   "word": "aerial",
+   "start": 65.237,
+   "end": 65.65
+  },
+  {
+   "word": "maneuverability",
+   "start": 65.65,
+   "end": 66.55
+  },
+  {
+   "word": "with",
+   "start": 66.55,
+   "end": 66.737
+  },
+  {
+   "word": "powerful",
+   "start": 66.737,
+   "end": 67.338
+  },
+  {
+   "word": "ranged",
+   "start": 67.338,
+   "end": 67.8
+  },
+  {
+   "word": "attacks",
+   "start": 67.8,
+   "end": 68.6
+  },
+  {
+   "word": "Steve",
+   "start": 68.75,
+   "end": 69.188
+  },
+  {
+   "word": "struggles",
+   "start": 69.188,
+   "end": 69.725
+  },
+  {
+   "word": "to",
+   "start": 69.725,
+   "end": 69.862
+  },
+  {
+   "word": "dodge",
+   "start": 69.862,
+   "end": 70.275
+  },
+  {
+   "word": "the",
+   "start": 70.275,
+   "end": 70.375
+  },
+  {
+   "word": "relentless",
+   "start": 70.375,
+   "end": 70.925
+  },
+  {
+   "word": "barrage",
+   "start": 70.925,
+   "end": 71.95
+  },
+  {
+   "word": "Steve",
+   "start": 72.475,
+   "end": 72.875
+  },
+  {
+   "word": "lands",
+   "start": 72.875,
+   "end": 73.188
+  },
+  {
+   "word": "a",
+   "start": 73.188,
+   "end": 73.287
+  },
+  {
+   "word": "powerful",
+   "start": 73.287,
+   "end": 73.887
+  },
+  {
+   "word": "strike",
+   "start": 73.887,
+   "end": 74.325
+  },
+  {
+   "word": "but",
+   "start": 74.362,
+   "end": 74.487
+  },
+  {
+   "word": "the",
+   "start": 74.487,
+   "end": 74.612
+  },
+  {
+   "word": "counterattack",
+   "start": 74.612,
+   "end": 75.387
+  },
+  {
+   "word": "nearly",
+   "start": 75.387,
+   "end": 75.762
+  },
+  {
+   "word": "finishes",
+   "start": 75.762,
+   "end": 76.275
+  },
+  {
+   "word": "him",
+   "start": 76.275,
+   "end": 76.75
+  },
+  {
+   "word": "His",
+   "start": 76.85,
+   "end": 77.062
+  },
+  {
+   "word": "Totem",
+   "start": 77.062,
+   "end": 77.45
+  },
+  {
+   "word": "of",
+   "start": 77.45,
+   "end": 77.587
+  },
+  {
+   "word": "Undying",
+   "start": 77.587,
+   "end": 78.3
+  },
+  {
+   "word": "saves",
+   "start": 78.3,
+   "end": 78.662
+  },
+  {
+   "word": "his",
+   "start": 78.662,
+   "end": 78.837
+  },
+  {
+   "word": "life",
+   "start": 78.837,
+   "end": 79.45
+  },
+  {
+   "word": "However",
+   "start": 79.562,
+   "end": 80.1
+  },
+  {
+   "word": "surviving",
+   "start": 80.212,
+   "end": 80.825
+  },
+  {
+   "word": "a",
+   "start": 80.825,
+   "end": 80.962
+  },
+  {
+   "word": "fatal",
+   "start": 80.962,
+   "end": 81.375
+  },
+  {
+   "word": "attack",
+   "start": 81.375,
+   "end": 81.862
+  },
+  {
+   "word": "doesn't",
+   "start": 81.862,
+   "end": 82.175
+  },
+  {
+   "word": "eliminate",
+   "start": 82.175,
+   "end": 82.75
+  },
+  {
+   "word": "the",
+   "start": 82.75,
+   "end": 82.912
+  },
+  {
+   "word": "overwhelming",
+   "start": 82.912,
+   "end": 83.7
+  },
+  {
+   "word": "difference",
+   "start": 83.7,
+   "end": 84.175
+  },
+  {
+   "word": "in",
+   "start": 84.175,
+   "end": 84.3
+  },
+  {
+   "word": "offensive",
+   "start": 84.3,
+   "end": 84.862
+  },
+  {
+   "word": "power",
+   "start": 84.862,
+   "end": 85.775
+  },
+  {
+   "word": "Steve",
+   "start": 86.275,
+   "end": 86.662
+  },
+  {
+   "word": "fights",
+   "start": 86.662,
+   "end": 87.012
+  },
+  {
+   "word": "until",
+   "start": 87.012,
+   "end": 87.312
+  },
+  {
+   "word": "the",
+   "start": 87.312,
+   "end": 87.412
+  },
+  {
+   "word": "very",
+   "start": 87.412,
+   "end": 87.762
+  },
+  {
+   "word": "end",
+   "start": 87.762,
+   "end": 88.1
+  },
+  {
+   "word": "but",
+   "start": 88.137,
+   "end": 88.262
+  },
+  {
+   "word": "the",
+   "start": 88.262,
+   "end": 88.362
+  },
+  {
+   "word": "Terrarian's",
+   "start": 88.362,
+   "end": 89.1
+  },
+  {
+   "word": "combination",
+   "start": 89.1,
+   "end": 89.825
+  },
+  {
+   "word": "of",
+   "start": 89.825,
+   "end": 89.95
+  },
+  {
+   "word": "mobility",
+   "start": 89.95,
+   "end": 90.625
+  },
+  {
+   "word": "attack",
+   "start": 90.712,
+   "end": 91.187
+  },
+  {
+   "word": "range",
+   "start": 91.187,
+   "end": 91.75
+  },
+  {
+   "word": "sustained",
+   "start": 91.825,
+   "end": 92.462
+  },
+  {
+   "word": "damage",
+   "start": 92.462,
+   "end": 93.0
+  },
+  {
+   "word": "and",
+   "start": 93.0,
+   "end": 93.125
+  },
+  {
+   "word": "defensive",
+   "start": 93.125,
+   "end": 93.675
+  },
+  {
+   "word": "equipment",
+   "start": 93.675,
+   "end": 94.212
+  },
+  {
+   "word": "proves",
+   "start": 94.212,
+   "end": 94.662
+  },
+  {
+   "word": "too",
+   "start": 94.662,
+   "end": 94.875
+  },
+  {
+   "word": "much",
+   "start": 94.875,
+   "end": 95.425
+  },
+  {
+   "word": "The",
+   "start": 95.55,
+   "end": 95.687
+  },
+  {
+   "word": "final",
+   "start": 95.687,
+   "end": 96.125
+  },
+  {
+   "word": "barrage",
+   "start": 96.125,
+   "end": 96.662
+  },
+  {
+   "word": "ends",
+   "start": 96.662,
+   "end": 96.975
+  },
+  {
+   "word": "the",
+   "start": 96.975,
+   "end": 97.075
+  },
+  {
+   "word": "battle",
+   "start": 97.075,
+   "end": 97.975
+  },
+  {
+   "word": "Steve",
+   "start": 98.45,
+   "end": 98.85
+  },
+  {
+   "word": "is",
+   "start": 98.85,
+   "end": 98.975
+  },
+  {
+   "word": "an",
+   "start": 98.975,
+   "end": 99.075
+  },
+  {
+   "word": "extraordinary",
+   "start": 99.075,
+   "end": 99.95
+  },
+  {
+   "word": "survivalist",
+   "start": 99.95,
+   "end": 100.675
+  },
+  {
+   "word": "but",
+   "start": 100.712,
+   "end": 100.837
+  },
+  {
+   "word": "the",
+   "start": 100.837,
+   "end": 100.938
+  },
+  {
+   "word": "Terrarian",
+   "start": 100.938,
+   "end": 101.6
+  },
+  {
+   "word": "is",
+   "start": 101.6,
+   "end": 101.762
+  },
+  {
+   "word": "practically",
+   "start": 101.762,
+   "end": 102.375
+  },
+  {
+   "word": "a",
+   "start": 102.375,
+   "end": 102.487
+  },
+  {
+   "word": "walking",
+   "start": 102.487,
+   "end": 102.925
+  },
+  {
+   "word": "arsenal",
+   "start": 102.925,
+   "end": 103.675
+  },
+  {
+   "word": "Minecraft",
+   "start": 103.787,
+   "end": 104.475
+  },
+  {
+   "word": "rewards",
+   "start": 104.475,
+   "end": 104.987
+  },
+  {
+   "word": "creativity",
+   "start": 104.987,
+   "end": 105.825
+  },
+  {
+   "word": "and",
+   "start": 105.825,
+   "end": 105.95
+  },
+  {
+   "word": "resourcefulness",
+   "start": 105.95,
+   "end": 106.825
+  },
+  {
+   "word": "while",
+   "start": 106.9,
+   "end": 107.137
+  },
+  {
+   "word": "Terraria's",
+   "start": 107.137,
+   "end": 107.762
+  },
+  {
+   "word": "endgame",
+   "start": 107.762,
+   "end": 108.275
+  },
+  {
+   "word": "revolves",
+   "start": 108.275,
+   "end": 108.9
+  },
+  {
+   "word": "around",
+   "start": 108.9,
+   "end": 109.337
+  },
+  {
+   "word": "increasingly",
+   "start": 109.337,
+   "end": 110.188
+  },
+  {
+   "word": "powerful",
+   "start": 110.188,
+   "end": 110.737
+  },
+  {
+   "word": "combat",
+   "start": 110.737,
+   "end": 111.175
+  },
+  {
+   "word": "abilities",
+   "start": 111.175,
+   "end": 112.075
+  },
+  {
+   "word": "In",
+   "start": 112.188,
+   "end": 112.325
+  },
+  {
+   "word": "a",
+   "start": 112.325,
+   "end": 112.4
+  },
+  {
+   "word": "direct",
+   "start": 112.4,
+   "end": 112.862
+  },
+  {
+   "word": "battle",
+   "start": 112.862,
+   "end": 113.275
+  },
+  {
+   "word": "with",
+   "start": 113.275,
+   "end": 113.45
+  },
+  {
+   "word": "legitimate",
+   "start": 113.45,
+   "end": 114.05
+  },
+  {
+   "word": "survival",
+   "start": 114.05,
+   "end": 114.625
+  },
+  {
+   "word": "equipment",
+   "start": 114.625,
+   "end": 115.125
+  },
+  {
+   "word": "the",
+   "start": 115.2,
+   "end": 115.337
+  },
+  {
+   "word": "winner",
+   "start": 115.337,
+   "end": 115.7
+  },
+  {
+   "word": "is",
+   "start": 115.7,
+   "end": 116.275
+  },
+  {
+   "word": "the",
+   "start": 116.4,
+   "end": 116.512
+  },
+  {
+   "word": "Terrarian",
+   "start": 116.512,
+   "end": 117.675
+  }
+ ]
+}
