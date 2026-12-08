@@ -35,6 +35,7 @@ input[type=range]{flex:1;min-width:140px;accent-color:var(--gold)}
 </style>
 </head>
 <body>
+<audio id="aud" src="battle.mp3" preload="auto"></audio>
 <div class="wrap">
   <h1><span>ASH KETCHUM</span> vs <b>YUGI MUTO</b> — DEATH BATTLE</h1>
   <div class="screen"><canvas id="c" width="320" height="180" aria-label="Pixel animation of Ash Ketchum versus Yugi Muto"></canvas></div>
@@ -42,7 +43,7 @@ input[type=range]{flex:1;min-width:140px;accent-color:var(--gold)}
   <div class="ctl">
     <button id="play">PLAY</button>
     <button id="rst" class="alt">RESTART</button>
-    <button id="vox" class="alt" aria-pressed="true">VOICE ON</button>
+    <button id="vox" class="alt" aria-pressed="true">SOUND ON</button>
     <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
     <span class="time" id="time">0:00</span>
   </div>
@@ -139,7 +140,7 @@ const S=[
 ['stats','Ash is the Pokémon World Champion, but Yugi possesses the power of ancient gods.'],
 ['outro','Do you agree, or could Pikachu pull off another impossible victory?']
 ];
-let T=0;S.forEach(s=>{const w=s[1].split(/\s+/).length;s.start=T;s.dur=w/3.05+.35;T+=s.dur});const TOTAL=T;
+const TL={"starts": [0.4, 7.665, 11.721, 13.985, 19.492, 25.148, 34.436, 41.052, 43.465, 48.844, 58.468, 66.388, 73.304, 75.419, 81.243, 86.003, 89.76, 95.161, 100.167, 105.375, 109.58, 116.015, 118.857, 123.66], "durs": [7.265, 4.056, 2.264, 5.507, 5.656, 9.288, 6.616, 2.413, 5.379, 9.624, 7.92, 6.916, 2.115, 5.824, 4.76, 3.757, 5.401, 5.005, 5.208, 4.205, 6.435, 2.843, 4.803, 3.736], "total": 128.396};S.forEach((s,i)=>{s.start=TL.starts[i];s.dur=TL.durs[i]});S[0].start=0;S[0].dur=TL.starts[1];const TOTAL=TL.total;
 const STATS=[['SPEED',0],['PHYSICAL COMBAT',0],['BATTLE STRATEGY',2],['SUPERNATURAL',1],['MAX ATTACK POWER',1],['MAGICAL DEFENSES',1]];
 
 /* ---------- scenes ---------- */
@@ -218,20 +219,19 @@ const SC_FN={
 
 /* ---------- player ---------- */
 let playing=false,tNow=0,base=0,t0=0,last=-1;
-const synth=window.speechSynthesis;let vox=true;
+let vox=true;const aud=$('aud');
 const idxAt=t=>{let i=0;while(i<S.length-1&&t>=S[i+1].start)i++;return i};
-function speak(i){if(!synth)return;synth.cancel();if(!vox||!playing)return;const u=new SpeechSynthesisUtterance(S[i][1]);u.rate=1.12;try{synth.speak(u)}catch(e){}}
 function draw(t){const i=idxAt(t),s=S[i],p=clamp((t-s.start)/s.dur,0,1);g.clearRect(0,0,W,H);SC=1;SC_FN[s[0]](p,t);
-  if(i!==last){last=i;$('cap').textContent=s[1];speak(i)}
+  if(i!==last){last=i;$('cap').textContent=s[1]}
   const m=Math.floor(t/60),sec=String(Math.floor(t%60)).padStart(2,'0'),tm=Math.floor(TOTAL/60),ts=String(Math.floor(TOTAL%60)).padStart(2,'0');$('time').textContent=`${m}:${sec} / ${tm}:${ts}`;
   if(!seeking)$('seek').value=Math.round(t/TOTAL*1000)}
 let seeking=false;
-function tick(ts){if(playing){tNow=base+(ts-t0)/1000;if(tNow>=TOTAL){tNow=TOTAL-.01;setPlay(false)}}draw(tNow);requestAnimationFrame(tick)}
-function setPlay(v){playing=v;$('play').textContent=v?'PAUSE':'PLAY';if(v){base=tNow;t0=performance.now();last=-1}else if(synth)synth.cancel()}
+function tick(ts){if(playing){tNow=(!aud.paused&&aud.currentTime>0)?aud.currentTime:base+(ts-t0)/1000;if(tNow>=TOTAL){tNow=TOTAL-.01;setPlay(false)}}draw(tNow);requestAnimationFrame(tick)}
+function setPlay(v){playing=v;$('play').textContent=v?'PAUSE':'PLAY';if(v){base=tNow;t0=performance.now();last=-1;try{aud.currentTime=tNow;const r=aud.play();r&&r.catch&&r.catch(()=>{})}catch(e){}}else{try{aud.pause()}catch(e){}}}
 $('play').onclick=()=>{if(tNow>=TOTAL-.05){tNow=0}setPlay(!playing)};
-$('rst').onclick=()=>{tNow=0;last=-1;if(playing){base=0;t0=performance.now()}};
-$('vox').onclick=()=>{vox=!vox;$('vox').textContent=vox?'VOICE ON':'VOICE OFF';$('vox').setAttribute('aria-pressed',vox);if(!vox&&synth)synth.cancel();else last=-1};
-$('seek').addEventListener('input',e=>{seeking=true;tNow=e.target.value/1000*TOTAL;if(playing){base=tNow;t0=performance.now()}last=-1});
+$('rst').onclick=()=>{tNow=0;last=-1;try{aud.currentTime=0}catch(e){}if(playing){base=0;t0=performance.now()}};
+$('vox').onclick=()=>{vox=!vox;aud.muted=!vox;$('vox').textContent=vox?'SOUND ON':'SOUND OFF';$('vox').setAttribute('aria-pressed',vox)};
+$('seek').addEventListener('input',e=>{seeking=true;tNow=e.target.value/1000*TOTAL;try{aud.currentTime=tNow}catch(e){}if(playing){base=tNow;t0=performance.now()}last=-1});
 $('seek').addEventListener('change',()=>{seeking=false});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}});
 document.fonts.load('8px "Press Start 2P"').finally(()=>requestAnimationFrame(tick));
