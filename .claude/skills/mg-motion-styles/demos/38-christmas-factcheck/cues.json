@@ -1,0 +1,310 @@
+{
+ "duration": 60,
+ "bpm": 76,
+ "hold": 58.5,
+ "wipe": [
+  9.75,
+  21.86,
+  32.49,
+  41.94,
+  51.98
+ ],
+ "pages": [
+  {
+   "t": 0.3,
+   "lines": [
+    [
+     0.3,
+     "A viral post says Christmas"
+    ],
+    [
+     1.78,
+     "is evil. That Santa is"
+    ]
+   ]
+  },
+  {
+   "t": 3.25,
+   "lines": [
+    [
+     3.25,
+     "Satan. That the date is"
+    ],
+    [
+     4.73,
+     "stolen from a pagan god."
+    ]
+   ]
+  },
+  {
+   "t": 6.21,
+   "lines": [
+    [
+     6.21,
+     "And that Satanists get infant"
+    ],
+    [
+     7.68,
+     "body parts as gifts."
+    ]
+   ]
+  },
+  {
+   "t": 8.87,
+   "lines": [
+    [
+     8.87,
+     "Let’s check the facts."
+    ],
+    [
+     10.05,
+     "December 25? The earliest firm"
+    ]
+   ]
+  },
+  {
+   "t": 11.52,
+   "lines": [
+    [
+     11.52,
+     "record of a Christmas feast"
+    ],
+    [
+     13.0,
+     "on that date is Rome"
+    ]
+   ]
+  },
+  {
+   "t": 14.48,
+   "lines": [
+    [
+     14.48,
+     "in 336 AD. Historians still"
+    ],
+    [
+     15.95,
+     "debate why that day was"
+    ]
+   ]
+  },
+  {
+   "t": 17.43,
+   "lines": [
+    [
+     17.43,
+     "chosen. A link to the"
+    ],
+    [
+     18.91,
+     "Roman sun festival is a"
+    ]
+   ]
+  },
+  {
+   "t": 20.38,
+   "lines": [
+    [
+     20.38,
+     "theory. A Mithras birthday?"
+    ],
+    [
+     21.57,
+     "Little support. Santa? He comes"
+    ]
+   ]
+  },
+  {
+   "t": 23.04,
+   "lines": [
+    [
+     23.04,
+     "from Saint Nicholas, a fourth-century"
+    ],
+    [
+     24.52,
+     "bishop in what is now"
+    ]
+   ]
+  },
+  {
+   "t": 26.0,
+   "lines": [
+    [
+     26.0,
+     "Turkey, and the Dutch Sinterklaas."
+    ],
+    [
+     27.47,
+     "Santa is Satan is just"
+    ]
+   ]
+  },
+  {
+   "t": 28.95,
+   "lines": [
+    [
+     28.95,
+     "letters. Krampus is a separate"
+    ],
+    [
+     30.43,
+     "folklore companion, added to the"
+    ]
+   ]
+  },
+  {
+   "t": 31.9,
+   "lines": [
+    [
+     31.9,
+     "tradition over time. The Christmas"
+    ],
+    [
+     33.38,
+     "tree? The earliest dated tree"
+    ]
+   ]
+  },
+  {
+   "t": 34.86,
+   "lines": [
+    [
+     34.86,
+     "image is from 1576 in"
+    ],
+    [
+     36.33,
+     "Alsace, and the tradition grew"
+    ]
+   ]
+  },
+  {
+   "t": 37.81,
+   "lines": [
+    [
+     37.81,
+     "in sixteenth-century Germany. Pagan roots"
+    ],
+    [
+     39.29,
+     "are debated. No historical record"
+    ]
+   ]
+  },
+  {
+   "t": 40.76,
+   "lines": [
+    [
+     40.76,
+     "shows children sacrificed for trees."
+    ],
+    [
+     42.24,
+     "And the infant body parts?"
+    ]
+   ]
+  },
+  {
+   "t": 43.72,
+   "lines": [
+    [
+     43.72,
+     "That is not history."
+    ],
+    [
+     44.9,
+     "It echoes the medieval blood"
+    ]
+   ]
+  },
+  {
+   "t": 46.38,
+   "lines": [
+    [
+     46.38,
+     "libel and the 1980s Satanic"
+    ],
+    [
+     47.85,
+     "panic. Thousands of cases were"
+    ]
+   ]
+  },
+  {
+   "t": 49.33,
+   "lines": [
+    [
+     49.33,
+     "never substantiated, and real people"
+    ],
+    [
+     50.81,
+     "were harmed by these myths."
+    ]
+   ]
+  },
+  {
+   "t": 52.28,
+   "lines": [
+    [
+     52.28,
+     "Christmas has layers of history"
+    ],
+    [
+     53.76,
+     "from many cultures. But evil?"
+    ]
+   ]
+  },
+  {
+   "t": 55.24,
+   "lines": [
+    [
+     55.24,
+     "The evidence isn’t there."
+    ],
+    [
+     56.42,
+     "Check before you share."
+    ]
+   ]
+  }
+ ],
+ "hot": [
+  "1576",
+  "336",
+  "Check",
+  "Krampus",
+  "Mithras",
+  "Nicholas,",
+  "Santa",
+  "Santa?",
+  "Satan",
+  "Satan.",
+  "Satanic",
+  "Satanists",
+  "Sinterklaas.",
+  "blood",
+  "check",
+  "evidence",
+  "evil.",
+  "evil?",
+  "facts."
+ ],
+ "rome": 14.77,
+ "sun": 19.2,
+ "mithras": 20.98,
+ "nick": 23.63,
+ "letters": 28.95,
+ "krampus": 29.25,
+ "y1576": 35.74,
+ "germany": 38.4,
+ "sacrifice": 41.36,
+ "noevid": 40.47,
+ "libel": 46.38,
+ "panic": 47.85,
+ "harmed": 51.1,
+ "evil": 54.94,
+ "share": 57.3
+}
