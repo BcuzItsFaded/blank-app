@@ -52,10 +52,10 @@ function sprite(rows, pal) {
   rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== "." && pal[ch]) px[y * wd + x] = hex(pal[ch]); }));
   return { w: wd, h, px };
 }
-function blit(frame, spr, x, y, flip, scale, tint = 0, rot = false, k = 0.55, clip = 9999) {
+function blit(frame, spr, x, y, flip, scale, tint = 0, rot = false, k = 0.55, clip = 9999, vflip = false) {
   const C = frame.color;
   for (let j = 0; j < spr.h * scale; j++) for (let i = 0; i < spr.w * scale; i++) {
-    let sx = Math.floor(i / scale), sy = Math.floor(j / scale);
+    let sx = Math.floor(i / scale), sy = Math.floor(j / scale); if (vflip) sy = spr.h - 1 - sy;
     let c = spr.px[sy * spr.w + (flip ? spr.w - 1 - sx : sx)];
     if (!c) continue;
     if (tint) c = mix(c, tint, k);
@@ -86,13 +86,13 @@ function fistShape(frame, cx, cy, sz, c, o, hl) {
 }
 // the martial artist: spiky hair, teal gi, red sash. the rage brute: huge green giant, torn brown pants. Both face right.
 const legs = (a, b, st) => st ? [`...${a}...${a}..`, `..${a}.....${a}.`, `..${b}.....${b}${b}`] : [`...${a}${a}..${a}${a}..`, `...${a}${a}..${a}${a}..`, `..${b}${b}${b}..${b}${b}${b}.`];
-const kiRows = (st) => ["..n.n.n.n...", ".nnnnnnnnn..", "nnnnnnnnnnn.", ".nnssssnnn..", "..sskssks...", "...sssss....", "..tttttttt..", ".sttttttts..", ".s.ttttt.s..", "...rrrrr....", "...tttttt...", ...legs("t", "k", st)];
-const KPAL = (hair) => ({ n: hair, s: "#f2c09a", k: "#1a1a2a", t: "#1a9a9a", r: "#d8321e" });
+const kiRows = (st) => ["n...n.n...n.", ".n.nnnnn.nn.", "..nnnnnnnn..", "nnnnnnnnnnnn", ".nnssssnnnn.", "..sskssksn..", "...sssss....", "....sSs.....", "..tTttttTt..", ".sttTttTtts.", "bs.ttttt.sb.", "...rRrrrr...", "...tttttt...", "...tttttt...", ...legs("t", "k", st)];
+const KPAL = (hair) => ({ n: hair, s: "#f2c09a", S: "#d89a6a", k: "#1a1a2a", t: "#1a9a9a", T: "#0e6a6a", r: "#d8321e", R: "#9a1a12", b: "#2a3a8a" });
 const mk = (hair) => [sprite(kiRows(0), KPAL(hair)), sprite(kiRows(1), KPAL(hair))];
 const KI = mk("#1a1a22"), KI_BLUE = mk("#3a8aff"), KI_SILVER = mk("#e0e8f8");
-const bruteRows = (st) => ["....nnnnnn......", "...nnnnnnnn.....", "...gggggggg.....", "...gkggggkg.....", "...gggwwggg.....", "..gggggggggg....", ".gggggggggggggg.", "ggggggGGggggggg.", "gg.gggGGggggg.gg", "gg..gggggggg..gg", "GG..gggggggg..GG", "....pppppppp....",
-  ...(st ? ["....ppp...ppp...", "...pp......pp...", "..ggg......ggg.."] : ["....ppp..ppp....", "....pp....pp....", "...ggg....ggg..."])];
-const BPAL = { n: "#1a1a14", g: "#4aa83a", G: "#2e7a2a", k: "#1a1010", w: "#ffffff", p: "#6a4a2a" };
+const bruteRows = (st) => ["....nnnnnnn.......", "...nnnnnnnnn......", "...ggggggggg......", "...gkkgggkkg......", "...gggwwwggg......", "....gGGGGGg.......", "..ggggggggggg.....", ".gggGggggggGggg...", "gggggGggggGggggg..", "ggVggggGGggggVgg..", "gg.gggGggGggg.gg..", "gg..ggGGGGgg..gg..", "cc..ggggggg...cc..", "GG..pppppppp..GG..",
+  ...(st ? ["....ppp...ppp.....", "...ppp.....pp.....", "..ggg......ggg...."] : ["....ppp..ppp......", "....pp....pp......", "...ggg....ggg....."])];
+const BPAL = { n: "#1a1a14", g: "#4aa83a", G: "#2e7a2a", V: "#3a8a2a", k: "#1a1010", w: "#ffffff", p: "#6a4a2a", c: "#3a3a44" };
 const BRUTE = [sprite(bruteRows(0), BPAL), sprite(bruteRows(1), BPAL)];
 function cracks(frame, x, y, scale, t) { // glowing world-breaker cracks on the skin
   const lines = [[5, 6, 1, 1], [9, 7, -1, 1], [2, 8, 0, 1], [13, 8, 0, 1], [7, 2, 1, 1], [11, 10, -1, 1]];
@@ -153,7 +153,7 @@ const cl = (k) => Math.min(1, Math.max(0, k));
 const sm = (a, b, t) => ease(cl((t - a) / (b - a)));
 function track(keys, t) { if (t <= keys[0][0]) return keys[0].slice(1); for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) { const [t0, x0, y0] = keys[i - 1], [t1, x1, y1] = keys[i]; const k = ease((t - t0) / (t1 - t0)); return [lerp(x0, x1, k), lerp(y0, y1, k)]; } return keys.at(-1).slice(1); }
 // [time, x, height above ground]
-const kK = [[0, 26, 0], [w(37), 26, 0], [w(38), 30, 70], [w(43), -40, 220], [w(44), 14, 0], [w(55), 14, 0], [w(56), 14, 0], [w(57), 150, 0], [w(68), 150, 0], [w(80), 150, 0], [w(84), 90, 250], [w(85), 90, 200], [w(91), 90, 200],
+const kK = [[0, 26, 0], [w(37), 26, 0], [w(38), 30, 70], [w(43), -40, 220], [w(44), 14, 0], [w(55), 14, 0], [w(56), 14, 0], [w(57), 150, 0], [w(68), 150, 0], [w(80), 150, 0], [w(84), 90, 250], [w(85), 90, 160], [w(91), 90, 160],
   [w(105), 40, 0], [w(126), 40, 0], [w(130), -10, 20], [w(134), 20, 0], [w(141), 30, 0], [w(154), 70, 0], [w(160), 70, 0], [w(161), 90, 220], [w(165), 90, 200], [w(169), 40, 0], [w(190), 50, 0],
   [w(204), 50, 0], [w(207), 30, 0], [w(231), 30, 0], [w(232), 90, 60], [w(238), 90, 60], [w(244), 90, 60], [w(267), 90, 60], [w(271), 72, 0]];
 const bK = [[0, 118, 0], [w(31), 118, 0], [w(36), 50, 0], [w(37), 46, 0], [w(43), 46, 0], [w(57), 50, 0], [w(68), 50, 0], [w(69), 100, 0], [w(85), 100, 0], [w(105), 100, 0], [w(111), 100, 0], [w(117), 80, 0], [w(154), 80, 0],
@@ -168,7 +168,7 @@ function fighters(frame, t) {
   const morph = (a, b) => t > a && t < b && Math.floor(t * 14) % 2 === 0;
   // ---- brute ----
   const bGone = t > w(244);
-  const by = G - 16 * bScale - bu + (bu === 0 && Math.abs(bx - bx0) < 0.2 ? Math.round(Math.sin(t * 2) * 0.8 + 0.4) : 0);
+  const by = G - 17 * bScale - bu + (bu === 0 && Math.abs(bx - bx0) < 0.2 ? Math.round(Math.sin(t * 2) * 0.8 + 0.4) : 0);
   const bMove = Math.abs(bx - bx0) > 0.25;
   const bFlip = kx < bx;
   const bHurt = (t > w(91) && t < w(94)) || (t > w(150) && t < w(153) && step) || (t > w(155) && t < w(156)) || (t > w(204) && t < w(206)) || (t > w(238) && step);
@@ -177,17 +177,20 @@ function fighters(frame, t) {
     else if (wb) aura(frame, BRUTE[0], bx, by, bFlip, bScale, "#ff8a1a", 1, t);
     blit(frame, BRUTE[bMove ? step : 0], bx, by, bFlip, bScale, bHurt ? hex("#ffffff") : (t > w(95) && t < w(101)) ? hex("#3a3a3a") : 0, false, 0.55, t > w(170) && t < w(180) ? G : 9999);
     if (wb) cracks(frame, bx, by, bScale, t);
+    if (t > w(31) && t < w(38)) { const k = sm(w(36), w(37), t); fistShape(frame, bx + (bFlip ? -8 : 60), by + 40 - k * 40, Math.round(bScale * 4), "#4aa83a", "#1a1010", "#9ae08a"); }
+    if (t > w(105)) for (let i = 0; i < 4; i++) { const k = ((t * 0.9 + i * 0.25) % 1); disc(frame, bx + 8 + i * 12 + Math.sin(t * 3 + i) * 3, by + 18 - k * 26, Math.max(1, Math.round(3 - k * 2)), k < 0.5 ? "#d8d8e0" : "#9a9aa8"); }
+    if (bMove && bu === 0) for (let i = 0; i < 4; i++) rect(frame, bx + 6 + i * 12 + (t * 40) % 4, G - 3 - (i % 2) * 2, 4, 3, "#a8906a");
     // fists for clap / swings / grab
     const fs = Math.round(bScale * 4);
     if (t > w(119) && t < w(122)) { const k = sm(w(119), w(120), t); fistShape(frame, bx + (bFlip ? -4 : 8 * bScale) - k * 6, by + 20, fs, "#4aa83a", "#1a1010", "#9ae08a"); fistShape(frame, bx + (bFlip ? -4 : 8 * bScale) + k * 6 + 12, by + 20, fs, "#4aa83a", "#1a1010", "#9ae08a"); if (k > 0.9) for (let r = 0; r < 3; r++) ring(frame, bx + 6, by + 24, ((t - w(120)) * 120 + r * 18) % 90 + 4, r % 2 ? "#ffffff" : "#ffd84a"); }
     if (t > w(141) && t < w(150)) { const a = Math.sin((t - w(141)) * 9); fistShape(frame, bx + (bFlip ? -10 + a * 10 : 50 + a * 10), by + 22 - a * 14, fs, "#4aa83a", "#1a1010", "#9ae08a"); }
-    if (t > w(191) && t < w(204)) { const sq = Math.sin(t * 10) * 2; fistShape(frame, kx + 4 + sq, G - 30, fs + 4, "#4aa83a", "#1a1010", "#9ae08a"); fistShape(frame, kx + 32 - sq, G - 30, fs + 4, "#4aa83a", "#1a1010", "#9ae08a"); }
+    
   }
   // ---- martial artist ----
   let set = silver && !morph(w(139), w(141)) ? KI_SILVER : (blue && !morph(w(51), w(54))) || morph(w(139), w(141)) ? KI_BLUE : KI;
   const vanish = (t > w(55) && t < w(57)) || (t > w(160) && t < w(161)) || (t > w(231) && t < w(232));
   const kMove = Math.abs(kx - kx0) > 0.25, kFast = Math.abs(kx - kx0) > 2.5 || Math.abs(ku - ku0) > 2.5;
-  let ky = G - 14 * kScale - ku + (ku === 0 && !kMove ? Math.round(Math.sin(t * 2.4) * 0.6 + 0.4) : 0);
+  let ky = G - 17 * kScale - ku + (ku === 0 && !kMove ? Math.round(Math.sin(t * 2.4) * 0.6 + 0.4) : 0);
   let kxx = kx;
   if (t > w(60) && t < w(68)) { const q = t - w(60); kxx = bx + 20 + Math.sin(q * 9) * 34; ky = G - 48 - Math.abs(Math.sin(q * 5)) * 24; }
   if (t > w(69) && t < w(80)) { const ph = t > w(74) ? Math.sin((t - w(74)) * 7) : 0; kxx = bx + 10 + ph * 40; ky = G - 70 + Math.abs(ph) * 30; }
@@ -197,17 +200,21 @@ function fighters(frame, t) {
   const wounded = t > w(267);
   const kTint = (t > w(37) && t < w(38)) || (t > w(74) && t < w(80) && step) || (t > w(119) && t < w(121)) || (t > w(194) && t < w(204) && step) ? hex("#ffffff") : wounded ? hex("#5a3a3a") : 0;
   if (!vanish) {
-    if (kFast) for (let g = 3; g >= 1; g--) { const [gx, gu] = track(kK, t - g * 0.04); blit(frame, set[1], gx, G - 42 - gu, kFlip, kScale, hex(silver ? "#c8d0e8" : "#3a8aff"), false, 0.75); }
+    if (kFast) for (let g = 3; g >= 1; g--) { const [gx, gu] = track(kK, t - g * 0.04); blit(frame, set[1], gx, G - 51 - gu, kFlip, kScale, hex(silver ? "#c8d0e8" : blue ? "#3a8aff" : "#5a5a6a"), false, 0.75); }
     if (blue) aura(frame, set[0], kxx, ky, kFlip, kScale, "#3a8aff", t < w(55) ? 3 : 2, t);
     if (silver) aura(frame, set[0], kxx, ky, kFlip, kScale, "#e0e8f8", t < w(142) ? 3 : 1, t);
     if (morph(w(49), w(54)) || morph(w(137), w(141)) || morph(w(204), w(207))) for (let r = 0; r < 3; r++) ring(frame, kxx + 18, ky + 21, ((t * 60 + r * 12) % 36) + 4, r % 2 ? "#ffffff" : silver ? "#e0e8f8" : "#3a8aff");
-    blit(frame, set[kMove ? step : 0], kxx, ky, kFlip, kScale, kTint);
+    const held = t > w(69) && t < w(80);
+    blit(frame, set[kMove ? step : 0], kxx, ky, kFlip, kScale, kTint, false, 0.55, 9999, held);
+    if (!held && ((t > w(60) && t < w(68)) || (t > w(150) && t < w(154)) || (t > w(154) && t < w(155)))) { const ph = Math.floor(t * 9) % 3, f = kFlip ? -1 : 1; if (ph === 0) fistShape(frame, kxx + 18 + f * 24, ky + 26, 7, "#f2c09a", "#1a1010", "#ffffff"); else if (ph === 1) rect(frame, kxx + 18 + f * 16, ky + 40, 16 * f > 0 ? 16 : 16, 5, "#1a9a9a", "#1a1010"); }
+    if (kMove && ku === 0) for (let i = 0; i < 3; i++) rect(frame, kxx + 8 + i * 9 + (t * 40) % 4, G - 2 - (i % 2) * 2, 3, 2, "#a8906a");
     if (blue || silver) for (let i = 0; i < 5; i++) { const fl = 6 + ((t * 30 + i * 7) % 8); for (let j = 0; j < fl; j++) put(frame, kxx + 6 + i * 6 + Math.sin(j * 0.6 + t * 9 + i) * 1.2, ky - j, hex(silver ? "#ffffff" : "#9ae8ff")); }
   } else for (let i = 0; i < 6; i++) put(frame, kx + 18 + Math.cos(i + t * 20) * 8, G - 30 - ku + Math.sin(i + t * 20) * 8, hex("#ffffff"));
+  if (t > w(191) && t < w(204)) { const sq = Math.sin(t * 10) * 2, fs2 = Math.round(bScale * 4) + 4; fistShape(frame, kxx - 2 + sq, ky + 26, fs2, "#4aa83a", "#1a1010", "#9ae08a"); fistShape(frame, kxx + 38 - sq, ky + 26, fs2, "#4aa83a", "#1a1010", "#9ae08a"); }
   // beams
-  if (t > w(89) && t < w(91)) beam(frame, kx + 18, G - 14 * kScale - ku + 24, bx + 26, G - 30, 4, t);
-  if (t > w(238) && t < w(244)) { const [bbx, bbu] = track(bK, t); beam(frame, kx + 36, G - 42 - ku + 22, bbx + 20, G - 50 - bbu + 20, 6, t); }
-  if (t >= w(244) && t < w(256)) { const k = sm(w(244), w(255), t); beam(frame, kx + 36, G - 42 - ku + 22, lerp(200, 170, k), lerp(-40, 20, k), 6 * (1 - k * 0.5), t); }
+  if (t > w(89) && t < w(91)) beam(frame, kx + 18, G - 17 * kScale - ku + 30, bx + 26, G - 30, 4, t);
+  if (t > w(238) && t < w(244)) { const [bbx, bbu] = track(bK, t); beam(frame, kx + 36, G - 51 - ku + 26, bbx + 24, G - 50 - bbu + 20, 6, t); }
+  if (t >= w(244) && t < w(256)) { const k = sm(w(244), w(255), t); beam(frame, kx + 36, G - 51 - ku + 26, lerp(200, 170, k), lerp(-40, 20, k), 6 * (1 - k * 0.5), t); }
 }
 
 // ---------- text ----------
