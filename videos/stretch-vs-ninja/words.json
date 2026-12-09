@@ -1,0 +1,1666 @@
+{
+ "provider": "Kokoro-82M (local)",
+ "voice": "am_fenrir",
+ "words": [
+  {
+   "word": "The",
+   "start": 0.175,
+   "end": 0.25
+  },
+  {
+   "word": "ground",
+   "start": 0.25,
+   "end": 0.613
+  },
+  {
+   "word": "trembles",
+   "start": 0.613,
+   "end": 1.163
+  },
+  {
+   "word": "as",
+   "start": 1.163,
+   "end": 1.363
+  },
+  {
+   "word": "Monkey",
+   "start": 1.363,
+   "end": 1.788
+  },
+  {
+   "word": "D.",
+   "start": 1.788,
+   "end": 1.975
+  },
+  {
+   "word": "Luffy",
+   "start": 1.975,
+   "end": 2.438
+  },
+  {
+   "word": "and",
+   "start": 2.438,
+   "end": 2.562
+  },
+  {
+   "word": "Naruto",
+   "start": 2.562,
+   "end": 3.05
+  },
+  {
+   "word": "Uzumaki",
+   "start": 3.05,
+   "end": 3.837
+  },
+  {
+   "word": "stand",
+   "start": 3.837,
+   "end": 4.263
+  },
+  {
+   "word": "face",
+   "start": 4.263,
+   "end": 4.575
+  },
+  {
+   "word": "to",
+   "start": 4.575,
+   "end": 4.7
+  },
+  {
+   "word": "face",
+   "start": 4.7,
+   "end": 5.425
+  },
+  {
+   "word": "I'm",
+   "start": 5.875,
+   "end": 6.05
+  },
+  {
+   "word": "gonna",
+   "start": 6.05,
+   "end": 6.325
+  },
+  {
+   "word": "be",
+   "start": 6.325,
+   "end": 6.475
+  },
+  {
+   "word": "King",
+   "start": 6.475,
+   "end": 6.688
+  },
+  {
+   "word": "of",
+   "start": 6.688,
+   "end": 6.762
+  },
+  {
+   "word": "the",
+   "start": 6.762,
+   "end": 6.85
+  },
+  {
+   "word": "Pirates",
+   "start": 6.85,
+   "end": 7.4
+  },
+  {
+   "word": "Luffy",
+   "start": 7.5,
+   "end": 7.838
+  },
+  {
+   "word": "shouts",
+   "start": 7.838,
+   "end": 8.5
+  },
+  {
+   "word": "Not",
+   "start": 8.95,
+   "end": 9.113
+  },
+  {
+   "word": "if",
+   "start": 9.113,
+   "end": 9.213
+  },
+  {
+   "word": "you",
+   "start": 9.213,
+   "end": 9.325
+  },
+  {
+   "word": "can't",
+   "start": 9.325,
+   "end": 9.55
+  },
+  {
+   "word": "get",
+   "start": 9.55,
+   "end": 9.725
+  },
+  {
+   "word": "past",
+   "start": 9.725,
+   "end": 10.062
+  },
+  {
+   "word": "me",
+   "start": 10.062,
+   "end": 10.3
+  },
+  {
+   "word": "Naruto",
+   "start": 10.425,
+   "end": 10.875
+  },
+  {
+   "word": "responds",
+   "start": 10.875,
+   "end": 11.75
+  },
+  {
+   "word": "Naruto",
+   "start": 12.225,
+   "end": 12.763
+  },
+  {
+   "word": "creates",
+   "start": 12.763,
+   "end": 13.175
+  },
+  {
+   "word": "hundreds",
+   "start": 13.175,
+   "end": 13.613
+  },
+  {
+   "word": "of",
+   "start": 13.613,
+   "end": 13.738
+  },
+  {
+   "word": "shadow",
+   "start": 13.738,
+   "end": 14.1
+  },
+  {
+   "word": "clones",
+   "start": 14.1,
+   "end": 14.75
+  },
+  {
+   "word": "Luffy",
+   "start": 14.863,
+   "end": 15.25
+  },
+  {
+   "word": "immediately",
+   "start": 15.25,
+   "end": 15.863
+  },
+  {
+   "word": "activates",
+   "start": 15.863,
+   "end": 16.462
+  },
+  {
+   "word": "Gear",
+   "start": 16.462,
+   "end": 16.812
+  },
+  {
+   "word": "Fourth",
+   "start": 16.812,
+   "end": 17.3
+  },
+  {
+   "word": "Snakeman",
+   "start": 17.425,
+   "end": 18.375
+  },
+  {
+   "word": "Gum-Gum",
+   "start": 18.825,
+   "end": 19.225
+  },
+  {
+   "word": "Black",
+   "start": 19.225,
+   "end": 19.55
+  },
+  {
+   "word": "Mamba",
+   "start": 19.55,
+   "end": 20.2
+  },
+  {
+   "word": "A",
+   "start": 20.8,
+   "end": 20.875
+  },
+  {
+   "word": "relentless",
+   "start": 20.875,
+   "end": 21.425
+  },
+  {
+   "word": "barrage",
+   "start": 21.425,
+   "end": 21.913
+  },
+  {
+   "word": "of",
+   "start": 21.913,
+   "end": 22.038
+  },
+  {
+   "word": "punches",
+   "start": 22.038,
+   "end": 22.65
+  },
+  {
+   "word": "destroys",
+   "start": 22.65,
+   "end": 23.213
+  },
+  {
+   "word": "dozens",
+   "start": 23.213,
+   "end": 23.663
+  },
+  {
+   "word": "of",
+   "start": 23.663,
+   "end": 23.788
+  },
+  {
+   "word": "clones",
+   "start": 23.788,
+   "end": 24.325
+  },
+  {
+   "word": "within",
+   "start": 24.325,
+   "end": 24.663
+  },
+  {
+   "word": "seconds",
+   "start": 24.663,
+   "end": 25.5
+  },
+  {
+   "word": "Naruto",
+   "start": 25.95,
+   "end": 26.5
+  },
+  {
+   "word": "appears",
+   "start": 26.5,
+   "end": 26.975
+  },
+  {
+   "word": "behind",
+   "start": 26.975,
+   "end": 27.475
+  },
+  {
+   "word": "Luffy",
+   "start": 27.475,
+   "end": 27.975
+  },
+  {
+   "word": "driving",
+   "start": 28.087,
+   "end": 28.5
+  },
+  {
+   "word": "a",
+   "start": 28.5,
+   "end": 28.613
+  },
+  {
+   "word": "Rasengan",
+   "start": 28.613,
+   "end": 29.2
+  },
+  {
+   "word": "into",
+   "start": 29.2,
+   "end": 29.438
+  },
+  {
+   "word": "his",
+   "start": 29.438,
+   "end": 29.6
+  },
+  {
+   "word": "back",
+   "start": 29.6,
+   "end": 29.95
+  },
+  {
+   "word": "and",
+   "start": 29.95,
+   "end": 30.075
+  },
+  {
+   "word": "launching",
+   "start": 30.075,
+   "end": 30.512
+  },
+  {
+   "word": "him",
+   "start": 30.512,
+   "end": 30.712
+  },
+  {
+   "word": "through",
+   "start": 30.712,
+   "end": 30.925
+  },
+  {
+   "word": "a",
+   "start": 30.925,
+   "end": 31.025
+  },
+  {
+   "word": "mountain",
+   "start": 31.025,
+   "end": 31.825
+  },
+  {
+   "word": "Luffy",
+   "start": 32.325,
+   "end": 32.688
+  },
+  {
+   "word": "bursts",
+   "start": 32.688,
+   "end": 33.075
+  },
+  {
+   "word": "from",
+   "start": 33.075,
+   "end": 33.238
+  },
+  {
+   "word": "the",
+   "start": 33.238,
+   "end": 33.35
+  },
+  {
+   "word": "rubble",
+   "start": 33.35,
+   "end": 33.825
+  },
+  {
+   "word": "stretching",
+   "start": 33.938,
+   "end": 34.388
+  },
+  {
+   "word": "his",
+   "start": 34.388,
+   "end": 34.562
+  },
+  {
+   "word": "arm",
+   "start": 34.562,
+   "end": 34.9
+  },
+  {
+   "word": "across",
+   "start": 34.9,
+   "end": 35.275
+  },
+  {
+   "word": "the",
+   "start": 35.275,
+   "end": 35.375
+  },
+  {
+   "word": "battlefield",
+   "start": 35.375,
+   "end": 36.113
+  },
+  {
+   "word": "and",
+   "start": 36.113,
+   "end": 36.275
+  },
+  {
+   "word": "smashing",
+   "start": 36.275,
+   "end": 36.825
+  },
+  {
+   "word": "Naruto",
+   "start": 36.825,
+   "end": 37.45
+  },
+  {
+   "word": "into",
+   "start": 37.45,
+   "end": 37.638
+  },
+  {
+   "word": "the",
+   "start": 37.638,
+   "end": 37.725
+  },
+  {
+   "word": "ground",
+   "start": 37.725,
+   "end": 38.575
+  },
+  {
+   "word": "Naruto",
+   "start": 39.0,
+   "end": 39.438
+  },
+  {
+   "word": "activates",
+   "start": 39.438,
+   "end": 39.988
+  },
+  {
+   "word": "Six",
+   "start": 39.988,
+   "end": 40.25
+  },
+  {
+   "word": "Paths",
+   "start": 40.25,
+   "end": 40.638
+  },
+  {
+   "word": "Sage",
+   "start": 40.638,
+   "end": 40.95
+  },
+  {
+   "word": "Mode",
+   "start": 40.95,
+   "end": 41.35
+  },
+  {
+   "word": "and",
+   "start": 41.35,
+   "end": 41.475
+  },
+  {
+   "word": "Kurama's",
+   "start": 41.475,
+   "end": 42.113
+  },
+  {
+   "word": "chakra",
+   "start": 42.113,
+   "end": 42.5
+  },
+  {
+   "word": "cloak",
+   "start": 42.5,
+   "end": 43.175
+  },
+  {
+   "word": "He",
+   "start": 43.625,
+   "end": 43.75
+  },
+  {
+   "word": "launches",
+   "start": 43.75,
+   "end": 44.175
+  },
+  {
+   "word": "a",
+   "start": 44.175,
+   "end": 44.275
+  },
+  {
+   "word": "massive",
+   "start": 44.275,
+   "end": 44.725
+  },
+  {
+   "word": "Rasenshuriken",
+   "start": 44.725,
+   "end": 45.95
+  },
+  {
+   "word": "Luffy",
+   "start": 46.45,
+   "end": 46.775
+  },
+  {
+   "word": "dodges",
+   "start": 46.775,
+   "end": 47.275
+  },
+  {
+   "word": "but",
+   "start": 47.325,
+   "end": 47.475
+  },
+  {
+   "word": "the",
+   "start": 47.475,
+   "end": 47.575
+  },
+  {
+   "word": "resulting",
+   "start": 47.575,
+   "end": 48.15
+  },
+  {
+   "word": "explosion",
+   "start": 48.15,
+   "end": 48.837
+  },
+  {
+   "word": "tears",
+   "start": 48.837,
+   "end": 49.3
+  },
+  {
+   "word": "apart",
+   "start": 49.3,
+   "end": 49.638
+  },
+  {
+   "word": "the",
+   "start": 49.638,
+   "end": 49.725
+  },
+  {
+   "word": "surrounding",
+   "start": 49.725,
+   "end": 50.275
+  },
+  {
+   "word": "terrain",
+   "start": 50.275,
+   "end": 51.1
+  },
+  {
+   "word": "Suddenly",
+   "start": 51.55,
+   "end": 51.875
+  },
+  {
+   "word": "Luffy's",
+   "start": 51.925,
+   "end": 52.25
+  },
+  {
+   "word": "heartbeat",
+   "start": 52.25,
+   "end": 52.625
+  },
+  {
+   "word": "changes",
+   "start": 52.625,
+   "end": 53.45
+  },
+  {
+   "word": "The",
+   "start": 53.9,
+   "end": 53.975
+  },
+  {
+   "word": "drums",
+   "start": 53.975,
+   "end": 54.312
+  },
+  {
+   "word": "of",
+   "start": 54.312,
+   "end": 54.4
+  },
+  {
+   "word": "liberation",
+   "start": 54.4,
+   "end": 54.95
+  },
+  {
+   "word": "begin",
+   "start": 54.95,
+   "end": 55.65
+  },
+  {
+   "word": "Gear",
+   "start": 56.1,
+   "end": 56.338
+  },
+  {
+   "word": "Fifth",
+   "start": 56.338,
+   "end": 56.9
+  },
+  {
+   "word": "Laughing",
+   "start": 57.5,
+   "end": 57.95
+  },
+  {
+   "word": "uncontrollably",
+   "start": 57.95,
+   "end": 58.975
+  },
+  {
+   "word": "Luffy",
+   "start": 59.087,
+   "end": 59.462
+  },
+  {
+   "word": "transforms",
+   "start": 59.462,
+   "end": 60.275
+  },
+  {
+   "word": "the",
+   "start": 60.275,
+   "end": 60.388
+  },
+  {
+   "word": "ground",
+   "start": 60.388,
+   "end": 60.825
+  },
+  {
+   "word": "into",
+   "start": 60.825,
+   "end": 61.113
+  },
+  {
+   "word": "rubber",
+   "start": 61.113,
+   "end": 61.575
+  },
+  {
+   "word": "bouncing",
+   "start": 61.663,
+   "end": 62.15
+  },
+  {
+   "word": "Naruto",
+   "start": 62.15,
+   "end": 62.775
+  },
+  {
+   "word": "into",
+   "start": 62.775,
+   "end": 62.975
+  },
+  {
+   "word": "the",
+   "start": 62.975,
+   "end": 63.113
+  },
+  {
+   "word": "sky",
+   "start": 63.113,
+   "end": 63.575
+  },
+  {
+   "word": "before",
+   "start": 63.575,
+   "end": 63.95
+  },
+  {
+   "word": "delivering",
+   "start": 63.95,
+   "end": 64.525
+  },
+  {
+   "word": "a",
+   "start": 64.525,
+   "end": 64.638
+  },
+  {
+   "word": "gigantic",
+   "start": 64.638,
+   "end": 65.338
+  },
+  {
+   "word": "Haki-infused",
+   "start": 65.338,
+   "end": 66.287
+  },
+  {
+   "word": "punch",
+   "start": 66.287,
+   "end": 67.125
+  },
+  {
+   "word": "Naruto",
+   "start": 67.575,
+   "end": 67.975
+  },
+  {
+   "word": "crashes",
+   "start": 67.975,
+   "end": 68.45
+  },
+  {
+   "word": "through",
+   "start": 68.45,
+   "end": 68.663
+  },
+  {
+   "word": "several",
+   "start": 68.663,
+   "end": 69.0
+  },
+  {
+   "word": "mountains",
+   "start": 69.0,
+   "end": 69.825
+  },
+  {
+   "word": "Enraged",
+   "start": 70.3,
+   "end": 70.9
+  },
+  {
+   "word": "Naruto",
+   "start": 70.975,
+   "end": 71.513
+  },
+  {
+   "word": "summons",
+   "start": 71.513,
+   "end": 71.925
+  },
+  {
+   "word": "Kurama's",
+   "start": 71.925,
+   "end": 72.6
+  },
+  {
+   "word": "massive",
+   "start": 72.6,
+   "end": 73.088
+  },
+  {
+   "word": "chakra",
+   "start": 73.088,
+   "end": 73.525
+  },
+  {
+   "word": "avatar",
+   "start": 73.525,
+   "end": 74.1
+  },
+  {
+   "word": "and",
+   "start": 74.1,
+   "end": 74.238
+  },
+  {
+   "word": "fires",
+   "start": 74.238,
+   "end": 74.663
+  },
+  {
+   "word": "a",
+   "start": 74.663,
+   "end": 74.763
+  },
+  {
+   "word": "Tailed",
+   "start": 74.763,
+   "end": 75.213
+  },
+  {
+   "word": "Beast",
+   "start": 75.213,
+   "end": 75.575
+  },
+  {
+   "word": "Bomb",
+   "start": 75.575,
+   "end": 76.275
+  },
+  {
+   "word": "Luffy",
+   "start": 76.775,
+   "end": 77.138
+  },
+  {
+   "word": "grabs",
+   "start": 77.138,
+   "end": 77.6
+  },
+  {
+   "word": "the",
+   "start": 77.6,
+   "end": 77.725
+  },
+  {
+   "word": "rubberized",
+   "start": 77.725,
+   "end": 78.35
+  },
+  {
+   "word": "ground",
+   "start": 78.35,
+   "end": 78.925
+  },
+  {
+   "word": "stretching",
+   "start": 79.038,
+   "end": 79.55
+  },
+  {
+   "word": "it",
+   "start": 79.55,
+   "end": 79.7
+  },
+  {
+   "word": "into",
+   "start": 79.7,
+   "end": 80.0
+  },
+  {
+   "word": "an",
+   "start": 80.0,
+   "end": 80.1
+  },
+  {
+   "word": "enormous",
+   "start": 80.1,
+   "end": 80.625
+  },
+  {
+   "word": "shield",
+   "start": 80.625,
+   "end": 81.075
+  },
+  {
+   "word": "that",
+   "start": 81.075,
+   "end": 81.288
+  },
+  {
+   "word": "redirects",
+   "start": 81.288,
+   "end": 81.875
+  },
+  {
+   "word": "the",
+   "start": 81.875,
+   "end": 82.025
+  },
+  {
+   "word": "explosion",
+   "start": 82.025,
+   "end": 83.1
+  },
+  {
+   "word": "Naruto",
+   "start": 83.55,
+   "end": 83.925
+  },
+  {
+   "word": "charges",
+   "start": 83.925,
+   "end": 84.325
+  },
+  {
+   "word": "through",
+   "start": 84.325,
+   "end": 84.513
+  },
+  {
+   "word": "the",
+   "start": 84.513,
+   "end": 84.6
+  },
+  {
+   "word": "smoke",
+   "start": 84.6,
+   "end": 85.25
+  },
+  {
+   "word": "Their",
+   "start": 85.7,
+   "end": 85.863
+  },
+  {
+   "word": "fists",
+   "start": 85.863,
+   "end": 86.225
+  },
+  {
+   "word": "collide",
+   "start": 86.225,
+   "end": 86.775
+  },
+  {
+   "word": "unleashing",
+   "start": 86.888,
+   "end": 87.388
+  },
+  {
+   "word": "a",
+   "start": 87.388,
+   "end": 87.45
+  },
+  {
+   "word": "devastating",
+   "start": 87.45,
+   "end": 88.113
+  },
+  {
+   "word": "shockwave",
+   "start": 88.113,
+   "end": 89.0
+  },
+  {
+   "word": "Realizing",
+   "start": 89.5,
+   "end": 90.238
+  },
+  {
+   "word": "Luffy's",
+   "start": 90.238,
+   "end": 90.763
+  },
+  {
+   "word": "incredible",
+   "start": 90.763,
+   "end": 91.425
+  },
+  {
+   "word": "resilience",
+   "start": 91.425,
+   "end": 92.2
+  },
+  {
+   "word": "Naruto",
+   "start": 92.275,
+   "end": 92.925
+  },
+  {
+   "word": "activates",
+   "start": 92.925,
+   "end": 93.513
+  },
+  {
+   "word": "his",
+   "start": 93.513,
+   "end": 93.675
+  },
+  {
+   "word": "most",
+   "start": 93.675,
+   "end": 94.013
+  },
+  {
+   "word": "dangerous",
+   "start": 94.013,
+   "end": 94.55
+  },
+  {
+   "word": "transformation",
+   "start": 94.55,
+   "end": 95.725
+  },
+  {
+   "word": "Baryon",
+   "start": 96.15,
+   "end": 96.575
+  },
+  {
+   "word": "Mode",
+   "start": 96.575,
+   "end": 97.2
+  },
+  {
+   "word": "Naruto's",
+   "start": 97.75,
+   "end": 98.388
+  },
+  {
+   "word": "speed",
+   "start": 98.388,
+   "end": 98.863
+  },
+  {
+   "word": "increases",
+   "start": 98.863,
+   "end": 99.6
+  },
+  {
+   "word": "dramatically",
+   "start": 99.6,
+   "end": 100.625
+  },
+  {
+   "word": "Luffy's",
+   "start": 100.763,
+   "end": 101.238
+  },
+  {
+   "word": "future",
+   "start": 101.238,
+   "end": 101.663
+  },
+  {
+   "word": "sight",
+   "start": 101.663,
+   "end": 101.988
+  },
+  {
+   "word": "struggles",
+   "start": 101.988,
+   "end": 102.5
+  },
+  {
+   "word": "to",
+   "start": 102.5,
+   "end": 102.625
+  },
+  {
+   "word": "keep",
+   "start": 102.625,
+   "end": 102.888
+  },
+  {
+   "word": "up",
+   "start": 102.888,
+   "end": 103.163
+  },
+  {
+   "word": "as",
+   "start": 103.163,
+   "end": 103.35
+  },
+  {
+   "word": "Naruto",
+   "start": 103.35,
+   "end": 103.95
+  },
+  {
+   "word": "delivers",
+   "start": 103.95,
+   "end": 104.475
+  },
+  {
+   "word": "a",
+   "start": 104.475,
+   "end": 104.575
+  },
+  {
+   "word": "relentless",
+   "start": 104.575,
+   "end": 105.15
+  },
+  {
+   "word": "combination",
+   "start": 105.15,
+   "end": 105.875
+  },
+  {
+   "word": "of",
+   "start": 105.875,
+   "end": 106.038
+  },
+  {
+   "word": "punches",
+   "start": 106.038,
+   "end": 106.638
+  },
+  {
+   "word": "and",
+   "start": 106.638,
+   "end": 106.788
+  },
+  {
+   "word": "kicks",
+   "start": 106.788,
+   "end": 107.6
+  },
+  {
+   "word": "Every",
+   "start": 108.025,
+   "end": 108.3
+  },
+  {
+   "word": "direct",
+   "start": 108.3,
+   "end": 108.7
+  },
+  {
+   "word": "hit",
+   "start": 108.7,
+   "end": 108.925
+  },
+  {
+   "word": "begins",
+   "start": 108.925,
+   "end": 109.363
+  },
+  {
+   "word": "draining",
+   "start": 109.363,
+   "end": 109.8
+  },
+  {
+   "word": "Luffy's",
+   "start": 109.8,
+   "end": 110.225
+  },
+  {
+   "word": "remaining",
+   "start": 110.225,
+   "end": 110.7
+  },
+  {
+   "word": "lifespan",
+   "start": 110.7,
+   "end": 111.65
+  },
+  {
+   "word": "Luffy",
+   "start": 112.1,
+   "end": 112.4
+  },
+  {
+   "word": "refuses",
+   "start": 112.4,
+   "end": 112.9
+  },
+  {
+   "word": "to",
+   "start": 112.9,
+   "end": 113.025
+  },
+  {
+   "word": "surrender",
+   "start": 113.025,
+   "end": 113.85
+  },
+  {
+   "word": "He",
+   "start": 114.325,
+   "end": 114.45
+  },
+  {
+   "word": "stretches",
+   "start": 114.45,
+   "end": 114.888
+  },
+  {
+   "word": "his",
+   "start": 114.888,
+   "end": 115.088
+  },
+  {
+   "word": "fist",
+   "start": 115.088,
+   "end": 115.475
+  },
+  {
+   "word": "above",
+   "start": 115.475,
+   "end": 115.763
+  },
+  {
+   "word": "the",
+   "start": 115.763,
+   "end": 115.85
+  },
+  {
+   "word": "clouds",
+   "start": 115.85,
+   "end": 116.525
+  },
+  {
+   "word": "coating",
+   "start": 116.638,
+   "end": 117.025
+  },
+  {
+   "word": "it",
+   "start": 117.025,
+   "end": 117.175
+  },
+  {
+   "word": "with",
+   "start": 117.175,
+   "end": 117.325
+  },
+  {
+   "word": "advanced",
+   "start": 117.325,
+   "end": 117.85
+  },
+  {
+   "word": "Conqueror's",
+   "start": 117.85,
+   "end": 118.4
+  },
+  {
+   "word": "Haki",
+   "start": 118.4,
+   "end": 119.175
+  },
+  {
+   "word": "Gum-Gum",
+   "start": 119.625,
+   "end": 120.05
+  },
+  {
+   "word": "Bajrang",
+   "start": 120.05,
+   "end": 120.475
+  },
+  {
+   "word": "Gun",
+   "start": 120.475,
+   "end": 121.075
+  },
+  {
+   "word": "Naruto",
+   "start": 121.625,
+   "end": 122.138
+  },
+  {
+   "word": "races",
+   "start": 122.138,
+   "end": 122.613
+  },
+  {
+   "word": "toward",
+   "start": 122.613,
+   "end": 122.925
+  },
+  {
+   "word": "Luffy",
+   "start": 122.925,
+   "end": 123.425
+  },
+  {
+   "word": "before",
+   "start": 123.425,
+   "end": 123.713
+  },
+  {
+   "word": "the",
+   "start": 123.713,
+   "end": 123.8
+  },
+  {
+   "word": "gigantic",
+   "start": 123.8,
+   "end": 124.363
+  },
+  {
+   "word": "fist",
+   "start": 124.363,
+   "end": 124.725
+  },
+  {
+   "word": "can",
+   "start": 124.725,
+   "end": 124.95
+  },
+  {
+   "word": "fully",
+   "start": 124.95,
+   "end": 125.275
+  },
+  {
+   "word": "descend",
+   "start": 125.275,
+   "end": 126.125
+  },
+  {
+   "word": "He",
+   "start": 126.575,
+   "end": 126.713
+  },
+  {
+   "word": "slips",
+   "start": 126.713,
+   "end": 127.062
+  },
+  {
+   "word": "past",
+   "start": 127.062,
+   "end": 127.413
+  },
+  {
+   "word": "the",
+   "start": 127.413,
+   "end": 127.55
+  },
+  {
+   "word": "attack",
+   "start": 127.55,
+   "end": 128.062
+  },
+  {
+   "word": "and",
+   "start": 128.062,
+   "end": 128.188
+  },
+  {
+   "word": "delivers",
+   "start": 128.188,
+   "end": 128.625
+  },
+  {
+   "word": "a",
+   "start": 128.625,
+   "end": 128.738
+  },
+  {
+   "word": "devastating",
+   "start": 128.738,
+   "end": 129.412
+  },
+  {
+   "word": "final",
+   "start": 129.412,
+   "end": 129.8
+  },
+  {
+   "word": "strike",
+   "start": 129.8,
+   "end": 130.5
+  },
+  {
+   "word": "Luffy",
+   "start": 131.0,
+   "end": 131.363
+  },
+  {
+   "word": "crashes",
+   "start": 131.363,
+   "end": 131.887
+  },
+  {
+   "word": "into",
+   "start": 131.887,
+   "end": 132.062
+  },
+  {
+   "word": "the",
+   "start": 132.062,
+   "end": 132.2
+  },
+  {
+   "word": "earth",
+   "start": 132.2,
+   "end": 132.575
+  },
+  {
+   "word": "His",
+   "start": 132.65,
+   "end": 132.85
+  },
+  {
+   "word": "transformation",
+   "start": 132.85,
+   "end": 133.7
+  },
+  {
+   "word": "disappears",
+   "start": 133.7,
+   "end": 134.5
+  },
+  {
+   "word": "His",
+   "start": 134.575,
+   "end": 134.775
+  },
+  {
+   "word": "heartbeat",
+   "start": 134.775,
+   "end": 135.287
+  },
+  {
+   "word": "falls",
+   "start": 135.287,
+   "end": 135.637
+  },
+  {
+   "word": "silent",
+   "start": 135.637,
+   "end": 136.475
+  },
+  {
+   "word": "Naruto",
+   "start": 136.9,
+   "end": 137.325
+  },
+  {
+   "word": "collapses",
+   "start": 137.325,
+   "end": 137.875
+  },
+  {
+   "word": "to",
+   "start": 137.875,
+   "end": 138.0
+  },
+  {
+   "word": "one",
+   "start": 138.0,
+   "end": 138.2
+  },
+  {
+   "word": "knee",
+   "start": 138.2,
+   "end": 138.575
+  },
+  {
+   "word": "as",
+   "start": 138.575,
+   "end": 138.762
+  },
+  {
+   "word": "Baryon",
+   "start": 138.762,
+   "end": 139.275
+  },
+  {
+   "word": "Mode",
+   "start": 139.275,
+   "end": 139.512
+  },
+  {
+   "word": "expires",
+   "start": 139.512,
+   "end": 140.475
+  },
+  {
+   "word": "The",
+   "start": 140.925,
+   "end": 141.0
+  },
+  {
+   "word": "battlefield",
+   "start": 141.0,
+   "end": 141.575
+  },
+  {
+   "word": "is",
+   "start": 141.575,
+   "end": 141.725
+  },
+  {
+   "word": "completely",
+   "start": 141.725,
+   "end": 142.3
+  },
+  {
+   "word": "destroyed",
+   "start": 142.3,
+   "end": 143.15
+  },
+  {
+   "word": "Luffy's",
+   "start": 143.725,
+   "end": 144.188
+  },
+  {
+   "word": "unpredictable",
+   "start": 144.188,
+   "end": 145.038
+  },
+  {
+   "word": "Gear",
+   "start": 145.038,
+   "end": 145.35
+  },
+  {
+   "word": "Fifth",
+   "start": 145.35,
+   "end": 145.8
+  },
+  {
+   "word": "advanced",
+   "start": 145.875,
+   "end": 146.413
+  },
+  {
+   "word": "Haki",
+   "start": 146.413,
+   "end": 146.85
+  },
+  {
+   "word": "and",
+   "start": 146.925,
+   "end": 147.038
+  },
+  {
+   "word": "extraordinary",
+   "start": 147.038,
+   "end": 147.875
+  },
+  {
+   "word": "endurance",
+   "start": 147.875,
+   "end": 148.525
+  },
+  {
+   "word": "nearly",
+   "start": 148.525,
+   "end": 149.038
+  },
+  {
+   "word": "secured",
+   "start": 149.038,
+   "end": 149.562
+  },
+  {
+   "word": "victory",
+   "start": 149.562,
+   "end": 150.3
+  },
+  {
+   "word": "However",
+   "start": 150.438,
+   "end": 151.0
+  },
+  {
+   "word": "Naruto's",
+   "start": 151.1,
+   "end": 151.788
+  },
+  {
+   "word": "overwhelming",
+   "start": 151.788,
+   "end": 152.562
+  },
+  {
+   "word": "combat",
+   "start": 152.562,
+   "end": 153.113
+  },
+  {
+   "word": "speed",
+   "start": 153.113,
+   "end": 153.55
+  },
+  {
+   "word": "and",
+   "start": 153.55,
+   "end": 153.688
+  },
+  {
+   "word": "Baryon",
+   "start": 153.688,
+   "end": 154.225
+  },
+  {
+   "word": "Mode's",
+   "start": 154.225,
+   "end": 154.638
+  },
+  {
+   "word": "life-draining",
+   "start": 154.638,
+   "end": 155.35
+  },
+  {
+   "word": "ability",
+   "start": 155.35,
+   "end": 155.888
+  },
+  {
+   "word": "give",
+   "start": 155.888,
+   "end": 156.088
+  },
+  {
+   "word": "him",
+   "start": 156.088,
+   "end": 156.275
+  },
+  {
+   "word": "the",
+   "start": 156.275,
+   "end": 156.413
+  },
+  {
+   "word": "narrow",
+   "start": 156.413,
+   "end": 156.875
+  },
+  {
+   "word": "advantage",
+   "start": 156.875,
+   "end": 158.0
+  },
+  {
+   "word": "K.O.",
+   "start": 158.45,
+   "end": 159.125
+  },
+  {
+   "word": "Winner",
+   "start": 159.65,
+   "end": 159.875
+  },
+  {
+   "word": "Naruto",
+   "start": 159.925,
+   "end": 160.313
+  },
+  {
+   "word": "Uzumaki",
+   "start": 160.313,
+   "end": 161.275
+  }
+ ]
+}
