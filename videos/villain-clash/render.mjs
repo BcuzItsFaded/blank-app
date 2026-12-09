@@ -75,7 +75,14 @@ const DOC = sprite([
   "..ssssssssss..", "..sswwwwwwss..", "..wwwwwwwwww..", "...wwwwwwww...", "..pppprrpppp..", ".pppPPrrPPppp.",
   "pppppPrrPpppp.", "ppoppppppppopp", ".pp........pp.", ".kk........kk.",
 ], DP);
-const BOT = sprite(["....bb........", "...bBBb..bb..", "..bbBBbbbbb..", ".bbrrbbbbbbb.", "bbbbbbbbbbbb.", ".bbbbbbbbbb..", "..bb....bb...", ".bbb....bbb.."], { b: "#3a6ad8", B: "#9ab8ff", r: "#ff4a4a" });
+const BOT = sprite([
+  "b...........", "bb..........", ".bb.bbbb....", "..bbbbBBbb..", "..bbbBBrrbb.", "...bbbBBbbb.", "....bbbbbb..", "...bbbBbbb..", "..bbb..bbb..", "..kk....kk.."
+], { b: "#4a74e0", B: "#b8d0ff", r: "#ff3a3a", k: "#2a2a44" });
+function ball(frame, cx, cy, t) { // spinning spiked ball + speed streaks
+  for (let a = 0; a < 8; a++) { const an = a * Math.PI / 4 + t * 25; for (let r = 5; r < 10; r++) { const X = Math.round(cx + Math.cos(an) * r), Y = Math.round(cy + Math.sin(an) * r); if (X >= 0 && X < W && Y >= 0 && Y < H) frame.color[Y * W + X] = hex(r < 8 ? "#4a74e0" : "#b8d0ff"); } }
+  for (let j = -6; j <= 6; j++) for (let i = -6; i <= 6; i++) if (i * i + j * j <= 36) { const X = Math.round(cx + i), Y = Math.round(cy + j); if (X >= 0 && X < W && Y >= 0 && Y < H) frame.color[Y * W + X] = hex(i * i + j * j > 25 ? "#2a3a8a" : (i + j < 0 ? "#b8d0ff" : "#4a74e0")); }
+  rect(frame, cx - 2, cy - 1, 4, 2, "#ff3a3a");
+}
 const BADNIK = sprite(["...aaaa...", "..aaaaaa..", ".aarraraa.", ".aaaaaaaa.", "aaaaaaaaaa", ".a.aaaa.a.", ".k......k."], { a: "#8a96a8", r: "#ff5a3a", k: "#2a2a34" });
 const KOOPA = sprite(["..yy.....", ".yyyy.gg.", "ggggg.gG.", "gwgwgyyy.", "ggggyyyk.", ".yy..yy.."], { y: "#f2c43a", g: "#3aa84a", G: "#1e6a32", w: "#f4f0e0", k: "#1a1010" });
 function blit(frame, spr, x, y, flip, scale, tint = 0, rot = false) {
@@ -208,15 +215,16 @@ function fighters(frame, t) {
     const k = sm(w(122) + i * 0.3, w(126) + i * 0.3, t), tx = 70 + i * 11, x = lerp(190, tx, k), air = i % 3 === 2;
     blit(frame, i % 2 ? BADNIK : BOT, x, (air ? G - 40 : G - 14) + (air ? Math.sin(t * 5 + i) * 3 : 0), true, 1.4, t > w(219) ? 0 : 0);
   }
-  // the speed bot
-  if (t > w(52) && t < w(119)) {
+  // the speed bot (drawn last so it stays in front)
+  const drawBot = () => { if (t > w(52) && t < w(119)) {
     let bx, by_, flip = true;
     if (t < w(100)) { bx = lerp(190, 114, sm(w(52), w(54), t)); by_ = G - 8 * 2; }
     else if (t < w(111)) { const q = t - w(100); bx = 90 + 46 * Math.sin(q * 5.2); by_ = G - 16 - 14 * Math.abs(Math.sin(q * 2.6)); flip = Math.cos(q * 5.2) < 0; }
     else if (t < w(115)) { bx = beastCX(t) + 6; by_ = G - 56 + Math.sin(t * 20) * 2; }
     else { const k = sm(w(115), w(117), t); bx = lerp(beastCX(t), 20, k); by_ = lerp(G - 56, G - 34, k) - Math.sin(k * Math.PI) * 14; flip = false; }
-    blit(frame, BOT, bx, by_, flip, 2, 0);
-  }
+    if (t >= w(100) && t < w(111)) { for (let k = 1; k < 5; k++) rect(frame, bx + 8 + (flip ? 14 : -14) * k * 0.7, by_ + 8 - 1, 8, 2, "#8ab0ff"); ball(frame, bx + 8, by_ + 8, t); }
+    else blit(frame, BOT, bx, by_, flip, 2, 0);
+  } };
   // doc's mech
   const mx = mechX(t), lift = t > w(150) && t < w(154) ? -sm(w(150), w(152), t) * 18 : 0;
   if (t > w(34) && t < w(163)) {
@@ -252,6 +260,7 @@ function fighters(frame, t) {
     const hurtT = t > w(255) ? hex("#4a2a2a") : 0;
     blit(frame, BEAST[run], cx - 8 * s, yy, false, s, warp ? hex("#9a5ae0") : hurtT, false);
   }
+  drawBot();
 }
 
 // ---------- text ----------
