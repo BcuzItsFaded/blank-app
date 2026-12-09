@@ -1,0 +1,1556 @@
+{
+ "provider": "Kokoro-82M (local)",
+ "voice": "am_fenrir",
+ "words": [
+  {
+   "word": "The",
+   "start": 0.175,
+   "end": 0.3
+  },
+  {
+   "word": "Earth's",
+   "start": 0.3,
+   "end": 0.613
+  },
+  {
+   "word": "surface",
+   "start": 0.613,
+   "end": 1.038
+  },
+  {
+   "word": "cracks",
+   "start": 1.038,
+   "end": 1.562
+  },
+  {
+   "word": "as",
+   "start": 1.562,
+   "end": 1.738
+  },
+  {
+   "word": "two",
+   "start": 1.738,
+   "end": 2.0
+  },
+  {
+   "word": "of",
+   "start": 2.0,
+   "end": 2.087
+  },
+  {
+   "word": "the",
+   "start": 2.087,
+   "end": 2.175
+  },
+  {
+   "word": "most",
+   "start": 2.175,
+   "end": 2.462
+  },
+  {
+   "word": "powerful",
+   "start": 2.462,
+   "end": 3.038
+  },
+  {
+   "word": "warriors",
+   "start": 3.038,
+   "end": 3.6
+  },
+  {
+   "word": "in",
+   "start": 3.6,
+   "end": 3.7
+  },
+  {
+   "word": "existence",
+   "start": 3.7,
+   "end": 4.45
+  },
+  {
+   "word": "stand",
+   "start": 4.45,
+   "end": 4.862
+  },
+  {
+   "word": "face",
+   "start": 4.862,
+   "end": 5.175
+  },
+  {
+   "word": "to",
+   "start": 5.175,
+   "end": 5.3
+  },
+  {
+   "word": "face",
+   "start": 5.3,
+   "end": 6.025
+  },
+  {
+   "word": "Goku",
+   "start": 6.45,
+   "end": 6.788
+  },
+  {
+   "word": "smiles",
+   "start": 6.788,
+   "end": 7.55
+  },
+  {
+   "word": "Wow",
+   "start": 8.05,
+   "end": 8.225
+  },
+  {
+   "word": "Your",
+   "start": 8.263,
+   "end": 8.4
+  },
+  {
+   "word": "energy",
+   "start": 8.4,
+   "end": 8.7
+  },
+  {
+   "word": "keeps",
+   "start": 8.7,
+   "end": 9.0
+  },
+  {
+   "word": "getting",
+   "start": 9.0,
+   "end": 9.275
+  },
+  {
+   "word": "stronger",
+   "start": 9.275,
+   "end": 10.1
+  },
+  {
+   "word": "Hulk",
+   "start": 10.6,
+   "end": 10.875
+  },
+  {
+   "word": "clenches",
+   "start": 10.875,
+   "end": 11.213
+  },
+  {
+   "word": "his",
+   "start": 11.213,
+   "end": 11.375
+  },
+  {
+   "word": "fists",
+   "start": 11.375,
+   "end": 12.075
+  },
+  {
+   "word": "HULK",
+   "start": 12.55,
+   "end": 12.825
+  },
+  {
+   "word": "SMASH",
+   "start": 12.825,
+   "end": 13.5
+  },
+  {
+   "word": "Hulk",
+   "start": 14.075,
+   "end": 14.363
+  },
+  {
+   "word": "charges",
+   "start": 14.363,
+   "end": 14.813
+  },
+  {
+   "word": "forward",
+   "start": 14.813,
+   "end": 15.35
+  },
+  {
+   "word": "delivering",
+   "start": 15.425,
+   "end": 15.975
+  },
+  {
+   "word": "a",
+   "start": 15.975,
+   "end": 16.1
+  },
+  {
+   "word": "monstrous",
+   "start": 16.1,
+   "end": 16.738
+  },
+  {
+   "word": "uppercut",
+   "start": 16.738,
+   "end": 17.3
+  },
+  {
+   "word": "that",
+   "start": 17.3,
+   "end": 17.513
+  },
+  {
+   "word": "launches",
+   "start": 17.513,
+   "end": 18.038
+  },
+  {
+   "word": "Goku",
+   "start": 18.038,
+   "end": 18.463
+  },
+  {
+   "word": "through",
+   "start": 18.463,
+   "end": 18.688
+  },
+  {
+   "word": "three",
+   "start": 18.688,
+   "end": 18.95
+  },
+  {
+   "word": "mountains",
+   "start": 18.95,
+   "end": 19.85
+  },
+  {
+   "word": "Goku",
+   "start": 20.275,
+   "end": 20.65
+  },
+  {
+   "word": "emerges",
+   "start": 20.65,
+   "end": 21.125
+  },
+  {
+   "word": "from",
+   "start": 21.125,
+   "end": 21.263
+  },
+  {
+   "word": "the",
+   "start": 21.263,
+   "end": 21.35
+  },
+  {
+   "word": "rubble",
+   "start": 21.35,
+   "end": 21.825
+  },
+  {
+   "word": "transforming",
+   "start": 21.925,
+   "end": 22.663
+  },
+  {
+   "word": "into",
+   "start": 22.663,
+   "end": 22.925
+  },
+  {
+   "word": "Super",
+   "start": 22.925,
+   "end": 23.338
+  },
+  {
+   "word": "Saiyan",
+   "start": 23.338,
+   "end": 23.75
+  },
+  {
+   "word": "Blue",
+   "start": 23.75,
+   "end": 24.425
+  },
+  {
+   "word": "He",
+   "start": 24.875,
+   "end": 25.013
+  },
+  {
+   "word": "disappears",
+   "start": 25.013,
+   "end": 25.813
+  },
+  {
+   "word": "and",
+   "start": 25.813,
+   "end": 25.963
+  },
+  {
+   "word": "reappears",
+   "start": 25.963,
+   "end": 26.6
+  },
+  {
+   "word": "behind",
+   "start": 26.6,
+   "end": 27.075
+  },
+  {
+   "word": "Hulk",
+   "start": 27.075,
+   "end": 27.55
+  },
+  {
+   "word": "unleashing",
+   "start": 27.663,
+   "end": 28.275
+  },
+  {
+   "word": "a",
+   "start": 28.275,
+   "end": 28.388
+  },
+  {
+   "word": "lightning-fast",
+   "start": 28.388,
+   "end": 29.2
+  },
+  {
+   "word": "combination",
+   "start": 29.2,
+   "end": 29.925
+  },
+  {
+   "word": "of",
+   "start": 29.925,
+   "end": 30.088
+  },
+  {
+   "word": "punches",
+   "start": 30.088,
+   "end": 30.625
+  },
+  {
+   "word": "and",
+   "start": 30.625,
+   "end": 30.763
+  },
+  {
+   "word": "kicks",
+   "start": 30.763,
+   "end": 31.5
+  },
+  {
+   "word": "Hulk",
+   "start": 31.95,
+   "end": 32.238
+  },
+  {
+   "word": "catches",
+   "start": 32.238,
+   "end": 32.688
+  },
+  {
+   "word": "Goku's",
+   "start": 32.688,
+   "end": 33.188
+  },
+  {
+   "word": "leg",
+   "start": 33.188,
+   "end": 33.638
+  },
+  {
+   "word": "and",
+   "start": 33.638,
+   "end": 33.775
+  },
+  {
+   "word": "repeatedly",
+   "start": 33.775,
+   "end": 34.5
+  },
+  {
+   "word": "slams",
+   "start": 34.5,
+   "end": 34.938
+  },
+  {
+   "word": "him",
+   "start": 34.938,
+   "end": 35.125
+  },
+  {
+   "word": "into",
+   "start": 35.125,
+   "end": 35.312
+  },
+  {
+   "word": "the",
+   "start": 35.312,
+   "end": 35.4
+  },
+  {
+   "word": "ground",
+   "start": 35.4,
+   "end": 35.875
+  },
+  {
+   "word": "before",
+   "start": 35.875,
+   "end": 36.3
+  },
+  {
+   "word": "throwing",
+   "start": 36.3,
+   "end": 36.7
+  },
+  {
+   "word": "him",
+   "start": 36.7,
+   "end": 36.9
+  },
+  {
+   "word": "into",
+   "start": 36.9,
+   "end": 37.088
+  },
+  {
+   "word": "the",
+   "start": 37.088,
+   "end": 37.238
+  },
+  {
+   "word": "atmosphere",
+   "start": 37.238,
+   "end": 38.325
+  },
+  {
+   "word": "Goku",
+   "start": 38.75,
+   "end": 39.075
+  },
+  {
+   "word": "fires",
+   "start": 39.075,
+   "end": 39.388
+  },
+  {
+   "word": "a",
+   "start": 39.388,
+   "end": 39.45
+  },
+  {
+   "word": "massive",
+   "start": 39.45,
+   "end": 39.85
+  },
+  {
+   "word": "Kamehameha",
+   "start": 39.85,
+   "end": 40.7
+  },
+  {
+   "word": "The",
+   "start": 41.175,
+   "end": 41.275
+  },
+  {
+   "word": "explosion",
+   "start": 41.275,
+   "end": 41.875
+  },
+  {
+   "word": "consumes",
+   "start": 41.875,
+   "end": 42.388
+  },
+  {
+   "word": "the",
+   "start": 42.388,
+   "end": 42.475
+  },
+  {
+   "word": "battlefield",
+   "start": 42.475,
+   "end": 43.475
+  },
+  {
+   "word": "But",
+   "start": 43.925,
+   "end": 44.05
+  },
+  {
+   "word": "Hulk",
+   "start": 44.05,
+   "end": 44.35
+  },
+  {
+   "word": "emerges",
+   "start": 44.35,
+   "end": 44.85
+  },
+  {
+   "word": "from",
+   "start": 44.85,
+   "end": 44.987
+  },
+  {
+   "word": "the",
+   "start": 44.987,
+   "end": 45.087
+  },
+  {
+   "word": "smoke",
+   "start": 45.087,
+   "end": 45.6
+  },
+  {
+   "word": "his",
+   "start": 45.7,
+   "end": 45.938
+  },
+  {
+   "word": "injuries",
+   "start": 45.938,
+   "end": 46.487
+  },
+  {
+   "word": "rapidly",
+   "start": 46.487,
+   "end": 46.975
+  },
+  {
+   "word": "healing",
+   "start": 46.975,
+   "end": 47.7
+  },
+  {
+   "word": "His",
+   "start": 48.125,
+   "end": 48.3
+  },
+  {
+   "word": "rage",
+   "start": 48.3,
+   "end": 48.588
+  },
+  {
+   "word": "intensifies",
+   "start": 48.588,
+   "end": 49.625
+  },
+  {
+   "word": "World",
+   "start": 50.075,
+   "end": 50.375
+  },
+  {
+   "word": "Breaker",
+   "start": 50.375,
+   "end": 50.75
+  },
+  {
+   "word": "Hulk",
+   "start": 50.75,
+   "end": 51.375
+  },
+  {
+   "word": "Every",
+   "start": 51.825,
+   "end": 52.1
+  },
+  {
+   "word": "step",
+   "start": 52.1,
+   "end": 52.413
+  },
+  {
+   "word": "shatters",
+   "start": 52.413,
+   "end": 52.838
+  },
+  {
+   "word": "the",
+   "start": 52.838,
+   "end": 52.925
+  },
+  {
+   "word": "ground",
+   "start": 52.925,
+   "end": 53.238
+  },
+  {
+   "word": "beneath",
+   "start": 53.238,
+   "end": 53.538
+  },
+  {
+   "word": "him",
+   "start": 53.538,
+   "end": 54.075
+  },
+  {
+   "word": "Hulk",
+   "start": 54.525,
+   "end": 54.812
+  },
+  {
+   "word": "claps",
+   "start": 54.812,
+   "end": 55.138
+  },
+  {
+   "word": "his",
+   "start": 55.138,
+   "end": 55.3
+  },
+  {
+   "word": "hands",
+   "start": 55.3,
+   "end": 55.625
+  },
+  {
+   "word": "together",
+   "start": 55.625,
+   "end": 56.1
+  },
+  {
+   "word": "creating",
+   "start": 56.188,
+   "end": 56.65
+  },
+  {
+   "word": "a",
+   "start": 56.65,
+   "end": 56.763
+  },
+  {
+   "word": "devastating",
+   "start": 56.763,
+   "end": 57.5
+  },
+  {
+   "word": "shockwave",
+   "start": 57.5,
+   "end": 58.15
+  },
+  {
+   "word": "that",
+   "start": 58.15,
+   "end": 58.363
+  },
+  {
+   "word": "sends",
+   "start": 58.363,
+   "end": 58.763
+  },
+  {
+   "word": "Goku",
+   "start": 58.763,
+   "end": 59.275
+  },
+  {
+   "word": "crashing",
+   "start": 59.275,
+   "end": 59.825
+  },
+  {
+   "word": "through",
+   "start": 59.825,
+   "end": 60.025
+  },
+  {
+   "word": "the",
+   "start": 60.025,
+   "end": 60.15
+  },
+  {
+   "word": "landscape",
+   "start": 60.15,
+   "end": 61.15
+  },
+  {
+   "word": "Realizing",
+   "start": 61.6,
+   "end": 62.113
+  },
+  {
+   "word": "the",
+   "start": 62.113,
+   "end": 62.2
+  },
+  {
+   "word": "danger",
+   "start": 62.2,
+   "end": 62.65
+  },
+  {
+   "word": "Goku",
+   "start": 62.725,
+   "end": 63.138
+  },
+  {
+   "word": "activates",
+   "start": 63.138,
+   "end": 63.725
+  },
+  {
+   "word": "Ultra",
+   "start": 63.725,
+   "end": 64.125
+  },
+  {
+   "word": "Instinct",
+   "start": 64.125,
+   "end": 65.0
+  },
+  {
+   "word": "Hulk",
+   "start": 65.45,
+   "end": 65.737
+  },
+  {
+   "word": "swings",
+   "start": 65.737,
+   "end": 66.188
+  },
+  {
+   "word": "furiously",
+   "start": 66.188,
+   "end": 66.85
+  },
+  {
+   "word": "but",
+   "start": 66.9,
+   "end": 67.062
+  },
+  {
+   "word": "Goku",
+   "start": 67.062,
+   "end": 67.513
+  },
+  {
+   "word": "effortlessly",
+   "start": 67.513,
+   "end": 68.138
+  },
+  {
+   "word": "dodges",
+   "start": 68.138,
+   "end": 68.662
+  },
+  {
+   "word": "every",
+   "start": 68.662,
+   "end": 69.0
+  },
+  {
+   "word": "attack",
+   "start": 69.0,
+   "end": 69.575
+  },
+  {
+   "word": "countering",
+   "start": 69.688,
+   "end": 70.25
+  },
+  {
+   "word": "with",
+   "start": 70.25,
+   "end": 70.438
+  },
+  {
+   "word": "devastating",
+   "start": 70.438,
+   "end": 71.125
+  },
+  {
+   "word": "precision",
+   "start": 71.125,
+   "end": 72.075
+  },
+  {
+   "word": "Goku",
+   "start": 72.525,
+   "end": 72.913
+  },
+  {
+   "word": "punches",
+   "start": 72.913,
+   "end": 73.413
+  },
+  {
+   "word": "Hulk",
+   "start": 73.413,
+   "end": 73.713
+  },
+  {
+   "word": "into",
+   "start": 73.713,
+   "end": 73.963
+  },
+  {
+   "word": "space",
+   "start": 73.963,
+   "end": 74.425
+  },
+  {
+   "word": "before",
+   "start": 74.425,
+   "end": 74.788
+  },
+  {
+   "word": "teleporting",
+   "start": 74.788,
+   "end": 75.45
+  },
+  {
+   "word": "above",
+   "start": 75.45,
+   "end": 75.763
+  },
+  {
+   "word": "him",
+   "start": 75.763,
+   "end": 76.038
+  },
+  {
+   "word": "and",
+   "start": 76.038,
+   "end": 76.188
+  },
+  {
+   "word": "kicking",
+   "start": 76.188,
+   "end": 76.513
+  },
+  {
+   "word": "him",
+   "start": 76.513,
+   "end": 76.7
+  },
+  {
+   "word": "back",
+   "start": 76.7,
+   "end": 77.013
+  },
+  {
+   "word": "toward",
+   "start": 77.013,
+   "end": 77.325
+  },
+  {
+   "word": "Earth",
+   "start": 77.325,
+   "end": 77.975
+  },
+  {
+   "word": "The",
+   "start": 78.425,
+   "end": 78.55
+  },
+  {
+   "word": "impact",
+   "start": 78.55,
+   "end": 78.925
+  },
+  {
+   "word": "creates",
+   "start": 78.925,
+   "end": 79.287
+  },
+  {
+   "word": "an",
+   "start": 79.287,
+   "end": 79.362
+  },
+  {
+   "word": "enormous",
+   "start": 79.362,
+   "end": 79.8
+  },
+  {
+   "word": "crater",
+   "start": 79.8,
+   "end": 80.525
+  },
+  {
+   "word": "But",
+   "start": 80.95,
+   "end": 81.075
+  },
+  {
+   "word": "Hulk",
+   "start": 81.075,
+   "end": 81.35
+  },
+  {
+   "word": "climbs",
+   "start": 81.35,
+   "end": 81.65
+  },
+  {
+   "word": "out",
+   "start": 81.65,
+   "end": 81.925
+  },
+  {
+   "word": "stronger",
+   "start": 82.013,
+   "end": 82.55
+  },
+  {
+   "word": "and",
+   "start": 82.55,
+   "end": 82.688
+  },
+  {
+   "word": "angrier",
+   "start": 82.688,
+   "end": 83.15
+  },
+  {
+   "word": "than",
+   "start": 83.15,
+   "end": 83.263
+  },
+  {
+   "word": "before",
+   "start": 83.263,
+   "end": 84.075
+  },
+  {
+   "word": "HULK",
+   "start": 84.55,
+   "end": 84.762
+  },
+  {
+   "word": "IS",
+   "start": 84.762,
+   "end": 84.912
+  },
+  {
+   "word": "THE",
+   "start": 84.912,
+   "end": 85.0
+  },
+  {
+   "word": "STRONGEST",
+   "start": 85.0,
+   "end": 85.5
+  },
+  {
+   "word": "THERE",
+   "start": 85.5,
+   "end": 85.75
+  },
+  {
+   "word": "IS",
+   "start": 85.75,
+   "end": 86.35
+  },
+  {
+   "word": "Hulk",
+   "start": 86.825,
+   "end": 87.087
+  },
+  {
+   "word": "grabs",
+   "start": 87.087,
+   "end": 87.5
+  },
+  {
+   "word": "Goku",
+   "start": 87.5,
+   "end": 88.1
+  },
+  {
+   "word": "and",
+   "start": 88.1,
+   "end": 88.262
+  },
+  {
+   "word": "crushes",
+   "start": 88.262,
+   "end": 88.662
+  },
+  {
+   "word": "him",
+   "start": 88.662,
+   "end": 88.812
+  },
+  {
+   "word": "between",
+   "start": 88.812,
+   "end": 89.162
+  },
+  {
+   "word": "his",
+   "start": 89.162,
+   "end": 89.325
+  },
+  {
+   "word": "enormous",
+   "start": 89.325,
+   "end": 89.775
+  },
+  {
+   "word": "hands",
+   "start": 89.775,
+   "end": 90.525
+  },
+  {
+   "word": "Goku",
+   "start": 90.95,
+   "end": 91.325
+  },
+  {
+   "word": "releases",
+   "start": 91.325,
+   "end": 91.825
+  },
+  {
+   "word": "a",
+   "start": 91.825,
+   "end": 91.9
+  },
+  {
+   "word": "tremendous",
+   "start": 91.9,
+   "end": 92.487
+  },
+  {
+   "word": "burst",
+   "start": 92.487,
+   "end": 92.787
+  },
+  {
+   "word": "of",
+   "start": 92.787,
+   "end": 92.875
+  },
+  {
+   "word": "energy",
+   "start": 92.875,
+   "end": 93.35
+  },
+  {
+   "word": "breaking",
+   "start": 93.425,
+   "end": 93.862
+  },
+  {
+   "word": "free",
+   "start": 93.862,
+   "end": 94.55
+  },
+  {
+   "word": "Realizing",
+   "start": 95.05,
+   "end": 95.725
+  },
+  {
+   "word": "that",
+   "start": 95.725,
+   "end": 95.9
+  },
+  {
+   "word": "prolonged",
+   "start": 95.9,
+   "end": 96.437
+  },
+  {
+   "word": "combat",
+   "start": 96.437,
+   "end": 97.012
+  },
+  {
+   "word": "only",
+   "start": 97.012,
+   "end": 97.325
+  },
+  {
+   "word": "makes",
+   "start": 97.325,
+   "end": 97.6
+  },
+  {
+   "word": "Hulk",
+   "start": 97.6,
+   "end": 97.9
+  },
+  {
+   "word": "more",
+   "start": 97.9,
+   "end": 98.125
+  },
+  {
+   "word": "dangerous",
+   "start": 98.125,
+   "end": 98.85
+  },
+  {
+   "word": "Goku",
+   "start": 98.962,
+   "end": 99.35
+  },
+  {
+   "word": "prepares",
+   "start": 99.35,
+   "end": 99.862
+  },
+  {
+   "word": "his",
+   "start": 99.862,
+   "end": 100.037
+  },
+  {
+   "word": "finishing",
+   "start": 100.037,
+   "end": 100.45
+  },
+  {
+   "word": "attack",
+   "start": 100.45,
+   "end": 101.25
+  },
+  {
+   "word": "Hulk",
+   "start": 101.675,
+   "end": 101.925
+  },
+  {
+   "word": "leaps",
+   "start": 101.925,
+   "end": 102.2
+  },
+  {
+   "word": "toward",
+   "start": 102.2,
+   "end": 102.437
+  },
+  {
+   "word": "him",
+   "start": 102.437,
+   "end": 102.562
+  },
+  {
+   "word": "with",
+   "start": 102.562,
+   "end": 102.737
+  },
+  {
+   "word": "everything",
+   "start": 102.737,
+   "end": 103.225
+  },
+  {
+   "word": "he",
+   "start": 103.225,
+   "end": 103.375
+  },
+  {
+   "word": "has",
+   "start": 103.375,
+   "end": 104.05
+  },
+  {
+   "word": "Goku",
+   "start": 104.5,
+   "end": 104.825
+  },
+  {
+   "word": "teleports",
+   "start": 104.825,
+   "end": 105.425
+  },
+  {
+   "word": "directly",
+   "start": 105.425,
+   "end": 105.937
+  },
+  {
+   "word": "in",
+   "start": 105.937,
+   "end": 106.05
+  },
+  {
+   "word": "front",
+   "start": 106.05,
+   "end": 106.237
+  },
+  {
+   "word": "of",
+   "start": 106.237,
+   "end": 106.325
+  },
+  {
+   "word": "Hulk",
+   "start": 106.325,
+   "end": 106.975
+  },
+  {
+   "word": "KAMEHAMEHA",
+   "start": 107.475,
+   "end": 108.925
+  },
+  {
+   "word": "The",
+   "start": 109.475,
+   "end": 109.587
+  },
+  {
+   "word": "point-blank",
+   "start": 109.587,
+   "end": 110.237
+  },
+  {
+   "word": "energy",
+   "start": 110.237,
+   "end": 110.737
+  },
+  {
+   "word": "blast",
+   "start": 110.737,
+   "end": 111.287
+  },
+  {
+   "word": "overwhelms",
+   "start": 111.287,
+   "end": 112.062
+  },
+  {
+   "word": "Hulk",
+   "start": 112.062,
+   "end": 112.55
+  },
+  {
+   "word": "carrying",
+   "start": 112.662,
+   "end": 113.1
+  },
+  {
+   "word": "him",
+   "start": 113.1,
+   "end": 113.3
+  },
+  {
+   "word": "beyond",
+   "start": 113.3,
+   "end": 113.812
+  },
+  {
+   "word": "Earth's",
+   "start": 113.812,
+   "end": 114.187
+  },
+  {
+   "word": "atmosphere",
+   "start": 114.187,
+   "end": 114.925
+  },
+  {
+   "word": "and",
+   "start": 114.925,
+   "end": 115.05
+  },
+  {
+   "word": "engulfing",
+   "start": 115.05,
+   "end": 115.65
+  },
+  {
+   "word": "him",
+   "start": 115.65,
+   "end": 115.875
+  },
+  {
+   "word": "in",
+   "start": 115.875,
+   "end": 115.962
+  },
+  {
+   "word": "a",
+   "start": 115.962,
+   "end": 116.062
+  },
+  {
+   "word": "massive",
+   "start": 116.062,
+   "end": 116.525
+  },
+  {
+   "word": "explosion",
+   "start": 116.525,
+   "end": 117.65
+  },
+  {
+   "word": "When",
+   "start": 118.05,
+   "end": 118.162
+  },
+  {
+   "word": "the",
+   "start": 118.162,
+   "end": 118.25
+  },
+  {
+   "word": "smoke",
+   "start": 118.25,
+   "end": 118.55
+  },
+  {
+   "word": "clears",
+   "start": 118.55,
+   "end": 118.975
+  },
+  {
+   "word": "Hulk",
+   "start": 119.05,
+   "end": 119.325
+  },
+  {
+   "word": "is",
+   "start": 119.325,
+   "end": 119.475
+  },
+  {
+   "word": "nowhere",
+   "start": 119.475,
+   "end": 119.837
+  },
+  {
+   "word": "to",
+   "start": 119.837,
+   "end": 119.912
+  },
+  {
+   "word": "be",
+   "start": 119.912,
+   "end": 120.062
+  },
+  {
+   "word": "seen",
+   "start": 120.062,
+   "end": 120.725
+  },
+  {
+   "word": "Goku",
+   "start": 121.15,
+   "end": 121.475
+  },
+  {
+   "word": "returns",
+   "start": 121.475,
+   "end": 121.95
+  },
+  {
+   "word": "to",
+   "start": 121.95,
+   "end": 122.075
+  },
+  {
+   "word": "Earth",
+   "start": 122.075,
+   "end": 122.425
+  },
+  {
+   "word": "exhausted",
+   "start": 122.5,
+   "end": 123.175
+  },
+  {
+   "word": "and",
+   "start": 123.175,
+   "end": 123.3
+  },
+  {
+   "word": "severely",
+   "start": 123.3,
+   "end": 123.8
+  },
+  {
+   "word": "wounded",
+   "start": 123.8,
+   "end": 124.5
+  },
+  {
+   "word": "Hulk's",
+   "start": 124.975,
+   "end": 125.362
+  },
+  {
+   "word": "incredible",
+   "start": 125.362,
+   "end": 126.037
+  },
+  {
+   "word": "strength",
+   "start": 126.037,
+   "end": 126.6
+  },
+  {
+   "word": "regeneration",
+   "start": 126.7,
+   "end": 127.525
+  },
+  {
+   "word": "and",
+   "start": 127.575,
+   "end": 127.712
+  },
+  {
+   "word": "rage-powered",
+   "start": 127.712,
+   "end": 128.475
+  },
+  {
+   "word": "abilities",
+   "start": 128.475,
+   "end": 129.112
+  },
+  {
+   "word": "made",
+   "start": 129.112,
+   "end": 129.312
+  },
+  {
+   "word": "him",
+   "start": 129.312,
+   "end": 129.512
+  },
+  {
+   "word": "nearly",
+   "start": 129.512,
+   "end": 129.938
+  },
+  {
+   "word": "unstoppable",
+   "start": 129.938,
+   "end": 131.1
+  },
+  {
+   "word": "However",
+   "start": 131.6,
+   "end": 132.05
+  },
+  {
+   "word": "Goku's",
+   "start": 132.137,
+   "end": 132.625
+  },
+  {
+   "word": "superior",
+   "start": 132.625,
+   "end": 133.188
+  },
+  {
+   "word": "combat",
+   "start": 133.188,
+   "end": 133.737
+  },
+  {
+   "word": "speed",
+   "start": 133.737,
+   "end": 134.25
+  },
+  {
+   "word": "martial",
+   "start": 134.338,
+   "end": 134.787
+  },
+  {
+   "word": "arts",
+   "start": 134.787,
+   "end": 135.112
+  },
+  {
+   "word": "mastery",
+   "start": 135.112,
+   "end": 135.825
+  },
+  {
+   "word": "teleportation",
+   "start": 135.938,
+   "end": 136.925
+  },
+  {
+   "word": "and",
+   "start": 136.975,
+   "end": 137.137
+  },
+  {
+   "word": "overwhelming",
+   "start": 137.137,
+   "end": 137.875
+  },
+  {
+   "word": "energy",
+   "start": 137.875,
+   "end": 138.3
+  },
+  {
+   "word": "attacks",
+   "start": 138.3,
+   "end": 138.838
+  },
+  {
+   "word": "give",
+   "start": 138.838,
+   "end": 139.037
+  },
+  {
+   "word": "him",
+   "start": 139.037,
+   "end": 139.225
+  },
+  {
+   "word": "the",
+   "start": 139.225,
+   "end": 139.375
+  },
+  {
+   "word": "advantage",
+   "start": 139.375,
+   "end": 140.025
+  },
+  {
+   "word": "in",
+   "start": 140.025,
+   "end": 140.15
+  },
+  {
+   "word": "this",
+   "start": 140.15,
+   "end": 140.35
+  },
+  {
+   "word": "matchup",
+   "start": 140.35,
+   "end": 141.225
+  },
+  {
+   "word": "K.O.",
+   "start": 141.65,
+   "end": 142.325
+  },
+  {
+   "word": "Winner",
+   "start": 142.825,
+   "end": 143.075
+  },
+  {
+   "word": "Son",
+   "start": 143.125,
+   "end": 143.375
+  },
+  {
+   "word": "Goku",
+   "start": 143.375,
+   "end": 144.1
+  }
+ ]
+}
