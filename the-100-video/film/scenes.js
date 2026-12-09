@@ -9,7 +9,7 @@ const CH = {
   octavia: { hair: 'bob', hairC: '#1a1414', top: '#3a2e2a', pants: '#2a2420', shoes: '#141010', h: 740, seed: 953, skin: '#e8c4a8' },
   raven: { hair: 'bob', hairC: '#1a1414', top: '#b83a2e', pants: '#2a2e38', shoes: '#1a1a1e', h: 740, seed: 954, skin: '#c8987a' },
   madi: { hair: 'bob', hairC: '#3a2418', top: '#5a4a3a', pants: '#3a3028', shoes: '#1a1410', h: 520, seed: 955, skin: '#a87a5a' },
-  grounder: { hair: 'bandana', hairC: '#3a2e24', top: '#4a3a2a', pants: '#2a2218', shoes: '#141008', h: 840, seed: 956, skin: '#d8b090' },
+  grounder: { hair: 'bandana', bandC: '#2a2018', hairC: '#3a2e24', top: '#4a3a2a', pants: '#2a2218', shoes: '#141008', h: 840, seed: 956, skin: '#d8b090' },
   mw: { hair: 'slick', hairC: '#8a8a8a', top: '#3a4a6a', pants: '#2a3448', shoes: '#141418', h: 800, seed: 957, skin: '#ece4dc' },
   prime: { hair: 'slick', hairC: '#4a3020', top: '#e8c870', pants: '#c8a850', shoes: '#5a4020', h: 800, seed: 958, skin: '#f0d8c4' },
   cadogan: { hair: 'short', hairC: '#c8c8c8', top: '#f0ece4', pants: '#e0dcd4', shoes: '#8a8a8a', h: 820, seed: 959, skin: '#e8d0bc' },
@@ -112,14 +112,14 @@ function build() {
     P1(CH.clarke, 540, 1800, { view: 'front', armA: { x: 420, y: 1500 }, armB: { x: 640, y: 1200 }, faceExtra: cf({ brow: 0.6, mouth: 'worry', lookY: -1 }) });
     sign(60, 160, 960, 140, 'CLARKE STAYS BEHIND', S(16) + 0.1, { size: 62 }); if (T > at(16, 'escape')) sign(100, 330, 880, 120, 'FRIENDS ESCAPE TO SPACE', at(16, 'escape'), { size: 48 }); });
   // 17 — 6 years later; prison ship
-  shot(S(17), (lt, d) => { cam(lt, d, 0.12); bg('#2a1a10', '#4a2a18'); const k = ph(at(17, 'prison'), at(17, 'prison') + 2.5); ship(1500 - 1000 * eOut(k), 700 + 300 * eOut(k), 0.9); sign(60, 160, 960, 130, '6 YEARS LATER', S(17) + 0.1, { size: 78 }); if (T > at(17, 'prison')) sign(60, 330, 960, 130, 'A PRISON SHIP ARRIVES', at(17, 'prison'), { size: 56, color: RED }); });
+  shot(S(17), (lt, d) => { cam(lt, d, 0.12); bg('#2a1a10', '#4a2a18'); const k = ph(S(17) + 0.2, S(17) + 3); ship(1250 - 750 * eOut(k), 760 + 260 * eOut(k), 0.9); sign(60, 160, 960, 130, '6 YEARS LATER', S(17) + 0.1, { size: 78 }); if (T > at(17, 'prison')) sign(60, 330, 960, 130, 'A PRISON SHIP ARRIVES', at(17, 'prison'), { size: 56, color: RED }); });
   // 18 — fight over valley
   shot(S(18), (lt, d) => { cam(lt, d); valley(1300); P1(CH.convict, 820, 1800, { view: 'side', face: -1, armA: { x: 680, y: 1420, hand: 'fist' }, armB: { x: 700, y: 1460 }, faceExtra: f1({ brow: -0.9, mouth: 'snarl', lid: 0.2, hairC: '#2a2a2a' }) }); gun(680, 1420, 3.14, 0.8); P1(CH.octavia, 260, 1800, { view: 'side', face: 1, armA: { x: 400, y: 1420, hand: 'fist' }, armB: { x: 380, y: 1460 }, faceExtra: of({ brow: -0.9, mouth: 'shout' }, warpaint) }); line(400, 1420, 500, 1060, 14, '#aab4c0');
     sign(60, 160, 960, 140, 'THE LAST GREEN VALLEY', S(18) + 0.1, { size: 62, color: GREEN }); });
   // 19 — valley destroyed, leave Earth
   shot(S(19), (lt, d) => { cam(lt, d, 0.12); const tb = S(19) + 0.6; valley(1300, ph(tb, tb + 0.5)); flash(tb, '#fff0b0'); if (T > at(19, 'abandon')) { const k = ph(at(19, 'abandon'), at(19, 'abandon') + 2); ship(540, 900 - 700 * k, 0.7); } sign(60, 160, 960, 140, 'THE VALLEY BURNS', S(19) + 0.1, { size: 72, color: RED }); if (T > at(19, 'abandon')) sign(60, 330, 960, 130, 'GOODBYE, EARTH', at(19, 'abandon'), { size: 70 }); });
   // 20 — cryosleep + Sanctum
-  shot(S(20), (lt, d) => { cam(lt, d); const ts = at(20, 'Sanctum'); if (T < at(20, 'awaken')) { bg('#0a1424', '#1a2a44'); starsN(50); for (let i = 0; i < 4; i++) pod(180 + i * 240, 1600, 0.9); const n = Math.min(125, Math.round(125 * ph(S(20) + 0.5, at(20, 'cryosleep')))); sign(160, 160, 760, 150, n + ' YEARS', S(20) + 0.1, { size: 96 }); sign(160, 340, 760, 110, 'IN CRYOSLEEP', at(20, 'cryosleep'), { size: 58 }); }
+  shot(S(20), (lt, d) => { cam(lt, d); const ts = at(20, 'Sanctum'); if (T < at(20, 'awaken')) { bg('#0a1424', '#1a2a44'); starsN(50); for (let i = 0; i < 4; i++) pod(180 + i * 240, 1600, 0.9); const n = Math.min(125, Math.round(125 * ph(S(20) + 0.5, at(20, 'cryosleep')))); sign(160, 160, 760, 150, '', S(20) + 0.1, { size: 96 }); if (T > S(20) + 0.4) { push(0, 0); ctx.fillStyle = INK; ctx.font = '800 96px Montserrat'; ctx.textAlign = 'center'; ctx.fillText(n + ' YEARS', 540, 270); pop(); } sign(160, 340, 760, 110, 'IN CRYOSLEEP', at(20, 'cryosleep'), { size: 58 }); }
     else { bg('#0a0a18', '#2a1a3a'); starsN(60); circ(540, 1200, 400, '#6a8a5a'); ctx.save(); ctx.beginPath(); ctx.arc(540, 1200, 400, 0, 7); ctx.clip(); for (let i = 0; i < 4; i++) ell(380 + hash(i) * 300, 1000 + hash(i + 2) * 400, 140, 80, hash(i), '#4a6ab8'); ctx.restore(); circ(240, 500, 90, '#fff0c0'); circ(840, 400, 60, '#ffd8a0'); sign(60, 160, 960, 140, 'A NEW WORLD', at(20, 'new'), { size: 80 }); if (T > ts) sign(260, 330, 560, 130, 'SANCTUM', ts, { size: 80, color: '#8a3aa8' }); } });
   // 21 — Primes body transfer
   shot(S(21), (lt, d) => { cam(lt, d); twoSuns(420); rect(0, 1450, W, 470, '#c8a868'); palace(540, 1450, 1.1); const tt = at(21, 'transferring'), k = ph(tt, tt + 1.5);
@@ -186,3 +186,7 @@ function frame(t) {
   const fi = clamp((t - s.start) / 0.18); if (fi < 1 && i > 0) { ctx.globalAlpha = 1 - fi; rect(0, 0, W, H, '#000000'); ctx.globalAlpha = 1; }
   WIPE_AT.forEach((wt, k) => { ev('whoosh', wt - 0.2); if (t > wt - 0.2 && t < wt) splat((t - wt + 0.2) / 0.2, k + 1); else if (t >= wt && t < wt + 0.2) splat(1 - (t - wt) / 0.2, k + 1); });
 }
+
+// sign override: text rides inside the board's transform and only types once the board has landed
+function sign(x, y, w, h, text, t0, o = {}) { if (T < t0) return; const s = spring(T - t0); ev('pop', t0);
+  push(x + w / 2, y + h / 2, (1 - s) * 0.08, Math.max(0, s)); board(-w / 2, -h / 2, w, h, o.kind || 'wall', { ...o, color: o.board }); if (text && T > t0 + 0.22) typeIn(-w / 2, -h / 2, w, h, text, t0 + 0.22, { ...o, rate: o.rate || 45 }); pop(); }
