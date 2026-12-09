@@ -185,7 +185,7 @@ fx("arcane/spell-charge", { x: 30, y: G - 20, palette: BLUE, seed: 1 }, w(49), w
 fx("holy/sunburst", { x: 30, y: G - 24, palette: BLUE, seed: 2 }, w(53), w(55));
 for (let i = 0; i < 10; i++) fx("impacts/hit-spark", { x: 110 + (i % 3) * 10, y: G - 50 + (i % 4) * 8, seed: i }, w(60) + i * 0.33);
 for (let i = 0; i < 4; i++) fx("impacts/ground-slam", { x: i % 2 ? 150 : 60, y: G, seed: i + 4 }, w(74) + i * 0.45);
-fx("lightning/plasma-ball", { x: 90, y: 50, palette: BLUE, seed: 2 }, w(86), w(89));
+
 fx("explosions/big-explosion", { x: 120, y: G - 20, palette: BLUE, seed: 5 }, w(91), w(94));
 fx("explosions/smoke-bomb", { x: 120, y: G, seed: 4 }, w(94));
 fx("holy/heal", { x: 128, y: G - 10, palette: GREEN, seed: 2 }, w(101), w(105));
@@ -202,7 +202,7 @@ fx("impacts/crit-hit", { x: 100, y: 150, seed: 8 }, w(164));
 fx("explosions/big-explosion", { x: 100, y: G - 10, seed: 9 }, w(170), w(173));
 fx("impacts/ground-slam", { x: 100, y: G, seed: 9 }, w(170));
 fx("holy/sunburst", { x: 76, y: G - 50, palette: SILVER, seed: 7 }, w(204), w(207));
-fx("lightning/plasma-ball", { x: 44, y: G - 26, palette: BLUE, seed: 3 }, w(219), w(231));
+
 fx("explosions/big-explosion", { x: 140, y: 120, palette: BLUE, seed: 10 }, w(255), w(258));
 fx("explosions/big-explosion", { x: 120, y: 140, seed: 11 }, w(256), w(259));
 for (const [i, at] of [w(307), w(308), w(309), w(309) + 0.6].entries()) fx("explosions/firework-burst", { x: 40 + (i % 2) * 100, y: 60 + (i % 3) * 20, palette: i % 2 ? ORANGE : BLUE, seed: i + 1 }, at);
@@ -254,8 +254,10 @@ function fighters(frame, t) {
     if (t > w(105) && t < w(111)) aura(frame, BRUTE[0], bx, by, bFlip, bScale, "#e8302a", 3, t);
     else if (wb && bu >= 0) aura(frame, BRUTE[0], bx, by, bFlip, bScale, "#ff8a1a", 1, t);
     const roar = [[w(29), w(31) + 0.6], [w(31), w(37)], [w(105), w(111)], [w(119), w(121)], [w(184), w(190)], [w(223), w(227)]].some(([a, b]) => t > a && t < b);
-    blit(frame, (roar ? BRUTE_ROAR : BRUTE)[bMove ? step : 0], bx, by, bFlip, bScale, bHurt ? hex("#ffffff") : (t > w(95) && t < w(101)) ? hex("#3a3a3a") : 0, false, 0.55, t > w(170) && t < w(180) ? G : 9999);
+    blit(frame, (roar ? BRUTE_ROAR : BRUTE)[bMove ? step : 0], bx, by, bFlip, bScale, bHurt ? hex("#ff5a4a") : 0, false, bHurt ? 0.4 : 0.55, t > w(170) && t < w(180) ? G : 9999);
     if (wb && bu >= 0) cracks(frame, bx, by, bScale, t);
+    if (t > w(95) && t < w(101)) for (let i = 0; i < 6; i++) { const k = (t * 0.7 + i / 6) % 1; disc(frame, bx + 4 + (i * 11) % 50 + Math.sin(t * 2 + i) * 4, by + 50 - k * 50, Math.round(4 - k * 3), k < 0.5 ? "#8a8494" : "#5a5464"); }
+    if (t > w(101) && t < w(105)) for (let i = 0; i < 8; i++) { const k = (t * 1.2 + i / 8) % 1; rect(frame, bx + 4 + (i * 7) % 52, by + 56 - k * 56, 2, 2, k < 0.5 ? "#9affb0" : "#ffffff"); }
     if (t > w(31) && t < w(38)) { const k = sm(w(36), w(37), t); fistShape(frame, bx + (bFlip ? -8 : 60), by + 40 - k * 40, Math.round(bScale * 4), "#4aa83a", "#1a1010", "#9ae08a"); }
     if (t > w(105)) for (let i = 0; i < 4; i++) { const k = ((t * 0.9 + i * 0.25) % 1); disc(frame, bx + 8 + i * 12 + Math.sin(t * 3 + i) * 3, by + 18 - k * 26, Math.max(1, Math.round(3 - k * 2)), k < 0.5 ? "#d8d8e0" : "#9a9aa8"); }
     if (bMove && bu === 0) for (let i = 0; i < 4; i++) rect(frame, bx + 6 + i * 12 + (t * 40) % 4, G - 3 - (i % 2) * 2, 4, 3, "#a8906a");
@@ -294,6 +296,9 @@ function fighters(frame, t) {
     if (blue || silver) for (let i = 0; i < 5; i++) { const fl = 6 + ((t * 30 + i * 7) % 8); for (let j = 0; j < fl; j++) put(frame, kxx + 6 + i * 6 + Math.sin(j * 0.6 + t * 9 + i) * 1.2, ky - j, hex(silver ? "#ffffff" : "#9ae8ff")); }
   } else for (let i = 0; i < 6; i++) put(frame, kx + 18 + Math.cos(i + t * 20) * 8, G - 30 - ku + Math.sin(i + t * 20) * 8, hex("#ffffff"));
   if (t > w(191) && t < w(204)) { const sq = Math.sin(t * 10) * 2, fs2 = Math.round(bScale * 4) + 4; fistShape(frame, kxx - 2 + sq, ky + 26, fs2, "#4aa83a", "#1a1010", "#9ae08a"); fistShape(frame, kxx + 38 - sq, ky + 26, fs2, "#4aa83a", "#1a1010", "#9ae08a"); }
+  const orb = (cx, cy, r) => { for (let i = 0; i < 10; i++) { const a = t * 6 + i * 0.63, d = r + 8 + ((t * 30 + i * 5) % 10); put(frame, cx + Math.cos(a) * d, cy + Math.sin(a) * d, hex("#9ae8ff")); } disc(frame, cx, cy, Math.round(r + 2), "#3a8aff"); disc(frame, cx, cy, Math.round(r), "#9ae8ff"); disc(frame, cx, cy, Math.max(1, Math.round(r * 0.5)), "#ffffff"); };
+  if (t > w(85) && t < w(89)) orb(kxx + 18 + (kFlip ? -12 : 12), ky + 30, 2 + sm(w(85), w(89), t) * 4 + Math.sin(t * 30) * 0.6);
+  if (t > w(219) && t < w(231)) orb(kxx + 18 + (kFlip ? -12 : 12), ky + 30, 3 + sm(w(219), w(229), t) * 7 + Math.sin(t * 30) * 0.8);
   // beams
   if (t > w(89) && t < w(91)) beam(frame, kx + 18, G - 17 * kScale - ku + 30, bx + 26, G - 30, 4, t);
   if (t > w(238) && t < w(244)) { const [bbx, bbu] = track(bK, t); beam(frame, kx + 36, G - 51 - ku + 26, bbx + 24, G - 50 - bbu + 20, 6, t); }
