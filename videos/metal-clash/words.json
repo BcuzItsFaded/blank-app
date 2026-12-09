@@ -1,0 +1,1801 @@
+{
+ "provider": "Kokoro-82M (local)",
+ "voice": "am_fenrir",
+ "words": [
+  {
+   "word": "Two",
+   "start": 0.2,
+   "end": 0.425
+  },
+  {
+   "word": "metallic",
+   "start": 0.425,
+   "end": 0.95
+  },
+  {
+   "word": "warriors",
+   "start": 0.95,
+   "end": 1.625
+  },
+  {
+   "word": "One",
+   "start": 1.712,
+   "end": 1.95
+  },
+  {
+   "word": "built",
+   "start": 1.95,
+   "end": 2.225
+  },
+  {
+   "word": "for",
+   "start": 2.225,
+   "end": 2.388
+  },
+  {
+   "word": "speed",
+   "start": 2.388,
+   "end": 2.975
+  },
+  {
+   "word": "The",
+   "start": 3.075,
+   "end": 3.225
+  },
+  {
+   "word": "other",
+   "start": 3.225,
+   "end": 3.525
+  },
+  {
+   "word": "nearly",
+   "start": 3.525,
+   "end": 3.938
+  },
+  {
+   "word": "unstoppable",
+   "start": 3.938,
+   "end": 4.75
+  },
+  {
+   "word": "through",
+   "start": 4.75,
+   "end": 4.963
+  },
+  {
+   "word": "brute",
+   "start": 4.963,
+   "end": 5.263
+  },
+  {
+   "word": "force",
+   "start": 5.263,
+   "end": 6.025
+  },
+  {
+   "word": "Inside",
+   "start": 6.5,
+   "end": 7.038
+  },
+  {
+   "word": "an",
+   "start": 7.038,
+   "end": 7.125
+  },
+  {
+   "word": "abandoned",
+   "start": 7.125,
+   "end": 7.775
+  },
+  {
+   "word": "industrial",
+   "start": 7.775,
+   "end": 8.413
+  },
+  {
+   "word": "factory",
+   "start": 8.413,
+   "end": 9.0
+  },
+  {
+   "word": "Metal",
+   "start": 9.088,
+   "end": 9.425
+  },
+  {
+   "word": "Mario",
+   "start": 9.425,
+   "end": 9.913
+  },
+  {
+   "word": "crashes",
+   "start": 9.913,
+   "end": 10.45
+  },
+  {
+   "word": "through",
+   "start": 10.45,
+   "end": 10.65
+  },
+  {
+   "word": "the",
+   "start": 10.65,
+   "end": 10.8
+  },
+  {
+   "word": "ceiling",
+   "start": 10.8,
+   "end": 11.4
+  },
+  {
+   "word": "cracking",
+   "start": 11.512,
+   "end": 11.963
+  },
+  {
+   "word": "the",
+   "start": 11.963,
+   "end": 12.05
+  },
+  {
+   "word": "concrete",
+   "start": 12.05,
+   "end": 12.575
+  },
+  {
+   "word": "beneath",
+   "start": 12.575,
+   "end": 12.95
+  },
+  {
+   "word": "him",
+   "start": 12.95,
+   "end": 13.6
+  },
+  {
+   "word": "Across",
+   "start": 14.05,
+   "end": 14.4
+  },
+  {
+   "word": "the",
+   "start": 14.4,
+   "end": 14.5
+  },
+  {
+   "word": "factory",
+   "start": 14.5,
+   "end": 15.0
+  },
+  {
+   "word": "Metal",
+   "start": 15.05,
+   "end": 15.388
+  },
+  {
+   "word": "Sonic",
+   "start": 15.388,
+   "end": 15.813
+  },
+  {
+   "word": "activates",
+   "start": 15.813,
+   "end": 16.388
+  },
+  {
+   "word": "his",
+   "start": 16.388,
+   "end": 16.562
+  },
+  {
+   "word": "glowing",
+   "start": 16.562,
+   "end": 17.025
+  },
+  {
+   "word": "red",
+   "start": 17.025,
+   "end": 17.263
+  },
+  {
+   "word": "eyes",
+   "start": 17.263,
+   "end": 17.85
+  },
+  {
+   "word": "His",
+   "start": 17.95,
+   "end": 18.163
+  },
+  {
+   "word": "engine",
+   "start": 18.163,
+   "end": 18.588
+  },
+  {
+   "word": "roars",
+   "start": 18.588,
+   "end": 19.425
+  },
+  {
+   "word": "Without",
+   "start": 19.85,
+   "end": 20.175
+  },
+  {
+   "word": "hesitation",
+   "start": 20.175,
+   "end": 20.95
+  },
+  {
+   "word": "Metal",
+   "start": 21.038,
+   "end": 21.387
+  },
+  {
+   "word": "Sonic",
+   "start": 21.387,
+   "end": 21.775
+  },
+  {
+   "word": "launches",
+   "start": 21.775,
+   "end": 22.238
+  },
+  {
+   "word": "forward",
+   "start": 22.238,
+   "end": 22.775
+  },
+  {
+   "word": "slamming",
+   "start": 22.887,
+   "end": 23.35
+  },
+  {
+   "word": "Metal",
+   "start": 23.35,
+   "end": 23.675
+  },
+  {
+   "word": "Mario",
+   "start": 23.675,
+   "end": 24.175
+  },
+  {
+   "word": "through",
+   "start": 24.175,
+   "end": 24.425
+  },
+  {
+   "word": "three",
+   "start": 24.425,
+   "end": 24.788
+  },
+  {
+   "word": "steel",
+   "start": 24.788,
+   "end": 25.125
+  },
+  {
+   "word": "walls",
+   "start": 25.125,
+   "end": 25.95
+  },
+  {
+   "word": "But",
+   "start": 26.35,
+   "end": 26.463
+  },
+  {
+   "word": "when",
+   "start": 26.463,
+   "end": 26.588
+  },
+  {
+   "word": "the",
+   "start": 26.588,
+   "end": 26.675
+  },
+  {
+   "word": "dust",
+   "start": 26.675,
+   "end": 26.975
+  },
+  {
+   "word": "settles",
+   "start": 26.975,
+   "end": 27.475
+  },
+  {
+   "word": "Mario",
+   "start": 27.55,
+   "end": 28.0
+  },
+  {
+   "word": "is",
+   "start": 28.0,
+   "end": 28.15
+  },
+  {
+   "word": "already",
+   "start": 28.15,
+   "end": 28.525
+  },
+  {
+   "word": "standing",
+   "start": 28.525,
+   "end": 29.35
+  },
+  {
+   "word": "Metal",
+   "start": 29.825,
+   "end": 30.163
+  },
+  {
+   "word": "Sonic",
+   "start": 30.163,
+   "end": 30.562
+  },
+  {
+   "word": "circles",
+   "start": 30.562,
+   "end": 31.038
+  },
+  {
+   "word": "Mario",
+   "start": 31.038,
+   "end": 31.588
+  },
+  {
+   "word": "at",
+   "start": 31.588,
+   "end": 31.725
+  },
+  {
+   "word": "incredible",
+   "start": 31.725,
+   "end": 32.363
+  },
+  {
+   "word": "speeds",
+   "start": 32.363,
+   "end": 33.025
+  },
+  {
+   "word": "delivering",
+   "start": 33.125,
+   "end": 33.638
+  },
+  {
+   "word": "punches",
+   "start": 33.638,
+   "end": 34.125
+  },
+  {
+   "word": "from",
+   "start": 34.125,
+   "end": 34.337
+  },
+  {
+   "word": "every",
+   "start": 34.337,
+   "end": 34.675
+  },
+  {
+   "word": "direction",
+   "start": 34.675,
+   "end": 35.575
+  },
+  {
+   "word": "Mario",
+   "start": 36.0,
+   "end": 36.35
+  },
+  {
+   "word": "struggles",
+   "start": 36.35,
+   "end": 36.775
+  },
+  {
+   "word": "to",
+   "start": 36.775,
+   "end": 36.875
+  },
+  {
+   "word": "keep",
+   "start": 36.875,
+   "end": 37.15
+  },
+  {
+   "word": "up",
+   "start": 37.15,
+   "end": 37.625
+  },
+  {
+   "word": "Metal",
+   "start": 38.15,
+   "end": 38.463
+  },
+  {
+   "word": "Sonic",
+   "start": 38.463,
+   "end": 38.863
+  },
+  {
+   "word": "charges",
+   "start": 38.863,
+   "end": 39.275
+  },
+  {
+   "word": "again",
+   "start": 39.275,
+   "end": 39.625
+  },
+  {
+   "word": "but",
+   "start": 39.675,
+   "end": 39.825
+  },
+  {
+   "word": "this",
+   "start": 39.825,
+   "end": 40.063
+  },
+  {
+   "word": "time",
+   "start": 40.063,
+   "end": 40.413
+  },
+  {
+   "word": "Mario",
+   "start": 40.413,
+   "end": 40.888
+  },
+  {
+   "word": "catches",
+   "start": 40.888,
+   "end": 41.263
+  },
+  {
+   "word": "him",
+   "start": 41.263,
+   "end": 41.45
+  },
+  {
+   "word": "by",
+   "start": 41.45,
+   "end": 41.625
+  },
+  {
+   "word": "the",
+   "start": 41.625,
+   "end": 41.788
+  },
+  {
+   "word": "arm",
+   "start": 41.788,
+   "end": 42.25
+  },
+  {
+   "word": "spins",
+   "start": 42.363,
+   "end": 42.763
+  },
+  {
+   "word": "him",
+   "start": 42.763,
+   "end": 42.925
+  },
+  {
+   "word": "around",
+   "start": 42.925,
+   "end": 43.425
+  },
+  {
+   "word": "and",
+   "start": 43.425,
+   "end": 43.563
+  },
+  {
+   "word": "hurls",
+   "start": 43.563,
+   "end": 43.938
+  },
+  {
+   "word": "him",
+   "start": 43.938,
+   "end": 44.113
+  },
+  {
+   "word": "into",
+   "start": 44.113,
+   "end": 44.375
+  },
+  {
+   "word": "a",
+   "start": 44.375,
+   "end": 44.5
+  },
+  {
+   "word": "massive",
+   "start": 44.5,
+   "end": 45.113
+  },
+  {
+   "word": "industrial",
+   "start": 45.113,
+   "end": 45.813
+  },
+  {
+   "word": "furnace",
+   "start": 45.813,
+   "end": 46.7
+  },
+  {
+   "word": "The",
+   "start": 47.125,
+   "end": 47.2
+  },
+  {
+   "word": "furnace",
+   "start": 47.2,
+   "end": 47.513
+  },
+  {
+   "word": "explodes",
+   "start": 47.513,
+   "end": 48.375
+  },
+  {
+   "word": "Metal",
+   "start": 48.85,
+   "end": 49.175
+  },
+  {
+   "word": "Mario",
+   "start": 49.175,
+   "end": 49.65
+  },
+  {
+   "word": "approaches",
+   "start": 49.65,
+   "end": 50.15
+  },
+  {
+   "word": "the",
+   "start": 50.15,
+   "end": 50.275
+  },
+  {
+   "word": "wreckage",
+   "start": 50.275,
+   "end": 50.85
+  },
+  {
+   "word": "believing",
+   "start": 50.95,
+   "end": 51.413
+  },
+  {
+   "word": "the",
+   "start": 51.413,
+   "end": 51.5
+  },
+  {
+   "word": "battle",
+   "start": 51.5,
+   "end": 51.875
+  },
+  {
+   "word": "is",
+   "start": 51.875,
+   "end": 52.025
+  },
+  {
+   "word": "over",
+   "start": 52.025,
+   "end": 52.7
+  },
+  {
+   "word": "Suddenly",
+   "start": 53.225,
+   "end": 53.65
+  },
+  {
+   "word": "Metal",
+   "start": 53.738,
+   "end": 54.1
+  },
+  {
+   "word": "Sonic",
+   "start": 54.1,
+   "end": 54.538
+  },
+  {
+   "word": "bursts",
+   "start": 54.538,
+   "end": 54.975
+  },
+  {
+   "word": "through",
+   "start": 54.975,
+   "end": 55.175
+  },
+  {
+   "word": "the",
+   "start": 55.175,
+   "end": 55.313
+  },
+  {
+   "word": "flames",
+   "start": 55.313,
+   "end": 55.975
+  },
+  {
+   "word": "delivering",
+   "start": 56.075,
+   "end": 56.65
+  },
+  {
+   "word": "a",
+   "start": 56.65,
+   "end": 56.763
+  },
+  {
+   "word": "devastating",
+   "start": 56.763,
+   "end": 57.5
+  },
+  {
+   "word": "flying",
+   "start": 57.5,
+   "end": 57.988
+  },
+  {
+   "word": "kick",
+   "start": 57.988,
+   "end": 58.325
+  },
+  {
+   "word": "that",
+   "start": 58.325,
+   "end": 58.538
+  },
+  {
+   "word": "sends",
+   "start": 58.538,
+   "end": 58.913
+  },
+  {
+   "word": "Mario",
+   "start": 58.913,
+   "end": 59.388
+  },
+  {
+   "word": "crashing",
+   "start": 59.388,
+   "end": 59.913
+  },
+  {
+   "word": "into",
+   "start": 59.913,
+   "end": 60.175
+  },
+  {
+   "word": "a",
+   "start": 60.175,
+   "end": 60.275
+  },
+  {
+   "word": "conveyor",
+   "start": 60.275,
+   "end": 60.825
+  },
+  {
+   "word": "belt",
+   "start": 60.825,
+   "end": 61.575
+  },
+  {
+   "word": "Mario",
+   "start": 62.05,
+   "end": 62.513
+  },
+  {
+   "word": "leaps",
+   "start": 62.513,
+   "end": 62.775
+  },
+  {
+   "word": "onto",
+   "start": 62.775,
+   "end": 63.025
+  },
+  {
+   "word": "a",
+   "start": 63.025,
+   "end": 63.125
+  },
+  {
+   "word": "platform",
+   "start": 63.125,
+   "end": 63.775
+  },
+  {
+   "word": "and",
+   "start": 63.775,
+   "end": 63.9
+  },
+  {
+   "word": "performs",
+   "start": 63.9,
+   "end": 64.45
+  },
+  {
+   "word": "a",
+   "start": 64.45,
+   "end": 64.563
+  },
+  {
+   "word": "powerful",
+   "start": 64.563,
+   "end": 65.15
+  },
+  {
+   "word": "ground",
+   "start": 65.15,
+   "end": 65.513
+  },
+  {
+   "word": "pound",
+   "start": 65.513,
+   "end": 66.05
+  },
+  {
+   "word": "collapsing",
+   "start": 66.15,
+   "end": 66.713
+  },
+  {
+   "word": "the",
+   "start": 66.713,
+   "end": 66.813
+  },
+  {
+   "word": "factory",
+   "start": 66.813,
+   "end": 67.313
+  },
+  {
+   "word": "floor",
+   "start": 67.313,
+   "end": 68.1
+  },
+  {
+   "word": "Both",
+   "start": 68.525,
+   "end": 68.775
+  },
+  {
+   "word": "fighters",
+   "start": 68.775,
+   "end": 69.188
+  },
+  {
+   "word": "plunge",
+   "start": 69.188,
+   "end": 69.538
+  },
+  {
+   "word": "into",
+   "start": 69.538,
+   "end": 69.763
+  },
+  {
+   "word": "an",
+   "start": 69.763,
+   "end": 69.888
+  },
+  {
+   "word": "underground",
+   "start": 69.888,
+   "end": 70.463
+  },
+  {
+   "word": "chamber",
+   "start": 70.463,
+   "end": 71.2
+  },
+  {
+   "word": "Metal",
+   "start": 71.675,
+   "end": 72.013
+  },
+  {
+   "word": "Sonic",
+   "start": 72.013,
+   "end": 72.438
+  },
+  {
+   "word": "activates",
+   "start": 72.438,
+   "end": 73.013
+  },
+  {
+   "word": "his",
+   "start": 73.013,
+   "end": 73.175
+  },
+  {
+   "word": "Black",
+   "start": 73.175,
+   "end": 73.513
+  },
+  {
+   "word": "Shield",
+   "start": 73.513,
+   "end": 74.025
+  },
+  {
+   "word": "protecting",
+   "start": 74.125,
+   "end": 74.638
+  },
+  {
+   "word": "himself",
+   "start": 74.638,
+   "end": 75.075
+  },
+  {
+   "word": "from",
+   "start": 75.075,
+   "end": 75.288
+  },
+  {
+   "word": "falling",
+   "start": 75.288,
+   "end": 75.7
+  },
+  {
+   "word": "debris",
+   "start": 75.7,
+   "end": 76.5
+  },
+  {
+   "word": "Mario",
+   "start": 76.95,
+   "end": 77.35
+  },
+  {
+   "word": "grabs",
+   "start": 77.35,
+   "end": 77.688
+  },
+  {
+   "word": "a",
+   "start": 77.688,
+   "end": 77.788
+  },
+  {
+   "word": "massive",
+   "start": 77.788,
+   "end": 78.25
+  },
+  {
+   "word": "steel",
+   "start": 78.25,
+   "end": 78.575
+  },
+  {
+   "word": "beam",
+   "start": 78.575,
+   "end": 78.925
+  },
+  {
+   "word": "and",
+   "start": 78.925,
+   "end": 79.075
+  },
+  {
+   "word": "swings",
+   "start": 79.075,
+   "end": 79.5
+  },
+  {
+   "word": "it",
+   "start": 79.5,
+   "end": 79.613
+  },
+  {
+   "word": "like",
+   "start": 79.613,
+   "end": 79.763
+  },
+  {
+   "word": "a",
+   "start": 79.763,
+   "end": 79.825
+  },
+  {
+   "word": "baseball",
+   "start": 79.825,
+   "end": 80.35
+  },
+  {
+   "word": "bat",
+   "start": 80.35,
+   "end": 80.975
+  },
+  {
+   "word": "Metal",
+   "start": 81.45,
+   "end": 81.788
+  },
+  {
+   "word": "Sonic",
+   "start": 81.788,
+   "end": 82.213
+  },
+  {
+   "word": "dodges",
+   "start": 82.213,
+   "end": 82.7
+  },
+  {
+   "word": "the",
+   "start": 82.7,
+   "end": 82.838
+  },
+  {
+   "word": "first",
+   "start": 82.838,
+   "end": 83.15
+  },
+  {
+   "word": "strike",
+   "start": 83.15,
+   "end": 83.525
+  },
+  {
+   "word": "but",
+   "start": 83.575,
+   "end": 83.725
+  },
+  {
+   "word": "the",
+   "start": 83.725,
+   "end": 83.863
+  },
+  {
+   "word": "second",
+   "start": 83.863,
+   "end": 84.225
+  },
+  {
+   "word": "connects",
+   "start": 84.225,
+   "end": 84.75
+  },
+  {
+   "word": "smashing",
+   "start": 84.838,
+   "end": 85.375
+  },
+  {
+   "word": "him",
+   "start": 85.375,
+   "end": 85.588
+  },
+  {
+   "word": "into",
+   "start": 85.588,
+   "end": 85.85
+  },
+  {
+   "word": "a",
+   "start": 85.85,
+   "end": 85.963
+  },
+  {
+   "word": "concrete",
+   "start": 85.963,
+   "end": 86.475
+  },
+  {
+   "word": "pillar",
+   "start": 86.475,
+   "end": 87.225
+  },
+  {
+   "word": "His",
+   "start": 87.65,
+   "end": 87.825
+  },
+  {
+   "word": "armor",
+   "start": 87.825,
+   "end": 88.175
+  },
+  {
+   "word": "cracks",
+   "start": 88.175,
+   "end": 88.7
+  },
+  {
+   "word": "Electricity",
+   "start": 88.775,
+   "end": 89.463
+  },
+  {
+   "word": "sparks",
+   "start": 89.463,
+   "end": 89.875
+  },
+  {
+   "word": "from",
+   "start": 89.875,
+   "end": 90.013
+  },
+  {
+   "word": "his",
+   "start": 90.013,
+   "end": 90.163
+  },
+  {
+   "word": "shoulder",
+   "start": 90.163,
+   "end": 90.9
+  },
+  {
+   "word": "Metal",
+   "start": 91.375,
+   "end": 91.713
+  },
+  {
+   "word": "Sonic",
+   "start": 91.713,
+   "end": 92.138
+  },
+  {
+   "word": "activates",
+   "start": 92.138,
+   "end": 92.713
+  },
+  {
+   "word": "his",
+   "start": 92.713,
+   "end": 92.888
+  },
+  {
+   "word": "Overdrive",
+   "start": 92.888,
+   "end": 93.5
+  },
+  {
+   "word": "attack",
+   "start": 93.5,
+   "end": 94.05
+  },
+  {
+   "word": "surrounding",
+   "start": 94.163,
+   "end": 94.688
+  },
+  {
+   "word": "himself",
+   "start": 94.688,
+   "end": 95.138
+  },
+  {
+   "word": "with",
+   "start": 95.138,
+   "end": 95.313
+  },
+  {
+   "word": "energy",
+   "start": 95.313,
+   "end": 96.15
+  },
+  {
+   "word": "He",
+   "start": 96.575,
+   "end": 96.725
+  },
+  {
+   "word": "accelerates",
+   "start": 96.725,
+   "end": 97.438
+  },
+  {
+   "word": "through",
+   "start": 97.438,
+   "end": 97.65
+  },
+  {
+   "word": "the",
+   "start": 97.65,
+   "end": 97.788
+  },
+  {
+   "word": "chamber",
+   "start": 97.788,
+   "end": 98.375
+  },
+  {
+   "word": "repeatedly",
+   "start": 98.475,
+   "end": 99.05
+  },
+  {
+   "word": "striking",
+   "start": 99.05,
+   "end": 99.5
+  },
+  {
+   "word": "Mario",
+   "start": 99.5,
+   "end": 100.038
+  },
+  {
+   "word": "and",
+   "start": 100.038,
+   "end": 100.175
+  },
+  {
+   "word": "launching",
+   "start": 100.175,
+   "end": 100.613
+  },
+  {
+   "word": "him",
+   "start": 100.613,
+   "end": 100.8
+  },
+  {
+   "word": "into",
+   "start": 100.8,
+   "end": 101.013
+  },
+  {
+   "word": "the",
+   "start": 101.013,
+   "end": 101.163
+  },
+  {
+   "word": "air",
+   "start": 101.163,
+   "end": 101.85
+  },
+  {
+   "word": "Mario",
+   "start": 102.3,
+   "end": 102.738
+  },
+  {
+   "word": "catches",
+   "start": 102.738,
+   "end": 103.188
+  },
+  {
+   "word": "Metal",
+   "start": 103.188,
+   "end": 103.575
+  },
+  {
+   "word": "Sonic",
+   "start": 103.575,
+   "end": 104.0
+  },
+  {
+   "word": "during",
+   "start": 104.0,
+   "end": 104.275
+  },
+  {
+   "word": "another",
+   "start": 104.275,
+   "end": 104.663
+  },
+  {
+   "word": "charge",
+   "start": 104.663,
+   "end": 105.188
+  },
+  {
+   "word": "and",
+   "start": 105.188,
+   "end": 105.338
+  },
+  {
+   "word": "crushes",
+   "start": 105.338,
+   "end": 105.813
+  },
+  {
+   "word": "part",
+   "start": 105.813,
+   "end": 106.063
+  },
+  {
+   "word": "of",
+   "start": 106.063,
+   "end": 106.138
+  },
+  {
+   "word": "his",
+   "start": 106.138,
+   "end": 106.3
+  },
+  {
+   "word": "outer",
+   "start": 106.3,
+   "end": 106.638
+  },
+  {
+   "word": "armor",
+   "start": 106.638,
+   "end": 107.375
+  },
+  {
+   "word": "But",
+   "start": 107.8,
+   "end": 107.925
+  },
+  {
+   "word": "Metal",
+   "start": 107.925,
+   "end": 108.263
+  },
+  {
+   "word": "Sonic",
+   "start": 108.263,
+   "end": 108.65
+  },
+  {
+   "word": "breaks",
+   "start": 108.65,
+   "end": 108.988
+  },
+  {
+   "word": "free",
+   "start": 108.988,
+   "end": 109.45
+  },
+  {
+   "word": "rockets",
+   "start": 109.588,
+   "end": 110.05
+  },
+  {
+   "word": "upward",
+   "start": 110.05,
+   "end": 110.475
+  },
+  {
+   "word": "and",
+   "start": 110.475,
+   "end": 110.6
+  },
+  {
+   "word": "dives",
+   "start": 110.6,
+   "end": 111.1
+  },
+  {
+   "word": "at",
+   "start": 111.1,
+   "end": 111.225
+  },
+  {
+   "word": "full",
+   "start": 111.225,
+   "end": 111.463
+  },
+  {
+   "word": "speed",
+   "start": 111.463,
+   "end": 112.225
+  },
+  {
+   "word": "The",
+   "start": 112.675,
+   "end": 112.75
+  },
+  {
+   "word": "collision",
+   "start": 112.75,
+   "end": 113.225
+  },
+  {
+   "word": "sends",
+   "start": 113.225,
+   "end": 113.463
+  },
+  {
+   "word": "a",
+   "start": 113.463,
+   "end": 113.563
+  },
+  {
+   "word": "shockwave",
+   "start": 113.563,
+   "end": 114.138
+  },
+  {
+   "word": "throughout",
+   "start": 114.138,
+   "end": 114.463
+  },
+  {
+   "word": "the",
+   "start": 114.463,
+   "end": 114.55
+  },
+  {
+   "word": "factory",
+   "start": 114.55,
+   "end": 115.4
+  },
+  {
+   "word": "Mario",
+   "start": 115.85,
+   "end": 116.288
+  },
+  {
+   "word": "crashes",
+   "start": 116.288,
+   "end": 116.763
+  },
+  {
+   "word": "into",
+   "start": 116.763,
+   "end": 116.938
+  },
+  {
+   "word": "the",
+   "start": 116.938,
+   "end": 117.025
+  },
+  {
+   "word": "ground",
+   "start": 117.025,
+   "end": 117.6
+  },
+  {
+   "word": "his",
+   "start": 117.7,
+   "end": 117.9
+  },
+  {
+   "word": "metallic",
+   "start": 117.9,
+   "end": 118.425
+  },
+  {
+   "word": "body",
+   "start": 118.425,
+   "end": 118.775
+  },
+  {
+   "word": "heavily",
+   "start": 118.775,
+   "end": 119.15
+  },
+  {
+   "word": "damaged",
+   "start": 119.15,
+   "end": 119.975
+  },
+  {
+   "word": "Mario",
+   "start": 120.425,
+   "end": 120.8
+  },
+  {
+   "word": "attempts",
+   "start": 120.8,
+   "end": 121.125
+  },
+  {
+   "word": "one",
+   "start": 121.125,
+   "end": 121.363
+  },
+  {
+   "word": "final",
+   "start": 121.363,
+   "end": 121.725
+  },
+  {
+   "word": "ground",
+   "start": 121.725,
+   "end": 122.05
+  },
+  {
+   "word": "pound",
+   "start": 122.05,
+   "end": 122.725
+  },
+  {
+   "word": "Metal",
+   "start": 123.275,
+   "end": 123.588
+  },
+  {
+   "word": "Sonic",
+   "start": 123.588,
+   "end": 124.013
+  },
+  {
+   "word": "calculates",
+   "start": 124.013,
+   "end": 124.638
+  },
+  {
+   "word": "his",
+   "start": 124.638,
+   "end": 124.8
+  },
+  {
+   "word": "trajectory",
+   "start": 124.8,
+   "end": 125.525
+  },
+  {
+   "word": "dodges",
+   "start": 125.638,
+   "end": 126.125
+  },
+  {
+   "word": "at",
+   "start": 126.125,
+   "end": 126.25
+  },
+  {
+   "word": "the",
+   "start": 126.25,
+   "end": 126.388
+  },
+  {
+   "word": "last",
+   "start": 126.388,
+   "end": 126.813
+  },
+  {
+   "word": "possible",
+   "start": 126.813,
+   "end": 127.35
+  },
+  {
+   "word": "moment",
+   "start": 127.35,
+   "end": 127.788
+  },
+  {
+   "word": "and",
+   "start": 127.788,
+   "end": 127.925
+  },
+  {
+   "word": "delivers",
+   "start": 127.925,
+   "end": 128.425
+  },
+  {
+   "word": "a",
+   "start": 128.425,
+   "end": 128.562
+  },
+  {
+   "word": "full-powered",
+   "start": 128.562,
+   "end": 129.312
+  },
+  {
+   "word": "Overdrive",
+   "start": 129.312,
+   "end": 130.038
+  },
+  {
+   "word": "strike",
+   "start": 130.038,
+   "end": 130.4
+  },
+  {
+   "word": "directly",
+   "start": 130.4,
+   "end": 130.925
+  },
+  {
+   "word": "into",
+   "start": 130.925,
+   "end": 131.188
+  },
+  {
+   "word": "Mario's",
+   "start": 131.188,
+   "end": 131.763
+  },
+  {
+   "word": "chest",
+   "start": 131.763,
+   "end": 132.6
+  },
+  {
+   "word": "Metal",
+   "start": 133.05,
+   "end": 133.375
+  },
+  {
+   "word": "Mario",
+   "start": 133.375,
+   "end": 133.863
+  },
+  {
+   "word": "crashes",
+   "start": 133.863,
+   "end": 134.4
+  },
+  {
+   "word": "through",
+   "start": 134.4,
+   "end": 134.6
+  },
+  {
+   "word": "the",
+   "start": 134.6,
+   "end": 134.738
+  },
+  {
+   "word": "factory",
+   "start": 134.738,
+   "end": 135.225
+  },
+  {
+   "word": "foundation",
+   "start": 135.225,
+   "end": 136.075
+  },
+  {
+   "word": "and",
+   "start": 136.075,
+   "end": 136.225
+  },
+  {
+   "word": "lies",
+   "start": 136.225,
+   "end": 136.613
+  },
+  {
+   "word": "motionless",
+   "start": 136.613,
+   "end": 137.25
+  },
+  {
+   "word": "beneath",
+   "start": 137.25,
+   "end": 137.6
+  },
+  {
+   "word": "the",
+   "start": 137.6,
+   "end": 137.725
+  },
+  {
+   "word": "rubble",
+   "start": 137.725,
+   "end": 138.425
+  },
+  {
+   "word": "Metal",
+   "start": 138.875,
+   "end": 139.188
+  },
+  {
+   "word": "Sonic",
+   "start": 139.188,
+   "end": 139.575
+  },
+  {
+   "word": "lands",
+   "start": 139.575,
+   "end": 140.025
+  },
+  {
+   "word": "damaged",
+   "start": 140.1,
+   "end": 140.538
+  },
+  {
+   "word": "but",
+   "start": 140.538,
+   "end": 140.675
+  },
+  {
+   "word": "operational",
+   "start": 140.675,
+   "end": 141.7
+  },
+  {
+   "word": "His",
+   "start": 142.125,
+   "end": 142.3
+  },
+  {
+   "word": "red",
+   "start": 142.3,
+   "end": 142.525
+  },
+  {
+   "word": "eyes",
+   "start": 142.525,
+   "end": 142.8
+  },
+  {
+   "word": "glow",
+   "start": 142.8,
+   "end": 143.075
+  },
+  {
+   "word": "through",
+   "start": 143.075,
+   "end": 143.263
+  },
+  {
+   "word": "the",
+   "start": 143.263,
+   "end": 143.35
+  },
+  {
+   "word": "smoke",
+   "start": 143.35,
+   "end": 144.0
+  },
+  {
+   "word": "Winner",
+   "start": 144.45,
+   "end": 144.725
+  },
+  {
+   "word": "Metal",
+   "start": 144.775,
+   "end": 145.113
+  },
+  {
+   "word": "Sonic",
+   "start": 145.113,
+   "end": 145.8
+  },
+  {
+   "word": "Metal",
+   "start": 146.4,
+   "end": 146.7
+  },
+  {
+   "word": "Mario",
+   "start": 146.7,
+   "end": 147.163
+  },
+  {
+   "word": "possesses",
+   "start": 147.163,
+   "end": 147.763
+  },
+  {
+   "word": "tremendous",
+   "start": 147.763,
+   "end": 148.413
+  },
+  {
+   "word": "weight",
+   "start": 148.413,
+   "end": 148.75
+  },
+  {
+   "word": "strength",
+   "start": 148.838,
+   "end": 149.375
+  },
+  {
+   "word": "and",
+   "start": 149.375,
+   "end": 149.563
+  },
+  {
+   "word": "durability",
+   "start": 149.563,
+   "end": 150.525
+  },
+  {
+   "word": "However",
+   "start": 150.638,
+   "end": 151.075
+  },
+  {
+   "word": "Metal",
+   "start": 151.163,
+   "end": 151.513
+  },
+  {
+   "word": "Sonic's",
+   "start": 151.513,
+   "end": 151.925
+  },
+  {
+   "word": "superior",
+   "start": 151.925,
+   "end": 152.513
+  },
+  {
+   "word": "speed",
+   "start": 152.513,
+   "end": 153.025
+  },
+  {
+   "word": "flight",
+   "start": 153.113,
+   "end": 153.525
+  },
+  {
+   "word": "combat",
+   "start": 153.613,
+   "end": 154.113
+  },
+  {
+   "word": "intelligence",
+   "start": 154.113,
+   "end": 154.8
+  },
+  {
+   "word": "energy",
+   "start": 154.875,
+   "end": 155.3
+  },
+  {
+   "word": "attacks",
+   "start": 155.3,
+   "end": 155.8
+  },
+  {
+   "word": "and",
+   "start": 155.8,
+   "end": 155.925
+  },
+  {
+   "word": "defensive",
+   "start": 155.925,
+   "end": 156.525
+  },
+  {
+   "word": "shield",
+   "start": 156.525,
+   "end": 156.963
+  },
+  {
+   "word": "give",
+   "start": 156.963,
+   "end": 157.163
+  },
+  {
+   "word": "him",
+   "start": 157.163,
+   "end": 157.313
+  },
+  {
+   "word": "the",
+   "start": 157.313,
+   "end": 157.463
+  },
+  {
+   "word": "overall",
+   "start": 157.463,
+   "end": 158.075
+  },
+  {
+   "word": "advantage",
+   "start": 158.075,
+   "end": 159.225
+  }
+ ]
+}
