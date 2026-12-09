@@ -61,7 +61,7 @@ const S5PAL = { r: "#ffffff", n: "#f4f4f4", s: "#fff0e0", k: "#3a3a4a", w: "#fff
 const NPAL = { w: "#d8dce8", s: "#f2c09a", k: "#1a1010", o: "#ff8a1a", n: "#2a3a6a" };
 const STR = [sprite(strRows(0), SPAL), sprite(strRows(1), SPAL)], STR5 = [sprite(strRows(0), S5PAL), sprite(strRows(1), S5PAL)];
 const NIN = [sprite(ninRows(0), NPAL), sprite(ninRows(1), NPAL)];
-function blit(frame, spr, x, y, flip, scale, tint = 0, rot = false, k = 0.55) {
+function blit(frame, spr, x, y, flip, scale, tint = 0, rot = false, k = 0.55, clip = 9999) {
   const C = frame.color;
   for (let j = 0; j < spr.h * scale; j++) for (let i = 0; i < spr.w * scale; i++) {
     let sx = Math.floor(i / scale), sy = Math.floor(j / scale);
@@ -70,8 +70,14 @@ function blit(frame, spr, x, y, flip, scale, tint = 0, rot = false, k = 0.55) {
     if (tint) c = mix(c, tint, k);
     let X = Math.round(x + i), Y = Math.round(y + j);
     if (rot) { X = Math.round(x + j); Y = Math.round(y + (spr.w * scale - 1 - i)); }
+    if (Y >= clip) continue;
     if (X >= 0 && X < W && Y >= 0 && Y < H) C[Y * W + X] = c;
   }
+}
+function aura(frame, spr, x, y, flip, scale, col, th, t) { // glowing outline around a sprite
+  for (let d = th; d >= 1; d--) { const c = hex(d === th ? col : "#ffffff"); for (const [ox, oy] of [[-d, 0], [d, 0], [0, -d], [0, d], [-d, -d], [d, -d]]) {
+    const wob = Math.round(Math.sin(t * 12 + ox + oy) * 0.6);
+    for (let j = 0; j < spr.h * scale; j++) for (let i = 0; i < spr.w * scale; i++) { const sx = Math.floor(i / scale), sy = Math.floor(j / scale); if (!spr.px[sy * spr.w + (flip ? spr.w - 1 - sx : sx)]) continue; const X = Math.round(x + i + ox), Y = Math.round(y + j + oy + wob); if (X >= 0 && X < W && Y >= 0 && Y < H) frame.color[Y * W + X] = c; } } }
 }
 const put = (frame, X, Y, c) => { X = Math.round(X); Y = Math.round(Y); if (X >= 0 && X < W && Y >= 0 && Y < H) frame.color[Y * W + X] = c; };
 function rect(frame, x, y, wd, ht, c, c2) { for (let j = 0; j < ht; j++) for (let i = 0; i < wd; i++) put(frame, x + i, y + j, hex(c2 && (i === 0 || j === 0 || i === wd - 1 || j === ht - 1) ? c2 : c)); }
@@ -82,21 +88,27 @@ function arm(frame, x0, y0, x1, y1, skin, fist, fs = 6) { // a stretched rubber 
   const th = Math.max(3, Math.round(fs / 3)); for (let i = 0; i <= n; i++) { const k = i / n, w = Math.sin(k * Math.PI * 3 + n * 0.1) * 0.8; rect(frame, x0 + (x1 - x0) * k - th / 2, y0 + (y1 - y0) * k + w - th / 2, th, th, skin); }
   fistShape(frame, x1, y1, fs, fist, "#1a1010", "#ffffff");
 }
-function fistShape(frame, cx, cy, sz, c, o, hl) { // rounded fist: palm block, four knuckles, thumb, outline
+function fistShape(frame, cx, cy, sz, c, o, hl) {
   const r = sz / 2;
-  for (let j = -r - 1; j <= r + 1; j++) for (let i = -r - 1; i <= r + 1; i++) { const d = Math.max(Math.abs(i) / r, Math.abs(j) / r); const corner = Math.abs(i) > r * 0.7 && Math.abs(j) > r * 0.7 && Math.hypot(Math.abs(i) - r * 0.7, Math.abs(j) - r * 0.7) > r * 0.3; if (corner) continue; put(frame, cx + i, cy + j, hex(d > 0.92 ? o : (i < -r * 0.3 && j < -r * 0.3) ? hl : c)); }
-  for (let k = 0; k < 4; k++) { const ky = cy - r + (k + 0.5) * (sz / 4); for (let j = -0.5; j <= 0.5; j += 0.5) put(frame, cx + r * 0.35, ky + j * sz * 0.08, hex(o)); }
-  for (let j = 0; j < sz * 0.35; j++) put(frame, cx - r * 0.2 + j * 0.6, cy + r * 0.55 - j * 0.3, hex(o));
+  for (let j = -r - 1; j <= r + 1; j++) for (let i = -r - 1; i <= r + 1; i++) {
+    const e = (Math.abs(i) / r) ** 4 + (Math.abs(j) / r) ** 4; if (e > 1.08) continue;
+    let col = e > 0.78 ? o : (i < -r * 0.25 && j < -r * 0.25) ? hl : c;
+    if (i > r * 0.1 && e < 0.78 && [-0.5, 0, 0.5].some((g) => Math.abs(j - g * r) < Math.max(0.6, r * 0.05))) col = o; // finger grooves
+    put(frame, cx + i, cy + j, hex(col));
+  }
+  for (let k = 0; k < r * 0.9; k++) put(frame, cx - r * 0.55 + k * 0.7, cy + r * 0.25, hex(o)); // thumb
 }
 function shuriken(frame, cx, cy, t, r) { disc(frame, cx, cy, Math.round(r * 0.35), "#e8f8ff", "#3aa8f0"); for (let b = 0; b < 4; b++) { const a = t * 14 + b * Math.PI / 2; for (let l = r * 0.3; l < r; l += 0.5) for (let wd = 0; wd < (r - l) * 0.35 + 1; wd += 0.7) put(frame, cx + Math.cos(a) * l + Math.cos(a + 1.57) * wd, cy + Math.sin(a) * l + Math.sin(a + 1.57) * wd, hex(l > r * 0.8 ? "#ffffff" : "#9ae0ff")); } }
-function fox(frame, cx, cy, k, t) { // giant fiery fox-shaped aura behind the ninja
-  const c = "#ff7a1a", c2 = "#ffb84a"; const s = k;
-  for (let j = -30; j <= 30; j++) for (let i = -36; i <= 36; i++) { const d = (i * i) / 1296 + (j * j) / 900; if (d <= 1 && ((i + j + Math.floor(t * 20)) % 9 !== 0)) put(frame, cx + i * s, cy + j * s, hex(d > 0.85 ? c2 : c)); }
-  for (const e of [-1, 1]) for (let j = 0; j < 26; j++) for (let i = 0; i < 12 - j * 0.45; i++) put(frame, cx + e * (18 + i - j * 0.2) * s, cy - (26 + j) * s, hex(c));
-  rect(frame, cx - 16 * s, cy - 8 * s, 8 * s, 4 * s, "#fff4c0"); rect(frame, cx + 8 * s, cy - 8 * s, 8 * s, 4 * s, "#fff4c0"); rect(frame, cx - 14 * s, cy + 10 * s, 28 * s, 4 * s, "#7a1a0a");
-  for (let i = 0; i < 9; i++) { const a = -1.2 + i * 0.3 + Math.sin(t * 3 + i) * 0.15; for (let l = 0; l < 22; l++) put(frame, cx + 30 * s + Math.cos(a) * l * s, cy + 18 * s + Math.sin(a) * l * s, hex(c)); }
+function fox(frame, cx, cy, k, t) {
+  const c = "#ff7a1a", c2 = "#ffc84a", dk = "#a8300a", s = Math.max(0.2, k);
+  const P = (x, y, col) => put(frame, cx + x * s, cy + y * s, hex(col));
+  for (let n = 0; n < 9; n++) { const a0 = Math.PI + 0.25 + n * 0.33 + Math.sin(t * 2 + n) * 0.08; for (let l = 0; l < 46; l++) { const a = a0 + Math.sin(l * 0.08 + t * 3 + n) * 0.25, th = 5 - l * 0.07; for (let q = -th; q <= th; q += 0.7) P(Math.cos(a) * (l + 12) + Math.cos(a + 1.57) * q, 20 + Math.sin(a) * (l + 12) * 0.8 + Math.sin(a + 1.57) * q, l > 38 ? c2 : Math.abs(q) > th - 1 ? dk : c); } }
+  for (let j = -24; j <= 22; j++) for (let i = -30; i <= 30; i++) { const head = (i * i) / 900 + (j * j) / 500 <= 1, snout = j > 0 && Math.abs(i) < 18 - j * 0.6; if (!head && !snout) continue; const edge = (i * i) / 900 + (j * j) / 500 > 0.85 && !snout; const flick = edge && ((i * 3 + j + Math.floor(t * 24)) % 5 === 0); if (!flick) P(i, j, edge ? c2 : c); }
+  for (const e of [-1, 1]) for (let j = 0; j < 24; j++) for (let i = 0; i < 11 - j * 0.45; i++) P(e * (14 + i + j * 0.35), -18 - j, j > 18 ? c2 : c);
+  for (const e of [-1, 1]) for (let i = 0; i < 10; i++) { P(e * (6 + i), -4 - i * 0.45, "#fff4c0"); P(e * (6 + i), -3 - i * 0.45, "#fff4c0"); if (i > 3 && i < 6) P(e * (6 + i), -3.5 - i * 0.45, "#e8302a"); }
+  for (let i = -6; i <= 6; i++) P(i, 22 - Math.abs(i) * 0.3, "#5a1004");
+  for (let i = -4; i <= 4; i++) P(i, 17, "#2a0804");
 }
-
 // ---------- effects ----------
 const IDS = ["explosions/cartoon-pow", "impacts/ground-slam", "impacts/blunt-hit", "impacts/hit-spark", "impacts/crit-hit", "explosions/small-explosion", "explosions/smoke-bomb", "explosions/big-explosion",
   "holy/sunburst", "spawn/poof", "explosions/firework-burst", "explosions/dirt-explosion", "arcane/spell-charge", "lightning/plasma-ball", "shadow/void-orb", "shadow/life-steal", "lightning/zap-hit", "shadow/dark-explosion"];
@@ -166,7 +178,8 @@ function fighters(frame, t) {
   const [sx, su] = track(sK, t), [sx0, su0] = track(sK, t - 0.05), [nx, nu] = nPos(t), [nx0] = nPos(t - 0.05);
   const g4 = t > w(40) && t < w(56), g5 = t > w(126) && t < w(275), snake = g4;
   const cloak = t > w(92) && t < w(202), baryon = t > w(202) && t < w(293);
-  const sScale = g4 ? 3.3 : 3, nScale = 3;
+  const sScale = g4 ? lerp(3, 3.4, sm(w(40), w(43), t)) : 3, nScale = 3;
+  const morph = (a, b) => t > a && t < b && Math.floor(t * 14) % 2 === 0;
   // rubber ground wave
   const waveOn = t > w(133) && t < w(141);
   if (waveOn) for (let x = 0; x < W; x++) { const h = Math.max(0, Math.sin(x * 0.12 - t * 10) * 6 * (1 - Math.abs(x - 110) / 120)); rect(frame, x, G - h, 1, h + 1, "#f4f0e0"); }
@@ -179,7 +192,7 @@ function fighters(frame, t) {
   // the shuriken
   if (t > w(105) && t < w(110)) { const k = sm(w(105), w(110), t); shuriken(frame, lerp(126, 40, k), lerp(G - 40, G - 16, k), t, 14); }
   // clones
-  if (t > w(33) && t < w(57)) CLONES.forEach(([x, u], i) => { if (t > w(49) + i * 0.45) return; blit(frame, NIN[step], x, G - 39 - u - (u ? Math.sin(t * 4 + i) * 2 : 0), x > sx, nScale, 0); });
+  if (t > w(33) && t < w(57)) CLONES.forEach(([x, u], i) => { if (t > w(49) + i * 0.45) return; blit(frame, NIN[step], x, G - 42 - u - (u ? Math.sin(t * 4 + i) * 2 : Math.abs(Math.sin(t * 6 + i * 1.3)) * 4), x > sx, nScale, 0); });
   // big haki fist from the clouds
   if (t > w(238) && t < w(275)) { const up = sm(w(238), w(244), t), down = t > w(253) ? sm(w(253), w(274), t) : 0, fy = lerp(G - 50, -60, up) + down * 120; const coat = t > w(244); const armTop = Math.max(0, fy + 60); for (let y = armTop; y < G - 40; y++) rect(frame, 49 + Math.sin(y * 0.1) * 1.5, y, 12, 1, coat ? "#2a0a14" : "#fff0e0", coat ? "#e8302a" : "#c8b8a0");
     fistShape(frame, 55, fy + 32, 62, coat ? "#1a0a14" : "#fff0e0", coat ? "#e8302a" : "#3a3a4a", coat ? "#5a1a2a" : "#ffffff");
@@ -188,13 +201,20 @@ function fighters(frame, t) {
   const sDown = t > w(275), sHurt = (t > w(67) && t < w(68)) || (t > w(216) && t < w(225) && step) || (t > w(274) && t < w(275));
   const sMove = Math.abs(sx - sx0) > 0.25;
   const sTint = sHurt ? hex("#ffffff") : snake ? hex("#6a1a1a") : t > w(225) && t < w(233) ? hex("#4a3a4a") : 0;
-  const pal = g5 ? STR5 : STR;
-  const sy = G - 14 * sScale - su + (g5 && !sDown ? Math.round(Math.abs(Math.sin(t * 7)) * -4) : 0);
+  const pal = (g5 && !morph(w(126), w(128))) || (!g5 && morph(w(275), w(276))) ? STR5 : STR;
+  const recoil = sHurt ? (nx < sx ? 2 : -2) * (step ? 1 : -1) : 0;
+  const sy = G - 14 * sScale - su + (g5 && !sDown ? Math.round(Math.abs(Math.sin(t * 7)) * -4) : (!sMove && su === 0 ? Math.round(Math.sin(t * 2.4 + 1) * 0.6 + 0.4) : 0));
   if (sDown) blit(frame, STR[0], sx - 4, G - 36, false, 3, 0, true);
   else {
     if (g5) { for (let i = 0; i < 6; i++) { const a = t * 2 + i; disc(frame, sx + 18 + Math.cos(a) * 20, sy + 6 + Math.sin(a) * 8, 3, "#ffffff"); } }
     if (t > w(117) && t < w(126)) { const b = (t * 1.6) % 1; if (b < 0.25) ring(frame, sx + 18, sy + 21, 6 + b * 60, "#ffffff"); }
-    blit(frame, pal[sMove ? step : 0], sx, sy, nx < sx, sScale, sTint);
+    if (snake) aura(frame, pal[0], sx, sy, nx < sx, sScale, "#8a0a0a", 2, t);
+    if (g5) aura(frame, pal[0], sx, sy, nx < sx, sScale, "#c8e8ff", t < w(128) ? 3 : 1, t);
+    if (morph(w(40), w(43)) || morph(w(126), w(128))) for (let r = 0; r < 3; r++) ring(frame, sx + 18, sy + 21, ((t * 60 + r * 12) % 36) + 4, r % 2 ? "#ffffff" : g5 ? "#c8e8ff" : "#e8302a");
+    blit(frame, pal[sMove ? step : 0], sx + recoil, sy, nx < sx, sScale, sTint);
+    if (g5) { for (let i = 0; i < 7; i++) { const hx = sx + 6 + i * 4 + Math.sin(t * 5 + i) * 2, hy = sy - 3 - Math.abs(Math.sin(t * 4 + i * 0.7)) * 5 - (i % 2) * 3; disc(frame, hx, hy, 3, "#ffffff", "#c8d0e0"); } rect(frame, sx + (nx < sx ? 9 : 15), sy + 13, 12, 2, "#1a1010"); }
+    if (snake) for (let i = 0; i < 3; i++) rect(frame, sx + 4, sy + 24 + i * 4, 10, 2, "#1a1010");
+    if (sMove && su === 0) for (let i = 0; i < 3; i++) rect(frame, sx + 8 + i * 9 + (t * 40) % 4, G - 2 - (i % 2) * 2, 3, 2, "#a8906a");
     if (snake) for (let i = 0; i < 4; i++) rect(frame, sx + 6 + i * 8, sy - 6 - ((t * 20 + i * 5) % 10), 2, 2, "#c8c8d8");
   }
   // brawler's arms
@@ -207,10 +227,19 @@ function fighters(frame, t) {
   if (!(t > w(59) && t < w(67)) || true) {
     const nMove = Math.abs(nx - nx0) > 0.25, nFast = Math.abs(nx - nx0) > 2.5, kneel = t > w(288);
     const nTint = baryon ? hex(step ? "#ff4a2a" : "#ffa83a") : cloak ? hex("#ffc84a") : (t > w(86) && t < w(88)) || (t > w(146) && t < w(147)) ? hex("#ffffff") : 0;
-    const nyy = G - 14 * nScale - nu + (kneel ? 8 : 0);
+    const nyy = G - 14 * nScale - nu + (kneel ? 12 : 0) + (!nMove && !kneel && nu === 0 ? Math.round(Math.sin(t * 2.4) * 0.6 + 0.4) : 0);
     if (nFast) for (let g = 3; g >= 1; g--) { const [gx, gu] = nPos(t - g * 0.04); blit(frame, NIN[1], gx, G - 14 * nScale - gu, nx > sx, nScale, hex(["#7a1a0a", "#c83a1a", "#ff8a3a"][g - 1]), false, 0.75); }
     if (cloak || baryon) for (let i = 0; i < 8; i++) { const fx_ = nx + 4 + i * 4, fl = (t * 14 + i * 3) % 8; rect(frame, fx_, nyy - 4 - fl, 2, 3, baryon ? "#ff4a2a" : "#ffc84a"); }
-    if (t > w(58) && t < w(253) || t < w(58) || t >= w(253)) blit(frame, NIN[nMove ? step : 0], nx, nyy, nx > sx, nScale, nTint, false, baryon ? 0.45 : 0.4);
+    const nm = (a, b) => t > a && t < b && Math.floor(t * 14) % 2 === 0;
+    if ((cloak && !nm(w(92), w(96))) || nm(w(92), w(96))) aura(frame, NIN[0], nx, nyy, nx > sx, nScale, "#ffc84a", nm(w(92), w(96)) || t < w(97) ? 3 : 2, t);
+    if (baryon && !kneel) aura(frame, NIN[0], nx, nyy, nx > sx, nScale, "#ff3a1a", t < w(206) ? 4 : 2, t);
+    if (nm(w(92), w(96)) || nm(w(197), w(204))) for (let r = 0; r < 3; r++) ring(frame, nx + 18, nyy + 21, ((t * 60 + r * 12) % 36) + 4, r % 2 ? "#ffffff" : baryon || t > w(197) ? "#ff3a1a" : "#ffc84a");
+    if (baryon && !kneel) for (let i = 0; i < 5; i++) { const fx0 = nx + 4 + i * 7, fl = 8 + ((t * 30 + i * 7) % 10); for (let j = 0; j < fl; j++) rect(frame, fx0 + Math.sin(j * 0.6 + t * 9 + i) * 1.5, nyy - j, 3 - j / fl * 2, 1, j > fl * 0.6 ? "#ffd84a" : "#ff3a1a"); }
+    blit(frame, NIN[nMove ? step : 0], nx, nyy, nx > sx, nScale, nm(w(92), w(96)) || nm(w(197), w(204)) ? hex("#ffffff") : nTint, false, baryon ? 0.45 : 0.4, kneel ? G : 9999);
+    if (cloak) for (let i = 0; i < 6; i++) rect(frame, nx + 8 + (i % 3) * 8, nyy + 22 + Math.floor(i / 3) * 8, 3, 1, "#1a1010");
+    if (kneel) rect(frame, nx + (nx > sx ? 2 : 20), G - 5, 14, 5, "#2a3a6a", "#1a1010");
+    for (let i = 0; i < 4; i++) { const hxp = nx + (nx > sx ? 26 + i * 2 : 8 - i * 2), sway = Math.sin(t * 8 + i) * 1.5; rect(frame, hxp, nyy + 18 + i + sway, 2, 2, "#ff8a1a"); }
+    if (nu > 0 && nu < 6 && Math.abs(nPos(t - 0.05)[1]) > nu + 1) for (let i = 0; i < 4; i++) rect(frame, nx + 6 + i * 8 + (t * 30) % 3, G - 3 - (i % 2) * 2, 3, 2, "#a8906a");
     if (t > w(101) && t < w(105)) shuriken(frame, nx + 18, nyy - 16, t, sm(w(101), w(104), t) * 14 + 1);
   }
   // heartbeat-silence dim on brawler
@@ -226,8 +255,8 @@ const cues = [];
 }
 const titles = [
   { t0: 0.3, t1: w(14), text: ["LUFFY", "VS", "NARUTO"], size: 62, color: "#ffd24a" },
-  { t0: w(14), t1: w(23), text: ['"KING OF', 'THE PIRATES!"'], size: 44, color: "#ffffff" },
-  { t0: w(23), t1: w(32), text: ['"GET PAST', 'ME FIRST!"'], size: 44, color: "#ffc84a" },
+  { t0: w(40), t1: w(44), text: ["GEAR", "FOURTH"], size: 58, color: "#e8302a" },
+  { t0: w(92), t1: w(97), text: ["SAGE", "CLOAK"], size: 58, color: "#ffc84a" },
   { t0: w(44), t1: w(48), text: ["BLACK", "MAMBA!"], size: 58, color: "#ff6a5a" },
   { t0: w(104), t1: w(108), text: ["SPIRAL", "SHURIKEN"], size: 52, color: "#9ae0ff" },
   { t0: w(122), t1: w(126), text: ["BA-DUM", "BA-DUM"], size: 54, color: "#ffffff" },
@@ -243,7 +272,9 @@ const full = createCanvas(W * S, H * S), ctx = full.getContext("2d"), small = cr
 ctx.imageSmoothingEnabled = false;
 function wrap(text, max) { const out = []; let line = ""; for (const s of text.split(" ")) { const tr = line ? line + " " + s : s; if (ctx.measureText(tr).width > max && line) { out.push(line); line = s; } else line = tr; } out.push(line); return out; }
 function shadowText(s, x, y, color) { ctx.fillStyle = "#1a0e14"; ctx.fillText(s, x + 6, y + 6); ctx.fillStyle = color; ctx.fillText(s, x, y); }
+const BUBBLES = [{ t0: w(14), t1: w(23), x: 270, y: 1080, text: ["KING OF THE", "PIRATES!"] }, { t0: w(23), t1: w(32), x: 820, y: 1080, text: ["NOT PAST", "ME!"] }];
 function overlays(t) {
+  for (const b of BUBBLES) if (t >= b.t0 && t < b.t1) { const pop = Math.min(1, (t - b.t0) / 0.15); ctx.save(); ctx.translate(b.x, b.y); ctx.scale(pop, pop); ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#1a1010"; ctx.lineWidth = 6; ctx.fillRect(-210, -130, 420, 130); ctx.strokeRect(-210, -130, 420, 130); ctx.beginPath(); ctx.moveTo(-20, -3); ctx.lineTo(10, 50); ctx.lineTo(30, -3); ctx.fill(); ctx.font = "30px Pixel"; ctx.fillStyle = "#1a1010"; ctx.textAlign = "center"; ctx.textBaseline = "top"; b.text.forEach((s, i) => ctx.fillText(s, 0, -110 + i * 48)); ctx.restore(); }
   if (t > w(283) && t < w(287)) { ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0, 0, W * S, H * S); }
   ctx.textAlign = "center"; ctx.textBaseline = "top";
   for (const ti of titles) if (t >= ti.t0 && t < ti.t1) { const k = Math.min(1, (t - ti.t0) / 0.25); ctx.font = `${Math.round(ti.size * (1.4 - 0.4 * k))}px Pixel`; ti.text.forEach((s, i) => shadowText(s, 540, 150 + i * ti.size * 1.35, ti.color)); }
@@ -280,7 +311,8 @@ for (let n = 0, N = Math.round(SECONDS * FPS); n < N; n++) {
   composite(frame, img.data, t >= T.s11 ? BG_END : BG);
   sctx.putImageData(img, 0, 0);
   const sh = t < shakeUntil ? (n % 2 ? S * 2 : -S * 2) : 0;
-  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W * S, H * S); ctx.drawImage(small, sh, sh * 0.5, W * S, H * S);
+  const zk = t < shakeUntil ? (shakeUntil - t) / 0.3 : 0, z = 1 + 0.1 * zk;
+  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W * S, H * S); ctx.drawImage(small, sh - (z - 1) * W * S / 2, sh * 0.5 - (z - 1) * H * S * 0.72, W * S * z, H * S * z);
   overlays(t);
   if (!ff.stdin.write(Buffer.from(ctx.getImageData(0, 0, W * S, H * S).data.buffer))) await new Promise((r) => ff.stdin.once("drain", r));
 }
