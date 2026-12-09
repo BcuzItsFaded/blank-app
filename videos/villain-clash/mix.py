@@ -21,9 +21,9 @@ def whoosh(dur=1.2, g=0.08):
 add(0.1, thunder())
 add(86.5, whoosh(2.0, 0.06))
 # battle pulse: original low drum on every beat at 96 bpm, starting after the opening line
-for at in [26.4, 33, 36.2, 48.5, 50.6, 52, 70.3, 98.6, 112, 114.2]: add(at, hit(0.24))
-for at in [16, 32.7, 34.3, 97.2, 119, 118.4]: add(at, thunder(1.6, 0.35))
-for at in [44.4, 47.4, 65.5, 78, 89.2, 107, 115.5]: add(at, whoosh(0.6, 0.06))
+for at in [30.8, 31.1, 31.4, 50.6, 51.2, 68.0, 69.7, 73.3, 97.2, 109.9, 113.6]: add(at, hit(0.24))
+for at in [15.5, 32.7, 33.4, 34.1, 66.8, 98.6, 119.0]: add(at, thunder(1.6, 0.35))
+for at in [14.8, 35.9, 44.4, 47.4, 64.4, 72.5, 89.0, 108.7, 115.2]: add(at, whoosh(0.6, 0.06))
 beat = 60 / 96
 for b in np.arange(2.8, secs, beat):
     if 120.0 < b < 126.0: continue   # sudden silence after the final barrage
