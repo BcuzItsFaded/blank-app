@@ -202,7 +202,7 @@ const cues = [];
   for (let k = 0; k + 1 < cues.length; k++) cues[k].end = Math.min(cues[k].end, cues[k + 1].start);
 }
 const titles = [
-  { t0: 0.3, t1: w(10), text: ["BEAST KING", "VS", "MAD DOC"], size: 46, color: "#ffd24a" },
+  { t0: 0.3, t1: w(10), text: ["BOWSER", "VS", "EGGMAN"], size: 54, color: "#ffd24a" },
   { t0: w(16), t1: w(20), text: ["DEATH", "ROBOT"], size: 56, color: "#9ab8e8" },
   { t0: w(54), t1: w(58), text: ["KOOPA", "ARMY"], size: 56, color: "#8ae06a" },
   { t0: w(79), t1: w(83), text: ["FIRE", "BREATH"], size: 56, color: "#ff8a2a" },
@@ -223,7 +223,7 @@ function overlays(t) {
   if (t >= w(270) && t < w(300)) {
     const k = Math.min(1, (t - w(270)) / 0.4);
     ctx.globalAlpha = k; ctx.fillStyle = "rgba(14,8,20,0.9)"; ctx.fillRect(60, 300, 960, 1080); ctx.strokeStyle = "#ffd24a"; ctx.lineWidth = 8; ctx.strokeRect(60, 300, 960, 1080);
-    ctx.font = "40px Pixel"; shadowText("BEAST  VS  DOC", 540, 340, "#ffd24a");
+    ctx.font = "40px Pixel"; shadowText("BOWSER VS EGGMAN", 540, 340, "#ffd24a");
     STATS.forEach(([name, a, b], i) => { const y = 440 + i * 140, g = Math.min(1, Math.max(0, (t - w(271) - i * 0.4) / 0.5)); ctx.font = "30px Pixel"; ctx.fillStyle = "#ffffff"; ctx.fillText(name, 540, y); ctx.fillStyle = "#e0702a"; ctx.fillRect(520 - a * 80 * g, y + 46, a * 80 * g, 36); ctx.fillStyle = "#ffd24a"; ctx.fillRect(560, y + 46, b * 80 * g, 36); });
     ctx.font = "20px Pixel"; ctx.fillStyle = "#b8b0c8"; ctx.fillText("QUALITATIVE MATCHUP, NOT IN-GAME STATS", 540, 1310); ctx.globalAlpha = 1;
   }
