@@ -53,10 +53,12 @@ function sprite(rows, pal) {
   return { w: wd, h, px };
 }
 // the young swordsman-archer (blue tunic) and the mercenary (black hair, red scarf, dark gear). Both face right; flip to face left.
-const HERO = sprite(["....hhhh....", "...hhhhhh...", "..hhhsssh...", "...ssksss...", "...sssss....", "....sss.....", "..bbbbbbb...", ".bbbBybbbb..", ".sbbbybbbs..", "..bbbbbbb...", "..oooooo....", "..cc..cc....", "..cc..cc....", ".kkk..kkk..."],
-  { h: "#7a4a1a", s: "#f2c09a", k: "#1a1010", b: "#3a6ad8", B: "#2a4aa0", y: "#ffd24a", o: "#6a3a1a", c: "#e8dcb0" });
-const MERC = sprite(["..n..n..n...", "..nnnnnnn...", ".nnnnnnnnn..", "..nsssnnn...", "...skssn....", "...ssss.....", "..rrrrrr....", ".rrddddddr..", "dddgddddds..", ".ddgdddds...", ".ddddddd....", ".dddddddd...", "..dd..dd....", "..dd..dd....", ".kkk..kkk..."],
-  { n: "#2a2a3a", s: "#f2c09a", k: "#101018", r: "#d8321e", d: "#3a3450", g: "#8a8aa0" });
+const heroRows = (st) => ["....hhhh....", "...hhhhhh...", "..hhhsssh...", "...ssksss...", "...sssss....", "....sss.....", "..bbbbbbb...", ".bbbBybbbb..", ".sbbbybbbs..", "..bbbbbbb...", "..oooooo....", ...(st ? ["..cc...cc...", ".cc.....cc..", ".kk.....kkk."] : ["..cc..cc....", "..cc..cc....", ".kkk..kkk..."])];
+const HPAL = { h: "#7a4a1a", s: "#f2c09a", k: "#1a1010", b: "#3a6ad8", B: "#2a4aa0", y: "#ffd24a", o: "#6a3a1a", c: "#e8dcb0" };
+const HERO = sprite(heroRows(0), HPAL), HERO2 = sprite(heroRows(1), HPAL);
+const mercRows = (st) => ["..n..n..n...", "..nnnnnnn...", ".nnnnnnnnn..", "..nsssnnn...", "...skssn....", "...ssss.....", "..rrrrrr....", ".rrddddddr..", "dddgddddds..", ".ddgdddds...", ".ddddddd....", ".dddddddd...", ...(st ? ["..dd...dd...", ".dd.....dd..", ".kk.....kkk."] : ["..dd..dd....", "..dd..dd....", ".kkk..kkk..."])];
+const MPAL = { n: "#2a2a3a", s: "#f2c09a", k: "#101018", r: "#d8321e", d: "#3a3450", g: "#8a8aa0" };
+const MERC = sprite(mercRows(0), MPAL), MERC2 = sprite(mercRows(1), MPAL);
 function blit(frame, spr, x, y, flip, scale, tint = 0, rot = false) {
   const C = frame.color;
   for (let j = 0; j < spr.h * scale; j++) for (let i = 0; i < spr.w * scale; i++) {
@@ -65,7 +67,7 @@ function blit(frame, spr, x, y, flip, scale, tint = 0, rot = false) {
     if (!c) continue;
     if (tint) c = mix(c, tint, 0.55);
     let X = Math.round(x + i), Y = Math.round(y + j);
-    if (rot) { X = Math.round(x + j); Y = Math.round(y + spr.w * scale - i + spr.h * scale - spr.w * scale); }
+    if (rot) { X = Math.round(x + j); Y = Math.round(y + (spr.w * scale - 1 - i)); }
     if (X >= 0 && X < W && Y >= 0 && Y < H) C[Y * W + X] = c;
   }
 }
@@ -147,7 +149,10 @@ function fighters(frame, t) {
   // dragon in the sky
   if (t > w(171) && t < w(179)) { const k = sm(w(171), w(173), t); dragon(frame, 110, lerp(-40, 80, k), t, 1); if (t > w(173)) for (let i = 0; i < 4; i++) put(frame, 110, 120 + i, hex("#ffffff")); }
   const [hx, hu] = track(heroK, t), [mx, mu] = track(mercK, t);
-  const hy = G - 42 - hu, my = G - 45 - mu;
+  const [hx0] = track(heroK, t - 0.05), [mx0, mu0] = track(mercK, t - 0.05);
+  const hMove = Math.abs(hx - hx0) > 0.25, mMove = Math.abs(mx - mx0) > 0.25, mFast = Math.abs(mx - mx0) > 2.2 || Math.abs(mu - mu0) > 2.2;
+  const breathe = (k) => Math.round(Math.sin(t * 2.4 + k) * 0.6 + 0.4);
+  const hy = G - 42 - hu + (hMove ? 0 : breathe(0)), my = G - 45 - mu + (mMove ? 0 : breathe(1));
   const heroDown = (t > w(193) && t < w(197)) || t > w(259), mercDown = t > w(193) && t < w(199);
   const frozen = t > w(118) && t < w(132);
   // --- mercenary ---
@@ -156,7 +161,11 @@ function fighters(frame, t) {
   const mTint = frozen ? hex("#ffd23d") : (t > w(86) && t < w(105) && step) ? hex("#3ad88a") : (t > w(218) && t < w(233) && step) ? hex("#ffe58a") : 0;
   if (!(t > w(229) && t < w(244) && step && (Math.floor(t * 12) % 3 === 0))) {
     if (mercDown) blit(frame, MERC, mx - 6, G - 36, mFlip, 3, 0, true);
-    else blit(frame, MERC, mx, my, mFlip, 3, mTint);
+    else {
+      if (mFast) for (let g = 3; g >= 1; g--) { const [gx, gu] = track(mercK, t - g * 0.04); blit(frame, MERC2, gx, G - 45 - gu, mFlip, 3, hex(["#1a2a6a", "#2a4a9a", "#4a7ad8"][g - 1])); }
+      blit(frame, mMove && step ? MERC2 : MERC, mx, my, mFlip, 3, mTint);
+      for (let i = 0; i < 7; i++) { const sx = mx + (mFlip ? 24 + i * 1.6 : 12 - i * 1.6), sy = my + 20 + Math.sin(t * 9 + i * 0.8) * (i / 3) + (mMove ? -i * 0.3 : i * 0.4); rect(frame, sx, sy, 2, 2, i % 3 ? "#d8321e" : "#9a1e14"); }
+    }
     const f = mFlip ? -1 : 1, hxp = mx + (mFlip ? 6 : 30), hyp = my + 26;
     let ang;
     if (t < w(43)) ang = null;
@@ -165,7 +174,7 @@ function fighters(frame, t) {
     else if (t > w(78) && t < w(86)) ang = Math.PI - 0.15 + Math.sin(t * 10) * 0.2;
     else if (t > w(229) && t < w(249)) ang = (f > 0 ? 0 : Math.PI) + Math.sin(t * 22) * 1.4;
     else if (t > w(249) && t < w(252)) ang = f > 0 ? 1.1 : Math.PI - 1.1;
-    else if (t > T.s11 - 2) ang = Math.PI / 2 + 0.25;
+    else if (t > T.s11 - 2) ang = mFlip ? Math.PI + 0.35 + Math.sin(t * 2) * 0.05 : -0.35;
     else ang = f > 0 ? -1.2 : Math.PI + 1.2;
     if (ang !== null && !mercDown) blade(frame, hxp, hyp, ang, 40, 8, "#a8b0bc", "#e8eef8", "#4a3a2a");
     if (t > w(229) && t < w(244)) arc(frame, hx + 18, G - 30, 26, t * 9 % 6.28, t * 9 % 6.28 + 1.6, "#ffe58a");
@@ -175,7 +184,8 @@ function fighters(frame, t) {
   const hTint = (t > w(54) && t < w(55)) || (t > w(244) && t < w(245)) ? (step ? hex("#ffffff") : 0) : (t > w(197) && t < w(259)) ? hex("#6a3a3a") : 0;
   if (heroDown) blit(frame, HERO, hx - 4, G - 34, false, 3, 0, true);
   else {
-    blit(frame, HERO, hx, hy, false, 3, hTint);
+    blit(frame, hMove && step ? HERO2 : HERO, hx, hy, false, 3, hTint);
+    if (t > w(56) && t < w(61)) for (let i = 0; i < 5; i++) { const k = (t * 3 + i * 0.2) % 1; rect(frame, hx + 30 + k * 14, G - 2 - k * 8 - (i % 2) * 2, 3, 3, ["#a8906a", "#c8b08a", "#8a7050"][i % 3]); }
     const bowNow = (t > w(62) && t < w(67)) || (t > w(204) && t < w(212)) || (t > w(160) && t < w(165));
     if (bowNow) bow(frame, hx + 34, hy + 24, 1);
     else if (t > w(32) && t < w(250)) {
@@ -230,7 +240,7 @@ function overlays(t) {
     STATS.forEach(([name, a, b], i) => { const y = 440 + i * 140, g = Math.min(1, Math.max(0, (t - w(271) - i * 0.4) / 0.5)); ctx.font = "30px Pixel"; ctx.fillStyle = "#ffffff"; ctx.fillText(name, 540, y); ctx.fillStyle = "#e0702a"; ctx.fillRect(520 - a * 80 * g, y + 46, a * 80 * g, 36); ctx.fillStyle = "#ffd24a"; ctx.fillRect(560, y + 46, b * 80 * g, 36); });
     ctx.font = "20px Pixel"; ctx.fillStyle = "#b8b0c8"; ctx.fillText("QUALITATIVE MATCHUP, NOT IN-GAME STATS", 540, 1310); ctx.globalAlpha = 1;
   }
-  if (t > w(315)) { ctx.font = "22px Pixel"; ctx.fillStyle = "#d8d0e8"; ctx.fillText("HYPOTHETICAL OUTCOME USING COMPOSITE", 540, 330 + 160); ctx.fillText("GAME ABILITIES FROM BOTH CHARACTERS", 540, 366 + 160); }
+  if (t > w(315)) { ctx.fillStyle = "rgba(10,8,20,0.85)"; ctx.fillRect(110, 470, 860, 116); ctx.font = "22px Pixel"; ctx.fillStyle = "#d8d0e8"; ctx.fillText("HYPOTHETICAL OUTCOME USING COMPOSITE", 540, 330 + 160); ctx.fillText("GAME ABILITIES FROM BOTH CHARACTERS", 540, 366 + 160); }
   const cue = cues.find((c) => t >= c.start && t < c.end);
   if (cue) { ctx.font = "40px Pixel"; const lines = wrap(cue.text.toUpperCase(), 960), h = lines.length * 56 + 34, y0 = 1580; ctx.fillStyle = "rgba(10,8,20,0.82)"; ctx.fillRect(40, y0, 1000, h); ctx.strokeStyle = "#ffd24a"; ctx.lineWidth = 6; ctx.strokeRect(40, y0, 1000, h); lines.forEach((s, i) => { ctx.fillStyle = "#ffffff"; ctx.fillText(s, 540, y0 + 22 + i * 56); }); }
 }
