@@ -63,7 +63,7 @@ function factoryBG(t) {
   // floor
   for (let y = GY; y < H; y++) for (let x = 0; x < W; x++) b[y * W + x] = hex(y === GY ? "#7a7a84" : (x % 24 === 0 || (y - GY) % 16 === 0) ? "#3a3a42" : (y - GY < 4 ? "#5a5a64" : "#4a4a52"));
   if (t > w(21)) for (let i = 0; i < 50; i++) { const x = 64 + i * 1.1 + Math.sin(i * 1.3) * 3, y = GY + 1 + Math.abs(Math.sin(i * 0.7)) * (t > w(148) ? 20 : 8); put2(b, x, y, "#1a1a20"); put2(b, 150 - i * 1.2, GY + 1 + Math.abs(Math.cos(i * 0.6)) * (t > w(148) ? 18 : 6), "#1a1a20"); }
-  if (t > w(150)) { const k = sm(w(150), w(153), t); for (let y = GY; y < H; y++) for (let x = 30; x < 160; x++) if (Math.abs(x - 95) < 65 * k - (y - GY) * 0.2) b[y * W + x] = hex("#050508"); }
+  if (t > w(150)) { const k = sm(w(150), w(153), t); for (let y = GY; y < GY + 10; y++) for (let x = 30; x < 160; x++) if (Math.abs(x - 95) < 65 * k) b[y * W + x] = hex(y - GY < 2 ? "#2a2a34" : "#050508"); }
   // dust motes
   for (let i = 0; i < 14; i++) put2(b, ((i * 37 + t * (3 + i % 4)) % W), 60 + (i * 23 + Math.sin(t + i) * 8) % 160, "#c8c8d8", 0.5);
   return b;
@@ -91,7 +91,7 @@ function underBG(t) {
   // floor + rubble from the collapse + the broken foundation
   for (let y = GY; y < H; y++) for (let x = 0; x < W; x++) b[y * W + x] = hex(y === GY ? "#6a6870" : ((x * 7 + y * 3) % 13 < 2) ? "#2a282e" : (y - GY < 4 ? "#4a4850" : "#3a383e"));
   for (const [rx, rw] of [[44, 18], [128, 22]]) for (let i = 0; i < rw; i++) { const h = Math.round(Math.sin((i / rw) * Math.PI) * 7); fillR(b, rx + i, GY - h, 1, h, i % 3 ? "#5a5860" : "#4a4e5e"); }
-  if (t > w(306)) { const k = sm(w(306), w(309), t); for (let y = GY; y < H; y++) for (let x = 70; x < 140; x++) if (Math.abs(x - 105) < 35 * k - (y - GY) * 0.15) b[y * W + x] = hex("#050406"); }
+  if (t > w(306)) { const k = sm(w(306), w(309), t); for (let y = GY; y < GY + 10; y++) for (let x = 70; x < 140; x++) if (Math.abs(x - 105) < 35 * k) b[y * W + x] = hex(y - GY < 2 ? "#2a2a34" : "#050406"); }
   if (t > w(312)) for (let i = 0; i < 46; i++) { const h = Math.round(Math.sin((i / 46) * Math.PI) * 14 * sm(w(312), w(316), t)); fillR(b, 82 + i, GY + 6 - h, 1, h, i % 4 ? "#5a5860" : "#3a383e"); }
   if (t > w(312)) for (let i = 0; i < 8; i++) { const k = (t * 0.35 + i / 8) % 1, r = 2 + k * 6; for (let j = -r; j <= r; j++) for (let q = -r; q <= r; q++) if (q * q + j * j < r * r) put2(b, 105 + q + Math.sin(i * 2 + t) * 10, GY - k * 90 + j, "#6a6470", 0.4 * (1 - k)); }
   return b;
