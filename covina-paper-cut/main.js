@@ -6,7 +6,8 @@ import { mountainPiece } from './village.js';
 import { beginLight, pool, lightRect, applyLight, glowWindow, bloom, E } from './light.js';
 import { drawSubs, textPiece } from './hud.js';
 import * as X from './pieces.js';
-import { makePuppet, drawPuppet, handOf, poseWalk, poseIdle, poseSlump, poseLook, poseReach, poseKnock, poseCandle, guest, phoneFigure } from './puppet.js';
+import { makeCast, drawFigure } from './cast.js';
+import { poseWalk, poseIdle, poseSlump, poseLook, poseReach, poseKnock, poseCandle, guest, phoneFigure } from './puppet.js';
 import { sawEdge, along } from './motifs.js';
 import { clamp, lerp, seg, ss, eio, eo, ei, track } from '/core/lib.js';
 import { DUR, VO, T, SC } from './story.js';
@@ -55,7 +56,7 @@ function kit() {
     fill(q, qq => trace(qq, Pl([[-3400, 96], [3400, 96], [3400, 150], [-3400, 150]], true, .6, 4)), '#27305f');   // the road
     for (let x = -3400; x < 3400; x += 90) cut(q, qq => qq.rect(x, 118, 46, 6));
   }, { ss: 1, col: '#151c3f', seed: 5 });
-  K.pHat = makePuppet({ col: '#5a0b1c', hat: true, hem: true, seed: 33 }); K.pMan = makePuppet({ seed: 41 }); K.pWom = makePuppet({ skirt: true, seed: 47, col: '#8a1a2c' });
+  K.pHat = makeCast('hat'); K.pMan = makeCast('man'); K.pWom = makeCast('woman');
   K.hat = X.hatMan({ s: 1 }); K.foot = X.foot(); K.blossom = X.blossomDisc(64); K.blossomS = X.blossomDisc(30);
   K.flames = [X.flame(90, 240, 1), X.flame(70, 170, 2), X.flame(110, 320, 3), X.flame(80, 200, 4)];
   K.cal = X.calendar(); K.stamp = X.stampRing(); K.env = X.envelope(); K.signL = X.signHalf(-1); K.signR = X.signHalf(1);
@@ -155,13 +156,13 @@ function laSkyline(g, C) {   // far left: Los Angeles as a small cut skyline
   bx.forEach(([x, h]) => { g.fillRect(x, 690 - h, 48, h + 40); g.fillStyle = 'rgba(255,214,120,.7)'; for (let y = 700 - h; y < 680; y += 18) g.fillRect(x + 8, y, 5, 7), g.fillRect(x + 28, y, 5, 7); g.fillStyle = '#26316a'; }); g.restore();
 }
 const townCam = track([[5.8, [400, 600, .8]], [13, [1050, 600, .8]], [21.5, [1800, 610, .86]], [26, [2480, 560, 1.18]], [32, [2480, 560, 1.22]], [33.4, [1900, 620, .9]], [38, [1850, 630, .9]]]);
-const actor = (g, P, x, y, sc, face, pose, o = {}) => drawPuppet(g, P, mul(Tm(x, y), S(face * sc, sc)), pose, o);
+const actor = (g, P, x, y, sc, face, pose, o = {}) => drawFigure(g, P, mul(Tm(x, y), S(face * sc, sc)), pose, o);
 const hatX = t => lerp(520, 1180, eo(seg(t, 33.0, 37.2)));   // scene D: the deep-red piece enters from outside the frame and stays at the edge, small
 
 function sceneTown(g, t) {
   const C = cam(...townCam(Math.min(t, 38)));
   drawTown(g, C, t, { front: (g, C) => {
-    if (t >= 33.0 && t < 38) { const x = hatX(t), mv = t < 37.2, ts = st(t); drawPuppet(g, K.pHat, mul(C, mul(Tm(x, GROUND + 48), S(.52))), mv ? poseWalk(ts, { hz: 1.45 }) : poseIdle(ts), { shadow: .9 }); }
+    if (t >= 33.0 && t < 38) { const x = hatX(t), mv = t < 37.2, ts = st(t); drawFigure(g, K.pHat, mul(C, mul(Tm(x, GROUND + 48), S(.52))), mv ? poseWalk(ts, { hz: 1.45 }) : poseIdle(ts), { shadow: .9, expr: 'determined' }); }
     laSkyline(g, C);
   } });
   // the town's fold-crease: a faint "23 miles" cut arrow on the road (a long tapered arrow shape pointing west)
@@ -185,7 +186,7 @@ function sceneObjects(g, t) {
     if (t > 44.0) put(g, K.stamp, mk(sx, 560, lerp(3.6, 2.6, eo(sp)), .1), { shadow: lerp(3, .8, eo(sp)), alpha: Math.min(1, sp * 4) * (1 - exit) });
     // a paper figure walks in, stands by the calendar looking down at it, then walks away
     const fx = lerp(2300, 1500, ent), ts = st(t), walking = ent < .985 || exit > 0;
-    actor(g, K.pMan, fx + exit * 1000, 930, 1.75, exit > 0 ? 1 : -1, walking ? poseWalk(ts, { hz: 1.25 }) : poseLook(ts), { shadow: 1.2 });
+    actor(g, K.pMan, fx + exit * 1000, 930, 1.75, exit > 0 ? 1 : -1, walking ? poseWalk(ts, { hz: 1.25 }) : poseLook(ts), { shadow: 1.2, expr: walking ? 'determined' : 'sleep' });
   } else if (t < 54.6) {   // E2 envelope + coins + job sign (L07)
     const u = t - 47.5, ent = eo(seg(u, .2, .9)), ex = ei(seg(t, 53.8, 54.6));
     put(g, K.env, mk(lerp(-300, 640, ent) - ex * 1200, 560, 2.5, -.05), { shadow: 1.5 });
@@ -193,19 +194,19 @@ function sceneObjects(g, t) {
     const sg = ssd(t, 51.0, 51.7), fall = ei(seg(t, 52.6, 54.2));
     put(g, K.signL, mk(1330 - sg * 40 - ex * 900, 560 + fall * 700, 2.0, -sg * .08 - fall * .5), { shadow: 1.3 }); put(g, K.signR, mk(1510 + sg * 40 - ex * 900, 560 + fall * 760, 2.0, sg * .08 + fall * .6), { shadow: 1.3 });
     { const px = lerp(2500, 1850, ent), ts = st(t), walk = ent < .985 || ex > 0, hand = ssd(t, 51.2, 52.4);
-      actor(g, K.pMan, px + ex * 1000, 930, 1.6, ex > 0 ? 1 : -1, walk ? poseWalk(ts, { hz: 1.25 }) : poseSlump(ts, { hand, tremble: hand > .5 }), { shadow: 1.2 }); }
+      actor(g, K.pMan, px + ex * 1000, 930, 1.6, ex > 0 ? 1 : -1, walk ? poseWalk(ts, { hz: 1.25 }) : poseSlump(ts, { hand, tremble: hand > .5 }), { shadow: 1.2, expr: walk ? 'determined' : 'scared', handF: hand > .5 ? 'flat' : 'open' }); }
   } else if (t < 64.2) {   // E3 the lone figure and the storm (L08)
     const u = t - 54.8, ent = eo(seg(u, .2, 1.2)), ex = ei(seg(t, 63.4, 64.2));
     const gr = ssd(t, 56.5, 62.5), ts = st(t), walk = ent < .985 || ex > 0;
-    actor(g, K.pMan, lerp(2300, 960, ent) + ex * 1400, 930, 1.85, ex > 0 ? 1 : -1, walk ? poseWalk(ts, { hz: 1.2, amp: .85 }) : poseSlump(ts, { hand: gr, tremble: gr > .4 }), { shadow: 1.5 });
+    actor(g, K.pMan, lerp(2300, 960, ent) + ex * 1400, 930, 1.85, ex > 0 ? 1 : -1, walk ? poseWalk(ts, { hz: 1.2, amp: .85 }) : poseSlump(ts, { hand: gr, tremble: gr > .4 }), { shadow: 1.5, expr: walk ? 'determined' : 'scared', handF: gr > .5 ? 'flat' : 'open' });
     for (let i = 0; i < 3; i++) { const a = st(t) * .8 + i * 2.1, rx = 360 + 80 * i, ry = 130 + 30 * i, cx = 960 + Math.cos(a) * rx * .5 + ex * 1400, cy = 330 + Math.sin(a) * ry * .35 - 20 * i; put(g, K.storm, mk(cx, cy, (.8 + .5 * gr) * (1 + i * .12), Math.sin(a) * .25), { shadow: 1.2, alpha: .9 * ssd(t, 55.4 + i * .5, 56.6 + i * .5) }); }
   } else {   // E4 the parcel (L09)
     const u = t - 64.7, ent = eo(seg(u, .2, 1.1)), ex = ei(seg(t, 75.2, 76.0)), open = ssd(t, 69.5, 70.5);
     const ts = st(t), px = lerp(-250, 400, eo(seg(u, 0, 1.6))), arrived = u > 1.6, hat = t >= 73.2;
-    { const P = hat ? K.pHat : K.pMan, pose = !arrived ? poseWalk(ts, { hz: 1.25 }) : (t < 72.8 ? poseReach(ts, seg(t, 69.0, 71.6)) : poseLook(ts)); actor(g, P, px, 930 + ex * 900, 1.7, 1, pose, { shadow: 1.3 }); }
     put(g, K.parcel, mk(960 - ex * 0, lerp(1500, 520, ent) + ex * 900, 2.3), { shadow: 1.5 });
     const rise = eo(seg(t, 70.2, 72.4)); if (rise > 0) put(g, K.suit, mk(960, 520 - 220 * rise + ex * 900, 1.8 + .25 * rise, -.04 * rise), { shadow: 1.6 });
     if (t > 70.0) put(g, K.parcel, mk(960, 520 + ex * 900, 2.3), { shadow: 1.5, alpha: 0 });
+    { const P = hat ? K.pHat : K.pMan, pose = !arrived ? poseWalk(ts, { hz: 1.25 }) : (t < 72.8 ? poseReach(ts, seg(t, 69.0, 71.6)) : poseLook(ts)); actor(g, P, px, 930 + ex * 900, 1.7, 1, pose, { shadow: 1.3, expr: !arrived || hat ? 'determined' : (t < 72.8 ? 'surprise' : 'determined'), handF: arrived && t < 72.8 ? 'flat' : 'open', handB: arrived && t < 72.8 ? 'flat' : 'open' }); }
   }
 }
 
@@ -220,7 +221,7 @@ function sceneStreet(g, t) {
       if (t < 82.6) { x = lerp(1250, 2430, eio(seg(t, 76.6, 82.6))); pose = poseWalk(ts, { hz: 1.5 }); }
       else if (t < 84.9) { x = 2430; pose = poseKnock(ts, kn); }
       else { const q = eio(seg(t, 84.9, 87.6)); x = lerp(2430, 2010, q); face = -1; pose = q > 0 && q < 1 ? poseWalk(ts, { hz: 1.3, amp: .8 }) : poseIdle(ts); }
-      drawPuppet(g, K.pHat, mul(C, mul(Tm(x, GROUND + 45), S(face * .55, .55))), pose, { shadow: .9 });
+      drawFigure(g, K.pHat, mul(C, mul(Tm(x, GROUND + 45), S(face * .55, .55))), pose, { shadow: .9, expr: 'determined', handF: t >= 82.6 && t < 84.9 ? 'fist' : 'open' });
     }
   } });
 }
@@ -300,8 +301,8 @@ function sceneDawn(g, t) {
     { const out = 1 - ssd(t, 176.0, 177.4), ts = st(t), z = C[0];
       [[K.pWom, 1960, 167.6, 1], [K.pMan, 2040, 168.6, 2], [K.pMan, 2110, 169.4, 3]].forEach(([P, tx, t0, k]) => {
         if (t < t0 || out <= 0) return; const q = eio(seg(t, t0, t0 + 3.6)), x = lerp(1380, tx, q), moving = q < 1;
-        const Ms = drawPuppet(g, P, mul(C, mul(Tm(x, GROUND + 56 + k * 4), S(.55 - k * .01, .55 - k * .01))), moving ? poseWalk(ts, { hz: 1.3, amp: .8 }) : poseCandle(ts, { k }), { shadow: .8, alpha: out });
-        if (!moving) { const h = handOf(Ms), fl = 1 + .18 * Math.sin(ts * 21 + k * 3); g.save(); g.globalAlpha = out; g.fillStyle = '#f2e8d0'; g.fillRect(h[0] - 1.6 * z, h[1] - 8 * z, 3.2 * z, 8 * z);
+        const fig = drawFigure(g, P, mul(C, mul(Tm(x, GROUND + 56 + k * 4), S(.55 - k * .01, .55 - k * .01))), moving ? poseWalk(ts, { hz: 1.3, amp: .8 }) : poseCandle(ts, { k }), { shadow: .8, alpha: out, expr: 'sleep', handF: moving ? 'open' : 'fist', handB: moving ? 'open' : 'fist' });
+        if (!moving) { const h = fig.hand, fl = 1 + .18 * Math.sin(ts * 21 + k * 3); g.save(); g.globalAlpha = out; g.fillStyle = '#f2e8d0'; g.fillRect(h[0] - 1.6 * z, h[1] - 8 * z, 3.2 * z, 8 * z);
           g.fillStyle = '#ffd36a'; g.beginPath(); g.ellipse(h[0], h[1] - 12 * z * fl, 2.8 * z, 5.6 * z * fl, 0, 0, 7); g.fill(); g.restore(); pool(h[0], h[1] - 10 * z, 90 * z, 'rgba(255,200,110,1)', .5 * out); }
       }); }
     // scraps of the very first cut come down like snow after the bell

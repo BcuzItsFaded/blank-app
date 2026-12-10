@@ -55,3 +55,8 @@ Red banner strip darker than the picture reds, serrated edges, cream serif (Frau
 
 ## Delivery
 `covina-christmas-eve.mp4`, `poster.jpg`, `subtitles_en.srt` (burned in) , `TREATMENT.md`, `CREDITS`, source + `build.sh`.
+
+## Characters (revised)
+The cast is built the way the Red Paper-cut style builds characters (`cast.js`, after the library's own jointed figure): profile cut-outs pinned at neck, shoulders, elbows, hips and knees, with every interior cut (eye, brow, ear, hair strands, collar, buttons, sawtooth cuffs, crescent hems), swappable face pieces, far-side limbs one paper shade darker, and poses stepped at 12 fps (walk cycle, knock, slump with a hand to the head, candle, reach).
+- Ordinary people are China red. The man in the red hat is one step deeper (near-black wine), with a floppy fur-trimmed hat that sways as he walks. He keeps a plain, stern face piece and is never shown with a weapon or doing harm; he knocks, waits and steps away, and the door stays closed.
+- Window guests and phoning neighbours stay as backlit silhouettes.
