@@ -1,0 +1,171 @@
+{
+ "show": "ESCAPE ANOMALY STORIES",
+ "sub": "",
+ "voice": "am_eric",
+ "speed": 1.0,
+ "gap": 0.5,
+ "secgap": 1.6,
+ "lead": 0.7,
+ "tail": 3.5,
+ "sections": [
+  {
+   "title": "THE HOOK",
+   "clock": "",
+   "lines": [
+    "What if humanity’s first encounter with extraterrestrial life happened thousands of years before we invented electricity?",
+    "Before airplanes, before telescopes, and before modern science, ancient civilizations were already telling stories about mysterious beings descending from the heavens.",
+    "They described powerful gods, flying objects, supernatural knowledge, and visitors who supposedly shaped human civilization.",
+    {
+     "t": "But were these simply religious beliefs and mythology?",
+     "pre": 0.4
+    },
+    "Or could our ancestors have witnessed something they couldn’t explain?",
+    {
+     "t": "Welcome to Escape Anomaly Stories.",
+     "pre": 0.9
+    },
+    "Don’t forget to like and subscribe.",
+    "Let’s travel back thousands of years to ancient Mesopotamia."
+   ]
+  },
+  {
+   "title": "MESOPOTAMIA",
+   "clock": "",
+   "lines": [
+    "The Sumerians developed one of the earliest known writing systems.",
+    "Among their religious beliefs were powerful deities known as the Anunnaki.",
+    "In 1976, author Zecharia Sitchin popularized a controversial theory claiming these beings were extraterrestrials from a mysterious planet called Nibiru.",
+    "According to his interpretation, they came to Earth searching for gold and genetically engineered humans to serve as workers.",
+    {
+     "t": "It’s a disturbing idea. Imagine discovering that humanity wasn’t created naturally, but deliberately engineered by another civilization.",
+     "pre": 0.4
+    },
+    {
+     "t": "However, scholars of ancient Mesopotamia reject Sitchin’s translations.",
+     "pre": 0.5
+    },
+    "The original texts describe religious deities, not extraterrestrial scientists, and there is no credible evidence supporting his genetic engineering claims."
+   ]
+  },
+  {
+   "title": "EGYPT",
+   "clock": "",
+   "lines": [
+    "But Mesopotamia isn’t the only civilization associated with ancient alien theories.",
+    "In Egypt, the Great Pyramid of Giza has stood for approximately 4,500 years.",
+    "Its enormous limestone blocks, precise construction, and alignment with the cardinal directions have fascinated researchers for centuries.",
+    "Ancient astronaut theorists argue that the Egyptians received assistance from an advanced extraterrestrial civilization.",
+    {
+     "t": "Yet archaeological discoveries, including workers’ settlements and ancient papyrus records documenting the transportation of limestone, provide strong evidence that humans constructed the pyramids.",
+     "pre": 0.4
+    },
+    {
+     "t": "Perhaps the real mystery isn’t how aliens built them, but why we underestimate what ancient humans were capable of accomplishing.",
+     "pre": 0.5
+    }
+   ]
+  },
+  {
+   "title": "THE NAZCA LINES",
+   "clock": "",
+   "lines": [
+    "Now, let’s travel to the deserts of Peru.",
+    "Across the landscape are enormous designs depicting animals, geometric shapes, and incredibly long, straight lines.",
+    {
+     "t": "They’re known as the Nazca Lines.",
+     "pre": 0.3
+    },
+    "Some ancient alien enthusiasts believe these markings were created as landing strips or messages intended for visitors from outer space.",
+    {
+     "t": "Archaeologists, however, generally associate them with ancient ceremonial practices, religious beliefs, and possibly rituals connected to water.",
+     "pre": 0.4
+    },
+    "Their exact purposes remain debated."
+   ]
+  },
+  {
+   "title": "EZEKIEL’S VISION",
+   "clock": "",
+   "lines": [
+    "Then there’s one of the most unusual accounts found in ancient religious literature.",
+    "In the biblical Book of Ezekiel, the prophet describes an extraordinary vision involving fire, brilliant light, mysterious living creatures, and wheels appearing within wheels.",
+    "Some modern readers have interpreted this description as an encounter with an advanced spacecraft.",
+    "Traditional religious interpretations understand it as a divine vision filled with spiritual symbolism.",
+    {
+     "t": "But imagine being alive more than 2,500 years ago and witnessing something technologically advanced.",
+     "pre": 0.5
+    },
+    "Without words like engines, spacecraft, robotics, or artificial intelligence, how would you describe it?",
+    {
+     "t": "Would you call it a machine?",
+     "pre": 0.4
+    },
+    {
+     "t": "Or would you call it a god?",
+     "pre": 0.5
+    }
+   ]
+  },
+  {
+   "title": "THE EVIDENCE",
+   "clock": "",
+   "lines": [
+    "That question lies at the center of the ancient astronaut hypothesis.",
+    "Supporters argue that civilizations separated by enormous distances developed similar stories about powerful beings associated with the heavens.",
+    {
+     "t": "But similarities between myths don’t necessarily indicate extraterrestrial contact.",
+     "pre": 0.3
+    },
+    "Humans everywhere experienced the same sun, moon, stars, thunderstorms, and mysteries of existence.",
+    "Looking toward the heavens for answers was a natural human response.",
+    {
+     "t": "To this day, no verified ancient extraterrestrial spacecraft, alien remains, or unmistakably extraterrestrial technology has been discovered.",
+     "pre": 0.5
+    },
+    {
+     "t": "Still, the possibility of intelligent life somewhere beyond Earth remains a legitimate scientific question.",
+     "pre": 0.4
+    },
+    "Our universe contains billions of galaxies, each potentially containing billions of stars.",
+    "We simply don’t know whether another intelligent civilization has ever reached our planet."
+   ]
+  },
+  {
+   "title": "THE ENDING",
+   "clock": "",
+   "lines": [
+    "And perhaps that’s what makes ancient alien theories so fascinating.",
+    "They force us to question the relationship between mythology, history, technology, and humanity’s place in the universe.",
+    {
+     "t": "But here’s one final thought.",
+     "pre": 0.5
+    },
+    "Imagine that thousands of years from now, another civilization discovers the remains of our world.",
+    "They uncover statues, religious artwork, broken computers, and images of astronauts wearing helmets.",
+    "Without understanding our culture, they might believe we worshipped robotic gods or received our technology from supernatural beings.",
+    {
+     "t": "Could we be making that same mistake when interpreting ancient civilizations?",
+     "pre": 0.4
+    },
+    "Or is there something hidden within humanity’s distant past that we have yet to discover?",
+    {
+     "t": "Until undeniable evidence emerges, ancient extraterrestrial visitation remains speculation, not established history.",
+     "pre": 0.5
+    },
+    {
+     "t": "But the question remains…",
+     "pre": 0.5
+    },
+    {
+     "t": "Were our ancestors simply looking toward the stars… or did they believe something was looking back?",
+     "pre": 0.4
+    },
+    {
+     "t": "This is Escape Anomaly Stories.",
+     "pre": 0.9
+    },
+    "Until next time, question the unknown."
+   ]
+  }
+ ]
+}
