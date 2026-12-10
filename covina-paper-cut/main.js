@@ -6,6 +6,7 @@ import { mountainPiece } from './village.js';
 import { beginLight, pool, lightRect, applyLight, glowWindow, bloom, E } from './light.js';
 import { drawSubs, textPiece } from './hud.js';
 import * as X from './pieces.js';
+import { makePuppet, drawPuppet, handOf, poseWalk, poseIdle, poseSlump, poseLook, poseReach, poseKnock, poseCandle, guest, phoneFigure } from './puppet.js';
 import { sawEdge, along } from './motifs.js';
 import { clamp, lerp, seg, ss, eio, eo, ei, track } from '/core/lib.js';
 import { DUR, VO, T, SC } from './story.js';
@@ -54,6 +55,7 @@ function kit() {
     fill(q, qq => trace(qq, Pl([[-3400, 96], [3400, 96], [3400, 150], [-3400, 150]], true, .6, 4)), '#27305f');   // the road
     for (let x = -3400; x < 3400; x += 90) cut(q, qq => qq.rect(x, 118, 46, 6));
   }, { ss: 1, col: '#151c3f', seed: 5 });
+  K.pHat = makePuppet({ col: '#5a0b1c', hat: true, hem: true, seed: 33 }); K.pMan = makePuppet({ seed: 41 }); K.pWom = makePuppet({ skirt: true, seed: 47, col: '#8a1a2c' });
   K.hat = X.hatMan({ s: 1 }); K.foot = X.foot(); K.blossom = X.blossomDisc(64); K.blossomS = X.blossomDisc(30);
   K.flames = [X.flame(90, 240, 1), X.flame(70, 170, 2), X.flame(110, 320, 3), X.flame(80, 200, 4)];
   K.cal = X.calendar(); K.stamp = X.stampRing(); K.env = X.envelope(); K.signL = X.signHalf(-1); K.signR = X.signHalf(1);
@@ -107,7 +109,7 @@ function drawTown(g, C, t, o = {}) {
   put(g, k.far, mul(C, Tm(3200, 690)), { shadow: .9 }); put(g, k.mid, mul(C, Tm(3200, 812)), { shadow: .9 });
   put(g, k.ground, mul(C, Tm(3200, GROUND)), { shadow: .8 });
   const hl = heroLit(t);
-  const draw = (hp, x, s, lit, isHero) => {
+  const draw = (hp, x, s, lit, isHero, idx = 0) => {
     const M = mul(C, mul(Tm(x, GROUND), S(s)));
     const Ls = isHero ? [hl.l, hl.r] : [lit, lit];
     hp.wins.forEach((win, wi) => {
@@ -118,8 +120,11 @@ function drawTown(g, C, t, o = {}) {
         const c = [M[0] * win.x + M[4], M[3] * win.y + M[5]]; pool(c[0], c[1] + 60 * z, 260 * z * s, 'rgba(255,176,100,1)', .5 * Math.min(1.2, I));
         if (isHero && t >= 20 && t < T.dimR + .5) {   // the party: paper silhouettes sway behind the panes
           g.save(); g.setTransform(...M); g.beginPath(); g.rect(win.x - win.w / 2, win.y - win.h / 2, win.w, win.h); g.clip();
-          const tt = st(t); for (let f = 0; f < 3; f++) X.silhouette(g, win.x - 26 + f * 26 + Math.sin(tt * 2.4 + f * 2 + wi) * 3, win.y + 12 + Math.sin(tt * 4 + f) * 2.5, 1.1, 'rgba(100,14,12,.9)');
+          const tt = st(t); for (let f = 0; f < 3; f++) guest(g, win.x - 27 + f * 27, win.y + 26, f === 1 ? 1.3 : 1.15, 'rgba(100,14,12,.92)', tt, f + wi * 3);
           g.restore();
+        }
+        if (!isHero && o.phone && wi === (idx <= 2 ? 1 : 0) && lit > .3 && t >= T.neighbors[idx % 3] + .3) {   // a neighbour at the window, on the phone
+          g.save(); g.setTransform(...M); g.beginPath(); g.rect(win.x - win.w / 2, win.y - win.h / 2, win.w, win.h); g.clip(); phoneFigure(g, win.x, win.y + 28, 1.5, 'rgba(70,40,40,.92)', st(t), idx); g.restore();
         }
       } else { g.save(); g.setTransform(...M); g.fillStyle = '#0c1024'; for (const dx of [-1, 1]) for (const dy of [-1, 1]) g.fillRect(win.x - win.w / 2 + (dx > 0 ? win.w / 2 + 2 : 4), win.y - win.h / 2 + (dy > 0 ? win.h / 2 + 2 : 4), win.w / 2 - 6, win.h / 2 - 6); g.restore(); }
     });
@@ -136,7 +141,7 @@ function drawTown(g, C, t, o = {}) {
     }
     put(g, hp, M, { shadow: .9 });
   };
-  NB.forEach(([x, s], i) => draw(k.nb[i], x, s, o.nb ? o.nb(i, t) : nbLit(i, t), false));
+  NB.forEach(([x, s], i) => draw(k.nb[i], x, s, o.nb ? o.nb(i, t) : nbLit(i, t), false, i));
   PALMS.forEach(([x, s], i) => put(g, k.palm[i], mul(C, mul(Tm(x, GROUND + 30), S(s))), { shadow: .8 }));
   draw(k.hero, HX, 1, 1, true);
   if (o.front) o.front(g, C, hl);
@@ -150,12 +155,13 @@ function laSkyline(g, C) {   // far left: Los Angeles as a small cut skyline
   bx.forEach(([x, h]) => { g.fillRect(x, 690 - h, 48, h + 40); g.fillStyle = 'rgba(255,214,120,.7)'; for (let y = 700 - h; y < 680; y += 18) g.fillRect(x + 8, y, 5, 7), g.fillRect(x + 28, y, 5, 7); g.fillStyle = '#26316a'; }); g.restore();
 }
 const townCam = track([[5.8, [400, 600, .8]], [13, [1050, 600, .8]], [21.5, [1800, 610, .86]], [26, [2480, 560, 1.18]], [32, [2480, 560, 1.22]], [33.4, [1900, 620, .9]], [38, [1850, 630, .9]]]);
+const actor = (g, P, x, y, sc, face, pose, o = {}) => drawPuppet(g, P, mul(Tm(x, y), S(face * sc, sc)), pose, o);
 const hatX = t => lerp(520, 1180, eo(seg(t, 33.0, 37.2)));   // scene D: the deep-red piece enters from outside the frame and stays at the edge, small
 
 function sceneTown(g, t) {
   const C = cam(...townCam(Math.min(t, 38)));
   drawTown(g, C, t, { front: (g, C) => {
-    if (t >= 33.0 && t < 38) { const x = hatX(t), bob = Math.abs(Math.sin(st(t) * 5.5)) * 3, M = mul(C, mul(Tm(x, GROUND + 52 - bob), S(.62))); put(g, K.hat, M, { shadow: .9 }); }
+    if (t >= 33.0 && t < 38) { const x = hatX(t), mv = t < 37.2, ts = st(t); drawPuppet(g, K.pHat, mul(C, mul(Tm(x, GROUND + 48), S(.52))), mv ? poseWalk(ts, { hz: 1.45 }) : poseIdle(ts), { shadow: .9 }); }
     laSkyline(g, C);
   } });
   // the town's fold-crease: a faint "23 miles" cut arrow on the road (a long tapered arrow shape pointing west)
@@ -177,21 +183,26 @@ function sceneObjects(g, t) {
     g.save(); g.setTransform(...mk(x - exit * 1400, 540, 2.4)); g.fillStyle = `rgba(255,205,90,${.85 * wk})`; for (let c = 0; c < 7; c++) g.fillRect(-112 + c * 34 - 11, -90 + 4 * 46 - 14, 22, 28); g.restore();
     const sp = seg(t, 44.0, 44.25), sx = x + 120 - exit * 1400;
     if (t > 44.0) put(g, K.stamp, mk(sx, 560, lerp(3.6, 2.6, eo(sp)), .1), { shadow: lerp(3, .8, eo(sp)), alpha: Math.min(1, sp * 4) * (1 - exit) });
-    // a plain paper figure beside it, head down
-    const fx = lerp(2300, 1500, ent); put(g, K.person, mk(fx + exit * 900, 650, 2.2), { shadow: 1.2, alpha: 1 - exit });
+    // a paper figure walks in, stands by the calendar looking down at it, then walks away
+    const fx = lerp(2300, 1500, ent), ts = st(t), walking = ent < .985 || exit > 0;
+    actor(g, K.pMan, fx + exit * 1000, 930, 1.75, exit > 0 ? 1 : -1, walking ? poseWalk(ts, { hz: 1.25 }) : poseLook(ts), { shadow: 1.2 });
   } else if (t < 54.6) {   // E2 envelope + coins + job sign (L07)
     const u = t - 47.5, ent = eo(seg(u, .2, .9)), ex = ei(seg(t, 53.8, 54.6));
     put(g, K.env, mk(lerp(-300, 640, ent) - ex * 1200, 560, 2.5, -.05), { shadow: 1.5 });
     for (let i = 0; i < 6; i++) { const s = seg(u, 1.4 + i * .35, 3.0 + i * .35); if (s > 0 && s < 1) { const cx = 780 + 700 * eo(s), cy = 520 - Math.sin(s * Math.PI) * 180 + 180 * s * s; g.save(); g.setTransform(...mk(cx, cy, 1, s * 9)); paperShadow(g, 1, 1.4); g.fillStyle = '#d9a93f'; g.beginPath(); g.arc(0, 0, 34, 0, 7); g.fill(); noShadow(g); g.globalCompositeOperation = 'destination-out'; g.fillRect(-9, -9, 18, 18); g.restore(); } }
     const sg = ssd(t, 51.0, 51.7), fall = ei(seg(t, 52.6, 54.2));
     put(g, K.signL, mk(1330 - sg * 40 - ex * 900, 560 + fall * 700, 2.0, -sg * .08 - fall * .5), { shadow: 1.3 }); put(g, K.signR, mk(1510 + sg * 40 - ex * 900, 560 + fall * 760, 2.0, sg * .08 + fall * .6), { shadow: 1.3 });
+    { const px = lerp(2500, 1850, ent), ts = st(t), walk = ent < .985 || ex > 0, hand = ssd(t, 51.2, 52.4);
+      actor(g, K.pMan, px + ex * 1000, 930, 1.6, ex > 0 ? 1 : -1, walk ? poseWalk(ts, { hz: 1.25 }) : poseSlump(ts, { hand, tremble: hand > .5 }), { shadow: 1.2 }); }
   } else if (t < 64.2) {   // E3 the lone figure and the storm (L08)
     const u = t - 54.8, ent = eo(seg(u, .2, 1.2)), ex = ei(seg(t, 63.4, 64.2));
-    put(g, K.person, mk(lerp(2300, 960, ent) + ex * 1400, 640, 2.5), { shadow: 1.5 });
-    const gr = ssd(t, 56.5, 62.5);
+    const gr = ssd(t, 56.5, 62.5), ts = st(t), walk = ent < .985 || ex > 0;
+    actor(g, K.pMan, lerp(2300, 960, ent) + ex * 1400, 930, 1.85, ex > 0 ? 1 : -1, walk ? poseWalk(ts, { hz: 1.2, amp: .85 }) : poseSlump(ts, { hand: gr, tremble: gr > .4 }), { shadow: 1.5 });
     for (let i = 0; i < 3; i++) { const a = st(t) * .8 + i * 2.1, rx = 360 + 80 * i, ry = 130 + 30 * i, cx = 960 + Math.cos(a) * rx * .5 + ex * 1400, cy = 330 + Math.sin(a) * ry * .35 - 20 * i; put(g, K.storm, mk(cx, cy, (.8 + .5 * gr) * (1 + i * .12), Math.sin(a) * .25), { shadow: 1.2, alpha: .9 * ssd(t, 55.4 + i * .5, 56.6 + i * .5) }); }
   } else {   // E4 the parcel (L09)
     const u = t - 64.7, ent = eo(seg(u, .2, 1.1)), ex = ei(seg(t, 75.2, 76.0)), open = ssd(t, 69.5, 70.5);
+    const ts = st(t), px = lerp(-250, 400, eo(seg(u, 0, 1.6))), arrived = u > 1.6, hat = t >= 73.2;
+    { const P = hat ? K.pHat : K.pMan, pose = !arrived ? poseWalk(ts, { hz: 1.25 }) : (t < 72.8 ? poseReach(ts, seg(t, 69.0, 71.6)) : poseLook(ts)); actor(g, P, px, 930 + ex * 900, 1.7, 1, pose, { shadow: 1.3 }); }
     put(g, K.parcel, mk(960 - ex * 0, lerp(1500, 520, ent) + ex * 900, 2.3), { shadow: 1.5 });
     const rise = eo(seg(t, 70.2, 72.4)); if (rise > 0) put(g, K.suit, mk(960, 520 - 220 * rise + ex * 900, 1.8 + .25 * rise, -.04 * rise), { shadow: 1.6 });
     if (t > 70.0) put(g, K.parcel, mk(960, 520 + ex * 900, 2.3), { shadow: 1.5, alpha: 0 });
@@ -202,9 +213,15 @@ function sceneObjects(g, t) {
 const streetCam = track([[76, [1500, 650, .95]], [82.0, [2150, 660, 1.0]], [82.7, [2250, 700, 1.45]], [83.7, [2500, 790, 3.0]], [90.4, [2500, 790, 3.0]], [93.0, [2500, 640, 1.35]], [99.5, [2500, 640, 1.35]]]);
 function sceneStreet(g, t) {
   const C = cam(...streetCam(t));
-  drawTown(g, C, t, { front: (g, C) => {
-    if (t < 83.4) { const x = lerp(1250, 2250, eio(seg(t, 76.6, 82.6))) + (t < 82.6 ? Math.sin(st(t) * 6) * 2 : 0), bob = (t < 82.6 ? Math.abs(Math.sin(st(t) * 5.2)) * 4 : 0);
-      const M = mul(C, mul(Tm(x, GROUND + 54 - bob), S(.8))); put(g, K.hat, M, { shadow: .9 }); }
+  drawTown(g, C, t, { phone: true, front: (g, C) => {
+    if (t < 88) {   // the faceless red piece walks up the path, knocks (the forearm taps on each knock), waits, then steps away to the left
+      const ts = st(t), kn = T.knock;
+      let x, face = 1, pose;
+      if (t < 82.6) { x = lerp(1250, 2430, eio(seg(t, 76.6, 82.6))); pose = poseWalk(ts, { hz: 1.5 }); }
+      else if (t < 84.9) { x = 2430; pose = poseKnock(ts, kn); }
+      else { const q = eio(seg(t, 84.9, 87.6)); x = lerp(2430, 2010, q); face = -1; pose = q > 0 && q < 1 ? poseWalk(ts, { hz: 1.3, amp: .8 }) : poseIdle(ts); }
+      drawPuppet(g, K.pHat, mul(C, mul(Tm(x, GROUND + 45), S(face * .55, .55))), pose, { shadow: .9 });
+    }
   } });
 }
 // ---------------- nine blossoms on a black sheet ----------------
@@ -225,7 +242,7 @@ const fireCam = track([[113, [2500, 640, 1.3]], [122.4, [2500, 650, 1.18]]]);
 function sceneFire(g, t) {
   const C = cam(...fireCam(t));
   const grow = ssd(t, T.fire, T.fire + 3.5) * (1 - ssd(t, 120.6, 122.4)), tt = st(t);
-  drawTown(g, C, t, { amb: 'rgb(122,106,150)', front: (g, C) => {
+  drawTown(g, C, t, { phone: true, amb: 'rgb(122,106,150)', front: (g, C) => {
     // flames at the windows and along the roof
     if (grow < .02) return; const H0 = K.hero;
     const spots = [[-156, -118, 0], [156, -118, 1], [-60, -300, 2], [30, -330, 3], [140, -280, 0], [-170, -250, 1], [90, -230, 2]];
@@ -279,6 +296,14 @@ function sceneDawn(g, t) {
   const C = cam(...dawnCam(Math.min(t, 186)));
   const dawn = ssd(t, 156, 166);
   drawTown(g, C, t, { dawn, nb: (i) => (i === 0 || i === 4) ? .85 : 0, front: (g, C) => {
+    // dawn: three neighbours walk up with candles, stand with their heads bowed, and fade out as the camera goes to the door
+    { const out = 1 - ssd(t, 176.0, 177.4), ts = st(t), z = C[0];
+      [[K.pWom, 1960, 167.6, 1], [K.pMan, 2040, 168.6, 2], [K.pMan, 2110, 169.4, 3]].forEach(([P, tx, t0, k]) => {
+        if (t < t0 || out <= 0) return; const q = eio(seg(t, t0, t0 + 3.6)), x = lerp(1380, tx, q), moving = q < 1;
+        const Ms = drawPuppet(g, P, mul(C, mul(Tm(x, GROUND + 56 + k * 4), S(.55 - k * .01, .55 - k * .01))), moving ? poseWalk(ts, { hz: 1.3, amp: .8 }) : poseCandle(ts, { k }), { shadow: .8, alpha: out });
+        if (!moving) { const h = handOf(Ms), fl = 1 + .18 * Math.sin(ts * 21 + k * 3); g.save(); g.globalAlpha = out; g.fillStyle = '#f2e8d0'; g.fillRect(h[0] - 1.6 * z, h[1] - 8 * z, 3.2 * z, 8 * z);
+          g.fillStyle = '#ffd36a'; g.beginPath(); g.ellipse(h[0], h[1] - 12 * z * fl, 2.8 * z, 5.6 * z * fl, 0, 0, 7); g.fill(); g.restore(); pool(h[0], h[1] - 10 * z, 90 * z, 'rgba(255,200,110,1)', .5 * out); }
+      }); }
     // scraps of the very first cut come down like snow after the bell
     for (let i = 0; i < 26; i++) { const s0 = T.bell + .6 + rnd(i, 3) * 2.6, s = (t - s0); if (s < 0) continue; const x = 1900 + (rnd(i, 4) - .5) * 1700, y = GROUND - 700 + s * 130 + rnd(i, 5) * 30, M = mul(C, mul(Tm(x + Math.sin(s * 2 + i) * 30, Math.min(y, GROUND + 160)), mul(R(s * 2 + i), S(1.6)))); put(g, K.scrap, M, { shadow: .6, alpha: 1 - ssd(t, 185, 185.8) }); }
   } });
@@ -379,13 +404,13 @@ ev(21.2, 'chime'); ev(20.0, 'party', { dur: 17 });
 ev(33.0, 'thud', { v: .35 }); ev(33.0, 'hum', { dur: 5 });
 [38.2, 47.7, 54.9, 64.9].forEach(x => ev(x, 'swish')); ev(44.0, 'stamp'); ev(51.4, 'tear'); ev(52.8, 'thud', { v: .3 }); ev(70.0, 'pat'); ev(71.6, 'swish');
 for (let i = 0; i < 6; i++) ev(48.9 + i * .38, 'coin');
-ev(76.0, 'slide'); for (let i = 0; i < 8; i++) ev(76.8 + i * .75, 'step', { v: .5 });
+ev(73.2, 'swish', { v: .7 }); ev(76.0, 'slide'); for (let i = 0; i < 8; i++) ev(76.8 + i * .75, 'step', { v: .5 });
 T.knock.forEach(x => ev(x, 'knock')); ev(T.dimL, 'lightout'); ev(T.dimR, 'lightout'); T.neighbors.forEach(x => ev(x, 'lighton'));
 for (let i = 0; i < 9; i++) ev(T.nine + i * .22, 'blossom', { k: i }); ev(T.peel, 'peel');
 ev(T.fire, 'flame', { dur: 8.5 }); ev(T.sirens[0], 'siren', { dur: 8.5 });
 ev(122.4, 'slide'); ev(130, 'lightout'); ev(133, 'slide'); ev(134.2, 'whoosh'); ev(138.8, 'slide');
 for (let i = 0; i < 3; i++) ev(140 + i * .5, 'swish', { v: .5 }); [145.5, 146.4, 147.3, 148.2].forEach(x => ev(x, 'pat'));
-ev(156, 'slide'); ev(157, 'birds', { dur: 25 }); ev(157, 'wind', { dur: 28 });
+for (let i = 0; i < 12; i++) ev(167.8 + i * .75, 'step', { v: .22 }); ev(156, 'slide'); ev(157, 'birds', { dur: 25 }); ev(157, 'wind', { dur: 28 });
 T.knock2.forEach(x => ev(x, 'knock', { v: .9 })); ev(T.bell, 'bell');
 ev(T.refold[0], 'fold'); ev(T.refold[1], 'fold'); ev(T.lamp, 'lamp');
 VO.forEach(v => ev(v.t, 'vo', { id: v.id }));
