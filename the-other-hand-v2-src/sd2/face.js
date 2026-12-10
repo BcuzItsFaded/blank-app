@@ -38,8 +38,8 @@
     c.x = { brL: q('.brL'), brR: q('.brR'), esL: q('.esL'), esR: q('.esR'), puL: q('.puL'), puR: q('.puR'), lidL: q('.lidL'), lidR: q('.lidR'), mo: q('.mo'), bl: q('.bl'), tr: q('.tr'), head: h, cur: 'flat' };
     c.x.m = {}; MOS.forEach(k => c.x.m[k] = q('.m_' + k)); c.sh = sh; return c;
   };
-  const P = (k, p, x, y, o = {}) => rig(mk(k, p, x, y, { scale: o.scale || 1.55, dir: o.dir || 1, hold: o.hold || '', shadow: o.shadow }), k, false);
-  const SH = (name, p, x, y, o = {}) => { const w = html(p, `<g transform="translate(${x},${y})" opacity="${o.op || .78}"><g transform="${o.flat ? `translate(${(o.dir || 1) * -210},16) skewX(${(o.dir || 1) * -52}) scale(1,.5)` : ''}"></g></g>`).firstChild; const c = rig(mk(name, w.firstChild, 0, 0, { scale: o.scale || 1.55, dir: o.dir || 1, shadow: false, hold: o.hold || '' }), name, true); c.wrap = w; return c; };
+  const P = (k, p, x, y, o = {}) => { const c = rig(mk(k, p, x, y, { scale: o.scale || 1.55, dir: o.dir || 1, hold: o.hold || '', shadow: o.shadow }), k, false); if (!p.__fc) { let n = c.pos; while (n && n.parentNode !== p) n = n.parentNode; if (n) p.__fc = n; } return c; };
+  const SH = (name, p, x, y, o = {}) => { const w = html(p, `<g transform="translate(${x},${y})" opacity="${o.op || .78}"><g transform="${o.flat ? `translate(${(o.dir || 1) * -210},16) skewX(${(o.dir || 1) * -52}) scale(1,.5)` : ''}"></g></g>`).firstChild; const c = rig(mk(name, w.firstChild, 0, 0, { scale: o.scale || 1.55, dir: o.dir || 1, shadow: false, hold: o.hold || '' }), name, true); c.wrap = w; if (o.flat && p.__fc) p.insertBefore(w.parentNode, p.__fc); return c; };
   const ex = (c, n, t, d = .3) => { const e = EX[n], x = c.x; if (!e) throw new Error('ex ' + n); const dir = 1;
     tl.to(x.brL, { rotation: -e.bl * dir - (e.asym ? 8 : 0), y: e.by - (e.asym ? 4 : 0), duration: d }, t).to(x.brR, { rotation: e.bl * dir, y: e.by, duration: d }, t);
     [x.esL, x.esR].forEach(g => tl.to(g, { scale: e.es, duration: d }, t));

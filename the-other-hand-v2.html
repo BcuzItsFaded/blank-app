@@ -873,8 +873,8 @@
     c.x = { brL: q('.brL'), brR: q('.brR'), esL: q('.esL'), esR: q('.esR'), puL: q('.puL'), puR: q('.puR'), lidL: q('.lidL'), lidR: q('.lidR'), mo: q('.mo'), bl: q('.bl'), tr: q('.tr'), head: h, cur: 'flat' };
     c.x.m = {}; MOS.forEach(k => c.x.m[k] = q('.m_' + k)); c.sh = sh; return c;
   };
-  const P = (k, p, x, y, o = {}) => rig(mk(k, p, x, y, { scale: o.scale || 1.55, dir: o.dir || 1, hold: o.hold || '', shadow: o.shadow }), k, false);
-  const SH = (name, p, x, y, o = {}) => { const w = html(p, `<g transform="translate(${x},${y})" opacity="${o.op || .78}"><g transform="${o.flat ? `translate(${(o.dir || 1) * -210},16) skewX(${(o.dir || 1) * -52}) scale(1,.5)` : ''}"></g></g>`).firstChild; const c = rig(mk(name, w.firstChild, 0, 0, { scale: o.scale || 1.55, dir: o.dir || 1, shadow: false, hold: o.hold || '' }), name, true); c.wrap = w; return c; };
+  const P = (k, p, x, y, o = {}) => { const c = rig(mk(k, p, x, y, { scale: o.scale || 1.55, dir: o.dir || 1, hold: o.hold || '', shadow: o.shadow }), k, false); if (!p.__fc) { let n = c.pos; while (n && n.parentNode !== p) n = n.parentNode; if (n) p.__fc = n; } return c; };
+  const SH = (name, p, x, y, o = {}) => { const w = html(p, `<g transform="translate(${x},${y})" opacity="${o.op || .78}"><g transform="${o.flat ? `translate(${(o.dir || 1) * -210},16) skewX(${(o.dir || 1) * -52}) scale(1,.5)` : ''}"></g></g>`).firstChild; const c = rig(mk(name, w.firstChild, 0, 0, { scale: o.scale || 1.55, dir: o.dir || 1, shadow: false, hold: o.hold || '' }), name, true); c.wrap = w; if (o.flat && p.__fc) p.insertBefore(w.parentNode, p.__fc); return c; };
   const ex = (c, n, t, d = .3) => { const e = EX[n], x = c.x; if (!e) throw new Error('ex ' + n); const dir = 1;
     tl.to(x.brL, { rotation: -e.bl * dir - (e.asym ? 8 : 0), y: e.by - (e.asym ? 4 : 0), duration: d }, t).to(x.brR, { rotation: e.bl * dir, y: e.by, duration: d }, t);
     [x.esL, x.esR].forEach(g => tl.to(g, { scale: e.es, duration: d }, t));
@@ -1025,7 +1025,7 @@
     front(C); const dl = P('dalia', C, 760, 1330, { scale: 1.9, dir: -1 }); ex(dl, 'shock', 0); const dd = P('dad', C, 170, 1400, { scale: 2, hold: BOOK }); tl.set(dd.armR, { rotation: -70, transformOrigin: TOP }, 0); ex(dd, 'hope', 0);
     const sds = SH('sd', C, 880, 1335, { flat: true, scale: 1.9, dir: -1, op: .8 }); ex(sds, 'hope', 0); tl.to(sds.wrap, { x: 560, duration: 1.6, ease: 'power1.inOut' }, L('4c')); walk(sds, L('4c'), 1.6, .45, 14); rest(sds, L('4c') + 1.7); arm(sds, L('4c') + 1.8, -75); ex(sds, 'warm', L('4c') + 2.2); look(dl, -4, 0, L('4c') + 1); look(dd, 4, 1, L('4c') + 1.8); push(C, L('4c'), L('4d'), 1, 1.12, 600, 1200);
     // D1: dad sees his shadow reach back
-    const cb2 = blurBG(D1); front(cb2); html(D1, `<rect width="900" height="1600" fill="#000" opacity=".15"/>`); const cd2 = CU(D1, 'dad'); ex(cd2, 'neutral', 0); look(cd2, 0, 5, L('4d') + .1, .6); tilt(cd2, L('4d') + .1, 5, .8); ex(cd2, 'shock', L('4d') + 1.3, .15); ex(cd2, 'joy', L('4d') + 2.0, .5); tears(cd2, L('4d') + 2.1, 3); push(D1, L('4d') - .1, L('4d') + 2.7, 1, 1.12, 450, 650);
+    const cb2 = blurBG(D1); front(cb2); html(D1, `<rect width="900" height="1600" fill="#000" opacity=".15"/>`); const cd2 = CU(D1, 'dad'); ex(cd2, 'neutral', 0); look(cd2, 0, 5, L('4d') + .1, .6); tilt(cd2, L('4d') + .1, 5, .8); ex(cd2, 'shock', L('4d') + 1.3, .15); ex(cd2, 'warm', L('4d') + 2.0, .5); tears(cd2, L('4d') + 2.1, 3); push(D1, L('4d') - .1, L('4d') + 2.7, 1, 1.12, 450, 650);
     // E: the shadows' hands
     bgc(E, '#e8d0a0', '#c8a070'); html(E, `<rect y="900" width="900" height="700" fill="#b08858"/>`);
     const s1 = SH('sd', E, 150, 1260, { flat: true, scale: 3.1, op: .85 }), s2 = SH('sdad', E, 750, 1260, { flat: true, scale: 3.1, dir: -1, op: .85 }); ex(s1, 'hope', 0); ex(s2, 'shock', 0); ex(s2, 'warm', L('4d') + 3.6, .5);
