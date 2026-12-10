@@ -83,15 +83,30 @@ const Hud: React.FC<{ t: number; f: number; shot: Shot; shotT0: number }> = ({ t
 /* ------------------------------------------------------------------ scene stack */
 const SceneView: React.FC<{ shot: Shot; t0: number; t1: number; t: number; f: number }> = ({ shot, t0, t1, t, f }) => {
   const Sc = SCENES[shot.id], local = Math.max(0, t - t0), d = Math.max(0.5, t1 - t0);
-  const z = 1 + 0.05 * clamp(local / d), dx = Math.sin(f / 70) * 6;
+  // cinematic camera: each shot gets one of five moves (push, pull, pan left/right, crane up), eased, plus handheld drift
+  const idx = SHOTS.indexOf(shot), mv = shot.host === "center" ? 0 : (idx * 7 + 3) % 5, k = ease(clamp(local / d));
+  const [z0, z1, x0, x1, y0, y1] = ([[1.0, 1.1, 0, -30, 0, 0], [1.12, 1.0, -20, 0, 0, 0], [1.08, 1.08, 50, -50, 0, 0], [1.08, 1.08, -50, 50, 0, 0], [1.1, 1.06, 0, 0, 40, -30]] as const)[mv];
+  const z = z0 + (z1 - z0) * k, cx = x0 + (x1 - x0) * k + Math.sin(f / 47) * 4 + Math.sin(f / 13) * 1.2, cy = y0 + (y1 - y0) * k + Math.cos(f / 53) * 3 + Math.sin(f / 11) * 1;
+  const inK = clamp(local / 0.5), zin = 1 + 0.04 * (1 - ease(inK));
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
       <Defs />
-      <g transform={`translate(960 540) scale(${z}) translate(${-960 + dx} -540)`}><Sc t={local} d={d} f={f} /></g>
+      <g transform={`translate(960 540) scale(${z * zin}) translate(${-960 + cx} ${-540 + cy})`}><Sc t={local} d={d} f={f} /></g>
       <rect width={W} height={H} fill="url(#vig)" />
       <Grain f={f} />
     </svg>
   );
+};
+/** light-leak sweep at every chapter change */
+const Flare: React.FC<{ t: number }> = ({ t }) => {
+  let k = -1; timing.sections.forEach((s, i) => { if (i > 0) { const q = (t - (s.start - 0.9)) / 1.3; if (q > 0 && q < 1) k = q; } });
+  if (k < 0) return null;
+  const x = -400 + 2800 * ease(k), o = Math.sin(k * Math.PI);
+  return <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, mixBlendMode: "screen", pointerEvents: "none" }}>
+    <defs><radialGradient id="leak"><stop offset="0" stopColor="#ffd8a0" stopOpacity={0.9} /><stop offset="0.4" stopColor="#ff7a4a" stopOpacity={0.45} /><stop offset="1" stopColor="#ff3b3b" stopOpacity={0} /></radialGradient></defs>
+    <ellipse cx={x} cy={540} rx={700} ry={900} fill="url(#leak)" opacity={o * 0.85} transform={`rotate(-20 ${x} 540)`} />
+    <rect width={W} height={H} fill="#fff4e0" opacity={Math.max(0, Math.sin(k * Math.PI) - 0.6) * 0.5} />
+  </svg>;
 };
 /** film grain + dust specks, re-seeded every other frame */
 const Grain: React.FC<{ f: number }> = ({ f }) => {
@@ -125,6 +140,7 @@ export const Podcast: React.FC = () => {
       <div style={{ position: "absolute", left, top, width: size, height: size }}>
         <Host f={f} size={size} ring />
       </div>
+      <Flare t={t} />
       <Hud t={t} f={f} shot={shot} shotT0={t0} />
       <Caption t={t} cx={capCx} width={capW} />
     </AbsoluteFill>
