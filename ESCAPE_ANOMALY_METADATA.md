@@ -187,3 +187,46 @@ Illustrations, voice and music are original and AI-assisted. Scenes are dramatiz
 ```
 Utsuro-bune, utsuro bune, hollow ship, Japan 1803, Hitachi Province, Edo period mystery, Japanese UFO legend, 1803 UFO, woman in the box, Japanese folklore, Kazuo Tanaka, historical mysteries, unsolved mysteries, unexplained mysteries, ancient UFO, mystery podcast, Escape Anomaly, Escape Anomaly Stories
 ```
+
+---
+
+## 5. Ancient Aliens: Did Extraterrestrials Visit Our Ancestors? (5:25, 16:9)
+`escape-anomaly-ancient-aliens/out/escape-anomaly-ancient-aliens.mp4` · thumbnail text: "WERE THEY HERE?"
+
+**Title:**
+```
+Ancient Aliens: Did Extraterrestrials Visit Our Ancestors? (The Evidence, Explained)
+```
+**Description:**
+```
+What if humanity's first encounter with extraterrestrial life happened thousands of years before electricity?
+
+From the Anunnaki of ancient Mesopotamia to the Great Pyramid of Giza, the Nazca Lines of Peru and the "wheels within wheels" of the Book of Ezekiel, ancient astronaut theorists claim our ancestors met visitors from the stars. In this episode we look at each claim, and at what archaeologists and historians actually found.
+
+⏱ CHAPTERS
+0:00 The Hook
+0:40 Mesopotamia
+1:27 Egypt
+2:11 The Nazca Lines
+2:43 Ezekiel's Vision
+3:26 The Evidence
+4:19 The Ending
+
+What we can say: the Sumerian texts, the pyramids, the Nazca geoglyphs and the Book of Ezekiel are real. The idea that extraterrestrials were involved is not. Scholars reject Zecharia Sitchin's translations, workers' settlements and papyrus records show that people built the pyramids, and no ancient spacecraft, alien remains or alien technology has ever been verified. Ancient alien visitation remains speculation, not established history. Each claim is labeled on screen as DOCUMENTED, REPORTED, CLAIM or DISPUTED.
+
+Were our ancestors simply looking toward the stars, or did they believe something was looking back? Tell us in the comments. 👇
+
+🎬 New to the channel? Escape Anomaly is a podcast about real, unsolved cases.
+
+👍 Like and subscribe so you don't miss the next case.
+
+Illustrations, voice and music are original and AI-assisted. Scenes are dramatizations, not historical images.
+```
+**Hashtags:**
+```
+#AncientAliens #UFO #Pyramids #EscapeAnomaly #NazcaLines #Anunnaki #AncientHistory #MysteryPodcast #Unexplained
+```
+**Tags:**
+```
+ancient aliens, ancient astronauts, ancient astronaut theory, Anunnaki, Zecharia Sitchin, Nibiru, Sumerians, Mesopotamia, Great Pyramid of Giza, who built the pyramids, Nazca Lines, Peru, Book of Ezekiel, Ezekiel's wheel, aliens in history, UFO history, ancient mysteries, unexplained mysteries, mystery podcast, Escape Anomaly, Escape Anomaly Stories
+```
