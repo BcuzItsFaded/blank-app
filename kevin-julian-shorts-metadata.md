@@ -195,3 +195,10 @@ Dalia's shadow waved at her father before she did. After two years of silence, h
 **Tags:** the other hand, episode 4, shadow story, animated short story, emotional short, family reconciliation, shadow comes alive, short fantasy, storytime animation, quiet horror, heartwarming short
 
 **TikTok caption:** Her shadow waved before she did 🖐️🖤 #shadow #shortstory #storytime #emotional #fyp
+
+## The Other Hand (v2: advanced animation, expressive faces, new hair)
+**Title:** Her Shadow Moves First… (The Other Hand, Ep. 4) #shorts
+**Description:** Dalia's shadow started moving on its own. Day by day it knew things before she did. Episode 4 of the series, now with richer animation and facial expressions.
+**Hashtags:** #shorts #animation #creepystory #horrorshorts #shadow #storytime
+**Tags:** the other hand, shadow story, animated horror, creepy shorts, dalia, animated short, storytime
+**TikTok:** Her shadow moves first. 👀 #creepy #animation #shadow #storytime
