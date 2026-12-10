@@ -180,3 +180,18 @@ Fan-made animated recap. Not affiliated with Lionsgate or the filmmakers.
 **Tags:** hunger games, sunrise on the reaping, sunrise on the reaping explained, haymitch abernathy, ending explained, hunger games epilogue, second quarter quell, 50th hunger games, katniss, peeta, president snow, movie recap
 
 **TikTok caption:** Haymitch's story finally explained 😭🔥 (spoilers!) #sunriseonthereaping #hungergames #haymitch #movietok #fyp
+
+---
+
+## Episode 4: The Other Hand (2:12)
+
+**Title:** The Other Hand 🖐️ | Her Shadow Moves First (Episode 4) #Shorts
+
+**Description:**
+Dalia's shadow waved at her father before she did. After two years of silence, her shadow keeps reaching out when she won't: a phone, a curtain, a door. A short, quiet story about the last thing a mother asked. Episode 4. 🕯️
+
+**Hashtags:** #Shorts #ShortStory #AnimatedStory #Shadow #Family #Emotional #Fantasy #Storytime #ShortFilm #Episode4
+
+**Tags:** the other hand, episode 4, shadow story, animated short story, emotional short, family reconciliation, shadow comes alive, short fantasy, storytime animation, quiet horror, heartwarming short
+
+**TikTok caption:** Her shadow waved before she did 🖐️🖤 #shadow #shortstory #storytime #emotional #fyp
