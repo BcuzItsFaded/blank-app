@@ -165,4 +165,4 @@ cython_debug/
 
 # Kokoro TTS voice models (~350 MB, downloaded locally)
 .kokoro/
-out/frames/
+**/out/frames/
