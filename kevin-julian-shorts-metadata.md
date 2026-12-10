@@ -164,3 +164,19 @@ Fictional alternate history: Stonehenge's original construction predates the ear
 **Tags:** stonehenge, stonehenge apocalypse, zombie apocalypse, ancient horror, druids, animated horror story, horror shorts, zombie survival, alternate history, supernatural, eogan the druid, the dead shall rise
 
 **TikTok caption:** The dead rose at Stonehenge… and one druid paid the ultimate price 🗿🧟 #stonehenge #zombies #horrorstory #fyp
+
+---
+
+## The Hunger Games: Sunrise on the Reaping Explained (2:10)
+
+**Title:** Sunrise on the Reaping Explained in Under 3 Minutes 🔥 (Ending + Epilogue) #Shorts
+
+**Description:**
+SPOILER WARNING ⚠️ The new Hunger Games movie completely reframes Haymitch. The 50th Games, the Second Quarter Quell with 48 tributes, Haymitch's rebellion inside the arena, how the Capitol twisted the footage, and that surprise epilogue with Katniss and Peeta, all explained in under 3 minutes. Save this for your series rewatch and tell me what you thought of the ending! 👇
+Fan-made animated recap. Not affiliated with Lionsgate or the filmmakers.
+
+**Hashtags:** #HungerGames #SunriseOnTheReaping #Haymitch #MovieExplained #EndingExplained #HungerGamesTheory #Katniss #Shorts #BookTok #MovieTok
+
+**Tags:** hunger games, sunrise on the reaping, sunrise on the reaping explained, haymitch abernathy, ending explained, hunger games epilogue, second quarter quell, 50th hunger games, katniss, peeta, president snow, movie recap
+
+**TikTok caption:** Haymitch's story finally explained 😭🔥 (spoilers!) #sunriseonthereaping #hungergames #haymitch #movietok #fyp
