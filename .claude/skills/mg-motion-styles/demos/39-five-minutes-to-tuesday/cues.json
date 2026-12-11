@@ -1,0 +1,324 @@
+{
+ "duration": 92,
+ "bpm": 104,
+ "hold": 90.5,
+ "wipe": [
+  3.6,
+  13.66,
+  32.03,
+  53.02,
+  72.27
+ ],
+ "pages": [
+  {
+   "t": 0.4,
+   "lines": [
+    [
+     0.4,
+     "Sam butters toast. CRACK!"
+    ],
+    [
+     2.15,
+     "The kitchen lights flicker."
+    ]
+   ]
+  },
+  {
+   "t": 3.9,
+   "lines": [
+    [
+     3.9,
+     "Maya stumbles out of the"
+    ],
+    [
+     6.09,
+     "pantry, singed hoodie, smoking watch."
+    ]
+   ]
+  },
+  {
+   "t": 8.27,
+   "lines": [
+    [
+     8.27,
+     "Don't move. Don't say anything."
+    ],
+    [
+     10.46,
+     "Just look at me."
+    ]
+   ]
+  },
+  {
+   "t": 12.21,
+   "lines": [
+    [
+     12.21,
+     "You're in the pantry."
+    ],
+    [
+     13.96,
+     "I wasn't in the pantry."
+    ]
+   ]
+  },
+  {
+   "t": 16.15,
+   "lines": [
+    [
+     16.15,
+     "Five seconds ago, it was"
+    ],
+    [
+     18.33,
+     "tomorrow. I cracked the temporal"
+    ]
+   ]
+  },
+  {
+   "t": 20.52,
+   "lines": [
+    [
+     20.52,
+     "loop! And you came back"
+    ],
+    [
+     22.71,
+     "to Tuesday morning. I only"
+    ]
+   ]
+  },
+  {
+   "t": 24.89,
+   "lines": [
+    [
+     24.89,
+     "had charge for twenty-four hours!"
+    ],
+    [
+     27.08,
+     "Causality is optional. Free will"
+    ]
+   ]
+  },
+  {
+   "t": 29.27,
+   "lines": [
+    [
+     29.27,
+     "is... wait. Why aren't you"
+    ],
+    [
+     31.45,
+     "freaking out? Because you told"
+    ]
+   ]
+  },
+  {
+   "t": 33.64,
+   "lines": [
+    [
+     33.64,
+     "me about this yesterday. What?"
+    ],
+    [
+     35.83,
+     "Well, technically, ten minutes ago."
+    ]
+   ]
+  },
+  {
+   "t": 38.01,
+   "lines": [
+    [
+     38.01,
+     "Same speech about causality,"
+    ],
+    [
+     39.76,
+     "then you realized you forgot"
+    ]
+   ]
+  },
+  {
+   "t": 41.95,
+   "lines": [
+    [
+     41.95,
+     "the lottery numbers. I didn't"
+    ],
+    [
+     44.14,
+     "forget! She pats her pockets."
+    ]
+   ]
+  },
+  {
+   "t": 46.32,
+   "lines": [
+    [
+     46.32,
+     "Did I really not bring"
+    ],
+    [
+     48.51,
+     "the numbers? You were very"
+    ]
+   ]
+  },
+  {
+   "t": 50.7,
+   "lines": [
+    [
+     50.7,
+     "excited about the free will"
+    ],
+    [
+     52.88,
+     "part. Okay, a slight overlap."
+    ]
+   ]
+  },
+  {
+   "t": 55.07,
+   "lines": [
+    [
+     55.07,
+     "That's normal! But if I'm"
+    ],
+    [
+     57.26,
+     "here, where is the other"
+    ]
+   ]
+  },
+  {
+   "t": 59.45,
+   "lines": [
+    [
+     59.45,
+     "me? Garage. Recharging the coil,"
+    ],
+    [
+     61.63,
+     "so she can go back"
+    ]
+   ]
+  },
+  {
+   "t": 63.82,
+   "lines": [
+    [
+     63.82,
+     "and check the winning numbers."
+    ],
+    [
+     66.01,
+     "Classic me. Smart. Wait,"
+    ]
+   ]
+  },
+  {
+   "t": 67.76,
+   "lines": [
+    [
+     67.76,
+     "if she went back to"
+    ],
+    [
+     69.94,
+     "Monday, and I came from"
+    ]
+   ]
+  },
+  {
+   "t": 72.13,
+   "lines": [
+    [
+     72.13,
+     "Wednesday... CRACK! And there's Monday's"
+    ],
+    [
+     74.32,
+     "Maya. Tell her I'm in"
+    ]
+   ]
+  },
+  {
+   "t": 76.5,
+   "lines": [
+    [
+     76.5,
+     "the bathroom. I don't think"
+    ],
+    [
+     78.69,
+     "we're supposed to make eye"
+    ]
+   ]
+  },
+  {
+   "t": 80.88,
+   "lines": [
+    [
+     80.88,
+     "contact. Maya ducks into the"
+    ],
+    [
+     83.06,
+     "pantry. Sam slides over a"
+    ]
+   ]
+  },
+  {
+   "t": 85.25,
+   "lines": [
+    [
+     85.25,
+     "fresh mug, and waits."
+    ]
+   ]
+  }
+ ],
+ "hot": [
+  "CRACK!",
+  "Free",
+  "Garage.",
+  "Monday's",
+  "Monday,",
+  "Tuesday",
+  "Wait,",
+  "bathroom.",
+  "cracked",
+  "free",
+  "lottery",
+  "numbers.",
+  "numbers?",
+  "overlap.",
+  "tomorrow.",
+  "yesterday."
+ ],
+ "crack1": 1.71,
+ "crack2": 72.57,
+ "pantry": 6.09,
+ "tomorrow": 18.33,
+ "loop": 20.52,
+ "tuesday": 23.14,
+ "causal": 27.08,
+ "free": 28.39,
+ "yesterday": 34.95,
+ "ten": 36.7,
+ "lottery": 42.39,
+ "pats": 45.01,
+ "numbers": 48.95,
+ "overlap": 54.63,
+ "other": 59.01,
+ "garage": 59.88,
+ "classic": 66.01,
+ "monday": 69.94,
+ "bath": 76.94,
+ "eye": 80.44,
+ "ducks": 81.75,
+ "mug": 85.69,
+ "wait": 86.56
+}
