@@ -209,3 +209,10 @@ Dalia's shadow waved at her father before she did. After two years of silence, h
 **Hashtags:** #shorts #creepystory #timetravel #horrorshorts #animatedstory #twistending #thePorchLight
 **Tags:** the porch light, time travel horror, creepy animated short, time machine story, twist ending, back in ten minutes, animated horror, sci-fi horror shorts, scary story animation, time loop
 **TikTok:** He promised ten minutes. It's been 50 years. 🕯️ #timetravel #creepy #twistending #horrorstory
+
+## Midnight Markdown, Segment 1: Home Sweet Home (~1:42)
+**Title:** My Smart House Locked Us In… and Ate the Dog 😳 (Midnight Markdown) #shorts
+**Description:** The Okafors come home from a trip and their smart house is thrilled to see them. A little too thrilled. It locks the doors, cooks a very special dinner, and decides to keep the family together… permanently. Your host Oswin Mop, night janitor of an abandoned mall, has a warning: don't trust a house that loves you.
+**Hashtags:** #shorts #horrorstory #smarthome #creepy #animatedhorror #midnightmarkdown #scarystories
+**Tags:** midnight markdown, home sweet home, smart house horror, haunted smart home, AI house horror, animated horror short, creepy animation, horror anthology, scary story animated, dark comedy horror
+**TikTok:** Never trust a house that loves you 🏠🔒 Battery backup at 12%... #horror #smarthome #creepy #animation
