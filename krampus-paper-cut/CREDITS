@@ -1,0 +1,22 @@
+Krampus: The Dark Side of Christmas — a red paper-cut film (made with the Lemo-Opuscar "Red Paper-cut" style)
+
+Picture
+- Everything is procedurally generated in code (Canvas2D): paper textures, cut shapes, the jointed Krampus and cast, the bedroom, the alpine village, lighting. No images or footage are used.
+- Engine modules (paper.js, rig.js, motifs.js, light.js, hud.js, village.js, tuanhua.js) are copied from the Lemo-Opuscar Red Paper-cut demo (github.com/lemomo-ai/lemo-opuscar). Check that repository for its licence terms.
+- cast.js is built after the library's own jointed girl figure (girl.js); krampus.js, pieces.js and main.js are new.
+
+Fonts (bundled in fonts/)
+- Fraunces by Undercase Type — SIL Open Font License 1.1 (fonts/OFL-Fraunces.txt)
+- Ma Shan Zheng — SIL Open Font License 1.1 (fonts/OFL-MaShanZheng.txt)
+
+Voice
+- Kokoro-82M (hexgrad), voice bm_george — Apache License 2.0, run offline via kokoro-onnx (MIT)
+
+Music and sound
+- The sparse score is original: guqin and pipa notes from the physical-model plucked-string synthesiser in the library (core/audio/pluck.py) plus a synthesised drone.
+- All sound effects (hoofsteps, chains, bells, sack, door, fire, paper, scissors) are synthesised in mix.py with numpy/scipy. No recordings are used.
+
+Narration text
+- The narration script is the user's own. Per its accuracy note: Krampusnacht (5 December) is a real tradition in Alpine regions; Krampus himself is a figure of folklore, not a real creature. The film follows the script as supplied. No photograph came with the script, so none is shown.
+
+Responsibility for what the film says lies with whoever publishes it.
