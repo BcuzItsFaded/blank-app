@@ -56,7 +56,7 @@
     const [A, B, C, D1, E, F, G, G2] = cuts(sc, [S, L('hx') + 2.3, L('fr') - .05, L('d1') - .05, L('gr') - .05, L('bo') - .05, L('d2') - .05, L('gs') - .05, Sn(5) + .15]);
     // A: Dan opens the door — silence
     hall(A); const dnA = P('dan', A, 60, 1400, { scale: 2 }); ex(dnA, 'uneasy', 0); look(dnA, 3, 0, S + .8); look(dnA, 5, -3, S + 2.0); breathe(dnA, S, S + 3); tl.to(dnA.pos, { x: 240, duration: 2.4, ease: 'power1.inOut' }, S + .4); walk(dnA, S + .4, 2.4, .5, 12); rest(dnA, S + 2.9);
-    const wedge = html(A, `<path d="M-30 520 L-30 1180 L200 1180 L90 560Z" fill="#fff" opacity="0"/>`).firstChild; tl.to(wedge, { opacity: .2, duration: .4 }, S + .1); push(A, S, L('hx') + 2.3, 1, 1.1, 300, 1000);
+    push(A, S, L('hx') + 2.3, 1, 1.1, 300, 1000);
     // B: the stairs — locks clatter one after another
     const sb = html(B, `<rect width="900" height="1600" fill="#0c0a14"/>`); hall(B); html(B, `<rect width="900" height="1600" fill="#000" opacity=".4"/>`);
     ['CLICK', 'CLACK', 'CLICK', 'CLUNK', 'CLICK'].forEach((t, i) => sfx(B, t, 360 + (i % 2) * 280, 620 + i * 120, L('hx') + 2.4 + i * .5, { size: 80, fill: '#cfd6e6', stroke: '#0b0d14', hold: .5, rot: i % 2 ? 6 : -6 }));
@@ -71,7 +71,7 @@
     // F: the boy joins from the stairs
     bgc(F, '#14161e', '#22262e'); html(F, `<rect y="1180" width="900" height="420" fill="#2a2230"/>${Array.from({ length: 7 }, (_, i) => `<rect x="${200 + i * 20}" y="${1180 - i * 70}" width="${620 - i * 30}" height="70" fill="${i % 2 ? '#3a2e3a' : '#2e2430'}" stroke="#14101a" stroke-width="3"/>`).join('')}`); const bF = P('boy', F, 500, 1160, { scale: 2.5 }); ex(bF, 'shut', 0); tilt(bF, L('bo'), -4, 1.2); html(F, `<rect width="900" height="1600" fill="#000" opacity=".3"/>`); push(F, L('bo') - .05, L('d2'), 1, 1.1, 500, 1000);
     // G: wide — Dan and the two children against the wall
-    hall(G); const g2 = P('girl', G, 700, 1400, { scale: 1.75 }), b2 = P('boy', G, 830, 1400, { scale: 1.85 }), dnG = P('dan', G, 200, 1400, { scale: 2.0 }); ex(g2, 'shut', 0); ex(b2, 'shut', 0); ex(dnG, 'uneasy', 0); ex(dnG, 'warm', L('d2') + .3, .4); tl.to(dnG.pos, { x: 330, duration: 2.0, ease: 'power1.inOut' }, L('d2') + .2); walk(dnG, L('d2') + .2, 2.0, .5, 12); rest(dnG, L('d2') + 2.3); tl.fromTo(dnG.armR, { rotation: 0 }, { rotation: -40, duration: .6, transformOrigin: TOP, immediateRender: false }, L('d2') + 2.0);
+    hall(G); const g2 = P('girl', G, 640, 1400, { scale: 1.75 }), b2 = P('boy', G, 770, 1400, { scale: 1.85 }), dnG = P('dan', G, 200, 1400, { scale: 2.0 }); ex(g2, 'shut', 0); ex(b2, 'shut', 0); ex(dnG, 'uneasy', 0); ex(dnG, 'warm', L('d2') + .3, .4); tl.to(dnG.pos, { x: 330, duration: 2.0, ease: 'power1.inOut' }, L('d2') + .2); walk(dnG, L('d2') + .2, 2.0, .5, 12); rest(dnG, L('d2') + 2.3); tl.fromTo(dnG.armR, { rotation: 0 }, { rotation: -40, duration: .6, transformOrigin: TOP, immediateRender: false }, L('d2') + 2.0);
     [g2, b2].forEach(c => tl.fromTo(c.pos, { rotation: 0 }, { rotation: 1, duration: .08, yoyo: true, repeat: 30, immediateRender: false }, L('d2'))); push(G, L('d2') - .05, L('gs'), 1, 1.1, 500, 1000);
     // G2: the girl answers with her eyes closed
     const cg = closeFace(G2, 'girl', b => hall(b), L('gs'), Sn(5), { z: 1.1, dim: .45 }); ex(cg, 'shut', 0); tilt(cg, L('gs'), -3, 1.6); ex(cg, 'hurt', L('gs') + 1.4, .4); tears(cg, L('gs') + 1.5, 1);
@@ -91,7 +91,7 @@
     const cm1 = closeFace(C, 'margaret', b => kitchen(b), L('m1'), L('dr'), { dim: .35 }); ex(cm1, 'sad', 0); ex(cm1, 'tearful', L('m1') + 1.2, .5); tears(cm1, L('m1') + 1.5, 2); look(cm1, 3, 2, L('m1') + .2);
     // D: the drawer — 35 notes, 35 wristbands blinking red
     const leds = drawerV(D1); tl.fromTo(leds, { opacity: .15 }, { opacity: 1, duration: .5, yoyo: true, repeat: 20, ease: 'steps(1)', immediateRender: false }, L('dr') + .6); push(D1, L('dr') - .05, L('m2'), 1, 1.12, 450, 800);
-    sfx(D1, '×35', 450, 250, L('dr') + .8, { size: 130, fill: '#ff5a4a', stroke: '#1a0808', hold: 2.2, rot: -3 });
+    sfx(D1, '×35', 450, 300, L('dr') + .8, { size: 130, fill: '#ff5a4a', stroke: '#1a0808', hold: 2.2, rot: -3 });
     // E: Margaret — keep them too
     const cm2 = closeFace(E, 'margaret', b => kitchen(b), L('m2'), L('x1')); ex(cm2, 'determined', 0); ex(cm2, 'tearful', L('m2') + 1.6, .5); look(cm2, 0, 2, L('m2') + 1.0);
     // F: Max's voice cracks

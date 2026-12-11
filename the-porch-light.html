@@ -901,7 +901,7 @@
   EX.grim = { bl: -8, by: 1, lid: 9, m: 'flat', px: 0, py: 1, tear: 0, blush: 0, es: 1 };
   const sideL = c => `<path d="M-46 -4 Q-52 10 -46 22 Q-42 8 -44 -2Z M46 -4 Q52 10 46 22 Q42 8 44 -2Z" fill="${c}"/>`;
   const GLS = c => `<g fill="none" stroke="${c}" stroke-width="3"><circle cx="-16" cy="5" r="13"/><circle cx="16" cy="5" r="13"/><path d="M-3 4h6"/></g>`;
-  CAST.dan = person('#d9a37a', '#3f6a52', '#3a3a44', '#222', hairP('#3a2418', sideL('#3a2418') + '<path d="M-22 -32 Q-8 -46 16 -36" stroke="#7a5a40" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>'), { face: '<path d="M-31 16 Q0 46 31 16 Q22 42 0 44 Q-22 42 -31 16Z" fill="#2a1c14" opacity=".32"/>' });
+  CAST.dan = person('#d9a37a', '#3f6a52', '#3a3a44', '#222', hairP('#3a2418', sideL('#3a2418') + '<path d="M-22 -32 Q-8 -46 16 -36" stroke="#7a5a40" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>'), { face: '<path d="M-20 31 Q0 40 20 31 Q13 43 0 44 Q-13 43 -20 31Z" fill="#2a1c14" opacity=".3"/>' });
   CAST.margaret = person('#e0b896', '#7a5a8a', '#4a4458', '#2a2228', '<path d="M-47 -2 Q-53 -55 0 -59 Q53 -55 47 -2 Q38 -30 0 -33 Q-38 -30 -47 -2Z" fill="#e4e4ec" stroke="#b8b8c4" stroke-width="2"/>', { back: '<circle cx="0" cy="-62" r="22" fill="#d9d9e2" stroke="#b8b8c4" stroke-width="2"/><path d="M-46 -4 Q-54 22 -40 44 L-34 18Z M46 -4 Q54 22 40 44 L34 18Z" fill="#d9d9e2"/>', face: GLS('#6a5a7a') + '<path d="M-32 18 q6 4 12 0 M20 18 q6 4 12 0" stroke="#a08060" stroke-width="2" fill="none"/>' });
   CAST.max = person('#d2a07a', '#5a6a88', '#4a4a54', '#222', hairP('#4a3322', sideL('#4a3322')), { face: beard('#4a3322') });
   CAST.june = person('#d6a47e', '#8a3a3a', '#2a2a3a', '#222', hairP('#9a4a2a', sideL('#9a4a2a')), { back: '<path d="M28 -44 Q86 -46 80 20 Q74 74 56 86 Q64 30 38 -8Z" fill="#9a4a2a"/>' });
@@ -1075,7 +1075,7 @@
     const [A, B, C, D1, E, F, G, G2] = cuts(sc, [S, L('hx') + 2.3, L('fr') - .05, L('d1') - .05, L('gr') - .05, L('bo') - .05, L('d2') - .05, L('gs') - .05, Sn(5) + .15]);
     // A: Dan opens the door — silence
     hall(A); const dnA = P('dan', A, 60, 1400, { scale: 2 }); ex(dnA, 'uneasy', 0); look(dnA, 3, 0, S + .8); look(dnA, 5, -3, S + 2.0); breathe(dnA, S, S + 3); tl.to(dnA.pos, { x: 240, duration: 2.4, ease: 'power1.inOut' }, S + .4); walk(dnA, S + .4, 2.4, .5, 12); rest(dnA, S + 2.9);
-    const wedge = html(A, `<path d="M-30 520 L-30 1180 L200 1180 L90 560Z" fill="#fff" opacity="0"/>`).firstChild; tl.to(wedge, { opacity: .2, duration: .4 }, S + .1); push(A, S, L('hx') + 2.3, 1, 1.1, 300, 1000);
+    push(A, S, L('hx') + 2.3, 1, 1.1, 300, 1000);
     // B: the stairs — locks clatter one after another
     const sb = html(B, `<rect width="900" height="1600" fill="#0c0a14"/>`); hall(B); html(B, `<rect width="900" height="1600" fill="#000" opacity=".4"/>`);
     ['CLICK', 'CLACK', 'CLICK', 'CLUNK', 'CLICK'].forEach((t, i) => sfx(B, t, 360 + (i % 2) * 280, 620 + i * 120, L('hx') + 2.4 + i * .5, { size: 80, fill: '#cfd6e6', stroke: '#0b0d14', hold: .5, rot: i % 2 ? 6 : -6 }));
@@ -1090,7 +1090,7 @@
     // F: the boy joins from the stairs
     bgc(F, '#14161e', '#22262e'); html(F, `<rect y="1180" width="900" height="420" fill="#2a2230"/>${Array.from({ length: 7 }, (_, i) => `<rect x="${200 + i * 20}" y="${1180 - i * 70}" width="${620 - i * 30}" height="70" fill="${i % 2 ? '#3a2e3a' : '#2e2430'}" stroke="#14101a" stroke-width="3"/>`).join('')}`); const bF = P('boy', F, 500, 1160, { scale: 2.5 }); ex(bF, 'shut', 0); tilt(bF, L('bo'), -4, 1.2); html(F, `<rect width="900" height="1600" fill="#000" opacity=".3"/>`); push(F, L('bo') - .05, L('d2'), 1, 1.1, 500, 1000);
     // G: wide — Dan and the two children against the wall
-    hall(G); const g2 = P('girl', G, 700, 1400, { scale: 1.75 }), b2 = P('boy', G, 830, 1400, { scale: 1.85 }), dnG = P('dan', G, 200, 1400, { scale: 2.0 }); ex(g2, 'shut', 0); ex(b2, 'shut', 0); ex(dnG, 'uneasy', 0); ex(dnG, 'warm', L('d2') + .3, .4); tl.to(dnG.pos, { x: 330, duration: 2.0, ease: 'power1.inOut' }, L('d2') + .2); walk(dnG, L('d2') + .2, 2.0, .5, 12); rest(dnG, L('d2') + 2.3); tl.fromTo(dnG.armR, { rotation: 0 }, { rotation: -40, duration: .6, transformOrigin: TOP, immediateRender: false }, L('d2') + 2.0);
+    hall(G); const g2 = P('girl', G, 640, 1400, { scale: 1.75 }), b2 = P('boy', G, 770, 1400, { scale: 1.85 }), dnG = P('dan', G, 200, 1400, { scale: 2.0 }); ex(g2, 'shut', 0); ex(b2, 'shut', 0); ex(dnG, 'uneasy', 0); ex(dnG, 'warm', L('d2') + .3, .4); tl.to(dnG.pos, { x: 330, duration: 2.0, ease: 'power1.inOut' }, L('d2') + .2); walk(dnG, L('d2') + .2, 2.0, .5, 12); rest(dnG, L('d2') + 2.3); tl.fromTo(dnG.armR, { rotation: 0 }, { rotation: -40, duration: .6, transformOrigin: TOP, immediateRender: false }, L('d2') + 2.0);
     [g2, b2].forEach(c => tl.fromTo(c.pos, { rotation: 0 }, { rotation: 1, duration: .08, yoyo: true, repeat: 30, immediateRender: false }, L('d2'))); push(G, L('d2') - .05, L('gs'), 1, 1.1, 500, 1000);
     // G2: the girl answers with her eyes closed
     const cg = closeFace(G2, 'girl', b => hall(b), L('gs'), Sn(5), { z: 1.1, dim: .45 }); ex(cg, 'shut', 0); tilt(cg, L('gs'), -3, 1.6); ex(cg, 'hurt', L('gs') + 1.4, .4); tears(cg, L('gs') + 1.5, 1);
@@ -1110,7 +1110,7 @@
     const cm1 = closeFace(C, 'margaret', b => kitchen(b), L('m1'), L('dr'), { dim: .35 }); ex(cm1, 'sad', 0); ex(cm1, 'tearful', L('m1') + 1.2, .5); tears(cm1, L('m1') + 1.5, 2); look(cm1, 3, 2, L('m1') + .2);
     // D: the drawer — 35 notes, 35 wristbands blinking red
     const leds = drawerV(D1); tl.fromTo(leds, { opacity: .15 }, { opacity: 1, duration: .5, yoyo: true, repeat: 20, ease: 'steps(1)', immediateRender: false }, L('dr') + .6); push(D1, L('dr') - .05, L('m2'), 1, 1.12, 450, 800);
-    sfx(D1, '×35', 450, 250, L('dr') + .8, { size: 130, fill: '#ff5a4a', stroke: '#1a0808', hold: 2.2, rot: -3 });
+    sfx(D1, '×35', 450, 300, L('dr') + .8, { size: 130, fill: '#ff5a4a', stroke: '#1a0808', hold: 2.2, rot: -3 });
     // E: Margaret — keep them too
     const cm2 = closeFace(E, 'margaret', b => kitchen(b), L('m2'), L('x1')); ex(cm2, 'determined', 0); ex(cm2, 'tearful', L('m2') + 1.6, .5); look(cm2, 0, 2, L('m2') + 1.0);
     // F: Max's voice cracks
