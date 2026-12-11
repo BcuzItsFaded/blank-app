@@ -202,3 +202,10 @@ Dalia's shadow waved at her father before she did. After two years of silence, h
 **Hashtags:** #shorts #animation #creepystory #horrorshorts #shadow #storytime
 **Tags:** the other hand, shadow story, animated horror, creepy shorts, dalia, animated short, storytime
 **TikTok:** Her shadow moves first. 👀 #creepy #animation #shadow #storytime
+
+## The Porch Light (creepy cut, ~2:00)
+**Title:** He Promised Ten Minutes… It's Been 50 Years (The Porch Light) #shorts
+**Description:** Daniel Cole promised his family he'd be back in ten minutes. This is the 36th time. When he steps out of his garage time machine into 2061, the porch light is on in broad daylight, the curtains are drawn, and his own grandchildren are hiding from him. Some men chase time. Others get chased by it.
+**Hashtags:** #shorts #creepystory #timetravel #horrorshorts #animatedstory #twistending #thePorchLight
+**Tags:** the porch light, time travel horror, creepy animated short, time machine story, twist ending, back in ten minutes, animated horror, sci-fi horror shorts, scary story animation, time loop
+**TikTok:** He promised ten minutes. It's been 50 years. 🕯️ #timetravel #creepy #twistending #horrorstory
