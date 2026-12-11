@@ -1,0 +1,141 @@
+{
+ "show": "ESCAPE ANOMALY STORIES",
+ "sub": "",
+ "voice": "am_eric",
+ "speed": 1.0,
+ "gap": 0.5,
+ "secgap": 1.6,
+ "lead": 0.7,
+ "tail": 3.5,
+ "sections": [
+  {
+   "title": "THE HOOK",
+   "clock": "",
+   "lines": [
+    "A shape at the edge of a dark road.",
+    "Wings wider than a car door.",
+    "Eyes that glow red.",
+    "And a small town that, for one year, couldn’t stop talking about it.",
+    {
+     "t": "Welcome to Escape Anomaly Stories.",
+     "pre": 0.9
+    },
+    "Don’t forget to like and subscribe.",
+    {
+     "t": "This is the story of the Mothman.",
+     "pre": 0.6
+    }
+   ]
+  },
+  {
+   "title": "THE SIGHTINGS",
+   "clock": "",
+   "lines": [
+    "It’s November 1966, in Point Pleasant, West Virginia, a small river town where the Ohio meets the Kanawha.",
+    "Two young couples are driving past an abandoned complex on the edge of town, a former World War II munitions site locals call the TNT area.",
+    {
+     "t": "They say they saw something big. Something with wings, and eyes that glowed red.",
+     "pre": 0.5
+    },
+    "Over the next year, more people reported the same thing.",
+    "A gray, human-shaped creature, many witnesses said about seven feet tall, with enormous wings.",
+    "Some said it chased their cars.",
+    "Others described it sitting motionless on the ground, then lifting off with no sound at all.",
+    "Local police and reporters started taking the calls seriously, and the name stuck: the Mothman."
+   ]
+  },
+  {
+   "title": "THE SILVER BRIDGE",
+   "clock": "",
+   "lines": [
+    {
+     "t": "Then came December 15th, 1967.",
+     "pre": 0.5
+    },
+    "The Silver Bridge crossed the Ohio River between Point Pleasant and Gallipolis, Ohio.",
+    "Just after five in the evening, during rush hour, the bridge collapsed in seconds.",
+    "Forty-six people died. Cars slid into the freezing river.",
+    "Many people in town could not separate the two events.",
+    "Was the creature a warning? Was it a cause?",
+    {
+     "t": "The investigation that followed pointed to something far more ordinary.",
+     "pre": 0.4
+    },
+    "A single eyebar in the bridge’s suspension chain had a small flaw, and that crack had grown over time until the bridge failed.",
+    "But the sightings had already built a story, and the disaster locked it in place."
+   ]
+  },
+  {
+   "title": "JOHN KEEL",
+   "clock": "",
+   "lines": [
+    "The writer who turned Mothman into a national legend was John Keel.",
+    "He came to Point Pleasant to investigate, and he spent time in town talking to witnesses.",
+    "His 1975 book, The Mothman Prophecies, mixed the sightings with UFO reports, strange phone calls, and mysterious men in dark suits.",
+    {
+     "t": "Keel never offered a clean answer.",
+     "pre": 0.3
+    },
+    "He suggested something he called a superspectral phenomenon, beings that moved in and out of our reality and appeared when people were most vulnerable.",
+    {
+     "t": "Some readers were captivated.",
+     "pre": 0.7
+    },
+    "Others wondered how much of it was a writer having fun."
+   ]
+  },
+  {
+   "title": "THE LOCAL LEGEND",
+   "clock": "",
+   "lines": [
+    {
+     "t": "Then there’s the local legend.",
+     "pre": 0.4
+    },
+    "Some residents say a Shawnee chief named Cornstalk, killed while held prisoner at Fort Randolph in 1777, cursed the land before he died.",
+    "It’s folklore, not documented history, but the story gives the town a sense that something ancient lingers here."
+   ]
+  },
+  {
+   "title": "THE EXPLANATIONS",
+   "clock": "",
+   "lines": [
+    {
+     "t": "So what were people actually seeing?",
+     "pre": 0.5
+    },
+    "The grounded explanations are worth taking seriously.",
+    "Large birds like sandhill cranes can look enormous and gray in low light.",
+    "Owls can seem to have glowing eyes when a headlight catches them.",
+    "Shadows and shifting fog on a dark road do strange things to the mind.",
+    "Add a town already rattled by a deadly disaster, and a shape at the edge of a headlight can turn into a monster.",
+    "Most reports taper off after the bridge collapse, though the stories never really stopped."
+   ]
+  },
+  {
+   "title": "THE ENDING",
+   "clock": "",
+   "lines": [
+    "Today, Point Pleasant embraces the legend.",
+    "There’s a Mothman statue downtown, unveiled in 2003, and an annual festival that draws visitors from around the country.",
+    {
+     "t": "And if you drive that stretch of road near the river after dark, you may still catch yourself checking the mirror.",
+     "pre": 0.5
+    },
+    {
+     "t": "I’m your host.",
+     "pre": 0.9
+    },
+    "Thanks for listening.",
+    {
+     "t": "And maybe don’t linger on the bridges after dark.",
+     "pre": 0.4
+    },
+    {
+     "t": "Mostly kidding.",
+     "pre": 0.6
+    }
+   ]
+  }
+ ]
+}
