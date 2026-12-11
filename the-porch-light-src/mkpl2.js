@@ -1,0 +1,13 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+await p.goto('file:///home/user/blank-app/the-porch-light.html?render');await p.waitForTimeout(2500);
+await p.evaluate(()=>{tl.time(75.6);document.querySelectorAll('text[paint-order]').forEach(e=>e.style.display='none');
+ const NS='http://www.w3.org/2000/svg',st=document.querySelector('#stage'),fade=document.querySelector('#fade');
+ const ins=(h)=>{const g=document.createElementNS(NS,'g');g.innerHTML=h;st.insertBefore(g,fade);return g;};
+ ins('<rect width="900" height="1600" fill="#ff2a1a" opacity=".08"/><circle cx="760" cy="250" r="420" fill="url(#glowY)"/><circle cx="760" cy="250" r="46" fill="#fff6c0"/><path d="M740 160 V120 M780 160 V120" stroke="#222" stroke-width="8"/><path d="M700 170 Q760 90 820 170Z" fill="#2a2a30"/>');
+ const add=(t,x,y,fs,fill,sw,rot=0)=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('text-anchor','middle');e.setAttribute('class','bang');e.setAttribute('font-size',fs);e.setAttribute('fill',fill);e.setAttribute('stroke','#000');e.setAttribute('stroke-width',sw);e.setAttribute('paint-order','stroke');e.setAttribute('transform','rotate('+rot+' '+x+' '+y+')');e.textContent=t;st.insertBefore(e,fade);};
+ add('HE PROMISED',360,170,120,'#ffffff',20,-4);add('10 MINUTES',360,300,150,'#ffd23f',22,-4);
+ add('50 YEARS',450,1330,200,'#ff2a2a',26,3);add('LATER…',450,1490,130,'#fff',20,3);
+ st.style.filter='saturate(1.25) contrast(1.12) brightness(1.25)';});
+await p.waitForTimeout(300);
+await p.screenshot({path:'/home/user/blank-app/thumbnails/the-porch-light-thumb-B.png'});await b.close()})();
