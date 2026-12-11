@@ -109,7 +109,7 @@ export function flame(w = 90, h = 220, seed = 1, col = PAL.red) {
     const pts = [[-w * .5, 0], [-w * .55, -h * .3], [-w * .3, -h * .45], [-w * .38, -h * .85], [-w * .08, -h * .62], [0, -h], [w * .1, -h * .6], [w * .38, -h * .8], [w * .34, -h * .42], [w * .56, -h * .28], [w * .5, 0]];
     const poly = Pl(pts, true, .6, seed); fill(g, q => trace(q, poly), col);
     taper(g, [[0, -10], [-w * .08, -h * .4], [0, -h * .72]], 6); taper(g, [[-w * .3, -10], [-w * .35, -h * .25]], 4); taper(g, [[w * .3, -10], [w * .36, -h * .25]], 4);
-    dots(g, [[0, -h * .15], [-w * .18, -h * .2], [w * .18, -h * .2]], 3.4);
+    dots(g, [[w * .14, -h * .3], [-w * .1, -h * .5], [w * .08, -h * .7]], 3.2);
     inset(g, poly, 3.4, 1.4, col);
   }, { ss: 2, seed, col });
 }
@@ -121,7 +121,6 @@ export function calendar(col = '#f2e8d0') {
     fill(g, q => R(q, -140, -180, 280, 360), col);
     fill(g, q => R(q, -140, -180, 280, 70), PAL.red);
     for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { const x = -112 + c * 34, y = -90 + r * 46; cut(g, q => q.rect(x - 11, y - 14, 22, 28)); }
-    cutTaper(g, [[-120, -100], [0, -98], [120, -100]], 2.4);
     for (const x of [-70, 70]) cut(g, q => { q.moveTo(x + 8, -182); q.arc(x, -182, 8, 0, 7); });
   }, { ss: 1.6, col });
 }

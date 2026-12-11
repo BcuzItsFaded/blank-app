@@ -97,9 +97,9 @@ function kit() {
   K.farR = mountainPiece({ w: 6400, col: '#dccb9f', seed: 81, hs: 1.25 }); K.midR = mountainPiece({ w: 6400, col: '#c9b486', seed: 84, hs: .85 });
   K.chalets = [0, 1, 2, 3, 4, 5, 6].map(i => X.suburbHouse({ w: 330 + (i % 3) * 40, h: 176 + (i % 2) * 14, rh: 200, col: '#35457f', seed: 40 + i, wins: [{ x: -80, y: -100, w: 70, h: 66 }, { x: 80, y: -100, w: 70, h: 66 }] }));
   K.firs = [0, 1, 2, 3, 4, 5, 6, 7].map(i => firPiece(260 + (i % 3) * 70, '#16213f', 5 + i));
-  K.snowGround = piece([-3400, -40, 3400, 330], q => {
+  K.snowGround = piece([-3400, -40, 3400, 1300], q => {
     const top = []; for (let x = -3400; x <= 3400; x += 22) top.push([x, -10 + 7 * Math.sin(x * .011) + 4 * Math.sin(x * .031)]);
-    fill(q, qq => trace(qq, [...sawEdge(top, 9, 30, -1, .5, 4), [3400, 330], [-3400, 330]]), '#cfd6ee');
+    fill(q, qq => trace(qq, [...sawEdge(top, 9, 30, -1, .5, 4), [3400, 1300], [-3400, 1300]]), '#cfd6ee');
     for (let x = -3400; x < 3400; x += 140) crescentRows(q, x, 40, x + 90, 100, 16, 3, 0, .7);
   }, { ss: 1, col: '#cfd6ee', seed: 5 });
   K.floor = piece([-1500, -10, 1500, 330], q => {
@@ -108,7 +108,7 @@ function kit() {
     for (let y = 40; y < 320; y += 62) cutTaper(q, [[-1500, y], [0, y + 3], [1500, y]], 2.6);
     for (let x = -1480; x < 1500; x += 230) cutTaper(q, [[x, 0], [x + 40, 330]], 2.2);
   }, { ss: 1, col: '#0f1430', seed: 6 });
-  K.moon = piece([-90, -90, 90, 90], q => { fill(q, qq => qq.arc(0, 0, 70, 0, 7), '#f2e8d0'); swirl(q, -12, -6, 20, 1.5, 3, 0, 1); taper(q, [[18, 14], [34, 26], [44, 14]], 2.4); taper(q, [[10, -34], [26, -28]], 2.2); }, { ss: 1.6, col: '#f2e8d0' });
+  K.moon = piece([-90, -90, 90, 90], q => { fill(q, qq => qq.arc(0, 0, 70, 0, 7), '#f2e8d0'); taper(q, [[-52, -18], [-44, -38], [-26, -54]], 2.6); taper(q, [[14, 52], [34, 42], [50, 22]], 2.6); }, { ss: 1.6, col: '#f2e8d0' });
   K.winF = piece([-180, -230, 180, 230], q => {          // a window frame: the panes are holes
     fill(q, qq => qq.rect(-160, -210, 320, 420), '#2f3a72'); inset(q, [[-160, -210], [160, -210], [160, 210], [-160, 210]], 5, 2, '#2f3a72');
     cut(q, qq => { for (const [x, y] of [[-76, -100], [76, -100], [-76, 100], [76, 100]]) qq.rect(x - 64, y - 90, 128, 180); });
@@ -194,7 +194,7 @@ function room(g, C, t, o = {}) {
   const ts = st(t), pose = { ...poseIdle(ts), sF: F(.1), eF: F(.15) };
   if (c.pose) Object.assign(pose, c.pose);
   const M = mul(C, mul(Tm(CH.x, CH.y), mul(R(c.ang), mul(Tm(0, 96 * CH.s), S(CH.s)))));
-  drawFigure(g, K.pKid, M, pose, { shadow: 1, expr: c.expr });
+  g.save(); g.beginPath(); g.rect(0, 0, W, ap(C, [0, 758])[1]); g.clip(); drawFigure(g, K.pKid, M, pose, { shadow: 1, expr: c.expr }); g.restore();
   put(g, K.blanket, mul(C, mul(Tm(c.blanketX ?? 1285, 756), S(.84, 1.15))), { shadow: 1.1 });
   // vignette
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const vg = g.createRadialGradient(960, 540, 300, 960, 540, 1150); vg.addColorStop(0, 'rgba(0,0,12,0)'); vg.addColorStop(1, `rgba(0,0,12,${o.vig ?? .55})`); g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore();
@@ -259,11 +259,11 @@ function sceneVersus(g, t) {
   const strike = ssd(t, T.strike - .12, T.strike + .08), back = ssd(t, 37.4, 38.2);
   const raise = ssd(t, 36.8, 38.2) * (1 - strike) + strike * .0;
   const kp = { ...kStandTall(ts), sF: lerp(-.2, -2.5, ssd(t, 36.6, 38.2)) + strike * 1.5, eF: -.35 + strike * -.3, handF: 'grab', expr: 'wide', lean: .12 + .1 * strike };
-  const kr = drawKrampus(g, K.k, mk(1700, 945, -1.85, 0), kp, { shadow: 1.2 });
+  const kr = drawKrampus(g, K.k, mk(1770, 945, -1.85, 0), kp, { shadow: 1.2 });
   const ang = -(.1 + 1.2 * strike) * -1;
-  put(g, K.birch, mul(Tm(kr.handF[0], kr.handF[1] + 30), mul(R(-.15 + .55 * strike), S(-1.6, 1.6))), { shadow: 1 });
+  put(g, K.birch, mul(Tm(kr.handF[0], kr.handF[1] + 30), mul(R(-.55 - .6 * strike), S(-1.6, 1.6))), { shadow: 1 });
   const cow = ssd(t, 37.4, 38.4);
-  drawFigure(g, K.pKid, mk(1080, 950, 1.7, 0), { ...poseIdle(ts), lean: .35 * cow, head: .55 * cow, sF: F(.3 + 1.0 * cow), eF: F(1.9 * cow), sB: F(.9 * cow), eB: F(1.8 * cow), kneeF: .6 * cow, kneeB: .5 * cow }, { shadow: 1, expr: 'scared' });
+  drawFigure(g, K.pKid, mk(1040, 950, 1.7, 0), { ...poseIdle(ts), lean: -.22 * cow, head: .5 * cow, sF: F(.3 + 1.0 * cow), eF: F(1.9 * cow), sB: F(.9 * cow), eB: F(1.8 * cow), kneeF: .6 * cow, kneeB: .5 * cow }, { shadow: 1, expr: 'scared' });
   tag(g, 'PUNISHMENT', 1270, 110, t, 36.9, { size: 56 });
 }
 // ---------------- birch, chains, sack ----------------
@@ -404,13 +404,13 @@ function sceneOrigins(g, t) {
   put(g, K.mid, mul(C0, Tm(1500 - u * 8, 780)), { shadow: .9 }); put(g, K.far, mul(C0, Tm(1500 - u * 5, 620)), { shadow: .9, alpha: 0 });
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#10152e'; g.fillRect(0, 880, W, 200); g.restore();
   glow(960, 900, 800, 'rgba(255,140,50,1)', .55);
-  for (let i = 0; i < 3; i++) put(g, K.fire[i], mk(900 + i * 60, 960, .95 + (i === 2 ? .35 : 0), Math.sin(ts * 8 + i) * .06), { shadow: 0 });
+  for (let i = 0; i < 3; i++) put(g, K.fire[i], mk(890 + i * 70, 985, 1.5 + (i === 2 ? .5 : 0), Math.sin(ts * 8 + i) * .06), { shadow: 0 });
   // dancers around the bonfire
   import_dancers(g, ts);
   const q = st(t - T.qmark); if (q >= 0) { const s = q < .09 ? 1.2 : 1, p = tm('?', 460, 800, '#f2e8d0', 5); put(g, p, [s, 0, 0, s, 1500 - p.w / 2, 120], { shadow: 1.5 }); }
   wash(g, .12);
 }
-function import_dancers(g, ts) { for (let i = 0; i < 7; i++) { const x = 560 + i * 130 + (i > 3 ? 40 : 0); dancer(g, x, 960 - (i % 2) * 12, 3.4, ts + i * .21, i); } }
+function import_dancers(g, ts) { for (let i = 0; i < 7; i++) { const x = i < 3 ? 470 + i * 120 : 1130 + (i - 3) * 120; dancer(g, x, 960 - (i % 2) * 12, 3.4, ts + i * .21, i); } }
 function dancer(g, x, y, s, tt, k) {      // a hooded figure dancing: arms up and down
   const col = '#7a1426', b = Math.abs(Math.sin(tt * 5)) * 8 * s, sw = Math.sin(tt * 5 + k) ;
   g.save(); g.fillStyle = col; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 5; g.shadowOffsetY = 3;
@@ -442,18 +442,18 @@ function sceneCoal(g, t) {
   bg(g, 'rice'); const u = t - 99, ts = st(t);
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#7e1424'; g.fillRect(0, 150, W, 26); for (let x = 60; x < W; x += 120) { g.fillStyle = '#d9a93f'; g.beginPath(); g.arc(x, 163, 6, 0, 7); g.fill(); g.fillStyle = '#7e1424'; } g.restore();
   const grab = ssd(t, T.grab, T.grab + .8), cl = ssd(t, T.grab - 1.2, T.grab - .05);
-  const sx = 900 + 1500 * grab, sy = 190 - 60 * grab, sway = Math.sin(ts * 2.2) * .02, cp = ssd(t, 99.6, 100.4);
+  const sx = 900 + 1500 * grab, sy = 667 - 120 * grab, sway = Math.sin(ts * 2.2) * .02, cp = ssd(t, 99.6, 100.4);
   const sag = 1 + .1 * ssd(t, T.coal, T.coal + .3);
   const SM = mul(Tm(sx, sy), mul(R(sway + grab * .6 + (cl > 0 && grab < .05 ? -.06 * cl : 0)), mul(Tm(0, 0), S(3.6, 3.6 * sag))));
   // the lump falls from above, behind the stocking: it drops into the mouth of it
   const dr = seg(t, T.coal - .8, T.coal);
-  if (t > T.coal - .8 && t < T.coal + .02) put(g, K.coal, mk(sx + 6, lerp(-120, 250, ei(dr)), 2.1, dr * 6), { shadow: 1.2 });
+  if (t > T.coal - .8 && t < T.coal + .02) put(g, K.coal, mk(sx + 6, lerp(-120, 300, ei(dr)), 2.1, dr * 6), { shadow: 1.2 });
   put(g, K.stock, SM, { shadow: 1.4, alpha: cp });
   if (t >= T.coal + .1) put(g, K.coal, mul(SM, mul(Tm(26, 22), S(.42))), { shadow: .5 });
-  tag(g, 'A LUMP OF COAL', 640, 760, t, T.coal + .5, { size: 54, col: '#2a2f4a' });
+  tag(g, 'A LUMP OF COAL', 470, 760, t, T.coal + .5, { size: 54, col: '#2a2f4a' });
   // a huge claw reaches in from the right and takes the stocking
   if (cl > 0) {
-    const tgt = [sx + 30, sy + 330], M0 = mul(R(Math.PI / 2 + .16), S(5.2)), tip0 = ap(M0, [8, 112]), reach = (1 - cl) * 1500 * (1 - cl * .2), M = mul(Tm(tgt[0] - tip0[0] + reach, tgt[1] - tip0[1] - reach * .12), M0);
+    const tgt = [sx + 70, sy + 110], M0 = mul(R(Math.PI / 2 + .16), S(5.2)), tip0 = ap(M0, [8, 112]), reach = (1 - cl) * 1500 * (1 - cl * .2), M = mul(Tm(tgt[0] - tip0[0] + reach, tgt[1] - tip0[1] - reach * .12), M0);
     put(g, K.k.Af.foreGrab, M, { shadow: 1.8 }); put(g, K.k.Af.up, mul(M, mul(R(.28), Tm(0, -70))), { shadow: 1.8 });
   }
 }
@@ -462,7 +462,7 @@ function sceneFolklore(g, t) {
   bg(g, 'rice'); const u = t - 113;
   put(g, K.farR, mul(C0, Tm(3000 - u * 10, 800)), { shadow: .6 });
   const sway = Math.sin(st(t) * 1.2) * .015;
-  put(g, K.k.head('smirk'), mul(Tm(760, 880), mul(R(sway), S(3.0))), { shadow: 1.6 });
+  put(g, K.k.head('smirk'), mul(Tm(760, 830), mul(R(sway), S(3.0))), { shadow: 1.6 });
   const s = st(t - T.stamp);
   if (s >= 0) { const k = s < .09 ? 1.7 : s < .18 ? 1.2 : 1, sh = shakeOf(t, T.stamp, 14); put(g, K.folk, mul(Tm(1450 + sh, 520 + sh * .6), mul(R(-.1), S(1.25 * k))), { shadow: 1.8 }); }
 }
@@ -485,12 +485,12 @@ function sceneSilhouette(g, t) {
   const u = t - 129.4, z = 1.7, C = cam(1730, 620, z);
   room(g, C, t, { open: 1, child: { ang: -1.0, expr: 'scared', pose: { sF: F(.9), eF: F(1.8), sB: F(.8), eB: F(1.7), head: -.15 } }, vig: .5 });
   const ts = st(t), adv = ssd(t, T.silhouette, 134.2), a = ssd(t, T.silhouette - .1, T.silhouette + .4);
-  const x = 1770 - 50 * adv, s = 1.15 + .14 * adv;
+  const x = 1730 - 20 * adv, s = 1.12 + .06 * adv;
   const M = mul(C, mk(x, 868, -s, 0));
-  const pose = { ...kStandTall(ts), sF: -.45, eF: -.1, handF: 'grab', head: -.12, lean: .02, hipF: -.18, kneeF: .5, hipB: -.05, kneeB: .4 };
+  const pose = { ...kStandTall(ts), sF: -1.25, eF: -.12, sB: -.9, eB: -.15, handF: 'grab', handB: 'grab', head: -.25, lean: -.1, hipF: -.1, kneeF: .25, hipB: -.02, kneeB: .2, tongue: -.5 };
   g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip();
   const kr = drawKrampus(g, K.k, M, pose, { shadow: 0, filter: 'brightness(0)', alpha: a });
-  put(g, K.sack, mul(Tm(kr.handF[0] + 10, kr.handF[1] + 40), mul(R(Math.sin(ts * 3) * .03), S(-1.6 * z * .8, 1.6 * z * .8))), { shadow: 0, filter: 'brightness(0)', alpha: a });
+  put(g, K.sack, mul(Tm(kr.handB[0] - 10, kr.handB[1] + 110), mul(R(Math.sin(ts * 3) * .03), S(1.1 * z * .8, 1.1 * z * .8))), { shadow: 0, filter: 'brightness(0)', alpha: a });
   g.restore();
   glow(...ap(C, [DX + 120, 400]), 500 * z, 'rgba(170,190,255,1)', .22);
 }
