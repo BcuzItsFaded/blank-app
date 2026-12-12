@@ -1,0 +1,90 @@
+{
+  "title": "Style Gallery Demo",
+  "ratio": "9:16",
+  "fps": 24,
+  "duration": 14,
+  "style": "s2b",
+  "voice": {
+    "voice": "en-us+m3",
+    "pitch": 28,
+    "baseSpeed": 150,
+    "maxSpeed": 190
+  },
+  "lines": [
+    {
+      "start": 0.2,
+      "text": "Seven styles. One engine."
+    },
+    {
+      "start": 3.2,
+      "text": "Classic line art, light and dark."
+    },
+    {
+      "start": 6.5,
+      "text": "Studio tech, and cinematic color."
+    },
+    {
+      "start": 9.8,
+      "text": "Prehistoric, cozy, and historical."
+    }
+  ],
+  "sfx": [
+    {
+      "t": 1.9,
+      "type": "swish"
+    },
+    {
+      "t": 3.9,
+      "type": "swish"
+    },
+    {
+      "t": 5.9,
+      "type": "swish"
+    },
+    {
+      "t": 7.9,
+      "type": "swish"
+    },
+    {
+      "t": 9.9,
+      "type": "swish"
+    },
+    {
+      "t": 11.9,
+      "type": "swish"
+    },
+    {
+      "t": 4.4,
+      "type": "boing"
+    },
+    {
+      "t": 6.4,
+      "type": "boing"
+    },
+    {
+      "t": 7.0,
+      "type": "pop",
+      "gain": 0.9
+    },
+    {
+      "t": 7.05,
+      "type": "crackle",
+      "d": 1.6
+    },
+    {
+      "t": 10.6,
+      "type": "chime",
+      "f": 1318.5
+    },
+    {
+      "t": 12.5,
+      "type": "ding"
+    }
+  ],
+  "music": {
+    "gain": 0.5,
+    "swellAt": [
+      7.0
+    ]
+  }
+}
