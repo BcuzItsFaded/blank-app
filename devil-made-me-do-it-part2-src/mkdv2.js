@@ -1,0 +1,13 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+await p.goto('file:///home/user/blank-app/devil-made-me-do-it-part2.html?render');await p.waitForTimeout(2500);
+await p.evaluate(()=>{tl.time(41.75);document.querySelectorAll('#s2 .m_open').forEach(e=>e.style.opacity=0);document.querySelectorAll('#s2 .m_big').forEach(e=>e.style.opacity=1);document.querySelectorAll('text[paint-order]').forEach(e=>e.style.display='none');
+ const NS='http://www.w3.org/2000/svg',st=document.querySelector('#stage'),fade=document.querySelector('#fade');
+ const ins=(h)=>{const g=document.createElementNS(NS,'g');g.innerHTML=h;st.insertBefore(g,fade);return g;};
+ ins('<defs><radialGradient id="rv" cx="50%" cy="50%" r="70%"><stop offset=".5" stop-color="#3a0004" stop-opacity="0"/><stop offset="1" stop-color="#3a0004" stop-opacity=".9"/></radialGradient><linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".9"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".95"/></linearGradient></defs><rect width="900" height="1600" fill="url(#rv)"/><rect width="900" height="1600" fill="url(#tb)"/>');
+ const add=(t,x,y,fs,fill,sw,rot=0)=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('text-anchor','middle');e.setAttribute('class','bang');e.setAttribute('font-size',fs);e.setAttribute('fill',fill);e.setAttribute('stroke','#000');e.setAttribute('stroke-width',sw);e.setAttribute('paint-order','stroke');e.setAttribute('transform','rotate('+rot+' '+x+' '+y+')');e.textContent=t;st.insertBefore(e,fade);};
+ add('MY REFLECTION',450,165,118,'#ffffff',22,-3);add('SMILED BACK…',450,295,120,'#ff2a2a',20,-3);
+ add('IT WEARS',450,1395,120,'#ffffff',20,3);add('MY FACE',450,1545,150,'#ff2a2a',24,3);
+ st.style.filter='saturate(1.2) contrast(1.15) brightness(1.15)';});
+await p.waitForTimeout(300);
+await p.screenshot({path:'/home/user/blank-app/thumbnails/devil-made-me-do-it-part2-thumb-A.png'});await b.close()})();

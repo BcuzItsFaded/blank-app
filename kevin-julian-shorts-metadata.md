@@ -235,3 +235,22 @@ Would you have said yes? 👇 Part 2 coming soon. Follow so you don't miss it.
 **Tags:** horror shorts, scary story animated, demon possession story, never say yes, the devil made me do it, 3:13 am, jumpscare, creepy animation, horror animation, scary shorts, night vision horror, imitate the dead, mimic horror story, haunted closet, prison visit horror
 
 **TikTok caption:** He told me to never say yes… then my DEAD mom knocked 😨 Would you answer? Part 2 soon 👀 #horror #scarystories #jumpscare #creepy #fyp #animation #demon #3am
+
+---
+
+## The Devil Made Me Do It — Part 2: The Devil Wears My Face
+
+**Title:** My Reflection Smiled Back… | The Devil Made Me Do It (Part 2) #shorts
+
+**Description:**
+I said yes. Every light in the house exploded, and my mother's corpse crawled across the ceiling. My reflection stopped copying me. I woke up in a stranger's house with blood on my hands, and the security footage showed something tall standing behind me. Years later, my new cellmate started hearing his name in the walls…
+
+Would YOU let it in? 👇 Part 3 coming soon. Follow so you don't miss it.
+
+#shorts #horror #scarystories #creepy #jumpscare #horrorstory #animatedhorror #possession #demon #mirror
+
+**Hashtags:** #shorts #horror #scarystories #creepy #jumpscare #horrorstory #animatedhorror #possession #demon #mirror
+
+**Tags:** horror shorts, scary story animated, demon possession story, the devil made me do it part 2, the devil wears my face, never say yes, haunted mirror, evil reflection, jumpscare, creepy animation, horror animation, cctv horror, prison horror story, shadow figure, possession animation
+
+**TikTok caption:** My reflection smiled back… then it reached through the glass 😨 Part 2 of The Devil Made Me Do It. Would you say yes? 👀 #horror #scarystories #jumpscare #creepy #fyp #animation #demon #possession
