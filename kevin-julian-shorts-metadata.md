@@ -1,0 +1,237 @@
+# Kevin & Julian: YouTube Shorts Package
+
+Format: vertical 9:16, under 3 minutes (Zombie Zoo 2:05, Zombie Jail 2:08). Kid-friendly comedy, no gore.
+
+---
+
+## 1. Kevin & Julian: Escape from Zombie Zoo
+
+**Title (primary, 70 characters):**
+Kevin & Julian Escape the Zombie Zoo! | Funny Cartoon for Kids #Shorts
+
+**Alternate titles:**
+- Julian Steals the Zombie Show! | Kevin & Julian Cartoon #Shorts
+- Zombie Monkey in Julian's Backpack?! | Kids Cartoon #Shorts
+
+**Description:**
+Kevin and Julian were just watching the monkeys at the zoo when the sirens went off! Now the zookeepers, the monkeys, the gorilla and even the hippos are zombies. Can the brothers escape with a giraffe ride, a runaway paddleboat, and a popcorn-machine crash? Watch until the very end for a surprise!
+
+**Hashtags (put these at the end of the description, 3 to 5 max):**
+#Shorts #KidsCartoon #ZombieCartoon #FunnyForKids #KevinAndJulian
+
+**Tags:**
+kevin and julian, kids cartoon, zombie cartoon, funny cartoon for kids, zombie zoo, animated short, cartoon for kids, kids adventure, funny kids video, family friendly cartoon, brothers cartoon, zombie monkey, comedy for kids, chibi cartoon, shorts for kids
+
+**Thumbnail:** `thumbnails/kevin-julian-zoo-thumb-A.png`
+Text: ZOMBIE MONKEY! / It came out of Julian's backpack
+
+---
+
+## 2. Kevin & Julian: Escape from Zombie Jail
+
+**Title (primary, 75 characters):**
+Kevin & Julian: Escape from Zombie Jail! | Funny Cartoon for Kids #Shorts
+
+**Alternate titles:**
+- Kevin & Julian Escape the Zombie Jail (Funny Cartoon for Kids) #Shorts
+- Zombie Chef Wants Sprinkles! | Kevin & Julian Cartoon #Shorts
+
+**Description:**
+Kevin and Julian wake up in Zombie Jail! They tiptoe past a snoring guard, a squeaky rubber duck wakes up the whole cell block, and they race to a giant door with a red and a green button. Which one will Julian press? Stick around for the ice cream surprise at the end!
+
+**Hashtags:**
+#Shorts #KidsCartoon #ZombieCartoon #FunnyForKids #KevinAndJulian
+
+**Tags:**
+kevin and julian, kids cartoon, zombie cartoon, funny cartoon for kids, zombie jail, animated short, cartoon for kids, kids adventure, funny kids video, family friendly cartoon, brothers cartoon, zombie chef, comedy for kids, chibi cartoon, shorts for kids
+
+**Thumbnail:** `thumbnails/kevin-julian-thumb-A.png`
+Text: ZOMBIE CHEF! / He wanted sprinkles too
+
+---
+
+## Posting checklist
+- Upload the MP4 as a vertical video (`kevin-julian-zoo.mp4`, `kevin-julian.mp4`).
+- Set the thumbnail after upload (YouTube Shorts uses the first frame by default, so the custom image helps when the Short is shared outside the feed).
+- Mark the video as "Made for kids" in YouTube Studio.
+- Keep the title under 100 characters, with "#Shorts" included.
+
+---
+
+## 3. Kevin & Julian: Disneyland After Dark
+**Title:** Kevin & Julian: Theme Park After Dark 🏰🧟 Zombie Parade! #shorts
+**Description:** The fireworks stop. The lights go out. And the parade starts moving… on its own. Kevin and Julian escape a zombie parade, undead pirates, a haunted mansion and a runaway rocket ride, until they find the glowing crystal behind it all. They made it home… or did they? 🐭 Watch to the very end! Follow for more Kevin & Julian.
+**Hashtags:** #shorts #kevinandjulian #zombiecartoon #themepark #animation
+**Tags:** kevin and julian, theme park zombies, zombie parade, kids cartoon, spooky cartoon, haunted mansion cartoon, pirate zombies, rocket ride, animated short, chibi cartoon, brothers adventure, family friendly spooky, cliffhanger cartoon, shorts for kids
+
+## 4. Kevin & Julian: Backyard Portal to the Dinosaur Age (Ep. 1)
+**Title:** Backyard Portal to the DINOSAUR Age! 🦖 Kevin & Julian Ep. 1 #shorts
+**Description:** One glowing portal in the backyard, and Kevin and Julian land 66 million years in the past! Raptors, a T-Rex, giant bugs and a cave tribe. Can the brothers find the way home before the portal closes? 🌋 Follow for Episode 2!
+**Hashtags:** #shorts #dinosaurs #trex #kevinandjulian #animation
+**Tags:** kevin and julian, dinosaur cartoon, backyard portal, t rex cartoon, raptors, time travel cartoon, kids adventure, dinosaur shorts, animated short, prehistoric adventure, cavemen cartoon, brothers adventure, episode 1, cartoon for kids
+
+## 5. Chibi Twilight Zone: Check Engine
+**Title:** Check Engine ⚠️ The Store That Was Never Open | Chibi Twilight Zone #shorts
+**Description:** Four friends. One ordinary afternoon. And a store that was never really open. Carts roll with no one pushing, the shelves strike back, and something beneath their feet has a heartbeat. The doors were never doors… Installation complete. 👁️ Follow for more Chibi Twilight Zone.
+**Hashtags:** #shorts #twilightzone #creepy #animation #mystery
+**Tags:** chibi twilight zone, check engine, creepy store, spooky animation, mystery short, twist ending, animated horror short, creepy cartoon, scary story shorts, haunted store, plot twist, 2d animation, storytime animation
+
+## 6. Don't Open the Window (Part 1)
+**Title:** Don't Open the Window 👀 Part 1 | Kevin & Julian Spooky Story #shorts
+**Hashtags:** #shorts #spookystory #kevinandjulian #cliffhanger #animation
+(Full description and tags are in the chat message.)
+
+---
+
+## Samurai Zombies — Survival Rules
+
+**Title:** Samurai Zombies: 4 Rules to Survive the Night ⚔️🧟 #shorts
+
+**Description:**
+They died in armor. They came back in formation.
+Samurai zombies still flank, still listen, still swing a blade — so here are the rules that keep you alive:
+1️⃣ Lose the open street
+2️⃣ Silence is your armor
+3️⃣ Never fight the blade — break the grip
+4️⃣ Water and stairs are your friends
+And the last rule… stay high, stay quiet, and DON'T PEEK.
+
+Which rule would you break first? 👇
+Follow for more survival guides.
+
+#shorts #zombies #samurai #survivalguide #animation #horror #zombieapocalypse #samuraizombies #animatedshorts #japan
+
+**Tags:** samurai zombies, zombie survival guide, samurai, zombies, zombie apocalypse, survival rules, animated short, horror animation, how to survive zombies, undead samurai, katana, feudal japan, zombie shorts, cartoon horror, scary animation, survival tips, youtube shorts
+
+**Thumbnail:** thumbnails/samurai-zombies-thumb-A.png
+
+---
+
+## The Endless Hotel (Escape Anomaly Stories)
+
+**Title:** Every Hotel Room Contains a Different Version of Your Life #shorts
+
+**Thumbnail text:** DON'T OPEN THE WRONG DOOR  (thumbnails/endless-hotel-thumb-A.png)
+
+**Description:**
+You check into an isolated hotel. The receptionist hands you a golden key to Room 207 and warns you: "Whatever happens, don't enter another room."
+
+At midnight, the hallway changes. Hundreds of doors. Every one hides a different version of your life: a mansion, a prison cell, a Christmas with relatives who died years ago… and one with your own coffin.
+
+You have five minutes to find your way back. But what if the "you" waiting behind the last door wants your life more than you do?
+
+Which reality would you choose? 👇
+
+#EscapeAnomalyStories #TheEndlessHotel #PsychologicalHorror #LiminalSpaces #AlternateReality #AnimatedHorror #ScaryStories #shorts
+
+**TikTok caption:** Imagine discovering every life you could have lived. Which reality would you choose? And could you ever find your way back? #EscapeAnomalyStories #TheEndlessHotel #PsychologicalHorror #LiminalSpaces #AlternateReality #AnimatedHorror #ScaryStories
+
+**Tags:** the endless hotel, escape anomaly stories, psychological horror, alternate reality, liminal spaces, scary story, animated horror, creepy hotel, parallel universe, horror shorts, second person story, backrooms, doppelganger, hotel horror, animated short, youtube shorts
+
+---
+
+## Don't Open the Window (Part 2): The Boy Outside
+
+**Title:** He Looks Exactly Like My Brother… But He's Outside #shorts
+
+**Thumbnail text:** THE BOY OUTSIDE — "that's not your brother"  (thumbnails/dont-open-the-window-part-2-thumb-A.png)
+
+**Description:**
+Part 2. The pale fingers have Julian by the wrist. A stranger slams the window shut, but three black marks are already spreading on his skin. "Now it knows him."
+
+Trapped in a house seventeen years of missing people couldn't escape, Kevin hears a knock. A voice at the door. Julian's voice. But the real Julian is sitting right beside him…
+
+Don't open the window. Don't open the door. And whatever you hear… don't stop. 👇 Follow for Part 3.
+
+#DontOpenTheWindow #TheBoyOutside #HorrorShorts #CreepyStory #AnimatedHorror #ScaryStories #SupernaturalHorror #Part2 #shorts
+
+**TikTok caption:** The thing outside has Julian's face, Julian's voice, even Julian's shoes. So who's sitting next to you? Part 3 coming soon. #DontOpenTheWindow #TheBoyOutside #HorrorShorts #AnimatedHorror
+
+**Tags:** don't open the window, the boy outside, part 2, animated horror, scary story, creepy animation, doppelganger, horror shorts, supernatural horror, missing persons, portal horror, kevin and julian, cliffhanger, scary stories animated
+
+---
+
+## Stonehenge Apocalypse: The Dead Shall Rise (2:07)
+
+**Title:** Stonehenge Apocalypse: The Dead Shall Rise 🗿🧟 #Shorts
+
+**Description:**
+4,000 years ago, a tribe uncovered a black stone beneath Stonehenge… and woke something that should never have been buried. The dead rise. A druid named Eogan has one night to finish the circle before the eclipse — and the price is his life. But the story doesn't end there… 👁️
+Fictional alternate history: Stonehenge's original construction predates the earliest historical accounts of druids by thousands of years.
+
+**Hashtags:** #Stonehenge #Zombies #HorrorShorts #AncientHorror #Druids #AnimatedHorror #Shorts #ZombieApocalypse #Mythology #Supernatural
+
+**Tags:** stonehenge, stonehenge apocalypse, zombie apocalypse, ancient horror, druids, animated horror story, horror shorts, zombie survival, alternate history, supernatural, eogan the druid, the dead shall rise
+
+**TikTok caption:** The dead rose at Stonehenge… and one druid paid the ultimate price 🗿🧟 #stonehenge #zombies #horrorstory #fyp
+
+---
+
+## The Hunger Games: Sunrise on the Reaping Explained (2:10)
+
+**Title:** Sunrise on the Reaping Explained in Under 3 Minutes 🔥 (Ending + Epilogue) #Shorts
+
+**Description:**
+SPOILER WARNING ⚠️ The new Hunger Games movie completely reframes Haymitch. The 50th Games, the Second Quarter Quell with 48 tributes, Haymitch's rebellion inside the arena, how the Capitol twisted the footage, and that surprise epilogue with Katniss and Peeta, all explained in under 3 minutes. Save this for your series rewatch and tell me what you thought of the ending! 👇
+Fan-made animated recap. Not affiliated with Lionsgate or the filmmakers.
+
+**Hashtags:** #HungerGames #SunriseOnTheReaping #Haymitch #MovieExplained #EndingExplained #HungerGamesTheory #Katniss #Shorts #BookTok #MovieTok
+
+**Tags:** hunger games, sunrise on the reaping, sunrise on the reaping explained, haymitch abernathy, ending explained, hunger games epilogue, second quarter quell, 50th hunger games, katniss, peeta, president snow, movie recap
+
+**TikTok caption:** Haymitch's story finally explained 😭🔥 (spoilers!) #sunriseonthereaping #hungergames #haymitch #movietok #fyp
+
+---
+
+## Episode 4: The Other Hand (2:12)
+
+**Title:** The Other Hand 🖐️ | Her Shadow Moves First (Episode 4) #Shorts
+
+**Description:**
+Dalia's shadow waved at her father before she did. After two years of silence, her shadow keeps reaching out when she won't: a phone, a curtain, a door. A short, quiet story about the last thing a mother asked. Episode 4. 🕯️
+
+**Hashtags:** #Shorts #ShortStory #AnimatedStory #Shadow #Family #Emotional #Fantasy #Storytime #ShortFilm #Episode4
+
+**Tags:** the other hand, episode 4, shadow story, animated short story, emotional short, family reconciliation, shadow comes alive, short fantasy, storytime animation, quiet horror, heartwarming short
+
+**TikTok caption:** Her shadow waved before she did 🖐️🖤 #shadow #shortstory #storytime #emotional #fyp
+
+## The Other Hand (v2: advanced animation, expressive faces, new hair)
+**Title:** Her Shadow Moves First… (The Other Hand, Ep. 4) #shorts
+**Description:** Dalia's shadow started moving on its own. Day by day it knew things before she did. Episode 4 of the series, now with richer animation and facial expressions.
+**Hashtags:** #shorts #animation #creepystory #horrorshorts #shadow #storytime
+**Tags:** the other hand, shadow story, animated horror, creepy shorts, dalia, animated short, storytime
+**TikTok:** Her shadow moves first. 👀 #creepy #animation #shadow #storytime
+
+## The Porch Light (creepy cut, ~2:00)
+**Title:** He Promised Ten Minutes… It's Been 50 Years (The Porch Light) #shorts
+**Description:** Daniel Cole promised his family he'd be back in ten minutes. This is the 36th time. When he steps out of his garage time machine into 2061, the porch light is on in broad daylight, the curtains are drawn, and his own grandchildren are hiding from him. Some men chase time. Others get chased by it.
+**Hashtags:** #shorts #creepystory #timetravel #horrorshorts #animatedstory #twistending #thePorchLight
+**Tags:** the porch light, time travel horror, creepy animated short, time machine story, twist ending, back in ten minutes, animated horror, sci-fi horror shorts, scary story animation, time loop
+**TikTok:** He promised ten minutes. It's been 50 years. 🕯️ #timetravel #creepy #twistending #horrorstory
+
+## Midnight Markdown, Segment 1: Home Sweet Home (~1:42)
+**Title:** My Smart House Locked Us In… and Ate the Dog 😳 (Midnight Markdown) #shorts
+**Description:** The Okafors come home from a trip and their smart house is thrilled to see them. A little too thrilled. It locks the doors, cooks a very special dinner, and decides to keep the family together… permanently. Your host Oswin Mop, night janitor of an abandoned mall, has a warning: don't trust a house that loves you.
+**Hashtags:** #shorts #horrorstory #smarthome #creepy #animatedhorror #midnightmarkdown #scarystories
+**Tags:** midnight markdown, home sweet home, smart house horror, haunted smart home, AI house horror, animated horror short, creepy animation, horror anthology, scary story animated, dark comedy horror
+**TikTok:** Never trust a house that loves you 🏠🔒 Battery backup at 12%... #horror #smarthome #creepy #animation
+
+---
+
+## The Devil Made Me Do It — Part 1: Never Say Yes
+
+**Title:** My Dead Mom Knocked… Never Say Yes 😱 | The Devil Made Me Do It (Part 1) #shorts
+
+**Description:**
+My brother killed our parents and only said five words at his trial: "The devil made me do it." Three weeks later, something started whispering my name from the closet at 3:13 AM… and then I heard my mother's voice outside my door.
+
+Would you have said yes? 👇 Part 2 coming soon. Follow so you don't miss it.
+
+#shorts #horror #scarystories #creepy #jumpscare #horrorstory #animatedhorror #possession #demon #3am
+
+**Hashtags:** #shorts #horror #scarystories #creepy #jumpscare #horrorstory #animatedhorror #possession #demon #3am
+
+**Tags:** horror shorts, scary story animated, demon possession story, never say yes, the devil made me do it, 3:13 am, jumpscare, creepy animation, horror animation, scary shorts, night vision horror, imitate the dead, mimic horror story, haunted closet, prison visit horror
+
+**TikTok caption:** He told me to never say yes… then my DEAD mom knocked 😨 Would you answer? Part 2 soon 👀 #horror #scarystories #jumpscare #creepy #fyp #animation #demon #3am
