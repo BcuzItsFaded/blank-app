@@ -185,7 +185,7 @@ function room(g, C, t, o = {}) {
   if (c.pose) Object.assign(pose, c.pose);
   const M = mul(C, mul(Tm(CH.x, CH.y), mul(R(c.ang), mul(Tm(0, 96 * CH.s), S(CH.s)))));
   g.save(); g.beginPath(); g.rect(0, 0, W, ap(C, [0, 758])[1]); g.clip(); drawFigure(g, K.pKid, M, pose, { shadow: 1, expr: c.expr }); g.restore();
-  put(g, K.blanket, mul(C, mul(Tm(c.blanketX ?? 1285, 756), S(.84, 1.15))), { shadow: 1.1 });
+  put(g, K.blanket, mul(C, mul(Tm(c.blanketX ?? 1285, 756 + 2 * Math.sin(st(t) * 2.1)), S(.84, 1.15 * (1 + .03 * Math.sin(st(t) * 2.1))))), { shadow: 1.1 });
   if (o.after) o.after(g, C);
   // vignette
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const vg = g.createRadialGradient(960, 540, 300, 960, 540, 1150); vg.addColorStop(0, 'rgba(0,0,12,0)'); vg.addColorStop(1, `rgba(0,0,12,${o.vig ?? .55})`); g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore();
@@ -214,6 +214,7 @@ function night(g, C, t, o = {}) {
   });
   if (o.fire) pool(o.fire[0], o.fire[1], o.fire[2], 'rgba(255,150,60,1)', o.fire[3]);
   applyLight(g); bloom(g, o.bloom ?? .5);
+  if (o.smoke) CHX.forEach((x, i) => { if (i % 2 === 0 || o.smoke > 1) smokeCol(g, z * (x + 45) + C[4], z * (GROUND + 4 - 150) + C[5], t, i, { n: 5, rise: 190, s: z, a: .5, sp: .22, drift: 40 }); });
   drawSnow(g, t, W, H, 0, C); drawSnow(g, t, W, H, 1, C);
 }
 
@@ -309,7 +310,19 @@ function kit2() {
   K.dishes = piece([-130, -230, 130, 30], q => { for (let i = 0; i < 6; i++) { const y = -i * 30 - 4, sx = Math.sin(i * 2.7) * 8; poly(q, [[-110 + sx, y - 12], [110 + sx, y - 12], [86 + sx, y + 8], [-86 + sx, y + 8]], i % 2 ? CREAM : '#e0d2a8', 20 + i); taper(q, [[-82 + sx, y - 2], [0 + sx, y + 2], [82 + sx, y - 2]], 1.8); }
     poly(q, [[-30, -196], [30, -196], [24, -172], [-24, -172]], CREAM, 31); }, { ss: 1.5, col: CREAM, seed: 20 });
 }
-kit(); kit2();
+
+function puffPiece(col, seed) { return piece([-70, -60, 70, 50], q => { for (const [x, y, r] of [[-28, 8, 30], [8, -6, 38], [34, 10, 28], [0, 18, 26]]) fill(q, qq => qq.arc(x, y, r, 0, 7), col); taper(q, [[-30, 0], [-10, -18], [14, -20]], 2.2); taper(q, [[10, 24], [30, 18], [46, 6]], 2.2); }, { ss: 1.6, col, seed }); }
+function kit3() {
+  if (K.k3) return; K.k3 = 1;
+  K.puff = puffPiece('#e6e9f6', 7); K.puffW = puffPiece('#e7d9b4', 8);
+  const printP = col => piece([-28, -18, 28, 18], q => { fill(q, qq => qq.ellipse(0, 0, 24, 12, 0, 0, 7), col); for (const x of [-14, -5, 4, 13]) fill(q, qq => qq.ellipse(x, -13, 3.6, 4.6, 0, 0, 7), col); }, { ss: 1.6, col, seed: 3 });
+  const gprintP = col => piece([-30, -22, 30, 22], q => { fill(q, qq => trace(qq, [[-22, 0], [14, -4], [14, 4]]), col); fill(q, qq => trace(qq, [[-18, -14], [10, -2], [8, 2], [-22, -10]]), col); fill(q, qq => trace(qq, [[-18, 14], [10, 2], [8, -2], [-22, 10]]), col); fill(q, qq => trace(qq, [[-24, -12], [24, -16], [18, -10], [-20, -6]]), col); }, { ss: 1.6, col, seed: 4 });
+  K.printSnow = printP('#9099c8'); K.gprintSnow = gprintP('#9099c8'); K.printRice = printP('#a08652'); K.gprintRice = gprintP('#a08652');
+  K.icicles = piece([-176, -8, 176, 130], q => { for (let i = 0; i < 10; i++) { const x = -158 + i * 35, len = 40 + 70 * rnd(i, 21); fill(q, qq => trace(qq, [[x - 13, 0], [x + 13, 0], [x + 3 * (rnd(i, 22) - .5), len]]), '#dce6ff'); taper(q, [[x, 6], [x, len * .6]], 1.6); } fill(q, qq => qq.rect(-172, -6, 344, 10), '#dce6ff'); }, { ss: 1.5, col: '#dce6ff', seed: 5 });
+  K.ripple = piece([-80, -24, 80, 24], q => { fill(q, qq => qq.ellipse(0, 0, 70, 16, 0, 0, 7), '#c9d2f2'); cut(q, qq => qq.ellipse(0, 0, 58, 11, 0, 0, 7)); }, { ss: 1.5, col: '#c9d2f2', seed: 6 });
+  K.cloud = puffPiece('#efe4c4', 9);
+}
+kit(); kit2(); kit3();
 
 function groundBand(g, col = '#b79e6c', y = 905) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col; g.fillRect(0, y, W, H - y); g.restore(); }
 function dropIn(t, t0, h = 700, d = .22) { const u = t - t0; if (u < 0) return null; const e = u < d ? ei(u / d) : 1; return { dy: -h * (1 - e) - (u > d ? Math.max(0, 20 * Math.exp(-(u - d) * 6) * Math.sin((u - d) * 22)) : 0), u }; }
@@ -319,8 +332,8 @@ function windowAt(g, wm, t, inner) {      // cold pane, falling snow, whatever i
   for (let k = 0; k < 26; k++) { const x = -170 + ((rnd(k, 3) * 340 + Math.sin(st(t) * .9 + k) * 12) % 340), y = -220 + ((rnd(k, 4) * 440 + st(t) * 40) % 440); g.beginPath(); g.arc(x, y, 2.4 + rnd(k, 5) * 2, 0, 7); g.fill(); }
   g.restore(); put(g, K.winF, wm, { shadow: 1 });
 }
-function frostOn(g, wm, u) {       // crystals creep in from the four corners of the glass
-  for (const [sx, sy, cx, cy] of [[1, 1, -158, -208], [-1, 1, 158, -208], [1, -1, -158, 208], [-1, -1, 158, 208]]) put(g, K.frost, mul(wm, mul(Tm(cx, cy), S(sx * .5 * u, sy * .5 * u))), { shadow: .5 });
+function frostOn(g, wm, u, stag = 0) {       // crystals creep in from the four corners of the glass
+  [[1, 1, -158, -208], [-1, 1, 158, -208], [1, -1, -158, 208], [-1, -1, 158, 208]].forEach(([sx, sy, cx, cy], i) => { const ui = eo(Math.max(0, Math.min(1, (u - i * .13 * stag) / (1 - .39 * stag)))); put(g, K.frost, mul(wm, mul(Tm(cx, cy), S(sx * .5 * ui, sy * .5 * ui))), { shadow: .5 }); });
   if (u > .5) put(g, K.frost, mul(wm, mul(Tm(-60, 216), mul(S(.32 * (u - .5) * 2, -.24 * (u - .5) * 2), R(-.25)))), { shadow: .4 });
 }
 const flick = (t, k = 0) => 1 + .09 * Math.sin(st(t) * 17 + k) + .05 * Math.sin(st(t) * 29 + k * 2);
@@ -329,15 +342,32 @@ function candleAt(g, x, y, s, t, o = {}) {
   if (f > .02) { const lean = o.lean || 0; put(g, K.cflame, mul(Tm(x, y - 150 * s), mul(R(lean + Math.sin(st(t) * 13) * .05), S(s * .95 * f, s * 1.05 * f))), { shadow: 0, alpha: Math.min(1, f * 2) }); }
 }
 
+
+function puffBurst(gg, x, y, t, t0, o = {}) {      // a little ring of paper puffs thrown up where something lands or vanishes
+  const u = st(t) - t0; if (u < 0 || u > 1.0) return; const n = o.n || 6;
+  for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i - (n - 1) / 2) * (o.spread || .75) + (rnd(i, 9) - .5) * .35, r = eo(Math.min(1, u / .6)) * (o.r || 90), s = (.35 + .65 * u) * (o.s || 1) * (.65 + .35 * rnd(i, 3)); put(gg, o.warm ? K.puffW : K.puff, mk(x + Math.cos(a) * r * 1.2, y + Math.sin(a) * r * .55, s, u * (i % 2 ? 1 : -1) * 1.5), { shadow: 0, alpha: (1 - u) * (o.a || .9) }); }
+}
+function motes(gg, t, x0, y0, w, h, n = 18, col = '255,236,200', a = .5) {      // dust drifting in a beam of light
+  gg.save(); gg.setTransform(1, 0, 0, 1, 0, 0);
+  for (let k = 0; k < n; k++) { const px = x0 + ((rnd(k, 11) * w + Math.sin(st(t) * .7 + k) * 20 + st(t) * (8 + rnd(k, 12) * 10)) % w), py = y0 + (((rnd(k, 13) * h - st(t) * (6 + rnd(k, 14) * 8)) % h + h) % h); gg.fillStyle = `rgba(${col},${a * (.4 + .6 * rnd(k, 15))})`; gg.beginPath(); gg.arc(px, py, 1.6 + rnd(k, 16) * 2.2, 0, 7); gg.fill(); }
+  gg.restore();
+}
+function smokeCol(gg, x, y, t, k, o = {}) {        // a column of paper puffs that rise, grow and thin out
+  const n = o.n || 6, sc = o.s || 1;
+  for (let j = 0; j < n; j++) { const ph = ((st(t) * (o.sp || .3) + j / n + k * .37) % 1); put(gg, o.warm ? K.puffW : K.puff, mk(x + Math.sin(ph * 7 + k + j) * 22 * sc + ph * (o.drift || 30) * sc, y - ph * (o.rise || 240) * sc, (.22 + ph * .8) * sc, ph * 2 + j), { shadow: 0, alpha: (o.a || .55) * Math.sin(Math.PI * Math.min(1, ph * 1.12)) }); }
+}
+
 // ---------------- the scenes ----------------
 function sceneTitle(g, t) {
   bg(g, 'ink');
-  const M = mul(Tm(1560, 1010), mul(R(Math.sin(st(t) * 1.4) * .02), S(3.7))), pop = ssd(t, .4, 1.1);
+  const M = mul(Tm(1560, 1010), mul(R(Math.sin(st(t) * 1.4) * .02), S(3.7 * (1 + .008 * Math.sin(st(t) * 2.4))))), pop = ssd(t, .4, 1.1), blink = (t % 1.7) > 1.55 ? .15 : 1;
   glow(1520, 620, 1000, 'rgba(120,16,34,1)', .45 * pop);
   const eye = ap(M, [28, -73]);
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = pop * (1 - ssd(t, 3.2, 3.5)); g.fillStyle = '#f1a431'; g.beginPath(); g.ellipse(eye[0], eye[1], 40, 20, -.1, 0, 7); g.fill(); g.restore();
-  glow(eye[0], eye[1], 260, 'rgba(255,170,60,1)', .5 * pop);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = pop * blink * (1 - ssd(t, 3.2, 3.5)); g.fillStyle = '#f1a431'; g.beginPath(); g.ellipse(eye[0], eye[1], 40, 20, -.1, 0, 7); g.fill(); g.restore();
+  glow(eye[0], eye[1], 260, 'rgba(255,170,60,1)', .5 * pop * blink);
+  motes(g, t, 1100, 300, 800, 700, 26, '255,170,70', .7);
   put(g, K.crone.head('smile'), M, { shadow: 1.4, alpha: pop });
+  drawSnow(g, t, W, H, 1, C0);
   word(g, 'FRAU PERCHTA', 128, PAL.red, 600, 330, t, 1.0, { gap: .09, shadow: 1.6 });
   const s2 = tm('THE BELLY-SLITTER OF THE TWELVE NIGHTS', 34, 700, '#e6dcc0', 77), q = st(t - 2.3);
   if (q >= 0) put(g, s2, [1, 0, 0, 1, 600 - s2.w / 2, 530], { shadow: 1.1, alpha: Math.min(1, q * 4) });
@@ -348,15 +378,19 @@ function sceneFrost(g, t) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0d1230'; g.fillRect(0, 930, W, 150); g.restore();
   const lit = o => { };
   windowAt(g, wm, t, null);
-  frostOn(g, wm, u);
+  frostOn(g, wm, u, 1);
+  put(g, K.icicles, mul(wm, mul(Tm(0, -206), S(1, .15 + .85 * ssd(t, 7, 12.8)))), { shadow: .6 });
+  motes(g, t, 100, 420, 520, 540, 16, '255,200,130', .55);
   const dr = ssd(t, T.creak, T.creak + .8) * (1 - ssd(t, T.creak + 1.6, T.creak + 2.4));
   candleAt(g, 330, 960, 1.9, t, { lean: .22 * dr + .04 });
+  { const dp = ((st(t) * .12) % 1); put(g, K.drop, mk(311, 960 - 150 * 1.9 + 40 + dp * 200 * 1.9 * .6, .8 + .5 * (1 - dp)), { shadow: 0, alpha: .9 * Math.sin(Math.PI * Math.min(1, dp * 1.1)) }); smokeCol(g, 330, 960 - 150 * 1.9 - 120, t, 1, { n: 4, rise: 150, s: .5, a: .25, sp: .5 }); }
   glow(330, 700, 700, 'rgba(255,170,70,1)', .28 * flick(t));
   wash(g, .25 + .1 * ssd(t, 11, 13), '0,0,14');
 }
 function sceneVillage(g, t) {
   const u = t - 13, C = cam(1200 + u * 90, 600, 1);
-  night(g, C, t, { lit: (i, wi) => (i + wi) % 3 === 1 ? 0 : 1 });
+  night(g, C, t, { smoke: 1, lit: (i, wi) => ((i + wi) % 3 === 1 ? 0 : 1) * (.88 + .12 * Math.sin(st(t) * 7 + i * 3 + wi * 2)) });
+  { const wx = 1900 + (t - 13) * 70, ts = st(t), a = ssd(t, 16.5, 18) * (1 - ssd(t, 22, 22.8)); if (a > 0) drawFigure(g, K.crone, mul(C, mk(wx, GROUND + 170, .8, 0)), { ...poseWalk(ts, { hz: .9, amp: .6 }), lean: .45, head: -.35 }, { shadow: 0, alpha: .85 * a, filter: 'brightness(.05)' }); }
   tag(g, 'AUSTRIA', 520, 170, t, T.aus, { size: 52 }); tag(g, 'BAVARIA', 1150, 300, t, T.bav, { size: 52 });
   const cf = ssd(t, T.coal, T.coal + .3) * (1 - ssd(t, T.coal + 2.5, T.coal + 3));
   if (cf > 0) { put(g, K.moon, mk(1640, 440, 2.2), { shadow: 1, alpha: cf }); put(g, K.coal, mk(1640, 440, 2.2, .1), { shadow: 1.1, alpha: cf }); put(g, K.slash, mk(1640, 440, 1.3, 0), { shadow: 0, alpha: ssd(t, T.coal + 1, T.coal + 1.3) * cf }); }
@@ -366,9 +400,12 @@ function sceneTrail(g, t) {
   bg(g, 'rice'); const u = t - 23, ts = st(t);
   put(g, K.farR, mul(C0, Tm(2100 - u * 6, 690)), { shadow: .6 }); put(g, K.midR, mul(C0, Tm(1700 - u * 10, 790)), { shadow: .6 });
   groundBand(g);
+  [[300, 215, 2.6], [980, 270, 3.4], [1560, 200, 2.8]].forEach(([x, y, s], i) => put(g, K.cloud, mk(((x + u * (12 + i * 5)) % 2300) - 150, y + Math.sin(u * .6 + i) * 8, s), { shadow: .5, alpha: .85 }));
   const kx = lerp(-260, 800, eo(seg(t, 23.2, 29.4))), walking = t < 29.4;
+  for (let k = 0; k < 12; k++) { const px = -200 + k * 95; if (px < kx - 50 && px > -100) put(g, k % 2 ? K.printRice : K.gprintRice, mk(px, 972 + (k % 2) * 12, k % 2 ? 1.4 : 1.5, 0), { shadow: .3, alpha: .9 * ssd(kx, px + 20, px + 90) }); }
   const pose = walking ? { ...poseWalk(ts, { hz: 1.0, amp: .7 }), lean: .5, head: -.4 } : { ...poseIdle(ts), lean: .5, head: -.4 };
   const r = drawFigure(g, K.crone, mk(kx, 935, 2.7), pose, { shadow: 1.3, expr: 'smile' }), Ms = r.Ms;
+  if (walking && t > 23.6) for (let k = 0; k < 2; k++) { const ph = (t * 1.0 + k * .5) % 1; if (ph < .5) put(g, K.puffW, mk(kx - 60 - ph * 60, 960 - ph * 30, .22 + ph * .5, ph * 3), { shadow: 0, alpha: .55 * (1 - ph * 2) }); }
   const ca = ssd(t, T.chimney, T.chimney + .3) * (1 - ssd(t, 27.4, 28)); if (ca > 0) { put(g, K.chimney, mk(1520, 520, 1.8), { shadow: 1.1, alpha: ca }); put(g, K.slash, mk(1520, 440, 1.5), { shadow: 0, alpha: ca * ssd(t, T.chimney + .8, T.chimney + 1.1) }); }
   for (let i = 0; i < 12; i++) { const q = st(t - (T.moons + i * .1)); if (q >= 0) { const s = q < .09 ? 1.3 : 1; put(g, K.moonG, mk(360 + i * 110, 110, .5 * s), { shadow: .8 }); } }
   tag(g, 'HUNCHED', 300, 300, t, T.hunched, { to: ap(Ms.torso, [-50, -90]) });
@@ -381,9 +418,13 @@ function scenePeer(g, t) {
   const rise = ssd(t, T.peerIn - .6, T.peerIn + 1.2);
   windowAt(g, wm, t, () => {
     glow(0, 0, 400, 'rgba(255,240,200,1)', 0);
-    put(g, K.crone.head('smile'), mul(wm, mul(Tm(40 + (1 - rise) * 90, 70 + (1 - rise) * 160), S(.95))), { shadow: 0, filter: 'brightness(0)', alpha: ssd(t, T.peerIn - .6, T.peerIn + .2) });
+    const M2 = mul(wm, mul(Tm(40 + (1 - rise) * 90, 70 + (1 - rise) * 160 + Math.sin(st(t) * 1.6) * 3), mul(R(Math.sin(st(t) * .8) * .05 - .04 * (1 - rise)), S(.95 * (1 + .01 * Math.sin(st(t) * 2.5))))));
+    const al = ssd(t, T.peerIn - .6, T.peerIn + .2), eye = ap(M2, [28, -73]), bl = (t % 2.3) > 2.15 ? .1 : 1, mo = ap(M2, [96, -8]), fg = .5 + .5 * Math.sin(st(t) * 2.6);
+    put(g, K.crone.head('smile'), M2, { shadow: 0, filter: 'brightness(0)', alpha: al });
+    glow(eye[0], eye[1], 70, 'rgba(255,170,60,1)', .8 * al * bl * ssd(t, T.peerIn + .5, T.peerIn + 1.2)); 
+    put(g, K.puff, mk(mo[0] + 40, mo[1] - 5, .75 + .35 * fg), { shadow: 0, alpha: .4 * fg * al * rise });
   });
-  frostOn(g, wm, .55);
+  frostOn(g, wm, .55 + .15 * ssd(t, 36, 42), 1);
   tag(g, 'YOUR WORK', 1560, 250, t, T.work, { size: 64 });
   wash(g, .18, '0,0,14');
 }
@@ -392,11 +433,12 @@ function sceneWinter(g, t) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0f1430'; g.fillRect(0, 860, W, 220); g.restore(); put(g, K.floor, Tm(960, 860), { shadow: .8 });
   const wm = mul(Tm(420, 440), S(1.5)); windowAt(g, wm, t, null); frostOn(g, wm, .5);
   const snow = ssd(t, 43, 52); put(g, piece([-200, -80, 200, 30], q => fill(q, qq => trace(qq, [[-190, 20], ...sawEdge([[-190, 20], [190, 20]], 14, 26, 1, .5, 5).map(p => [p[0], p[1] - 14]), [190, 20]]), '#dce6ff'), { ss: 1, col: '#dce6ff', seed: 3 }), mul(Tm(420, 650), S(1, .3 + 1.8 * snow)), { shadow: .8 });
-  const fire = 1 - ssd(t, 46, 51) * .85; glow(1580, 760, 800, 'rgba(255,140,50,1)', .55 * fire);
+  const fire = (1 - ssd(t, 46, 51) * .85) * flick(t, 3); glow(1580, 760, 800, 'rgba(255,140,50,1)', .55 * fire);
+  motes(g, t, 1450, 520, 260, 380, 12, '255,170,70', .8 * fire);
   put(g, K.doorP, mk(1580, 900, 1.2, 0), { shadow: 0, alpha: 0 });
-  for (let i = 0; i < 3; i++) put(g, K.fire[i], mk(1500 + i * 60, 900, (1.2 + (i === 2 ? .6 : 0)) * fire, Math.sin(ts * 8 + i) * .06), { shadow: 0 });
+  for (let i = 0; i < 3; i++) put(g, K.fire[i], mk(1500 + i * 60, 900, (1.2 + (i === 2 ? .6 : 0)) * fire * (1 + .08 * Math.sin(ts * 11 + i * 2)), Math.sin(ts * 8 + i) * .09), { shadow: 0 });
   put(g, K.table, mk(1000, 760, 1.5), { shadow: 1.2 });
-  T.loaves.forEach((tl, i) => { const q = 1 - ssd(t, tl, tl + .35); if (q > .01) put(g, K.loaf, mk(800 + i * 130, 748, 1.4 * q, 0), { shadow: 1, alpha: q }); });
+  T.loaves.forEach((tl, i) => { const q = 1 - ssd(t, tl, tl + .35); if (q > .01) put(g, K.loaf, mk(800 + i * 130, 748, 1.4 * q, 0), { shadow: 1, alpha: q }); puffBurst(g, 800 + i * 130, 740, t, tl + .1, { r: 70, n: 5, s: .8, warm: 1 }); });
   put(g, K.bowlEmpty, mk(1250, 750, .7), { shadow: 1 });
   const lm = ssd(t, T.loom, T.loom + 1.4);
   if (lm > 0) { g.save(); g.beginPath(); g.rect(0, 0, W, 860); g.clip(); drawFigure(g, K.crone, mk(lerp(2300, 1250, lm), 880, -4.4, 0), { ...poseIdle(ts), lean: .3, head: -.25 }, { shadow: 0, alpha: .75 * lm, filter: 'brightness(0) blur(4px)' }); g.restore(); }
@@ -407,30 +449,36 @@ function sceneRules(g, t) {
   const ts = st(t), st2 = stampPiece('NO IDLENESS', 'BEFORE THE FEAST'), q0 = dropIn(t, T.noIdle, 500);
   if (q0) put(g, st2, mul(Tm(960, 140 + q0.dy), S(.85)), { shadow: 1.2 });
   let d = dropIn(t, T.thread);
-  if (d) { const ang = st(t - T.thread) * 5; put(g, K.wheelStand, mk(370, 905 + d.dy, 1.55), { shadow: 1.2 }); put(g, K.wheel, mul(mk(370 - 20 * 1.55, 905 - 190 * 1.55 + d.dy, 1.55), R(ang)), { shadow: 1.2 }); tag(g, 'SPIN WOOL', 370, 290, t, T.thread + .35, { size: 34 }); }
-  d = dropIn(t, T.chore); if (d) { put(g, K.broom, mk(850, 905 + d.dy, 1.4, Math.sin(st(t) * 5) * .05 * ssd(t, T.chore + .5, T.chore + 1)), { shadow: 1.2 }); tag(g, 'FINISH CHORES', 850, 290, t, T.chore + .35, { size: 34 }); }
+  for (const [x, t0] of [[370, T.thread], [850, T.chore], [1290, T.table], [1720, T.porridge]]) puffBurst(g, x, 905, t, t0 + .22, { r: 120, n: 7, s: .8, warm: 1, spread: .5 });
+  if (d) { const ang = st(t - T.thread) * 5; put(g, K.wheelStand, mk(370, 905 + d.dy, 1.55), { shadow: 1.2 }); put(g, K.wheel, mul(mk(370 - 20 * 1.55, 905 - 190 * 1.55 + d.dy, 1.55), R(ang)), { shadow: 1.2 }); { const pr = ssd(t, T.thread + .5, T.chore + 5); put(g, K.wool, mk(560, 905 - 205 * 1.55 + d.dy + 20, .06 + .2 * pr, st(t) * 4), { shadow: .8, alpha: ssd(t, T.thread + .4, T.thread + .8) }); }
+    tag(g, 'SPIN WOOL', 370, 290, t, T.thread + .35, { size: 34 }); }
+  d = dropIn(t, T.chore); if (d) { put(g, K.broom, mk(850 + 55 * Math.sin(st(t) * 5) * ssd(t, T.chore + .5, T.chore + 1), 905 + d.dy, 1.4, Math.sin(st(t) * 5) * .16 * ssd(t, T.chore + .5, T.chore + 1)), { shadow: 1.2 }); if (t > T.chore + .6 && t < T.table + .3) smokeCol(g, 850 + 55 * Math.sin(st(t) * 5), 890, t, 5, { n: 4, rise: 70, s: .55, a: .55, sp: .9, warm: 1 });
+    tag(g, 'FINISH CHORES', 850, 290, t, T.chore + .35, { size: 34 }); }
   d = dropIn(t, T.table);
-  if (d) { put(g, K.table, mk(1290, 905 - 300 * 1.1 + d.dy, 1.1), { shadow: 1.2 }); for (let i = 0; i < 3; i++) { const a = 1 - ssd(t, T.table + 1.3 + i * .4, T.table + 1.6 + i * .4); if (a > .01) put(g, K.plate, mk(1170 + i * 120, 905 - 300 * 1.1 + d.dy - 18, 1.0 * a), { shadow: .9, alpha: a }); } tag(g, 'CLEAR THE TABLE', 1290, 290, t, T.table + .35, { size: 34 }); }
+  if (d) { put(g, K.table, mk(1290, 905 - 300 * 1.1 + d.dy, 1.1), { shadow: 1.2 }); for (let i = 0; i < 3; i++) { const a = 1 - ssd(t, T.table + 1.3 + i * .4, T.table + 1.6 + i * .4); puffBurst(g, 1170 + i * 120, 880 - 330 * 1.0, t, T.table + 1.3 + i * .4 + .15, { r: 50, n: 4, s: .6 }); if (a > .01) put(g, K.plate, mk(1170 + i * 120, 905 - 300 * 1.1 + d.dy - 18, 1.0 * a), { shadow: .9, alpha: a }); } tag(g, 'CLEAR THE TABLE', 1290, 290, t, T.table + .35, { size: 34 }); }
   d = dropIn(t, T.porridge); if (d) { put(g, K.bowlFull, mk(1720, 880 + d.dy, 1.5), { shadow: 1.2 }); [0, 1, 2].forEach(i => put(g, K.steam[i], mk(1690 + i * 30, 750 + d.dy - ((st(t) * 40 + i * 33) % 90), 1.3), { shadow: 0, alpha: .75 * (d.u > .3 ? 1 : 0) })); tag(g, 'HER PORRIDGE', 1720, 380, t, T.porridge + .35, { size: 34 }); }
 }
 function sceneShoe(g, t) {
   bg(g, 'ink'); const ts = st(t);
   glow(900, 760, 800, 'rgba(255,200,120,1)', .35);
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0f1430'; g.fillRect(0, 880, W, 200); g.restore(); put(g, K.floor, Tm(960, 880), { shadow: .8 });
-  const sp = ssd(t, T.spotless, T.spotless + .5); put(g, K.spindle, mk(330, 880, 2.2), { shadow: 1.1, alpha: sp }); tag(g, 'SPOTLESS', 700, 200, t, T.spotless, { size: 52 }); tag(g, 'EMPTY SPINDLE', 640, 400, t, T.spindle, { size: 44, to: [335, 520] });
-  put(g, K.shoe, mk(900, 905, 3.0), { shadow: 1.2 });
+  const sp = ssd(t, T.spotless, T.spotless + .5); put(g, K.spindle, mk(330, 880, 2.2), { shadow: 1.1, alpha: sp }); motes(g, t, 500, 200, 800, 600, 18, '255,236,200', .5);
+  tag(g, 'SPOTLESS', 700, 200, t, T.spotless, { size: 52 }); tag(g, 'EMPTY SPINDLE', 640, 400, t, T.spindle, { size: 44, to: [335, 520] });
+  { const bu = t - T.coin - .55; put(g, K.shoe, mk(900, 905, 3.0, bu > 0 ? .05 * Math.sin(bu * 22) * Math.exp(-bu * 4) : 0), { shadow: 1.2 }); }
   const give = ssd(t, 73.1, T.coin), r = drawFigure(g, K.crone, mk(1460, 950, -2.3, 0), { ...poseIdle(ts), lean: .3, head: -.25, sF: F(.6 + .9 * give), eF: F(.4 + .3 * give) }, { shadow: 1.2, expr: 'smile' });
   const fu = seg(t, T.coin, T.coin + .55);
-  if (t < T.coin + .55) put(g, K.coin, mk(lerp(r.hand[0] - 10, 870, eo(fu)), lerp(r.hand[1] + 20, 800, ei(fu)) + (t < T.coin ? 0 : 0), 1.2, fu * 9), { shadow: 1 });
+  if (t < T.coin + .55) put(g, K.coin, mul(Tm(lerp(r.hand[0] - 10, 870, eo(fu)), lerp(r.hand[1] + 20, 800, ei(fu))), mul(R(fu * 2), S(Math.max(.12, Math.abs(Math.cos(fu * 17))) * 1.2, 1.2))), { shadow: 1 });
+  else { const bu = t - T.coin - .55, by = -34 * Math.abs(Math.sin(bu * 9)) * Math.exp(-bu * 3.2); put(g, K.coin, mk(870, 800 + by, 1.2), { shadow: 1, alpha: 1 }); glow(870, 790, 220, 'rgba(255,250,220,1)', .45 * (.7 + .3 * Math.sin(st(t) * 6))); for (let i = 0; i < 3; i++) put(g, K.star, mk(870 + [-70, 60, 10][i], 760 + [10, -20, -70][i], .3 + .22 * Math.abs(Math.sin(st(t) * 5 + i * 2)), st(t) * .4 + i), { shadow: 0, alpha: .9 }); puffBurst(g, 900, 880, t, T.coin + .6, { r: 70, n: 5, s: .6, a: .6 }); }
   const sq = st(t - (T.coin + .55)); if (sq >= 0 && sq < 1.2) for (let i = 0; i < 4; i++) { const a = i * 1.7 + 1, k = eo(Math.min(1, sq / .8)); put(g, K.star, mk(900 + Math.cos(a) * 120 * k, 800 + Math.sin(a) * 90 * k - 20, (1 - sq / 1.2) * .9, a), { shadow: 0, alpha: 1 - sq / 1.2 }); }
-  if (t > T.coin + .55) tag(g, 'A SILVER COIN', 960, 200, t, T.coin + 1.0, { size: 56 });
+  if (t > T.coin + .55) tag(g, 'A SILVER COIN', 1000, 330, t, T.coin + 1.0, { size: 56 });
 }
 function sceneLazy(g, t) {
   bg(g, 'ink'); groundBand(g, '#0f1430'); const dim = ssd(t, T.dim, 84.6);
   glow(1100, 700, 900, 'rgba(255,170,90,1)', .3 * (1 - dim));
-  let d = dropIn(t, T.wool); if (d) { put(g, K.wool, mk(560, 880 + d.dy, 2.4), { shadow: 1.3 }); tag(g, 'UNSPUN WOOL', 560, 520, t, T.wool + .35, { size: 44 }); }
-  d = dropIn(t, T.bowl); if (d) { put(g, K.bowlEmpty, mk(1060, 880 + d.dy, 2.0), { shadow: 1.3 }); tag(g, 'NO PORRIDGE', 1060, 560, t, T.bowl + .35, { size: 44 }); }
+  let d = dropIn(t, T.wool); if (d) { const un = ssd(t, T.wool + .6, 83); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#a81c2a'; const sp = []; for (let i = 0; i <= 18; i++) sp.push([640 + un * 360 * i / 18, 905 + Math.sin(i * .7 + st(t) * 1.5) * 8 * un - 6]); const rb = ribbon(sp, 5, 3); g.beginPath(); g.moveTo(...rb[0]); for (const p of rb) g.lineTo(...p); g.fill(); g.restore(); put(g, K.wool, mk(560, 880 + d.dy, 2.4, .03 * Math.sin(st(t) * 2.2)), { shadow: 1.3 }); puffBurst(g, 560, 900, t, T.wool + .22, { r: 100, n: 6, s: .8, warm: 1 }); tag(g, 'UNSPUN WOOL', 560, 520, t, T.wool + .35, { size: 44 }); }
+  d = dropIn(t, T.bowl); if (d) { put(g, K.bowlEmpty, mk(1060, 880 + d.dy, 2.0, .04 * Math.sin(Math.max(0, d.u - .22) * 16) * Math.exp(-Math.max(0, d.u - .22) * 4)), { shadow: 1.3 }); puffBurst(g, 1060, 900, t, T.bowl + .22, { r: 100, n: 6, s: .8, warm: 1 }); tag(g, 'NO PORRIDGE', 1060, 560, t, T.bowl + .35, { size: 44 }); }
   candleAt(g, 1620, 930, 2.3, t, { f: 1 - ssd(t, T.dim, 84.4) * 1.0 });
+  if (t > 83.9) smokeCol(g, 1620, 930 - 150 * 2.3 - 20, t, 3, { n: 5, rise: 220, s: .9, a: .5, sp: .45, drift: 20 });
   wash(g, .7 * dim, '0,0,10');
 }
 function sceneBed(g, t) {
@@ -447,13 +495,14 @@ function sceneBed(g, t) {
       }
     }
   });
+  if (open > .3) motes(g, t, 1250, 330, 330, 540, 14, '200,215,255', .55 * open);
   wash(g, .08 * (1 - open), '0,0,10');
 }
 function sceneStuff(g, t) {
   bg(g, 'ink'); glow(960, 540, 1100, 'rgba(120,30,40,1)', .3);
   const items = [[480, T.knifeTag, 'RUSTED IRON KNIFE'], [960, T.straw, 'A HANDFUL OF STRAW'], [1440, T.stones, 'RIVER STONES']];
   items.forEach(([x, t0, label], i) => {
-    const d = dropIn(t, t0 - .4, 700); if (!d) return; const rot = (i - 1) * .04;
+    const d = dropIn(t, t0 - .4, 700); if (!d) return; const lu = Math.max(0, d.u - .22), rot = (i - 1) * .04 + .09 * Math.exp(-lu * 4) * Math.sin(lu * 16) * (i % 2 ? -1 : 1); puffBurst(g, x, 840, t, t0 - .4 + .22, { r: 120, n: 7, s: .9, warm: 1, spread: .5 });
     put(g, K.card, mul(Tm(x, 500 + d.dy), mul(R(rot), S(.9))), { shadow: 1.4 });
     const M = mul(Tm(x, 500 + d.dy), R(rot));
     if (i === 0) put(g, K.knife, mul(M, mul(Tm(0, 0), mul(R(-.5), S(.78)))), { shadow: 1 });
@@ -469,25 +518,28 @@ function sceneCandle(g, t) {
   put(g, K.candle, mk(960, 800, 3.2), { shadow: 1.2 });
   if (!snap) put(g, K.cflame, mul(Tm(960, 800 - 150 * 3.2), mul(R(Math.sin(st(t) * 13) * .06), S(3.1 * flick(t), 3.4 * flick(t)))), { shadow: 0 });
   else { const pts = []; for (let i = 0; i < 12; i++) pts.push([960 + 20 * Math.sin(i * .6 + since * 4), 322 - i * 20]); put(g, piece([0, 0, 2, 2], () => { }), C0, {}); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = .5 * (1 - ssd(t, T.snap + .2, T.snap + 1.4)); g.fillStyle = '#c9c2d8'; g.beginPath(); const rb = ribbon(pts, 7, 2); g.moveTo(...rb[0]); for (const p of rb) g.lineTo(...p); g.fill(); g.restore(); }
-  wash(g, snap ? .35 + .62 * ssd(t, T.snap + .15, T.snap + .6) : .1, '0,0,6'); wash(g, ssd(t, 101.4, 101.9) * .0);
+  wash(g, snap ? .35 + .62 * ssd(t, T.snap + .15, T.snap + .6) : .1, '0,0,6');
+  if (snap) smokeCol(g, 960, 322, since + 3, 2, { n: 7, rise: 330, s: 1.0, a: .32 * (1 - ssd(t, T.snap + 1.2, T.snap + 2.2)), sp: .35, drift: 50 });
 }
 function sceneSink(g, t) {
   bg(g, 'indigo'); const ts = st(t), z = 1 + .06 * ssd(t, 102, 109);
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0f1430'; g.fillRect(0, 700, W, 380); g.restore();
-  const wm = mul(Tm(1350, 300), S(1.15 * z)); windowAt(g, wm, t, () => { put(g, K.crone.head('smile'), mul(wm, mul(Tm(-30, 90), S(.6))), { shadow: 0, filter: 'brightness(0)', alpha: .9 * ssd(t, T.figure, T.figure + 1.2) * (1 - ssd(t, T.figure + 2.6, T.figure + 3.2)) }); }); frostOn(g, wm, .7);
+  const wm = mul(Tm(1350, 300), S(1.15 * z)); windowAt(g, wm, t, () => { put(g, K.crone.head('smile'), mul(wm, mul(Tm(-30, 90), S(.6))), { shadow: 0, filter: 'brightness(0)', alpha: .9 * ssd(t, T.figure, T.figure + 1.2) * (1 - ssd(t, T.figure + 2.6, T.figure + 3.2)) }); { const fa = ssd(t, T.figure + .8, T.figure + 1.4) * (1 - ssd(t, T.figure + 2.6, T.figure + 3.2)), e2 = ap(mul(wm, Tm(-30, 90)), [28 * .6, -73 * .6]); glow(e2[0], e2[1], 60, 'rgba(255,170,60,1)', .8 * fa * ((t % 2.1) > 1.95 ? .1 : 1)); } }); frostOn(g, wm, .55 + .2 * ssd(t, 102, 109), 1);
   put(g, K.counter, mk(960, 760, 1.5), { shadow: 1.2 }); put(g, K.basin, mk(960, 748, 1.5), { shadow: 1 });
-  put(g, K.dishes, mk(700, 748, 1.9), { shadow: 1.2 }); put(g, K.dishes, mk(1000, 748, 1.4), { shadow: 1.1 });
-  put(g, K.tapP, mk(1350, 760, 1.6), { shadow: 1 });
-  const dp = ((t * 1.1) % 1), dy = 760 - 90 + ei(dp) * 80; if (dp < .9) put(g, K.drop, mk(1400, dy, 1.2), { shadow: 0 });
+  put(g, K.dishes, mk(700, 748, 1.9), { shadow: 1.2 }); put(g, K.dishes, mk(960, 748, 1.3), { shadow: 1.1 });
+  put(g, K.tapP, mk(1170, 748, 1.5), { shadow: 1 });
+  smokeCol(g, 840, 700, t, 4, { n: 4, rise: 140, s: .8, a: .22, sp: .3, drift: 16 });
+  const dp = ((st(t) * 1.1) % 1), dy = 660 + ei(Math.min(1, dp / .75)) * 90; if (dp < .75) put(g, K.drop, mk(1262, dy, 1.2), { shadow: 0 }); else { const ru = (dp - .75) / .25; put(g, K.ripple, mk(1262, 758, .35 + ru * .7), { shadow: 0, alpha: .8 * (1 - ru) }); }
   tag(g, 'CHRISTMAS EVE', 500, 230, t, T.dec24, { size: 64 });
   wash(g, .15, '0,0,14');
 }
 function sceneCount(g, t) {
   const u = t - 109, ts = st(t), C = cam(1850, 660, 1.2), lit = 1 - ssd(t, T.windowOff, T.windowOff + .4);
-  night(g, C, t, { amb: 'rgb(110,115,170)', lit: (i, wi) => i === 3 ? lit : 0 });
+  night(g, C, t, { amb: 'rgb(110,115,170)', smoke: 2, lit: (i, wi) => i === 3 ? lit * (.88 + .12 * Math.sin(st(t) * 6 + wi)) : 0 });
   const ap2 = ssd(t, 109, 110);
-  drawFigure(g, K.crone, mul(C, mk(1560, GROUND + 120, 1.05, 0)), { ...poseIdle(ts), lean: .45, head: -.35 }, { shadow: 1, filter: 'brightness(.6)', alpha: ap2 });
-  T.tally.forEach((tt, i) => { const q = st(t - tt); if (q < 0) return; const s = q < .09 ? 1.25 : 1; if (i < 4) put(g, K.tally, mk(400 + i * 60, 220, s * .9), { shadow: 1, alpha: 1 }); else put(g, K.slash, mk(490, 220, .8 * s, 0), { shadow: 1 }); });
+  const cr = drawFigure(g, K.crone, mul(C, mk(1560, GROUND + 120, 1.05, 0)), { ...poseIdle(ts), lean: .45 + .02 * Math.sin(ts * 2), head: -.35 + .08 * Math.sin(ts * .8) }, { shadow: 1, filter: 'brightness(.6)', alpha: ap2 });
+  { const mo = ap(cr.Ms.head, [96, -8]), bu = ((t * .5) % 1); put(g, K.puff, mk(mo[0] + bu * 70, mo[1] - bu * 40, .14 + bu * .4), { shadow: 0, alpha: .6 * (1 - bu) * ap2 }); }
+  T.tally.forEach((tt, i) => { const q = st(t - tt); if (q < 0) return; const s = q < .09 ? 1.25 : 1; if (i < 4) put(g, K.tally, mul(Tm(400 + i * 60, 220), S(s * .9, s * .9 * eo(Math.min(1, q / .25)))), { shadow: 1, alpha: 1 }); else put(g, K.slash, mk(490, 220, .8 * s, 0), { shadow: 1 }); });
   { const q = st(t - T.slash); if (q >= 0) put(g, K.tally, mk(640, 220, .9 * (q < .09 ? 1.25 : 1)), { shadow: 1 }); }
   wash(g, ssd(t, T.black, T.black + .5), '0,0,0');
 }
