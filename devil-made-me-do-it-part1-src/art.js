@@ -37,7 +37,7 @@
       <rect y="1200" width="900" height="400" fill="#10141e"/><path d="M0 1200 H900" stroke="#05070c" stroke-width="8"/>`);
     const cx = o.cx ?? 560;
     const closet = html(p, `<g><rect x="${cx}" y="380" width="300" height="840" fill="#020204"/><g class="hang">${[0, 1, 2, 3].map(i => `<path d="M${cx + 40 + i * 64} 450 l-26 40 v250 h52 v-250Z" fill="#0a0a10" opacity=".9"/>`).join('')}</g>
-      <g class="eyes" opacity="0"><ellipse cx="${cx + 120}" cy="640" rx="7" ry="4" fill="#e8e0d0"/><ellipse cx="${cx + 160}" cy="640" rx="7" ry="4" fill="#e8e0d0"/></g>
+      <g class="eyes" opacity="0"><ellipse cx="${cx + 120}" cy="640" rx="16" ry="9" fill="#ff3a2a" opacity=".35"/><ellipse cx="${cx + 160}" cy="640" rx="16" ry="9" fill="#ff3a2a" opacity=".35"/><ellipse cx="${cx + 120}" cy="640" rx="8" ry="4.5" fill="#fff0e0"/><ellipse cx="${cx + 160}" cy="640" rx="8" ry="4.5" fill="#fff0e0"/></g>
       <g style="transform-box:fill-box"><rect class="dl" x="${cx}" y="380" width="150" height="840" fill="#2a2c38" stroke="#0a0a10" stroke-width="5" style="transform-box:fill-box"/></g>
       <rect class="dr" x="${cx + 150}" y="380" width="150" height="840" fill="#262834" stroke="#0a0a10" stroke-width="5" style="transform-box:fill-box"/><rect x="${cx - 14}" y="366" width="328" height="20" fill="#1c1e28"/></g>`).firstChild;
     const q = s => closet.querySelector(s);
