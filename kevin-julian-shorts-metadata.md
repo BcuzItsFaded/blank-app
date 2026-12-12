@@ -216,3 +216,22 @@ Dalia's shadow waved at her father before she did. After two years of silence, h
 **Hashtags:** #shorts #horrorstory #smarthome #creepy #animatedhorror #midnightmarkdown #scarystories
 **Tags:** midnight markdown, home sweet home, smart house horror, haunted smart home, AI house horror, animated horror short, creepy animation, horror anthology, scary story animated, dark comedy horror
 **TikTok:** Never trust a house that loves you 🏠🔒 Battery backup at 12%... #horror #smarthome #creepy #animation
+
+---
+
+## The Devil Made Me Do It — Part 1: Never Say Yes
+
+**Title:** My Dead Mom Knocked… Never Say Yes 😱 | The Devil Made Me Do It (Part 1) #shorts
+
+**Description:**
+My brother killed our parents and only said five words at his trial: "The devil made me do it." Three weeks later, something started whispering my name from the closet at 3:13 AM… and then I heard my mother's voice outside my door.
+
+Would you have said yes? 👇 Part 2 coming soon. Follow so you don't miss it.
+
+#shorts #horror #scarystories #creepy #jumpscare #horrorstory #animatedhorror #possession #demon #3am
+
+**Hashtags:** #shorts #horror #scarystories #creepy #jumpscare #horrorstory #animatedhorror #possession #demon #3am
+
+**Tags:** horror shorts, scary story animated, demon possession story, never say yes, the devil made me do it, 3:13 am, jumpscare, creepy animation, horror animation, scary shorts, night vision horror, imitate the dead, mimic horror story, haunted closet, prison visit horror
+
+**TikTok caption:** He told me to never say yes… then my DEAD mom knocked 😨 Would you answer? Part 2 soon 👀 #horror #scarystories #jumpscare #creepy #fyp #animation #demon #3am
