@@ -1,0 +1,22 @@
+Frau Perchta: The Belly-Slitter of the Twelve Nights — a red paper-cut film (made with the Lemo-Opuscar "Red Paper-cut" style)
+
+Picture
+- Everything is procedurally generated in code (Canvas2D): paper textures, cut shapes, the jointed crone and cast, the bedroom, the alpine village, lighting. No images or footage are used.
+- Engine modules (paper.js, rig.js, motifs.js, light.js, hud.js, village.js, tuanhua.js) are copied from the Lemo-Opuscar Red Paper-cut demo (github.com/lemomo-ai/lemo-opuscar). Check that repository for its licence terms.
+- cast.js is built after the library's own jointed girl figure (girl.js), with a new crone (kerchief, hooked nose, hunched back, one human shoe and one swan's foot); pieces.js and main.js are new.
+
+Fonts (bundled in fonts/)
+- Fraunces by Undercase Type — SIL Open Font License 1.1 (fonts/OFL-Fraunces.txt)
+- Ma Shan Zheng — SIL Open Font License 1.1 (fonts/OFL-MaShanZheng.txt)
+
+Voice
+- Kokoro-82M (hexgrad), voice bm_george — Apache License 2.0, run offline via kokoro-onnx (MIT). The name is spelled "Perkhta" in the spoken text so the voice says it clearly; the subtitles use the proper spelling.
+
+Music and sound
+- The sparse score is original: guqin and pipa notes from the physical-model plucked-string synthesiser in the library (core/audio/pluck.py) plus a synthesised drone.
+- All sound effects (snow steps, spinning wheel, broom, door, candle, coin, paper, scissors) are synthesised in mix.py with numpy/scipy. No recordings are used.
+
+Narration text
+- The narration script is the user's own. Frau Perchta (Berchta) is a figure of Alpine folklore, not a real creature. The film follows the script as supplied. Nothing violent is shown: the act is only implied (a wall shadow, then darkness), followed by inanimate objects.
+
+Responsibility for what the film says lies with whoever publishes it.
