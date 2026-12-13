@@ -254,3 +254,26 @@ Would YOU let it in? 👇 Part 3 coming soon. Follow so you don't miss it.
 **Tags:** horror shorts, scary story animated, demon possession story, the devil made me do it part 2, the devil wears my face, never say yes, haunted mirror, evil reflection, jumpscare, creepy animation, horror animation, cctv horror, prison horror story, shadow figure, possession animation
 
 **TikTok caption:** My reflection smiled back… then it reached through the glass 😨 Part 2 of The Devil Made Me Do It. Would you say yes? 👀 #horror #scarystories #jumpscare #creepy #fyp #animation #demon #possession
+
+---
+
+## Don't Open the Window (Part 3): Stolen Lives
+
+**Title:** We Escaped… But Something Else Came Home 😨 | Don't Open the Window (Part 3) #shorts
+
+**Thumbnail:** "WELCOME HOME… / THAT'S NOT MOMMY" with the grinning family in the kitchen window (thumbnails/dont-open-the-window-part-3-thumb-A.png)
+
+**Description:**
+Part 3. Something is crawling on the ceiling of the dark passage, and it's smiling. Kevin and Julian escape into an abandoned church whose walls are carved with their own names, over and over, going back decades. The things on the other side can't leave without replacing someone… and they only needed one of the brothers to open the way.
+
+Back home, two boys who look exactly like Kevin and Julian are eating dinner with their mom.
+
+When the real brothers finally make it home through the midnight mirror, every window in the house unlocks at once. 👇 Part 4, the final episode, is coming. Follow so you don't miss it.
+
+#DontOpenTheWindow #StolenLives #HorrorShorts #CreepyStory #AnimatedHorror #ScaryStories #Doppelganger #Part3 #shorts
+
+**Hashtags:** #shorts #DontOpenTheWindow #StolenLives #horrorshorts #creepystory #animatedhorror #scarystories #doppelganger
+
+**Tags:** don't open the window, stolen lives, part 3, kevin and julian, animated horror, scary story, creepy animation, doppelganger, impostor family, horror shorts, supernatural horror, haunted mirror, portal horror, welcome home, cliffhanger
+
+**TikTok caption:** They finally made it home… but someone else is already sitting at the dinner table 😨 Part 3 of Don't Open the Window. #DontOpenTheWindow #horror #creepy #animation #scarystories #fyp
