@@ -277,3 +277,40 @@ When the real brothers finally make it home through the midnight mirror, every w
 **Tags:** don't open the window, stolen lives, part 3, kevin and julian, animated horror, scary story, creepy animation, doppelganger, impostor family, horror shorts, supernatural horror, haunted mirror, portal horror, welcome home, cliffhanger
 
 **TikTok caption:** They finally made it home… but someone else is already sitting at the dinner table 😨 Part 3 of Don't Open the Window. #DontOpenTheWindow #horror #creepy #animation #scarystories #fyp
+
+---
+
+## Don't Open the Window (Part 4): The Last Doorway — Series Finale (16:9, ~4:52)
+
+**Title:** Don't Open the Window: The Final Escape (Full Horror Episode)
+
+**Thumbnail:** "THEY STOLE OUR FAMILY". Kevin and Julian in front of the glowing portal while a shade drags the old man through (thumbnails/dont-open-the-window-part-4-thumb-A.png)
+
+**Description:**
+The series finale. Kevin and Julian made it home, but the house is empty and the things wearing their family's faces are still out there. To bring their real mom and dad back, the brothers have to open the last doorway one more time. On the other side is an abandoned town, a stone that holds the portal together, and an old man who has been waiting seventeen years to find his daughter.
+
+"Take care of Julian. And come home together."
+
+Three weeks later, the window is locked. But theirs was never the only one… 🚪✊✊✊
+
+Thanks for following Kevin and Julian through all four parts. Which part scared you the most? 👇
+
+0:00 The Empty House
+0:24 The Plan
+0:56 What Happened to Sarah
+1:39 Trapped on the Other Side
+2:08 The Other Kevin
+2:30 The Garage
+2:57 The Chase
+3:17 The Portal
+3:40 The Last Doorway
+4:01 Morning
+4:21 Three Weeks Later
+
+#DontOpenTheWindow #AnimatedHorror #HorrorStory #ScaryStories #CreepyStory #Doppelganger #SeriesFinale #HorrorAnimation
+
+**Hashtags:** #DontOpenTheWindow #AnimatedHorror #HorrorStory #ScaryStories #CreepyStory #Doppelganger #SeriesFinale
+
+**Tags:** don't open the window, don't open the window part 4, the last doorway, the final escape, kevin and julian, animated horror, full horror episode, scary story animated, horror animation, doppelganger, impostor family, portal horror, series finale, creepy animation, scary stories for teens, horror cartoon, three knocks
+
+**TikTok caption:** They stole our family… so we went back through the doorway one last time 🚪😨 The Don't Open the Window FINALE. Full episode on YouTube. #DontOpenTheWindow #horror #scarystories #animation #creepy #fyp
