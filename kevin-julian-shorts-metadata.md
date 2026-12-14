@@ -337,3 +337,26 @@ An original standalone horror story from No One Sleeps Here.
 **Tags:** no one sleeps here, the thing under the bed, monster under the bed, horror short film, animated horror, scary story, horror shorts, jump scare, creepy animation, dead mom, knock knock, three knocks, don't open the door, bedroom horror, 3am horror
 
 **TikTok caption:** She thought the monster was hiding under her bed… she never asked what it was hiding FROM 😨🚪 #NoOneSleepsHere #horror #scarystories #jumpscare #animation #creepy #fyp
+
+---
+
+## No One Sleeps Here: Room 309 (standalone, 9:16, 1:58)
+
+**Title:** Never Answer Room 309
+
+**Thumbnail:** "NEVER / ANSWER / ROOM 309". A bloodstained 309 door with a faceless surgeon staring through the observation window (thumbnails/room-309-thumb-A.png)
+
+**Description:**
+Room 309 has been sealed since 1987. So who's making the telephone calls?
+
+My first night working hospital security, my supervisor gave me one rule: if Room 309 calls, disconnect the telephone. At midnight, it rang… ☎️🩸
+
+An original standalone horror story from No One Sleeps Here.
+
+#NoOneSleepsHere #AnimatedHorror #ScaryStories #HorrorShorts #NightmareFuel #Shorts
+
+**Hashtags:** #NoOneSleepsHere #AnimatedHorror #ScaryStories #HorrorShorts #NightmareFuel #Shorts
+
+**Tags:** no one sleeps here, room 309, never answer room 309, hospital horror, haunted hospital, night shift horror, security guard horror story, faceless surgeons, abandoned operating room, animated horror, scary story, horror shorts, jump scare, nightmare fuel, 1987
+
+**TikTok caption:** Room 309 has been sealed since 1987. So who's making the telephone calls? ☎️😨 #NoOneSleepsHere #horror #scarystories #jumpscare #animation #nightmarefuel #fyp
