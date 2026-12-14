@@ -314,3 +314,26 @@ Thanks for following Kevin and Julian through all four parts. Which part scared 
 **Tags:** don't open the window, don't open the window part 4, the last doorway, the final escape, kevin and julian, animated horror, full horror episode, scary story animated, horror animation, doppelganger, impostor family, portal horror, series finale, creepy animation, scary stories for teens, horror cartoon, three knocks
 
 **TikTok caption:** They stole our family… so we went back through the doorway one last time 🚪😨 The Don't Open the Window FINALE. Full episode on YouTube. #DontOpenTheWindow #horror #scarystories #animation #creepy #fyp
+
+---
+
+## No One Sleeps Here: The Thing Under the Bed (standalone, 9:16, 2:00)
+
+**Title:** The Thing Under the Bed | Horror Short Film
+
+**Thumbnail:** "IT WAS HIDING / TOO…". The pale creature crouched by the bed, Emily frozen on the mattress, white door glowing behind (thumbnails/the-thing-under-the-bed-thumb-A.png)
+
+**Description:**
+Emily discovers something terrifying underneath her bed. But when the creature begs her to stay quiet, she realizes something far worse is coming.
+
+She thought the monster was hiding under her bed. She never considered what it was hiding from. 🚪✊✊✊
+
+An original standalone horror story from No One Sleeps Here.
+
+#NoOneSleepsHere #Horror #ScaryStories #HorrorShorts #AnimatedHorror #shorts
+
+**Hashtags:** #NoOneSleepsHere #Horror #ScaryStories #HorrorShorts #AnimatedHorror #shorts
+
+**Tags:** no one sleeps here, the thing under the bed, monster under the bed, horror short film, animated horror, scary story, horror shorts, jump scare, creepy animation, dead mom, knock knock, three knocks, don't open the door, bedroom horror, 3am horror
+
+**TikTok caption:** She thought the monster was hiding under her bed… she never asked what it was hiding FROM 😨🚪 #NoOneSleepsHere #horror #scarystories #jumpscare #animation #creepy #fyp
