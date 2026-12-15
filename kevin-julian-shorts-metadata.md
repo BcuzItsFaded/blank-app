@@ -381,3 +381,35 @@ What do YOU think happened? 👇
 **Tags:** uss cyclops, navy ship vanished, unsolved mysteries, 1918, world war 1, ship disappearance, manganese ore, bermuda triangle, maritime mystery, history shorts, lost ship, us navy history, ocean mystery
 
 **TikTok caption:** 300 people. No distress call. No wreckage. The USS Cyclops vanished in 1918 and has never been found 🌊 What do you think happened? #history #mystery #unsolved #ww1 #fyp
+
+---
+
+## What Happened to the USS Cyclops? (long-form, 16:9, 8:09)
+
+**Title:** What Happened to the USS Cyclops? 300 People Vanished at Sea
+
+**Description:**
+In 1918, USS Cyclops left Barbados and never reached Baltimore. Follow the confirmed timeline, the wartime suspicions, and the Navy historian's possible structural-failure explanation—without treating any theory as proven.
+
+Chapters:
+0:00 Intro
+0:46 The final voyage
+1:40 Vanished without a trace
+1:56 The search
+2:50 Was it an enemy attack?
+3:21 The captain and the rumors
+4:01 Coal vs. ore: the cargo problem
+4:36 The structural-failure theory
+5:47 The sister ships
+6:50 The Bermuda Triangle question
+7:23 What we actually know
+
+Note: some scenes are illustrations of a theory, not archival reconstructions.
+
+#USSCyclops #History #UnsolvedMysteries #MaritimeHistory #WW1 #Navy #BermudaTriangle #Documentary
+
+**Tags:** USS Cyclops, USS Cyclops mystery, ship disappearance, vanished at sea, unsolved mysteries, maritime history, US Navy history, World War 1, 1918, Bermuda Triangle, ship that vanished, naval history, collier ship, manganese ore, structural failure, history documentary, lost ships, sea mysteries
+
+**TikTok caption:** 1918: a Navy ship with about 300 people aboard vanished. No distress call, no wreckage. Here's what the evidence actually says. 🌊⚓ #USSCyclops #History #Mystery #BermudaTriangle #fyp
+
+**Facebook caption:** In March 1918, USS Cyclops sailed from Barbados toward Baltimore with about 300 people aboard. It never arrived. There was no distress call and no wreckage, and the ship was never found. Was it a German U-boat, a traitor captain, the Bermuda Triangle, or something more ordinary? We go through the confirmed timeline and the Navy historian's leading theory, and we don't pretend any of it is proven. Full video on the channel. ⚓
