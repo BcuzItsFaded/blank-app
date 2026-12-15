@@ -273,3 +273,42 @@ Illustrations, voice and music are original and AI-assisted. Scenes are dramatiz
 ```
 Mothman, Mothman Point Pleasant, Point Pleasant West Virginia, Silver Bridge collapse, Silver Bridge 1967, Mothman prophecies, John Keel, cryptid, cryptids, West Virginia legends, TNT area, Mothman festival, Mothman statue, Mothman explained, was the Mothman real, sandhill crane Mothman, Mothman sightings 1966, unexplained mysteries, mystery podcast, Escape Anomaly, Escape Anomaly Stories
 ```
+
+---
+
+## 7. The Hunger Games: Sunrise on the Reaping, 2-Minute Recap (Short, 1:55, 9:16)
+`escape-anomaly-hunger-games/out/escape-anomaly-hunger-games-recap.mp4` · thumbnail: `escape-anomaly-hunger-games/out/thumbnail.jpg` (1080×1920) · text: "HAYMITCH IN THE 50TH GAMES". Part 1 of the pasted script ("2-Minute Recap"); the "What It Means (Explained)" part is not built yet.
+
+**Title:**
+```
+Hunger Games: Sunrise on the Reaping Explained in 2 Minutes (Haymitch's Story) #shorts
+```
+**Description:**
+```
+Haymitch Abernathy's 50th Hunger Games, recapped in under two minutes. SPOILERS for The Hunger Games: Sunrise on the Reaping (2026).
+
+It's the Second Quarter Quell, so every district sends double the tributes. Haymitch is dragged onto the stage in District 12, a parade crash changes everything, a secret plot to destroy the arena begins, and President Snow takes his revenge.
+
+⏱ CHAPTERS
+0:00 Intro
+0:06 The Reaping
+0:32 The Parade
+1:01 The Arena
+1:23 The Aftermath
+
+This is a fan recap with original illustrations, not footage from the film. On-screen chips mark PLOT beats, CANON tie-ins to the original trilogy, and SPOILERS.
+
+What was your favorite moment? Tell us in the comments. 👇
+
+🎬 New to the channel? Escape Anomaly is a podcast about real, unsolved cases and the stories behind them.
+
+👍 Like and subscribe so you don't miss the next one.
+```
+**Hashtags:**
+```
+#HungerGames #SunriseOnTheReaping #Haymitch #EscapeAnomaly #MovieRecap #Shorts
+```
+**Tags:**
+```
+Hunger Games Sunrise on the Reaping, Sunrise on the Reaping recap, Sunrise on the Reaping explained, Haymitch Abernathy, Haymitch origin story, 50th Hunger Games, Second Quarter Quell, Maysilee Donner, Mockingjay pin, President Snow, Plutarch Heavensbee, Beetee, Lenore Dove, Lucy Gray Baird, Hunger Games prequel, movie recap, plot explained, ending explained, Escape Anomaly, Escape Anomaly Stories
+```
