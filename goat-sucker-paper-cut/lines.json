@@ -1,0 +1,44 @@
+[
+ {
+  "id": "L01",
+  "text": "Third one this week, Mateo. Dad said coyotes don't leave them like this.",
+  "voice": "af_nicole",
+  "speed": 0.92
+ },
+ {
+  "id": "L02",
+  "text": "Coyotes tear. They don't drain.",
+  "voice": "am_onyx",
+  "speed": 0.95
+ },
+ {
+  "id": "L03",
+  "text": "Tell me you brought the salt shells.",
+  "voice": "af_nicole",
+  "speed": 0.95
+ },
+ {
+  "id": "L04",
+  "text": "Shut up and keep the light steady.",
+  "voice": "am_onyx",
+  "speed": 1.0
+ },
+ {
+  "id": "L05",
+  "text": "That's not a dog. Mateo, move.",
+  "voice": "af_nicole",
+  "speed": 1.0
+ },
+ {
+  "id": "L06",
+  "text": "Get in the cab! Now!",
+  "voice": "am_onyx",
+  "speed": 1.1
+ },
+ {
+  "id": "L07",
+  "text": "Mateo!",
+  "voice": "af_nova",
+  "speed": 1.0
+ }
+]
