@@ -360,3 +360,24 @@ An original standalone horror story from No One Sleeps Here.
 **Tags:** no one sleeps here, room 309, never answer room 309, hospital horror, haunted hospital, night shift horror, security guard horror story, faceless surgeons, abandoned operating room, animated horror, scary story, horror shorts, jump scare, nightmare fuel, 1987
 
 **TikTok caption:** Room 309 has been sealed since 1987. So who's making the telephone calls? ☎️😨 #NoOneSleepsHere #horror #scarystories #jumpscare #animation #nightmarefuel #fyp
+
+---
+
+## The Navy Ship That Vanished With 300 People — USS Cyclops (9:16, 0:46)
+
+**Title:** The Navy Ship That Vanished With 300 People #shorts
+
+**Thumbnail:** "300 PEOPLE VANISHED / NO WRECKAGE. NO DISTRESS CALL." over the ship on an empty sea (thumbnails/uss-cyclops-thumb-A.png)
+
+**Description:**
+On March 4, 1918, the USS Cyclops left Barbados for Baltimore with about 300 people aboard. It never arrived: no distress call, no wreckage. A German attack? The Navy found no evidence. Heavy ore in a ship built for coal, plus rough seas, is the strongest theory, but no one can prove it.
+
+What do YOU think happened? 👇
+
+#shorts #history #mystery #unsolvedmysteries #ussCyclops #bermudatriangle #ww1 #navy
+
+**Hashtags:** #shorts #history #mystery #unsolvedmysteries #USSCyclops #ww1 #navy
+
+**Tags:** uss cyclops, navy ship vanished, unsolved mysteries, 1918, world war 1, ship disappearance, manganese ore, bermuda triangle, maritime mystery, history shorts, lost ship, us navy history, ocean mystery
+
+**TikTok caption:** 300 people. No distress call. No wreckage. The USS Cyclops vanished in 1918 and has never been found 🌊 What do you think happened? #history #mystery #unsolved #ww1 #fyp
