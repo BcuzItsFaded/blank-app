@@ -1,0 +1,134 @@
+{
+ "show": "ESCAPE ANOMALY STORIES",
+ "sub": "",
+ "voice": "am_eric",
+ "speed": 1.0,
+ "gap": 0.42,
+ "secgap": 1.1,
+ "lead": 0.5,
+ "tail": 3.2,
+ "sections": [
+  {
+   "title": "INTRO",
+   "clock": "",
+   "lines": [
+    {
+     "t": "Welcome to Escape Anomaly Stories.",
+     "pre": 0.2
+    },
+    "Don’t forget to like and subscribe."
+   ]
+  },
+  {
+   "title": "THE REAPING",
+   "clock": "",
+   "lines": [
+    "Because it is the Second Quarter Quell,",
+    {
+     "t": "the Capitol forces every district to send double the tributes:",
+     "g": 0.15
+    },
+    {
+     "t": "four per district, 48 total.",
+     "g": 0.15
+    },
+    "When a District 12 boy tries to run and is shot,",
+    {
+     "t": "16-year-old Haymitch steps in during the chaos",
+     "g": 0.15
+    },
+    {
+     "t": "and is illegally dragged onto the stage to replace him.",
+     "g": 0.12
+    },
+    "He enters the Capitol alongside fellow District 12 tributes Maysilee Donner,",
+    {
+     "t": "the original owner of Katniss’s Mockingjay pin,",
+     "g": 0.15
+    },
+    {
+     "t": "odds-maker Wyatt Callow, and a young girl named Louella.",
+     "g": 0.15
+    }
+   ]
+  },
+  {
+   "title": "THE PARADE",
+   "clock": "",
+   "lines": [
+    "During the Tribute Parade,",
+    {
+     "t": "a chariot crash kills Louella.",
+     "g": 0.15
+    },
+    "Haymitch carries her body to President Snow’s balcony",
+    {
+     "t": "and mockingly applauds him.",
+     "g": 0.12
+    },
+    "Snow secretly swaps Louella with a drugged District 11 lookalike, Lou Lou,",
+    {
+     "t": "to cover up the accident and threatens Haymitch with a painful death.",
+     "g": 0.15
+    },
+    "Meanwhile, young Capitol producer Plutarch Heavensbee and former victor Beetee Latier,",
+    {
+     "t": "whose son, Ampert, was reaped as punishment,",
+     "g": 0.15
+    },
+    {
+     "t": "recruit Haymitch into a secret plot to flood and destroy the arena’s underground generator from the inside.",
+     "g": 0.15
+    }
+   ]
+  },
+  {
+   "title": "THE ARENA",
+   "clock": "",
+   "lines": [
+    "The 50th arena looks like a gorgeous, vibrant paradise,",
+    {
+     "t": "except every plant, animal, and drop of water is lethal poison.",
+     "g": 0.15
+    },
+    "Haymitch breaks away from the Newcomers alliance to carry out the sabotage plot.",
+    "Though he successfully blows up a water tank,",
+    {
+     "t": "the arena holds together.",
+     "g": 0.15
+    },
+    "Snow retaliates by sending targeted mutts to slaughter Haymitch’s allies,",
+    {
+     "t": "including Ampert and Maysilee.",
+     "g": 0.15
+    }
+   ]
+  },
+  {
+   "title": "THE AFTERMATH",
+   "clock": "",
+   "lines": [
+    "In the final showdown at the arena’s edge, Career tribute Silka throws her axe at Haymitch.",
+    "Knowing the arena’s boundary rebounds anything thrown at it,",
+    {
+     "t": "Haymitch ducks, and the axe bounces back to kill Silka.",
+     "g": 0.15
+    },
+    "Haymitch tries to blow up the force field himself, fails, and is crowned victor.",
+    "When he returns to District 12, Snow finishes his revenge:",
+    {
+     "t": "Haymitch’s mother and younger brother die in a house fire,",
+     "g": 0.25
+    },
+    {
+     "t": "and his girlfriend, Lenore Dove, a distant relative of Lucy Gray Baird,",
+     "g": 0.12
+    },
+    {
+     "t": "dies in his arms after eating poisoned gumdrops meant to look like a gift from him.",
+     "g": 0.15
+    }
+   ]
+  }
+ ]
+}
