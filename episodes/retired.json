@@ -1,0 +1,30 @@
+{
+  "name":"Kit", "shirt":"#12be8d", "count":30, "reps":60, "years":12,
+  "duration":18, "captionColor":"#ffeb44",
+  "shots":[
+    {"at":0,"scene":"aerial"},
+    {"at":2.0,"scene":"best"},
+    {"at":3.4,"scene":"pitch","id":0,"food":"carrot"},
+    {"at":4.3,"scene":"flight","kind":"river","food":"carrot"},
+    {"at":5.2,"scene":"pet","pet":"frog","coins":true},
+    {"at":7.4,"scene":"timer"},
+    {"at":9.0,"scene":"coins"},
+    {"at":10.8,"scene":"pool"},
+    {"at":12.4,"scene":"rest"},
+    {"at":14.2,"scene":"pitch","id":5,"food":"burger"},
+    {"at":15.1,"scene":"flight","food":"burger"},
+    {"at":16.0,"scene":"clouds"}
+  ],
+  "lines":[
+    [0,"In this town, kids retire early."],
+    [2.0,"Here's how I did it."],
+    [3.4,"I threw a carrot across the river."],
+    [5.2,"One carrot. One frog. Ten coins."],
+    [7.4,"Penguins pay double before noon."],
+    [9.0,"So I invited all of them."],
+    [10.8,"Now I just lounge."],
+    [12.4,"Retired at twelve."],
+    [14.2,"Grandma wants in."],
+    [16.0,"Her burger hasn't landed yet."]
+  ]
+}
