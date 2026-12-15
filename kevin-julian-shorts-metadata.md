@@ -413,3 +413,24 @@ Note: some scenes are illustrations of a theory, not archival reconstructions.
 **TikTok caption:** 1918: a Navy ship with about 300 people aboard vanished. No distress call, no wreckage. Here's what the evidence actually says. 🌊⚓ #USSCyclops #History #Mystery #BermudaTriangle #fyp
 
 **Facebook caption:** In March 1918, USS Cyclops sailed from Barbados toward Baltimore with about 300 people aboard. It never arrived. There was no distress call and no wreckage, and the ship was never found. Was it a German U-boat, a traitor captain, the Bermuda Triangle, or something more ordinary? We go through the confirmed timeline and the Navy historian's leading theory, and we don't pretend any of it is proven. Full video on the channel. ⚓
+
+---
+
+## Revolution of the Dead (No One Sleeps Here, 9:16, 1:56)
+
+**Title:** The Dead Came Back for the Ones Who Signed | Revolution of the Dead (Horror Short)
+
+**Description:**
+Paris, 1794. A clerk copies the names of the condemned for the guillotine, until the dead return and start hunting every name on his lists. A zombie plague adds a terrifying twist to the Reign of Terror.
+
+No One Sleeps Here — original animated horror stories.
+
+#RevolutionOfTheDead #FrenchRevolution #ZombieHorror #HorrorShorts #AnimatedHorror #NoOneSleepsHere #Shorts
+
+**Tags:** revolution of the dead, french revolution zombies, reign of terror, zombie short film, animated horror, horror shorts, historical horror, paris 1794, guillotine horror, zombie story, no one sleeps here, scary animation
+
+**TikTok caption:** Paris, 1794. He wrote the names. The dead followed the ink. 🧟‍♂️🖋️ #RevolutionOfTheDead #FrenchRevolution #ZombieTok #HorrorStory #fyp
+
+**Facebook caption:** Paris, 1794. During the Reign of Terror, a clerk copies the names of the condemned, until the carts come back full of the dead. They're hunting every name he ever wrote. And one list was never finished. Watch to the end. 🧟🇫🇷
+
+**Pinned comment:** In a reign of terror, who's the real monster: the dead, or the one who keeps the list?
