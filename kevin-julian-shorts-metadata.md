@@ -434,3 +434,25 @@ No One Sleeps Here — original animated horror stories.
 **Facebook caption:** Paris, 1794. During the Reign of Terror, a clerk copies the names of the condemned, until the carts come back full of the dead. They're hunting every name he ever wrote. And one list was never finished. Watch to the end. 🧟🇫🇷
 
 **Pinned comment:** In a reign of terror, who's the real monster: the dead, or the one who keeps the list?
+
+---
+
+## Revolution of the Dead — Part 2 (No One Sleeps Here, 9:16, 2:06)
+
+**Title:** Off With Their Heads… They Kept Walking | Revolution of the Dead Part 2 (Horror Short)
+
+**Description:**
+Part 2. The dead didn't kill him. They infected him with the ink. As the Committee barricades the palace and the guillotine fails, a clerk discovers the one rule that can stop the plague, and the name he can't afford to write.
+
+Watch Part 1 first: "The Dead Came Back for the Ones Who Signed."
+No One Sleeps Here — original animated horror stories. (Stylized cartoon violence.)
+
+#RevolutionOfTheDead #Part2 #FrenchRevolution #ZombieHorror #HorrorShorts #AnimatedHorror #NoOneSleepsHere #Shorts
+
+**Tags:** revolution of the dead part 2, french revolution zombies, zombie short film, animated horror, horror shorts, historical horror, guillotine zombie, paris 1794, catacombs horror, zombie story, no one sleeps here, scary animation
+
+**TikTok caption:** They cut off a hundred heads. The bodies kept walking. 🩸🧟 Part 2 of Revolution of the Dead. #RevolutionOfTheDead #Part2 #ZombieTok #HorrorStory #FrenchRevolution #fyp
+
+**Facebook caption:** Part 2 of Revolution of the Dead. The Committee barricades the palace and orders every head cut off, but the bodies keep walking. A clerk with black veins crawling toward his heart finds the one rule that stops the dead, and the last name in the ledger. Stylized cartoon horror. 🩸🧟
+
+**Pinned comment:** What would you have written on the last line? Part 3 is coming. 🖋️
