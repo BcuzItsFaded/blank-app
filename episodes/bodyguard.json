@@ -1,0 +1,28 @@
+{
+  "name":"Kit", "shirt":"#12be8d", "count":24, "reps":300, "years":2,
+  "duration":18.5, "captionColor":"#ffeb44",
+  "shots":[
+    {"at":0,"scene":"street"},
+    {"at":2.2,"scene":"hero"},
+    {"at":4.0,"scene":"pitch","id":0,"food":"banana"},
+    {"at":5.0,"scene":"flight","food":"banana"},
+    {"at":6.0,"scene":"garage"},
+    {"at":8.5,"scene":"gym","id":0},
+    {"at":11.0,"scene":"walk"},
+    {"at":12.4,"scene":"door"},
+    {"at":13.7,"scene":"pet","pet":"lion","coins":true},
+    {"at":15.2,"scene":"gym","id":5},
+    {"at":17.2,"scene":"shrug"}
+  ],
+  "lines":[
+    [0,"In this town, bananas hire bodyguards."],
+    [2.2,"I'm Kit. I tossed one banana over the fence."],
+    [6.0,"Now a gorilla lives in my garage."],
+    [8.5,"He makes me do three hundred pull-ups."],
+    [11.0,"Yesterday a lion came by."],
+    [12.4,"One look at the garage,"],
+    [13.7,"and he paid us to leave."],
+    [15.2,"Grandma signed up too."],
+    [17.2,"She's his coach now."]
+  ]
+}
