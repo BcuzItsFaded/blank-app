@@ -167,3 +167,4 @@ cython_debug/
 .kokoro/
 **/out/frames/
 **/out/*.mp4
+escape-anomaly-dune/node_modules/
