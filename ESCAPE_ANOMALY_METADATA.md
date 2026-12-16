@@ -276,7 +276,7 @@ Mothman, Mothman Point Pleasant, Point Pleasant West Virginia, Silver Bridge col
 
 ---
 
-## 7. The Hunger Games: Sunrise on the Reaping, 2-Minute Recap (Short, 1:55, 9:16)
+## 7. The Hunger Games: Sunrise on the Reaping, 2-Minute Recap (Short, 1:53, 9:16)
 `escape-anomaly-hunger-games/out/escape-anomaly-hunger-games-recap.mp4` · thumbnail: `escape-anomaly-hunger-games/out/thumbnail.jpg` (1080×1920) · text: "HAYMITCH IN THE 50TH GAMES". Part 1 of the pasted script ("2-Minute Recap"); the "What It Means (Explained)" part is not built yet.
 
 **Title:**
@@ -291,10 +291,10 @@ It's the Second Quarter Quell, so every district sends double the tributes. Haym
 
 ⏱ CHAPTERS
 0:00 Intro
-0:06 The Reaping
-0:32 The Parade
-1:01 The Arena
-1:23 The Aftermath
+0:04 The Reaping
+0:30 The Parade
+0:59 The Arena
+1:21 The Aftermath
 
 This is a fan recap with original illustrations, not footage from the film. On-screen chips mark PLOT beats, CANON tie-ins to the original trilogy, and SPOILERS.
 
@@ -302,7 +302,7 @@ What was your favorite moment? Tell us in the comments. 👇
 
 🎬 New to the channel? Escape Anomaly is a podcast about real, unsolved cases and the stories behind them.
 
-👍 Like and subscribe so you don't miss the next one.
+👍 Like, share and follow so you don't miss the next one.
 ```
 **Hashtags:**
 ```

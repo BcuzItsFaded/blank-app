@@ -266,13 +266,15 @@ const brand: React.FC<SP> = ({ t, d, f }) => (
   </g>
 );
 const subscribe: React.FC<SP> = ({ t, d, f }) => {
-  const click = clamp((t - d * 0.5) / 0.25), sub = click > 0.6;
+  const click = clamp((t - d * 0.62) / 0.25), fol = click > 0.6;
+  const fit = (l: string) => (l.length > 6 ? 40 : 54);
+  const pill = (x: number, y: number, at: number, c: string, label: string, fg = "#10131f") => <g transform={`translate(${x} ${y}) scale(${pop(t, at, 0.4)})`}><rect x={-125} y={-48} width={250} height={96} rx={22} fill={c} stroke={INK} strokeWidth={6} /><Txt x={0} y={20} s={fit(label)} c={fg} stroke={0}>{label}</Txt></g>;
   return (
     <g><Dark c="#0a0d16" /><Burst f={f} /><Glow x={540} y={780} r={800} k="R" o={0.45} />
-      <g transform={`translate(540 520) scale(${pop(t, 0.2, 0.4)})`}><Txt x={0} y={0} s={80} c="#fff3df">DON’T FORGET TO</Txt><Txt x={0} y={100} s={100} c="#ffd23f">LIKE & SUBSCRIBE</Txt></g>
-      <g transform={`translate(430 880) scale(${pop(t, 0.6, 0.4)})`}><rect x={-220} y={-60} width={440} height={120} rx={22} fill={sub ? "#555a6a" : "#ff2a2a"} stroke={INK} strokeWidth={6} /><Txt x={0} y={24} s={64} c="#fff">{sub ? "SUBSCRIBED" : "SUBSCRIBE"}</Txt></g>
-      <g transform={`translate(830 880) scale(${pop(t, 1.0, 0.4)}) rotate(${sub ? Math.sin(f / 3) * 14 : 0})`}><path d="M 0,-48 Q 44,-48 44,2 V 26 L 60,44 H -60 L -44,26 V 2 Q -44,-48 0,-48 Z" fill="#ffd23f" stroke={INK} strokeWidth={6} /><circle cx={0} cy={58} r={11} fill="#ffd23f" stroke={INK} strokeWidth={4} /></g>
-      {click > 0 && <g transform={`translate(${480 - 40 * (1 - click)} ${940 + 80 * (1 - click)}) scale(${1 - 0.15 * Math.sin(click * 3.14)})`}><path d="M 0,0 L 0,70 L 20,52 L 34,84 L 48,78 L 34,46 L 60,44 Z" fill="#fff" stroke={INK} strokeWidth={5} strokeLinejoin="round" /></g>}
+      <g transform={`translate(540 520) scale(${pop(t, 0.1, 0.4)})`}><Txt x={0} y={0} s={84} c="#fff3df">DON’T FORGET TO</Txt><Txt x={0} y={104} s={84} c="#ffd23f">LIKE, SHARE</Txt><Txt x={0} y={204} s={84} c="#ffd23f">& FOLLOW</Txt></g>
+      {pill(190, 900, 0.3, "#ffd23f", "LIKE")}{pill(540, 900, 0.5, "#4ac0ff", "SHARE")}{pill(890, 900, 0.7, fol ? "#555a6a" : "#ff2a2a", fol ? "FOLLOWING" : "FOLLOW", "#fff")}
+      {click > 0 && <g transform={`translate(${860 - 40 * (1 - click)} ${940 + 80 * (1 - click)}) scale(${1 - 0.15 * Math.sin(click * 3.14)})`}><path d="M 0,0 L 0,70 L 20,52 L 34,84 L 48,78 L 34,46 L 60,44 Z" fill="#fff" stroke={INK} strokeWidth={5} strokeLinejoin="round" /></g>}
+      <g opacity={fadeIn(t, 0.5)}><Txt x={540} y={1120} s={44} c="#ff6a5a" stroke={0.1} sp={6}>ESCAPE ANOMALY STORIES</Txt></g>
     </g>
   );
 };
@@ -603,7 +605,7 @@ const endCard: React.FC<SP> = ({ t, d, f }) => (
   <g><Dark c="#0a0d16" /><Burst f={f} /><Glow x={540} y={800} r={800} k="R" o={0.45} />
     <Rays x={540} y={820} f={f} c="#ffd27a" o={0.1} n={14} />
     <g transform={`translate(540 620) scale(${pop(t, 0.1, 0.45)})`}><Txt x={0} y={0} s={96} c="#fff3df">THE HUNGER GAMES</Txt><Txt x={0} y={88} s={64} c="#ffd27a" sp={4}>SUNRISE ON THE REAPING</Txt></g>
-    <g transform={`translate(540 880) scale(${pop(t, 0.5, 0.4)})`}><Txt x={0} y={0} s={80} c="#ff6a5a">LIKE & SUBSCRIBE</Txt></g>
+    <g transform={`translate(540 880) scale(${pop(t, 0.5, 0.4)})`}><Txt x={0} y={0} s={68} c="#ff6a5a">LIKE, SHARE & FOLLOW</Txt></g>
     <g opacity={fadeIn(t, 0.9)}><Txt x={540} y={1060} s={34} c="#9aa6c8" stroke={0.1} sp={2}>FAN RECAP · ORIGINAL ILLUSTRATIONS</Txt><Txt x={540} y={1110} s={40} c="#e8d8ff" stroke={0.1} sp={4}>ESCAPE ANOMALY STORIES</Txt></g>
   </g>
 );
@@ -618,13 +620,13 @@ const thumbArt: React.FC<SP> = ({ t, d, f }) => (
 );
 
 export const SCENES: Record<string, React.FC<SP>> = {
-  brand, subscribe, titleCard, doubleTributes, fortyEight, runnerShot, haymitchSteps, dragged, capitolArrive, mockingjayPin, tributes,
+  subscribe, titleCard, doubleTributes, fortyEight, runnerShot, haymitchSteps, dragged, capitolArrive, mockingjayPin, tributes,
   paradeCapitol, chariotCrash, carries, applaud, swap, threat, plutarchBeetee, ampert, sabotagePlot,
   paradise, poison, newcomers, tankBlow, holds, mutts, allies,
   showdown, boundary, ricochet, victor, returnHome, fire, lenore, gumdrops, endCard, thumbArt,
 };
 export const SHOTS: Shot[] = [
-  { id: "brand", at: [0, 0], center: true }, { id: "subscribe", at: [0, 1], center: true },
+  { id: "subscribe", at: [0, 0], center: true },
   { id: "titleCard", at: [1, 0], tag: { k: "FILM", t: "50TH HUNGER GAMES · 2ND QUARTER QUELL" } }, { id: "doubleTributes", at: [1, 1] }, { id: "fortyEight", at: [1, 2], tag: { k: "PLOT", t: "4 TRIBUTES PER DISTRICT" } },
   { id: "runnerShot", at: [1, 3], tag: { k: "PLOT", t: "THE REAPING IN DISTRICT 12" } }, { id: "haymitchSteps", at: [1, 4], tag: { k: "PLOT", t: "HAYMITCH ABERNATHY, 16" } }, { id: "dragged", at: [1, 5] },
   { id: "capitolArrive", at: [1, 6], tag: { k: "PLOT", t: "DISTRICT 12 TRIBUTES" } }, { id: "mockingjayPin", at: [1, 7], tag: { k: "CANON", t: "THE MOCKINGJAY PIN" } }, { id: "tributes", at: [1, 8] },
