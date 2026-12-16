@@ -65,7 +65,7 @@ const Badge: React.FC<{ x: number; y: number; t: number; at: number; children: R
 const Crowd: React.FC<{ f: number; y: number; n?: number; seed?: number; s?: number; x0?: number; x1?: number; dim?: number }> = ({ f, y, n = 8, seed = 4, s = 1.1, x0 = 60, x1 = 1020, dim = 0 }) => {
   const r = rand(seed), cols = ["#b83a3a", "#3a6ab8", "#3aa86a", "#e0a02a", "#8a5ab8", "#c8c8d0", "#d86a3a"];
   return <g>{Array.from({ length: n }, (_, i) => { const x = x0 + ((x1 - x0) * (i + 0.5)) / n + (r() - 0.5) * 30, ss = s * (0.9 + r() * 0.25);
-    return <g key={i}><Person x={x} y={y + (i % 2) * 26} s={ss} f={f + i * 7} pose="stand" shirt={cols[Math.floor(r() * cols.length)]} pants="#2a2f45" look={Math.round((r() - 0.5) * 4)} />{dim > 0 && <rect x={x - 40 * ss} y={y + (i % 2) * 26 - 200 * ss} width={80 * ss} height={204 * ss} fill="#000" opacity={dim} />}</g>; })}</g>;
+    return <g key={i}><Person x={x} y={y + (i % 2) * 26} s={ss} f={f + i * 7} pose="stand" mood={(["calm", "sad", "shock", "calm", "angry"] as const)[Math.floor(r() * 5)]} shirt={cols[Math.floor(r() * cols.length)]} pants="#2a2f45" look={Math.round((r() - 0.5) * 4)} />{dim > 0 && <rect x={x - 40 * ss} y={y + (i % 2) * 26 - 200 * ss} width={80 * ss} height={204 * ss} fill="#000" opacity={dim} />}</g>; })}</g>;
 };
 const CapSkyline: React.FC<{ y: number; f: number; seed?: number; o?: number }> = ({ y, f, seed = 3, o = 1 }) => {
   const r = rand(seed), cols = ["#7a2a8a", "#b8407a", "#e06a8a", "#4a2a7a", "#d89a4a", "#5a3a9a"];
@@ -92,7 +92,7 @@ const Shacks: React.FC<{ y: number; seed?: number; f?: number }> = ({ y, seed = 
   return <g>{out}</g>;
 };
 const Peacekeeper: React.FC<{ x: number; y: number; s?: number; f?: number; flip?: boolean; pose?: "stand" | "walk" | "run" }> = ({ x, y, s = 1.6, f = 0, flip, pose = "stand" }) => (
-  <g><Person x={x} y={y} s={s} f={f} flip={flip} pose={pose} shirt="#e8eaf0" pants="#d0d4dc" hat="#e8eaf0" /><g transform={`translate(${x} ${y - 158 * s}) scale(${s})`}><rect x={-16} y={-14} width={32} height={9} fill="#2a2f45" opacity={0.8} /></g></g>
+  <g><Person x={x} y={y} s={s} f={f} flip={flip} pose={pose} shirt="#e8eaf0" pants="#d0d4dc" hat="#e8eaf0" mood="angry" /><g transform={`translate(${x} ${y - 158 * s}) scale(${s})`}><rect x={-16} y={-14} width={32} height={9} fill="#2a2f45" opacity={0.8} /></g></g>
 );
 const Chariot: React.FC<{ x: number; y: number; s?: number; f: number; tilt?: number; gallop?: number; body?: string; rider?: string }> = ({ x, y, s = 1, f, tilt = 0, gallop = 1, body = "#d8a82a", rider = "#b83a3a" }) => {
   const ph = (f / 3) * gallop;
@@ -259,7 +259,7 @@ const PCard: React.FC<{ x: number; y: number; t: number; at: number; name: strin
   <g transform={`translate(${x} ${y}) scale(${pop(t, at, 0.4)})`} opacity={dim ? 0.8 : 1}>
     <rect x={-w / 2 + 8} y={-120 + 10} width={w} height={250} rx={18} fill="#000" opacity={0.4} />
     <rect x={-w / 2} y={-120} width={w} height={250} rx={18} fill="#10162a" stroke={c} strokeWidth={7} />
-    <g transform="translate(0 0)"><Person x={-w / 2 + 120} y={112} s={ps} shirt={shirt} pants="#2a2f45" />{glasses && <g transform={`translate(${-w / 2 + 120} ${112 - 158 * ps})`}><circle cx={-8 * ps} cy={0} r={9 * ps} fill="none" stroke={INK} strokeWidth={3} /><circle cx={9 * ps} cy={0} r={9 * ps} fill="none" stroke={INK} strokeWidth={3} /><path d={`M ${1 * ps},0 h ${0.5 * ps}`} stroke={INK} strokeWidth={3} /></g>}</g>
+    <g transform="translate(0 0)"><Person x={-w / 2 + 120} y={112} s={ps} shirt={shirt} pants="#2a2f45" mood="smile" />{glasses && <g transform={`translate(${-w / 2 + 120} ${112 - 158 * ps})`}><circle cx={-8 * ps} cy={0} r={9 * ps} fill="none" stroke={INK} strokeWidth={3} /><circle cx={9 * ps} cy={0} r={9 * ps} fill="none" stroke={INK} strokeWidth={3} /><path d={`M ${1 * ps},0 h ${0.5 * ps}`} stroke={INK} strokeWidth={3} /></g>}</g>
     <Txt x={-w / 2 + 250} y={-8} s={58} a="start" c="#fff3df" stroke={0}>{name}</Txt><Txt x={-w / 2 + 250} y={64} s={40} a="start" c={c} stroke={0} sp={4}>{role}</Txt>
   </g>
 );
@@ -300,8 +300,8 @@ const doubleTributes: React.FC<SP> = ({ t, d, f }) => (
   <g><Bg k="gGrey" f={f} stars /><Glow x={540} y={800} r={800} k="O" o={0.2} />
     <TopTitle t={t} y={400}>DOUBLE THE TRIBUTES</TopTitle>
     <g transform={`translate(540 640) scale(${pop(t, 0.3, 0.4)})`}><circle r={135} fill="#1a1c24" stroke="#ffd23f" strokeWidth={9} /><Txt x={0} y={-14} s={40} c="#ffd27a" stroke={0} sp={3}>DISTRICT</Txt><Txt x={0} y={70} s={96} c="#fff3df">12</Txt></g>
-    {[210, 430].map((x, i) => <g key={x} opacity={fadeIn(t, 0.7 + i * 0.2)}><Person x={x} y={1080} s={2.0} f={f + i * 9} shirt="#7a808c" pants="#2a2f45" /></g>)}
-    {[650, 870].map((x, i) => <g key={x} transform={`translate(${x} 1080) scale(${pop(t, 1.6 + i * 0.25, 0.4)})`}><Person x={0} y={0} s={2.0} f={f + i * 9} shirt="#b88a3a" pants="#2a2f45" /></g>)}
+    {[210, 430].map((x, i) => <g key={x} opacity={fadeIn(t, 0.7 + i * 0.2)}><Person x={x} y={1080} s={2.0} f={f + i * 9} shirt="#7a808c" pants="#2a2f45" mood="sad" /></g>)}
+    {[650, 870].map((x, i) => <g key={x} transform={`translate(${x} 1080) scale(${pop(t, 1.6 + i * 0.25, 0.4)})`}><Person x={0} y={0} s={2.0} f={f + i * 9} shirt="#b88a3a" pants="#2a2f45" mood="angry" arms="fists" /></g>)}
     <g transform={`translate(540 1200) scale(${pop(t, 1.7, 0.4)})`}><Txt x={0} y={0} s={130} c="#ffd23f">× 2</Txt></g>
   </g>
 );
@@ -321,7 +321,7 @@ const runnerShot: React.FC<SP> = ({ t, d, f }) => {
     <g><Bg k="gGrey" f={f} /><Rays x={540} y={500} f={f} c="#cfd8e8" o={0.08} n={10} /><Shacks y={1020} f={f} /><rect x={-60} y={1020} width={W + 120} height={300} fill="#1a1a1e" />
       <TopTitle t={t} y={400} c="#cfd8e8">THE REAPING</TopTitle>
       <Peacekeeper x={910} y={1110} s={2.4} f={f} flip />
-      {!shot ? <Person x={lerp(k, 760, 280, 0, 1)} y={1110} s={2.4} f={f} pose="run" shirt="#6a5a4a" pants="#2a2f45" flip /> : <Person x={260} y={1110} s={2.4} f={f} pose="fall" ang={-90 * ease(clamp((t - 2.1) / 0.4))} shirt="#6a5a4a" pants="#2a2f45" flip />}
+      {!shot ? <Person x={lerp(k, 760, 280, 0, 1)} y={1110} s={2.4} f={f} pose="run" mood="shock" shirt="#6a5a4a" pants="#2a2f45" flip /> : <Person x={260} y={1110} s={2.4} f={f} pose="fall" mood="shock" closed ang={-90 * ease(clamp((t - 2.1) / 0.4))} shirt="#6a5a4a" pants="#2a2f45" flip />}
       {t > 1.95 && t < 2.2 && <path d="M 820,850 L 620,860" stroke="#fff3a0" strokeWidth={10} strokeLinecap="round" />}
       <Flash t={t} at={2.1} />
     </g>
@@ -333,7 +333,7 @@ const haymitchSteps: React.FC<SP> = ({ t, d, f }) => {
     <g><Bg k="gGrey" f={f} /><Shacks y={1000} f={f} /><rect x={-60} y={1000} width={W + 120} height={320} fill="#1a1a1e" />
       <path d={`M ${CX - 120},300 L ${CX - 420},1240 L ${CX + 420},1240 L ${CX + 120},300 Z`} fill="#fff6d0" opacity={0.1} />
       <Crowd f={f} y={1010} n={6} s={1.5} dim={0.35} />
-      <Haymitch x={CX} y={lerp(k, 1040, 1190, 0, 1)} s={lerp(k, 2.0, 3.4, 0, 1)} f={f} pose="walk" />
+      <Haymitch x={CX} y={lerp(k, 1040, 1190, 0, 1)} s={lerp(k, 2.0, 3.4, 0, 1)} f={f} pose="walk" mood={t > d * 0.5 ? "angry" : "shock"} />
       <Tag x={CX} y={420} t={t} at={1.0} w={640} s={58}>HAYMITCH · 16</Tag>
     </g>
   );
@@ -343,7 +343,7 @@ const dragged: React.FC<SP> = ({ t, d, f }) => (
     <g transform="translate(540 520)"><rect x={-340} y={-120} width={680} height={150} rx={10} fill="#6a1a8a" stroke="#ffd23f" strokeWidth={8} /><Txt x={0} y={20} s={84} c="#ffd23f">PANEM</Txt></g>
     <rect x={-60} y={1060} width={W + 120} height={260} fill="#2a2a32" stroke={INK} strokeWidth={6} />
     <Peacekeeper x={lerp(t, 190, 330, 0, 1.2)} y={1130} s={2.6} f={f} pose="walk" /><Peacekeeper x={lerp(t, 890, 750, 0, 1.2)} y={1130} s={2.6} f={f} pose="walk" flip />
-    <Haymitch x={lerp(t, 540, 540, 0, 1)} y={1140} s={2.8} f={f + 4} pose="walk" />
+    <Haymitch x={lerp(t, 540, 540, 0, 1)} y={1140} s={2.8} f={f + 4} pose="walk" mood="angry" arms="fists" />
     <Stamp x={CX} y={1262} t={t} at={0.9} c="#ff4a4a" rot={-6} s={100} w={620}>ILLEGAL</Stamp>
   </g>
 );
@@ -418,8 +418,8 @@ const swap: React.FC<SP> = ({ t, d, f }) => {
   return (
     <g><Bg k="gNight" f={f} stars /><Glow x={540} y={800} r={700} k="R" o={0.14} />
       <TopTitle t={t} y={420}>THE SWAP</TopTitle>
-      <g opacity={1 - 0.55 * k}><Person x={270} y={1160} s={2.8} f={f} shirt="#e08aa0" pants="#2a2f45" /><Tag x={270} y={560} t={t} at={0.4} w={400} s={50}>LOUELLA</Tag></g>
-      <g transform="translate(810 0)"><Person x={0} y={1160} s={2.8} f={f} shirt="#e08aa0" pants="#2a2f45" look={2} /><Tag x={0} y={560} t={t} at={1.2} w={400} s={50} c="#ff8a5a">LOU LOU</Tag>
+      <g opacity={1 - 0.55 * k}><Person x={270} y={1160} s={2.8} f={f} shirt="#e08aa0" pants="#2a2f45" mood="smile" arms="wave" dress long hair="#c88a3a" bow="#ff5a8a" /><Tag x={270} y={560} t={t} at={0.4} w={400} s={50}>LOUELLA</Tag></g>
+      <g transform="translate(810 0)"><Person x={0} y={1160} s={2.8} f={f} shirt="#e08aa0" pants="#2a2f45" look={2} mood="sad" closed dress long hair="#3a2418" bow="#ff8a5a" /><Tag x={0} y={560} t={t} at={1.2} w={400} s={50} c="#ff8a5a">LOU LOU</Tag>
         {t > 1.6 && <g opacity={fadeIn(t, 1.6)}>{[0, 1, 2].map((i) => <Txt key={i} x={60 + i * 34} y={720 - i * 50 - ((f / 3) % 20)} s={50 + i * 14} c="#9fe8ff">Z</Txt>)}</g>}</g>
       <g opacity={fadeIn(t, 0.9)}><path d="M 400,860 H 680" stroke="#ffd23f" strokeWidth={10} strokeDasharray="22 14" strokeDashoffset={-f} /><path d="M 680,860 l -34,-24 v 48 Z" fill="#ffd23f" /><path d="M 680,980 H 400" stroke="#ffd23f" strokeWidth={10} strokeDasharray="22 14" strokeDashoffset={f} /><path d="M 400,980 l 34,-24 v 48 Z" fill="#ffd23f" /></g>
       <Tag x={270} y={1255} t={t} at={0.6} w={420} s={36} c="#2a2f45" fg="#fff3df">DISTRICT 12</Tag><Tag x={810} y={1255} t={t} at={1.4} w={420} s={36} c="#2a2f45" fg="#fff3df">DISTRICT 11</Tag>
@@ -442,8 +442,8 @@ const plutarchBeetee: React.FC<SP> = ({ t, d, f }) => (
 const ampert: React.FC<SP> = ({ t, d, f }) => (
   <g><Bg k="gNight" f={f} stars /><Glow x={540} y={820} r={760} k="R" o={0.16} />
     <TopTitle t={t} y={420}>BEETEE’S SON</TopTitle>
-    <g><Person x={330} y={1150} s={2.9} f={f} shirt="#3a6a8a" pants="#2a2f45" /><g transform={`translate(330 ${1150 - 158 * 2.9})`}><circle cx={-23} cy={0} r={26} fill="none" stroke={INK} strokeWidth={5} /><circle cx={26} cy={0} r={26} fill="none" stroke={INK} strokeWidth={5} /></g></g>
-    <g opacity={fadeIn(t, 0.7)}><Person x={760} y={1150} s={2.4} f={f + 9} shirt="#5a8a6a" pants="#2a2f45" /></g>
+    <g><Person x={330} y={1150} s={2.9} f={f} shirt="#3a6a8a" pants="#2a2f45" mood="sad" /><g transform={`translate(330 ${1150 - 158 * 2.9})`}><circle cx={-23} cy={0} r={26} fill="none" stroke={INK} strokeWidth={5} /><circle cx={26} cy={0} r={26} fill="none" stroke={INK} strokeWidth={5} /></g></g>
+    <g opacity={fadeIn(t, 0.7)}><Person x={760} y={1150} s={2.4} f={f + 9} shirt="#5a8a6a" pants="#2a2f45" mood="smile" arms="wave" /></g>
     <Tag x={330} y={560} t={t} at={0.4} w={420} s={50}>BEETEE</Tag><Tag x={760} y={620} t={t} at={0.9} w={420} s={50} c="#ff8a5a">AMPERT</Tag>
     <Stamp x={760} y={880} t={t} at={1.8} c="#ff4a4a" rot={-10} s={90} w={440}>REAPED</Stamp>
   </g>
@@ -478,8 +478,8 @@ const newcomers: React.FC<SP> = ({ t, d, f }) => {
   return (
     <g><Paradise f={f} tox={0.7} />
       <Tag x={330} y={540} t={t} at={0.3} w={520} s={52} c="#4ac0ff">THE NEWCOMERS</Tag>
-      {[130, 270, 410, 540].map((x, i) => <Person key={x} x={x} y={1100 + (i % 2) * 24} s={2.1} f={f + i * 5} shirt={["#b83a3a", "#3a6ab8", "#3aa86a", "#e0a02a"][i]} pants="#2a2f45" />)}
-      <Haymitch x={lerp(k, 620, 930, 0, 1)} y={lerp(k, 1110, 1230, 0, 1)} s={2.6} f={f} pose="walk" />
+      {[130, 270, 410, 540].map((x, i) => <Person key={x} x={x} y={1100 + (i % 2) * 24} s={2.1} f={f + i * 5} shirt={["#b83a3a", "#3a6ab8", "#3aa86a", "#e0a02a"][i]} pants="#2a2f45" mood="smile" />)}
+      <Haymitch x={lerp(k, 620, 930, 0, 1)} y={lerp(k, 1110, 1230, 0, 1)} s={2.6} f={f} pose="walk" mood="angry" />
       <g opacity={fadeIn(t, 1.0)}><path d="M 640,980 H 900" stroke="#ffd23f" strokeWidth={9} strokeDasharray="22 14" strokeDashoffset={-f} /><path d="M 900,980 l -30,-22 v 44 Z" fill="#ffd23f" /></g>
       <Tag x={760} y={640} t={t} at={1.6} w={440} s={44} c="#ffd23f">SABOTAGE PLOT</Tag>
     </g>
@@ -529,8 +529,8 @@ const showdown: React.FC<SP> = ({ t, d, f }) => {
   const k = clamp((t - (d - 2.0)) / 1.5);
   return (
     <g>{duelBg(f)}
-      <Person x={190} y={1230} s={2.7} f={f} shirt="#b83a3a" pants="#2a2f45" mask />
-      <Haymitch x={560} y={1230} s={2.7} f={f} />
+      <Person x={190} y={1230} s={2.7} f={f} shirt="#b83a3a" pants="#2a2f45" mask mood="angry" arms="fists" />
+      <Haymitch x={560} y={1230} s={2.7} f={f} mood="shock" />
       <Axe x={lerp(k, 280, 650, 0, 1)} y={lerp(k, 900, 860, 0, 1) - Math.sin(k * Math.PI) * 70} rot={f * 22} s={1.1} />
       <Tag x={330} y={540} t={t} at={0.3} w={460} s={48} c="#ff4a4a" fg="#fff">SILKA · CAREER</Tag><Tag x={640} y={640} t={t} at={0.7} w={380} s={48}>HAYMITCH</Tag>
     </g>
@@ -548,8 +548,8 @@ const ricochet: React.FC<SP> = ({ t, d, f }) => {
   const ax = back > 0 ? lerp(back, 830, 270, 0, 1) : lerp(out, 280, 830, 0, 1);
   return (
     <g>{duelBg(f, fadeIn(t, 1.0, 0.6))}
-      <Person x={410} y={1230} s={2.7} f={f} pose={hit ? "fall" : "stand"} ang={hit ? -52 * ease(clamp((t - 1.85) / 0.4)) : 0} shirt="#b83a3a" pants="#2a2f45" mask />
-      <g transform={`translate(560 1230) scale(1 ${1 - 0.3 * duck}) translate(-560 -1230)`}><Haymitch x={560} y={1230} s={2.7} f={f} /></g>
+      <Person x={410} y={1230} s={2.7} f={f} pose={hit ? "fall" : "stand"} ang={hit ? -52 * ease(clamp((t - 1.85) / 0.4)) : 0} shirt="#b83a3a" pants="#2a2f45" mask mood={hit ? "shock" : "angry"} closed={hit && t > 2.3} />
+      <g transform={`translate(560 1230) scale(1 ${1 - 0.3 * duck}) translate(-560 -1230)`}><Haymitch x={560} y={1230} s={2.7} f={f} mood="shock" /></g>
       {!hit && <Axe x={ax} y={820 - Math.sin(out * Math.PI) * 30} rot={f * 22 * (back > 0 ? -1 : 1)} s={1.1} />}
       <Stamp x={CX} y={600} t={t} at={1.95} c="#ff4a4a" rot={-6} s={120} w={600}>RICOCHET</Stamp>
       <Flash t={t} at={1.0} c="#cfeeff" />
@@ -562,7 +562,7 @@ const victor: React.FC<SP> = ({ t, d, f }) => {
     <g><Bg k="gNight" f={f} stars /><Field x={720} y0={300} y1={1240} f={f} ripple={fadeIn(t, 1.6, 1.2)} ry={900} />
       {t > 1.3 && <Boom x={880} y={880} k={bk} s={1.1} />}<Flash t={t} at={1.3} c="#fff3c0" />
       <Glow x={CX} y={880} r={620} k="Y" o={0.35 * cr} />
-      <Haymitch x={400} y={1230} s={3.4} f={f} />
+      <Haymitch x={400} y={1230} s={3.4} f={f} mood="sad" />
       <g opacity={cr} transform={`translate(400 ${1230 - 3.4 * 184})`}>{Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (0.15 + i * 0.09); return <g key={i}><ellipse cx={-Math.cos(a) * 64} cy={-Math.sin(a) * 18 + 10} rx={16} ry={7} fill="#f2cf6a" stroke={INK} strokeWidth={3} transform={`rotate(${-30 + i * 8} ${-Math.cos(a) * 64} ${-Math.sin(a) * 18 + 10})`} /><ellipse cx={Math.cos(a) * 64} cy={-Math.sin(a) * 18 + 10} rx={16} ry={7} fill="#f2cf6a" stroke={INK} strokeWidth={3} /></g>; })}</g>
       <Badge x={CX} y={420} t={t} at={d * 0.55} w={760} c="#ffd23f">CROWNED VICTOR</Badge>
     </g>
