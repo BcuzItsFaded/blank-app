@@ -171,3 +171,6 @@ escape-anomaly-dune/node_modules/
 wait-rg-lake-peigneur/node_modules/
 **/out/render.log
 wait-rg-lake-peigneur/public/audio/mix.wav
+wait-rg-lake-peigneur-short/node_modules/
+wait-rg-lake-peigneur-short/public/audio/mix.wav
+**/out/render.log

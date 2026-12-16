@@ -1,0 +1,112 @@
+{
+ "show": "WAIT RG… WHAT?! FACTS",
+ "sub": "",
+ "voice": "am_eric",
+ "speed": 1.1,
+ "gap": 0.42,
+ "secgap": 1.1,
+ "lead": 0.5,
+ "tail": 3.2,
+ "sections": [
+  {
+   "title": "INTRO",
+   "clock": "",
+   "lines": [
+    {
+     "t": "Welcome to WAIT RG… WHAT?! FACTS.",
+     "say": "Welcome to Wait R G, what? Facts.",
+     "pre": 0.1
+    },
+    {
+     "t": "Don’t forget to like, share and follow.",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "title": "THE OPENING",
+   "clock": "",
+   "lines": [
+    "Imagine standing beside a lake when the water starts moving in a direction it shouldn’t.",
+    "Then the water begins swirling. Barges drift toward the center, and a tugboat struggles nearby.",
+    "And the oil rig standing in the lake disappears.",
+    {
+     "t": "This happened at Lake Peigneur, Louisiana, on November 20, 1980.",
+     "say": "This happened at Lake Pan-yur, Louisiana, on November 20, 1980."
+    }
+   ]
+  },
+  {
+   "title": "THE SECRET BELOW",
+   "clock": "",
+   "lines": [
+    "Beneath that lake was a working salt mine, the Jefferson Island Mine.",
+    {
+     "t": "Above the water, Texaco was drilling an exploratory well known as P-20.",
+     "say": "Above the water, Texaco was drilling an exploratory well known as P twenty."
+    }
+   ]
+  },
+  {
+   "title": "TROUBLE AT THE DRILL",
+   "clock": "",
+   "lines": [
+    "The drill string became stuck, and the flow of drilling mud stopped.",
+    "Workers knew something had changed underground. What they could not see was exactly what had changed.",
+    "The drilling platform began to tilt as the ground beneath it failed."
+   ]
+  },
+  {
+   "title": "THE FLOOD",
+   "clock": "",
+   "lines": [
+    "Around eight in the morning, water was detected entering the mine.",
+    "The miners evacuated. Federal investigators later reported no injuries or deaths from the flooding."
+   ]
+  },
+  {
+   "title": "THE DRAIN",
+   "clock": "",
+   "lines": [
+    "A vast whirlpool formed. The lake drained into the mine within hours.",
+    "About sixty-five acres of shoreline slipped below the lake’s normal level, and the mine was lost to the flooding."
+   ]
+  },
+  {
+   "title": "THE CANAL",
+   "clock": "",
+   "lines": [
+    {
+     "t": "The nearby Delcambre Canal reversed direction, and water flowed back toward the lake for about two days.",
+     "say": "The nearby Del-KAM-bray Canal reversed direction, and water flowed back toward the lake for about two days."
+    },
+    "Shrimp boats were stranded when the water fell, then floated again as the lake refilled."
+   ]
+  },
+  {
+   "title": "THE QUESTION",
+   "clock": "",
+   "lines": [
+    "The best-known story says the oil drill accidentally broke into the salt mine.",
+    "But the federal investigation was more cautious. It could not determine the exact cause, because the critical area was underwater and some records were lost.",
+    "Did the drill trigger the failure, or had the failure already begun underground?"
+   ]
+  },
+  {
+   "title": "THE CLOSING",
+   "clock": "",
+   "lines": [
+    {
+     "t": "The lake eventually refilled, but it was deeper and saltier than before.",
+     "say": "The lake eventually refilled, but it was deeper and saltier than before."
+    },
+    "The surface of a quiet lake can hide an entire landscape below.",
+    "What do you think was the most surprising part of this story?",
+    {
+     "t": "Follow WAIT RG… WHAT?! FACTS for more true stories that sound impossible.",
+     "say": "Follow Wait R G, what? Facts. for more true stories that sound impossible."
+    }
+   ]
+  }
+ ]
+}
