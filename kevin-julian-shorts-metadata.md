@@ -498,3 +498,22 @@ Watch the 1984 Secret Wars explainer too. Original simplified animation made for
 **Facebook caption:** In 2015, Marvel ended its entire multiverse. Universes collided, the Beyonders erased reality, and Doctor Doom stole their power to rule a patchwork world as God Emperor Doom, until one question from Reed Richards brought it all down. Secret Wars (2015), explained in two minutes. 👑🌌
 
 **Pinned comment:** Could Reed really have done better than Doom? 👇 Team Reed or Team Doom?
+
+## Secret Wars, Explained in Under 3 Minutes (comic-lore explainer, 9:16, 1:25)
+
+**Title:** Secret Wars Explained: 1984, 2015 and the New Battleworld
+
+**Description:**
+Every era of Marvel's Secret Wars in under three minutes. The 1984 original by Jim Shooter and Mike Zeck, where the Beyonder dropped heroes and villains on Battleworld (and Spider-Man got his black costume). Hickman and Ribić's 2015 event, where colliding Earths became Battleworld under God Emperor Doom. And the 2025 Battleworld miniseries by Christos Gage and Marcus To. Plus where to start reading.
+
+Original simplified animation made for this channel. Not affiliated with or endorsed by Marvel.
+
+#SecretWars #Marvel #Battleworld #DoctorDoom #SpiderMan #ComicBookHistory #MarvelComics #Shorts
+
+**Tags:** secret wars explained, secret wars 1984, secret wars 2015, battleworld 2025, battleworld miniseries, beyonder, god emperor doom, black costume spider-man, jim shooter, jonathan hickman, marvel reading order, where to start secret wars
+
+**TikTok caption:** Every Secret Wars, explained in under 3 minutes ⚔️🌍 1984 → 2015 → 2025. Which one did you read first? #SecretWars #Marvel #Battleworld #ComicTok #fyp
+
+**Facebook caption:** Secret Wars has had three big eras: the 1984 original that gave Spider-Man his black costume, Hickman's 2015 event where Doctor Doom ruled Battleworld, and the brand-new 2025 Battleworld miniseries. Here's all of it in under three minutes, plus where to start reading. 📚⚔️
+
+**Pinned comment:** 1984 or 2015: which Secret Wars is better? 👇
