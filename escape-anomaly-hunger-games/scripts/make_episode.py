@@ -245,7 +245,7 @@ def main():
             text, pre = (ln, 0) if isinstance(ln, str) else (ln["t"], ln.get("pre", 0))
             if li: t += ln.get("g", sc["gap"]) if not isinstance(ln, str) else sc["gap"]
             t += pre
-            c = trim(younger(tts(k, text, sc["voice"], speed))); d = len(c) / SR
+            c = trim(younger(tts(k, ln.get("say", text) if not isinstance(ln, str) else text, sc["voice"], speed))); d = len(c) / SR
             words = align(text.split(), c, t)
             sec["lines"].append({"text": text, "start": round(t, 3), "end": round(t + d, 3), "words": words})
             clips.append((t, c)); t += d

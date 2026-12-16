@@ -58,7 +58,7 @@ const Hud: React.FC<{ t: number; f: number; shot: Shot; shotT0: number }> = ({ t
     <>
       <div style={{ position: "absolute", left: 44, top: 150, fontFamily: "Oswald", color: CREAM, display: "flex", alignItems: "center", gap: 12, textShadow: "0 2px 8px #000" }}>
         <span style={{ width: 16, height: 16, borderRadius: 16, background: RED, opacity: 0.55 + 0.45 * Math.sin(f / 9), boxShadow: `0 0 16px ${RED}` }} />
-        <span style={{ fontSize: 38, fontWeight: 700, letterSpacing: 3 }}>ESCAPE</span><span style={{ fontSize: 38, fontWeight: 700, letterSpacing: 3, color: "#ff6a5a" }}>ANOMALY</span>
+        <span style={{ fontSize: 38, fontWeight: 700, letterSpacing: 3 }}>OUTTA<span style={{ color: "#ff6a5a" }}>FRAME</span></span>
       </div>
       <div style={{ position: "absolute", right: 44, top: 148, fontFamily: "Oswald", padding: "6px 16px", borderRadius: 999, background: RED, color: "#fff", fontSize: 26, fontWeight: 600, letterSpacing: 2, border: "2px solid rgba(255,255,255,0.18)" }}>
         {si > 0 ? `${si}/${timing.sections.length - 1} · ${sec.title}` : "RECAP"}

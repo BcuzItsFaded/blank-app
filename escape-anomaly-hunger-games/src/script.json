@@ -1,5 +1,5 @@
 {
- "show": "ESCAPE ANOMALY STORIES",
+ "show": "OUTTAFRAME",
  "sub": "",
  "voice": "am_eric",
  "speed": 1.0,
@@ -13,8 +13,13 @@
    "clock": "",
    "lines": [
     {
-     "t": "Don’t forget to like, share and follow.",
+     "t": "Welcome to OuttaFrame.",
+     "say": "Welcome to Outta Frame.",
      "pre": 0.1
+    },
+    {
+     "t": "Don’t forget to like, share and follow.",
+     "g": 0.3
     }
    ]
   },

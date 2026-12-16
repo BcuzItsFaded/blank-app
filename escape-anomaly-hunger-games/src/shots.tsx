@@ -262,7 +262,7 @@ const Haymitch: React.FC<{ x: number; y: number; s?: number; f: number; pose?: "
 /* ============================ INTRO ============================ */
 const brand: React.FC<SP> = ({ t, d, f }) => (
   <g><Dark c="#0a0d16" /><Burst f={f} /><Glow x={540} y={760} r={760} k="R" o={0.5} />
-    <g transform={`translate(540 640) scale(${pop(t, 0.2, 0.45)})`}><Txt x={0} y={0} s={64} c="#9fe8ff" sp={10}>WELCOME TO</Txt><Txt x={0} y={130} s={108} c="#fff3df" sp={3}>ESCAPE ANOMALY</Txt><Txt x={0} y={250} s={84} c="#ff6a5a" sp={14}>STORIES</Txt></g>
+    <g transform={`translate(540 640) scale(${pop(t, 0.2, 0.45)})`}><Txt x={0} y={0} s={64} c="#9fe8ff" sp={10}>WELCOME TO</Txt><Txt x={0} y={150} s={150} c="#fff3df" sp={3}>OUTTA</Txt><Txt x={0} y={290} s={150} c="#ff6a5a" sp={3}>FRAME</Txt></g>
   </g>
 );
 const subscribe: React.FC<SP> = ({ t, d, f }) => {
@@ -274,7 +274,7 @@ const subscribe: React.FC<SP> = ({ t, d, f }) => {
       <g transform={`translate(540 520) scale(${pop(t, 0.1, 0.4)})`}><Txt x={0} y={0} s={84} c="#fff3df">DON’T FORGET TO</Txt><Txt x={0} y={104} s={84} c="#ffd23f">LIKE, SHARE</Txt><Txt x={0} y={204} s={84} c="#ffd23f">& FOLLOW</Txt></g>
       {pill(190, 900, 0.3, "#ffd23f", "LIKE")}{pill(540, 900, 0.5, "#4ac0ff", "SHARE")}{pill(890, 900, 0.7, fol ? "#555a6a" : "#ff2a2a", fol ? "FOLLOWING" : "FOLLOW", "#fff")}
       {click > 0 && <g transform={`translate(${860 - 40 * (1 - click)} ${940 + 80 * (1 - click)}) scale(${1 - 0.15 * Math.sin(click * 3.14)})`}><path d="M 0,0 L 0,70 L 20,52 L 34,84 L 48,78 L 34,46 L 60,44 Z" fill="#fff" stroke={INK} strokeWidth={5} strokeLinejoin="round" /></g>}
-      <g opacity={fadeIn(t, 0.5)}><Txt x={540} y={1120} s={44} c="#ff6a5a" stroke={0.1} sp={6}>ESCAPE ANOMALY STORIES</Txt></g>
+      <g opacity={fadeIn(t, 0.5)}><Txt x={540} y={1120} s={52} c="#ff6a5a" stroke={0.1} sp={6}>OUTTAFRAME</Txt></g>
     </g>
   );
 };
@@ -540,7 +540,7 @@ const ricochet: React.FC<SP> = ({ t, d, f }) => {
   const ax = back > 0 ? lerp(back, 830, 270, 0, 1) : lerp(out, 280, 830, 0, 1);
   return (
     <g>{duelBg(f, fadeIn(t, 1.0, 0.6))}
-      <Person x={190} y={1230} s={2.7} f={f} pose={hit ? "fall" : "stand"} ang={hit ? -80 * ease(clamp((t - 1.85) / 0.4)) : 0} shirt="#b83a3a" pants="#2a2f45" mask />
+      <Person x={410} y={1230} s={2.7} f={f} pose={hit ? "fall" : "stand"} ang={hit ? -52 * ease(clamp((t - 1.85) / 0.4)) : 0} shirt="#b83a3a" pants="#2a2f45" mask />
       <g transform={`translate(560 1230) scale(1 ${1 - 0.3 * duck}) translate(-560 -1230)`}><Haymitch x={560} y={1230} s={2.7} f={f} /></g>
       {!hit && <Axe x={ax} y={820 - Math.sin(out * Math.PI) * 30} rot={f * 22 * (back > 0 ? -1 : 1)} s={1.1} />}
       <Stamp x={CX} y={600} t={t} at={1.95} c="#ff4a4a" rot={-6} s={120} w={600}>RICOCHET</Stamp>
@@ -606,7 +606,7 @@ const endCard: React.FC<SP> = ({ t, d, f }) => (
     <Rays x={540} y={820} f={f} c="#ffd27a" o={0.1} n={14} />
     <g transform={`translate(540 620) scale(${pop(t, 0.1, 0.45)})`}><Txt x={0} y={0} s={96} c="#fff3df">THE HUNGER GAMES</Txt><Txt x={0} y={88} s={64} c="#ffd27a" sp={4}>SUNRISE ON THE REAPING</Txt></g>
     <g transform={`translate(540 880) scale(${pop(t, 0.5, 0.4)})`}><Txt x={0} y={0} s={68} c="#ff6a5a">LIKE, SHARE & FOLLOW</Txt></g>
-    <g opacity={fadeIn(t, 0.9)}><Txt x={540} y={1060} s={34} c="#9aa6c8" stroke={0.1} sp={2}>FAN RECAP · ORIGINAL ILLUSTRATIONS</Txt><Txt x={540} y={1110} s={40} c="#e8d8ff" stroke={0.1} sp={4}>ESCAPE ANOMALY STORIES</Txt></g>
+    <g opacity={fadeIn(t, 0.9)}><Txt x={540} y={1060} s={34} c="#9aa6c8" stroke={0.1} sp={2}>FAN RECAP · ORIGINAL ILLUSTRATIONS</Txt><Txt x={540} y={1110} s={40} c="#e8d8ff" stroke={0.1} sp={4}>OUTTAFRAME</Txt></g>
   </g>
 );
 const thumbArt: React.FC<SP> = ({ t, d, f }) => (
@@ -615,18 +615,19 @@ const thumbArt: React.FC<SP> = ({ t, d, f }) => (
     <g transform="translate(540 380)"><Txt x={0} y={0} s={190} c="#fff3df" stroke={0.12}>HAYMITCH</Txt><Txt x={0} y={150} s={110} c="#ff4a4a" stroke={0.14}>IN THE 50TH GAMES</Txt></g>
     <Badge x={540} y={1560} t={t} at={0} w={860} c="#ffd23f">SUNRISE ON THE REAPING</Badge>
     <g transform="translate(540 1730)"><Txt x={0} y={0} s={72} c="#fff3df">FULL RECAP · 2 MIN</Txt></g>
-    <g transform="translate(60 150)"><Txt x={0} y={0} s={50} a="start" c="#fff3df">ESCAPE ANOMALY</Txt></g>
+    <g transform="translate(60 150)"><Txt x={0} y={0} s={50} a="start" c="#fff3df">OUTTAFRAME</Txt></g>
   </g>
 );
 
 export const SCENES: Record<string, React.FC<SP>> = {
-  subscribe, titleCard, doubleTributes, fortyEight, runnerShot, haymitchSteps, dragged, capitolArrive, mockingjayPin, tributes,
+  brand, subscribe, titleCard, doubleTributes, fortyEight, runnerShot, haymitchSteps, dragged, capitolArrive, mockingjayPin, tributes,
   paradeCapitol, chariotCrash, carries, applaud, swap, threat, plutarchBeetee, ampert, sabotagePlot,
   paradise, poison, newcomers, tankBlow, holds, mutts, allies,
   showdown, boundary, ricochet, victor, returnHome, fire, lenore, gumdrops, endCard, thumbArt,
 };
 export const SHOTS: Shot[] = [
-  { id: "subscribe", at: [0, 0], center: true },
+  { id: "brand", at: [0, 0], center: true },
+  { id: "subscribe", at: [0, 1], center: true },
   { id: "titleCard", at: [1, 0], tag: { k: "FILM", t: "50TH HUNGER GAMES · 2ND QUARTER QUELL" } }, { id: "doubleTributes", at: [1, 1] }, { id: "fortyEight", at: [1, 2], tag: { k: "PLOT", t: "4 TRIBUTES PER DISTRICT" } },
   { id: "runnerShot", at: [1, 3], tag: { k: "PLOT", t: "THE REAPING IN DISTRICT 12" } }, { id: "haymitchSteps", at: [1, 4], tag: { k: "PLOT", t: "HAYMITCH ABERNATHY, 16" } }, { id: "dragged", at: [1, 5] },
   { id: "capitolArrive", at: [1, 6], tag: { k: "PLOT", t: "DISTRICT 12 TRIBUTES" } }, { id: "mockingjayPin", at: [1, 7], tag: { k: "CANON", t: "THE MOCKINGJAY PIN" } }, { id: "tributes", at: [1, 8] },
