@@ -27,6 +27,9 @@
     const throne = (p, x, y, s) => html(p, `<g transform="translate(${x},${y}) scale(${s})"><path d="M-170 0 V-520 Q-170 -620 -100 -640 L-60 -700 L0 -660 L60 -700 L100 -640 Q170 -620 170 -520 V0Z" fill="#d4a020" stroke="${OL}" stroke-width="10" stroke-linejoin="round"/><path d="M-120 -40 V-500 Q0 -560 120 -500 V-40Z" fill="#7a1a2a" stroke="${OL}" stroke-width="8"/><path d="M-220 0 V-220 H-140 V0Z M220 0 V-220 H140 V0Z" fill="#d4a020" stroke="${OL}" stroke-width="9"/><circle cy="-600" r="26" fill="#3a9a4a" stroke="${OL}" stroke-width="6"/><rect x="-260" y="0" width="520" height="60" fill="#8a6a1a" stroke="${OL}" stroke-width="8"/></g>`);
     const portal = (p, x, y, r, t, t1) => { const g = html(p, `<g opacity="0"><circle cx="${x}" cy="${y}" r="${r}" fill="#1a0a3a" stroke="#ffb02a" stroke-width="10"/><circle cx="${x}" cy="${y}" r="${r * .8}" fill="none" stroke="#ffe08a" stroke-width="5" stroke-dasharray="16 12" class="pr"/></g>`).firstChild; tl.fromTo(g, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.8)', svgOrigin: `${x} ${y}`, immediateRender: false }, t); tl.to(g.querySelector('.pr'), { rotation: 360, svgOrigin: `${x} ${y}`, duration: 2, repeat: 4, ease: 'none' }, t); if (t1) tl.to(g, { opacity: 0, duration: .3 }, t1); for (let i = 0; i < 14; i++) { const e = html(p, `<circle r="5" fill="#ffd21f" opacity="0"/>`).firstChild; const a = i / 14 * 6.283; tl.set(e, { x: x + Math.cos(a) * r, y: y + Math.sin(a) * r }, 0); tl.to(e, { keyframes: { opacity: [0, 1, 0], x: [x + Math.cos(a) * r, x + Math.cos(a) * (r + 80)], y: [y + Math.sin(a) * r, y + Math.sin(a) * (r + 80)] }, duration: .8, repeat: 3, ease: 'none' }, t + i * .05); } return g; };
 
+    const wave = (m, t, d, side = 'aR') => { const a2 = m.querySelector('.' + side); tl.fromTo(a2, { rotation: -150 }, { rotation: -115, duration: .25, yoyo: true, repeat: Math.max(1, Math.round(d / .25)), transformOrigin: TOPO, ease: 'sine.inOut', immediateRender: false }, t); tl.to(a2, { rotation: 0, duration: .3, transformOrigin: TOPO }, t + d + .1); };
+    const point = (m, t, ang = -80, side = 'aR', hold = 1.6) => { const a2 = m.querySelector('.' + side); tl.to(a2, { rotation: ang, duration: .22, ease: 'back.out(2)', transformOrigin: TOPO }, t); tl.to(a2, { rotation: 0, duration: .35, transformOrigin: TOPO }, t + hold); };
+    const sweat = (p, x, y, t) => { const e = html(p, `<path d="M0 0 Q-9 14 0 20 Q9 14 0 0Z" fill="#8fd3ff" stroke="#0b0b12" stroke-width="3" opacity="0"/>`).firstChild; tl.set(e, { x, y }, 0); tl.to(e, { keyframes: { opacity: [0, 1, 1, 0], y: [y, y + 10, y + 50] }, duration: 1.1, ease: 'none' }, t); };
     /* ====================== SCENE 1 — THE MULTIVERSE DIES ====================== */
     {
       const sc = $('#s1'); sceneIn(1, S1); const ov = html(sc, '');
@@ -62,6 +65,9 @@
       ub.forEach((g, i) => { tl.to(g, { opacity: 0, scale: .2, duration: .35, svgOrigin: '450 1300' }, L('1d') + D('1d') * .55 + i * .2); lightning(d, 450, 500, [120, 300, 600, 780, 450][i], [1200, 1300, 1300, 1200, 1400][i], L('1d') + D('1d') * .5 + i * .2, '#ffb02a'); });
       tag(d, 'THE BEYONDERS', 450, 470, L('1d') + .4, '#e88a1a', 70, -3); tag(d, 'EXPERIMENT: ERASE ALL', 450, 1510, L('1d') + 2.2, '#14101a', 44, 3);
       zoomN(d, L('1d'), D('1d') + 1, 1.12, 1.0, 450, 800, 'sine.out'); vig(d, .65);
+      
+      { const ms = cvIn.querySelectorAll(':scope > g'); ms.forEach((m, i) => { emo(m, L('1a') + 1.0, 'shock'); emo(m, L('1a') + 2.4, 'sad'); }); }
+      bs.forEach((m, i) => { tl.to(m.querySelector('.hd'), { rotation: (i - 1) * 10, duration: .8, yoyo: true, repeat: 3, ease: 'sine.inOut', transformOrigin: '50% 100%' }, L('1d') + .6); point(m, L('1d') + D('1d') * .5 + i * .2, i === 0 ? -60 : -100, i === 0 ? 'aR' : 'aL', 1.4); });
       capBox(ov, '1a'); capBox(ov, '1b'); capBox(ov, '1c'); capBox(ov, '1d'); sc.appendChild(ov);
     }
 
@@ -101,6 +107,10 @@
       ppl.forEach((m, i) => { emo(m, L('2d') + D('2d') * .4, 'shock'); emo(m, L('2d') + D('2d') * .5, 'flat'); mark(d, 560 + i * 90, 1290, L('2d') + D('2d') * .45 + i * .1, '?', '#fff', 60, 0, 1.4); });
       const gt = html(d, `<g opacity="0"><g transform="translate(450,520) rotate(-3)"><text text-anchor="middle" class="bang" font-size="84" fill="#ffd21f" stroke="${OL}" stroke-width="12" paint-order="stroke" letter-spacing="4">GOD EMPEROR DOOM</text></g></g>`).firstChild; pop(gt, L('2d') + D('2d') * .76, 2.4, .35, 'power3.in'); shake(d, L('2d') + D('2d') * .78, 16, .5); embers(d, 24, ['#ffd21f', '#fff'], L('2d'), 1500, 300);
       zoomN(d, L('2d'), D('2d') + 1, 1.0, 1.1, 450, 900, 'sine.inOut'); vig(d, .6);
+      
+      talk(dmA, L('2a') + 1.6, L('2a') + 2.6); point(dmA, L('2a') + 1.6, -95, 'aR', 1.8); lookAt(stA, L('2a') + 1.6, 6); lookAt(mmA, L('2a') + 1.6, 6); emo(mmA, L('2a') + 1.6, 'worry'); sweat(a, 170, 860, L('2a') + 2.2); emo(stA, L('2a') + 3.2, 'angry'); point(stA, L('2a') + 3.4, -150, 'aL', 1.4);
+      talk(dmB, L('2b') + 2.2, L('2b') + 3.4, .14); emo(bB, L('2b') + 2.4, 'sad');
+      talk(gd, L('2d') + D('2d') * .76, L('2d') + D('2d') * .76 + 1.6, .13); point(gd, L('2d') + 1.2, -110, 'aR', 2.4); ppl.forEach((m, i) => lookAt(m, L('2d') + .5, -6)); emo(stD, L('2d') + D('2d') * .5, 'sad'); lookAt(stD, L('2d') + D('2d') * .5, 6, -2);
       capBox(ov, '2a'); capBox(ov, '2b'); capBox(ov, '2c'); capBox(ov, '2d'); sc.appendChild(ov);
     }
 
@@ -130,7 +140,11 @@
       const rb2 = [PANTHER, REED].map((o, i) => { const m = put(c, fig(o), 380 + i * 140, 1320, .9); tl.set(m, { opacity: 0 }, 0); tl.set(m, { opacity: 1 }, t2 + .4); emo(m, 0, 'angry'); emo(m, t2 + 2.8, 'grin'); alive(m, t2, t2 + 6, i * .4); return m; });
       powF(c, 450, 1080, 210, '#ffd21f', '#d4141c', t2 + 2.6, 'REBELLION!', 66, -5); shake(c, t2 + 2.7, 18, .6); speed(c, 450, 1080, 20, t2 + 2.7); dust(c, 450, 1300, t2 + 2.7, 10);
       lightning(c, 760, 300, 840, 1200, t2 + 1.2, '#9fd8ff'); lightning(c, 820, 260, 700, 1200, t2 + 2.0, '#9fd8ff'); mark(c, 130, 1050, t2 + 1.2, 'BRAAINS', '#3aa04a', 54, -8, 1.4);
-      vig(c, .5); capBox(ov, '3a'); capBox(ov, '3b'); capBox(ov, '3c'); sc.appendChild(ov);
+      vig(c, .5); 
+      cm.forEach((m, i) => { lookAt(m, L('3b') + D('3b') * .9, i < 2 ? 6 : -6); }); point(cm[0], L('3b') + D('3b') * .85, -70, 'aR', 1.6); sweat(b, 450, 1080, L('3b') + D('3b') * .7);
+      talk(stC, L('3c') + .6, L('3c') + 2.4); point(stC, L('3c') + 2.5, -140, 'aL', 2); rb2.forEach((m, i) => { tl.to(m.querySelector(i ? '.aL' : '.aR'), { rotation: i ? 160 : -160, duration: .2, transformOrigin: TOPO }, t2 + 2.6); talk(m, t2 + 2.6, t2 + 3.6, .12); });
+      zs.forEach(m => { tl.set(m.querySelector('.aL'), { rotation: -80, transformOrigin: TOPO }, 0); tl.set(m.querySelector('.aR'), { rotation: -80, transformOrigin: TOPO }, 0); });
+      capBox(ov, '3a'); capBox(ov, '3b'); capBox(ov, '3c'); sc.appendChild(ov);
     }
 
     /* ====================== SCENE 4 — THE CLIMAX ====================== */
@@ -164,6 +178,11 @@
       const pw = html(d, `<path d="M720 1100 Q450 700 160 1100" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray=".1 .06" opacity="0" style="filter:drop-shadow(0 0 14px #ffb02a)"/>`).firstChild; tl.set(pw, { opacity: 1 }, L('4d') + 1.2); tl.fromTo(pw, { strokeDashoffset: 0 }, { strokeDashoffset: -3, duration: 3, ease: 'none', immediateRender: false }, L('4d') + 1.2);
       const rg = html(d, '<circle cx="140" cy="1270" r="140" fill="#fff" opacity="0"/>').firstChild; tl.to(rg, { opacity: .6, duration: 1.5 }, L('4d') + 2.2); tl.set(aL(rD), { rotation: 150, transformOrigin: TOPO }, L('4d') + 2.4); tl.set(aR(rD), { rotation: -150, transformOrigin: TOPO }, L('4d') + 2.4);
       tag(d, 'POWER TO REED', 450, 470, L('4d') + 2.6, '#1d4fb0', 72, -3); mark(d, 790, 1090, L('4d') + 1.7, 'NO!!', '#d4141c', 90, 10, 1.2); embers(d, 20, ['#fff', '#ffd21f'], L('4d'), 1500, 300); vig(d, .45);
+      
+      talk(pa, L('4a') + .8, L('4a') + 2.2, .13); talk(dA, L('4a') + 2.6, L('4a') + 3.6, .13); sweat(a, 640, 820, L('4a') + 3.4);
+      lookAt(rd, L('4b') + 1.6, 6); talk(rd, L('4b') + 2.0, L('4b') + D('4b')); emo(mm, L('4b') + D('4b') * .7, 'worry'); lookAt(mm, L('4b') + 1, -6, 3);
+      talk(fR, L('4c') + 1.0, L('4c') + D('4c') * .65); lookAt(fR, L('4c') + .4, 8); lookAt(fD, L('4c') + .4, -8); talk(fD, L('4c') + D('4c') * .78, L('4c') + D('4c') * .78 + .7, .15);
+      talk(mm2, L('4d') + .3, L('4d') + 1.6, .12); emo(rD, L('4d') + 3.4, 'grin'); lookAt(rD, L('4d') + 2.4, 0, -3);
       capBox(ov, '4a'); capBox(ov, '4b'); capBox(ov, '4c'); capBox(ov, '4d'); sc.appendChild(ov);
     }
 
@@ -195,5 +214,9 @@
       tag(c, 'HEALED', 450, 1320, L('5c') + 2.2, '#2e6a3a', 80, -3, E('5c') + 1.3);
       const eb = blk(ov, 0); tl.to(eb, { opacity: 1, duration: .5 }, E('5c') + 1.4);
       const ec = html(ov, `<g opacity="0"><g transform="translate(450,740)"><g transform="translate(-450,-740)"><text x="450" y="620" text-anchor="middle" class="bang" font-size="150" fill="#ffd21f" stroke="${OL}" stroke-width="12" paint-order="stroke" letter-spacing="6">SECRET WARS</text><text x="450" y="720" text-anchor="middle" class="bang" font-size="70" fill="#fff" letter-spacing="10">2015 · EXPLAINED</text><text x="450" y="860" text-anchor="middle" class="bang" font-size="46" fill="#9fd8ff" letter-spacing="4">FOLLOW FOR MORE COMIC LORE</text></g></g></g>`).firstChild; pop(ec, E('5c') + 1.9, .8, .6, 'back.out(1.6)');
-      vig(c, .6); capBox(ov, '5a'); capBox(ov, '5b'); capBox(ov, '5c'); sc.appendChild(ov);
+      vig(c, .6); 
+      fam.forEach((m, i) => { if (i % 2 === 0) wave(m, L('5a') + 1.4 + i * .2, 2.4, i ? 'aL' : 'aR'); lookAt(m, L('5a') + .8, (i - 1.5) * -3, -3); });
+      tl.to(sw.querySelector('.aL'), { rotation: 60, duration: .5, yoyo: true, repeat: 4, transformOrigin: TOPO, ease: 'sine.inOut' }, L('5b'));
+      talk(face, L('5c') + 3.4, L('5c') + 4.4, .14); tl.to(face.querySelector('.hd'), { rotation: -6, duration: .8, yoyo: true, repeat: 3, ease: 'sine.inOut', transformOrigin: '50% 100%' }, L('5c') + 2.8);
+      capBox(ov, '5a'); capBox(ov, '5b'); capBox(ov, '5c'); sc.appendChild(ov);
     }
