@@ -112,12 +112,12 @@ const Chariot: React.FC<{ x: number; y: number; s?: number; f: number; tilt?: nu
       <g transform="translate(-60 0)">
         <path d="M -70,-90 H 70 Q 80,-60 54,-40 H -54 Q -80,-60 -70,-90 Z" fill={body} stroke={INK} strokeWidth={6} /><path d="M -60,-82 H 60" stroke="#fff" strokeWidth={4} opacity={0.4} />
         <g transform={`translate(0 -40) rotate(${f * 14 * gallop})`}><circle r={44} fill="none" stroke={INK} strokeWidth={14} /><circle r={44} fill="none" stroke="#6a4a2a" strokeWidth={8} />{[0, 60, 120].map((a) => <path key={a} d="M -44,0 H 44" stroke={INK} strokeWidth={5} transform={`rotate(${a})`} />)}</g>
-        <Person x={0} y={-84} s={0.85} f={f} shirt={rider} pants="#2a2f45" />
+        <Person x={0} y={-84} s={1.25} f={f} shirt={rider} pants="#2a2f45" arms={gallop > 0.5 ? "wave" : "down"} mood={gallop > 0.5 ? "smile" : "shock"} />
       </g>
     </g>
   );
 };
-const SnowFig: React.FC<{ x: number; y: number; s?: number; f?: number; glare?: number }> = ({ x, y, s = 1, f = 0, glare = 0 }) => (
+const SnowFig: React.FC<{ x: number; y: number; s?: number; f?: number; glare?: number; clap?: boolean; smirk?: boolean }> = ({ x, y, s = 1, f = 0, glare = 0, clap = false, smirk = false }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -62,0 V -140 Q -62,-190 -30,-200 H 30 Q 62,-190 62,-140 V 0 Z" fill="#1a1a24" stroke={INK} strokeWidth={5} />
     <path d="M -18,-200 L 0,-150 L 18,-200 Z" fill="#f0ece0" stroke={INK} strokeWidth={3} /><path d="M 0,-196 V -120" stroke="#8a1a2a" strokeWidth={9} />
@@ -127,7 +127,13 @@ const SnowFig: React.FC<{ x: number; y: number; s?: number; f?: number; glare?: 
     <path d="M -46,-250 Q -50,-306 0,-306 Q 50,-306 46,-250 Q 36,-282 0,-280 Q -36,-282 -46,-250 Z" fill="#f6f6f6" stroke={INK} strokeWidth={4} />
     <path d="M -24,-258 l 16,6 M 24,-258 l -16,6" stroke={INK} strokeWidth={4} strokeLinecap="round" />
     <circle cx={-15} cy={-248} r={4} fill={INK} /><circle cx={15} cy={-248} r={4} fill={INK} />
-    <path d="M -14,-226 q 14,-6 28,0" stroke="#7a3a3a" strokeWidth={4} fill="none" strokeLinecap="round" />
+    {smirk ? <path d="M -16,-228 q 14,4 26,-6" stroke="#7a3a3a" strokeWidth={4} fill="none" strokeLinecap="round" /> : <path d="M -14,-226 q 14,-6 28,0" stroke="#7a3a3a" strokeWidth={4} fill="none" strokeLinecap="round" />}
+    {clap && (() => { const c = Math.abs(Math.sin(f / 3.4)), hx = 10 + c * 34; return <g>
+      <path d={`M -56,-178 Q -64,-130 ${-hx},-140`} stroke={INK} strokeWidth={26} fill="none" strokeLinecap="round" /><path d={`M 56,-178 Q 64,-130 ${hx},-140`} stroke={INK} strokeWidth={26} fill="none" strokeLinecap="round" />
+      <path d={`M -56,-178 Q -64,-130 ${-hx},-140`} stroke="#1a1a24" strokeWidth={18} fill="none" strokeLinecap="round" /><path d={`M 56,-178 Q 64,-130 ${hx},-140`} stroke="#1a1a24" strokeWidth={18} fill="none" strokeLinecap="round" />
+      <ellipse cx={-hx} cy={-142} rx={13} ry={17} fill="#f6f6f2" stroke={INK} strokeWidth={4} /><ellipse cx={hx} cy={-142} rx={13} ry={17} fill="#f6f6f2" stroke={INK} strokeWidth={4} />
+      {c < 0.25 && <g stroke="#ffd23f" strokeWidth={6} strokeLinecap="round"><path d="M 0,-172 V -200 M -26,-166 L -42,-186 M 26,-166 L 42,-186" /></g>}
+    </g>; })()}
     {glare > 0 && <g opacity={glare}><Glow x={-15} y={-248} r={40} k="R" o={0.6} /><Glow x={15} y={-248} r={40} k="R" o={0.6} /></g>}
   </g>
 );
@@ -257,7 +263,7 @@ const PCard: React.FC<{ x: number; y: number; t: number; at: number; name: strin
     <Txt x={-w / 2 + 250} y={-8} s={58} a="start" c="#fff3df" stroke={0}>{name}</Txt><Txt x={-w / 2 + 250} y={64} s={40} a="start" c={c} stroke={0} sp={4}>{role}</Txt>
   </g>
 );
-const Haymitch: React.FC<{ x: number; y: number; s?: number; f: number; pose?: "stand" | "walk" | "run" | "fall"; flip?: boolean; ang?: number }> = ({ x, y, s = 3, f, pose = "stand", flip, ang }) => <Person x={x} y={y} s={s} f={f} pose={pose} flip={flip} ang={ang} {...HAY} look={1} />;
+const Haymitch: React.FC<{ x: number; y: number; s?: number; f: number; pose?: "stand" | "walk" | "run" | "fall"; flip?: boolean; ang?: number; arms?: "down" | "carry" | "up" | "wave" | "clap" | "fists"; mood?: "calm" | "smile" | "sad" | "angry" | "shock"; look?: number }> = ({ x, y, s = 3, f, pose = "stand", flip, ang, arms, mood, look = 1 }) => <Person x={x} y={y} s={s} f={f} pose={pose} flip={flip} ang={ang} {...HAY} hair="#4a2c1a" look={look} arms={arms} mood={mood} />;
 
 /* ============================ INTRO ============================ */
 const brand: React.FC<SP> = ({ t, d, f }) => (
@@ -367,7 +373,7 @@ const paradeCapitol: React.FC<SP> = ({ t, d, f }) => (
   <g><Bg k="gCap" f={f} stars /><Glow x={540} y={900} r={760} k="O" o={0.35} /><Rays x={540} y={1100} f={f} c="#ffe8b0" o={0.1} n={16} len={1800} /><CapSkyline y={980} f={f} />
     <rect x={-60} y={980} width={W + 120} height={360} fill="#2a1a3a" stroke={INK} strokeWidth={5} />
     <Crowd f={f} y={1000} n={8} s={1.3} seed={9} dim={0.15} />
-    <Chariot x={lerp(t, 1250, -150, 0, d)} y={1230} s={1.2} f={f} />
+    <Chariot x={lerp(t, 1350, -250, 0, d)} y={1240} s={1.45} f={f} />
     <Dust f={f} n={40} c="#ffd27a" o={0.7} y0={300} y1={1200} sp={0.4} /><Dust f={f} n={30} c="#ff6aa8" seed={9} o={0.7} y0={300} y1={1200} sp={-0.5} />
     <TopTitle t={t} y={420}>THE TRIBUTE PARADE</TopTitle>
   </g>
@@ -385,23 +391,25 @@ const chariotCrash: React.FC<SP> = ({ t, d, f }) => {
   );
 };
 const carries: React.FC<SP> = ({ t, d, f }) => {
-  const k = ease(clamp(t / (d * 0.95)));
+  const k = ease(clamp(t / (d * 0.95))), hs = lerp(k, 3.4, 2.6, 0, 1), hy = lerp(k, 1280, 1080, 0, 1), ls = hs * 0.78;
   return (
     <g><Bg k="gCap" f={f} stars /><Glow x={540} y={520} r={600} k="Y" o={0.3} /><CapSkyline y={900} f={f} o={0.5} />
-      <SnowFig x={CX} y={700} s={1.0} f={f} /><Balcony x={CX} y={730} />
-      <Haymitch x={CX} y={lerp(k, 1260, 1000, 0, 1)} s={lerp(k, 3.6, 2.5, 0, 1)} f={f} pose="walk" />
-      <Person x={CX + 10} y={lerp(k, 1100, 880, 0, 1)} s={lerp(k, 1.6, 1.1, 0, 1)} pose="lie" shirt="#e08aa0" pants="#2a2f45" />
+      <SnowFig x={CX} y={640} s={0.9} f={f} /><Balcony x={CX} y={670} />
+      <Haymitch x={CX} y={hy} s={hs} f={f} pose="walk" arms="carry" mood="sad" look={0} />
+      <Person x={CX - 92 * ls} y={hy - 92 * hs} s={ls} f={f} pose="lie" shirt="#e08aa0" pants="#2a2f45" dress long hair="#c88a3a" bow="#ff5a8a" closed skin="#f4c08e" />
+      <circle cx={CX - 30 * hs} cy={hy - 96 * hs} r={6.5 * hs} fill="#f2b27a" stroke={INK} strokeWidth={2.5 * hs} /><circle cx={CX + 30 * hs} cy={hy - 96 * hs} r={6.5 * hs} fill="#f2b27a" stroke={INK} strokeWidth={2.5 * hs} />
+      <Dust f={f} n={24} c="#ffd27a" o={0.5} y0={300} y1={1200} sp={0.3} />
     </g>
   );
 };
 const applaud: React.FC<SP> = ({ t, d, f }) => {
-  const cl = Math.floor(f / 6) % 2 === 0, hx = 20 + (cl ? 0 : 38);
+  const c = Math.abs(Math.sin(f / 3.4)), hit = c < 0.25;
   return (
-    <g><Bg k="gCap" f={f} stars /><Glow x={760} y={640} r={600} k="R" o={0.25} /><CapSkyline y={900} f={f} o={0.5} />
-      <g transform="translate(760 690) scale(1)"><SnowFig x={0} y={0} s={1.1} f={f} glare={0.6 + 0.4 * Math.sin(f / 6)} /></g><Balcony x={760} y={720} w={560} />
-      <Haymitch x={330} y={1260} s={3.7} f={f} />
-      <g transform="translate(330 960)"><circle cx={-hx} cy={0} r={24} fill="#f2b27a" stroke={INK} strokeWidth={4} /><circle cx={hx} cy={0} r={24} fill="#f2b27a" stroke={INK} strokeWidth={4} />{cl && <g stroke="#ffd23f" strokeWidth={8} strokeLinecap="round"><path d="M 0,-46 V -86 M -34,-36 L -60,-66 M 34,-36 L 60,-66" /></g>}</g>
-      <g opacity={cl ? 1 : 0.4} transform="translate(330 500) rotate(-8)"><Txt x={0} y={0} s={80} c="#ffd23f">*CLAP*</Txt></g>
+    <g><Bg k="gCap" f={f} stars /><Glow x={680} y={600} r={600} k="R" o={0.25} /><CapSkyline y={900} f={f} o={0.5} />
+      <SnowFig x={680} y={700} s={1.15} f={f} glare={0.5 + 0.4 * Math.sin(f / 6)} clap smirk /><Balcony x={680} y={730} w={560} />
+      <Haymitch x={300} y={1270} s={3.4} f={f} mood="angry" arms="fists" look={3} />
+      <g transform={`translate(560 330) rotate(-6) scale(${hit ? 1.12 : 1})`} opacity={fadeIn(t, 0.2)}><Txt x={0} y={0} s={86} c="#ffd23f">*CLAP*</Txt></g>
+      <g transform={`translate(900 420) rotate(8) scale(${hit ? 1 : 0.9})`} opacity={fadeIn(t, 0.6) * 0.8}><Txt x={0} y={0} s={56} c="#ffd23f">*CLAP*</Txt></g>
     </g>
   );
 };
