@@ -13,6 +13,7 @@ function wallM(side, cz, Z, Y0, k = 1) {      // a flat piece (1 m = 100 px) sta
   return [ax[0], ax[1], b[0], b[1], P0[0], P0[1]];
 }
 const mixc = (a, b, u) => { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * u)).join(',')})`; };
+const DOORZ = [[2.6, 6.8, 11.0, 15.0], [4.4, 8.6, 12.8]], WINZ = [[4.7, 9.0, 13.1], [6.55, 10.8, 14.9]], LAMPZ = [[3.6, 7.9, 12.1], [5.5, 9.75, 13.9]];   // laid out so no door, window or lamp overlaps another or crosses the end wall
 function alley(g, t, o = {}) {
   const cz = o.cz ?? .5, mode = o.mode || 'dusk', M = PALM[mode], Z0 = cz + 1.0, ZE = AL.ZE, lampK = o.lamp ?? 1;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
@@ -35,14 +36,14 @@ function alley(g, t, o = {}) {
     g.restore();
   }
   // doors, windows, lamps, eaves on both walls (far to near)
-  const items = []; for (const side of [-1, 1]) { for (const z of [2.6, 6.8, 11.0, 15.0]) items.push([z + (side > 0 ? 1.8 : 0), side, 'door']); for (const z of [4.7, 9.0, 13.1]) items.push([z + (side > 0 ? 1.4 : 0), side, 'win']); for (const z of [3.6, 8.0, 12.4]) items.push([z + (side > 0 ? 2 : 0), side, 'lamp']); for (let z = 1.8; z < ZE; z += 3.4) items.push([z, side, 'eave']); }
+  const items = []; for (const side of [-1, 1]) { for (const z of (side < 0 ? DOORZ[0] : DOORZ[1])) items.push([z, side, 'door']); for (const z of (side < 0 ? WINZ[0] : WINZ[1])) items.push([z, side, 'win']); for (const z of (side < 0 ? LAMPZ[0] : LAMPZ[1])) items.push([z, side, 'lamp']); }
   items.sort((p, q) => q[0] - p[0]);
   for (const [z, side, kind] of items) {
-    if (z - cz < (kind === 'door' ? 1.0 : 2.4)) continue; const fog = Math.min(.8, (z - cz) / 20);
+    const dN = kind === 'door' ? 1.1 : 2.4, near = Math.min(1, (z - cz - dN) / .8); if (near <= 0) continue; const fog = Math.min(.8, (z - cz) / 20);
     
-    if (kind === 'door') put(g, K.dArch, wallM(side, cz, z, 0), { shadow: .5, alpha: 1 - fog * .4 });
-    if (kind === 'win') { const Mw = wallM(side, cz, z, 1.35), p = prj(side * AL.hw, 2.2, z, cz), lit = o.lit?.(z, side) ?? .9; gl(g, p[0], p[1], 150 / ((z - cz) / 6) + 20, 'rgba(255,190,100,1)', .0 + .5 * lit * (mode === 'night' ? 1 : .5)); put(g, K.winG, Mw, { shadow: .5, alpha: 1 - fog * .4 }); }
-    if (kind === 'lamp') { const Mw = wallM(side, cz, z, 2.4), p = prj(side * AL.hw, 2.55, z, cz), r = AL.f / (z - cz); put(g, K.farol, Mw, { shadow: .4 }); gl(g, p[0], p[1] - 40 * r / 100, r * .9 + 20, 'rgba(255,190,100,1)', .85 * lampK * flick(t, z)); gl(g, p[0] + side * -r * .4, p[1] + r * .5, r * 1.6, 'rgba(255,170,90,1)', .3 * lampK); }
+    if (kind === 'door') put(g, K.dArch, wallM(side, cz, z, 0), { shadow: .5, alpha: (1 - fog * .4) * near });
+    if (kind === 'win') { const Mw = wallM(side, cz, z, 1.35), p = prj(side * AL.hw, 2.2, z, cz), lit = o.lit?.(z, side) ?? .9; gl(g, p[0], p[1], 150 / ((z - cz) / 6) + 20, 'rgba(255,190,100,1)', (.0 + .5 * lit * (mode === 'night' ? 1 : .5)) * near); put(g, K.winG, Mw, { shadow: .5, alpha: (1 - fog * .4) * near }); }
+    if (kind === 'lamp') { const Mw = wallM(side, cz, z, 2.4), p = prj(side * AL.hw, 2.55, z, cz), r = AL.f / (z - cz); put(g, K.farol, Mw, { shadow: .4, alpha: near }); gl(g, p[0], p[1] - 40 * r / 100, r * .9 + 20, 'rgba(255,190,100,1)', .85 * lampK * flick(t, z) * near); gl(g, p[0] + side * -r * .4, p[1] + r * .5, r * 1.6, 'rgba(255,170,90,1)', .3 * lampK * near); }
   }
   // the cobbles
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); { const a = prj(-AL.hw, 0, Z0, cz), b = prj(AL.hw, 0, Z0, cz), c = prj(AL.hw, 0, ZE, cz), d = prj(-AL.hw, 0, ZE, cz); const gg = g.createLinearGradient(0, d[1], 0, H); gg.addColorStop(0, '#7e6f5c'); gg.addColorStop(1, '#3a3228'); g.fillStyle = gg; g.beginPath(); g.moveTo(-200, a[1]); g.lineTo(a[0], a[1]); g.lineTo(d[0], d[1]); g.lineTo(c[0], c[1]); g.lineTo(b[0], b[1]); g.lineTo(W + 200, a[1]); g.lineTo(W + 200, H + 50); g.lineTo(-200, H + 50); g.closePath(); g.fill(); } g.restore();
@@ -56,7 +57,7 @@ function alley(g, t, o = {}) {
   // lights and mist (after the night wash so lamps still glow)
   gl(g, AL.vx, AL.vy + 40, 700, `rgba(${M.fog},1)`, (o.mist ?? .5) * (mode === 'night' ? .28 : .45));
   if (o.figs) for (const f of o.figs) { const d = f.Z - cz; if (d < .6) continue; const p = prj(f.X, 0, f.Z, cz), s = AL.f / d / 170 * (f.k ?? 1); f.draw(g, p[0], p[1], s, d); }
-  if (mode === 'night' && o.lampPost !== false) for (const side of [-1, 1]) for (const z of [3.6, 8.0, 12.4]) { const zz = z + (side > 0 ? 2 : 0), d = zz - cz; if (d < .6) continue; const p = prj(side * AL.hw, 2.55, zz, cz), r = AL.f / d; gl(g, p[0], p[1], r * .5 + 10, 'rgba(255,200,120,1)', .5 * lampK * flick(t, zz)); }
+  if (mode === 'night' && o.lampPost !== false) for (const side of [-1, 1]) for (const zz of LAMPZ[side < 0 ? 0 : 1]) { const d = zz - cz; if (d < 2.4) continue; const p = prj(side * AL.hw, 2.55, zz, cz), r = AL.f / d; gl(g, p[0], p[1], r * .5 + 10, 'rgba(255,200,120,1)', .5 * lampK * flick(t, zz)); }
   if (o.dark) wash(g, o.dark, '2,3,12');
 }
 function arcs(gg, x, y, t, t0, o = {}) { for (let k = 0; k < (o.n || 3); k++) { const ph = ((st(t) - t0) * (o.sp || .8) + k / (o.n || 3)) % 1; if (st(t) < t0) return; const r = 40 + ph * (o.r || 200); gg.save(); gg.setTransform(1, 0, 0, 1, 0, 0); gg.strokeStyle = o.col || '#f0e3c4'; gg.globalAlpha = (1 - ph) * .8; gg.lineWidth = 7 * (1 - ph) + 2; gg.beginPath(); gg.arc(x, y, r, o.a0 ?? -2.4, o.a1 ?? -.7); gg.stroke(); gg.restore(); } }
