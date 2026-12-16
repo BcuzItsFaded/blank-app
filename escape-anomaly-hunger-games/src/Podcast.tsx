@@ -24,7 +24,7 @@ const shotAt = (t: number) => { let k = 0; SHOT_T.forEach((s, i) => { if (t >= s
 const secAt = (t: number) => { let k = 0; timing.sections.forEach((s, i) => { if (t >= s.start - 0.6) k = i; }); return k; };
 
 /* ------------------------------------------------------------------ captions */
-const pagesOf = (words: Line["words"], max = 6) => {
+const pagesOf = (words: Line["words"], max = 5) => {
   const n = words.length, pages = Math.ceil(n / max), per = Math.ceil(n / pages);
   return Array.from({ length: pages }, (_, i) => words.slice(i * per, (i + 1) * per));
 };
@@ -42,7 +42,7 @@ const Caption: React.FC<{ t: number; cx: number; width: number }> = ({ t, cx, wi
       <div style={{ background: "rgba(6,8,16,0.74)", borderRadius: 22, padding: "12px 34px 16px", textAlign: "center", border: "2px solid rgba(255,255,255,0.08)", fontFamily: "Oswald", fontWeight: 700, fontSize: 62, lineHeight: 1.18, textTransform: "uppercase", letterSpacing: 1 }}>
         {pg.map((wd, i) => {
           const on = t >= wd.s && t < wd.e + 0.02;
-          return <span key={i} style={{ color: on ? "#ffd23f" : t >= wd.e ? CREAM : "#b9ae9a", display: "inline-block", transform: on ? "scale(1.08)" : "none", margin: "0 9px" }}>{wd.w}</span>;
+          return <span key={i} style={{ color: on ? "#ffd23f" : t >= wd.e ? CREAM : "#b9ae9a", display: "inline-block", transform: on ? "scale(1.05)" : "none", margin: "0 13px" }}>{wd.w}</span>;
         })}
       </div>
     </div>
