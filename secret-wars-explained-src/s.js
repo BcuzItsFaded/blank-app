@@ -23,6 +23,34 @@
   CAST.ar2 = person('#d8b090', '#7a2a2a', '#2a2a3a', '#111', hairP('#1a1a1a'), { face: '<path d="M-24 28 Q0 44 24 28" stroke="#1a1a1a" stroke-width="6" fill="none"/>' });
   CAST.fan = person('#f0c8a8', '#3a8a5a', '#2a3a5a', '#111', hairP('#a05a2a'), {});
   CAST.fan2 = person('#c89070', '#8a3a7a', '#2a2a3a', '#111', hairP('#1a1a1a', '<circle cx="0" cy="-58" r="16" fill="#1a1a1a"/>'), {});
+
+  CAST.spidey.bodyExtra = '<path d="M-29 -100 L-29 -44 L-13 -44 L-19 -100Z M29 -100 L29 -44 L13 -44 L19 -100Z" fill="#1d4fb0"/><path d="M0 -112 V-48 M-24 -100 Q0 -90 24 -100 M-24 -82 Q0 -72 24 -82 M-22 -64 Q0 -56 22 -64" stroke="#00000045" stroke-width="2" fill="none"/><rect x="-29" y="-52" width="58" height="8" fill="#a01820"/>' + SPIDER('#111');
+  CAST.spidey.eyesSVG = LENS.replace('stroke-width="3"', 'stroke-width="5"'); CAST.spideyB.eyesSVG = CAST.spidey.eyesSVG;
+  CAST.spideyB.bodyExtra = '<path d="M-20 -108 Q-26 -80 -18 -50" stroke="#ffffff22" stroke-width="6" fill="none"/>' + '<path d="M0 -110 V-56 M-22 -100 L22 -66 M22 -100 L-22 -66 M-26 -84 H26" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cy="-84" r="8" fill="#fff"/>';
+  CAST.cap.bodyExtra = '<rect x="-29" y="-74" width="58" height="22" fill="#fff"/><path d="M-29 -70 H29 M-29 -60 H29" stroke="#c8202a" stroke-width="5"/><path d="M0 -106 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1Z" fill="#fff"/><g transform="translate(-42,-78)"><circle r="28" fill="#c8202a" stroke="#111" stroke-width="2"/><circle r="21" fill="#fff"/><circle r="14" fill="#c8202a"/><circle r="9" fill="#1d4fb0"/><path d="M0 -7 l2 5 5 0 -4 3 2 5 -5 -3 -5 3 2 -5 -4 -3 5 0Z" fill="#fff"/></g>';
+  CAST.iron.bodyExtra = '<path d="M-22 -72 H22 L16 -48 H-16Z" fill="#e8b030"/><path d="M-29 -108 L-14 -100 M29 -108 L14 -100" stroke="#e8b030" stroke-width="6"/><circle class="arc" cy="-92" r="22" fill="#bff4ff" opacity=".3"/><circle cy="-92" r="12" fill="#e6fbff" stroke="#7fd1ff" stroke-width="3"/>';
+  CAST.iron.face = '<path d="M-30 -18 L-6 -14 M30 -18 L6 -14" stroke="#8a6010" stroke-width="2"/><path d="M-26 34 Q0 44 26 34" stroke="#8a6010" stroke-width="2" fill="none"/>';
+  CAST.hulk.head = 1.16; CAST.hulk.bodyExtra = '<path d="M-29 -50 l8 12 8 -12 8 12 8 -12 8 12 8 -12 8 12" fill="#6a2a8a"/><path d="M-22 -104 Q-8 -96 -2 -106 M22 -104 Q8 -96 2 -106 M-16 -84 Q0 -78 16 -84 M-12 -70 H12" stroke="#3a7a2a" stroke-width="4" fill="none"/>';
+  CAST.doom.bodyExtra = '<rect x="-29" y="-112" width="58" height="40" rx="12" fill="#7a8894"/><circle cx="-18" cy="-100" r="4" fill="#5a6672"/><circle cx="18" cy="-100" r="4" fill="#5a6672"/><rect x="-29" y="-66" width="58" height="9" fill="#d4a020"/><circle cy="-62" r="7" fill="#d4a020" stroke="#8a6a10" stroke-width="2"/>';
+  CAST.doom.face = '<circle cx="-32" cy="-18" r="3.5" fill="#5a6672"/><circle cx="32" cy="-18" r="3.5" fill="#5a6672"/><path d="M-30 30 Q0 42 30 30" stroke="#7a8894" stroke-width="3" fill="none"/><path d="M-6 8 L0 18 L6 8" stroke="#5a6672" stroke-width="3" fill="none"/>';
+  CAST.godDoom = { ...CAST.doom, front: CAST.doom.front + '<path d="M-36 -54 L-30 -92 L-14 -68 L0 -100 L14 -68 L30 -92 L36 -54Z" fill="#f2c14e" stroke="#8a6a10" stroke-width="3"/><circle cy="-70" r="6" fill="#e5383b"/>' };
+  CAST.mag.front += '<path d="M0 -60 V-28" stroke="#8a1a1a" stroke-width="9"/>'; CAST.mag.bodyExtra = '<path d="M-29 -112 L0 -86 L29 -112" stroke="#6a2a8a" stroke-width="10" fill="none"/><rect x="-29" y="-66" width="58" height="8" fill="#6a2a8a"/>';
+  CAST.ultron.bodyExtra = '<path d="M-20 -104 V-60 M20 -104 V-60 M-20 -82 H20" stroke="#6a747c" stroke-width="3"/><circle cy="-92" r="7" fill="#ff3a2a"/>';
+  CAST.bey.back = '<circle class="aura" r="80" fill="#d8c8ff" opacity=".4"/><circle class="aura2" r="104" fill="#b9a4ff" opacity=".18"/>';
+  CAST.wolvie.bodyExtra += '<path d="M-29 -66 H29" stroke="#c8202a" stroke-width="8"/>';
+  const mkL = (name, p, x, y, o = {}) => { const c = mk(name, p, x, y, o); const r1 = rnd(0, 1);
+    const br = document.createElementNS('http://www.w3.org/2000/svg', 'g'); c.root.appendChild(br); br.appendChild(c.bob);
+    tl.fromTo(br, { scaleY: 1, scaleX: 1 }, { scaleY: 1.035, scaleX: .985, svgOrigin: '0 0', duration: 1 + r1 * .4, yoyo: true, repeat: 90, ease: 'sine.inOut', immediateRender: false }, r1);
+    const hd = c.eyes.parentNode, hw = document.createElementNS('http://www.w3.org/2000/svg', 'g'); while (hd.firstChild) hw.appendChild(hd.firstChild); hd.appendChild(hw);
+    tl.fromTo(hw, { rotation: -4 }, { rotation: 4, svgOrigin: '0 30', duration: 1.6 + r1 * .8, yoyo: true, repeat: 60, ease: 'sine.inOut', immediateRender: false }, r1 * 2);
+    tl.fromTo(c.eyes, { x: 0 }, { keyframes: { x: [0, 0, 4, 4, 0, 0, -4, -4, 0] }, duration: 6 + r1 * 3, repeat: 14, ease: 'none', immediateRender: false }, r1 * 3);
+    [c.armL, c.armR].forEach((a, i) => { const pw = a.parentNode, aw = document.createElementNS('http://www.w3.org/2000/svg', 'g'); pw.insertBefore(aw, a); aw.appendChild(a); tl.fromTo(aw, { rotation: -6 }, { rotation: 6, svgOrigin: '0 0', duration: 1.2 + r1 * .5, yoyo: true, repeat: 80, ease: 'sine.inOut', immediateRender: false }, r1 + i * .6); });
+    const au = c.pos.querySelector('.aura'), au2 = c.pos.querySelector('.aura2'); if (au) { tl.fromTo(au, { scale: 1 }, { scale: 1.18, svgOrigin: '0 0', duration: .8, yoyo: true, repeat: 110, ease: 'sine.inOut', immediateRender: false }, 0); tl.fromTo(au2, { scale: 1, opacity: .18 }, { scale: 1.3, opacity: .05, svgOrigin: '0 0', duration: 1.1, yoyo: true, repeat: 80, ease: 'sine.inOut', immediateRender: false }, 0); }
+    const ar = c.pos.querySelector('.arc'); if (ar) tl.fromTo(ar, { opacity: .15 }, { opacity: .7, duration: .5, yoyo: true, repeat: 170, ease: 'sine.inOut', immediateRender: false }, 0);
+    blinks([c], r1, TM.total); return c; };
+  const motesS = (p, t0, t1, col = '#fff', n = 14) => { for (let i = 0; i < n; i++) { const e = html(p, `<circle r="${rnd(2, 5).toFixed(1)}" fill="${col}" opacity="0"/>`).firstChild; const x = rnd(40, 860), y = rnd(500, 1500), d = rnd(3, 6); tl.set(e, { x, y }, 0); tl.fromTo(e, { x, y, opacity: 0 }, { keyframes: { opacity: [0, .6, 0] }, x: x + rnd(-80, 80), y: y - rnd(200, 400), duration: d, repeat: Math.ceil((t1 - t0) / d), ease: 'none', immediateRender: false }, t0 + rnd(0, 2)); } };
+  const bolt = (p, x0, y0, x1, y1, t, col = '#fff') => { let d = `M${x0} ${y0}`; for (let i = 1; i <= 7; i++) d += ` L${(x0 + (x1 - x0) * i / 7 + (i < 7 ? rnd(-40, 40) : 0)).toFixed(0)} ${(y0 + (y1 - y0) * i / 7).toFixed(0)}`; const e = html(p, `<path d="${d}" stroke="${col}" stroke-width="8" fill="none" opacity="0" style="filter:drop-shadow(0 0 10px ${col})"/>`).firstChild; tl.to(e, { keyframes: { opacity: [1, .2, 1, 0] }, duration: .35, ease: 'none' }, t); };
+  const tears = (p, x, y, t, n = 4) => { for (let i = 0; i < n; i++) [-1, 1].forEach(sd => { const e = html(p, `<path d="M0 0 Q-6 10 0 14 Q6 10 0 0Z" fill="#8fd3ff" opacity="0"/>`).firstChild; tl.set(e, { x: x + sd * 22, y }, 0); tl.fromTo(e, { x: x + sd * 22, y, opacity: 0 }, { keyframes: { opacity: [1, 1, 0] }, x: x + sd * 40, y: y + 60, duration: .6, ease: 'power1.in', immediateRender: false }, t + i * .35 + (sd > 0 ? .15 : 0)); }); };
   const HERO = ['spidey', 'cap', 'iron', 'hulk', 'wolvie'], VIL = ['doom', 'mag', 'ultron'];
 
   const shotG = (sc, t0, t1) => { const g = html(sc, '<g opacity="0"></g>').firstChild; tl.set(g, { opacity: 1 }, t0); if (t1) tl.set(g, { opacity: 0 }, t1); const w = html(g, ''); tl.fromTo(w, { scale: 1 }, { scale: 1.06, svgOrigin: '450 900', duration: (t1 || TM.total) - t0, ease: 'none', immediateRender: false }, t0); return w; };
@@ -52,33 +80,41 @@
     const tt = html(a, `<g opacity="0"><text x="450" y="420" text-anchor="middle" class="bang" font-size="118" fill="#f2c14e" stroke="#000" stroke-width="12" paint-order="stroke" letter-spacing="4">SECRET WARS</text><text x="450" y="500" text-anchor="middle" class="bang" font-size="50" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke" letter-spacing="5">EXPLAINED</text></g>`).firstChild; tl.fromTo(tt, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: .5, ease: 'back.out(1.6)', immediateRender: false }, .1); tl.to(tt, { opacity: 0, duration: .3 }, L('1a') + 1.4);
     label(a, '1984', 450, 560, L('1a') + 1.6, '#e5383b', 150);
     desk(a, 230, 1180, 'type'); desk(a, 670, 1180, 'draw');
-    const w1 = mk('wr1', a, 170, 1250, { scale: 1.6 }), a1 = mk('ar1', a, 610, 1250, { scale: 1.6 }); blinks([w1, a1], 0, L('1b')); sway(w1, 0, L('1b')); sway(a1, 0, L('1b'), .4);
+    const w1 = mkL('wr1', a, 170, 1250, { scale: 1.6 }), a1 = mkL('ar1', a, 610, 1250, { scale: 1.6 }); blinks([w1, a1], 0, L('1b')); sway(w1, 0, L('1b')); sway(a1, 0, L('1b'), .4);
     tl.fromTo(w1.armR, { rotation: -60 }, { rotation: -80, duration: .12, yoyo: true, repeat: 30, transformOrigin: TOP, immediateRender: false }, L('1a') + 1); tl.fromTo(a1.armR, { rotation: -70 }, { rotation: -100, duration: .4, yoyo: true, repeat: 10, transformOrigin: TOP, ease: 'sine.inOut', immediateRender: false }, L('1a') + 1);
     nameCard(a, 'WRITER', 'JIM SHOOTER', 230, 720, L('1a') + D('1a') * .4); nameCard(a, 'ARTIST', 'MIKE ZECK', 670, 870, L('1a') + D('1a') * .7);
     // 1b — the Beyonder
     const tB = L('1b') + D('1b') * .56;
     const b = shotG(sc, L('1b'), tB); bgG(b, '#14182e', '#06060c'); starsS(b, 50, 800); skyline(b, '#0a0a14', 1250); html(b, '<rect y="1250" width="900" height="350" fill="#101018"/>');
-    const by = mk('bey', b, 450, 700, { scale: 1.7, shadow: false }); tl.fromTo(by.pos, { opacity: 0 }, { opacity: 1, duration: .8, immediateRender: false }, L('1b')); tl.set(by.pos, { opacity: 0 }, 0); tl.fromTo(by.root, { y: 0 }, { y: -18, duration: 1.3, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, L('1b')); blinks([by], L('1b'), tB);
+    const by = mkL('bey', b, 450, 700, { scale: 1.7, shadow: false }); tl.fromTo(by.pos, { opacity: 0 }, { opacity: 1, duration: .8, immediateRender: false }, L('1b')); tl.set(by.pos, { opacity: 0 }, 0); tl.fromTo(by.root, { y: 0 }, { y: -18, duration: 1.3, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, L('1b')); blinks([by], L('1b'), tB);
     raise(by, L('1b') + D('1b') * .2, 'armR', -150, 3); raise(by, L('1b') + D('1b') * .2, 'armL', -150, 3); flap(by, L('1b') + .3, L('1b') + 1.6);
     label(b, 'THE BEYONDER', 450, 820, L('1b') + .4, '#b9a4ff', 60, L('1b') + D('1b') * .3);
-    const crowd = [['spidey', 110], ['cap', 260], ['doom', 450], ['hulk', 640], ['mag', 790]].map(([n, x], i) => { const c = mk(n, b, x, 1340, { scale: .95, dir: x < 450 ? 1 : -1 }); blinks([c], L('1b'), tB); sway(c, L('1b'), tB, i * .2); const t = L('1b') + D('1b') * .25 + i * .45; beamS(b, x, t); scare(c, t); tl.to(c.pos, { y: 300, opacity: 0, duration: 1.1, ease: 'power2.in' }, t + .3); return c; });
+    const crowd = [['spidey', 110], ['cap', 260], ['doom', 450], ['hulk', 640], ['mag', 790]].map(([n, x], i) => { const c = mkL(n, b, x, 1340, { scale: .95, dir: x < 450 ? 1 : -1 }); blinks([c], L('1b'), tB); sway(c, L('1b'), tB, i * .2); const t = L('1b') + D('1b') * .25 + i * .45; beamS(b, x, t); scare(c, t); tl.to(c.pos, { y: 300, opacity: 0, duration: 1.1, ease: 'power2.in' }, t + .3); return c; });
     label(b, 'HEROES', 200, 1490, L('1b') + D('1b') * .2, '#7fd1ff', 46, tB - .3); label(b, 'VILLAINS', 690, 1490, L('1b') + D('1b') * .26, '#e5383b', 46, tB - .3);
     const c = shotG(sc, tB, L('1c')); bgG(c, '#0a0c1a', '#040408', false); starsS(c, 90);
     planetS(c, 450, 820, 300, tB + .1); label(c, 'BATTLEWORLD', 450, 1240, tB + .8, '#f2c14e', 80);
-    HERO.slice(0, 4).forEach((n, i) => { const m = mk(n, c, 220 + i * 150, -200, { scale: .55 }); scare(m, 0); const t = tB + .4 + i * .35; tl.to(m.pos, { y: 720 + (i % 2) * 60, duration: 1, ease: 'power1.in' }, t); tl.to(m.pos, { rotation: 360, duration: 1, ease: 'none' }, t); tl.to(m.pos, { opacity: 0, duration: .2 }, t + 1); });
-    const by2 = mk('bey', c, 790, 600, { scale: .9, dir: -1, shadow: false }); tl.fromTo(by2.root, { y: 0 }, { y: -14, duration: 1.2, yoyo: true, repeat: 4, ease: 'sine.inOut' }, tB); flap(by2, tB + 1.6, tB + 2.6); bubble(c, 'Now fight.\nI\'ll watch.', 700, 330, null, { t: tB + 1.6, d: L('1c') - tB - 1.8, size: 34 });
+    HERO.slice(0, 4).forEach((n, i) => { const m = mkL(n, c, 220 + i * 150, -200, { scale: .55 }); scare(m, 0); const t = tB + .4 + i * .35; tl.to(m.pos, { y: 720 + (i % 2) * 60, duration: 1, ease: 'power1.in' }, t); tl.to(m.pos, { rotation: 360, duration: 1, ease: 'none' }, t); tl.to(m.pos, { opacity: 0, duration: .2 }, t + 1); });
+    const by2 = mkL('bey', c, 790, 600, { scale: .9, dir: -1, shadow: false }); tl.fromTo(by2.root, { y: 0 }, { y: -14, duration: 1.2, yoyo: true, repeat: 4, ease: 'sine.inOut' }, tB); flap(by2, tB + 1.6, tB + 2.6); bubble(c, 'Now fight.\nI\'ll watch.', 700, 330, null, { t: tB + 1.6, d: L('1c') - tB - 1.8, size: 34 });
     // 1c — the fight
     const tC = L('1c') + D('1c') * .52;
     const d = shotG(sc, L('1c'), tC); bgG(d, '#5a2a1a', '#1a0a08'); html(d, '<path d="M0 1100 L180 860 L320 960 L470 800 L640 940 L760 860 L900 980 V1600 H0Z" fill="#3a2418"/><rect y="1250" width="900" height="350" fill="#2a1810"/>');
-    const hs = ['spidey', 'cap', 'iron'].map((n, i) => mk(n, d, -100 - i * 100, 1320 + i * 20, { scale: 1.0 })), vs = ['doom', 'mag', 'ultron'].map((n, i) => mk(n, d, 1000 + i * 100, 1320 + i * 20, { scale: 1.0, dir: -1 }));
+    const hs = ['spidey', 'cap', 'iron'].map((n, i) => mkL(n, d, 80 - i * 90, 1320 + i * 20, { scale: 1.0 })), vs = ['doom', 'mag', 'ultron'].map((n, i) => mkL(n, d, 820 + i * 90, 1320 + i * 20, { scale: 1.0, dir: -1 }));
     hs.forEach((m, i) => { tl.to(m.pos, { x: 330 - i * 110, duration: .8, ease: 'power2.in' }, L('1c') + i * .1); walk(m, L('1c') + i * .1, .8, .11); }); vs.forEach((m, i) => { tl.to(m.pos, { x: 570 + i * 110, duration: .8, ease: 'power2.in' }, L('1c') + i * .1); walk(m, L('1c') + i * .1, .8, .11); });
     [...hs, ...vs].forEach((m, i) => { tl.fromTo(m.armR, { rotation: 0 }, { rotation: -100, duration: .14, yoyo: true, repeat: 7, transformOrigin: TOP, immediateRender: false }, L('1c') + 1 + i * .06); blinks([m], L('1c'), tC); });
     for (let i = 0; i < 4; i++) { burst(d, 450 + rnd(-60, 60), 1150 + rnd(-80, 40), L('1c') + 1 + i * .45, 16, i % 2 ? '#fff' : '#ffd21f'); } shake(d, L('1c') + 1, 14, .6); shake(d, L('1c') + 2, 14, .6);
     label(d, 'POW!', 300, 900, L('1c') + 1.1, '#ffd21f', 90, L('1c') + 2); label(d, 'BAM!', 620, 860, L('1c') + 1.8, '#e5383b', 90, tC - .2);
     const e = shotG(sc, tC, SS4[1]); bgG(e, '#4a4a8a', '#1a1a3a'); starsS(e, 40, 700); html(e, '<circle cx="700" cy="460" r="130" fill="#f4f0e0" opacity=".85"/>'); skyline(e, '#06060e', 1260); html(e, '<rect y="1260" width="900" height="340" fill="#0a0a12"/>');
-    const s1 = mk('spidey', e, 450, 1350, { scale: 2.1 }), s2 = mk('spideyB', e, 450, 1350, { scale: 2.1 }); tl.set(s2.pos, { opacity: 0 }, 0);
+    const s1 = mkL('spidey', e, 450, 1350, { scale: 2.1 }), s2 = mkL('spideyB', e, 450, 1350, { scale: 2.1 }); tl.set(s2.pos, { opacity: 0 }, 0);
     blinks([s1, s2], tC, SS4[1]); sway(s1, tC, SS4[1]); sway(s2, tC, SS4[1]); tl.set(s2.pos, { opacity: 1 }, tC + 1.0); tl.set(s1.pos, { opacity: 0 }, tC + 1.0); flashS(e, tC + 1.0); hopC(s2, tC + 1.2, 1); raise(s2, tC + 1.6, 'armR', -150, 0);
     label(e, 'THE BLACK COSTUME', 450, 560, tC + 1.2, '#fff', 74);
+    motesS(a, 0, L('1b'), '#ffd9a0'); motesS(b, L('1b'), tB, '#d8c8ff'); motesS(c, tB, L('1c'), '#f2c14e'); motesS(e, tC, SS4[1], '#ffffff');
+    flap(by, L('1b') + D('1b') * .3, L('1b') + D('1b') * .45); crowd.forEach((m, i) => { tl.to(m.eyes, { y: -6, duration: .2 }, L('1b') + 1 + i * .1); tl.fromTo(m.root, { rotation: 0 }, { rotation: -4, duration: .3, yoyo: true, repeat: 3, transformOrigin: '50% 100%', immediateRender: false }, L('1b') + D('1b') * .25 + i * .45); });
+    bubble(b, 'Whoa!', 260, 1040, null, { t: L('1b') + D('1b') * .25, d: 1.2, size: 34 });
+    const hk = mkL('hulk', d, 450, 1360, { scale: 1.25 }); tl.set(hk.pos, { opacity: 0 }, 0); tl.set(hk.pos, { opacity: 1 }, L('1c') + 1.5); tl.fromTo(hk.pos, { y: 300 }, { y: 1360, duration: .45, ease: 'power3.in', immediateRender: false }, L('1c') + 1.5); raise(hk, L('1c') + 1.5, 'armR', -170, .6); raise(hk, L('1c') + 1.5, 'armL', -170, .6); flap(hk, L('1c') + 1.6, L('1c') + 2.6, .1);
+    burst(d, 450, 1360, L('1c') + 1.95, 24, '#c8a070', 60, 300); shake(d, L('1c') + 1.95, 26, .7); label(d, 'SMASH!', 450, 1000, L('1c') + 1.95, '#6ab04a', 110, tC - .2);
+    [...hs, ...vs].forEach((m, i) => { hopC(m, L('1c') + 2.1 + i * .05, 1); scare(m, L('1c') + 2.0); calm(m, L('1c') + 2.8); });
+    const wl = html(e, '<path d="M0 0 L0 0" stroke="#fff" stroke-width="5" opacity="0"/>').firstChild; tl.set(wl, { attr: { d: 'M560 1040 L760 300' } }, 0); tl.to(wl, { keyframes: { opacity: [1, 1, 0] }, duration: .6, ease: 'none' }, tC + 1.8); label(e, 'THWIP!', 720, 760, tC + 1.8, '#fff', 64, tC + 3);
+    bubble(e, 'A new suit?!', 300, 860, null, { t: tC + 2.4, d: SS4[1] - tC - 2.6, size: 36 }); flap(s2, tC + 2.4, tC + 3.4);
     capK(ov, '1a'); capK(ov, '1b'); capK(ov, '1c'); vig(ov, .7); sc.appendChild(ov);
   }
 
@@ -90,7 +126,7 @@
     label(a, '1984', 140, 500, S + .1, '#fff', 54); label(a, '2015', 760, 500, S + 2.0, '#e5383b', 70); label(a, '31 YEARS LATER', 450, 650, S + 1.0, '#f2c14e', 56);
     label(a, 'SECRET WARS RETURNS', 450, 400, L('2a') + D('2a') * .8, '#fff', 64);
     desk(a, 230, 1180, 'type'); desk(a, 670, 1180, 'draw');
-    const w2 = mk('wr2', a, 170, 1250, { scale: 1.6 }), a2 = mk('ar2', a, 610, 1250, { scale: 1.6 }); blinks([w2, a2], S, L('2b')); sway(w2, S, L('2b')); sway(a2, S, L('2b'), .4);
+    const w2 = mkL('wr2', a, 170, 1250, { scale: 1.6 }), a2 = mkL('ar2', a, 610, 1250, { scale: 1.6 }); blinks([w2, a2], S, L('2b')); sway(w2, S, L('2b')); sway(a2, S, L('2b'), .4);
     tl.fromTo(w2.armR, { rotation: -60 }, { rotation: -80, duration: .12, yoyo: true, repeat: 30, transformOrigin: TOP, immediateRender: false }, L('2a') + 1); tl.fromTo(a2.armR, { rotation: -70 }, { rotation: -100, duration: .4, yoyo: true, repeat: 10, transformOrigin: TOP, ease: 'sine.inOut', immediateRender: false }, L('2a') + 1);
     nameCard(a, 'WRITER', 'JONATHAN HICKMAN', 260, 790, L('2a') + D('2a') * .4); nameCard(a, 'ARTIST', 'ESAD RIBIĆ', 640, 930, L('2a') + D('2a') * .6);
     // 2b — incursion
@@ -98,7 +134,7 @@
     const b = shotG(sc, L('2b'), tB); bgG(b, '#1a0a2a', '#06040c', false); starsS(b, 90);
     const e1 = earthS(b, 450, 200, 210), e2 = earthS(b, 450, 900, 210, '#3a4a8a'); tl.fromTo(e1, { y: -160 }, { y: 140, duration: tB - L('2b'), ease: 'power1.in', immediateRender: false }, L('2b')); tl.fromTo(e2, { y: 120 }, { y: -140, duration: tB - L('2b'), ease: 'power1.in', immediateRender: false }, L('2b'));
     label(b, 'INCURSION!', 450, 590, L('2b') + .4, '#e5383b', 90); html(b, '<rect y="1260" width="900" height="340" fill="#100818"/>');
-    const rd = mk('reed', b, 300, 1380, { scale: 1.5 }), sm = mk('spidey', b, 600, 1380, { scale: 1.4, dir: -1 }); scare(rd, L('2b') + .5); scare(sm, L('2b') + .8); blinks([rd, sm], L('2b'), tB); tl.to([rd.bob, sm.bob], { x: 3, duration: .05, yoyo: true, repeat: 50, ease: 'none' }, L('2b') + 1); raise(rd, L('2b') + .6, 'armR', -130, 2);
+    const rd = mkL('reed', b, 300, 1380, { scale: 1.5 }), sm = mkL('spidey', b, 600, 1380, { scale: 1.4, dir: -1 }); scare(rd, L('2b') + .5); scare(sm, L('2b') + .8); blinks([rd, sm], L('2b'), tB); tl.to([rd.bob, sm.bob], { x: 3, duration: .05, yoyo: true, repeat: 50, ease: 'none' }, L('2b') + 1); raise(rd, L('2b') + .6, 'armR', -130, 2);
     flashS(b, tB - .05, '#fff', .95);
     const c = shotG(sc, tB, L('2c')); bgG(c, '#0a0c1a', '#040408', false); starsS(c, 90);
     for (let i = 0; i < 14; i++) { const ang = i / 14 * 6.283; const f = html(c, `<rect x="-26" y="-26" width="52" height="52" rx="6" fill="${['#3d6b4f', '#8a6d3b', '#5a6f8a', '#7a3b3b'][i % 4]}" opacity="0"/>`).firstChild; tl.set(f, { x: 450 + Math.cos(ang) * 440, y: 760 + Math.sin(ang) * 440 }, 0); tl.to(f, { keyframes: { opacity: [0, 1, 1, 0] }, x: 450, y: 760, rotation: 180, duration: 1.1, ease: 'power2.in' }, tB + .1 + i * .05); }
@@ -106,18 +142,24 @@
     // 2c — Doom rules
     const d = shotG(sc, L('2c'), L('2d')); bgG(d, '#3a0a1a', '#120408'); html(d, '<rect y="1230" width="900" height="370" fill="#2a0a12"/><path d="M0 1230 H900" stroke="#d4a020" stroke-width="8"/>');
     html(d, '<g transform="translate(450,1240)"><path d="M-170 0 V-520 Q-170 -620 -100 -640 L-60 -700 L0 -660 L60 -700 L100 -640 Q170 -620 170 -520 V0Z" fill="#d4a020" stroke="#3a2a0a" stroke-width="10"/><path d="M-120 -40 V-500 Q0 -560 120 -500 V-40Z" fill="#7a1a2a"/></g>');
-    const gd = mk('godDoom', d, 450, 1200, { scale: 2.0 }); blinks([gd], L('2c') - .5, L('2d')); sway(gd, L('2c') - .5, L('2d')); raise(gd, L('2c') + .2, 'armR', -120, 1.6); flap(gd, L('2c') + .2, L('2c') + 1.4);
-    [120, 250, 650, 780].forEach((x, i) => { const m = mk(['fan', 'fan2', 'fan', 'fan2'][i], d, x, 1450, { scale: .9, dir: x < 450 ? 1 : -1 }); tl.to(m.root, { rotation: x < 450 ? 25 : 25, duration: .4, transformOrigin: '50% 100%' }, L('2c') + .6 + i * .1); });
+    const gd = mkL('godDoom', d, 450, 1200, { scale: 2.0 }); blinks([gd], L('2c') - .5, L('2d')); sway(gd, L('2c') - .5, L('2d')); raise(gd, L('2c') + .2, 'armR', -120, 1.6); flap(gd, L('2c') + .2, L('2c') + 1.4);
+    [120, 250, 650, 780].forEach((x, i) => { const m = mkL(['fan', 'fan2', 'fan', 'fan2'][i], d, x, 1450, { scale: .9, dir: x < 450 ? 1 : -1 }); tl.to(m.root, { rotation: x < 450 ? 25 : 25, duration: .4, transformOrigin: '50% 100%' }, L('2c') + .6 + i * .1); });
     label(d, 'GOD EMPEROR DOOM', 450, 470, L('2c') + .3, '#f2c14e', 76);
     // 2d — 33 series end
     const e = shotG(sc, L('2d'), SS4[2]); bgG(e, '#1a2232', '#0a0e16'); html(e, '<rect y="1250" width="900" height="350" fill="#14181f"/>');
     const tiles = []; for (let i = 0; i < 33; i++) { const cl = i % 6, rw = Math.floor(i / 6); const g = html(e, `<g opacity="0"><rect x="${105 + cl * 120}" y="${430 + rw * 135}" width="90" height="115" rx="6" fill="${['#2b5d8a', '#7a3b3b', '#3d6b4f', '#6b5a8a', '#8a6d3b'][i % 5]}" stroke="#000" stroke-width="3"/><rect x="${105 + cl * 120}" y="${430 + rw * 135}" width="90" height="24" rx="6" fill="#e9e4d6"/></g>`).firstChild; tiles.push(g); tl.fromTo(g, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: .2, immediateRender: false }, L('2d') + .3 + i * .07); }
     const cnt = { v: 0 }; const ct = html(e, `<text x="450" y="400" text-anchor="middle" class="bang" font-size="80" fill="#fff" stroke="#000" stroke-width="10" paint-order="stroke" opacity="0">0</text>`).firstChild; tl.to(ct, { opacity: 1, duration: .2 }, L('2d') + .3); tl.to(cnt, { v: 33, duration: 33 * .07, ease: 'none', onUpdate: () => { ct.textContent = Math.round(cnt.v) + ' SERIES' } }, L('2d') + .3);
     const tEnd = L('2d') + .3 + 33 * .07; const en = label(e, 'THE END!', 450, 820, tEnd + .1, '#e5383b', 120); tl.to(tiles, { opacity: .3, duration: .3 }, tEnd);
-    const f1 = mk('fan', e, 250, 1400, { scale: 1.3 }), f2 = mk('fan2', e, 650, 1400, { scale: 1.3, dir: -1 }); blinks([f1, f2], L('2d'), SS4[2]); scare(f1, tEnd + .1); scare(f2, tEnd + .2); raise(f1, tEnd + .1, 'armL', -160, 0); raise(f2, tEnd + .2, 'armR', -160, 0);
+    const f1 = mkL('fan', e, 250, 1400, { scale: 1.3 }), f2 = mkL('fan2', e, 650, 1400, { scale: 1.3, dir: -1 }); blinks([f1, f2], L('2d'), SS4[2]); scare(f1, tEnd + .1); scare(f2, tEnd + .2); raise(f1, tEnd + .1, 'armL', -160, 0); raise(f2, tEnd + .2, 'armR', -160, 0);
     const tS = L('2d') + D('2d') * .6; tl.to([...tiles, ct, en], { opacity: 0, duration: .3 }, tS - .2); calm(f1, tS); calm(f2, tS); tl.to([f1.armL, f2.armR], { rotation: 0, duration: .3, transformOrigin: TOP }, tS);
-    const tea = ['spidey', 'iron', 'cap'].map((n, i) => { const m = mk(n, e, 300 + i * 150, 1150, { scale: 1.1 }); tl.set(m.pos, { opacity: 0 }, 0); tl.to(m.pos, { opacity: 1, duration: .3 }, tS + i * .15); hopC(m, tS + .4 + i * .15, 2); raise(m, tS + .4, 'armR', -160, 0); return m; });
+    const tea = ['spidey', 'iron', 'cap'].map((n, i) => { const m = mkL(n, e, 300 + i * 150, 1150, { scale: 1.1 }); tl.set(m.pos, { opacity: 0 }, 0); tl.to(m.pos, { opacity: 1, duration: .3 }, tS + i * .15); hopC(m, tS + .4 + i * .15, 2); raise(m, tS + .4, 'armR', -160, 0); return m; });
     label(e, 'ITS IDEAS STILL SHAPE MARVEL', 450, 560, tS + .2, '#f2c14e', 50);
+    motesS(a, S, L('2b'), '#ffd9a0'); motesS(c, tB, L('2c'), '#f2c14e'); motesS(d, L('2c'), L('2d'), '#f2c14e'); motesS(e, L('2d'), SS4[2], '#9fd8ff');
+    for (let i = 0; i < 6; i++) bolt(b, 300 + i * 60, 380, 320 + i * 50, 820, L('2b') + .8 + i * .45, i % 2 ? '#ffd21f' : '#fff'); shake(b, L('2b') + 1, 10, tB - L('2b') - 1);
+    bubble(b, 'We\'re out\nof time!', 280, 1000, null, { t: L('2b') + 1.0, d: tB - L('2b') - 1.2, size: 34 }); flap(rd, L('2b') + 1.0, L('2b') + 2.4);
+    bubble(d, 'KNEEL.', 700, 760, null, { t: L('2c') + .3, d: 1.8, size: 44 }); shake(d, L('2c') + .4, 10, .4);
+    tears(e, 250, 1188, tEnd + .3); tears(e, 650, 1188, tEnd + .4); bubble(e, 'NO WAY!', 450, 1090, null, { t: tEnd + .2, d: 1.4, size: 40 });
+    tea.forEach((m, i) => flap(m, tS + .5 + i * .2, tS + 1.5 + i * .2));
     capK(ov, '2a'); capK(ov, '2b'); capK(ov, '2c'); capK(ov, '2d'); vig(ov, .7); sc.appendChild(ov);
   }
 
@@ -127,7 +169,7 @@
     const a = shotG(sc, S, L('3b')); bgG(a, '#0e0a20', '#040408', false); starsS(a, 90);
     const sp = html(a, '<path d="M450 -40 L220 1100 H680Z" fill="#fff8d0" opacity="0"/>').firstChild; tl.to(sp, { opacity: .12, duration: .8 }, L('3a') + .3);
     planetS(a, 450, 760, 250, S + .1, .02); label(a, 'IN THE SPOTLIGHT', 450, 1120, L('3a') + .4, '#f2c14e', 60);
-    [['cap', 130, 560], ['hulk', 770, 560], ['wolvie', 140, 1360], ['ultron', 760, 1360], ['mag', 450, 1440]].forEach(([n, x, y], i) => { const m = mk(n, a, x, y, { scale: .7, dir: x < 450 ? 1 : -1 }); tl.set(m.pos, { opacity: 0 }, 0); const t = L('3a') + D('3a') * .4 + i * .3; tl.fromTo(m.pos, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)', immediateRender: false }, t); blinks([m], t, L('3b')); hopC(m, t + .4, 1); });
+    [['cap', 130, 560], ['hulk', 770, 560], ['wolvie', 140, 1360], ['ultron', 760, 1360], ['mag', 450, 1440]].forEach(([n, x, y], i) => { const m = mkL(n, a, x, y, { scale: .7, dir: x < 450 ? 1 : -1 }); tl.set(m.pos, { opacity: 0 }, 0); const t = L('3a') + D('3a') * .4 + i * .3; tl.fromTo(m.pos, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)', immediateRender: false }, t); blinks([m], t, L('3b')); hopC(m, t + .4, 1); });
     label(a, 'SMALLER STORIES', 450, 1240, L('3a') + D('3a') * .5, '#7fd1ff', 50);
     // 3b — 2025 miniseries
     const b = shotG(sc, L('3b'), SS4[3]); bgG(b, '#2a1a10', '#0e0806'); html(b, '<rect y="1250" width="900" height="350" fill="#1a120c"/><rect x="60" y="300" width="780" height="20" fill="#4a3220"/><rect x="60" y="620" width="780" height="20" fill="#4a3220"/>');
@@ -136,8 +178,10 @@
     const tC = L('3b') + D('3b') * .45;
     const bks = [0, 1, 2, 3, 4].map(i => { const bk = book(b, 150 + i * 150, 900, .52, 'BATTLEWORLD', 'OF 5', ['#7a3b3b', '#2b5d8a', '#3d6b4f', '#6b5a8a', '#8a6d3b'][i], '#' + (i + 1)); tl.fromTo(bk, { opacity: 0, y: -100 }, { opacity: 1, y: 0, duration: .35, ease: 'bounce.out', immediateRender: false }, tC + i * .3); return bk; });
     label(b, 'FIVE-ISSUE MINISERIES', 450, 1100, tC + 1.6, '#f2c14e', 56);
-    const kp = mk('fan', b, 250, 1400, { scale: 1.3 }), kd = mk('spidey', b, 650, 1400, { scale: 1.3, dir: -1 }); blinks([kp, kd], L('3b'), SS4[3]); sway(kp, L('3b'), SS4[3]); sway(kd, L('3b'), SS4[3], .3); raise(kp, tC + .3, 'armR', -120, 2.5); hopC(kd, tC + 1.8, 2); raise(kd, tC + 1.8, 'armR', -160, 0);
+    const kp = mkL('fan', b, 250, 1400, { scale: 1.3 }), kd = mkL('spidey', b, 650, 1400, { scale: 1.3, dir: -1 }); blinks([kp, kd], L('3b'), SS4[3]); sway(kp, L('3b'), SS4[3]); sway(kd, L('3b'), SS4[3], .3); raise(kp, tC + .3, 'armR', -120, 2.5); hopC(kd, tC + 1.8, 2); raise(kd, tC + 1.8, 'armR', -160, 0);
     bubble(b, 'The patchwork\nis back!', 640, 1120, null, { t: L('3b') + D('3b') * .78, d: E('3b') - L('3b') - D('3b') * .78 + .4, size: 34 });
+    motesS(a, S, L('3b'), '#fff8d0'); motesS(b, L('3b'), SS4[3], '#ffd9a0');
+    bks.forEach((bk, i) => tl.to(bk, { y: -12, duration: .6, yoyo: true, repeat: 5, ease: 'sine.inOut' }, tC + 2 + i * .15)); flap(kp, tC + .3, tC + 1.6);
     capK(ov, '3a'); capK(ov, '3b'); vig(ov, .7); sc.appendChild(ov);
   }
 
@@ -147,12 +191,13 @@
     const a = shotG(sc, S, null); bgG(a, '#1a2a3a', '#0a1018'); html(a, '<rect y="1250" width="900" height="350" fill="#121a22"/><circle cx="450" cy="760" r="420" fill="#fff6d0" opacity=".05"/>');
     label(a, 'WHERE TO START', 450, 440, L('4a') + .1, '#f2c14e', 70);
     const b1 = book(a, 250, 720, .95, 'SECRET WARS', 'THE ROOTS', '#3a2a8a', '1984'), b2 = book(a, 650, 720, .95, 'SECRET WARS', 'THE BIG STORY', '#8a1a2a', '2015');
-    [[b1, 'spidey', L('4a') + D('4a') * .45], [b2, 'godDoom', L('4b') + .2]].forEach(([bk, n, t]) => { const m = mk(n, bk.querySelector('.in'), 0, 90, { scale: .75, shadow: false }); blinks([m], t, TM.total); sway(m, t, TM.total); tl.fromTo(bk, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .4, ease: 'back.out(2)', immediateRender: false }, t); });
+    [[b1, 'spidey', L('4a') + D('4a') * .45], [b2, 'godDoom', L('4b') + .2]].forEach(([bk, n, t]) => { const m = mkL(n, bk.querySelector('.in'), 0, 90, { scale: .75, shadow: false }); blinks([m], t, TM.total); sway(m, t, TM.total); tl.fromTo(bk, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .4, ease: 'back.out(2)', immediateRender: false }, t); });
     label(a, '1', 140, 520, L('4a') + D('4a') * .5, '#ffd21f', 100); label(a, '2', 760, 520, L('4b') + .4, '#ffd21f', 100);
     const pile = []; for (let i = 0; i < 9; i++) { const g = html(a, `<g opacity="0"><g transform="translate(${180 + (i % 5) * 135},${1120 + Math.floor(i / 5) * 40}) rotate(${rnd(-14, 14).toFixed(0)})"><rect x="-55" y="-36" width="110" height="72" fill="#e9e4d6" stroke="#000" stroke-width="4"/><rect x="-55" y="-36" width="110" height="20" fill="#7a3b3b"/></g></g>`).firstChild; tl.fromTo(g, { opacity: 0, y: -600 }, { opacity: 1, y: 0, duration: .4, ease: 'bounce.out', immediateRender: false }, L('4c') + .2 + i * .08); pile.push(g); }
     label(a, 'THE REST: TIE-INS', 450, 1030, L('4c') + .3, '#c9d2dc', 54);
-    const kid = mk('fan', a, 450, 1420, { scale: 1.4 }); blinks([kid], S, TM.total); sway(kid, S, TM.total); flap(kid, L('4a') + .2, E('4b') - .2); raise(kid, L('4a') + D('4a') * .45, 'armL', -130, 1.6); raise(kid, L('4b') + .2, 'armR', -130, 1.6); hopC(kid, L('4c') + .2, 1);
+    const kid = mkL('fan', a, 450, 1420, { scale: 1.4 }); blinks([kid], S, TM.total); sway(kid, S, TM.total); flap(kid, L('4a') + .2, E('4b') - .2); raise(kid, L('4a') + D('4a') * .45, 'armL', -130, 1.6); raise(kid, L('4b') + .2, 'armR', -130, 1.6); hopC(kid, L('4c') + .2, 1);
     const eb = blk(ov, 0); tl.to(eb, { opacity: 1, duration: .5 }, E('4c') + 1.2);
     const ec = html(ov, `<g opacity="0"><text x="450" y="640" text-anchor="middle" class="bang" font-size="130" fill="#f2c14e" stroke="#000" stroke-width="12" paint-order="stroke" letter-spacing="5">SECRET WARS</text><text x="450" y="740" text-anchor="middle" class="bang" font-size="60" fill="#fff" letter-spacing="6">WHICH ONE DID YOU READ?</text><text x="450" y="860" text-anchor="middle" class="bang" font-size="44" fill="#7fd1ff" letter-spacing="3">FOLLOW FOR MORE COMIC LORE</text></g>`).firstChild; tl.to(ec, { opacity: 1, duration: .5 }, E('4c') + 1.6);
+    motesS(a, S, TM.total, '#fff6d0'); [b1, b2].forEach((bk, i) => tl.to(bk, { y: -10, duration: .7, yoyo: true, repeat: 7, ease: 'sine.inOut' }, L('4b') + 1 + i * .3)); shake(a, L('4c') + .5, 8, .4);
     capK(ov, '4a'); capK(ov, '4b'); capK(ov, '4c'); vig(ov, .7); sc.appendChild(ov);
   }
