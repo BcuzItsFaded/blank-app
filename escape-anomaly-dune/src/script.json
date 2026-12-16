@@ -1,0 +1,109 @@
+{
+ "show": "OUTTAFRAME",
+ "sub": "",
+ "voice": "am_michael",
+ "speed": 0.95,
+ "gap": 0.42,
+ "secgap": 1.1,
+ "lead": 0.5,
+ "tail": 3.2,
+ "sections": [
+  {
+   "title": "INTRO",
+   "clock": "",
+   "lines": [
+    {
+     "t": "Welcome to OuttaFrame.",
+     "say": "Welcome to Outta Frame.",
+     "pre": 0.1
+    },
+    {
+     "t": "Don’t forget to like, share and follow.",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "title": "THE SETUP",
+   "clock": "",
+   "lines": [
+    "In the far future, the entire galactic empire runs on one resource: spice.",
+    "Found only on the brutal desert planet Arrakis, spice extends human life and makes interstellar travel possible.",
+    {
+     "t": "For decades, the ruthless House Harkonnen ruled Arrakis and harvested its wealth.",
+     "say": "For decades, the ruthless House Har-KONN-en ruled Ah-RAK-iss and harvested its wealth."
+    },
+    {
+     "t": "Then, out of nowhere, the Padishah Emperor orders them out and hands control of the planet to their sworn enemies: the noble House Atreides, led by Duke Leto.",
+     "say": "Then, out of nowhere, the Puh-DEE-shah Emperor orders them out and hands control of the planet to their sworn enemies: the noble House Ah-TRAY-deez, led by Duke Leto."
+    },
+    "Leto knows this \"gift\" is a political trap, yet he accepts, bringing his concubine Lady Jessica and his son, Paul.",
+    {
+     "t": "What nobody realizes yet is that Paul is the secret product of a centuries-long genetic breeding program run by the Bene Gesserit, a powerful sisterhood that Jessica belongs to.",
+     "say": "What nobody realizes yet is that Paul is the secret product of a centuries-long genetic breeding program run by the Ben-ay Jess-er-it, a powerful sisterhood that Jessica belongs to."
+    },
+    "Paul is already plagued by vivid dreams of Arrakis and a mysterious native Fremen woman named Chani."
+   ]
+  },
+  {
+   "title": "THE BETRAYAL & THE POLITICAL TWIST",
+   "clock": "",
+   "lines": [
+    {
+     "t": "House Atreides arrives on Arrakis and immediately faces giant, lethal sandworms and sabotage left behind by the Harkonnens.",
+     "say": "House Ah-TRAY-deez arrives on Ah-RAK-iss and immediately faces giant, lethal sandworms and sabotage left behind by the Har-KONN-ens."
+    },
+    "Instead of ruling through fear, Duke Leto tries to ally with the Fremen, the fiercely independent desert natives.",
+    {
+     "t": "When the Fremen see Paul, they whisper a messianic title: Lisan al-Gaib—the Chosen One.",
+     "say": "When the Fremen see Paul, they whisper a messianic title: Lee-san al Guyb, the Chosen One."
+    },
+    "Then comes the first major plot twist.",
+    "The fall of House Atreides doesn’t come from an outside invasion—it comes from inside their own walls.",
+    {
+     "t": "Dr. Wellington Yueh, the family’s trusted physician, secretly lowers the palace’s defensive shields in the middle of the night.",
+     "say": "Doctor Wellington Yoo-ay, the family’s trusted physician, secretly lowers the palace’s defensive shields in the middle of the night."
+    },
+    "Even worse, the Harkonnens aren’t attacking alone.",
+    {
+     "t": "The Emperor himself has secretly lent them his unstoppable elite army, the Sardaukar, to wipe out House Atreides because he fears Duke Leto’s growing influence.",
+     "say": "The Emperor himself has secretly lent them his unstoppable elite army, the Sar-dow-kar, to wipe out House Ah-TRAY-deez because he fears Duke Leto’s growing influence."
+    },
+    {
+     "t": "Yueh paralyzes Leto, only to reveal a double-cross: he plants a fake tooth filled with poison gas in Leto’s mouth to assassinate Baron Harkonnen.",
+     "say": "Yoo-ay paralyzes Leto, only to reveal a double-cross: he plants a fake tooth filled with poison gas in Leto’s mouth to assassinate Baron Har-KONN-en."
+    },
+    "The Baron narrowly survives, Leto dies, and House Atreides is slaughtered overnight."
+   ]
+  },
+  {
+   "title": "ESCAPE INTO THE DEEP DESERT",
+   "clock": "",
+   "lines": [
+    {
+     "t": "Paul and Jessica are flown into the desert to be executed, but they use the Bene Gesserit “Voice”—a vocal technique that forces obedience—to overpower their captors and escape.",
+     "say": "Paul and Jessica are flown into the desert to be executed, but they use the Ben-ay Jess-er-it “Voice”—a vocal technique that forces obedience—to overpower their captors and escape."
+    },
+    {
+     "t": "With the help of loyal swordmaster Duncan Idaho and Imperial planetologist Dr. Liet Kynes, both of whom sacrifice themselves fighting off Sardaukar troops, Paul and Jessica flee deep into the unforgiving dunes.",
+     "say": "With the help of loyal swordmaster Duncan Idaho and Imperial planetologist Doctor Lee-et Kines, both of whom sacrifice themselves fighting off Sar-dow-kar troops, Paul and Jessica flee deep into the unforgiving dunes."
+    }
+   ]
+  },
+  {
+   "title": "THE ENDING & THE REAL TWIST",
+   "clock": "",
+   "lines": [
+    "Out in the open desert, Paul inhales raw spice in the air, triggering a massive awakening of his prescient visions.",
+    "And here is the true twist that flips the entire story on its head: Paul isn’t a classic hero destined to save the galaxy.",
+    "First, Jessica admits the Fremen prophecy wasn’t organic—the Bene Gesserit planted those legends centuries ago to manipulate the locals.",
+    "Second, Paul’s visions show that if he rises to lead the Fremen, he will unleash a fanatical holy war across the universe in his name.",
+    {
+     "t": "Cornered by a Fremen tribe led by Stilgar, Paul is forced into a ritual duel to the death against a warrior named Jamis.",
+     "say": "Cornered by a Fremen tribe led by Stilgar, Paul is forced into a ritual duel to the death against a warrior named Jamis."
+    },
+    "Paul kills him—his first time taking a life—and chooses to walk into the deep desert with the Fremen, stepping onto a path he knows could burn the galaxy down."
+   ]
+  }
+ ]
+}
