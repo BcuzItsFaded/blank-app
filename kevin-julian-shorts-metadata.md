@@ -477,3 +477,24 @@ Original simplified animation made for this channel. Not affiliated with or endo
 **Facebook caption:** Marvel Secret Wars (1984) in two minutes: the Beyonder kidnaps Earth's heroes and villains, Battleworld becomes the arena, the Hulk holds up a mountain, Spider-Man picks up a black suit he shouldn't trust, and Doctor Doom steals godhood, for a while. 🕷️💥
 
 **Pinned comment:** Which Secret Wars moment is the best: the Hulk and the mountain, the black suit, or Doom becoming a god? 👇
+
+---
+
+## Secret Wars (2015) Explained (comic-lore explainer, 9:16, 2:06)
+
+**Title:** Secret Wars (2015) Explained: How Doom Became God and the Multiverse Died
+
+**Description:**
+The 2015 Secret Wars isn't a toy-line brawl. It's the story of the Marvel Multiverse ending. Incursions, the Beyonders, God Emperor Doom ruling Battleworld, the life-raft survivors, Black Panther with an Infinity Gauntlet, and the one question that broke Doom's godhood. All in two minutes.
+
+Watch the 1984 Secret Wars explainer too. Original simplified animation made for this channel. Not affiliated with or endorsed by Marvel.
+
+#SecretWars #Marvel #DoctorDoom #GodEmperorDoom #Multiverse #MilesMorales #ComicBookHistory #Shorts
+
+**Tags:** secret wars 2015, secret wars explained, god emperor doom, hickman secret wars, marvel multiverse, incursions, battleworld, beyonders, molecule man, reed richards vs doom, miles morales 616, marvel comics history
+
+**TikTok caption:** The Marvel Multiverse died… and Doctor Doom became God. 👑💥 Secret Wars (2015) in 2 minutes. #SecretWars #Marvel #DoctorDoom #ComicTok #Multiverse #fyp
+
+**Facebook caption:** In 2015, Marvel ended its entire multiverse. Universes collided, the Beyonders erased reality, and Doctor Doom stole their power to rule a patchwork world as God Emperor Doom, until one question from Reed Richards brought it all down. Secret Wars (2015), explained in two minutes. 👑🌌
+
+**Pinned comment:** Could Reed really have done better than Doom? 👇 Team Reed or Team Doom?
