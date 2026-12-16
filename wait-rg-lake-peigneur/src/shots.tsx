@@ -366,7 +366,7 @@ const endCard: React.FC<SP> = ({ t, f }) => (
 const thumbArt: React.FC<SP> = ({ t, f }) => (
   <g><Sky top="#2a2a40" bot="#f0a060" id="gThumbW" /><Sun x={700} y={760} r={170} f={f} c="#ffe0a0" /><Water y={1300} f={f} c="#2a5a6a" amp={8} /><Rig x={760} y={1300} s={1.3} f={f} />
     <rect x={-300} y={0} width={W + 600} height={H} fill="#000" opacity={0.2} />
-    <g transform="translate(70 380)"><Txt x={0} y={0} s={150} a="start" c="#fff3df" stroke={0.2}>WHAT?!</Txt><Txt x={0} y={170} s={180} a="start" c="#ffd23f" stroke={0.2}>THE LAKE</Txt><Txt x={0} y={350} s={180} a="start" c="#ff6a5a" stroke={0.2}>DISAPPEARED</Txt></g>
+    <g transform="translate(70 380)"><Txt x={0} y={0} s={150} a="start" c="#fff3df" stroke={0.2}>WHAT?!</Txt><Txt x={0} y={170} s={180} a="start" c="#ffd23f" stroke={0.2}>THE LAKE</Txt><Txt x={0} y={350} s={150} a="start" c="#ff6a5a" stroke={0.2}>DISAPPEARED</Txt></g>
     <g transform="translate(70 900)"><rect x={0} y={-70} width={760} height={100} fill="#ffd23f" stroke={INK} strokeWidth={8} /><Txt x={380} y={0} s={60} c="#10131f" stroke={0}>LOUISIANA · 1980</Txt></g>
     <g transform="translate(70 170)"><Txt x={0} y={0} s={52} a="start" c="#fff3df">WAIT RG… WHAT?! FACTS</Txt></g></g>);
 

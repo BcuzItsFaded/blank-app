@@ -69,6 +69,7 @@ const Hud: React.FC<{ t: number; f: number; shot: Shot; shotT0: number }> = ({ t
           <span style={{ background: "rgba(8,10,20,0.88)", color: CREAM, padding: "7px 16px", fontSize: 26 }}>{tg.t}</span>
         </div>
       )}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1296, textAlign: "center", fontFamily: "Oswald", fontSize: 24, letterSpacing: 3, color: CREAM, opacity: 0.6 }}>ILLUSTRATIVE RECONSTRUCTION</div>
       <div style={{ position: "absolute", left: 0, top: 0, height: 8, width: `${(t / timing.duration) * 100}%`, background: RED }} />
     </>
   );
