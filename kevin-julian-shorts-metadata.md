@@ -456,3 +456,24 @@ No One Sleeps Here — original animated horror stories. (Stylized cartoon viole
 **Facebook caption:** Part 2 of Revolution of the Dead. The Committee barricades the palace and orders every head cut off, but the bodies keep walking. A clerk with black veins crawling toward his heart finds the one rule that stops the dead, and the last name in the ledger. Stylized cartoon horror. 🩸🧟
 
 **Pinned comment:** What would you have written on the last line? Part 3 is coming. 🖋️
+
+---
+
+## Secret Wars (1984) Explained (comic-lore explainer, 9:16, 2:00)
+
+**Title:** Secret Wars (1984) Explained in 2 Minutes | Beyonder, Black Suit, Doctor Doom
+
+**Description:**
+Marvel's first big crossover, explained fast. A cosmic being called the Beyonder grabs Earth's heroes and villains, drops them on Battleworld, and lets them fight. Along the way: the toy line that sold it, the Hulk holding up a mountain, Spider-Man's black suit (and the alien that came with it), and Doctor Doom stealing godhood.
+
+Original simplified animation made for this channel. Not affiliated with or endorsed by Marvel.
+
+#SecretWars #Marvel #ComicBookHistory #SpiderMan #DoctorDoom #Beyonder #Venom #Shorts
+
+**Tags:** secret wars 1984, secret wars explained, marvel secret wars, beyonder, battleworld, doctor doom, spider-man black suit, venom origin, hulk mountain, marvel comics history, comic lore, marvel crossover
+
+**TikTok caption:** The 1984 comic that sold toys, gave Spider-Man the black suit, and let Doom become a god. 🕷️💥 #SecretWars #Marvel #ComicTok #SpiderMan #DoctorDoom #fyp
+
+**Facebook caption:** Marvel Secret Wars (1984) in two minutes: the Beyonder kidnaps Earth's heroes and villains, Battleworld becomes the arena, the Hulk holds up a mountain, Spider-Man picks up a black suit he shouldn't trust, and Doctor Doom steals godhood, for a while. 🕷️💥
+
+**Pinned comment:** Which Secret Wars moment is the best: the Hulk and the mountain, the black suit, or Doom becoming a god? 👇
