@@ -1,0 +1,277 @@
+{
+ "show": "WAIT RG… WHAT?! FACTS",
+ "sub": "",
+ "voice": "am_eric",
+ "speed": 1.1,
+ "gap": 0.42,
+ "secgap": 1.1,
+ "lead": 0.5,
+ "tail": 3.2,
+ "sections": [
+  {
+   "title": "INTRO",
+   "clock": "",
+   "lines": [
+    {
+     "t": "Welcome to WAIT RG… WHAT?! FACTS.",
+     "say": "Welcome to Wait R G, what? Facts.",
+     "pre": 0.1
+    },
+    {
+     "t": "Don’t forget to like, share and follow.",
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "title": "THE OPENING",
+   "clock": "",
+   "lines": [
+    "Imagine standing beside a lake when the water starts moving in a direction it shouldn’t.",
+    "At first, it might look like a powerful current.",
+    "Then the water begins swirling.",
+    "A barge drifts toward the center. Then another. A tugboat struggles nearby. The shoreline starts to collapse.",
+    "And the oil rig standing in the lake?",
+    "It disappears.",
+    {
+     "t": "This happened at Lake Peigneur, Louisiana, on November 20, 1980.",
+     "say": "This happened at Lake Pan-yur, Louisiana, on November 20, 1980."
+    },
+    "But there’s another part of the story. Beneath the lake was a working salt mine, and miners were underground when water started pouring into it.",
+    "They had to get out before the mine flooded.",
+    "So where did the lake go? How did the workers escape? And what caused a place that had been there for generations to change in a matter of hours?",
+    "The answer begins far below the water."
+   ]
+  },
+  {
+   "title": "THE LAKE BEFORE THE DISASTER",
+   "clock": "",
+   "lines": [
+    {
+     "t": "Lake Peigneur is near New Iberia, in southern Louisiana.",
+     "say": "Lake Pan-yur is near New Eye-BEER-ee-uh, in southern Louisiana."
+    },
+    "Before the disaster, it was a wide, relatively shallow lake. A federal investigation reported that it ranged from about four to fifteen feet deep.",
+    "That makes what happened next difficult to picture.",
+    "A shallow lake doesn’t sound like a place where a large drilling platform could disappear beneath the surface. But the depth of the lake only tells you what was above the lakebed.",
+    "Below it was a very different landscape.",
+    {
+     "t": "The area sits above a salt dome. Over a long period of geological time, a mass of salt moved upward through the surrounding rock. Part of that formation lay beneath Lake Peigneur.",
+     "say": "The area sits above a salt dome. Over a long period of geological time, a mass of salt moved upward through the surrounding rock. Part of that formation lay beneath Lake Pan-yur."
+    },
+    "For years, the Diamond Crystal Salt Company operated the Jefferson Island Mine in the salt formation.",
+    "The mine contained underground working areas, passages, and shafts. Workers removed salt while leaving sections behind as pillars to help support the rock above.",
+    "At the same time, the area was important to the oil industry.",
+    {
+     "t": "Texaco was conducting exploratory drilling, including a well known as P-20. That drilling operation sat on the lake.",
+     "say": "Texaco was conducting exploratory drilling, including a well known as P twenty. That drilling operation sat on the lake."
+    },
+    "So there were workers above the water, drilling downward, and workers underground, mining salt.",
+    "Both operations were part of the landscape. On the morning of November 20, their worlds became connected in a way nobody wanted."
+   ]
+  },
+  {
+   "title": "TROUBLE AT THE DRILL",
+   "clock": "",
+   "lines": [
+    "Before the mine flooded, the drilling crew encountered a problem.",
+    "The drill string became stuck.",
+    "A drill string is the long assembly that carries the drill bit down into a well. It has to travel deep below the surface while the crew monitors its movement and the material coming back up.",
+    "The crew also lost circulation of drilling fluid.",
+    "That fluid, often called drilling mud, has several jobs. Among other things, it helps carry pieces of drilled material back toward the surface.",
+    "When the expected flow stops, workers know something has changed underground. What they cannot necessarily know immediately is exactly what changed.",
+    "The federal investigation placed the reported depth of the well at roughly the same range as a level of the nearby mine.",
+    "That detail later became central to the investigation.",
+    "But remember this point. A drill becoming stuck is evidence of a problem. On its own, it does not show exactly what happened at the bottom of the hole.",
+    "And on that morning, the people above the lake had no clear view into the salt formation below.",
+    "The crew tried to deal with the stuck equipment.",
+    "Then the situation escalated.",
+    "The drilling platform began to tilt as the ground beneath it failed. The workers abandoned the rig.",
+    "The structure that had been standing above a shallow lake was soon pulled into the collapsing area."
+   ]
+  },
+  {
+   "title": "THE WARNING UNDERGROUND",
+   "clock": "",
+   "lines": [
+    "Around eight o’clock that morning, water entering the mine was detected.",
+    "Underground flooding is dangerous because it can spread through connected passages and cut workers off from their way out.",
+    "The people in the mine needed to evacuate.",
+    "The federal Mine Safety and Health Administration later reported that emergency evacuation procedures were followed and that there were no injuries or deaths from the inundation.",
+    "Contemporary news reports said approximately 50 miners escaped. Reports on the number vary, so the most important verified outcome is that the people underground got out.",
+    "As they evacuated, the situation at the surface was becoming more extreme.",
+    {
+     "t": "Water from Lake Peigneur was entering the mine.",
+     "say": "Water from Lake Pan-yur was entering the mine."
+    },
+    "The underground workings offered space for that water. As material around the failure gave way, the collapse affected the lake above.",
+    "The lake began to move toward the opening."
+   ]
+  },
+  {
+   "title": "THE LAKE STARTS TO DRAIN",
+   "clock": "",
+   "lines": [
+    {
+     "t": "The federal investigation described a vast whirlpool forming on Lake Peigneur.",
+     "say": "The federal investigation described a vast whirlpool forming on Lake Pan-yur."
+    },
+    "A tugboat, barges, and drilling equipment were caught in the disaster. The report also described two boaters making it to shore.",
+    "As the water drained, the land around parts of the lake began to fail.",
+    "The official investigation estimated that about 65 acres along the southeastern shore slipped below the lake’s normal level.",
+    "That number helps explain why this was more than a problem at a drilling site.",
+    "The collapse changed the shoreline.",
+    "Land that had been above the water was no longer where it had been that morning. Equipment disappeared into the affected area. The mine below filled with water and could no longer operate as it had before.",
+    "The federal report described the lake draining into the mine over the course of a few hours.",
+    "Picture the scale of that event.",
+    "A lake that normally stretched across the landscape was feeding an underground mine, while people on the surface were trying to understand where the unstable ground ended.",
+    "Officials had to respond without knowing whether the failure would continue to grow."
+   ]
+  },
+  {
+   "title": "A CANAL REVERSES DIRECTION",
+   "clock": "",
+   "lines": [
+    {
+     "t": "The draining lake affected a nearby waterway called the Delcambre Canal.",
+     "say": "The draining lake affected a nearby waterway called the Del-KAM-bray Canal."
+    },
+    {
+     "t": "Under normal conditions, water flowed from Lake Peigneur through the canal toward coastal waters.",
+     "say": "Under normal conditions, water flowed from Lake Pan-yur through the canal toward coastal waters."
+    },
+    "As the lake emptied, the direction changed.",
+    "Water began moving back through the canal toward the lake.",
+    "The federal report said that reverse flow continued for about two days while the lake refilled.",
+    "The changing water levels affected vessels in the canal. Investigators reported that shrimp boats became stranded when the water fell. They floated again as the water level recovered.",
+    "This was an extraordinary consequence of the disaster.",
+    "The canal did not somehow begin flowing backward for no reason. The collapse changed the water levels and created a path toward the much lower area left by the draining lake.",
+    "Water moved toward that lower area.",
+    "The lake eventually filled again. But the lake that returned was different from the one that had existed before the collapse.",
+    {
+     "t": "The University of Louisiana at Lafayette describes the lake as becoming much deeper and saltier after the event.",
+     "say": "The University of Louisiana at Lah-fay-ET describes the lake as becoming much deeper and saltier after the event."
+    }
+   ]
+  },
+  {
+   "title": "WHAT HAPPENED TO THE MINE",
+   "clock": "",
+   "lines": [
+    "The Jefferson Island Mine was lost to the flooding.",
+    "The federal report described the loss of the mine, financial losses, and the loss of employment for its miners.",
+    "That matters when looking back on the disaster.",
+    "The images of the whirlpool and the disappearing rig are dramatic. The people connected to the mine also had to deal with the loss of a workplace.",
+    "Hundreds of people were employed at the mine and its surface facilities before the disaster, according to the federal report. That figure includes workers across the operation and should not be confused with the number underground when the flooding began.",
+    "Residents were also evacuated while officials assessed the danger.",
+    "Investigators monitored the site and evaluated whether further ground movement might threaten people nearby.",
+    "The immediate priority was safety. The next challenge was understanding what had caused the failure."
+   ]
+  },
+  {
+   "title": "THE QUESTION EVERYONE ASKED",
+   "clock": "",
+   "lines": [
+    "The best-known explanation is that the oil drill accidentally entered the salt mine and opened a path for water.",
+    "That explanation appears in many later accounts.",
+    "But when the federal investigation examined the evidence, its conclusion was more cautious.",
+    "Investigators considered whether the drill had entered the mine.",
+    "They also considered whether it had passed close enough to contribute to damage without directly penetrating a mine opening.",
+    "And they examined whether changes in the mine structure itself could have played a role.",
+    "The investigation considered a combination of factors.",
+    "Here is the question they could not answer with certainty.",
+    "Did the drilling operation trigger the failure?",
+    "Or had a failure already begun underground, causing the problems the drilling crew experienced?",
+    "That distinction is important because the same sequence of visible events can sometimes fit more than one explanation.",
+    "The drill became stuck.",
+    "The mine flooded.",
+    "The surface collapsed.",
+    "Those events are documented. The exact relationship among them was harder to prove."
+   ]
+  },
+  {
+   "title": "THE MAP EVIDENCE",
+   "clock": "",
+   "lines": [
+    "After the disaster, the companies examined information about the location of the drilling operation and the underground mine.",
+    "According to the federal report, information supplied by Texaco was plotted on a Diamond Crystal mine map.",
+    "A Diamond Crystal official stated that the plotted drill-hole location fell within a mined-out section of the mine.",
+    "That was an important piece of evidence.",
+    "If the plotted position was accurate, investigators said the drilling operation required serious consideration as a possible trigger.",
+    "But a mark on a map is an estimate based on the information available. It does not show investigators the actual condition of the drill hole or the surrounding mine at the moment of the collapse.",
+    "The critical underground area was flooded.",
+    "Investigators could not simply walk into that location and inspect it after the disaster."
+   ]
+  },
+  {
+   "title": "THE SALT DOME",
+   "clock": "",
+   "lines": [
+    "The investigation also reviewed the condition of the salt formation.",
+    "Salt can slowly deform under sustained pressure. In mining, that gradual movement is often called creep.",
+    "Investigators examined reports about ground movement, stress, and earlier concerns about parts of the mine structure.",
+    "A structure can experience changes underground that are difficult to see from the surface.",
+    "That does not mean investigators proved the mine collapsed on its own.",
+    "They considered whether long-term weakening might have contributed to the failure, whether drilling might have played a role, and whether both could have been involved.",
+    "Those possibilities were evaluated against the available evidence.",
+    "The investigation also considered other explanations and ruled out some possibilities based on what workers reported and what inspectors found.",
+    "In the end, the federal team concluded that it could not determine the exact cause of the inundation.",
+    "That finding is a part of the story.",
+    "The report does not leave us with a mystery about where the water went. It tells us the lake flooded the mine.",
+    "The uncertainty concerns the first failure underground and the precise chain of events that opened the path."
+   ]
+  },
+  {
+   "title": "WHY IT’S SO HARD TO KNOW",
+   "clock": "",
+   "lines": [
+    "Investigators had witnesses, maps, engineering information, and a sequence of events.",
+    "They also had serious limits.",
+    "The flooded mine workings could not be inspected directly in the area investigators needed to examine.",
+    "The report said investigators were informed that some drilling logs, records, and instrument charts had been lost with the equipment in the collapse.",
+    "Think about what that means for reconstructing an event.",
+    "A report can describe what people saw at the surface. It can explain what happened to water levels. It can compare locations and study earlier engineering assessments.",
+    "But when the critical site is underwater and records have been lost, it becomes harder to determine exactly how a failure started.",
+    "That is why a confident claim that investigators proved one precise initiating event would go beyond what the federal report concluded."
+   ]
+  },
+  {
+   "title": "WHAT CHANGED AFTERWARD",
+   "clock": "",
+   "lines": [
+    {
+     "t": "Lake Peigneur returned after water flowed into the depression.",
+     "say": "Lake Pan-yur returned after water flowed into the depression."
+    },
+    "The mine remained flooded.",
+    "The federal report recommended more coordination between drilling and mining interests. It also called for current maps and shared planning where drilling might affect underground mining.",
+    "Those recommendations addressed a problem shown by the disaster.",
+    "When different operations work around the same underground formation, each one needs a clear understanding of what the other is doing.",
+    "The report also emphasized emergency planning and evacuation drills.",
+    "At Jefferson Island, the successful evacuation meant the miners escaped the flooding.",
+    "For the workers whose mine was lost, the disaster still had lasting consequences.",
+    "For the people who watched the lake collapse, it became an event unlike anything they had expected to see."
+   ]
+  },
+  {
+   "title": "CLOSING",
+   "clock": "",
+   "lines": [
+    {
+     "t": "On the morning of November 20, 1980, Lake Peigneur looked like a shallow Louisiana lake.",
+     "say": "On the morning of November 20, 1980, Lake Pan-yur looked like a shallow Louisiana lake."
+    },
+    "Hours later, water had drained into a salt mine beneath it. An oil rig, barges, and other equipment had been caught in a vast collapse. A canal had reversed its flow. And miners had escaped a flooding underground workplace.",
+    "Investigators documented the disaster and examined several explanations.",
+    "The exact initiating cause remained unresolved in the federal report.",
+    "The next time you see an image of a quiet lake, remember that the surface can hide an entire landscape below.",
+    "And in Louisiana, one of those hidden landscapes became the path through which a lake disappeared.",
+    "What do you think was the most surprising part of this story?",
+    {
+     "t": "Follow WAIT RG… WHAT?! FACTS for more true stories that sound impossible.",
+     "say": "Follow Wait R G, what? Facts. for more true stories that sound impossible."
+    }
+   ]
+  }
+ ]
+}

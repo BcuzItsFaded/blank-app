@@ -168,3 +168,6 @@ cython_debug/
 **/out/frames/
 **/out/*.mp4
 escape-anomaly-dune/node_modules/
+wait-rg-lake-peigneur/node_modules/
+**/out/render.log
+wait-rg-lake-peigneur/public/audio/mix.wav
