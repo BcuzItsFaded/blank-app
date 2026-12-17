@@ -539,3 +539,25 @@ A 2-minute animated horror short from No One Sleeps Here.
 **Facebook caption:** In 2089 the dead won. One doctor went back in time with the cure. The pod landed in London, 1665… The Great Plague began 364 years early. 🧟 Watch till the end.
 
 **Pinned comment:** Was it the cure… or was SHE the outbreak all along? 🩸 Comment "PART 2" if you want to see what happened next in 1665.
+
+---
+
+## No One Sleeps Here — LOCKDOWN
+
+**Title:** He Locked Himself in the Locker Room… Something Was Changing Inside 🐺 | No One Sleeps Here
+
+**Description:**
+Friday night. The school is empty. Marcus is trapped in the locker room, his body breaking apart, the exit chained shut from the other side. When the janitor hears the noise and walks toward that door, one question matters: what will he find on the other side?
+
+A 2-minute animated werewolf horror short from No One Sleeps Here.
+👉 Subscribe for a new nightmare every week. Would YOU have opened that door?
+
+**Hashtags:** #NoOneSleepsHere #HorrorShorts #Werewolf #AnimatedHorror #ScaryStories #Lockdown #Shorts #CreepyStory
+
+**Tags:** no one sleeps here, lockdown, werewolf horror short, animated horror, werewolf animation, school horror story, locker room horror, scary story animated, transformation horror, horror shorts, creepy cartoon, werewolf transformation, janitor horror, animated scary story, run don't open the door
+
+**TikTok caption:** He told the janitor “don’t open the door”… 🐺🚪 #horror #werewolf #scarystories #animation #lockdown #noonesleepshere #fyp
+
+**Facebook caption:** Locked in. Chained from the outside. And something is waking up in the locker room. 🐺 Would you have opened the door? Watch till the end.
+
+**Pinned comment:** Marcus's last word was “Run.” Why do you think the creature said it too? 🐺 Comment your theory below, and “PART 2” if you want to know what happened next.
