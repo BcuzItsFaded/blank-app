@@ -605,3 +605,44 @@ A 2-minute dark graphic-novel animated horror short from Escape Anomaly Stories 
 **Facebook caption:** Three nights after the stone was found, Daniel stopped answering. Now the dead fill the Metro, the sky is tearing open over the Zócalo… and when the sun comes up, one body is missing. 💀 Part 3 is an EXCLUSIVE full episode. Follow for more! #AztecCurse #ZombieApocalypse #AnimatedHorror #AncientHorror #EscapeAnomalyStories #ScaryStories #HorrorShorts
 
 **Pinned comment:** WHERE IS DANIEL? 👀 Comment your theory, and "PART 3" if you want the exclusive full episode. Follow so you don't miss it!
+
+---
+
+## Escape Anomaly Stories — THE AZTEC CURSE III: MICTLAN (Full Episode, 5:00, 16:9)
+
+**Title:** I Went to Aztec Hell: MICTLAN (Full Episode) | They Never Destroyed the Idol… They Were FEEDING It 💀
+
+**Alt titles:** The Truth About the Aztec Curse (Full Episode) · Who Is the Lock? The Aztec Curse Part 3
+
+**Description:**
+Dawn over Mexico City. Thousands of the dead lie still in the Zócalo, but Daniel's body is gone. Sofia wakes with a cursed stone fused to her palm and the ghost of the jaguar warrior Yaotl beside her, and he finally tells her the truth: the idol was never the weapon. It was the lock, and Yaotl's own heart has been sealed inside it for 500 years.
+
+Follow Sofia through the tunnels under Templo Mayor, watch the lord of the dead rise over the city, and descend into the nine levels of Mictlan, the Aztec underworld, where one strike decides whether Daniel, the city, and Yaotl himself are ever free.
+
+🕒 CHAPTERS
+0:00 Cold open
+0:14 THE AZTEC CURSE III: MICTLAN
+0:20 Act I: The body that walked away
+1:00 Act II: The descent
+1:50 Act III: The truth (1502)
+2:40 Act IV: The god comes through
+3:30 Act V: Mictlan, the nine levels
+4:30 Act VI: The sacrifice
+4:49 Madrid
+
+A 5-minute dark graphic-novel animated horror episode from Escape Anomaly Stories (Part 3 of The Aztec Curse).
+👉 Subscribe so you don't miss PART 4: THE OTHER HALF. Did Yaotl deserve a happier ending? Tell me below 👇
+
+**Hashtags:** #AztecCurse #Mictlan #AnimatedHorror #AztecMythology #EscapeAnomalyStories #HorrorStory #DarkAnimation #ScaryStories
+
+**Tags:** escape anomaly stories, aztec curse part 3, mictlan, aztec underworld, aztec curse full episode, aztec mythology horror, mictlantecuhtli, templo mayor, zocalo horror, jaguar warrior, yaotl, animated horror, dark graphic novel animation, horror animation, zombie apocalypse, the other half, aztec zombies, scary story animated, mexico city curse, nine levels of mictlan, aztec hell, obsidian idol curse, horror full episode, animated horror story
+
+**TikTok caption:** She didn't strike Daniel. She struck the heart. 💀🗿 Full Aztec Curse finale: link in bio. #aztec #mictlan #horror #animation #scarystories #escapeanomalystories #fyp
+
+**Facebook caption:** Five hundred years ago, they didn't wake a god. They fed one. Sofia goes down into Mictlan, the Aztec underworld, to break its heart… but the one thing she came to save is standing in her way. 💀 Watch the full 5-minute episode, then tell us: did Yaotl deserve a happier ending? #AztecCurse #Mictlan #AnimatedHorror #EscapeAnomalyStories
+
+**Pinned comment:** The Madrid case number MA-1521 appears on the soldier's radio at 0:52. Did you spot it? 👀 Comment "PART 4" if you want THE OTHER HALF, and tell me: did Yaotl deserve a happier ending?
+
+**Thumbnail:** Sofia with gold eyes and the glowing green blade, giant skull-god behind her, text "WHO IS THE LOCK?" (thumbnails/aztec-curse-3-thumb-A.png)
+
+**Shorts cutdowns to post (5):** (1) cold open 0:00–0:20, (2) Mendoza dragged under 1:30–1:40, (3) the truth 2:00–2:40, (4) Sofia vs. the god 3:15–3:30, (5) the Madrid twist 4:45–5:00.
