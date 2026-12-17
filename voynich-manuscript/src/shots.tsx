@@ -1,0 +1,529 @@
+import React from "react";
+import { Defs, Glow, Txt, Stars, Person, Paper, INK, W, H, clamp, ease, rand } from "./art";
+
+export type SP = { t: number; d: number; f: number };
+export type Shot = { id: string; at: [number, number]; tag?: { k: "PLOT" | "CANON" | "SPOILER" | "FILM"; t: string }; center?: boolean; end?: boolean };
+
+const CX = 540, GY = 1340;
+const pop = (t: number, at: number, d = 0.4) => { const k = clamp((t - at) / d); const c1 = 1.70158, c3 = c1 + 1; return k <= 0 ? 0 : 1 + c3 * (k - 1) ** 3 + c1 * (k - 1) ** 2; };
+const fadeIn = (t: number, at: number, d = 0.4) => clamp((t - at) / d);
+const shake = (t: number, at: number, a: number) => (t > at && t < at + 0.45 ? [Math.sin(t * 90) * a * (1 - (t - at) / 0.45), Math.cos(t * 70) * a * 0.6 * (1 - (t - at) / 0.45)] : [0, 0]);
+
+/* ---------------------------------------------------------- backgrounds + effects */
+const Dark: React.FC<{ c?: string }> = ({ c = "#0a0d16" }) => <rect x={-300} y={-300} width={W + 600} height={H + 600} fill={c} />;
+const Sky: React.FC<{ top: string; bot: string; id: string }> = ({ top, bot, id }) => <>
+  <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={top} /><stop offset="1" stopColor={bot} /></linearGradient></defs>
+  <rect x={-300} y={-300} width={W + 600} height={H + 600} fill={`url(#${id})`} /></>;
+const Burst: React.FC<{ f: number; c?: string; n?: number; cy?: number }> = ({ f, c = "#ffd27a", n = 18, cy = 800 }) => <g opacity={0.12}>
+  {Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + f / 120, b = a + 0.12;
+    return <path key={i} d={`M ${CX} ${cy} L ${CX + Math.cos(a) * 2600} ${cy + Math.sin(a) * 2600} L ${CX + Math.cos(b) * 2600} ${cy + Math.sin(b) * 2600} Z`} fill={c} />; })}</g>;
+const Dunes: React.FC<{ y: number; c: string; seed: number; amp?: number; drift?: number; f?: number }> = ({ y, c, seed, amp = 60, drift = 0, f = 0 }) => {
+  const r = rand(seed); let d = `M -400,${H + 300} L -400,${y}`;
+  for (let x = -400; x <= W + 400; x += 240) d += ` Q ${x + 120},${y - amp * (0.4 + r())} ${x + 240},${y + (r() - 0.5) * 30}`;
+  return <path d={d + ` L ${W + 400},${H + 300} Z`} fill={c} stroke={INK} strokeWidth={5} transform={drift ? `translate(${Math.sin(f / 90) * drift} 0)` : undefined} />;
+};
+const Haze: React.FC<{ y: number; f: number; c?: string; o?: number }> = ({ y, f, c = "#ffd9a0", o = 0.14 }) => <g opacity={o}>
+  {[0, 1, 2, 3, 4].map((i) => { const yy = y + i * 30; let d = `M -100,${yy}`; for (let x = -100; x <= W + 100; x += 60) d += ` q 30,${Math.sin((f + x) / 12 + i) * 7} 60,0`; return <path key={i} d={d} stroke={c} strokeWidth={3} fill="none" />; })}</g>;
+const Sand: React.FC<{ f: number; n?: number; c?: string; o?: number; dir?: number; y0?: number; y1?: number }> = ({ f, n = 60, c = "#ffd27a", o = 0.6, dir = 1, y0 = 500, y1 = 1500 }) => <g>
+  {Array.from({ length: n }, (_, i) => { const r = rand(i * 31 + 7); const x = ((r() * (W + 400) + f * 5 * dir) % (W + 400)) - 200, y = y0 + r() * (y1 - y0) + Math.sin(f / 15 + i) * 6;
+    return <circle key={i} cx={x} cy={y} r={1.5 + r() * 2.5} fill={c} opacity={o * (0.4 + 0.6 * r())} />; })}</g>;
+const Sun: React.FC<{ x: number; y: number; r: number; c?: string; f: number }> = ({ x, y, r, c = "#ffd27a", f }) => <g>
+  <Glow x={x} y={y} r={r * 3} k="O" o={0.55 + 0.1 * Math.sin(f / 20)} /><circle cx={x} cy={y} r={r} fill={c} stroke={INK} strokeWidth={5} /></g>;
+const Rays: React.FC<{ x: number; y: number; f: number; c?: string; o?: number; n?: number }> = ({ x, y, f, c = "#ffd27a", o = 0.12, n = 14 }) => <g opacity={o}>
+  {Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + f / 200, b = a + 0.09;
+    return <path key={i} d={`M ${x} ${y} L ${x + Math.cos(a) * 2200} ${y + Math.sin(a) * 2200} L ${x + Math.cos(b) * 2200} ${y + Math.sin(b) * 2200} Z`} fill={c} />; })}</g>;
+const Shockwave: React.FC<{ x: number; y: number; t: number; at: number; c?: string; max?: number }> = ({ x, y, t, at, c = "#ffe0a0", max = 700 }) => {
+  const k = clamp((t - at) / 0.9); if (k <= 0 || k >= 1) return null;
+  return <ellipse cx={x} cy={y} rx={max * ease(k)} ry={max * 0.25 * ease(k)} fill="none" stroke={c} strokeWidth={10 * (1 - k) + 2} opacity={1 - k} />;
+};
+const Rings: React.FC<{ x: number; y: number; f: number; c?: string; n?: number }> = ({ x, y, f, c = "#ffd27a", n = 3 }) => <g>
+  {Array.from({ length: n }, (_, i) => { const r = ((f * 12 + i * 110) % 460) + 40; return <circle key={i} cx={x} cy={y} r={r} fill="none" stroke={c} strokeWidth={6} opacity={clamp(1 - r / 500)} />; })}</g>;
+const Sparks: React.FC<{ x: number; y: number; f: number; n?: number; c?: string; spread?: number; rise?: number }> = ({ x, y, f, n = 30, c = "#ffd27a", spread = 260, rise = 320 }) => <g>
+  {Array.from({ length: n }, (_, i) => { const r = rand(i * 13 + 3); const p = ((f * 0.04 + r()) % 1); const sx = x + (r() - 0.5) * spread * p, sy = y - rise * p * (0.4 + r());
+    return <circle key={i} cx={sx} cy={sy} r={3 + r() * 4} fill={c} opacity={1 - p} />; })}</g>;
+const Spice: React.FC<{ f: number; x: number; y: number; n?: number; r?: number; c?: string; conv?: number }> = ({ f, x, y, n = 30, r = 260, c = "#ffa040", conv = 0 }) => <g>
+  {Array.from({ length: n }, (_, i) => { const a = i * 2.39 + f / 40, rr = r * (0.3 + 0.7 * ((i * 37) % 10) / 10) * (1 - conv);
+    return <circle key={i} cx={x + Math.cos(a) * rr} cy={y + Math.sin(a * 0.8) * rr * 0.5} r={3 + (i % 4)} fill={c} opacity={0.5 + 0.4 * Math.sin(f / 9 + i)} />; })}</g>;
+const Hexes: React.FC<{ x: number; y: number; w: number; h: number; f: number; c?: string; o?: number }> = ({ x, y, w, h, f, c = "#7fe6ff", o = 0.5 }) => {
+  const s = 30, out: React.ReactElement[] = [];
+  for (let r = 0; r * s * 1.5 < h; r++) for (let q = 0; q * s * 1.73 < w; q++) {
+    const cx = x + q * s * 1.73 + (r % 2) * s * 0.866, cy = y + r * s * 1.5;
+    const pts = Array.from({ length: 6 }, (_, k) => { const a = (Math.PI / 3) * k + Math.PI / 6; return `${(cx + Math.cos(a) * s * 0.9).toFixed(1)},${(cy + Math.sin(a) * s * 0.9).toFixed(1)}`; }).join(" ");
+    const p = 0.5 + 0.5 * Math.sin(f / 10 + q * 0.7 + r * 1.3);
+    out.push(<polygon key={`${q}-${r}`} points={pts} fill="none" stroke={c} strokeWidth={2} opacity={o * (0.4 + 0.6 * p)} />);
+  }
+  return <g>{out}</g>;
+};
+const Stamp: React.FC<{ x: number; y: number; t: number; at: number; c: string; rot?: number; s?: number; w?: number; children: React.ReactNode }> = ({ x, y, t, at, c, rot = -6, s = 96, w = 980, children }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${pop(t, at, 0.35)})`} opacity={fadeIn(t, at, 0.2)}>
+    <rect x={-w / 2} y={-s * 0.62} width={w} height={s * 1.24} fill="rgba(8,10,20,0.4)" stroke={c} strokeWidth={10} rx={12} />
+    <Txt x={0} y={s * 0.3} s={s} c={c} stroke={0.05}>{children}</Txt>
+  </g>);
+const Title: React.FC<{ t: number; y?: number; at?: number; children: React.ReactNode; c?: string; s?: number }> = ({ t, y = 430, at = 0.1, children, c = "#fff3df", s = 84 }) =>
+  <g opacity={fadeIn(t, at, 0.4)}><Txt x={CX} y={y} s={s} c={c} sp={5} stroke={0.12}>{children}</Txt></g>;
+const Dust = Sand;
+
+/* ---------------------------------------------------------- props */
+const Worm: React.FC<{ x: number; y: number; s?: number; f: number }> = ({ x, y, s = 1, f }) => {
+  const teeth = Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * Math.PI * 2 + f / 60; return <polygon key={i} points={`${Math.cos(a) * 80},${Math.sin(a) * 80} ${Math.cos(a + 0.2) * 40},${Math.sin(a + 0.2) * 40} ${Math.cos(a + 0.1) * 110},${Math.sin(a + 0.1) * 110}`} fill="#f4e6cf" stroke={INK} strokeWidth={3} />; });
+  return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M -150,300 Q -180,-120 0,-280 Q 180,-120 150,300 Z" fill="#8a5a3a" stroke={INK} strokeWidth={7} />
+    {[-80, -20, 40, 100].map((yy, i) => <path key={i} d={`M -160,${yy + 60} Q 0,${yy + 100} 160,${yy + 60}`} stroke="#5a3a20" strokeWidth={5} fill="none" />)}
+    <ellipse cx={0} cy={-280} rx={120} ry={92} fill="#3a1a14" stroke={INK} strokeWidth={6} />{teeth}</g>;
+};
+const Ornithopter: React.FC<{ x: number; y: number; s?: number; f: number }> = ({ x, y, s = 1, f }) => {
+  const flap = Math.sin(f / 3) * 40;
+  return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d={`M -10,-20 L -100,${-74 + flap} L -40,-20 Z`} fill="#2a2a34" stroke={INK} strokeWidth={4} />
+    <path d={`M 10,-20 L 100,${-74 - flap} L 40,-20 Z`} fill="#2a2a34" stroke={INK} strokeWidth={4} />
+    <ellipse cx={0} cy={0} rx={100} ry={28} fill="#3a3a48" stroke={INK} strokeWidth={5} />
+    <rect x={-34} y={20} width={68} height={36} fill="#22222c" stroke={INK} strokeWidth={4} /></g>;
+};
+const Banner: React.FC<{ x: number; y: number; w: number; h: number; c: string; label?: string; lc?: string; sway?: number; f?: number }> = ({ x, y, w, h, c, label, lc = "#ffd23f", sway = 0, f = 0 }) => <g transform={`translate(${x} ${y}) skewX(${Math.sin(f / 25) * sway})`}>
+  <rect x={-w / 2} y={0} width={w} height={h} fill={c} stroke={INK} strokeWidth={6} />
+  <rect x={-w / 2 - 14} y={-8} width={w + 28} height={14} fill="#c9a24a" stroke={INK} strokeWidth={4} />
+  {label && <Txt x={0} y={h * 0.62} s={Math.min(120, h * 0.5)} c={lc} stroke={0}>{label}</Txt>}</g>;
+
+/* ---------------------------------------------------------- costumes */
+const PAUL = { shirt: "#2f4f7a", pants: "#1f2430", hair: "#3a2418", coat: "#2f4f7a", collar: "#c9a24a", sash: "#c9a24a" };
+const LETO = { shirt: "#1d4a3a", pants: "#2a2a30", hair: "#9a9a9a", coat: "#1d4a3a", collar: "#c9a24a", sash: "#e8c060" };
+const JESS = { shirt: "#5a2a5a", pants: "#5a2a5a", hair: "#8a4a2a", long: true, dress: true, hood: "#4a2a4a", sash: "#c9a24a" };
+const CHANI = { shirt: "#c88a4a", pants: "#c88a4a", hair: "#2a1a10", long: true, dress: true, stillsuit: true, hood: "#8a6a3a" };
+const FREMEN = { shirt: "#c8a070", pants: "#a88050", hood: "#9a7a4a", goggles: true, stillsuit: true };
+const STILGAR = { shirt: "#5a4a3a", pants: "#3a2e24", hood: "#6a5a3a", beard: "#3a2418", goggles: true, stillsuit: true };
+const JAMIS = { shirt: "#5a4a3a", pants: "#3a2e24", hood: "#5a4030", stillsuit: true, goggles: true };
+const SARD = { shirt: "#5a5a62", pants: "#3a3a42", helmet: "#8a8a92", coat: "#5a5a62", collar: "#8a8a92" };
+const HARK = { shirt: "#241010", pants: "#140808", hair: "#1a0a0a", coat: "#241010", collar: "#8a1a1a", sash: "#8a1a1a" };
+const BARON = { shirt: "#241010", pants: "#140808", hair: "#1a0a0a", coat: "#2a1212", collar: "#8a1a1a", sash: "#b02a2a", beard: "#1a0a0a" };
+const EMP = { shirt: "#c9a040", pants: "#8a6a20", hair: "#e8e0d0", coat: "#c9a040", collar: "#ffe080", sash: "#8a1a2a", crown: "#ffe080" };
+const YUEH = { shirt: "#ecebe2", pants: "#7a8080", hair: "#6a6a6a", coat: "#ecebe2", collar: "#9aa0a0" };
+const BENE = { shirt: "#1a1a24", pants: "#1a1a24", hair: "#1a1a24", hood: "#14141c", long: true, dress: true, coat: "#1a1a24", collar: "#3a3a4a" };
+
+/* ---------------------------------------------------------- documentary props */
+const Water: React.FC<{ y: number; f: number; c?: string; amp?: number }> = ({ y, f, c = "#2a5a7a", amp = 8 }) => {
+  let d = `M -300,${H + 300} L -300,${y}`;
+  for (let x = -300; x <= W + 300; x += 60) d += ` q 30,${Math.sin((f + x) / 14) * amp} 60,0`;
+  return <path d={d + ` L ${W + 300},${H + 300} Z`} fill={c} stroke={INK} strokeWidth={4} />;
+};
+const Rig: React.FC<{ x: number; y: number; s?: number; tilt?: number; f?: number }> = ({ x, y, s = 1, tilt = 0, f = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${tilt}) scale(${s})`}>
+    <path d="M -120,0 L -90,-420 L 90,-420 L 120,0 Z" fill="none" stroke={INK} strokeWidth={14} />
+    <path d="M -90,-420 L 0,-640 L 90,-420" fill="none" stroke={INK} strokeWidth={12} />
+    <path d="M -90,-420 L 0,-640 L 90,-420 M -60,-300 L 60,-300 M -100,-160 L 100,-160" fill="none" stroke="#c9a24a" strokeWidth={6} />
+    <rect x={-150} y={-30} width={300} height={34} fill="#6a4a2a" stroke={INK} strokeWidth={5} />
+    <rect x={-6} y={-700} width={12} height={70} fill="#8a8a92" stroke={INK} strokeWidth={3} />
+    <circle cx={0} cy={-640 + Math.sin(f / 10) * 2} r={6} fill="#ff6a5a" />
+  </g>);
+const Barge: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><path d="M -160,-20 L 160,-20 L 130,30 L -130,30 Z" fill="#7a4a2a" stroke={INK} strokeWidth={5} />
+    <rect x={-120} y={-80} width={240} height={60} fill="#9a6a3a" stroke={INK} strokeWidth={4} /></g>);
+const Tug: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><path d="M -110,-10 L 110,-10 L 80,40 L -90,40 Z" fill="#c8402a" stroke={INK} strokeWidth={5} />
+    <rect x={-40} y={-70} width={60} height={60} fill="#f0e8d8" stroke={INK} strokeWidth={4} /><rect x={-20} y={-100} width={12} height={30} fill="#333" /></g>);
+const Miner: React.FC<{ x: number; y: number; s?: number; f: number; mood?: "calm" | "shock" | "sad" | "smile" | "angry"; pose?: "stand" | "walk" | "run"; flip?: boolean }> = ({ x, y, s = 2, f, mood = "calm", pose = "stand", flip }) => (
+  <g opacity={1}><Person x={x} y={y} s={s} f={f} pose={pose} mood={mood} hat="#f4c020" shirt="#4a6a8a" pants="#3a3a44" flip={flip} /></g>);
+const Mine: React.FC<{ f: number; flood?: number; t?: number }> = ({ f, flood = 0, t = 0 }) => (
+  <g><rect x={-300} y={820} width={W + 600} height={700} fill="#4a3a2a" stroke={INK} strokeWidth={6} />
+    {[120, 380, 640, 900].map((x) => <rect key={x} x={x} y={880} width={70} height={520} fill="#8a7a6a" stroke={INK} strokeWidth={4} />)}
+    <rect x={-300} y={820} width={W + 600} height={60} fill="#2a2018" />
+    <rect x={-300} y={1300} width={W + 600} height={300} fill="#1a4a6a" opacity={flood} />
+    <Water y={1300 - flood * 120} f={f} c="#2a6a9a" amp={6 * flood} />
+    {flood > 0.1 && <g>{[0,1,2].map((i) => <circle key={i} cx={200 + i * 300} cy={1000 - ((f * 3 + i * 80) % 200)} r={6} fill="#bfe8ff" opacity={0.5} />)}</g>}
+  </g>);
+const Map: React.FC<{ t: number; f: number; pin?: boolean }> = ({ t, f, pin = true }) => (
+  <g><path d="M 160,520 Q 300,380 520,420 Q 760,380 900,520 Q 980,700 900,900 Q 760,1000 560,960 Q 360,1000 220,900 Q 120,760 160,520 Z" fill="#2a4a3a" stroke={INK} strokeWidth={8} />
+    <ellipse cx={560} cy={760} rx={110} ry={70} fill="#3a8aba" stroke={INK} strokeWidth={5} />
+    {pin && <g transform={`translate(560 ${740 - fadeIn(t, 0.8) * 0})`} opacity={fadeIn(t, 0.8)}><circle cx={0} cy={0} r={22} fill="#ff3b3b" stroke={INK} strokeWidth={5} /><path d="M 0,22 L -16,60 L 16,60 Z" fill="#ff3b3b" stroke={INK} strokeWidth={4} /></g>}
+    <Txt x={560} y={560} s={44} c="#fff3df" stroke={0.1}>LAKE PEIGNEUR</Txt></g>);
+const Arrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; c?: string; o?: number }> = ({ x1, y1, x2, y2, c = "#ffd23f", o = 1 }) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 26;
+  return <g opacity={o}><line x1={x1} y1={y1} x2={x2} y2={y2} stroke={c} strokeWidth={10} strokeLinecap="round" />
+    <polygon points={`${x2},${y2} ${x2 - L * Math.cos(a - 0.4)},${y2 - L * Math.sin(a - 0.4)} ${x2 - L * Math.cos(a + 0.4)},${y2 - L * Math.sin(a + 0.4)}`} fill={c} /></g>;
+};
+const Paper2: React.FC<{ x: number; y: number; w: number; h: number; rot?: number; children?: React.ReactNode }> = ({ x, y, w, h, rot = 0, children }) => <Paper x={x} y={y} w={w} h={h} rot={rot}>{children}</Paper>;
+
+/* ============================ INTRO ============================ */
+const brand: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a0d16" /><Burst f={f} cy={900} /><Glow x={CX} y={900} r={900} k="Y" o={0.4} /><Sand f={f} n={60} c="#ffd23f" y0={300} y1={1700} o={0.4} />
+    <g transform={`translate(${CX} 760) scale(${pop(t, 0.2, 0.45)})`}><Txt x={0} y={0} s={120} c="#fff3df" sp={6}>WAIT RG…</Txt></g>
+    <g transform={`translate(${CX} 960) scale(${pop(t, 0.4, 0.45)})`}><Txt x={0} y={0} s={150} c="#ffd23f" sp={4}>WHAT?!</Txt><Txt x={0} y={170} s={150} c="#ff6a5a" sp={4}>FACTS</Txt></g>
+  </g>);
+const subscribe: React.FC<SP> = ({ t, d, f }) => {
+  const click = clamp((t - d * 0.62) / 0.25), fol = click > 0.6;
+  const fit = (l: string) => (l.length > 6 ? 40 : 54);
+  const pill = (x: number, at: number, c: string, label: string, fg = "#10131f") => <g transform={`translate(${x} 1000) scale(${pop(t, at, 0.4)})`}><rect x={-125} y={-48} width={250} height={96} rx={22} fill={c} stroke={INK} strokeWidth={6} /><Txt x={0} y={20} s={fit(label)} c={fg} stroke={0}>{label}</Txt></g>;
+  return (<g><Dark c="#0a0d16" /><Burst f={f} /><Glow x={CX} y={800} r={900} k="Y" o={0.4} />
+    <g transform={`translate(${CX} 640) scale(${pop(t, 0.1, 0.4)})`}><Txt x={0} y={0} s={104} c="#fff3df">DON’T FORGET TO</Txt><Txt x={0} y={120} s={104} c="#ffd23f">LIKE, SHARE</Txt><Txt x={0} y={240} s={104} c="#ffd23f">&amp; FOLLOW</Txt></g>
+    {pill(CX - 330, 0.3, "#ffd23f", "LIKE")}{pill(CX, 0.5, "#4ac0ff", "SHARE")}{pill(CX + 330, 0.7, fol ? "#555a6a" : "#ff2a2a", fol ? "FOLLOWING" : "FOLLOW", "#fff")}
+    <g opacity={fadeIn(t, 0.5)}><Txt x={CX} y={1150} s={60} c="#ffd23f" stroke={0.1} sp={6}>WAIT RG… WHAT?! FACTS</Txt></g></g>);
+};
+
+/* ============================ 1 — OPENING ============================ */
+const openLake: React.FC<SP> = ({ t, f }) => (
+  <g><Sky top="#f0a070" bot="#3a5a7a" id="gDawn" /><Sun x={CX} y={760} r={150} f={f} c="#ffe0a0" /><Rays x={CX} y={760} f={f} o={0.07} c="#ffe0a0" />
+    <Water y={960} f={f} c="#2a5a6a" amp={5} /><Rig x={820} y={960} s={0.7} f={f} />
+    <g opacity={fadeIn(t, 0.4)}><Txt x={CX} y={460} s={92} c="#fff3df" stroke={0.15}>LOUISIANA</Txt><Txt x={CX} y={560} s={60} c="#ffd23f" stroke={0.1}>NOVEMBER 20, 1980</Txt></g>
+    <Haze y={1120} f={f} c="#ffe0c0" o={0.08} /><Water y={1180} f={f} c="#1a3a4a" amp={6} /></g>);
+const swirl: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a2030" /><Water y={700} f={f} c="#2a6a8a" amp={10} />
+    {[0, 1, 2, 3].map((i) => { const r = 120 + i * 90; return <ellipse key={i} cx={CX} cy={1020} rx={r} ry={r * 0.3} fill="none" stroke="#bfe8ff" strokeWidth={8} opacity={0.6 - i * 0.1} transform={`rotate(${(f * 4 + i * 30) % 360} ${CX} 1020)`} />; })}
+    <Barge x={300 + Math.sin(f / 30) * 30} y={940} s={1.2} rot={(f / 4) % 40 - 20} /><Barge x={760} y={1120} s={1.1} rot={-f / 5 % 40} /><Tug x={560} y={1260} s={1.2} rot={Math.sin(f / 15) * 6} />
+    <Title t={t} y={430}>THE WATER SWIRLS</Title></g>);
+const rigSink: React.FC<SP> = ({ t, f }) => {
+  const k = clamp((t - 0.3) / 2.5);
+  return <g><Dark c="#0a2030" /><Water y={900} f={f} c="#2a6a8a" amp={12} /><Glow x={CX} y={900} r={500} k="B" o={0.3} />
+    <g transform={`translate(0 ${k * 380})`}><Rig x={CX} y={900} s={1.1} tilt={k * 18} f={f} /></g>
+    {[0, 1, 2].map((i) => <ellipse key={i} cx={CX} cy={900} rx={180 + i * 120} ry={40 + i * 20} fill="none" stroke="#bfe8ff" strokeWidth={6} opacity={0.5 - i * 0.1} transform={`rotate(${f * 3 + i * 40} ${CX} 900)`} />)}
+    <Title t={t} y={430} c="#ff8a6a" s={84}>THE RIG DISAPPEARS</Title></g>; };
+const mineOpen: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#1a140e" /><Glow x={CX} y={900} r={700} k="Y" o={0.2} /><Mine f={f} />
+    <Miner x={300} y={1270} s={2.4} f={f} mood="calm" /><Miner x={560} y={1270} s={2.4} f={f + 4} mood="smile" flip /><Miner x={800} y={1270} s={2.4} f={f + 8} mood="sad" />
+    <Title t={t} y={430} c="#ffd23f" s={82}>A WORKING SALT MINE</Title></g>);
+
+/* ============================ 2 — THE LAKE BEFORE ============================ */
+const mapShot: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0c1a14" /><Glow x={CX} y={900} r={800} k="G" o={0.15} /><Map t={t} f={f} /><Title t={t} y={430} s={52}>NEW IBERIA, SOUTHERN LOUISIANA</Title></g>);
+const depth: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a1a24" /><Water y={760} f={f} c="#2a6a8a" amp={6} /><rect x={-300} y={760} width={W + 600} height={580} fill="#2a4a3a" opacity={0.9} />
+    {[[300, 1000], [540, 1180], [780, 880]].map(([x, y], i) => <g key={i}><Arrow x1={x} y1={760} x2={x} y2={y} c="#bfe8ff" o={fadeIn(t, i * 0.4)} /></g>)}
+    <g transform={`translate(${CX} 1200)`}><Stamp x={0} y={0} t={t} at={0.4} c="#bfe8ff" s={80} w={880} rot={0}>4 TO 15 FEET DEEP</Stamp></g>
+    <Title t={t} y={430}>A SHALLOW LAKE</Title></g>);
+const saltDome: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#1a120a" /><Water y={560} f={f} c="#2a6a8a" amp={4} />
+    <path d="M 60,1000 Q 540,460 1020,1000 L 1020,1500 L 60,1500 Z" fill="#e8d8c0" stroke={INK} strokeWidth={8} opacity={0.9} />
+    {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${200 + i * 60},${1200 + i * 20} Q 540,${1120 + i * 10} ${880 - i * 60},${1200 + i * 20}`} stroke="#b8a890" strokeWidth={6} fill="none" />)}
+    <Glow x={CX} y={1100} r={300} k="W" o={0.1} />
+    <Title t={t} y={430}>THE SALT DOME</Title></g>);
+const mineCut: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#1a140e" /><Glow x={CX} y={900} r={700} k="Y" o={0.2} /><Mine f={f} />
+    <Miner x={400} y={1270} s={2.2} f={f} mood="calm" /><Miner x={700} y={1270} s={2.2} f={f + 5} mood="smile" flip />
+    <Title t={t} y={430} c="#ffd23f" s={74}>JEFFERSON ISLAND MINE</Title></g>);
+const texaco: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a1a2a" /><Glow x={CX} y={700} r={700} k="O" o={0.2} /><Sky top="#1a2a40" bot="#3a5a6a" id="gTex" /><Water y={1000} f={f} c="#2a5a6a" /><Rig x={CX} y={1000} s={1.3} f={f} />
+    <Stamp x={CX} y={460} t={t} at={0.3} c="#ffd23f" s={76} w={900} rot={-3}>TEXACO · WELL P-20</Stamp></g>);
+const twoOps: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a1a2a" /><Water y={900} f={f} c="#2a5a6a" /><Rig x={300} y={900} s={0.9} f={f} /><Mine f={f} />
+    <Miner x={820} y={1270} s={2.0} f={f} mood="calm" />
+    <line x1={300} y1={900} x2={300} y2={1180} stroke="#ff8a6a" strokeWidth={8} strokeDasharray="18 12" opacity={fadeIn(t, 0.5)} />
+    <Title t={t} y={430} s={65}>TWO OPERATIONS, ONE LAKE</Title></g>);
+
+/* ============================ 3 — TROUBLE AT THE DRILL ============================ */
+const drillStuck: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#2a2018" /><rect x={-300} y={740} width={W + 600} height={1000} fill="#5a4a3a" /><Water y={560} f={f} c="#2a5a6a" amp={4} />
+    <rect x={CX - 14} y={560} width={28} height={820 * fadeIn(t, 0.2, 0.6)} fill="#8a8a92" stroke={INK} strokeWidth={4} />
+    <g transform={`translate(${CX} ${560 + 820 * fadeIn(t, 0.2, 0.6)})`}><path d="M -40,0 L 0,40 L 40,0 Z" fill="#c9a24a" stroke={INK} strokeWidth={4} /></g>
+    <g opacity={fadeIn(t, 1.0)}><Stamp x={CX} y={1200} t={t} at={1.0} c="#ff4a4a" s={96} w={900} rot={-4}>DRILL STRING STUCK</Stamp></g>
+    <Title t={t} y={430} c="#ffd23f" s={78}>TROUBLE AT THE DRILL</Title></g>);
+const mud: React.FC<SP> = ({ t, f }) => {
+  const flow = t < 1.8;
+  return <g><Dark c="#1a1410" /><rect x={CX - 14} y={300} width={28} height={1000} fill="#8a8a92" stroke={INK} strokeWidth={4} />
+    {flow && [0, 1, 2].map((i) => <circle key={i} cx={CX + (i - 1) * 40} cy={400 + ((f * 6 + i * 200) % 900)} r={12} fill="#a8703a" />)}
+    <g opacity={flow ? 0.2 : 1}>{[0, 1, 2].map((i) => <circle key={i} cx={CX + (i - 1) * 40} cy={1280 - ((f * 3 + i * 200) % 400)} r={10} fill="#a8703a" />)}</g>
+    {!flow && <Stamp x={CX} y={1200} t={t} at={1.8} c="#ff4a4a" s={88} w={920} rot={-3}>FLOW STOPS</Stamp>}
+    <Title t={t} y={430} c="#ffd23f">DRILLING MUD</Title></g>; };
+const tilt: React.FC<SP> = ({ t, f }) => {
+  const k = ease(clamp((t - 0.5) / 2.0));
+  return <g><Dark c="#1a2a3a" /><Water y={1000} f={f} c="#2a5a6a" amp={10} /><Rig x={CX} y={1040} s={1.25} tilt={k * -22} f={f} />
+    <Stamp x={CX} y={520} t={t} at={0.6} c="#ff4a4a" s={96} w={940} rot={-4}>THE RIG TILTS</Stamp></g>; };
+
+/* ============================ 4 — THE WARNING ============================ */
+const water: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#15110a" /><Mine f={f} flood={clamp((t - 0.8) / 2.0) * 0.6} />
+    <Stamp x={CX} y={460} t={t} at={0.2} c="#4ac0ff" s={84} w={940} rot={-3}>8 A.M. · WATER DETECTED</Stamp></g>);
+const evac: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#15110a" /><Mine f={f} flood={0.2} />
+    {[0, 1, 2, 3].map((i) => <Miner key={i} x={200 + i * 230 + (t * 40) % 60} y={1270} s={2.0} f={f + i * 6} pose="walk" mood={i === 0 ? "shock" : "calm"} />)}
+    <rect x={840} y={820} width={170} height={520} fill="#3a3a44" stroke={INK} strokeWidth={6} /><Txt x={925} y={1080} s={44} c="#fff3df" stroke={0}>SHAFT</Txt>
+    <Title t={t} y={430} c="#ffd23f">EVACUATION</Title></g>);
+const lakeToward: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a1a2a" /><Water y={560} f={f} c="#2a6a8a" amp={6} /><Water y={1000} f={f} c="#2a5a6a" amp={14} />
+    {[0, 1, 2].map((i) => <Arrow key={i} x1={160 + i * 120} y1={760} x2={460 + i * 80} y2={1040} c="#4ac0ff" o={fadeIn(t, i * 0.2)} />)}
+    <rect x={560} y={1040} width={380} height={260} fill="#2a1a10" stroke={INK} strokeWidth={6} />
+    <Title t={t} y={430} c="#4ac0ff" s={54}>THE LAKE MOVES TO THE OPENING</Title></g>);
+
+/* ============================ 5 — THE LAKE DRAINS ============================ */
+const whirl: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a2030" /><Water y={700} f={f} c="#2a6a8a" /><Glow x={CX} y={1080} r={520} k="C" o={0.3} />
+    {[0, 1, 2, 3, 4].map((i) => { const r = 80 + i * 80; return <ellipse key={i} cx={CX} cy={1080} rx={r} ry={r * 0.35} fill="none" stroke="#bfe8ff" strokeWidth={8} opacity={0.7 - i * 0.12} transform={`rotate(${f * 5 + i * 25} ${CX} 1080)`} />; })}
+    <Barge x={260} y={820} s={1.0} rot={f / 7 % 30} /><Tug x={840} y={1260} s={1.1} rot={-f / 6 % 30} />
+    <Title t={t} y={430} c="#4ac0ff">A VAST WHIRLPOOL</Title></g>);
+const tug: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a2030" /><Water y={900} f={f} c="#2a6a8a" amp={14} /><Tug x={380} y={1040} s={1.8} rot={Math.sin(f / 10) * 6} />
+    <Barge x={760} y={1100} s={1.5} rot={-14 + Math.sin(f / 12) * 4} /><Barge x={150} y={1180} s={1.3} rot={10} />
+    <Title t={t} y={430} c="#ff8a6a" s={68}>TUGBOAT & BARGES CAUGHT</Title></g>);
+const shore: React.FC<SP> = ({ t, f }) => {
+  const k = ease(clamp((t - 0.5) / 2.2));
+  return <g><Dark c="#15110a" /><Water y={1000} f={f} c="#2a5a6a" /><rect x={-300} y={560} width={W + 600} height={440} fill="#4a3a2a" stroke={INK} strokeWidth={6} />
+    <g transform={`translate(${k * 60} ${k * 400}) rotate(${k * 12} 540 760)`}><rect x={300} y={760} width={480} height={180} fill="#6a5a4a" stroke={INK} strokeWidth={6} /></g>
+    <Stamp x={CX} y={1200} t={t} at={0.6} c="#ff4a4a" s={96} w={960} rot={-3}>65 ACRES SLIP</Stamp>
+    <Title t={t} y={430} s={82}>THE SHORELINE FAILS</Title></g>;
+};
+const drain: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a1a2a" /><Water y={700 + clamp(t / 4) * 260} f={f} c="#2a6a8a" amp={6} />
+    {[0, 1, 2].map((i) => <Arrow key={i} x1={300 + i * 240} y1={780} x2={300 + i * 240} y2={1200} c="#4ac0ff" o={0.4 + 0.6 * Math.abs(Math.sin(f / 15 + i))} />)}
+    <Mine f={f} flood={0.5} />
+    <Title t={t} y={430} c="#4ac0ff">DRAINED IN HOURS</Title></g>);
+
+/* ============================ 6 — A CANAL REVERSES ============================ */
+const canalMap: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0c1a14" /><path d="M 200,600 Q 540,540 880,640 L 880,700 Q 540,620 200,680 Z" fill="#3a8aba" stroke={INK} strokeWidth={6} />
+    <path d="M 160,980 Q 540,900 920,1000" stroke="#3a8aba" strokeWidth={36} fill="none" />
+    <Arrow x1={380} y1={650} x2={720} y2={650} c="#ffd23f" o={fadeIn(t, 0.4)} />
+    <Arrow x1={740} y1={1000} x2={420} y2={1000} c="#ffd23f" o={fadeIn(t, 0.9)} />
+    <Stamp x={CX} y={1200} t={t} at={0.8} c="#ffd23f" s={82} w={940} rot={-2}>DELCAMBRE CANAL</Stamp>
+    <Title t={t} y={430} s={62}>LAKE PEIGNEUR TO THE GULF</Title></g>);
+const reverse: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a1a2a" /><Water y={560} f={f} c="#2a6a8a" amp={4} /><Water y={1000} f={f} c="#2a5a6a" amp={8} />
+    {[0, 1, 2].map((i) => <Arrow key={i} x1={880 - ((f * 6 + i * 200) % 600)} y1={800} x2={800 - ((f * 6 + i * 200) % 600)} y2={800} c="#ff8a6a" o={0.9} />)}
+    <Stamp x={CX} y={1200} t={t} at={0.4} c="#ff8a6a" s={80} w={940} rot={-3}>THE CANAL REVERSES</Stamp>
+    <Title t={t} y={430} c="#ff8a6a" s={65}>TWO DAYS OF REVERSE FLOW</Title></g>);
+const shrimp: React.FC<SP> = ({ t, f }) => {
+  const lvl = 0.5 + 0.5 * Math.sin(t * 0.9);
+  return <g><Dark c="#0a1a2a" /><Water y={1000 - lvl * 80} f={f} c="#2a6a8a" amp={5} />
+    <Barge x={300} y={1100} s={1.2} rot={lvl * 6} /><Barge x={760} y={1080} s={1.2} rot={-lvl * 6} />
+    <Title t={t} y={430} c="#ffd23f" s={74}>STRANDED SHRIMP BOATS</Title></g>;
+};
+const saltier: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a1a2a" /><Water y={760} f={f} c="#2a6a8a" amp={6} /><Water y={1000} f={f} c="#1a4a6a" amp={4} />
+    <Glow x={CX} y={1000} r={600} k="C" o={0.2} />{[0, 1, 2, 3].map((i) => <circle key={i} cx={200 + i * 210} cy={1120 + Math.sin((f + i * 9) / 14) * 6} r={4} fill="#fff" opacity={0.7} />)}
+    <Title t={t} y={430} c="#bfe8ff" s={71}>A DEEPER, SALTIER LAKE</Title></g>);
+
+/* ============================ 7 — THE MINE ============================ */
+const mineLost: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#15110a" /><Mine f={f} flood={0.9} />
+    {[0, 1].map((i) => <rect key={i} x={260 + i * 300} y={1100 - (i * 60)} width={120} height={70} fill="#8a6a2a" stroke={INK} strokeWidth={4} transform={`rotate(${Math.sin(f / 20 + i) * 6} ${320 + i * 300} 1130)`} />)}
+    <Stamp x={CX} y={1180} t={t} at={0.3} c="#ff4a4a" s={80} w={960} rot={-3}>MINE FLOODED</Stamp>
+    <Title t={t} y={430} s={58} c="#ffd23f">JEFFERSON ISLAND MINE LOST</Title></g>);
+const workers: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#14120e" /><Glow x={CX} y={800} r={700} k="O" o={0.15} />
+    <Miner x={360} y={1300} s={2.6} f={f} mood="sad" /><Miner x={720} y={1300} s={2.6} f={f + 6} mood="sad" flip />
+    <Title t={t} y={430} c="#ff8a6a" s={58}>THE WORKERS LOST THEIR JOBS</Title></g>);
+
+/* ============================ 8 — THE QUESTION ============================ */
+const question: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#14120e" /><Glow x={CX} y={800} r={700} k="B" o={0.25} /><Dunes y={1380} c="#2a2a34" seed={5} amp={20} />
+    <g transform={`translate(${CX} 860) scale(${pop(t, 0.2, 0.4)})`}><Txt x={0} y={0} s={320} c="#ffd23f" stroke={0.1}>?</Txt></g>
+    <Title t={t} y={430} s={84}>WHAT TRIGGERED IT?</Title></g>);
+const deskInv: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#1a140e" /><Glow x={CX} y={700} r={700} k="Y" o={0.2} />
+    <rect x={-300} y={1000} width={W + 600} height={900} fill="#4a3424" stroke={INK} strokeWidth={6} />
+    <g transform={`translate(${CX} ${1010}) rotate(${-2 + Math.sin(f / 60) * 1})`}><Paper x={0} y={0} w={760} h={460} rot={0}><Txt x={0} y={-150} s={54} c="#3a2418" stroke={0}>FEDERAL REPORT</Txt>{[-80, -30, 20, 70, 120].map((yy) => <rect key={yy} x={-300} y={yy} width={600} height={10} fill="#8a7a6a" />)}</Paper></g>
+    <Title t={t} y={430}>THE INVESTIGATION</Title></g>);
+const drillNear: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#14120e" /><Mine f={f} />
+    <rect x={CX - 12} y={300} width={24} height={600 + 40 * fadeIn(t, 0.2, 0.8)} fill="#8a8a92" stroke={INK} strokeWidth={4} />
+    <Stamp x={CX} y={1200} t={t} at={0.6} c="#ffd23f" s={80} w={960} rot={-3}>DID THE DRILL ENTER?</Stamp>
+    <Title t={t} y={430} s={68}>THE DRILL NEAR THE MINE</Title></g>);
+const unanswered: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a0a10" /><Glow x={CX} y={900} r={700} k="R" o={0.2} />
+    {[0, 1, 2].map((i) => <g key={i} transform={`translate(${200 + i * 340} ${900 + Math.sin((f + i * 20) / 14) * 16}) scale(${pop(t, i * 0.25, 0.4)})`}><Txt x={0} y={0} s={260} c="#ff8a6a" stroke={0.1}>?</Txt></g>)}
+    <Title t={t} y={430} c="#ff8a6a" s={68}>THE UNANSWERED QUESTION</Title></g>);
+
+/* ============================ 9 — THE MAP EVIDENCE ============================ */
+const mapPlot: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0c1a14" /><rect x={120} y={520} width={840} height={760} fill="#e8dcc0" stroke={INK} strokeWidth={8} />
+    {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={160 + i * 150} y={700} width={110} height={240} fill="#b8a890" opacity={0.8} />)}
+    <g opacity={fadeIn(t, 0.6)}><circle cx={560} cy={820} r={26} fill="#ff3b3b" stroke={INK} strokeWidth={5} /><Txt x={560} y={1030} s={44} c="#3a2418" stroke={0}>PLOTTED DRILL HOLE</Txt></g>
+    <Title t={t} y={430} s={71}>THE PLOTTED DRILL HOLE</Title></g>);
+const sealed: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a1a2a" /><Mine f={f} flood={0.9} /><g transform={`translate(${CX} 1080) scale(${pop(t, 0.3, 0.4)})`}><rect x={-80} y={-20} width={160} height={120} fill="#c9a24a" stroke={INK} strokeWidth={6} rx={10} /><path d="M -50,-20 V -60 Q 0,-110 50,-60 V -20" fill="none" stroke={INK} strokeWidth={10} /></g>
+    <Title t={t} y={430} c="#bfe8ff" s={84}>SEALED UNDER WATER</Title></g>);
+
+/* ============================ 10 — THE SALT DOME ============================ */
+const creep: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#1a120a" /><path d="M 120,1000 Q 540,700 960,1000 L 960,1400 L 120,1400 Z" fill="#e8d8c0" stroke={INK} strokeWidth={8} />
+    {[0, 1, 2].map((i) => <Arrow key={i} x1={200 + i * 340} y1={820} x2={300 + i * 240} y2={960 + i * 10} c="#ffd23f" o={0.5 + 0.5 * Math.abs(Math.sin(f / 30 + i))} />)}
+    <Title t={t} y={430} c="#ffd23f">SALT CREEP</Title></g>);
+const causes: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#15110e" />{[0, 1, 2].map((i) => <g key={i} transform={`translate(${CX} ${610 + i * 290}) scale(${pop(t, i * 0.3, 0.4)})`}><Paper x={0} y={0} w={800} h={230} rot={(i - 1) * 2}><Txt x={0} y={-30} s={46} c="#3a2418" stroke={0}>{["LONG-TERM WEAKENING", "DRILLING NEARBY", "BOTH TOGETHER"][i]}</Txt><Txt x={0} y={50} s={36} c="#8a3a2a" stroke={0}>{["POSSIBLE CAUSE", "POSSIBLE CAUSE", "POSSIBLE CAUSE"][i]}</Txt></Paper></g>)}
+    <Title t={t} y={430}>POSSIBLE CAUSES</Title></g>);
+
+/* ============================ 11 — WHY IT IS HARD ============================ */
+const lostLogs: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#14120e" />{[0, 1, 2, 3, 4].map((i) => { const k = ((f * 3 + i * 120) % 900) / 900; return <g key={i} transform={`translate(${200 + i * 160 + k * 80} ${400 + k * 900}) rotate(${k * 90 + i * 20})`} opacity={1 - k * 0.7}><Paper x={0} y={0} w={170} h={110} rot={0}><rect x={-60} y={-20} width={120} height={8} fill="#8a7a6a" /></Paper></g>; })}
+    <Title t={t} y={430} c="#ff8a6a" s={82}>SOME LOGS WERE LOST</Title></g>);
+
+/* ============================ 12 — WHAT CHANGED ============================ */
+const lakeBack: React.FC<SP> = ({ t, f }) => (
+  <g><Sky top="#f0c090" bot="#2a5a7a" id="gBack" /><Sun x={CX} y={760} r={130} f={f} c="#ffe8b0" /><Water y={1000} f={f} c="#2a5a6a" amp={4} /><Water y={1180} f={f} c="#1a3a4a" amp={6} />
+    <Title t={t} y={430} c="#fff3df">THE LAKE RETURNS</Title></g>);
+const rules: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0c1a14" /><Paper x={CX} y={930} w={760} h={820} rot={-2}><Txt x={0} y={-340} s={60} c="#3a2418" stroke={0}>NEW PLANNING RULES</Txt>{["MAPS SHARED", "DRILLING + MINING PLANNING", "EVACUATION DRILLS"].map((l, i) => <g key={i}><rect x={-300} y={-200 + i * 180} width={44} height={44} fill="none" stroke="#3a2418" strokeWidth={6} /><Txt x={-220} y={-160 + i * 180} s={44} a="start" c="#3a2418" stroke={0}>{l}</Txt></g>)}</Paper>
+    <Title t={t} y={430}>WHAT CHANGED</Title></g>);
+
+/* ============================ 13 — CLOSING ============================ */
+const closingLake: React.FC<SP> = ({ t, f }) => (
+  <g><Sky top="#f0c090" bot="#2a5a7a" id="gClose" /><Sun x={CX} y={760} r={130} f={f} c="#ffe8b0" /><Water y={1000} f={f} c="#2a5a6a" amp={4} />
+    <Haze y={1180} f={f} c="#ffe0c0" o={0.08} /><Title t={t} y={430} c="#fff3df" s={82}>LAKE PEIGNEUR TODAY</Title></g>);
+const yourTake: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a0d16" /><Burst f={f} c="#ffd23f" n={14} cy={900} /><Glow x={CX} y={900} r={700} k="Y" o={0.35} />
+    <g transform={`translate(${CX} 860) scale(${pop(t, 0.2, 0.4)})`}><Txt x={0} y={0} s={280} c="#ffd23f" stroke={0.1}>?</Txt></g>
+    <Title t={t} y={430}>YOUR TAKE</Title></g>);
+const endCard: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0a0d16" /><Burst f={f} c="#ffd23f" n={18} cy={900} /><Glow x={CX} y={900} r={900} k="Y" o={0.4} />
+    <g transform={`translate(${CX} 760) scale(${pop(t, 0.1, 0.4)})`}><Txt x={0} y={0} s={120} c="#fff3df">LIKE, SHARE</Txt><Txt x={0} y={130} s={120} c="#ffd23f">&amp; FOLLOW</Txt></g>
+    <g opacity={fadeIn(t, 0.9)}><Txt x={CX} y={1080} s={52} c="#ffd23f" stroke={0.1} sp={4}>WAIT RG… WHAT?! FACTS</Txt></g></g>);
+const thumbArt: React.FC<SP> = ({ t, f }) => (
+  <g><Sky top="#2a2a40" bot="#f0a060" id="gThumbW" /><Sun x={700} y={760} r={170} f={f} c="#ffe0a0" /><Water y={1300} f={f} c="#2a5a6a" amp={8} /><Rig x={760} y={1300} s={1.3} f={f} />
+    <rect x={-300} y={0} width={W + 600} height={H} fill="#000" opacity={0.2} />
+    <g transform="translate(70 380)"><Txt x={0} y={0} s={150} a="start" c="#fff3df" stroke={0.2}>WHAT?!</Txt><Txt x={0} y={170} s={180} a="start" c="#ffd23f" stroke={0.2}>THE LAKE</Txt><Txt x={0} y={350} s={150} a="start" c="#ff6a5a" stroke={0.2}>DISAPPEARED</Txt></g>
+    <g transform="translate(70 900)"><rect x={0} y={-70} width={760} height={100} fill="#ffd23f" stroke={INK} strokeWidth={8} /><Txt x={380} y={0} s={60} c="#10131f" stroke={0}>LOUISIANA · 1980</Txt></g>
+    <g transform="translate(70 170)"><Txt x={0} y={0} s={52} a="start" c="#fff3df">WAIT RG… WHAT?! FACTS</Txt></g></g>);
+
+/* ============================ VOYNICH SCENES ============================ */
+const prng = (s: number) => { const x = Math.sin(s * 9301 + 49297) * 233280; return x - Math.floor(x); };
+const Scribble: React.FC<{ x: number; y: number; w: number; h: number; rows?: number; seed?: number; c?: string; sw?: number }> = ({ x, y, w, h, rows = 6, seed = 1, c = "#4a3420", sw = 4 }) => {
+  let d = ""; let k = seed * 137;
+  for (let r = 0; r < rows; r++) {
+    const by = y + ((r + 0.5) * h) / rows; let cx = x + 12;
+    d += `M ${cx},${by} `;
+    while (cx < x + w - 36) {
+      const gw = 14 + prng(k++) * 24, gh = 12 + prng(k++) * 20;
+      d += `c ${gw * 0.2},${-gh} ${gw * 0.8},${-gh} ${gw},0 `;
+      cx += gw;
+      if (prng(k++) > 0.78) { cx += 22; d += `M ${cx},${by} `; }
+    }
+  }
+  return <path d={d} fill="none" stroke={c} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" />;
+};
+const Wash: React.FC<{ x: number; y: number; rx: number; ry: number; c: string; o?: number }> = ({ x, y, rx, ry, c, o = 0.35 }) => <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={c} opacity={o} />;
+const Folio: React.FC<{ t: number; f: number; children?: React.ReactNode; rot?: number; y?: number }> = ({ t, f, children, rot = -1, y = 900 }) => (
+  <g opacity={fadeIn(t, 0.1, 0.5)}><Paper x={CX} y={y} w={820} h={880} rot={rot} fill="#e8d3a0">{children}</Paper></g>);
+
+const voyPage: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#1a1826" /><Glow x={CX} y={800} r={700} k="Y" o={0.18} />
+    <Folio t={t} f={f}>
+      <Wash x={-210} y={-200} rx={200} ry={130} c="#7ab08a" o={0.28} /><Wash x={190} y={-40} rx={170} ry={120} c="#d78aa0" o={0.25} /><Wash x={-120} y={260} rx={260} ry={120} c="#6a9ad0" o={0.22} />
+      <Scribble x={-340} y={-420} w={680} h={840} rows={16} seed={2} c="#4a3420" sw={5} />
+    </Folio>
+    <Title t={t} y={430} s={64}>MS 408 · BEINECKE</Title></g>);
+const voyCarbon: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0c1220" /><Glow x={CX} y={900} r={600} k="B" o={0.2} />
+    <g transform={`translate(${CX} 760)`}><circle r={300} fill="none" stroke="#3a4a6a" strokeWidth={22} />
+      <circle r={300} fill="none" stroke="#ffd23f" strokeWidth={22} strokeDasharray={`${Math.min(1, fadeIn(t, 0.4, 1.2)) * 1400} 2000`} transform="rotate(-90)" />
+      <Txt x={0} y={-20} s={58} c="#ffd23f" stroke={0.1}>RADIOCARBON</Txt><Txt x={0} y={50} s={46} c="#fff3df" stroke={0}>CALFSKIN VELLUM</Txt></g>
+    <g transform={`translate(${CX} 1190) scale(${pop(t, 0.5, 0.4)})`}><Txt x={0} y={0} s={96} c="#fff3df" stroke={0.1}>1404 – 1438</Txt></g>
+    <Title t={t} y={430} c="#ffd23f">RADIOCARBON DATED</Title></g>);
+const voyWords: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#171420" />
+    <Folio t={t} f={f} rot={1}>
+      <Scribble x={-340} y={-420} w={680} h={840} rows={14} seed={5} c="#3a2a1c" sw={5} />
+      {[2, 5, 9].map((r, i) => <rect key={i} x={-340} y={-420 + ((r + 0.5) * 840) / 14 - 34} width={680} height={68} fill="none" stroke="#c0392b" strokeWidth={6} strokeDasharray="20 12" opacity={fadeIn(t, 0.8 + i * 0.3)} />)}
+    </Folio>
+    <Stamp x={CX} y={1200} t={t} at={0.6} c="#ffd23f" s={80} w={960} rot={-2}>~38,000 WORDS</Stamp>
+    <Title t={t} y={430} s={72} c="#fff3df">VOYNICHESE</Title></g>);
+const voyBotanic: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0c1a14" /><Glow x={CX} y={800} r={650} k="G" o={0.2} />
+    <Folio t={t} f={f}>
+      <path d="M 0,360 C 50,120 -70,-40 20,-330" stroke="#4a6a2a" strokeWidth={16} fill="none" strokeLinecap="round" />
+      <ellipse cx={-120} cy={120} rx={130} ry={46} transform="rotate(-25 -120 120)" fill="#7aa04a" stroke={INK} strokeWidth={6} />
+      <ellipse cx={130} cy={-30} rx={140} ry={44} transform="rotate(20 130 -30)" fill="#8ab05a" stroke={INK} strokeWidth={6} />
+      <ellipse cx={-100} cy={-160} rx={110} ry={38} transform="rotate(-40 -100 -160)" fill="#9ab05a" stroke={INK} strokeWidth={6} />
+      <g transform="translate(20 -330)">{[0, 1, 2, 3, 4, 5].map((i) => <ellipse key={i} cx={0} cy={-46} rx={30} ry={52} fill="#c77ba0" stroke={INK} strokeWidth={5} transform={`rotate(${i * 60 + f / 2})`} />)}<circle r={26} fill="#e8c060" stroke={INK} strokeWidth={5} /></g>
+      <path d="M 0,360 q -50,40 -110,60 M 0,360 q 50,40 90,70" stroke="#6a4a2a" strokeWidth={8} fill="none" />
+    </Folio>
+    <Title t={t} y={430} s={74}>STRANGE BOTANICALS</Title></g>);
+const voyZodiac: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#100c1e" /><Glow x={CX} y={820} r={600} k="Y" o={0.18} />
+    <g transform={`translate(${CX} 820)`} opacity={fadeIn(t, 0.1, 0.6)}>
+      <circle r={380} fill="none" stroke="#e8c060" strokeWidth={8} /><circle r={300} fill="none" stroke="#e8c060" strokeWidth={5} /><circle r={200} fill="none" stroke="#e8c060" strokeWidth={4} />
+      <g transform={`rotate(${f / 3})`}>{Array.from({ length: 24 }).map((_, i) => { const a = (i / 24) * Math.PI * 2; return <g key={i}><line x1={Math.cos(a) * 300} y1={Math.sin(a) * 300} x2={Math.cos(a) * 380} y2={Math.sin(a) * 380} stroke="#e8c060" strokeWidth={4} /><circle cx={Math.cos(a) * 340} cy={Math.sin(a) * 340} r={12} fill="#ffe8a0" /></g>; })}</g>
+      <polygon points={Array.from({ length: 6 }).map((_, i) => { const a = (i / 6) * Math.PI * 2 - Math.PI / 2; return `${Math.cos(a) * 200},${Math.sin(a) * 200}`; }).join(" ")} fill="none" stroke="#9ad0ff" strokeWidth={5} />
+      <polygon points={Array.from({ length: 6 }).map((_, i) => { const a = (i / 6) * Math.PI * 2 + Math.PI / 6 - Math.PI / 2; return `${Math.cos(a) * 200},${Math.sin(a) * 200}`; }).join(" ")} fill="none" stroke="#9ad0ff" strokeWidth={5} />
+    </g>
+    <Title t={t} y={430} s={74} c="#ffe8a0">CELESTIAL DIAGRAMS</Title></g>);
+const voyPharma: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#101a14" /><Glow x={CX} y={900} r={600} k="G" o={0.15} />
+    {[0, 1, 2].map((i) => { const x = 200 + i * 340; return <g key={i} opacity={fadeIn(t, 0.2 + i * 0.2)}>
+      <rect x={x - 110} y={960} width={220} height={260} rx={44} fill="#8ab0c8" stroke={INK} strokeWidth={7} opacity={0.9} />
+      <rect x={x - 90} y={930} width={180} height={40} fill="#c9a24a" stroke={INK} strokeWidth={6} />
+      <path d={`M ${x - 80},1040 Q ${x},1010 ${x + 80},1040`} stroke="#4a8a4a" strokeWidth={8} fill="none" /></g>; })}
+    <g transform={`translate(${CX} 720)`} opacity={fadeIn(t, 0.1)}><ellipse cx={-180} cy={-40} rx={130} ry={50} transform="rotate(-30 -180 -40)" fill="#7aa04a" stroke={INK} strokeWidth={6} /><ellipse cx={170} cy={20} rx={120} ry={44} transform="rotate(25 170 20)" fill="#8ab05a" stroke={INK} strokeWidth={6} /><circle cx={0} cy={60} r={50} fill="#c77ba0" stroke={INK} strokeWidth={6} /></g>
+    <Title t={t} y={430} s={68} c="#c8f0c0">PHARMACEUTICAL JARS</Title></g>);
+const voyWear: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#14100c" />
+    <Folio t={t} f={f} rot={-2}>
+      <ellipse cx={-390} cy={-430} rx={200} ry={160} fill="#6a4a2a" opacity={0.4} /><ellipse cx={390} cy={430} rx={210} ry={170} fill="#6a4a2a" opacity={0.4} />
+      <Scribble x={-340} y={-420} w={680} h={840} rows={12} seed={9} c="#5a3c22" sw={4} />
+      {[0, 1, 2].map((i) => <g key={i} opacity={0.4}><circle cx={250 + i * 22} cy={300} r={60 + i * 26} fill="none" stroke="#3a2a18" strokeWidth={4} /></g>)}
+    </Folio>
+    <Title t={t} y={430} s={74} c="#ffd0a0">HEAVILY THUMBED</Title></g>);
+const voyCodebreakers: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#14120e" /><Glow x={CX} y={800} r={700} k="Y" o={0.2} />
+    <rect x={-300} y={1080} width={W + 600} height={600} fill="#4a3424" stroke={INK} strokeWidth={6} />
+    <g transform={`translate(330 760) rotate(${f / 2})`}><circle r={180} fill="#e8d3a0" stroke={INK} strokeWidth={8} />{Array.from({ length: 26 }).map((_, i) => { const a = (i / 26) * Math.PI * 2; return <line key={i} x1={Math.cos(a) * 150} y1={Math.sin(a) * 150} x2={Math.cos(a) * 180} y2={Math.sin(a) * 180} stroke={INK} strokeWidth={4} />; })}<circle r={110} fill="none" stroke={INK} strokeWidth={6} /></g>
+    <Person x={760} y={1120} s={2.2} f={f} shirt="#2a3a4a" pants="#2a2a34" hair="#8a8a92" mood="calm" arms="carry" look={-1} />
+    <Title t={t} y={430} c="#ffd23f">THE CODEBREAKERS</Title></g>);
+const voyTheories: React.FC<SP> = ({ t, f }) => {
+  const cards = ["HIDDEN HERBAL?", "LOST LANGUAGE?", "ALCHEMY CODE?", "PUZZLE?"];
+  return <g><Dark c="#12101a" />
+    {cards.map((c, i) => <g key={i} transform={`translate(${CX + (i - 1.5) * 40} ${520 + i * 165}) scale(${pop(t, i * 0.25, 0.4)})`}><Paper x={0} y={0} w={780} h={180} rot={(i - 1.5) * 2}><Txt x={0} y={20} s={56} c="#3a2418" stroke={0}>{c}</Txt></Paper></g>)}
+    <Stamp x={CX} y={1260} t={t} at={1.0} c="#ff4a4a" s={62} w={900} rot={-3}>NO CONSENSUS</Stamp>
+    <Title t={t} y={430} c="#ffd23f">BOLD THEORIES</Title></g>; };
+const voyConsensus: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0c0c14" /><Glow x={CX} y={900} r={700} k="R" o={0.2} />
+    {[0, 1, 2].map((i) => <g key={i} transform={`translate(${200 + i * 340} ${880 + Math.sin((f + i * 20) / 14) * 14}) scale(${pop(t, i * 0.25, 0.4)})`}><Txt x={0} y={0} s={240} c="#ff8a6a" stroke={0.1}>?</Txt></g>)}
+    <Stamp x={CX} y={1200} t={t} at={0.6} c="#ff4a4a" s={84} w={940} rot={-3}>NOT SETTLED</Stamp>
+    <Title t={t} y={430} c="#ff8a6a">NO BROAD AGREEMENT</Title></g>);
+const voyScribes: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#14120e" /><Glow x={CX} y={800} r={600} k="Y" o={0.15} />
+    <Paper x={CX} y={1080} w={560} h={300} rot={-1} fill="#e8d3a0"><Scribble x={-240} y={-120} w={480} h={240} rows={5} seed={4} c="#4a3420" sw={4} /></Paper>
+    <Person x={330} y={1180} s={2.2} f={f} shirt="#6a4a2a" pants="#3a2a1a" hood="#6a4a2a" mood="calm" arms="carry" look={1} />
+    <Person x={750} y={1180} s={2.2} f={f + 6} shirt="#4a3a2a" pants="#2a2018" hood="#4a3a2a" mood="smile" arms="carry" look={-1} flip />
+    <line x1={380} y1={1040} x2={470} y2={1000} stroke="#c9a24a" strokeWidth={6} strokeLinecap="round" />
+    <Title t={t} y={430} c="#ffd23f">MULTIPLE SCRIBES</Title></g>);
+const voyTimeline: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0e1420" /><Glow x={CX} y={900} r={600} k="B" o={0.15} />
+    <line x1={150} y1={900} x2={930} y2={900} stroke="#9ad0ff" strokeWidth={10} strokeLinecap="round" opacity={fadeIn(t, 0.2)} />
+    {[["BARESCH", "1600s", 200], ["VOYNICH", "1912", 540], ["BEINECKE", "TODAY", 880]].map(([a, b, x], i) => <g key={i} opacity={fadeIn(t, 0.4 + i * 0.35)}>
+      <circle cx={x as number} cy={900} r={34} fill="#ffd23f" stroke={INK} strokeWidth={6} />
+      <Paper x={x as number} y={1080} w={300} h={220} rot={(i - 1) * 3}><Txt x={0} y={-20} s={40} c="#3a2418" stroke={0}>{a as string}</Txt><Txt x={0} y={50} s={40} c="#8a3a2a" stroke={0}>{b as string}</Txt></Paper></g>)}
+    <Title t={t} y={430} s={62} c="#9ad0ff">FROM COLLECTORS TO SCANS</Title></g>);
+const voyMeaning: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#14100c" /><Glow x={CX} y={800} r={600} k="Y" o={0.15} />
+    <Paper x={CX} y={920} w={800} h={820} rot={-1}>
+      <Txt x={0} y={-300} s={60} c="#3a2418" stroke={0}>WHAT IS IT?</Txt>
+      {["LOST LANGUAGE", "INTRICATE CIPHER", "MEDICAL OR ALCHEMY GUIDE", "ELABORATE PUZZLE"].map((l, i) => <g key={i} opacity={fadeIn(t, 0.6 + i * 0.3)}><rect x={-320} y={-190 + i * 160} width={44} height={44} fill="none" stroke="#3a2418" strokeWidth={6} /><Txt x={-240} y={-150 + i * 160} s={46} a="start" c="#3a2418" stroke={0}>{l}</Txt></g>)}
+    </Paper>
+    <Title t={t} y={430} c="#ffe8a0" s={54}>A LOST LANGUAGE OR A CIPHER?</Title></g>);
+const voyScan: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0c1020" /><Glow x={CX} y={820} r={600} k="B" o={0.15} />
+    <Folio t={t} f={f} rot={0}><Scribble x={-340} y={-420} w={680} h={840} rows={16} seed={2} c="#4a3420" sw={4} /></Folio>
+    <defs><clipPath id="voyLens"><circle cx={0} cy={0} r={190} /></clipPath></defs>
+    <g transform={`translate(${CX} 820)`}>
+      <g clipPath="url(#voyLens)"><g transform={`translate(${-(CX - 0)}  ${-(820)}) scale(1)`} /></g>
+      <g transform={`translate(${Math.sin(f / 40) * 40} ${Math.cos(f / 50) * 30})`}><g clipPath="url(#voyLens)"><g transform="scale(2.4) translate(-120 -120)"><Scribble x={-340} y={-420} w={680} h={840} rows={16} seed={2} c="#4a3420" sw={3} /></g></g>
+        <circle r={190} fill="none" stroke="#ffd23f" strokeWidth={16} /><line x1={130} y1={130} x2={260} y2={260} stroke="#ffd23f" strokeWidth={22} strokeLinecap="round" /></g>
+    </g>
+    <Title t={t} y={430} s={74} c="#9ad0ff">ZOOM IN ONLINE</Title></g>);
+
+const voyThumb: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#14120e" /><Glow x={700} y={900} r={800} k="Y" o={0.25} />
+    <g transform="rotate(6 760 1050)"><Paper x={760} y={1050} w={560} h={820} rot={0} fill="#e8d3a0"><Scribble x={-240} y={-340} w={480} h={680} rows={12} seed={2} c="#4a3420" sw={5} /></Paper></g>
+    <g transform="translate(70 380)"><Txt x={0} y={0} s={120} a="start" c="#fff3df" stroke={0.2}>THE BOOK</Txt><Txt x={0} y={150} s={150} a="start" c="#ffd23f" stroke={0.2}>NOBODY</Txt><Txt x={0} y={320} s={150} a="start" c="#ff6a5a" stroke={0.2}>CAN READ</Txt></g>
+    <g transform="translate(70 900)"><rect x={0} y={-70} width={560} height={100} fill="#ffd23f" stroke={INK} strokeWidth={8} /><Txt x={280} y={0} s={60} c="#10131f" stroke={0}>VOYNICH · MS 408</Txt></g>
+    <g transform="translate(70 170)"><Txt x={0} y={0} s={52} a="start" c="#fff3df">WAIT RG… WHAT?! FACTS</Txt></g></g>);
+
+const SCENES: Record<string, React.FC<SP>> = {
+  brand, subscribe, endCard, yourTake, thumbArt: voyThumb, voyPage, voyCarbon, voyWords, voyBotanic, voyZodiac, voyPharma, voyWear,
+  voyCodebreakers, voyTheories, voyConsensus, voyScribes, voyTimeline, voyMeaning, voyScan,
+};
+const SHOTS: Shot[] = [
+  { id: "voyPage", at: [0, 0], tag: { k: "CANON", t: "MS 408 · YALE" } },
+  { id: "voyCarbon", at: [0, 2], tag: { k: "CANON", t: "RADIOCARBON 1404–1438" } },
+  { id: "voyWords", at: [0, 3], tag: { k: "PLOT", t: "THE SCRIPT" } },
+  { id: "voyBotanic", at: [1, 0], tag: { k: "PLOT", t: "STRANGE BOTANICALS" } },
+  { id: "voyZodiac", at: [1, 1], tag: { k: "CANON", t: "CELESTIAL DIAGRAMS" } },
+  { id: "voyPharma", at: [1, 2], tag: { k: "PLOT", t: "PHARMACEUTICAL JARS" } },
+  { id: "voyWear", at: [1, 3], tag: { k: "SPOILER", t: "HEAVILY THUMBED" } },
+  { id: "voyCodebreakers", at: [2, 0], tag: { k: "PLOT", t: "THE CODEBREAKERS" } },
+  { id: "voyTheories", at: [2, 1], tag: { k: "PLOT", t: "BOLD THEORIES" } },
+  { id: "voyConsensus", at: [2, 2], tag: { k: "SPOILER", t: "NO CONSENSUS" } },
+  { id: "voyScribes", at: [2, 3], tag: { k: "CANON", t: "MULTIPLE SCRIBES" } },
+  { id: "voyTimeline", at: [3, 0], tag: { k: "PLOT", t: "A TRAIL OF OWNERS" } },
+  { id: "voyMeaning", at: [3, 1], tag: { k: "PLOT", t: "WHAT IS IT?" } },
+  { id: "voyScan", at: [3, 2], tag: { k: "PLOT", t: "ZOOM IN ONLINE" } },
+  { id: "endCard", at: [3, 2], end: true, center: true },
+];
+
+export { SCENES, SHOTS };

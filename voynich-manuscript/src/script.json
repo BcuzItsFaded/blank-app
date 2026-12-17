@@ -1,0 +1,60 @@
+{
+ "show": "WAIT RG… WHAT?! FACTS",
+ "sub": "",
+ "voice": "am_onyx",
+ "speed": 1.0,
+ "gap": 0.42,
+ "secgap": 1.1,
+ "lead": 0.5,
+ "tail": 3.2,
+ "sections": [
+  {
+   "title": "THE HOOK & THE OBJECT",
+   "clock": "",
+   "lines": [
+    "Imagine holding a six-hundred-year-old book packed with unfamiliar plants, celestial diagrams, and tiny, flowing handwriting, and realizing nobody can read a single word of it with certainty.",
+    {
+     "t": "This is the Voynich Manuscript, cataloged at Yale University’s Beinecke Library as MS 408.",
+     "say": "This is the Voy-nitch Manuscript, cataloged at Yale University’s Bine-eck-ee Library as manuscript four oh eight."
+    },
+    "Radiocarbon testing on its calfskin vellum points to the early fifteenth century, roughly between 1404 and 1438, making it a genuine medieval artifact rather than a modern stunt.",
+    {
+     "t": "Yet the script itself, often called Voynichese, refuses to line up cleanly with any known language or standard cipher.",
+     "say": "Yet the script itself, often called Voy-nitch-eese, refuses to line up cleanly with any known language or standard cipher."
+    }
+   ]
+  },
+  {
+   "title": "INSIDE THE PAGES",
+   "clock": "",
+   "lines": [
+    "Flip through the surviving leaves and the book feels strangely organized, like a field manual for something we never quite learned in school.",
+    "Scholars group its pages into sections that look herbal, astronomical or zodiacal, balneological with figures connected by water channels, and pharmaceutical with plant parts beside jar-like vessels.",
+    "The catch is that many of the plants don’t match real-world species cleanly, and the diagrams blend familiar shapes with odd details.",
+    "Even more telling, wear patterns on the soft parchment suggest it was thumbed through heavily, like a working reference book, not a shelf ornament."
+   ]
+  },
+  {
+   "title": "THE MYSTERY & THE CODEBREAKERS",
+   "clock": "",
+   "lines": [
+    "Across roughly thirty-eight thousand words, and around nine thousand unique word forms, the text shows eerie internal patterns, like repeated sequences and structure that looks almost linguistic on the surface, yet stubbornly resists translation.",
+    "Over the decades, seasoned codebreakers and researchers, including names from twentieth-century cryptology, have taken shots at cracking it, and plenty of bold theories have surfaced claiming solutions.",
+    "None have won broad scholarly consensus.",
+    "Handwriting analysis even suggests multiple scribes worked on it, pointing toward a deliberate, collaborative project rather than one lone mind scribbling nonsense."
+   ]
+  },
+  {
+   "title": "WHY IT STILL HOOKS US",
+   "clock": "",
+   "lines": [
+    {
+     "t": "From seventeenth-century European collectors like Georg Baresch to book dealer Wilfrid Voynich, who gave the book its modern name, its trail has always mixed real history with unanswered questions.",
+     "say": "From seventeenth-century European collectors like Georg Bar-esh to book dealer Wil-frid Voy-nitch, who gave the book its modern name, its trail has always mixed real history with unanswered questions."
+    },
+    "Whether the Voynich Manuscript holds a lost language, an intricate cipher, a specialized medical or alchemical guide, or an elaborate puzzle built to confound readers, it remains one of history’s most famous open mysteries.",
+    "And the wildest part? Anyone can zoom in on high-resolution scans online and stare at the exact same unsolved lines."
+   ]
+  }
+ ]
+}
