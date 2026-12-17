@@ -1137,11 +1137,12 @@
     zoomN(w, S, L('2b') - 1.0 - S, 1.3, 1.0, 450, 1500, 'sine.inOut');
     // shot 5: chained door
     const w5 = shotC(sc, L('2b') - 1.0, L('2c') - .2); html(w5, `<defs>${GL('dr5', '#7a8890', '#4a565e')}</defs><rect width="900" height="1600" fill="url(#dr5)"/><rect x="40" y="100" width="820" height="1500" fill="none" stroke="#222a30" stroke-width="14"/><path d="M450 100 V1600 M40 600 H860" stroke="#3a464e" stroke-width="5"/>`);
-    html(w5, '<rect x="110" y="900" width="680" height="76" rx="18" fill="#c0cace" stroke="#3a464e" stroke-width="6"/>');
-    const ch = html(w5, `<g>${Array.from({ length: 16 }, (_, i) => `<ellipse cx="${150 + i * 40}" cy="${860 + i * 9 + (i % 2) * 18}" rx="30" ry="14" transform="rotate(${i % 2 ? 24 : -24} ${150 + i * 40} ${860 + i * 9})" fill="none" stroke="#3a3a42" stroke-width="9"/>`).join('')}<rect x="400" y="930" width="100" height="90" rx="12" fill="#7a4a2a" stroke="#3a2a1a" stroke-width="6"/><path d="M425 930 v-36 q25 -34 50 0 v36" fill="none" stroke="#9a9aa2" stroke-width="11"/><circle cx="450" cy="975" r="9" fill="#14101e"/></g>`).firstChild;
-    const yL = html(w5, `<g>${handSVG(250, 960, 1)}</g>`).firstChild, yR = html(w5, `<g>${handSVG(650, 960, -1)}</g>`).firstChild;
-    for (let i = 0; i < 9; i++) { const t = L('2b') - .2 + i * .78; tl.fromTo([yL, yR], { y: 0 }, { y: -26, duration: .08, yoyo: true, repeat: 1, immediateRender: false }, t); tl.fromTo(ch, { x: -8 }, { x: 8, duration: .05, yoyo: true, repeat: 5, ease: 'none', immediateRender: false }, t); shake(w5, t, 10, .18); }
-    for (let i = 0; i < 4; i++) { const sp = html(w5, '<path d="M0 -8 L5 0 L0 8 L-5 0Z" fill="#ffd890"/>').firstChild; tl.set(sp, { x: 450, y: 960, opacity: 0 }, 0); tl.fromTo(sp, { x: 450, y: 960, opacity: 1 }, { x: 450 + rnd(-120, 120), y: 960 + rnd(-80, 80), opacity: 0, duration: .4, immediateRender: false }, L('2b') + i * 1.7); }
+    html(w5, '<rect x="90" y="960" width="720" height="90" rx="20" fill="#c0cace" stroke="#3a464e" stroke-width="7"/>');
+    const link = (x1, y1, x2, y2) => { const n = 12, ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI; return Array.from({ length: n }, (_, i) => { const x = x1 + (x2 - x1) * i / (n - 1), y = y1 + (y2 - y1) * i / (n - 1); return `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="36" ry="17" transform="rotate(${(ang + (i % 2 ? 90 : 0)).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})" fill="none" stroke="#2c2c34" stroke-width="12"/><ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="34" ry="15" transform="rotate(${(ang + (i % 2 ? 90 : 0)).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})" fill="none" stroke="#8a8a96" stroke-width="4"/>`; }).join(''); };
+    const ch = html(w5, `<g>${link(110, 560, 450, 1000)}${link(790, 560, 450, 1000)}${link(110, 1440, 450, 1010)}${link(790, 1440, 450, 1010)}<rect x="385" y="960" width="130" height="120" rx="14" fill="#7a4a2a" stroke="#3a2a1a" stroke-width="7"/><path d="M415 960 v-46 q35 -46 70 0 v46" fill="none" stroke="#b0b0b8" stroke-width="14"/><circle cx="450" cy="1020" r="11" fill="#14101e"/></g>`).firstChild;
+    const yL = html(w5, `<g>${handSVG(170, 1000, 1)}</g>`).firstChild, yR = html(w5, `<g>${handSVG(730, 1000, -1)}</g>`).firstChild;
+    for (let i = 0; i < 9; i++) { const t = L('2b') - .2 + i * .78; tl.fromTo([yL, yR], { y: 0 }, { y: -26, duration: .08, yoyo: true, repeat: 1, immediateRender: false }, t); tl.fromTo(ch, { x: -10 }, { x: 10, duration: .05, yoyo: true, repeat: 5, ease: 'none', immediateRender: false }, t); shake(w5, t, 10, .18); }
+    for (let i = 0; i < 4; i++) { const sp = html(w5, '<path d="M0 -8 L5 0 L0 8 L-5 0Z" fill="#ffd890"/>').firstChild; tl.set(sp, { x: 450, y: 1000, opacity: 0 }, 0); tl.fromTo(sp, { x: 450, y: 1000, opacity: 1 }, { x: 450 + rnd(-120, 120), y: 1000 + rnd(-80, 80), opacity: 0, duration: .4, immediateRender: false }, L('2b') + i * 1.7); }
     zoomN(w5, L('2b') - 1.0, L('2c') - L('2b') + .8, 1.0, 1.1, 450, 950, 'sine.inOut');
     // shot 6a: hand turning
     const w6 = shotC(sc, L('2c') - .2, L('2d') - 2.6); html(w6, `<defs>${GL('hb6', '#2a0c0c', '#0a0404')}</defs><rect width="900" height="1600" fill="url(#hb6)"/>`);
@@ -1159,8 +1160,8 @@
     tremble(w6.firstChild, L('2c') - .2, 4.2, 2.5); zoomN(w6, L('2c') - .2, 4.4, 1.0, 1.12, 450, 800, 'sine.inOut'); redF(w6, L('2c') + 2.6, .35);
     // shot 6b: gap under the door
     const w7 = shotC(sc, L('2d') - 2.6, Sn(3)); html(w7, `<defs>${GL('gp', '#c8b88a', '#7a6a4a')}${'<linearGradient id="bm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8b0" stop-opacity="0"/><stop offset=".5" stop-color="#fff8b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff8b0" stop-opacity="0"/></linearGradient>'}</defs><rect width="900" height="1600" fill="#05080a"/><rect width="900" height="1090" fill="#6a7880"/><path d="M0 300 H900 M0 700 H900 M450 0 V1090" stroke="#4a565e" stroke-width="6"/><rect y="1090" width="900" height="90" fill="url(#gp)"/><rect y="1180" width="900" height="420" fill="#0a0e10"/>`);
-    const dent = html(w7, '<g><ellipse cx="450" cy="560" rx="190" ry="250" fill="#323c42" stroke="#aab8c0" stroke-width="10"/><ellipse cx="450" cy="560" rx="120" ry="170" fill="none" stroke="#1a2024" stroke-width="12"/></g>').firstChild; tl.set(dent, { scale: 0 }, 0);
-    [L('2d') - 1.6, L('2e') + .8, L('2e') + 3.4].forEach((t, i) => { tl.fromTo(dent, { scale: .05 + i * .5 }, { scale: .5 + i * .35, duration: .1, svgOrigin: '450 560', immediateRender: false }, t); shake(w7, t, 24, .5); redF(w7, t, .3, '#fff'); });
+    const dent = html(w7, '<g><ellipse cx="450" cy="560" rx="190" ry="250" fill="#323c42" stroke="#aab8c0" stroke-width="10"/><ellipse cx="450" cy="560" rx="120" ry="170" fill="none" stroke="#1a2024" stroke-width="12"/></g>').firstChild; tl.set(dent, { scale: 0, svgOrigin: '450 560' }, 0);
+    [L('2d') - 1.6, L('2e') + .8, L('2e') + 3.4].forEach((t, i) => { tl.fromTo(dent, { scale: .05 + i * .5, svgOrigin: '450 560' }, { scale: .55 + i * .3, svgOrigin: '450 560', duration: .1, immediateRender: false }, t); shake(w7, t, 24, .5); redF(w7, t, .3, '#fff'); });
     const bm = html(w7, '<rect x="-300" y="1090" width="300" height="90" fill="url(#bm)"/>').firstChild; tl.fromTo(bm, { x: 0 }, { x: 1300, duration: 2.6, ease: 'sine.inOut', immediateRender: false }, L('2d') - 1.4);
     const bt = html(w7, '<g fill="#14181c"><ellipse cx="560" cy="1150" rx="46" ry="22"/><ellipse cx="660" cy="1152" rx="46" ry="22"/></g>').firstChild; tl.set(bt, { opacity: 0 }, 0); tl.fromTo(bt, { x: 340, opacity: 1 }, { x: 0, duration: 1.2, ease: 'power1.out', immediateRender: false }, L('2d') - .4);
     const cw = html(w7, '<g><path d="M-100 1100 Q200 1090 330 1120 L360 1140 L330 1160 Q200 1170 -100 1170Z" fill="#1a1410"/><path d="M330 1120 l70 -4 M335 1140 l78 0 M330 1160 l70 6" stroke="#14101e" stroke-width="9" stroke-linecap="round"/></g>').firstChild; tl.set(cw, { x: -520 }, 0); tl.to(cw, { x: 0, duration: .6, ease: 'power2.out' }, L('2e') + 1.6);
@@ -1172,17 +1173,17 @@
   {
     const S = Sn(3), sc = $('#s3'); sceneIn(3, S); const ov = html(sc, '');
     const w = shotC(sc, S, 65); hallBG(w, 'hb1'); const fd = farDoor(w);
-    const bu = html(w, '<ellipse cx="450" cy="760" rx="60" ry="100" fill="#4a565e" opacity="0"/>').firstChild; tl.to(bu, { opacity: .85, duration: 1, svgOrigin: '450 760' }, S + 6); tl.to(bu, { scale: 1.2, duration: .3, yoyo: true, repeat: 6, svgOrigin: '450 760', ease: 'sine.inOut' }, S + 6);
+    const bu = html(w, '<ellipse cx="450" cy="760" rx="52" ry="92" fill="#56646c" stroke="#b0bec6" stroke-width="5" opacity="0"/>').firstChild; tl.to(bu, { opacity: .85, duration: 1, svgOrigin: '450 760' }, S + 6); tl.to(bu, { scale: 1.2, duration: .3, yoyo: true, repeat: 6, svgOrigin: '450 760', ease: 'sine.inOut' }, S + 6);
     const h = mk('hale', w, 450, 1560, { scale: 2.6, hold: KEYS }); html(h.pos, BEAM); blinks([h], S, 65);
     tl.to(h.pos, { y: 1330, duration: 5, ease: 'power1.out' }, S + .3); tl.to(h.root, { scale: .62, duration: 5, ease: 'power1.out', svgOrigin: '0 0' }, S + .3); walk(h, S + .3, 5, .35, 14);
     tl.to(h.pos, { y: 1290, duration: 2.5, ease: 'sine.inOut' }, S + 7.5); walk(h, S + 7.5, 2.5, .6, 8);
-    tremble(h.bob, S + 5.4, 2, 1.5); zoomN(w, S, 10, 1.0, 1.12, 450, 800, 'sine.inOut');
+    scare(h, S + .4); tremble(h.bob, S + 5.4, 2, 1.5); zoomN(w, S, 10, 1.0, 1.12, 450, 800, 'sine.inOut');
     // shot 8: Hale MCU
     const w8 = shotC(sc, 65, 76); hallBG(w8, 'hb2'); html(w8, '<rect width="900" height="1600" fill="#000" opacity=".55"/>');
-    const h8 = mk('hale', w8, 450, 1950, { scale: 3.8 }); blinks([h8], 65, 76); calm(h8, 65); scare(h8, L('3b') - .8); tremble(h8.bob, 69, 6, 2);
+    const h8 = mk('hale', w8, 450, 1950, { scale: 3.8 }); blinks([h8], 65, 76); scare(h8, 65.2); tremble(h8.bob, 69, 6, 2);
     tl.to(h8.pos, { y: 2010, duration: 1.4, ease: 'sine.inOut' }, 70.8); drops(w8, 360, 1000, 70, 3, .1);
     html(w8, '<defs><linearGradient id="bl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".45"/><stop offset=".5" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient></defs><rect width="900" height="1600" fill="url(#bl)"/>');
-    flapC(h8, L('3b'), E('3b')); zoomN(w8, 65, 11, 1.0, 1.1, 450, 1000, 'sine.in');
+    flapC(h8, L('3b'), E('3b')); scare(h8, E('3b') + .15); zoomN(w8, 65, 11, 1.0, 1.1, 450, 1000, 'sine.in');
     // shot 9: door blast
     const w9 = shotC(sc, 76, Sn(4)); hallBG(w9, 'hb3'); html(w9, '<rect x="330" y="560" width="240" height="340" fill="#030304"/>'); const d9 = farDoor(w9);
     tremble(d9, 76, 1.3, 3); const bu9 = html(w9, '<ellipse cx="450" cy="760" rx="150" ry="200" fill="#4a565e"/>').firstChild; tl.set(bu9, { opacity: 0 }, 0); tl.to(bu9, { opacity: .9, duration: 1.2 }, 76);
@@ -1203,7 +1204,7 @@
     // shot 11: sprint to the exit
     const w2 = shotC(sc, 95, 110); const bg = sideBG(w2, 'sb1'); tl.fromTo(bg, { x: 0 }, { x: -260, duration: 1.1, ease: 'power2.out', immediateRender: false }, 95);
     html(w2, '<g><rect x="660" y="360" width="220" height="940" fill="#7a8890" stroke="#222a30" stroke-width="8"/><rect x="670" y="300" width="200" height="52" rx="8" fill="#0a2a14"/><text x="770" y="340" text-anchor="middle" font-family="Impact,sans-serif" font-size="34" fill="#58e06a">EXIT</text><rect x="680" y="800" width="180" height="28" rx="8" fill="#aab4ba"/></g>');
-    const hs = mk('hale', w2, -140, 1350, { scale: 1.9, hold: KEYS }); blinks([hs], 95, 110); scare(hs, 95); tl.to(hs.pos, { x: 560, duration: 3.6, ease: 'power1.in' }, 95.3); walk(hs, 95.3, 3.6, .18, 30);
+    const hs = mk('hale', w2, -140, 1350, { scale: 1.9, hold: KEYS }); blinks([hs], 95, 110); scare(hs, 95); tl.to(hs.pos, { x: 600, duration: 3.6, ease: 'power1.in' }, 95.3); walk(hs, 95.3, 3.6, .18, 30);
     tl.fromTo(hs.armR, { rotation: -100 }, { rotation: -70, duration: .09, yoyo: true, repeat: 90, transformOrigin: TOP, ease: 'none', immediateRender: false }, 99); tremble(hs.bob, 99, 10, 3); shake(w2, 99, 12, .3); shake(w2, 100.4, 8, .3);
     const wk = mk('wolf', w2, -460, 1380, { scale: 2.0 }); zArms(wk, 96); tl.to(wk.pos, { x: 250, duration: 13.5, ease: 'power1.in' }, 96); walk(wk, 96, 13.5, .22, 20); tl.fromTo(wk.root, { rotation: -6 }, { rotation: 6, duration: .3, yoyo: true, repeat: 40, svgOrigin: '0 0', ease: 'sine.inOut', immediateRender: false }, 96);
     for (let i = 0; i < 8; i++) slashes(w2, 60 + i * 70, 1360 + (i % 2) * 24, 96.8 + i * 1.5);
