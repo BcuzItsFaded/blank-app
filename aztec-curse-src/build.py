@@ -19,6 +19,7 @@ js=first+"\n  const TM = "+json.dumps(TM)+";\n"+rest+r('kz/cast.js')+r('kz/cast2
 head=r('kp/head.html').replace('Disneyland After Dark',"Escape Anomaly Stories: The Aztec Curse")
 svg=svg.replace('Kevin and Julian: Disneyland After Dark',"Escape Anomaly Stories: The Aztec Curse")
 head=head.replace('</style>','#stage{filter:contrast(1.3) saturate(.8) brightness(1.05) sepia(.12)}</style>',1)
+js=js.replace('transformOrigin: TOP, ','').replace(', transformOrigin: TOP','')
 out=head+svg+js
 open('/home/user/blank-app/aztec-curse.html','w').write(out)
 print(len(out), TM['total'])

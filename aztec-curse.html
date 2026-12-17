@@ -126,13 +126,13 @@
   const TOP = '50% 0%';
   function walk(c, t, d, rate = .17, amp = 34) {
     const rep = Math.max(1, Math.round(d / rate)) - 1;
-    const o = { duration: rate, repeat: rep, yoyo: true, ease: 'sine.inOut', transformOrigin: TOP };
+    const o = { duration: rate, repeat: rep, yoyo: true, ease: 'sine.inOut' };
     tl.fromTo(c.legL, { rotation: -amp }, { rotation: amp, ...o }, t).fromTo(c.legR, { rotation: amp }, { rotation: -amp, ...o }, t)
       .fromTo(c.armL, { rotation: -amp - 4 }, { rotation: amp + 4, ...o }, t).fromTo(c.armR, { rotation: -amp - 4 }, { rotation: amp + 4, ...o }, t)
       .fromTo(c.bob, { y: 0 }, { y: -9, duration: rate / 2, repeat: rep * 2 + 1, yoyo: true, ease: 'sine.out' }, t);
   }
   const run = (c, t, d) => walk(c, t, d, .11);
-  function rest(c, t) { tl.to([c.legL, c.legR, c.armL, c.armR], { rotation: 0, duration: .18, transformOrigin: TOP }, t).to(c.bob, { y: 0, duration: .15 }, t); }
+  function rest(c, t) { tl.to([c.legL, c.legR, c.armL, c.armR], { rotation: 0, duration: .18 }, t).to(c.bob, { y: 0, duration: .15 }, t); }
   function scare(c, t) { tl.set(c.mS, { opacity: 0 }, t).set(c.mO, { opacity: 1 }, t).set(c.bCalm, { opacity: 0 }, t).set(c.bWorry, { opacity: 1 }, t).set(c.sweat, { opacity: .9 }, t); }
   function calm(c, t) { tl.set(c.mS, { opacity: 1 }, t).set(c.mO, { opacity: 0 }, t).set(c.bCalm, { opacity: 1 }, t).set(c.bWorry, { opacity: 0 }, t).set(c.sweat, { opacity: 0 }, t); }
   function blinks(cs, t0, t1) { cs.forEach((c, i) => { for (let t = t0 + .5 + i * .6; t < t1; t += 2.3 + (i % 3) * .5) tl.fromTo(c.eyes, { scaleY: 1 }, { scaleY: .08, duration: .07, yoyo: true, repeat: 1, ease: 'none', transformOrigin: '50% 50%' }, t); }); }
@@ -229,7 +229,7 @@
     tl.fromTo(c.bob, { y: 0 }, { y: -amp, duration: 1.4, yoyo: true, repeat: Math.max(1, Math.round(d / 1.4)), ease: 'sine.inOut', immediateRender: false }, t)
       .fromTo(c.root, { rotation: 0 }, { rotation: rot, duration: 2.1, yoyo: true, repeat: Math.max(1, Math.round(d / 2.1)), ease: 'sine.inOut', transformOrigin: '50% 50%', immediateRender: false }, t);
   }
-  function reach(c, t) { tl.to([c.armL, c.armR], { rotation: -88, duration: .25, transformOrigin: TOP }, t); }
+  function reach(c, t) { tl.to([c.armL, c.armR], { rotation: -88, duration: .25 }, t); }
   function zombie(c, x0, x1, t, d, rate = .3) { reach(c, t); tl.fromTo(c.pos, { x: x0 }, { x: x1, duration: d, ease: 'none', immediateRender: false }, t); walk(c, t, d, rate, 22); tl.fromTo(c.root, { rotation: 4 }, { rotation: 12, duration: rate, repeat: Math.round(d / rate), yoyo: true, ease: 'sine.inOut', transformOrigin: '50% 100%', immediateRender: false }, t); }
   function door(p, x, y, w, h, fill = '#5b6880') { return html(p, `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#2a3040" stroke-width="6"/>${Array.from({ length: Math.floor(h / 40) }, (_, i) => `<rect x="${x + 8}" y="${y + 14 + i * 40}" width="${w - 16}" height="6" fill="#2a3040" opacity=".6"/>`).join('')}</g>`); }
   function earth(p, cx, cy, r, burn = true) {
@@ -248,7 +248,7 @@
       <rect x="-40" y="60" width="80" height="26" rx="6" fill="#3a4558"/><rect x="-22" y="-60" width="22" height="46" rx="3" fill="#5a6780" class="hatchS"/>
       ${flameOn ? `<g class="jet"><path d="M-30 86 Q-50 180 0 260 Q50 180 30 86Z" fill="url(#flameG)"/><path d="M-14 86 Q-20 150 0 190 Q20 150 14 86Z" fill="#fff6b0"/></g>` : ''}</g></g>`);
   }
-  const holdIt = (c, t) => tl.to(c.armL, { rotation: -62, duration: .3, transformOrigin: TOP }, t);
+  const holdIt = (c, t) => tl.to(c.armL, { rotation: -62, duration: .3 }, t);
   function clockText(p, x, y, size, fill = '#ff3b3b') { return html(p, `<text x="${x}" y="${y}" text-anchor="middle" class="orb" font-weight="900" font-size="${size}" fill="${fill}" filter="url(#glow)">00:00</text>`).firstChild; }
   function countdown(txt, t0, d, from, to) {
     const o = { v: from };
@@ -316,7 +316,7 @@
   const bananaSvg = `<path d="M-26 -8 Q0 30 34 -22 Q36 -30 26 -28 Q2 6 -20 -20 Q-28 -22 -26 -8Z" fill="#ffe14a" stroke="#b08a00" stroke-width="3.5"/>`;
   const duckSvg = `<ellipse cx="0" cy="-16" rx="22" ry="14" fill="#ffd93b" stroke="#c59a00" stroke-width="3"/><circle cx="14" cy="-34" r="11" fill="#ffd93b" stroke="#c59a00" stroke-width="3"/><path d="M23 -34 L36 -30 L23 -27Z" fill="#ff8a1f"/><circle cx="17" cy="-37" r="2" fill="#222"/>`;
 
-  function reach(c, t) { tl.to(c.armR, { rotation: -88, duration: .25, transformOrigin: TOP }, t); tl.to(c.armL, { rotation: 88, duration: .25, transformOrigin: TOP }, t); }
+  function reach(c, t) { tl.to(c.armR, { rotation: -88, duration: .25 }, t); tl.to(c.armL, { rotation: 88, duration: .25 }, t); }
 
   /* ---------- helpers for this story ---------- */
   function talk(c, key, bounce = false) {
@@ -727,10 +727,10 @@
   const PF2 = 1.12 * 1.3;
   const GL = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
   const crawl = (c, t, d, ph = 0) => { // hands-and-knees crawl (character tipped forward 78deg)
-    tl.fromTo(c.armR, { rotation: -78 }, { rotation: -50, duration: .28, yoyo: true, repeat: Math.max(1, Math.round(d / .28)), ease: 'sine.inOut', transformOrigin: TOP, immediateRender: false }, t + ph);
-    tl.fromTo(c.armL, { rotation: -50 }, { rotation: -78, duration: .28, yoyo: true, repeat: Math.max(1, Math.round(d / .28)), ease: 'sine.inOut', transformOrigin: TOP, immediateRender: false }, t + ph);
-    tl.fromTo(c.legR, { rotation: -42 }, { rotation: -12, duration: .28, yoyo: true, repeat: Math.max(1, Math.round(d / .28)), ease: 'sine.inOut', transformOrigin: TOP, immediateRender: false }, t + ph);
-    tl.fromTo(c.legL, { rotation: -12 }, { rotation: -42, duration: .28, yoyo: true, repeat: Math.max(1, Math.round(d / .28)), ease: 'sine.inOut', transformOrigin: TOP, immediateRender: false }, t + ph);
+    tl.fromTo(c.armR, { rotation: -78 }, { rotation: -50, duration: .28, yoyo: true, repeat: Math.max(1, Math.round(d / .28)), ease: 'sine.inOut', immediateRender: false }, t + ph);
+    tl.fromTo(c.armL, { rotation: -50 }, { rotation: -78, duration: .28, yoyo: true, repeat: Math.max(1, Math.round(d / .28)), ease: 'sine.inOut', immediateRender: false }, t + ph);
+    tl.fromTo(c.legR, { rotation: -42 }, { rotation: -12, duration: .28, yoyo: true, repeat: Math.max(1, Math.round(d / .28)), ease: 'sine.inOut', immediateRender: false }, t + ph);
+    tl.fromTo(c.legL, { rotation: -12 }, { rotation: -42, duration: .28, yoyo: true, repeat: Math.max(1, Math.round(d / .28)), ease: 'sine.inOut', immediateRender: false }, t + ph);
     tl.fromTo(c.bob, { y: 0 }, { y: 7, duration: .14, yoyo: true, repeat: Math.max(1, Math.round(d / .14)), ease: 'sine.inOut', immediateRender: false }, t + ph);
   };
   const paleArm = (x0, y0, x1, y1, w = 24) => `<path d="M${x0} ${y0} Q${(x0 + x1) / 2 + 14} ${(y0 + y1) / 2} ${x1} ${y1}" stroke="#7d7a74" stroke-width="${w + 6}" fill="none" stroke-linecap="round"/><path d="M${x0} ${y0} Q${(x0 + x1) / 2 + 14} ${(y0 + y1) / 2} ${x1} ${y1}" stroke="#e9e5dc" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
@@ -794,9 +794,9 @@
   const lay4 = n => { const S = Sn(n), sc = $('#s' + n); sceneIn(n, S); const pan = html(sc, ''), cam = html(pan, ''), w = html(cam, ''), ov = html(sc, ''); return { S, sc, pan, cam, w, ov }; };
   const breathe4 = (cs, t0, t1) => cs.forEach((c, i) => { const p = 1.2 + (i % 4) * .17; tl.fromTo(c.root, { scaleY: 1 }, { scaleY: 1.03, duration: p, yoyo: true, repeat: Math.max(1, Math.floor((t1 - t0) / p)), ease: 'sine.inOut', transformOrigin: '50% 100%', immediateRender: false }, t0 + i * .3); });
   const sway4 = (c, t0, t1, a = 3, p = 1.6) => tl.fromTo(c.root, { rotation: -a }, { rotation: a, duration: p, yoyo: true, repeat: Math.max(1, Math.floor((t1 - t0) / p)), ease: 'sine.inOut', transformOrigin: '50% 100%', immediateRender: false }, t0);
-  const arm4 = (c, side, r, t, d = .25) => tl.to(side === 'R' ? c.armR : c.armL, { rotation: r, duration: d, transformOrigin: TOP }, t);
+  const arm4 = (c, side, r, t, d = .25) => tl.to(side === 'R' ? c.armR : c.armL, { rotation: r, duration: d }, t);
   const gest4 = (c, key, side = 'R', a0 = -35, a1 = -65, back = 0) => { const arm = side === 'R' ? c.armR : c.armL, t = L(key), d = D(key);
-    tl.to(arm, { rotation: a0, duration: .22, transformOrigin: TOP }, t).fromTo(arm, { rotation: a0 }, { rotation: a1, duration: .42, yoyo: true, repeat: Math.max(1, Math.floor(d / .42) - 1), ease: 'sine.inOut', transformOrigin: TOP, immediateRender: false }, t + .22).to(arm, { rotation: back, duration: .3, transformOrigin: TOP }, t + d + .05); };
+    tl.to(arm, { rotation: a0, duration: .22 }, t).fromTo(arm, { rotation: a0 }, { rotation: a1, duration: .42, yoyo: true, repeat: Math.max(1, Math.floor(d / .42) - 1), ease: 'sine.inOut', immediateRender: false }, t + .22).to(arm, { rotation: back, duration: .3 }, t + d + .05); };
   const nod4 = (c, key, a = 5) => { const t = L(key), d = D(key); tl.fromTo(headOf(c), { rotation: 0 }, { rotation: a, duration: .3, yoyo: true, repeat: Math.max(1, Math.floor(d / .3) - 1), ease: 'sine.inOut', transformOrigin: '50% 90%', immediateRender: false }, t).to(headOf(c), { rotation: 0, duration: .2, transformOrigin: '50% 90%' }, t + d + .05); };
   const hop4 = (c, t, h = 30) => tl.fromTo(c.bob, { y: 0 }, { y: -h, duration: .14, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, t);
   const dup4 = (c, t = 0, sx = 1) => { hollow(c, t); grinOn(c, t, sx); return c; };
@@ -1035,7 +1035,7 @@
   const writeNames = (pp, t0, gap = .45) => pp.querySelectorAll('.nm').forEach((n, i) => tl.to(n, { opacity: 1, duration: .25 }, t0 + i * gap));
   const quill = (p, x, y) => html(p, `<g transform="translate(${x},${y})"><g class="q"><path d="M0 0 L120 -170 Q150 -150 130 -120 Q90 -70 6 -4Z" fill="#f4f0e6" stroke="#8a8478" stroke-width="3"/><path d="M0 0 L60 -86" stroke="#8a8478" stroke-width="2"/></g></g>`).firstChild;
   const zGroan = (c, t, d) => tl.fromTo(c.root, { rotation: -4 }, { rotation: 4, duration: .9, yoyo: true, repeat: Math.max(1, Math.round(d / .9)), ease: 'sine.inOut', transformOrigin: '50% 100%', immediateRender: false }, t);
-  const zArms = (c, t) => tl.set([c.armL, c.armR], { rotation: -82, transformOrigin: TOP }, t);
+  const zArms = (c, t) => tl.set([c.armL, c.armR], { rotation: -82 }, t);
   const glowEyes = (p, x, y, s = 1) => html(p, `<g transform="translate(${x},${y}) scale(${s})"><circle cx="-14" r="9" fill="#d8ff6a" opacity=".35"/><circle cx="14" r="9" fill="#d8ff6a" opacity=".35"/><circle cx="-14" r="4" fill="#f4ffc0"/><circle cx="14" r="4" fill="#f4ffc0"/></g>`).firstChild;
   const GS = 1.5;
   const SLV = { clerk: '#4e4862', clerkI: '#4e4862', clerkB: '#4e4862', clerkC: '#4e4862', valois: '#5a1a24', comm: '#2c48a0', margot: '#a04040', woman: '#62744a', sold: '#2c52b0' };
@@ -1066,7 +1066,7 @@
   const BLK = (g, t0, t1) => { const b = blk(g, 0); tl.set(b, { opacity: 1 }, t0); if (t1) tl.set(b, { opacity: 0 }, t1); return b; };
 
   const flapC = (c, t0, t1, r = .12) => { const n = Math.max(1, Math.round((t1 - t0) / r)); tl.set(c.mS, { opacity: 0 }, t0); tl.fromTo(c.mO, { opacity: 0 }, { opacity: 1, duration: r, repeat: n, yoyo: true, ease: 'steps(1)', immediateRender: false }, t0); tl.set(c.mO, { opacity: 0 }, t0 + (n + 1) * r); tl.set(c.mS, { opacity: 1 }, t0 + (n + 1) * r); };
-  const armTo = (c, side, ang, t, d = .25, hold) => { tl.to(c[side], { rotation: ang, duration: d, ease: 'back.out(2)', transformOrigin: TOP }, t); if (hold) tl.to(c[side], { rotation: 0, duration: .3, transformOrigin: TOP }, t + hold); };
+  const armTo = (c, side, ang, t, d = .25, hold) => { tl.to(c[side], { rotation: ang, duration: d, ease: 'back.out(2)' }, t); if (hold) tl.to(c[side], { rotation: 0, duration: .3 }, t + hold); };
   const breathe = (c, t0, t1, a = -5) => tl.fromTo(c.bob, { y: 0 }, { y: a, duration: 1, yoyo: true, repeat: Math.max(1, Math.round((t1 - t0))), ease: 'sine.inOut', immediateRender: false }, t0);
   const shotC = (sc, t0, t1) => { const g = html(sc, '<g opacity="0"></g>').firstChild; tl.set(g, { opacity: 1 }, t0); if (t1) tl.set(g, { opacity: 0 }, t1); return html(g, ''); };
   const redF = (p, t, a = .6, col = '#a8101a') => { const f = html(p, `<rect width="900" height="1600" fill="${col}" opacity="0"/>`).firstChild; tl.fromTo(f, { opacity: a }, { opacity: 0, duration: .5, immediateRender: false }, t); };
@@ -1082,8 +1082,8 @@
     const c = FIG[name], dir = o.dir || 1, sc = (o.scale || 1) * .82;
     const sk = c.skin, top = c.top, pants = c.pants, shoe = c.shoe || '#2a1a10';
     const sh = d => `<path d="${d}" fill="#000" opacity=".62"/>`;
-    const leg = side => `<g transform="translate(${side * 14},-130)"><g class="leg${side < 0 ? 'L' : 'R'}"><rect x="-160" y="0" width="320" height="1" fill="none"/><path d="M-17 0 L17 0 L13 62 L12 114 L-11 114 L-13 62Z" fill="${pants}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${sh('M4 0 L14 0 L11 62 L12 114 L4 114Z')}${c.legX || ''}<path d="M-13 114 L13 114 L28 124 L28 130 L-13 130Z" fill="${shoe}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g></g>`;
-    const arm = (side, extra = '') => { const sl = c.sleeve || top, zr = c.z ? -74 : 0, fr = c.z ? -6 : -14; return `<g transform="translate(${side * 22},-206)"><g class="arm${side < 0 ? 'L' : 'R'}${c.z ? 'z' : ''}"><rect x="-150" y="0" width="300" height="1" fill="none"/><g class="az" transform="rotate(${zr})"><path d="M-13 -2 Q-15 26 -10 54 L10 54 Q14 26 13 -2Z" fill="${sl}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M3 -2 L13 -2 Q14 26 10 54 L3 54Z" fill="#000" opacity=".5"/>${c.armX || ''}<g transform="rotate(${fr} 0 52)"><path d="M-10 50 L10 50 Q11 74 8 98 L-8 98 Q-11 74 -10 50Z" fill="${sk}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M2 50 L10 50 Q11 74 8 98 L2 98Z" fill="#000" opacity=".5"/><circle cx="0" cy="52" r="9" fill="${sk}" stroke="${INK}" stroke-width="4"/>${c.z ? '<path d="M-6 112 l-3 14 M0 114 l0 16 M6 112 l3 14" stroke="#cfe0c0" stroke-width="3.5" stroke-linecap="round"/>' : ''}<path d="M-9 98 Q-13 110 -6 118 L6 118 Q12 110 9 98Z" fill="${sk}" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-9 104 q-8 4 -6 12" stroke="${INK}" stroke-width="3.5" fill="${sk}"/>${extra}</g></g></g><circle cx="0" cy="4" r="11" fill="${sl}" stroke="${INK}" stroke-width="4"/></g>`; };
+    const leg = side => `<g transform="translate(${side * 14},-130)"><g class="leg${side < 0 ? 'L' : 'R'}"><rect x="-400" y="-400" width="800" height="800" fill="none"/><path d="M-17 0 L17 0 L13 62 L12 114 L-11 114 L-13 62Z" fill="${pants}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${sh('M4 0 L14 0 L11 62 L12 114 L4 114Z')}${c.legX || ''}<path d="M-13 114 L13 114 L28 124 L28 130 L-13 130Z" fill="${shoe}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g></g>`;
+    const arm = (side, extra = '') => { const sl = c.sleeve || top, zr = c.z ? -74 : 0, fr = c.z ? -6 : -14; return `<g transform="translate(${side * 22},-200)"><g class="arm${side < 0 ? 'L' : 'R'}${c.z ? 'z' : ''}"><rect x="-400" y="-400" width="800" height="800" fill="none"/><g class="az" transform="rotate(${zr})"><path d="M-13 -2 Q-15 26 -10 54 L10 54 Q14 26 13 -2Z" fill="${sl}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M3 -2 L13 -2 Q14 26 10 54 L3 54Z" fill="#000" opacity=".5"/>${c.armX || ''}<g transform="rotate(${fr} 0 52)"><path d="M-10 50 L10 50 Q11 74 8 98 L-8 98 Q-11 74 -10 50Z" fill="${sk}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M2 50 L10 50 Q11 74 8 98 L2 98Z" fill="#000" opacity=".5"/><circle cx="0" cy="52" r="9" fill="${sk}" stroke="${INK}" stroke-width="4"/>${c.z ? '<path d="M-6 112 l-3 14 M0 114 l0 16 M6 112 l3 14" stroke="#cfe0c0" stroke-width="3.5" stroke-linecap="round"/>' : ''}<path d="M-9 98 Q-13 110 -6 118 L6 118 Q12 110 9 98Z" fill="${sk}" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-9 104 q-8 4 -6 12" stroke="${INK}" stroke-width="3.5" fill="${sk}"/>${extra}</g></g></g><circle cx="0" cy="4" r="11" fill="${sl}" stroke="${INK}" stroke-width="4"/></g>`; };
     const eyesD = c.eyesSVG || `<g><path d="M-19 -2 q7 -7 14 0 q-7 5 -14 0Z" fill="#e8e0d0" stroke="${INK}" stroke-width="2.5"/><path d="M5 -2 q7 -7 14 0 q-7 5 -14 0Z" fill="#e8e0d0" stroke="${INK}" stroke-width="2.5"/><circle cx="-11" cy="-2.5" r="3.4" fill="#000"/><circle cx="13" cy="-2.5" r="3.4" fill="#000"/></g>`;
     const mouthD = c.mouth || `<path class="mS" d="M-9 22 Q0 25 9 21" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
     const mo = c.mO || { cx: 0, cy: 24, rx: 8, ry: 9 };
@@ -1159,7 +1159,7 @@
     const S = Sn(1), sc = $('#s1'); sceneIn(1, S); const ov = html(sc, '');
     const w = shotC(sc, 0, 8); skyBlood(w, 'sk1'); pyr(w, 450, 1180, 1400, 330, '#14080a', 4, false); html(w, '<rect y="1180" width="900" height="420" fill="#2a1a18"/><path d="M0 1180 H900" stroke="#6a2a22" stroke-width="8"/>'); stoneGround(w, 1200, '#2a1a18');
     const id1 = idol(w, 450, 1230, 1.0); tl.fromTo(id1.querySelectorAll('.ie'), { opacity: .15 }, { opacity: 1, duration: .5, yoyo: true, repeat: 40, ease: 'sine.inOut', immediateRender: false }, 0);
-    [[160, 'priest'], [320, 'priest2'], [580, 'priest2'], [740, 'priest']].forEach(([x, nm], i) => { const p = gm(nm, w, x, 1330 + (i % 2) * 40, { scale: 1.55, dir: x < 450 ? 1 : -1 }); blinks([p], 0, 8); armTo(p, 'armL', -150, .4 + i * .2, .4); armTo(p, 'armR', -150, .4 + i * .2, .4); tl.fromTo([p.armL, p.armR], { rotation: -150 }, { rotation: -125, duration: .5, yoyo: true, repeat: 20, transformOrigin: TOP, ease: 'sine.inOut', immediateRender: false }, 1 + i * .15); flapC(p, 1 + i * .3, 7, .22); breathe(p, 0, 8); });
+    [[160, 'priest'], [320, 'priest2'], [580, 'priest2'], [740, 'priest']].forEach(([x, nm], i) => { const p = gm(nm, w, x, 1330 + (i % 2) * 40, { scale: 1.55, dir: x < 450 ? 1 : -1 }); blinks([p], 0, 8); armTo(p, 'armL', -150, .4 + i * .2, .4); armTo(p, 'armR', -150, .4 + i * .2, .4); tl.fromTo([p.armL, p.armR], { rotation: -150 }, { rotation: -125, duration: .5, yoyo: true, repeat: 20, ease: 'sine.inOut', immediateRender: false }, 1 + i * .15); flapC(p, 1 + i * .3, 7, .22); breathe(p, 0, 8); });
     [60, 840].forEach(x => { html(w, `<rect x="${x - 14}" y="1120" width="28" height="100" fill="#3a2a22"/>`); azFlame(w, x, 1100, 1.3); });
     fog(w, 0, 20, 1260, 6, .12);
     redF(w, 3.6, .7, '#fff'); tl.fromTo(w, { x: -6 }, { x: 6, duration: .04, yoyo: true, repeat: 8, ease: 'none', immediateRender: false }, 3.6); tl.set(w, { x: 0 }, 3.9);
@@ -1200,7 +1200,7 @@
     const city = (w, id) => { html(w, `<defs>${GL(id, '#5a1a14', '#f09a4a')}</defs><rect width="900" height="1600" fill="url(#${id})"/><circle cx="700" cy="680" r="120" fill="#ffd890" opacity=".7"/>`); pyr(w, 220, 1000, 560, 380, '#2a1210', 5, true); pyr(w, 740, 1000, 380, 240, '#2a1210', 4, false); html(w, `<g fill="#2a1814">${Array.from({ length: 9 }, (_, i) => `<rect x="${i * 110 - 20}" y="${960 + (i % 3) * 20}" width="100" height="90" /><rect x="${i * 110 - 20}" y="${950 + (i % 3) * 20}" width="100" height="14" fill="#4a2a1e"/>`).join('')}</g><rect y="1080" width="900" height="130" fill="#2a6a7a"/><path d="M0 1110 H900 M0 1150 H900" stroke="#6aaaba" stroke-width="3" opacity=".5"/><rect y="1190" width="900" height="410" fill="#4a3228"/><path d="M0 1190 H900" stroke="#2a1a14" stroke-width="10"/>`); azFlame(w, 120, 960, 1.6); azFlame(w, 600, 970, 1.3); azFlame(w, 800, 960, 1.5); smokeC(w, 120, 900, 0, 6); smokeC(w, 800, 900, 1, 6); };
     const w = shotC(sc, S, S + 7.6); city(w, 'ct1');
     const flee = [['citA', 0], ['citB', .5], ['citC', 1.1], ['citA', 1.8], ['citB', 2.5], ['citC', 3.1]];
-    flee.forEach(([nm, d], i) => { const c = gm(nm, w, 1100 + d * 40, 1330 + (i % 3) * 36, { scale: 1.35, dir: -1 }); scare(c, S); blinks([c], S, S + 7.6); tl.to(c.pos, { x: -200, duration: 6 - d * .3, ease: 'none' }, S + d); walk(c, S + d, 6 - d * .3, .17, 26); armTo(c, 'armL', -140, S + d + .3, .2); armTo(c, 'armR', -140, S + d + .3, .2); });
+    flee.forEach(([nm, d], i) => { const c = gm(nm, w, 1100 + d * 40, 1330 + (i % 3) * 36, { scale: 1.35, dir: -1 }); scare(c, S); blinks([c], S, S + 7.6); tl.to(c.pos, { x: -200, duration: 6 - d * .3, ease: 'none' }, S + d); walk(c, S + d, 6 - d * .3, .17, 26); tl.fromTo(c.armR, { rotation: 30 }, { rotation: -30, duration: .17, repeat: Math.max(1, Math.round((6 - d * .3) / .17)) - 1, yoyo: true, ease: 'sine.inOut', immediateRender: false }, S + d); tl.set(c.armR, { rotation: 0 }, S + d + 6 - d * .3); });
     for (let i = 0; i < 9; i++) { const z = gm(['zw', 'zw2', 'zwC'][i % 3], w, 1400 + i * 120, 1350 + (i % 3) * 36, { scale: 1.4, dir: -1 }); zArms(z, S); blinks([z], S, S + 7.6); tl.to(z.pos, { x: -300 + i * 30, duration: 8, ease: 'none' }, S + .4); walk(z, S + .4, 8, .3, 14); flapC(z, S + 1 + i * .3, S + 6, .22); }
     zoomN(w, S, 7.6, 1.0, 1.15, 450, 1300, 'sine.inOut');
     const w2 = shotC(sc, S + 7.6, Sn(4)); city(w2, 'ct2');
@@ -1225,7 +1225,7 @@
     flapC(y, L('4a'), E('4a')); tl.to(sis.pos, { x: 360, duration: .5 }, L('4a')); armTo(y, 'armL', -35, L('4a') + .3, .3);
     doors.forEach((d, i) => { const t = S + 4 + i * .35; tl.fromTo(d.querySelector('.dg'), { opacity: 0 }, { opacity: 1, duration: .2, immediateRender: false }, t - .5); shake(w, t, 8, .3); });
     const zs = []; for (let i = 0; i < 14; i++) { const dx = [60, 180, 680, 800][i % 4], z = gm(['zw', 'zw2', 'zwC'][i % 3], w, dx, 1230 + Math.floor(i / 4) * 40 + (i % 2) * 12, { scale: 1.2 + (i % 4) * .08, dir: dx < 450 ? 1 : -1 }); const t = S + 4 + (i % 4) * .35 + Math.floor(i / 4) * .5; tl.set(z.pos, { opacity: 0 }, 0); tl.set(z.pos, { opacity: 1 }, t); zArms(z, t); blinks([z], t, Sn(5)); const tx = 480 + (dx < 450 ? -140 : 140) - (i % 3) * 20; tl.to(z.pos, { x: tx, duration: 3 + (i % 3) * .4, ease: 'none' }, t); walk(z, t, 3, .28, 14); flapC(z, t + .3, t + 8, .2); zs.push([z, t, tx]); }
-    for (let k = 0; k < 7; k++) { const tt = S + 7.2 + k * 1.1, sd = k % 2 ? -1 : 1; tl.fromTo(y.armR, { rotation: -140 }, { rotation: -10, duration: .16, ease: 'power3.in', transformOrigin: TOP, immediateRender: false }, tt); tl.to(y.armR, { rotation: 0, duration: .3, transformOrigin: TOP }, tt + .2); const bx = 480 + sd * 110; burst(w, bx, 1180, tt + .14, 14, '#a8101a'); splat(w, bx, 1430 + (k % 3) * 18, tt + .3, .65); shake(w, tt + .14, 10, .25); const zi = zs[k * 2 % zs.length]; tl.to(zi[0].root, { rotation: sd * 80, duration: .35, ease: 'power2.in', svgOrigin: '0 0' }, tt + .16); tl.to(zi[0].pos, { opacity: 0, duration: .3 }, tt + 1.4); }
+    for (let k = 0; k < 7; k++) { const tt = S + 7.2 + k * 1.1, sd = k % 2 ? -1 : 1; tl.fromTo(y.armR, { rotation: -140 }, { rotation: -10, duration: .16, ease: 'power3.in', immediateRender: false }, tt); tl.to(y.armR, { rotation: 0, duration: .3 }, tt + .2); const bx = 480 + sd * 110; burst(w, bx, 1180, tt + .14, 14, '#a8101a'); splat(w, bx, 1430 + (k % 3) * 18, tt + .3, .65); shake(w, tt + .14, 10, .25); const zi = zs[k * 2 % zs.length]; tl.to(zi[0].root, { rotation: sd * 80, duration: .35, ease: 'power2.in', svgOrigin: '0 0' }, tt + .16); tl.to(zi[0].pos, { opacity: 0, duration: .3 }, tt + 1.4); }
     zoomN(w, S, 15, 1.0, 1.18, 450, 1200, 'sine.inOut');
     capC(ov, '4a', 190, '#ffe0a0'); vigG(ov); sc.appendChild(ov);
   }
@@ -1273,10 +1273,10 @@
     const idw = idol(w, 450, 560, .7); tl.fromTo(idw.querySelectorAll('.ie'), { opacity: .3 }, { opacity: 1, duration: .3, yoyo: true, repeat: 40, ease: 'none', immediateRender: false }, S);
     const ya = gm('yaotl', w, 450, 1480, { scale: 2.0, hold: MAC }); blinks([ya], S, S + 5.6); tl.to(ya.pos, { y: 700, duration: 5.2, ease: 'power1.inOut' }, S + .2); tl.to(ya.root, { scale: .5, duration: 5.2, ease: 'power1.inOut', svgOrigin: '0 0' }, S + .2); walk(ya, S + .2, 5.2, .22, 22); scare(ya, S);
     for (let i = 0; i < 12; i++) { const side = i % 2 ? 1 : -1, z = gm(['zw', 'zw2', 'zwC'][i % 3], w, 450 + side * (120 + (i % 3) * 70), 1560 - (i % 4) * 30, { scale: 1.2 }); zArms(z, S); blinks([z], S, S + 5.6); tl.to(z.pos, { y: 760 + (i % 4) * 40, x: 450 + side * (60 + (i % 3) * 30), duration: 5.4, ease: 'none', }, S + .4 + (i % 4) * .2); walk(z, S + .4, 5.2, .3, 14); }
-    for (let k = 0; k < 3; k++) { const tt = S + 1.6 + k * 1.2; tl.fromTo(ya.armR, { rotation: -140 }, { rotation: -10, duration: .16, ease: 'power3.in', transformOrigin: TOP, immediateRender: false }, tt); burst(w, 450 + (k - 1) * 90, 1000 - k * 80, tt + .15, 12, '#a8101a'); shake(w, tt + .15, 8, .25); }
+    for (let k = 0; k < 3; k++) { const tt = S + 1.6 + k * 1.2; tl.fromTo(ya.armR, { rotation: -140 }, { rotation: -10, duration: .16, ease: 'power3.in', immediateRender: false }, tt); burst(w, 450 + (k - 1) * 90, 1000 - k * 80, tt + .15, 12, '#a8101a'); shake(w, tt + .15, 8, .25); }
     zoomN(w, S, 5.6, 1.0, 1.35, 450, 800, 'sine.inOut');
     const w2 = shotC(sc, S + 5.6, S + 7.2); skyBlood(w2, 'sk7b'); html(w2, '<rect y="1300" width="900" height="300" fill="#2a1a18"/>');
-    const id2 = idol(w2, 450, 1400, 1.7); const yb = gm('yaotl', w2, 190, 1500, { scale: 2.4, hold: MAC }); scare(yb, S + 5.6); tl.fromTo(yb.armR, { rotation: -150 }, { rotation: 10, duration: .2, ease: 'power3.in', transformOrigin: TOP, immediateRender: false }, S + 6.0); tl.to(yb.pos, { x: 330, duration: .3 }, S + 5.9);
+    const id2 = idol(w2, 450, 1400, 1.7); const yb = gm('yaotl', w2, 190, 1500, { scale: 2.4, hold: MAC }); scare(yb, S + 5.6); tl.fromTo(yb.armR, { rotation: -150 }, { rotation: 10, duration: .2, ease: 'power3.in', immediateRender: false }, S + 6.0); tl.to(yb.pos, { x: 330, duration: .3 }, S + 5.9);
     const tS = S + 6.2; tl.set(id2, { opacity: 0 }, tS); shake(w2, tS, 30, .8); redF(w2, tS, 1, '#fff'); shock(w2, 450, 900, tS, '#7dff6a', 1100); shock(w2, 450, 900, tS + .2, '#fff', 900);
     for (let i = 0; i < 20; i++) { const sd = html(w2, `<path d="M0 -${rnd(20, 50).toFixed(0)} L${rnd(14, 30).toFixed(0)} 10 L-${rnd(10, 26).toFixed(0)} 20Z" fill="#0c0a12" stroke="#7dff6a" stroke-width="3" opacity="0"/>`).firstChild; tl.fromTo(sd, { x: 450, y: 1000, opacity: 1, rotation: 0 }, { x: 450 + rnd(-500, 500), y: 1000 + rnd(-700, 500), rotation: rnd(-540, 540), opacity: 0, duration: 1.1, ease: 'power2.out', immediateRender: false }, tS + .02); }
     const w3 = shotC(sc, S + 7.2, S + 13.6); html(w3, `<defs>${GL('sk7c', '#2a3a5a', '#f0b878')}</defs><rect width="900" height="1600" fill="url(#sk7c)"/><circle cx="450" cy="900" r="200" fill="#ffe0a8" opacity=".5"/>`); pyr(w3, 450, 1150, 1200, 380, '#3a2a2e', 6, true); html(w3, '<rect y="1150" width="900" height="450" fill="#4a3a36"/>');
@@ -1311,6 +1311,8 @@
     const bk = shotC(sc, 119.4, null); html(bk, '<rect width="900" height="1600" fill="#000"/>'); const en = html(bk, '<g opacity="0"><text x="450" y="860" text-anchor="middle" class="bang" font-size="38" fill="#5a6a5a" letter-spacing="6">ESCAPE ANOMALY STORIES</text></g>').firstChild; tl.to(en, { opacity: 1, duration: .3 }, 119.6);
     capC(ov, '8a'); vigG(ov); sc.appendChild(ov);
   }
+
+  /* PREWARM */ document.querySelectorAll('#stage .armL,#stage .armR,#stage .legL,#stage .legR').forEach(e => { gsap.set(e, { transformOrigin: '400px 400px', smoothOrigin: false }); });
 
   /* ---------------- scene reset + exports ---------------- */
   tl.set(['#s2', '#s3', '#s4', '#s5', '#s6', '#s7', '#s8'], { autoAlpha: 0 }, 0).set('#s1', { autoAlpha: 1 }, 0).set('#subs', { opacity: 1 }, 0);
