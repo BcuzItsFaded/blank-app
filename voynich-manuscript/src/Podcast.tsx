@@ -19,7 +19,7 @@ const useFonts = () => {
 type Line = (typeof timing.sections)[number]["lines"][number];
 const lineStart = (s: number, l: number) => timing.sections[s].lines[l].start;
 /** shot start times (seconds), end = next shot start */
-const SHOT_T = SHOTS.map((s, i) => (i === 0 ? 0 : s.end ? timing.duration - 3.2 : lineStart(s.at[0], s.at[1]) - 0.12));
+const SHOT_T = SHOTS.map((s, i) => (i === 0 ? 0 : s.end ? timing.duration - 3.2 : lineStart(s.at[0], s.at[1]) - 0.12 + (s.dt ?? 0)));
 const shotAt = (t: number) => { let k = 0; SHOT_T.forEach((s, i) => { if (t >= s) k = i; }); return k; };
 const secAt = (t: number) => { let k = 0; timing.sections.forEach((s, i) => { if (t >= s.start - 0.6) k = i; }); return k; };
 

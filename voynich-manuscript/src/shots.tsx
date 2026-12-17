@@ -2,7 +2,7 @@ import React from "react";
 import { Defs, Glow, Txt, Stars, Person, Paper, INK, W, H, clamp, ease, rand } from "./art";
 
 export type SP = { t: number; d: number; f: number };
-export type Shot = { id: string; at: [number, number]; tag?: { k: "PLOT" | "CANON" | "SPOILER" | "FILM"; t: string }; center?: boolean; end?: boolean };
+export type Shot = { id: string; at: [number, number]; tag?: { k: "PLOT" | "CANON" | "SPOILER" | "FILM"; t: string }; center?: boolean; end?: boolean; dt?: number };
 
 const CX = 540, GY = 1340;
 const pop = (t: number, at: number, d = 0.4) => { const k = clamp((t - at) / d); const c1 = 1.70158, c3 = c1 + 1; return k <= 0 ? 0 : 1 + c3 * (k - 1) ** 3 + c1 * (k - 1) ** 2; };
@@ -372,7 +372,7 @@ const thumbArt: React.FC<SP> = ({ t, f }) => (
 
 /* ============================ VOYNICH SCENES ============================ */
 const prng = (s: number) => { const x = Math.sin(s * 9301 + 49297) * 233280; return x - Math.floor(x); };
-const Scribble: React.FC<{ x: number; y: number; w: number; h: number; rows?: number; seed?: number; c?: string; sw?: number }> = ({ x, y, w, h, rows = 6, seed = 1, c = "#4a3420", sw = 4 }) => {
+const Scribble: React.FC<{ x: number; y: number; w: number; h: number; rows?: number; seed?: number; c?: string; sw?: number; draw?: number }> = ({ x, y, w, h, rows = 6, seed = 1, c = "#4a3420", sw = 4, draw = 1 }) => {
   let d = ""; let k = seed * 137;
   for (let r = 0; r < rows; r++) {
     const by = y + ((r + 0.5) * h) / rows; let cx = x + 12;
@@ -384,7 +384,7 @@ const Scribble: React.FC<{ x: number; y: number; w: number; h: number; rows?: nu
       if (prng(k++) > 0.78) { cx += 22; d += `M ${cx},${by} `; }
     }
   }
-  return <path d={d} fill="none" stroke={c} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" />;
+  return <path d={d} fill="none" stroke={c} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={`${draw} 1.001`} />;
 };
 const Wash: React.FC<{ x: number; y: number; rx: number; ry: number; c: string; o?: number }> = ({ x, y, rx, ry, c, o = 0.35 }) => <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={c} opacity={o} />;
 const Folio: React.FC<{ t: number; f: number; children?: React.ReactNode; rot?: number; y?: number }> = ({ t, f, children, rot = -1, y = 900 }) => (
@@ -457,7 +457,7 @@ const voyCodebreakers: React.FC<SP> = ({ t, f }) => (
 const voyTheories: React.FC<SP> = ({ t, f }) => {
   const cards = ["HIDDEN HERBAL?", "LOST LANGUAGE?", "ALCHEMY CODE?", "PUZZLE?"];
   return <g><Dark c="#12101a" />
-    {cards.map((c, i) => <g key={i} transform={`translate(${CX + (i - 1.5) * 40} ${520 + i * 165}) scale(${pop(t, i * 0.25, 0.4)})`}><Paper x={0} y={0} w={780} h={180} rot={(i - 1.5) * 2}><Txt x={0} y={20} s={56} c="#3a2418" stroke={0}>{c}</Txt></Paper></g>)}
+    {cards.map((c, i) => <g key={i} transform={`translate(${CX + (i - 1.5) * 40} ${575 + i * 160}) scale(${pop(t, i * 0.25, 0.4)})`}><Paper x={0} y={0} w={780} h={180} rot={(i - 1.5) * 2}><Txt x={0} y={20} s={56} c="#3a2418" stroke={0}>{c}</Txt></Paper></g>)}
     <Stamp x={CX} y={1260} t={t} at={1.0} c="#ff4a4a" s={62} w={900} rot={-3}>NO CONSENSUS</Stamp>
     <Title t={t} y={430} c="#ffd23f">BOLD THEORIES</Title></g>; };
 const voyConsensus: React.FC<SP> = ({ t, f }) => (
@@ -497,6 +497,102 @@ const voyScan: React.FC<SP> = ({ t, f }) => (
     </g>
     <Title t={t} y={430} s={74} c="#9ad0ff">ZOOM IN ONLINE</Title></g>);
 
+/* ============================ MORE ANIMATED SCENES ============================ */
+const Motes: React.FC<{ f: number; n?: number; c?: string }> = ({ f, n = 26, c = "#ffe8b0" }) => (
+  <g>{Array.from({ length: n }).map((_, i) => { const x = (prng(i * 3 + 1) * 1200 - 60 + Math.sin(f / 40 + i) * 30), y = 1500 - ((f * (0.6 + prng(i + 9)) * 1.4 + prng(i + 5) * 1400) % 1400); return <circle key={i} cx={x} cy={y} r={2 + prng(i + 2) * 3.5} fill={c} opacity={0.15 + prng(i + 7) * 0.35} />; })}</g>);
+const Glyph: React.FC<{ x: number; y: number; w: number; h: number; seed: number; c?: string }> = ({ x, y, w, h, seed, c = "#4a3420" }) => <Scribble x={x} y={y} w={w} h={h} rows={2} seed={seed} c={c} sw={4} />;
+
+const voyPage2: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#1a1826" /><Glow x={CX} y={900} r={700} k="Y" o={0.18} /><Motes f={f} />
+    <g transform={`translate(0 ${Math.sin(f / 40) * 8}) rotate(${Math.sin(f / 90) * 0.6} ${CX} 900)`}>
+      <Folio t={t} f={f}>
+        <Wash x={-210} y={-200} rx={200} ry={130} c="#7ab08a" o={0.28} /><Wash x={190} y={-40} rx={170} ry={120} c="#d78aa0" o={0.25} /><Wash x={-120} y={260} rx={260} ry={120} c="#6a9ad0" o={0.22} />
+        <Scribble x={-340} y={-420} w={680} h={840} rows={16} seed={2} c="#4a3420" sw={5} draw={fadeIn(t, 0.3, 4)} />
+      </Folio></g>
+    <Title t={t} y={430} s={64}>MS 408 · BEINECKE</Title></g>);
+const voyOpen: React.FC<SP> = ({ t, f }) => {
+  const a = ((t * 0.7) % 1) * Math.PI, sx = Math.cos(a);
+  return <g><Dark c="#16121c" /><Glow x={CX} y={900} r={750} k="Y" o={0.22} /><Motes f={f} />
+    <g transform={`translate(${CX} 900)`}>
+      <g transform="rotate(-2)"><rect x={-430} y={-390} width={430} height={780} fill="#e8d3a0" stroke={INK} strokeWidth={7} /><Scribble x={-410} y={-340} w={380} h={680} rows={13} seed={3} sw={4} draw={fadeIn(t, 0.2, 3)} />
+        <Wash x={-220} y={-120} rx={120} ry={90} c="#7ab08a" o={0.28} /></g>
+      <g transform="rotate(2)"><rect x={0} y={-390} width={430} height={780} fill="#efdcaa" stroke={INK} strokeWidth={7} /><Scribble x={20} y={-340} w={380} h={680} rows={13} seed={4} sw={4} draw={fadeIn(t, 0.5, 3)} /></g>
+      <g transform={`scale(${sx} 1)`}><rect x={0} y={-390} width={430} height={780} fill="#f2e2b4" stroke={INK} strokeWidth={7} opacity={0.95} /><Scribble x={20} y={-340} w={380} h={680} rows={10} seed={11} sw={4} /></g>
+      <rect x={-8} y={-398} width={16} height={796} fill="#6a3a2a" stroke={INK} strokeWidth={5} /></g>
+    <Title t={t} y={430} s={58}>SIX HUNDRED YEARS OLD</Title></g>; };
+const voyBook: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#10141e" /><Glow x={CX} y={800} r={800} k="B" o={0.2} />
+    {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={110 + i * 190} y={560} width={90} height={520} fill="#3a4258" stroke={INK} strokeWidth={5} />)}
+    <polygon points="60,560 540,420 1020,560" fill="#4a546e" stroke={INK} strokeWidth={6} /><rect x={60} y={1080} width={960} height={50} fill="#2a3042" stroke={INK} strokeWidth={5} />
+    <g transform={`translate(${CX} ${960 + Math.sin(f / 30) * 10}) scale(${1 + Math.sin(f / 45) * 0.02})`}>
+      <rect x={-250} y={-330} width={500} height={660} rx={18} fill="#6a3a2a" stroke={INK} strokeWidth={9} /><rect x={-215} y={-295} width={430} height={590} rx={10} fill="none" stroke="#c9a24a" strokeWidth={6} />
+      <Txt x={0} y={-60} s={110} c="#e8c060" stroke={0.1}>MS 408</Txt><Txt x={0} y={60} s={52} c="#c9a24a" stroke={0}>VOYNICH</Txt></g>
+    <Title t={t} y={430} s={62} c="#9ad0ff">YALE · BEINECKE LIBRARY</Title></g>);
+const voyVellum: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#1a1410" /><Glow x={CX} y={860} r={650} k="O" o={0.2} /><Motes f={f} c="#ffcf90" />
+    <g transform={`translate(${CX} 860) scale(${1 + Math.sin(f / 50) * 0.02})`}>
+      <path d="M -250,-320 Q -330,-380 -380,-260 Q -330,-120 -400,-20 Q -330,120 -390,260 Q -240,330 -150,360 Q 0,420 150,360 Q 240,330 390,260 Q 330,120 400,-20 Q 330,-120 380,-260 Q 330,-380 250,-320 Q 0,-400 -250,-320 Z" fill="#d8b878" stroke={INK} strokeWidth={9} />
+      {[0, 1, 2, 3].map((i) => <circle key={i} cx={-380 + (i % 2) * 760} cy={-250 + Math.floor(i / 2) * 520} r={16} fill="#6a4a2a" />)}
+      <Scribble x={-250} y={-180} w={500} h={340} rows={8} seed={6} sw={4} c="#5a3c22" draw={fadeIn(t, 0.4, 2.5)} /></g>
+    <Stamp x={CX} y={1250} t={t} at={0.8} c="#ffd23f" s={76} w={900} rot={-2}>CALFSKIN VELLUM</Stamp>
+    <Title t={t} y={430} s={78}>A GENUINE MEDIEVAL BOOK</Title></g>);
+const voyGlyphs: React.FC<SP> = ({ t, f }) => {
+  const seeds = [1, 2, 1, 3, 2, 1, 4, 3, 1, 2, 4, 1, 3, 2, 1, 5, 2, 1, 3, 4];
+  return <g><Dark c="#121420" /><Glow x={CX} y={860} r={700} k="B" o={0.15} />
+    {seeds.map((sd, i) => { const col = i % 4, row = Math.floor(i / 4), x = 150 + col * 200, y = 560 + row * 150; const hit = sd === 1 && (Math.floor(t * 1.2) % 2 === 0);
+      return <g key={i} transform={`translate(${x} ${y}) scale(${pop(t, i * 0.08, 0.35)})`}><rect x={-80} y={-55} width={160} height={110} rx={12} fill="#e8d3a0" stroke={hit ? "#ffd23f" : INK} strokeWidth={hit ? 9 : 5} /><Glyph x={-62} y={-40} w={124} h={80} seed={sd * 7} /></g>; })}
+    <Title t={t} y={430} c="#9ad0ff">REPEATED PATTERNS</Title></g>; };
+const voyBaths: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0e1a24" /><Glow x={CX} y={900} r={700} k="C" o={0.2} />
+    <path d="M 200,1000 Q 540,860 880,1000" stroke="#4ac0ff" strokeWidth={34} fill="none" /><path d="M 200,1000 Q 540,860 880,1000" stroke="#bfe8ff" strokeWidth={10} fill="none" strokeDasharray="30 26" strokeDashoffset={-f * 3} />
+    {[0, 1, 2].map((i) => { const x = 200 + i * 340, y = 1000; return <g key={i}>
+      <rect x={x - 130} y={y - 40} width={260} height={210} rx={40} fill="#2a6a9a" stroke={INK} strokeWidth={7} />
+      <circle cx={x} cy={y - 70 + Math.sin(f / 18 + i * 2) * 10} r={46} fill="#f2b27a" stroke={INK} strokeWidth={6} /><rect x={x - 38} y={y - 40} width={76} height={50} fill="#e8d3a0" stroke={INK} strokeWidth={5} />
+      <circle cx={x + 60} cy={y - 150 - ((f * 1.5 + i * 40) % 80)} r={10} fill="#bfe8ff" opacity={0.7} /></g>; })}
+    <Title t={t} y={430} s={72} c="#bfe8ff">BATHS & WATER CHANNELS</Title></g>);
+const voyHybrid: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#101a14" /><Glow x={CX} y={860} r={650} k="G" o={0.2} /><Motes f={f} c="#c8f0c0" />
+    <g transform={`translate(${CX} 900)`}>
+      <path d="M 0,380 C 40,180 -60,-20 0,-300" stroke="#4a6a2a" strokeWidth={16} fill="none" pathLength={1} strokeDasharray={`${fadeIn(t, 0.1, 1.2)} 1.001`} />
+      <g transform={`translate(-120 130) scale(${pop(t, 1.0)}) rotate(${Math.sin(f / 20) * 6})`}><ellipse rx={130} ry={46} fill="#7aa04a" stroke={INK} strokeWidth={6} /></g>
+      <g transform={`translate(130 0) scale(${pop(t, 1.4)}) rotate(${Math.sin(f / 24) * 6})`}><polygon points="-120,0 -60,-50 0,-20 60,-60 120,0 60,50 0,22 -60,56" fill="#a07ab0" stroke={INK} strokeWidth={6} /></g>
+      <g transform={`translate(-100 -150) scale(${pop(t, 1.8)}) rotate(${Math.sin(f / 22) * 6})`}><circle r={70} fill="#e0a050" stroke={INK} strokeWidth={6} /><circle r={30} fill="#7a4a20" /></g>
+      <g transform={`translate(0 -310) scale(${pop(t, 2.2)}) rotate(${f})`}>{[0, 1, 2, 3].map((i) => <rect key={i} x={-26} y={-80} width={52} height={80} fill="#c77ba0" stroke={INK} strokeWidth={5} transform={`rotate(${i * 90})`} />)}</g></g>
+    <g transform={`translate(${CX} 420) scale(${pop(t, 2.6)})`}><Txt x={0} y={0} s={120} c="#ffd23f" stroke={0.1}>?</Txt></g>
+    <Txt x={CX} y={1250} s={50} c="#c8f0c0" stroke={0.05}>NO CLEAN MATCH</Txt></g>);
+const voyFinger: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#14100c" />
+    <Folio t={t} f={f} rot={2}>
+      <Scribble x={-340} y={-420} w={680} h={840} rows={12} seed={9} c="#5a3c22" sw={4} />
+      <ellipse cx={340} cy={420} rx={260} ry={200} fill="#6a4a2a" opacity={0.35 * fadeIn(t, 0.3, 1.5)} />
+      {[0, 1, 2].map((i) => <g key={i} opacity={fadeIn(t, 0.5 + i * 0.5, 0.5)} transform={`translate(${220 + i * 90} ${260 + i * 70}) rotate(${-20 + i * 14})`}>{[0, 1, 2, 3, 4].map((k) => <ellipse key={k} rx={20 + k * 14} ry={30 + k * 18} fill="none" stroke="#3a2a18" strokeWidth={4} opacity={0.5} />)}</g>)}
+    </Folio>
+    <Title t={t} y={430} s={74} c="#ffd0a0">A WORKING REFERENCE</Title></g>);
+const voyCount: React.FC<SP> = ({ t, f }) => {
+  const a = Math.round(38000 * ease(fadeIn(t, 0.2, 2.8))), b = Math.round(9000 * ease(fadeIn(t, 1.0, 2.8)));
+  return <g><Dark c="#10121c" /><Glow x={CX} y={860} r={700} k="B" o={0.18} />
+    <Txt x={CX} y={760} s={170} c="#ffd23f" stroke={0.12}>{a.toLocaleString("en-US")}</Txt><Txt x={CX} y={850} s={52} c="#fff3df" stroke={0}>WORDS</Txt>
+    <Txt x={CX} y={1050} s={130} c="#9ad0ff" stroke={0.12}>{b.toLocaleString("en-US")}</Txt><Txt x={CX} y={1130} s={52} c="#fff3df" stroke={0}>UNIQUE WORD FORMS</Txt>
+    <rect x={140} y={1190} width={800} height={24} rx={12} fill="#2a3048" /><rect x={140} y={1190} width={800 * ease(fadeIn(t, 1.0, 2.8)) * 0.24} height={24} rx={12} fill="#9ad0ff" />
+    <Title t={t} y={430}>THE TEXT BY NUMBERS</Title></g>; };
+const voyBoard: React.FC<SP> = ({ t, f }) => {
+  const pins: [number, number][] = [[240, 640], [800, 600], [520, 900], [260, 1100], [820, 1080]];
+  const links: [number, number][] = [[0, 1], [1, 2], [2, 3], [0, 2], [2, 4], [3, 4]];
+  return <g><Dark c="#2a1f16" /><rect x={90} y={520} width={900} height={720} fill="#7a5a3a" stroke={INK} strokeWidth={8} />
+    {links.map(([a, b], i) => <line key={i} x1={pins[a][0]} y1={pins[a][1]} x2={pins[a][0] + (pins[b][0] - pins[a][0]) * fadeIn(t, 0.4 + i * 0.35, 0.5)} y2={pins[a][1] + (pins[b][1] - pins[a][1]) * fadeIn(t, 0.4 + i * 0.35, 0.5)} stroke="#e0402a" strokeWidth={6} />)}
+    {pins.map(([x, y], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${(i - 2) * 4}) scale(${pop(t, i * 0.2, 0.4)})`}><rect x={-80} y={-60} width={160} height={120} fill="#e8d3a0" stroke={INK} strokeWidth={5} /><Glyph x={-62} y={-40} w={124} h={80} seed={i * 5 + 2} /><circle cx={0} cy={-60} r={11} fill="#e0402a" stroke={INK} strokeWidth={3} /></g>)}
+    <Title t={t} y={430} c="#ffd23f">SOLUTIONS EVERYWHERE</Title></g>; };
+const voyHands: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#14120e" /><Glow x={CX} y={860} r={650} k="Y" o={0.15} />
+    <Paper x={CX} y={760} w={800} h={300} rot={-1} fill="#e8d3a0"><Scribble x={-360} y={-110} w={720} h={220} rows={4} seed={4} c="#4a3420" sw={5} draw={fadeIn(t, 0.2, 3)} /><Txt x={-320} y={-130} s={34} a="start" c="#8a3a2a" stroke={0}>HAND A</Txt></Paper>
+    <Paper x={CX} y={1100} w={800} h={300} rot={1} fill="#e2cd98"><Scribble x={-360} y={-110} w={720} h={220} rows={4} seed={17} c="#1a2a4a" sw={5} draw={fadeIn(t, 1.2, 3)} /><Txt x={-320} y={-130} s={34} a="start" c="#2a4a8a" stroke={0}>HAND B</Txt></Paper>
+    <Title t={t} y={430} c="#ffd23f">MORE THAN ONE HAND</Title></g>);
+const voyMystery: React.FC<SP> = ({ t, f }) => (
+  <g><Dark c="#0c0c18" /><Glow x={CX} y={860} r={750} k="Y" o={0.3} /><Burst f={f} cy={860} c="#ffd27a" n={16} />
+    {Array.from({ length: 12 }).map((_, i) => { const a = (i / 12) * Math.PI * 2 + f / 90, r = 330 + Math.sin(f / 30 + i) * 22; return <g key={i} transform={`translate(${CX + Math.cos(a) * r} ${860 + Math.sin(a) * r}) rotate(${a * 57})`}><rect x={-60} y={-40} width={120} height={80} rx={10} fill="#e8d3a0" stroke={INK} strokeWidth={5} /><Glyph x={-46} y={-28} w={92} h={56} seed={i + 3} /></g>; })}
+    <g transform={`translate(${CX} 860) scale(${pop(t, 0.2, 0.5) * (1 + Math.sin(f / 20) * 0.05)})`}><Txt x={0} y={90} s={320} c="#ffd23f" stroke={0.1}>?</Txt></g>
+    <Title t={t} y={430} c="#fff3df">STILL UNSOLVED</Title></g>);
+
 const voyThumb: React.FC<SP> = ({ t, f }) => (
   <g><Dark c="#14120e" /><Glow x={700} y={900} r={800} k="Y" o={0.25} />
     <g transform="rotate(6 760 1050)"><Paper x={760} y={1050} w={560} h={820} rot={0} fill="#e8d3a0"><Scribble x={-240} y={-340} w={480} h={680} rows={12} seed={2} c="#4a3420" sw={5} /></Paper></g>
@@ -505,25 +601,40 @@ const voyThumb: React.FC<SP> = ({ t, f }) => (
     <g transform="translate(70 170)"><Txt x={0} y={0} s={52} a="start" c="#fff3df">WAIT RG… WHAT?! FACTS</Txt></g></g>);
 
 const SCENES: Record<string, React.FC<SP>> = {
-  brand, subscribe, endCard, yourTake, thumbArt: voyThumb, voyPage, voyCarbon, voyWords, voyBotanic, voyZodiac, voyPharma, voyWear,
-  voyCodebreakers, voyTheories, voyConsensus, voyScribes, voyTimeline, voyMeaning, voyScan,
+  brand, subscribe, endCard, yourTake, thumbArt: voyThumb, voyPage: voyPage2, voyOpen, voyBook, voyVellum, voyCarbon, voyGlyphs, voyWords,
+  voyBotanic, voyZodiac, voyBaths, voyPharma, voyHybrid, voyWear, voyFinger, voyCount, voyCodebreakers, voyBoard, voyTheories,
+  voyConsensus, voyScribes, voyHands, voyTimeline, voyMeaning, voyMystery, voyScan,
 };
+const T = (k: "PLOT" | "CANON" | "SPOILER", t: string) => ({ k, t });
 const SHOTS: Shot[] = [
-  { id: "voyPage", at: [0, 0], tag: { k: "CANON", t: "MS 408 · YALE" } },
-  { id: "voyCarbon", at: [0, 2], tag: { k: "CANON", t: "RADIOCARBON 1404–1438" } },
-  { id: "voyWords", at: [0, 3], tag: { k: "PLOT", t: "THE SCRIPT" } },
-  { id: "voyBotanic", at: [1, 0], tag: { k: "PLOT", t: "STRANGE BOTANICALS" } },
-  { id: "voyZodiac", at: [1, 1], tag: { k: "CANON", t: "CELESTIAL DIAGRAMS" } },
-  { id: "voyPharma", at: [1, 2], tag: { k: "PLOT", t: "PHARMACEUTICAL JARS" } },
-  { id: "voyWear", at: [1, 3], tag: { k: "SPOILER", t: "HEAVILY THUMBED" } },
-  { id: "voyCodebreakers", at: [2, 0], tag: { k: "PLOT", t: "THE CODEBREAKERS" } },
-  { id: "voyTheories", at: [2, 1], tag: { k: "PLOT", t: "BOLD THEORIES" } },
-  { id: "voyConsensus", at: [2, 2], tag: { k: "SPOILER", t: "NO CONSENSUS" } },
-  { id: "voyScribes", at: [2, 3], tag: { k: "CANON", t: "MULTIPLE SCRIBES" } },
-  { id: "voyTimeline", at: [3, 0], tag: { k: "PLOT", t: "A TRAIL OF OWNERS" } },
-  { id: "voyMeaning", at: [3, 1], tag: { k: "PLOT", t: "WHAT IS IT?" } },
-  { id: "voyScan", at: [3, 2], tag: { k: "PLOT", t: "ZOOM IN ONLINE" } },
+  { id: "voyOpen", at: [0, 0], tag: T("PLOT", "SIX HUNDRED YEARS OLD") },
+  { id: "voyPage", at: [0, 0], dt: 6.2, tag: T("PLOT", "NOBODY CAN READ IT") },
+  { id: "voyBook", at: [0, 1], tag: T("CANON", "MS 408 · YALE") },
+  { id: "voyVellum", at: [0, 2], tag: T("CANON", "CALFSKIN VELLUM") },
+  { id: "voyCarbon", at: [0, 2], dt: 6.5, tag: T("CANON", "RADIOCARBON 1404–1438") },
+  { id: "voyGlyphs", at: [0, 3], tag: T("PLOT", "VOYNICHESE") },
+  { id: "voyWords", at: [0, 3], dt: 3.6, tag: T("PLOT", "NO KNOWN LANGUAGE") },
+  { id: "voyOpen", at: [1, 0], tag: T("PLOT", "A FIELD MANUAL?") },
+  { id: "voyBotanic", at: [1, 0], dt: 3.6, tag: T("PLOT", "HERBAL") },
+  { id: "voyZodiac", at: [1, 1], tag: T("CANON", "ASTRONOMICAL") },
+  { id: "voyBaths", at: [1, 1], dt: 4.6, tag: T("PLOT", "BALNEOLOGICAL") },
+  { id: "voyPharma", at: [1, 1], dt: 8.4, tag: T("PLOT", "PHARMACEUTICAL") },
+  { id: "voyHybrid", at: [1, 2], tag: T("SPOILER", "PLANTS THAT DON’T MATCH") },
+  { id: "voyWear", at: [1, 3], tag: T("SPOILER", "HEAVILY THUMBED") },
+  { id: "voyFinger", at: [1, 3], dt: 3.4, tag: T("PLOT", "A WORKING BOOK") },
+  { id: "voyCount", at: [2, 0], tag: T("CANON", "38,000 WORDS") },
+  { id: "voyGlyphs", at: [2, 0], dt: 6.2, tag: T("PLOT", "EERIE PATTERNS") },
+  { id: "voyCodebreakers", at: [2, 1], tag: T("PLOT", "THE CODEBREAKERS") },
+  { id: "voyBoard", at: [2, 1], dt: 4.2, tag: T("PLOT", "BOLD THEORIES") },
+  { id: "voyTheories", at: [2, 1], dt: 7.4, tag: T("PLOT", "CLAIMED SOLUTIONS") },
+  { id: "voyConsensus", at: [2, 2], tag: T("SPOILER", "NO CONSENSUS") },
+  { id: "voyScribes", at: [2, 3], tag: T("CANON", "MULTIPLE SCRIBES") },
+  { id: "voyHands", at: [2, 3], dt: 4.6, tag: T("CANON", "TWO HANDWRITINGS") },
+  { id: "voyTimeline", at: [3, 0], tag: T("PLOT", "A TRAIL OF OWNERS") },
+  { id: "voyBook", at: [3, 0], dt: 5.6, tag: T("CANON", "BEINECKE LIBRARY") },
+  { id: "voyMeaning", at: [3, 1], tag: T("PLOT", "WHAT IS IT?") },
+  { id: "voyMystery", at: [3, 1], dt: 6.2, tag: T("SPOILER", "STILL UNSOLVED") },
+  { id: "voyScan", at: [3, 2], tag: T("PLOT", "ZOOM IN ONLINE") },
   { id: "endCard", at: [3, 2], end: true, center: true },
 ];
-
 export { SCENES, SHOTS };
