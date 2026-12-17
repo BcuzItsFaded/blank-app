@@ -15,9 +15,10 @@ s12=r('kw2/s12.js'); s12h=s12[:s12.index('  /* ============ 1 — THE GRAB')]
 k3=r('kw3/s.js'); k3h=k3[:k3.index('  /* ============ 1 — SOMETHING IN THE DARK')]
 h4=r('kw4/h.js'); nbs=r('nb/s.js'); nbh=nbs[:nbs.index('  /* ============ 1 — THE BREATHING')]
 rv=r('rv2/s.js'); rv2h=rv[:rv.index('  /* ============ 1 — THE CELLAR')]
-js=first+"\n  const TM = "+json.dumps(TM)+";\n"+rest+r('kz/cast.js')+r('kz/cast2.js')+r('ll/lib.js')+r('kz/lib2.js')+kjh+kzh+r('kp/art_base.js')+r('kp/art.js')+kwh+s12h+k3h+h4+nbh+rv2h+r('az/helpers.js')+r('az/s.js')+"\n"+foot
+js=first+"\n  const TM = "+json.dumps(TM)+";\n"+rest+r('kz/cast.js')+r('kz/cast2.js')+r('ll/lib.js')+r('kz/lib2.js')+kjh+kzh+r('kp/art_base.js')+r('kp/art.js')+kwh+s12h+k3h+h4+nbh+rv2h+r('az2/helpers.js')+r('az2/s.js')+"\n"+foot
 head=r('kp/head.html').replace('Disneyland After Dark',"Escape Anomaly Stories: The Aztec Curse")
 svg=svg.replace('Kevin and Julian: Disneyland After Dark',"Escape Anomaly Stories: The Aztec Curse")
+head=head.replace('</style>','#stage{filter:contrast(1.3) saturate(.8) brightness(1.05) sepia(.12)}</style>',1)
 out=head+svg+js
 open('/home/user/blank-app/aztec-curse.html','w').write(out)
 print(len(out), TM['total'])

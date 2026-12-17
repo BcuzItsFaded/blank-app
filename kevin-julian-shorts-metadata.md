@@ -561,3 +561,25 @@ A 2-minute animated werewolf horror short from No One Sleeps Here.
 **Facebook caption:** Locked in. Chained from the outside. And something is waking up in the locker room. 🐺 Would you have opened the door? Watch till the end.
 
 **Pinned comment:** Marcus's last word was “Run.” Why do you think the creature said it too? 🐺 Comment your theory below, and “PART 2” if you want to know what happened next.
+
+---
+
+## Escape Anomaly Stories — THE AZTEC CURSE: RISE OF THE SACRIFICED
+
+**Title:** An Aztec Priest Woke the Dead in 1502… The Curse Is Still Alive 💀 | Escape Anomaly Stories
+
+**Description:**
+Tenochtitlan, 1502. A priest performs a forbidden ritual before an obsidian idol and awakens something even the gods feared. The sacrificed rise, the great city falls, and one jaguar warrior climbs the Temple of Death to end it. Centuries later, in modern Mexico City, an archaeologist touches a piece of black stone…
+
+A 2-minute dark graphic-novel animated horror short from Escape Anomaly Stories.
+👉 Subscribe for more anomalies from history. Would YOU have touched the stone?
+
+**Hashtags:** #AztecCurse #ZombieApocalypse #AnimatedHorror #AncientHorror #EscapeAnomalyStories #ScaryStories #HorrorShorts #Shorts
+
+**Tags:** escape anomaly stories, aztec curse, rise of the sacrificed, aztec zombies, tenochtitlan 1502, ancient horror, animated horror, zombie apocalypse, jaguar warrior, mictlan, aztec mythology horror, graphic novel animation, horror shorts, scary story animated, mexico city curse
+
+**TikTok caption:** 1502: the dead rose in Tenochtitlan. Today, the curse found a new host 💀🗿 #aztec #horror #zombie #animation #scarystories #escapeanomalystories #fyp
+
+**Facebook caption:** In 1502, an Aztec priest woke something that should have stayed buried. The dead rose. A city fell. One warrior fought to stop it… but the curse never truly died. 💀 #AztecCurse #ZombieApocalypse #AnimatedHorror #AncientHorror #EscapeAnomalyStories #ScaryStories #HorrorShorts
+
+**Pinned comment:** The idol shattered… so how did the curse survive 500 years? 🗿 Comment your theory, and "PART 2" if you want to see what the archaeologist becomes.
