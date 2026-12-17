@@ -1,11 +1,11 @@
 // ---------------- scenes ----------------
-const walk = (ts, hz = .9, amp = .8) => poseWalk(ts, { hz, amp });
+const walk = (ts, hz = .55, amp = .8) => poseWalk(ts, { hz, amp });
 const T_ = (k, a, b) => Math.max(0, Math.min(1, (k - a) / (b - a)));
 function titleCard(g, t) { const a = 1 - ssd(t, 3.0, 3.8); if (a <= .01) return; word(g, 'THE GUARDIANS', 96, '#efe2c0', 960, 170, t, T.title, { gap: .05, shadow: 1.6, alpha: a }); word(g, 'OF THE WOODS', 96, '#efe2c0', 960, 290, t, T.title + .5, { gap: .05, shadow: 1.6, alpha: a }); }
 function sceneTrail(g, t) {
   const cam = t * 9; forest(g, t, { mode: 'morn', path: { px: 930, bend: .4 }, cam, ferns: 10, flowers: 9 });
   const u = T_(t, 1.2, 5.6), x = lerp(1500, 620, eio(u)), mv = u > 0 && u < 1, ts = st(t);
-  trav(g, t, x, 960, 1.3, -1, { pose: mv ? walk(ts, .9, .8) : poseIdle(ts), expr: t > T.eyes + .4 ? 'surprise' : 'smile' });
+  trav(g, t, x, 960, 1.3, -1, { pose: mv ? walk(ts, .42, .8) : u >= 1 ? { ...poseIdle(ts), head: .28 * Math.sin(ts * 1.9) * (t < T.eyes ? 1 : 0) - (t > T.eyes ? .1 : 0), sF: F(.1) } : poseIdle(ts), expr: t > T.eyes + .4 ? 'surprise' : 'smile' });
   wash(g, .3 * ssd(t, T.notAlone, T.notAlone + 1), '0,12,12'); eyesAt(g, t, 1560, 840, 1.5, T.eyes); eyesAt(g, t, 300, 790, 1.3, T.eyes + .5); eyesAt(g, t, 1180, 720, 1, T.eyes + 1.0);
   titleCard(g, t); tg(g, 'OFF THE MAIN TRAIL', 470, 420, t, T.offTrail, 2.6, { size: 48, to: [x - 40, 700] }); tg(g, 'A QUIET RIVERBEND', 1470, 420, t, T.riverbend, 2.4, { size: 48, rot: .02 }); tg(g, "YOU AREN'T ALONE", 960, 160, t, T.notAlone, 2.6, { size: 54 });
 }
@@ -13,7 +13,7 @@ function sceneRiver(g, t) {
   const u = t - 9.6; forest(g, t, { mode: 'dusk', river: { rx: 1260 }, cam: u * 8, flies: 16, ferns: 7 });
   trav(g, t, 420, 960, 1.25, 1, { pose: poseIdle(st(t)), expr: 'smile' });
   eyesAt(g, t, 1560, 790, 1.4, 11.2, { until: 13.6 }); eyesAt(g, t, 290, 720, 1.2, 14.6);
-  if (t > 13.8) { const k = ssd(t, 13.8, 14.2); chan(g, t, 1440, 980, .75 * (.3 + .7 * k), -1, { pose: t > 14.6 ? { ...poseIdle(st(t)), sF: F(2.0 + .4 * Math.sin(st(t) * 9)), eF: F(.6) } : poseIdle(st(t)), alpha: k, expr: 'smile', glowEyes: false }); puffBurst(g, 1440, 960, t, 13.8, { n: 6, r: 90, s: .8 }); }
+  if (t > 13.8) { const pq = T_(t, 13.8, 14.5), wave = t > 14.6 ? { ...poseIdle(st(t)), sF: F(2.0 + .4 * Math.sin(st(t) * 9)), eF: F(.6) } : poseIdle(st(t)); chan(g, t, 1440, 980, .75, -1, { pose: wave, alpha: Math.min(1, pq * 4), expr: 'smile', glowEyes: false, sq: [Math.max(.05, elastic(pq)) * (1 - .15 * Math.sin(pq * 9) * (1 - pq)), Math.max(.05, elastic(pq)) * (1 + .18 * Math.sin(pq * 9) * (1 - pq))] }); puffBurst(g, 1440, 960, t, 13.8, { n: 6, r: 90, s: .8 }); }
   tg(g, 'MEXICAN & MESOAMERICAN FOLKLORE', 960, 150, t, T.folk, 3.4, { size: 44 });
   const a = (1 - ssd(t, 16.2, 17.0)) * 1; if (a > .01) word(g, 'CHANEQUES', 132, '#efe2c0', 960, 220, t, T.chan, { gap: .06, shadow: 1.8, alpha: a });
   tg(g, 'THE EARTH', 330, 320, t, T.earth, 2.6, { size: 46, to: [330, 900] }); tg(g, 'FORESTS', 960, 330, t, T.forests, 2.4, { size: 46, to: [1050, 620] }); tg(g, 'FLOWING WATER', 1560, 360, t, T.flowing, 2.2, { size: 46, rot: .02, to: [1200, 900] });
@@ -21,19 +21,19 @@ function sceneRiver(g, t) {
 function sceneSpirits(g, t) {
   const u = t - 19, ts = st(t); forest(g, t, { mode: 'morn', path: { px: 980, bend: -.35 }, cam: u * 7, ferns: 11, flowers: 12 });
   trav(g, t, 520, 960, 1.1, 1, { pose: poseIdle(ts), expr: 'surprise' });
-  chan(g, t, 840, 960, .75, -1, { pose: poseIdle(ts, { k: 1 }), cast: K.cqA });
-  const dash = (k, t0, y, cast, s) => { const q = (t - t0) / 2.6; if (q < 0 || q > 1) return; const x = lerp(2150, -250, q), p = poseWalk(ts, { hz: 2.8, amp: 1.5 }); for (let j = 1; j <= 4; j++) { gg_streak(g, x + 90 * j * .6, y - 100 - j * 4, 120 - j * 14, .35 - j * .06); } chan(g, t, x, y, s, -1, { pose: { ...p, lean: .22 }, cast, expr: 'surprise' }); const p0 = Math.floor(t * 5) / 5, x0 = lerp(2150, -250, (p0 - t0) / 2.6); if (p0 > t0) puffBurst(g, x0 + 60, y - 6, t, p0, { n: 3, r: 40, s: .5, a: .6 }); };
+  chan(g, t, 840, 960, .75, -1, { pose: poseIdle(ts, { k: 1 }), cast: K.cqA, hop: 26, k: 1 });
+  const dash = (k, t0, y, cast, s) => { const q = (t - t0) / 2.6; if (q < 0 || q > 1) return; const x = lerp(2150, -250, q), p = poseWalk(ts, { hz: 2.8, amp: 1.5 }); for (let j = 1; j <= 4; j++) { gg_streak(g, x + 90 * j * .6, y - 100 - j * 4, 120 - j * 14, .35 - j * .06); } chan(g, t, x, y, s, -1, { pose: { ...p, lean: .22 }, cast, expr: 'surprise', vx: 920 }); const p0 = Math.floor(t * 5) / 5, x0 = lerp(2150, -250, (p0 - t0) / 2.6); if (p0 > t0) puffBurst(g, x0 + 60, y - 6, t, p0, { n: 3, r: 40, s: .5, a: .6 }); };
   dash(0, 22.2, 1000, K.cqB, .75); dash(1, 22.9, 940, K.cqC, .62); dash(2, 23.6, 1020, K.cqA, .8);
-  if (t > 25.0) { const k = ssd(t, 25.0, 25.4); chan(g, t, 1560, 940, .75, -1, { pose: { ...poseIdle(ts), sF: F(1.2), eF: F(.2) }, cast: K.cqB, alpha: k, glowEyes: false }); chan(g, t, 1740, 950, .6, -1, { pose: poseIdle(ts, { k: 2 }), cast: K.cqC, alpha: k }); }
+  if (t > 25.0) { const k = ssd(t, 25.0, 25.4); chan(g, t, 1560, 940, .75, -1, { pose: { ...poseIdle(ts), sF: F(1.2 + .5 * Math.sin(ts * 7)), eF: F(.2) }, cast: K.cqB, alpha: k, glowEyes: false, hop: 24, k: 2 }); chan(g, t, 1740, 950, .6, -1, { pose: poseIdle(ts, { k: 2 }), cast: K.cqC, alpha: k, hop: 30, k: 4 }); }
   tg(g, 'CHILD-SIZED', 380, 250, t, T.child, 2.4, { size: 52, to: [840, 700] }); tg(g, 'QUICK ON THEIR FEET', 1400, 250, t, T.quick, 2.6, { size: 52, rot: .02 }); tg(g, 'WHERE HUMAN PATHS MEET NATURE', 960, 180, t, T.meet, 3.4, { size: 46 });
 }
 function gg_streak(gg, x, y, l, a) { if (a <= 0) return; gg.save(); gg.setTransform(1, 0, 0, 1, 0, 0); gg.globalAlpha = a; gg.strokeStyle = '#efe2c0'; gg.lineWidth = 5; gg.lineCap = 'round'; gg.beginPath(); gg.moveTo(x, y); gg.lineTo(x + l, y); gg.stroke(); gg.restore(); }
 function sceneGuardians(g, t) {
   const u = t - 29, ts = st(t); forest(g, t, { mode: 'morn', river: { rx: 1500 }, cam: u * 5, ferns: 8 });
   const k = ssd(t, 29.2, 29.9), pulse = 1 + .1 * Math.sin(ts * 2.2); gl(g, 900, 700, 620 * pulse, 'rgba(130,255,170,1)', .5 * k);
-  chan(g, t, 900, 990, 1.3, 1, { pose: { ...poseIdle(ts), ...RAISE, sF: F(3.0 + .1 * Math.sin(ts * 2)) }, expr: 'determined', alpha: Math.max(.01, k) });
+  { const ra = eio(T_(t, 29.7, 30.5)), lerpP = (a, b) => a + (b - a) * ra, ip = poseIdle(ts); chan(g, t, 900, 990, 1.3, 1, { pose: { ...ip, sF: lerpP(ip.sF, F(3.0 + .1 * Math.sin(ts * 2))), eF: lerpP(ip.eF, F(.1)), sB: lerpP(ip.sB, F(2.7)), eB: lerpP(ip.eB, F(.1)), head: lerpP(ip.head, -.12), bob: ip.bob - 8 * ra * (.5 + .5 * Math.sin(ts * 2.4)) }, expr: ra > .6 ? 'determined' : 'smile', alpha: Math.max(.01, k) }); }
   if (t > T.crops - .2) { for (let j = 0; j < 4; j++) { const gr = ssd(t, T.crops + j * .22, T.crops + j * .22 + 1.2); put(g, K.corn, mul(Tm(210 + j * 110, 950 + (j % 2) * 20), S(1.1 * (.1 + .9 * gr), 1.2 * gr + .05)), { shadow: .6 }); } }
-  if (t > T.wild - .3) { const q = ssd(t, T.wild - .3, T.wild + 1.4), bob = Math.abs(Math.sin(ts * 3)) * 4; put(g, K.deer, mul(Tm(lerp(2100, 1560, q), 925 - bob), S(-1.0, 1.0)), { shadow: .8 });
+  if (t > T.wild - .3) { const q = ssd(t, T.wild - .3, T.wild + 1.4), bob = Math.abs(Math.sin(ts * 3)) * 4; put(g, K.deer, mul(Tm(lerp(2100, 1560, q), 925 - bob), mul(R(Math.sin(ts * 3) * .03 * (q < 1 ? 1 : 0)), S(-1.0, 1.0))), { shadow: .8 });
     const bx = lerp(1700, -100, T_(t, T.wild, T.wild + 3.4)), by = 260 + Math.sin(ts * .9) * 40; if (t > T.wild && bx > -100) put(g, K.bird, mul(Tm(bx, by), S(-1.1, 1.1 * (.5 + .5 * Math.cos(ts * 9)) + .3)), { shadow: .4 }); }
   if (t > T.water) for (let j = 0; j < 5; j++) { const q = ((ts * .9 + j * .21) % 1), x = 1320 + j * 70, y = 300 + q * 600; put(g, K.drop, mk(x, y, 1.5), { shadow: 0, alpha: Math.sin(Math.PI * q) }); }
   const w = 1 - ssd(t, 33.0, 33.8); if (w > .01) word(g, 'GUARDIANS', 140, '#efe2c0', 960, 160, t, T.guard, { gap: .06, shadow: 1.8, alpha: w });
@@ -43,8 +43,7 @@ function sceneDeities(g, t) {
   const ts = st(t); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const sg = g.createLinearGradient(0, 0, 0, H); sg.addColorStop(0, '#08201f'); sg.addColorStop(1, '#173a2c'); g.fillStyle = sg; g.fillRect(0, 0, W, H); g.restore();
   for (const [x, y, c] of [[560, 480, 'rgba(120,200,255,1)'], [1360, 480, 'rgba(255,190,90,1)']]) gl(g, x, y, 520, c, .22 * ssd(t, T.rain, T.rain + 1));
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#1d3a2a'; g.fillRect(0, 900, W, 200); g.restore();
-  const a1 = ssd(t, T.rain - .6, T.rain), a2 = ssd(t, T.earthG - .6, T.earthG);
-  if (a1 > 0) put(g, K.slabRain, mul(Tm(560, 470 + 80 * (1 - a1)), S(1.25)), { shadow: 1.2, alpha: a1 }); if (a2 > 0) put(g, K.slabEarth, mul(Tm(1360, 470 + 80 * (1 - a2)), S(1.25)), { shadow: 1.2, alpha: a2 });
+    const d1 = dropIn(t, T.rain - .7, 800, .5), d2 = dropIn(t, T.earthG - .7, 800, .5); if (d1) { put(g, K.slabRain, mul(Tm(560, 470 + d1.dy), S(1.25)), { shadow: 1.2 }); puffBurst(g, 560, 780, t, T.rain - .2, { n: 7, r: 140, s: 1.1 }); } if (d2) { put(g, K.slabEarth, mul(Tm(1360, 470 + d2.dy), S(1.25)), { shadow: 1.2 }); puffBurst(g, 1360, 780, t, T.earthG - .2, { n: 7, r: 140, s: 1.1 }); }
   if (t > T.rain + 1) for (let j = 0; j < 14; j++) { const q = (ts * .55 + j * .0713 * 3) % 1, x = 330 + (j % 7) * 70 + 30 * Math.sin(j), y = 700 + q * 280; put(g, K.drop, mk(x, y, 1.6), { shadow: 0, alpha: Math.min(1, q * 6) * (1 - q * .5) * ssd(t, T.rain + 1, T.rain + 2) }); }
   if (t > T.earthG) for (let j = 0; j < 12; j++) { const q = (ts * .3 + j / 12) % 1; gl(g, 1160 + (j * 53) % 400, 900 - q * 260, 24, 'rgba(255,200,100,1)', .6 * Math.sin(Math.PI * q)); }
   const grow = ssd(t, T.tend, T.tend + 2.6); put(g, K.sap, mul(Tm(1130, 985), S(.35 + 1.25 * grow, .15 + 1.4 * grow)), { shadow: .6 }); if (grow > 0 && grow < 1) gl(g, 1130, 860, 160, 'rgba(180,255,170,1)', .4);
@@ -58,7 +57,7 @@ function sceneCare(g, t) {
   chan(g, t, 1400, 950, .75, -1, { pose: t > T.gust - .4 ? { ...poseIdle(ts), ...RAISE } : { ...poseIdle(ts), head: .1 * Math.sin(ts * 3) }, cast: K.cqB, glowEyes: false });
   // the careless one: walks in, tosses a can, gets blown back by a gust of leaves
   const wx = t < T.gust ? lerp(2100, 1100, eio(T_(t, 50.2, 52.6))) : lerp(1100, 1800, eio(T_(t, T.gust, T.gust + 1.4)));
-  if (t > 50.2 && t < 54.6) trav(g, t, wx, 990, 1.05, t < T.gust ? -1 : -1, { cast: K.tvB, pose: t < T.gust + 1.4 ? { ...walk(ts, 1.0, .9), lean: t > T.gust ? -.25 : .07 } : poseIdle(ts), expr: t > T.gust ? 'surprise' : 'smile', alpha: 1 - ssd(t, 54.0, 54.6) });
+  if (t > 50.2 && t < 54.6) trav(g, t, wx, 990, 1.05, t < T.gust ? -1 : -1, { cast: K.tvB, pose: t < T.gust + 1.4 ? { ...walk(ts, .5, .9), lean: t > T.gust ? -.25 : .07 } : poseIdle(ts), expr: t > T.gust ? 'surprise' : 'smile', alpha: 1 - ssd(t, 54.0, 54.6) });
   if (t > 51.8 && t < 54) { const q = T_(t, 51.8, 52.7), cx = lerp(1090, 720, q), cy = 760 - Math.sin(q * Math.PI) * 140 + q * 130; if (q < 1) put(g, K.canteen, mul(Tm(cx, cy), R(q * 9)), { shadow: .4 }); else { const r = T_(t, T.gust, T.gust + 1.4); put(g, K.canteen, mul(Tm(lerp(720, 1500, r), 900 - Math.sin(r * Math.PI) * 220), R(r * -9)), { shadow: .4 }); } }
   if (t > T.gust && t < T.gust + 2.4) { const q = T_(t, T.gust, T.gust + 1.6); for (let j = 0; j < 22; j++) { const x = lerp(1250, 2000, ((q * 1.2 + j * .047) % 1)), y = 700 + j * 14 + Math.sin(ts * 5 + j) * 50; put(g, j % 2 ? K.lfA : K.lfB, mul(Tm(x, y), mul(R(ts * 4 + j), S(.22))), { shadow: 0, alpha: Math.sin(Math.PI * Math.min(1, q * 1.4)) }); } }
   if (t > T.twig) { const q = T_(t, T.twig, T.twig + .7); put(g, K.twigA, mul(Tm(1000 - 30 * q, 1040 + 10 * q), R(-.4 * q)), { shadow: .4 }); put(g, K.twigB, mul(Tm(1000 + 30 * q, 1040 + 10 * q), R(.4 * q)), { shadow: .4 }); eyesAt(g, t, 1560, 760, 1, T.twig + .2); eyesAt(g, t, 340, 740, .9, T.twig + .5); }
@@ -72,7 +71,7 @@ function trickWorld(g, t, o = {}) {
   const wx = t < 66.4 ? lerp(300, 980, T_(t, 61.0, 66.4)) : 980, walking = t > 61.0 && t < 66.4;
   if (t > 60.8) {
     const hatGone = t > T.hide, hatQ = T_(t, T.hide, T.hide + 1.2), canQ = T_(t, T.hide + 1.0, T.hide + 2.2);
-    const r = trav(g, t, wx, 975, 1.1, lost ? spin : 1, { hat: !hatGone, pack: true, pose: walking ? walk(ts, 1.0, .9) : lost ? { ...poseIdle(ts), head: .25 * Math.sin(ts * 6), sF: F(.9), eF: F(1.2) } : hatGone ? { ...poseIdle(ts), sF: F(2.6), eF: F(1.8) } : poseIdle(ts), expr: hatGone ? 'surprise' : 'smile' });
+    const r = trav(g, t, wx, 975, 1.1, lost ? spin : 1, { hat: !hatGone, pack: true, pose: walking ? walk(ts, .45, .9) : lost ? { ...poseIdle(ts), head: .25 * Math.sin(ts * 6), sF: F(.9), eF: F(1.2) } : hatGone ? { ...poseIdle(ts), sF: F(2.6), eF: F(1.8) } : poseIdle(ts), expr: hatGone ? 'surprise' : 'smile' });
     if (hatGone && hatQ < 1) { const h0 = ap(r.Ms.head, [4, -118]), x = lerp(h0[0], 1500, eio(hatQ)), y = lerp(h0[1], 780, hatQ) - Math.sin(hatQ * Math.PI) * 240; put(g, K.hatT, mul(Tm(x, y), R(hatQ * 12)), { shadow: .5 }); if (hatQ > .9) puffBurst(g, 1500, 800, t, T.hide + 1.1, { n: 5, r: 70, s: .8 }); }
     if (t > T.hide + 1.0 && canQ < 1) { const c0 = ap(r.Ms.torso, [30, -30]), x = lerp(c0[0], 300, eio(canQ)), y = lerp(c0[1], 800, canQ) - Math.sin(canQ * Math.PI) * 180; put(g, K.canteen, mul(Tm(x, y), R(-canQ * 10)), { shadow: .5 }); if (canQ > .9) puffBurst(g, 300, 820, t, T.hide + 2.1, { n: 5, r: 70, s: .8 }); }
   }
@@ -113,7 +112,7 @@ function sceneClose(g, t) {
   put(gg, K.logsF, mk(960, 940, 1.8), { shadow: .6 }); put(gg, K.fireP, mul(Tm(960, 925), S(1.5 * fa, 1.5 * fl)), { shadow: 0 }); put(gg, K.fireP2, mul(Tm(960, 925), S(1.3 * fa, 1.3 * fl)), { shadow: 0 });
   put(gg, K.log, mk(600, 905, 1.2), { shadow: .6 }); put(gg, K.log, mk(1320, 905, 1.2), { shadow: .6 });
   trav(gg, t, 620, 940, 1.0, 1, { cast: K.tvIn, pose: { ...poseIdle(ts), ...SIT }, expr: 'smile' }); trav(gg, t, 1300, 940, 1.0, -1, { cast: K.tvW, pose: { ...poseIdle(ts, { k: 2 }), ...SIT }, expr: 'smile', pack: false, hat: false });
-  smokeCol(gg, 960, 860, t, 3, { n: 5, rise: 380, s: 1.3, a: .25, sp: .12, drift: 70 });
+  embers(gg, t, 960, 880); smokeCol(gg, 960, 860, t, 3, { n: 5, rise: 380, s: 1.3, a: .25, sp: .12, drift: 70 });
   const eyes = [[220, 640], [420, 560], [1500, 600], [1720, 700], [1120, 540], [780, 520], [90, 760], [1860, 580], [1350, 470], [560, 690], [1620, 520], [300, 480], [980, 470], [1790, 840]];
   eyes.forEach(([x, y], i) => eyesAt(gg, t, x, y, 1.0 + (i % 3) * .2, 101.4 + i * .65, { a: .95 }));
   wash(gg, .14, '2,6,20');

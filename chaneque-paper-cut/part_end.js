@@ -2,14 +2,25 @@
 const FN = { trail: sceneTrail, river: sceneRiver, spirits: sceneSpirits, guardians: sceneGuardians, deities: sceneDeities, care: sceneCare, trick: sceneTrick, upside: sceneUpside, charm: sceneCharm, close: sceneClose };
 const sceneAt = t => { for (let i = SC.length - 1; i >= 0; i--) if (t >= SC[i][0]) return i; return 0; };
 function drawScene(gg, i, t) { const [a, b, name] = SC[i]; FN[name](gg, Math.min(t, b - .001 + (i === SC.length - 1 ? 99 : 0))); }
-function render(t) {
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; noShadow(g);
+const [ZCc, ZC] = canvas(W, H);
+function leafWipe(gg, i, t, u, D) {      // the new scene is revealed behind a ragged edge of sweeping leaves
+  const p = eio(u / D), dir = i % 2 ? 1 : -1, edge = dir > 0 ? -260 + (W + 520) * p : W + 260 - (W + 520) * p, wob = y => 70 * Math.sin(y * .011 + p * 9) + 40 * Math.sin(y * .027 - p * 5);
+  OC.setTransform(1, 0, 0, 1, 0, 0); OC.clearRect(0, 0, W, H); drawScene(OC, i, t);
+  gg.save(); gg.setTransform(1, 0, 0, 1, 0, 0); gg.beginPath(); gg.moveTo(dir > 0 ? -50 : W + 50, -50); for (let y = -50; y <= H + 50; y += 30) gg.lineTo(edge + wob(y), y); gg.lineTo(dir > 0 ? -50 : W + 50, H + 50); gg.closePath(); gg.clip(); gg.drawImage(OCc, 0, 0); gg.restore();
+  for (let k = 0; k < 22; k++) { const y = k / 21 * (H + 120) - 60, lag = (rnd(k, 81) - .5) * 220, x = edge + wob(y) + lag * dir, sc = .55 + rnd(k, 82) * .7; put(gg, K.lfA, mul(Tm(x, y), mul(R(p * 7 * (k % 2 ? 1 : -1) + k), S(dir * sc, sc))), { shadow: .8, alpha: Math.min(1, p * 6) * Math.min(1, (1 - p) * 6 + .35) }); }
+  for (let k = 0; k < 14; k++) { const y = rnd(k, 83) * H, x = edge + wob(y) + (rnd(k, 84) - .5) * 520 * dir; put(gg, K.leaf1[k % 4], mul(Tm(x, y), mul(R(p * 10 + k), S(1.4 + rnd(k, 85)))), { shadow: .4, alpha: Math.sin(Math.PI * p) }); }
+}
+function compose(gg, t) {
+  gg.setTransform(1, 0, 0, 1, 0, 0); gg.globalAlpha = 1; gg.globalCompositeOperation = 'source-over'; gg.filter = 'none'; noShadow(gg);
   const i = sceneAt(t), [t0, , name, tr] = SC[i], D = tr === 'fade' ? .9 : .75, u = t - t0;
-  if (i > 0 && tr !== 'cut' && u < D) {
-    const p = eio(u / D), prev = SC[i - 1][2];
-    drawScene(g, i - 1, t0 - .001);
-    OC.setTransform(1, 0, 0, 1, 0, 0); OC.clearRect(0, 0, W, H); drawSceneTo(OC, i, t); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = p; g.drawImage(OCc, 0, 0); g.restore();
-  } else drawScene(g, i, t);
+  if (i > 0 && tr !== 'cut' && u < D) { drawScene(gg, i - 1, t0 - .001); leafWipe(gg, i, t, u, D); } else drawScene(gg, i, t);
+}
+function render(t) {
+  compose(ZC, t);
+  const shake = shakeOf(t, T.twig, 9, .5) + shakeOf(t, T.flip, 8, .7) + shakeOf(t, 66.4, 5, .4) + shakeOf(t, 93.0, 5, .4) + shakeOf(t, T.rain - .2, 7, .4) + shakeOf(t, T.earthG - .2, 7, .4);
+  const z = 1.055 + .03 * Math.sin(t * .27) + .008 * Math.sin(t * .9), px = Math.sin(t * .21) * 16 + shake * .8, py = Math.sin(t * .17 + 1) * 9 + shake * .5, rot = Math.sin(t * .13) * .004 + shake * .0006;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; noShadow(g); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(960 + px, 540 + py); g.rotate(rot); g.scale(z, z); g.translate(-960, -540); g.drawImage(ZCc, 0, 0); g.restore();
   const fo = ssd(t, T.fade, DUR - .3); if (fo > 0) wash(g, fo, '0,0,0');
   if (!qs.get('nosub')) drawSubs(g, t, CUES);
 }
