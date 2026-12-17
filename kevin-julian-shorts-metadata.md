@@ -517,3 +517,25 @@ Original simplified animation made for this channel. Not affiliated with or endo
 **Facebook caption:** Secret Wars has had three big eras: the 1984 original that gave Spider-Man his black costume, Hickman's 2015 event where Doctor Doom ruled Battleworld, and the brand-new 2025 Battleworld miniseries. Here's all of it in under three minutes, plus where to start reading. 📚⚔️
 
 **Pinned comment:** 1984 or 2015: which Secret Wars is better? 👇
+
+---
+
+## No One Sleeps Here — THE CURE
+
+**Title:** She Went Back in Time to Cure the Zombie Plague… She Started It 🧟 | No One Sleeps Here
+
+**Description:**
+2089. The outbreak has already won. Dr. Elena Voss injects herself with the only living sample of the cure and travels back to 2029 to stop it before it starts. But the pod lands in London, 1665… and she's carrying more than the cure.
+
+A 2-minute animated horror short from No One Sleeps Here.
+👉 Subscribe for a new nightmare every week. Would YOU have opened the pod?
+
+**Hashtags:** #NoOneSleepsHere #HorrorShorts #ZombieStory #TimeTravel #AnimatedHorror #GreatPlague #ScaryStories #Shorts
+
+**Tags:** no one sleeps here, the cure, horror short, animated horror, zombie animation, time travel horror, great plague 1665, plague zombie, scary story animated, twist ending horror, zombie outbreak, horror shorts, creepy cartoon, animated scary story, london 1665
+
+**TikTok caption:** She went back to cure the plague… she WAS the plague 🧟‍♀️⏳ #horror #zombie #timetravel #animation #scarystories #noonesleepshere #fyp
+
+**Facebook caption:** In 2089 the dead won. One doctor went back in time with the cure. The pod landed in London, 1665… The Great Plague began 364 years early. 🧟 Watch till the end.
+
+**Pinned comment:** Was it the cure… or was SHE the outbreak all along? 🩸 Comment "PART 2" if you want to see what happened next in 1665.
