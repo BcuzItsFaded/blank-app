@@ -583,3 +583,25 @@ A 2-minute dark graphic-novel animated horror short from Escape Anomaly Stories.
 **Facebook caption:** In 1502, an Aztec priest woke something that should have stayed buried. The dead rose. A city fell. One warrior fought to stop it… but the curse never truly died. 💀 #AztecCurse #ZombieApocalypse #AnimatedHorror #AncientHorror #EscapeAnomalyStories #ScaryStories #HorrorShorts
 
 **Pinned comment:** The idol shattered… so how did the curse survive 500 years? 🗿 Comment your theory, and "PART 2" if you want to see what the archaeologist becomes.
+
+---
+
+## Escape Anomaly Stories — THE AZTEC CURSE II: THE BLACK-EYED ONE (Part 2)
+
+**Title:** The Archaeologist Came Back… With Black Eyes 💀 Mexico City Falls | Aztec Curse Part 2
+
+**Description:**
+Three nights after the cursed obsidian fragment was found, Doctor Daniel Reyes stops answering his phone. Something ancient is wearing his face, and the curse spreads through the Mexico City Metro. Sofia runs with the stone, a 500-year-old guardian waits in the ruins of Templo Mayor, and the sky tears open over the Zócalo. But when the dead fall silent… one body is missing.
+
+A 2-minute dark graphic-novel animated horror short from Escape Anomaly Stories (Part 2 of The Aztec Curse).
+👉 Follow for more. PART 3 is an EXCLUSIVE FULL EPISODE. Where is Daniel? 👇
+
+**Hashtags:** #AztecCurse #AztecCurse2 #ZombieApocalypse #AnimatedHorror #AncientHorror #EscapeAnomalyStories #ScaryStories #HorrorShorts #Shorts
+
+**Tags:** aztec curse part 2, the black-eyed one, escape anomaly stories, aztec zombies, mexico city zombie outbreak, zocalo horror, templo mayor, jaguar warrior ghost, obsidian curse, animated horror, zombie apocalypse, graphic novel animation, horror shorts, scary story animated, part 3 exclusive episode
+
+**TikTok caption:** Part 2: the curse hits Mexico City… and one body is MISSING 💀🗿 Part 3 = exclusive full episode, follow! #aztec #horror #zombie #animation #scarystories #escapeanomalystories #fyp
+
+**Facebook caption:** Three nights after the stone was found, Daniel stopped answering. Now the dead fill the Metro, the sky is tearing open over the Zócalo… and when the sun comes up, one body is missing. 💀 Part 3 is an EXCLUSIVE full episode. Follow for more! #AztecCurse #ZombieApocalypse #AnimatedHorror #AncientHorror #EscapeAnomalyStories #ScaryStories #HorrorShorts
+
+**Pinned comment:** WHERE IS DANIEL? 👀 Comment your theory, and "PART 3" if you want the exclusive full episode. Follow so you don't miss it!
