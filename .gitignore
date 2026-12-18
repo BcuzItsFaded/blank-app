@@ -175,3 +175,5 @@ wait-rg-lake-peigneur-short/node_modules/
 wait-rg-lake-peigneur-short/public/audio/mix.wav
 **/out/render.log
 voynich-manuscript/node_modules/
+wow-signal/node_modules/
+wow-signal/public/audio/mix.wav

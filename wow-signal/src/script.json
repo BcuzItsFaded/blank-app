@@ -1,0 +1,77 @@
+{
+ "show": "WAIT RG… WHAT?! FACTS",
+ "sub": "",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "gap": 0.42,
+ "secgap": 1.1,
+ "lead": 0.5,
+ "tail": 3.2,
+ "sections": [
+  {
+   "title": "THE SIGNAL",
+   "clock": "",
+   "lines": [
+    "In 1977, a radio telescope detected a signal so unusual that a researcher circled it and wrote one word beside it.",
+    "“Wow!”",
+    "The signal appeared for roughly 72 seconds. Scientists searched for it again, but it was never confirmed a second time."
+   ]
+  },
+  {
+   "title": "BIG EAR",
+   "clock": "",
+   "lines": [
+    "It happened on August 15 at Ohio State University’s radio observatory, known as Big Ear.",
+    "The telescope was scanning the sky when it recorded a strong signal in a narrow range of radio frequencies.",
+    {
+     "t": "When researcher Jerry Ehman reviewed the printout, he noticed six characters that stood out.",
+     "say": "When researcher Jerry Ay-man reviewed the printout, he noticed six characters that stood out."
+    },
+    {
+     "t": "6EQUJ5.",
+     "say": "Six. E. Q. U. J. five."
+    }
+   ]
+  },
+  {
+   "title": "THE CODE",
+   "clock": "",
+   "lines": [
+    "Those characters look like a secret code, but they weren’t a message from space.",
+    "They represented how strong the signal was during six measurements. The strength rose, reached a peak, and then faded.",
+    "That rise and fall looked similar to what scientists might expect as a source in the sky passed through the telescope’s view."
+   ]
+  },
+  {
+   "title": "THE FREQUENCY",
+   "clock": "",
+   "lines": [
+    "There was another reason the signal caught their attention.",
+    "Its frequency was near one associated with hydrogen, an element found throughout the universe. Researchers had discussed that region of the radio spectrum when considering where an interstellar signal might be found.",
+    "But an interesting frequency doesn’t tell us who or what produced it."
+   ]
+  },
+  {
+   "title": "TWO BEAMS",
+   "clock": "",
+   "lines": [
+    "Big Ear had two observing beams, yet the signal was recorded in only one. Scientists later searched the area again, including with other telescopes, but they couldn’t confirm it.",
+    "Could it have been interference from human technology? A rare natural event? Or something else?",
+    "Those possibilities have been discussed, but the source remains unknown."
+   ]
+  },
+  {
+   "title": "THE VERDICT",
+   "clock": "",
+   "lines": [
+    "And despite the famous alien theories, there is no confirmed evidence that the Wow! signal came from an extraterrestrial civilization.",
+    "What we have is one unusual observation, six characters on a printout, and a handwritten word that turned it into a mystery.",
+    "What do you think caused it?",
+    {
+     "t": "Follow Wait RG What Facts for more.",
+     "say": "Follow Wait R G, what? Facts. for more."
+    }
+   ]
+  }
+ ]
+}
