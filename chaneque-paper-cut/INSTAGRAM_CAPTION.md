@@ -8,4 +8,6 @@ THE GUARDIANS OF THE WOODS: a 2-minute folklore short.
 
 Would you try the jacket trick? 👇
 
-#Chaneques #MexicanFolklore #ForestSpirits #FolkloreAnimation #PaperCut
+#folklore #mythology #animation #reels #fyp
+
+More reach / niche pool (swap in): #mexicanfolklore #chaneques #paperart #papercut #storytime #mythtok #spooky #foryou #explorepage #animationreels
