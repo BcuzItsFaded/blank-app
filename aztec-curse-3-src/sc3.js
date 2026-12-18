@@ -53,7 +53,7 @@
 
   /* ============ 8 — MICTLAN ============ */
   {
-    const S = Sn(8), sc = $('#s8'); sceneIn(8, S); const ov = html(sc, ''); chap(ov, 'ACT V', 'MICTLAN, THE NINE LEVELS', 212.4, 215.8);
+    const S = Sn(8), sc = $('#s8'); sceneIn(8, S); const ov = html(sc, ''); chap(ov, 'ACT V', 'MICTLAN, THE NINE LEVELS', 213.7, 216.2);
     const mkHold = (c, t) => armTo(c, 'armR', -86, t, .01);
     // title + the endless stairs
     { const w = shotC(sc, S, 213.5); bgR(w, '#14040a', '#5a0c10'); const st = html(w, `<g>${Array.from({ length: 14 }, (_, i) => `<path d="M${i * 200 - 400} ${i * 80 - 300} h260 v34 h-260Z" fill="#d8d3be" stroke="#000" stroke-width="6"/>`).join('')}</g>`).firstChild; tl.fromTo(st, { x: 0, y: 0 }, { x: -200, y: -80, duration: .4, repeat: 10, ease: 'none', immediateRender: false }, S);
@@ -116,7 +116,7 @@
 
   /* ============ 10 — THE STRIKE, DAWN, MADRID ============ */
   {
-    const S = Sn(10), sc = $('#s10'); sceneIn(10, S); const ov = html(sc, ''); chap(ov, 'ACT VI', 'THE SACRIFICE', 271, 273.8);
+    const S = Sn(10), sc = $('#s10'); sceneIn(10, S); const ov = html(sc, ''); chap(ov, 'ACT VI', 'THE SACRIFICE', 271, 272.6);
     // the leap (slow)
     { const w = shotC(sc, S, 271.1); bgHeartRoom(w); const h = heartH(w, 1000, 440, 1.0); const g = godH(w, 1400, 900, .95); const d = P(w, 'danD', 1180, 820, 2.1, S, 271.1, {}); tl.set(d.root, { rotation: 8, svgOrigin: '0 0' }, 0); const so = P(w, 'sofiaJ', 60, 600, 2.8, S, 271.1, { hold: BLADE, glow: '#ffd040' }); tl.fromTo(so.pos, { x: 60 }, { x: 760, y: 520, duration: .75, ease: 'power3.in', immediateRender: false }, S); tl.set(so.armR, { rotation: -150 }, S); tl.to(so.armR, { rotation: -40, duration: .6 }, S); speedL(w, S, .7, '#ffd860', .4, 14); zoomN(w, S, .7, 1.0, 1.3, 900, 520, 'power2.in'); }
     // the blade pierces the heart
