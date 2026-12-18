@@ -1,0 +1,234 @@
+[
+ {
+  "i": 1,
+  "dur": 4.48,
+  "segs": [
+   [
+    0.05,
+    1.95
+   ],
+   [
+    2.48,
+    4.28
+   ]
+  ],
+  "clauses": [
+   "Cyclops got everything he wanted.",
+   "Then he killed the man who raised him."
+  ]
+ },
+ {
+  "i": 2,
+  "dur": 6.677333333333333,
+  "segs": [
+   [
+    0.08,
+    2.84
+   ],
+   [
+    3.48,
+    4.79
+   ],
+   [
+    5.12,
+    6.38
+   ]
+  ],
+  "clauses": [
+   "Five X-Men had split the Phoenix Force between them.",
+   "Now Namor was beaten,",
+   "and only four were left."
+  ]
+ },
+ {
+  "i": 3,
+  "dur": 7.573333333333333,
+  "segs": [
+   [
+    0.06,
+    2.4
+   ],
+   [
+    2.95,
+    4.24
+   ],
+   [
+    4.78,
+    7.39
+   ]
+  ],
+  "clauses": [
+   "The Avengers hid Hope Summers in Kun Lun,",
+   "a hidden mystical city,",
+   "where Iron Fist taught her to control the fire."
+  ]
+ },
+ {
+  "i": 4,
+  "dur": 6.272,
+  "segs": [
+   [
+    0.04,
+    1.81
+   ],
+   [
+    2.37,
+    4.43
+   ],
+   [
+    4.78,
+    6.11
+   ]
+  ],
+  "clauses": [
+   "But the Phoenix hosts were hunting her.",
+   "And every time one of them went down,",
+   "the others got stronger."
+  ]
+ },
+ {
+  "i": 5,
+  "dur": 7.872,
+  "segs": [
+   [
+    0.05,
+    3.28
+   ],
+   [
+    3.86,
+    4.78
+   ],
+   [
+    5.39,
+    7.58
+   ]
+  ],
+  "clauses": [
+   "Spider-Man tricked Colossus and Magik into fighting each other.",
+   "Both went down.",
+   "Now only Cyclops and Emma were left."
+  ]
+ },
+ {
+  "i": 6,
+  "dur": 6.208,
+  "segs": [
+   [
+    0.05,
+    2.52
+   ],
+   [
+    2.86,
+    4.24
+   ],
+   [
+    4.61,
+    6.12
+   ]
+  ],
+  "clauses": [
+   "So Cyclops tore Emma's power away from her,",
+   "became the Dark Phoenix,",
+   "and killed Professor X."
+  ]
+ },
+ {
+  "i": 7,
+  "dur": 7.978666666666666,
+  "segs": [
+   [
+    0.06,
+    2.4
+   ],
+   [
+    2.79,
+    6.17
+   ],
+   [
+    6.78,
+    7.9
+   ]
+  ],
+  "clauses": [
+   "The world's last hope was a teenage girl,",
+   "and the woman who'd nearly wiped out mutants in the first place.",
+   "The Scarlet Witch."
+  ]
+ },
+ {
+  "i": 8,
+  "dur": 6.741333333333333,
+  "segs": [
+   [
+    0.02,
+    1.58
+   ],
+   [
+    2.06,
+    5.2
+   ],
+   [
+    5.59,
+    6.66
+   ]
+  ],
+  "clauses": [
+   "Together they beat Cyclops.",
+   "Hope took in the whole Phoenix,",
+   "then let it go with three words.",
+   "No more Phoenix."
+  ]
+ },
+ {
+  "i": 9,
+  "dur": 9.109333333333334,
+  "segs": [
+   [
+    0.05,
+    2.32
+   ],
+   [
+    2.96,
+    4.37
+   ],
+   [
+    5.0,
+    6.37
+   ],
+   [
+    6.58,
+    8.97
+   ]
+  ],
+  "clauses": [
+   "Those sparks landed all over the world.",
+   "New mutants were born again.",
+   "Cyclops went to prison,",
+   "and the heroes formed a new team together."
+  ]
+ },
+ {
+  "i": 10,
+  "dur": 5.312,
+  "segs": [
+   [
+    0.05,
+    1.06
+   ],
+   [
+    1.58,
+    2.97
+   ],
+   [
+    3.29,
+    5.09
+   ]
+  ],
+  "clauses": [
+   "Cyclops was right.",
+   "The Phoenix saved mutants.",
+   "So was he a hero,",
+   "or a villain?"
+  ]
+ }
+]
