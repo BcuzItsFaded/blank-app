@@ -1,0 +1,163 @@
+<template>
+<style>
+
+#root{position:absolute;inset:0;overflow:hidden;background:var(--bg);font-family:'Archivo Black',sans-serif}
+.layer{position:absolute;inset:0}
+.act{position:absolute}
+.act .b{position:absolute;inset:0}
+.paper{filter:drop-shadow(0 7px 0 rgba(0,0,0,.28))}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.35;z-index:40;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0.55 0'/></filter><rect width='400' height='400' filter='url(%23g)'/></svg>");}
+.fibers{position:absolute;inset:0;pointer-events:none;opacity:.18;z-index:41;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='turbulence' baseFrequency='0.012 0.09' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.7'/></filter><rect width='600' height='600' filter='url(%23f)'/></svg>");}
+.vign{position:absolute;inset:0;z-index:42;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+.banner{position:absolute;left:90px;width:800px;top:268px;height:128px;z-index:30}
+.banner .strip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.banner .strip span{font-family:'Archivo Black',sans-serif;font-size:56px;line-height:1;color:#141210;letter-spacing:-.5px;text-align:center;padding:0 40px}
+.banner .tape{position:absolute;width:110px;height:50px;background:rgba(214,196,140,.92);top:-18px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.cap{position:absolute;left:125px;width:740px;top:950px;height:220px;z-index:31}
+.chunk{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:8px 12px;padding-bottom:10px}
+.w{display:inline-block;position:relative}
+.w .wp{display:block;color:#fbeedd;font-family:'Playfair Display',serif;font-weight:900;font-size:66px;line-height:1;
+ padding:12px 22px 20px;text-shadow:0 3px 0 rgba(60,20,8,.55)}
+.w.hot .wp{color:#a81f26;text-shadow:none}
+.wipe{position:absolute;left:-40px;width:1160px;top:0;height:2200px;z-index:60;background:#2a2320}
+.wipe .edge{position:absolute;left:0;width:100%;height:70px}
+
+#root{--bg:#26182e}
+</style>
+<div id="root" data-composition-id="s7" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="s7-rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="14" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="s7-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="layer" style="background:#7a1630;clip-path:polygon(0 0,52% 0,48% 100%,0 100%)"></div>
+<div class="layer" style="background:#b8521f;clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%)"></div>
+<div class="layer" style="top:1250px;background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,0.5 5.0,1.9 10.0,0.3 15.0,1.4 20.0,0.2 25.0,0.5 30.0,2.0 35.0,0.4 40.0,1.3 45.0,0.9 50.0,0.9 55.0,1.0 60.0,0.4 65.0,1.7 70.0,0.2 75.0,0.5 80.0,0.0 85.0,0.5 90.0,0.8 95.0,1.8 100.0,0.8 98.2,50.0 100.0,99.8 95.0,99.5 90.0,98.0 85.0,99.9 80.0,98.8 75.0,99.2 70.0,98.7 65.0,99.3 60.0,98.6 55.0,99.0 50.0,98.7 45.0,98.2 40.0,98.8 35.0,99.7 30.0,99.9 25.0,98.1 20.0,99.0 15.0,99.6 10.0,98.1 5.0,98.8 0.0,98.5 0.6,50.0' fill='%231b1220'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat"></div>
+<div class="layer" style="z-index:4"><svg width="1080" height="1920">
+<g id="s7-hex" style="transform-origin:540px 760px"><path d="M750 760 L435 942 L435 578 Z M645 942 L330 760 L645 578 Z" fill="none" stroke="#ff4a6a" stroke-width="10" filter="url(#s7-rough)"/><path d="M690 760 L465 890 L465 630 Z M615 890 L390 760 L615 630 Z" fill="none" stroke="#ff8aa0" stroke-width="5"/></g>
+<g id="s7-ring" style="transform-origin:540px 760px"><circle cx="540" cy="760" r="250" fill="none" stroke="#f7a234" stroke-width="12" stroke-dasharray="60 30" filter="url(#s7-rough)"/></g>
+<circle id="s7-core" cx="540" cy="760" r="90" fill="#ffd27a" filter="url(#s7-glow)"/>
+</svg></div>
+<div class="paper"><div id="s7-hope" class="act " style="left:200px;top:796px;width:260px;height:494px;z-index:6">
+  <div class="b s7-b"><svg viewBox="-60 -40 320 420" style="position:absolute;left:-78px;top:-52px;width:416px;height:546px;overflow:visible"><g class="s7-hope-body"><rect filter="url(#s7-rough)" x="66" y="250" width="30" height="110" fill="#1d1d24"/>
+<rect filter="url(#s7-rough)" x="104" y="250" width="30" height="110" fill="#1d1d24"/>
+<rect filter="url(#s7-rough)" x="60" y="334" width="40" height="30" fill="#151515"/>
+<rect filter="url(#s7-rough)" x="100" y="334" width="40" height="30" fill="#151515"/>
+<g class="s7-hope-armL"><rect filter="url(#s7-rough)" x="34" y="132" width="26" height="108" fill="#1d1d24"/><rect filter="url(#s7-rough)" x="32" y="222" width="30" height="26" fill="#1d1d24"/></g>
+<g class="s7-hope-armR"><rect filter="url(#s7-rough)" x="140" y="132" width="26" height="108" fill="#1d1d24"/><rect filter="url(#s7-rough)" x="138" y="222" width="30" height="26" fill="#1d1d24"/></g>
+<rect filter="url(#s7-rough)" x="56" y="124" width="88" height="136" fill="#2d6a3e"/>
+<rect filter="url(#s7-rough)" x="56" y="236" width="88" height="16" fill="#151515"/>
+<path filter="url(#s7-rough)" d="M50 34 Q100 4 150 34 L162 196 L38 196 Z" fill="#e2412b"/>
+<rect filter="url(#s7-rough)" x="62" y="40" width="76" height="80" rx="10" fill="#e9b48a"/>
+<rect filter="url(#s7-rough)" x="58" y="30" width="84" height="26" fill="#e2412b"/>
+<rect x="78" y="70" width="10" height="10" fill="#2a2228"/><rect x="112" y="70" width="10" height="10" fill="#2a2228"/>
+<rect x="90" y="100" width="20" height="5" fill="#8a3b33"/></g></svg></div>
+</div></div>
+<div class="paper"><div id="s7-wanda" class="act " style="left:620px;top:796px;width:260px;height:494px;z-index:6">
+  <div class="b s7-b"><svg viewBox="-60 -40 320 420" style="position:absolute;left:-78px;top:-52px;width:416px;height:546px;overflow:visible"><g class="s7-wanda-body"><path filter="url(#s7-rough)" d="M52 130 L148 130 L176 352 L24 352 Z" fill="#9c1630"/>
+<rect filter="url(#s7-rough)" x="66" y="250" width="30" height="110" fill="#c4213a"/>
+<rect filter="url(#s7-rough)" x="104" y="250" width="30" height="110" fill="#c4213a"/>
+<rect filter="url(#s7-rough)" x="60" y="334" width="40" height="30" fill="#7a1022"/>
+<rect filter="url(#s7-rough)" x="100" y="334" width="40" height="30" fill="#7a1022"/>
+<g class="s7-wanda-armL"><rect filter="url(#s7-rough)" x="34" y="132" width="26" height="108" fill="#c4213a"/><rect filter="url(#s7-rough)" x="32" y="222" width="30" height="26" fill="#c4213a"/></g>
+<g class="s7-wanda-armR"><rect filter="url(#s7-rough)" x="140" y="132" width="26" height="108" fill="#c4213a"/><rect filter="url(#s7-rough)" x="138" y="222" width="30" height="26" fill="#c4213a"/></g>
+<rect filter="url(#s7-rough)" x="56" y="124" width="88" height="136" fill="#c4213a"/>
+<rect filter="url(#s7-rough)" x="56" y="236" width="88" height="16" fill="#7a1022"/>
+<path filter="url(#s7-rough)" d="M50 34 Q100 4 150 34 L162 196 L38 196 Z" fill="#7b2d1e"/>
+<path filter="url(#s7-rough)" d="M60 50 L100 6 L140 50 Z" fill="#c4213a"/>
+<rect filter="url(#s7-rough)" x="62" y="40" width="76" height="80" rx="10" fill="#e9b48a"/>
+<rect filter="url(#s7-rough)" x="58" y="30" width="84" height="26" fill="#7b2d1e"/>
+<path filter="url(#s7-rough)" d="M70 58 L100 30 L130 58 L120 62 L100 46 L80 62 Z" fill="#c4213a"/>
+<rect x="78" y="70" width="10" height="10" fill="#2a2228"/><rect x="112" y="70" width="10" height="10" fill="#2a2228"/>
+<rect x="90" y="100" width="20" height="5" fill="#8a3b33"/></g></svg></div>
+</div></div>
+
+<div id="s7-banner" class="banner"><div class="s7-bannerin" style="position:absolute;inset:0">
+<div class="strip" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,6.7 4.5,1.6 9.1,1.8 13.6,1.7 18.2,2.4 22.7,1.9 27.3,2.3 31.8,5.4 36.4,3.0 40.9,4.1 45.5,5.0 50.0,1.5 54.5,0.6 59.1,5.6 63.6,2.0 68.2,0.6 72.7,3.9 77.3,6.0 81.8,6.1 86.4,0.5 90.9,1.8 95.5,2.0 100.0,6.1 98.2,50.0 100.0,98.9 95.5,96.6 90.9,96.2 86.4,93.2 81.8,94.0 77.3,95.8 72.7,95.3 68.2,97.3 63.6,96.0 59.1,95.3 54.5,97.1 50.0,94.4 45.5,100.0 40.9,93.1 36.4,94.5 31.8,99.0 27.3,99.8 22.7,97.8 18.2,96.7 13.6,96.6 9.1,97.3 4.5,94.7 0.0,95.7 1.4,50.0' fill='%23efe3c8'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat"><span>AN UNLIKELY TEAM</span></div>
+<div class="tape" style="left:-30px;transform:rotate(-24deg)"></div>
+<div class="tape" style="right:-30px;transform:rotate(22deg)"></div>
+</div></div>
+<div class="cap" id="s7-cap">
+<div id="s7-c0" class="chunk clip" data-start="0.400" data-duration="1.481" data-track-index="5"><span class="w" id="s7-c0w0"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,8.3 12.5,7.6 25.0,6.4 37.5,4.4 50.0,2.8 62.5,7.8 75.0,5.7 87.5,3.1 100.0,1.9 98.8,50.0 100.0,93.6 87.5,97.1 75.0,93.0 62.5,93.2 50.0,93.9 37.5,92.1 25.0,94.4 12.5,93.8 0.0,91.3 1.0,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(2.0deg)">The</span></span><span class="w" id="s7-c0w1"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,5.0 12.5,5.0 25.0,8.1 37.5,0.7 50.0,3.4 62.5,6.1 75.0,8.1 87.5,8.5 100.0,4.0 98.9,50.0 100.0,95.6 87.5,96.3 75.0,97.8 62.5,95.5 50.0,94.1 37.5,96.1 25.0,99.0 12.5,95.2 0.0,96.8 1.6,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-1.6deg)">world&#x27;s</span></span><span class="w" id="s7-c0w2"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,3.5 12.5,4.1 25.0,1.3 37.5,8.2 50.0,5.8 62.5,1.7 75.0,7.0 87.5,6.9 100.0,3.2 99.6,50.0 100.0,99.8 87.5,92.9 75.0,100.0 62.5,96.4 50.0,95.7 37.5,93.8 25.0,99.8 12.5,99.0 0.0,91.6 1.6,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-0.1deg)">last</span></span><span class="w hot" id="s7-c0w3"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,5.5 12.5,4.1 25.0,2.8 37.5,3.2 50.0,7.4 62.5,4.3 75.0,6.0 87.5,7.4 100.0,4.4 99.7,50.0 100.0,94.1 87.5,95.1 75.0,95.0 62.5,92.4 50.0,92.5 37.5,93.9 25.0,94.7 12.5,95.6 0.0,91.1 0.6,50.0' fill='%23f3e7c9'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(1.4deg)">hope</span></span></div>
+<div id="s7-c1" class="chunk clip" data-start="1.881" data-duration="1.374" data-track-index="5"><span class="w" id="s7-c1w0"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,8.9 12.5,5.1 25.0,7.1 37.5,8.2 50.0,5.8 62.5,7.8 75.0,3.5 87.5,8.5 100.0,3.0 99.4,50.0 100.0,91.4 87.5,92.7 75.0,99.4 62.5,91.8 50.0,96.8 37.5,91.9 25.0,98.5 12.5,98.0 0.0,93.2 0.7,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-2.3deg)">was</span></span><span class="w" id="s7-c1w1"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,6.3 12.5,1.7 25.0,8.7 37.5,5.5 50.0,1.0 62.5,4.0 75.0,6.9 87.5,2.3 100.0,6.6 98.5,50.0 100.0,92.5 87.5,94.4 75.0,91.6 62.5,99.3 50.0,98.8 37.5,96.4 25.0,96.1 12.5,92.1 0.0,98.5 0.3,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-0.9deg)">a</span></span><span class="w" id="s7-c1w2"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,1.8 12.5,3.0 25.0,1.4 37.5,4.7 50.0,5.3 62.5,0.4 75.0,7.2 87.5,5.9 100.0,3.8 98.5,50.0 100.0,91.4 87.5,96.7 75.0,99.7 62.5,91.8 50.0,94.8 37.5,98.0 25.0,93.6 12.5,94.2 0.0,98.7 1.8,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(0.5deg)">teenage</span></span><span class="w" id="s7-c1w3"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,0.1 12.5,6.0 25.0,4.5 37.5,5.3 50.0,3.7 62.5,4.3 75.0,1.2 87.5,8.9 100.0,1.5 99.7,50.0 100.0,97.1 87.5,98.6 75.0,96.6 62.5,98.5 50.0,98.7 37.5,97.5 25.0,95.0 12.5,98.8 0.0,100.0 0.1,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(2.0deg)">girl,</span></span></div>
+<div id="s7-c2" class="chunk clip" data-start="3.255" data-duration="1.309" data-track-index="5"><span class="w" id="s7-c2w0"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,3.8 12.5,2.0 25.0,2.4 37.5,6.6 50.0,6.0 62.5,1.4 75.0,3.0 87.5,6.8 100.0,5.1 98.3,50.0 100.0,94.8 87.5,95.9 75.0,95.6 62.5,94.7 50.0,93.0 37.5,97.7 25.0,97.0 12.5,99.3 0.0,93.7 1.2,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-1.7deg)">and</span></span><span class="w" id="s7-c2w1"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,3.3 12.5,8.0 25.0,7.4 37.5,6.8 50.0,7.7 62.5,5.4 75.0,2.3 87.5,2.5 100.0,9.0 98.3,50.0 100.0,97.5 87.5,97.6 75.0,95.5 62.5,92.8 50.0,91.4 37.5,97.0 25.0,94.3 12.5,92.6 0.0,91.7 1.8,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-0.2deg)">the</span></span><span class="w" id="s7-c2w2"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,2.0 12.5,6.0 25.0,4.5 37.5,0.1 50.0,6.6 62.5,1.2 75.0,6.1 87.5,7.8 100.0,3.4 98.4,50.0 100.0,94.2 87.5,94.0 75.0,91.0 62.5,97.3 50.0,92.7 37.5,96.3 25.0,92.3 12.5,93.0 0.0,99.5 1.9,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(1.2deg)">woman</span></span><span class="w" id="s7-c2w3"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,2.1 12.5,8.5 25.0,0.0 37.5,3.5 50.0,2.7 62.5,4.4 75.0,8.0 87.5,0.9 100.0,7.1 98.7,50.0 100.0,91.9 87.5,92.4 75.0,99.4 62.5,96.6 50.0,92.0 37.5,93.0 25.0,92.2 12.5,91.5 0.0,99.0 0.9,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-2.3deg)">who&#x27;d</span></span></div>
+<div id="s7-c3" class="chunk clip" data-start="4.564" data-duration="1.456" data-track-index="5"><span class="w" id="s7-c3w0"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,5.4 12.5,6.7 25.0,2.0 37.5,6.5 50.0,4.3 62.5,1.3 75.0,4.9 87.5,4.5 100.0,6.2 99.5,50.0 100.0,95.1 87.5,95.8 75.0,91.6 62.5,93.2 50.0,94.6 37.5,91.5 25.0,92.1 12.5,91.7 0.0,93.7 1.8,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-1.1deg)">nearly</span></span><span class="w" id="s7-c3w1"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,6.6 12.5,3.4 25.0,6.7 37.5,5.9 50.0,8.3 62.5,0.2 75.0,3.2 87.5,7.3 100.0,1.9 99.5,50.0 100.0,93.0 87.5,97.4 75.0,95.5 62.5,91.5 50.0,98.6 37.5,93.6 25.0,97.8 12.5,91.4 0.0,98.1 1.4,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(0.4deg)">wiped</span></span><span class="w" id="s7-c3w2"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,3.4 12.5,8.8 25.0,8.4 37.5,6.8 50.0,0.1 62.5,0.9 75.0,0.4 87.5,6.3 100.0,5.2 99.4,50.0 100.0,95.1 87.5,96.0 75.0,99.4 62.5,97.1 50.0,97.7 37.5,95.1 25.0,98.7 12.5,93.1 0.0,96.4 0.3,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(1.9deg)">out</span></span><span class="w hot" id="s7-c3w3"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,1.2 12.5,4.7 25.0,5.6 37.5,5.5 50.0,8.8 62.5,8.0 75.0,7.3 87.5,0.5 100.0,6.2 98.4,50.0 100.0,99.2 87.5,94.6 75.0,92.2 62.5,91.7 50.0,93.6 37.5,98.0 25.0,96.2 12.5,95.8 0.0,95.4 1.0,50.0' fill='%23f3e7c9'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-1.7deg)">mutants</span></span></div>
+<div id="s7-c4" class="chunk clip" data-start="6.020" data-duration="1.261" data-track-index="5"><span class="w" id="s7-c4w0"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,0.0 12.5,1.6 25.0,8.2 37.5,0.2 50.0,1.5 62.5,4.9 75.0,1.3 87.5,5.5 100.0,4.1 99.1,50.0 100.0,91.4 87.5,92.0 75.0,92.4 62.5,96.8 50.0,97.3 37.5,96.4 25.0,99.3 12.5,95.2 0.0,99.9 0.4,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-0.4deg)">in</span></span><span class="w" id="s7-c4w1"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,6.2 12.5,0.2 25.0,1.3 37.5,3.6 50.0,6.7 62.5,4.3 75.0,0.7 87.5,1.4 100.0,7.1 98.5,50.0 100.0,95.5 87.5,92.9 75.0,94.1 62.5,94.3 50.0,98.0 37.5,95.9 25.0,99.4 12.5,97.3 0.0,98.5 0.7,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(1.0deg)">the</span></span><span class="w" id="s7-c4w2"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,4.5 12.5,4.2 25.0,5.4 37.5,8.4 50.0,2.8 62.5,2.5 75.0,3.7 87.5,2.5 100.0,7.0 98.6,50.0 100.0,97.6 87.5,91.7 75.0,93.3 62.5,91.6 50.0,92.9 37.5,96.4 25.0,99.8 12.5,100.0 0.0,91.8 0.7,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-2.5deg)">first</span></span><span class="w" id="s7-c4w3"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,2.3 12.5,5.9 25.0,2.4 37.5,8.7 50.0,3.2 62.5,8.3 75.0,7.7 87.5,3.2 100.0,2.2 98.4,50.0 100.0,99.3 87.5,92.1 75.0,97.2 62.5,93.4 50.0,93.2 37.5,96.3 25.0,97.1 12.5,93.3 0.0,96.7 1.0,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-1.1deg)">place.</span></span></div>
+<div id="s7-c5" class="chunk clip" data-start="7.281" data-duration="1.949" data-track-index="5"><span class="w" id="s7-c5w0"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,0.4 12.5,8.1 25.0,8.6 37.5,8.6 50.0,3.1 62.5,4.5 75.0,2.9 87.5,7.0 100.0,3.8 99.7,50.0 100.0,93.1 87.5,94.5 75.0,97.6 62.5,98.9 50.0,93.0 37.5,96.8 25.0,97.3 12.5,94.0 0.0,91.8 0.0,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(0.3deg)">The</span></span><span class="w" id="s7-c5w1"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,4.9 12.5,7.7 25.0,2.6 37.5,0.4 50.0,4.2 62.5,3.0 75.0,7.9 87.5,3.8 100.0,4.0 98.5,50.0 100.0,96.3 87.5,92.3 75.0,97.6 62.5,94.8 50.0,99.4 37.5,93.6 25.0,97.6 12.5,98.7 0.0,91.6 0.2,50.0' fill='%23b9481f'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(1.7deg)">Scarlet</span></span><span class="w hot" id="s7-c5w2"><span class="wp" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,2.6 12.5,8.9 25.0,1.0 37.5,7.3 50.0,6.0 62.5,0.7 75.0,4.0 87.5,1.7 100.0,8.3 98.6,50.0 100.0,96.7 87.5,95.1 75.0,92.0 62.5,95.2 50.0,92.4 37.5,93.4 25.0,93.8 12.5,92.7 0.0,93.6 1.0,50.0' fill='%23f3e7c9'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat;transform:rotate(-1.9deg)">Witch.</span></span></div>
+</div>
+<div class="grain"></div><div class="fibers"></div><div class="vign"></div>
+<div id="s7-wipein" class="wipe"><div class="edge" style="bottom:-30px;background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,19.0 3.3,26.3 6.7,26.7 10.0,5.7 13.3,0.4 16.7,15.0 20.0,11.0 23.3,32.4 26.7,27.6 30.0,24.1 33.3,22.3 36.7,26.5 40.0,5.8 43.3,17.6 46.7,6.5 50.0,36.2 53.3,2.4 56.7,32.8 60.0,3.0 63.3,27.5 66.7,13.5 70.0,16.2 73.3,33.7 76.7,0.7 80.0,2.4 83.3,36.6 86.7,20.4 90.0,3.6 93.3,39.5 96.7,37.9 100.0,4.5 99.1,50.0 100.0,83.1 96.7,94.6 93.3,87.5 90.0,75.1 86.7,93.5 83.3,72.1 80.0,97.9 76.7,93.2 73.3,67.4 70.0,84.0 66.7,83.2 63.3,76.2 60.0,80.9 56.7,84.6 53.3,98.8 50.0,70.9 46.7,61.3 43.3,60.9 40.0,73.5 36.7,85.7 33.3,85.5 30.0,72.4 26.7,73.0 23.3,95.4 20.0,90.6 16.7,85.5 13.3,79.5 10.0,67.6 6.7,80.0 3.3,98.9 0.0,67.1 1.0,50.0' fill='%23e2673a'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat"></div></div>
+<div id="s7-wipeout" class="wipe"><div class="edge" style="top:-30px;background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,4.3 3.3,28.1 6.7,26.1 10.0,37.6 13.3,10.8 16.7,10.2 20.0,29.4 23.3,26.3 26.7,12.1 30.0,27.4 33.3,15.9 36.7,31.1 40.0,4.7 43.3,8.9 46.7,36.1 50.0,14.3 53.3,10.4 56.7,32.2 60.0,25.3 63.3,6.0 66.7,22.1 70.0,26.6 73.3,6.6 76.7,26.1 80.0,4.9 83.3,13.5 86.7,3.3 90.0,8.2 93.3,39.1 96.7,16.1 100.0,39.6 98.8,50.0 100.0,82.5 96.7,75.7 93.3,65.1 90.0,72.5 86.7,95.5 83.3,76.4 80.0,74.7 76.7,92.8 73.3,96.2 70.0,65.0 66.7,79.4 63.3,92.2 60.0,81.9 56.7,91.3 53.3,68.1 50.0,80.0 46.7,95.9 43.3,67.3 40.0,96.4 36.7,88.8 33.3,98.9 30.0,70.4 26.7,95.4 23.3,79.0 20.0,96.3 16.7,80.8 13.3,72.6 10.0,78.6 6.7,81.8 3.3,80.6 0.0,82.5 0.2,50.0' fill='%23e2673a'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat"></div></div>
+</div>
+<script>
+(function(){
+  var D = 9.28;
+  var tl = gsap.timeline({paused:true});
+  tl.fromTo(".s7-bannerin",{y:-260,rotation:-7},{y:0,rotation:-1,duration:.55,ease:"back.out(1.6)"},0.12);
+  
+tl.fromTo("#s7-hope",{x:-520},{x:0,duration:.7,ease:"expo.out"},0.35);
+tl.fromTo("#s7-wanda",{x:520},{x:0,duration:.7,ease:"expo.out"},3.3);
+tl.fromTo("#s7-hex",{scale:0,rotation:-60,opacity:0},{scale:1,rotation:0,opacity:1,duration:.8,ease:"back.out(1.8)"},3.6);
+tl.fromTo("#s7-ring",{scale:0,opacity:0},{scale:1,opacity:1,duration:.8,ease:"back.out(1.8)"},1.5);
+tl.fromTo("#s7-ring",{rotation:0},{rotation:120,duration:D,ease:"none"},0);
+tl.to("#s7-hex",{rotation:-90,duration:D-4.45,ease:"none"},4.45);
+tl.fromTo("#s7-core",{scale:0},{scale:1,duration:.6,ease:"back.out(2)"},7.2);
+tl.fromTo(".s7-hope-armR",{rotation:0},{rotation:-120,transformOrigin:"153px 136px",duration:.4,ease:"back.out(2)"},7.1);
+tl.fromTo(".s7-wanda-armL",{rotation:0},{rotation:120,transformOrigin:"47px 136px",duration:.4,ease:"back.out(2)"},7.15);
+
+  tl.fromTo("#s7-c0w0",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},0.460);
+tl.fromTo("#s7-c0w1",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},0.699);
+tl.fromTo("#s7-c0w2",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},1.098);
+tl.fromTo("#s7-c0w3",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},1.391);
+tl.fromTo("#s7-c1w0",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},1.941);
+tl.fromTo("#s7-c1w1",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},2.180);
+tl.fromTo("#s7-c1w2",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},2.313);
+tl.fromTo("#s7-c1w3",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},2.765);
+tl.fromTo("#s7-c2w0",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},3.315);
+tl.fromTo("#s7-c2w1",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},3.535);
+tl.fromTo("#s7-c2w2",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},3.756);
+tl.fromTo("#s7-c2w3",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},4.074);
+tl.fromTo("#s7-c3w0",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},4.624);
+tl.fromTo("#s7-c3w1",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},4.991);
+tl.fromTo("#s7-c3w2",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},5.309);
+tl.fromTo("#s7-c3w3",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},5.530);
+tl.fromTo("#s7-c4w0",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},6.080);
+tl.fromTo("#s7-c4w1",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},6.252);
+tl.fromTo("#s7-c4w2",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},6.472);
+tl.fromTo("#s7-c4w3",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},6.791);
+tl.fromTo("#s7-c5w0",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},7.341);
+tl.fromTo("#s7-c5w1",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},7.599);
+tl.fromTo("#s7-c5w2",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},8.088);
+  tl.fromTo("#s7-wipein",{y:0},{y:-2300,duration:0.32,ease:"power3.out"},0);
+tl.fromTo("#s7-wipeout",{y:2000},{y:-120,duration:0.32,ease:"power3.in"},8.960);
+  
+  (function(){
+    var els = document.querySelectorAll('.s7-b');
+    var seed = 16490;
+    function rnd(){ seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296 - 0.5; }
+    var steps = Math.ceil(D * 12);
+    els.forEach(function(el){
+      for (var k = 0; k <= steps; k++) {
+        tl.set(el, {x: rnd()*2.6, y: rnd()*2.6, rotation: rnd()*0.9}, k/12);
+      }
+    });
+    var fl = document.querySelectorAll('.s7-flame');
+    fl.forEach(function(el){
+      for (var k = 0; k <= steps; k++) {
+        tl.set(el, {scaleY: 1 + rnd()*0.14, scaleX: 1 + rnd()*0.08, skewX: rnd()*6}, k/12);
+      }
+    });
+  })();
+  window.__timelines["s7"] = tl;
+})();
+</script>
+</template>
