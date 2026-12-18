@@ -9,7 +9,7 @@ ALIGN = json.load(open(os.path.join(ROOT, "build", "align.json")))
 
 W, H = 1080, 1920
 VO_LEAD = [0.15] + [0.40] * 9      # VO start inside each scene
-TAIL = [0.9] * 9 + [2.6]          # hold after VO ends
+TAIL = [0.9] * 7 + [1.5, 0.9, 2.6]          # hold after VO ends
 WIPE = 0.32
 
 HEADLINES = [
@@ -174,12 +174,12 @@ def figure(p, look, cp=None):
         parts.append(f'<path {f} d="M70 64 L96 70 L92 90 L74 84 Z" fill="#fff"/><path {f} d="M130 64 L104 70 L108 90 L126 84 Z" fill="#fff"/>')
     elif mask == "domino":
         parts.append(f'<rect {f} x="60" y="62" width="80" height="18" fill="{look.get("maskc", "#f2c230")}"/>')
-        parts.append('<rect x="74" y="67" width="14" height="7" fill="#fff"/><rect x="112" y="67" width="14" height="7" fill="#fff"/>')
+        parts.append(f'<rect class="{p}-eye" x="74" y="67" width="14" height="7" fill="#fff"/><rect class="{p}-eye" x="112" y="67" width="14" height="7" fill="#fff"/>')
     elif mask == "metal":
-        parts.append('<rect x="78" y="70" width="10" height="8" fill="#2a2f3a"/><rect x="112" y="70" width="10" height="8" fill="#2a2f3a"/>')
+        parts.append(f'<rect class="{p}-eye" x="78" y="70" width="10" height="8" fill="#2a2f3a"/><rect class="{p}-eye" x="112" y="70" width="10" height="8" fill="#2a2f3a"/>')
         parts.append('<rect x="88" y="100" width="24" height="5" fill="#59616e"/>')
     else:
-        parts.append('<rect x="78" y="70" width="10" height="10" fill="#2a2228"/><rect x="112" y="70" width="10" height="10" fill="#2a2228"/>')
+        parts.append(f'<rect class="{p}-eye" x="78" y="70" width="10" height="10" fill="#2a2228"/><rect class="{p}-eye" x="112" y="70" width="10" height="10" fill="#2a2228"/>')
         if look.get("mouth", True):
             parts.append('<rect x="90" y="100" width="20" height="5" fill="#8a3b33"/>')
     if look.get("sword"):
@@ -260,7 +260,7 @@ SHARED_CSS = """
 .layer{position:absolute;inset:0}
 .act{position:absolute}
 .act .b{position:absolute;inset:0}
-.paper{filter:drop-shadow(0 7px 0 rgba(0,0,0,.28))}
+.paper{position:absolute;inset:0;z-index:6;filter:drop-shadow(0 7px 0 rgba(0,0,0,.28))}
 .grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.35;z-index:40;
  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0.55 0'/></filter><rect width='400' height='400' filter='url(%23g)'/></svg>");}
 .fibers{position:absolute;inset:0;pointer-events:none;opacity:.18;z-index:41;
@@ -370,7 +370,7 @@ def banner_js(p, first):
     return f'tl.fromTo(".{p}-bannerin",{{y:-260,rotation:-7}},{{y:0,rotation:-1,duration:.55,ease:"back.out(1.6)"}},0.12);'
 
 
-def scene_file(sc, bg, body, act_js):
+def scene_file(sc, bg, body, act_js, noidle=()):
     p = f"s{sc['i']}"
     D = sc["dur"]
     first, last = sc["i"] == 1, sc["i"] == 10
@@ -384,7 +384,9 @@ def scene_file(sc, bg, body, act_js):
 </style>
 <div id="root" data-composition-id="{p}" data-width="{W}" data-height="{H}" data-layout-allow-overflow data-layout-allow-overlap>
 {defs(p)}
-{body}
+<div id="{p}-cam" class="layer" style="z-index:1">
+{body.replace("FARCLS", p + "-far").replace("FGCLS", p + "-fg")}
+</div>
 {banner(p, HEADLINES[sc['i']-1], sc['i']*31)}
 <div class="cap" id="{p}-cap">
 {cap_html}
@@ -396,11 +398,14 @@ def scene_file(sc, bg, body, act_js):
 (function(){{
   var D = {D};
   var tl = gsap.timeline({{paused:true}});
+  var CAM = "#{p}-cam", NOIDLE = {json.dumps(list(noidle))};
+  {LIFE_JS.replace("PFX", p)}
   {banner_js(p, first)}
   {act_js}
   {cap_js}
   {wipe_js(p, first, last, D)}
   {boil_js(p)}
+  {PTS_JS.replace("PFX", p)}
   window.__timelines["{p}"] = tl;
 }})();
 </script>
@@ -780,6 +785,7 @@ def hex_path(cx, cy, r):
 SFX = {
     1: [("impact-bass-1", 3.0, 0.9)],                     # "killed"
     2: [("whoosh", 4.6, 0.7)],                            # Namor torn away
+    3: [("whoosh-short", 2.0, 0.35), ("whoosh-short", 5.6, 0.35)],
     4: [("whoosh-short", 0.5, 0.6)],
     5: [("impact-bass-2", 3.2, 0.8)],                      # collision
     6: [("whoosh-cinematic", 2.2, 0.6), ("impact-bass-1", 5.3, 1.0)],
@@ -792,18 +798,21 @@ PEAK = {"impact-bass-1": 0.07, "impact-bass-2": 0.37, "pop": 0.12, "riser": 3.97
         "whoosh-cinematic": 2.55, "whoosh-short": 0.16, "whoosh": 0.16}
 
 
+exec(open(os.path.join(ROOT, "build", "v2.py")).read())
+exec(open(os.path.join(ROOT, "build", "scenes2.py")).read())
+
 import subprocess
 def adur(path):
     return round(float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",os.path.join(ROOT,path)]).decode()),3)
 
 
 def main():
-    bodies = build()
+    bodies = build2()
     os.makedirs(os.path.join(ROOT, "compositions"), exist_ok=True)
     hosts, audio = [], []
     for sc in scenes:
-        bg, body, js = bodies[sc["i"]]
-        open(os.path.join(ROOT, "compositions", f"s{sc['i']}.html"), "w").write(scene_file(sc, bg, body, js))
+        bg, body, js, noidle = bodies[sc["i"]]
+        open(os.path.join(ROOT, "compositions", f"s{sc['i']}.html"), "w").write(scene_file(sc, bg, body, js, noidle))
         hosts.append(f'<div id="s{sc["i"]}" data-composition-id="s{sc["i"]}" data-composition-src="compositions/s{sc["i"]}.html" data-start="{sc["start"]}" data-duration="{sc["dur"]}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>')
         vstart = round(sc["start"] + VO_LEAD[sc["i"] - 1], 3)
         audio.append(f'<audio id="vo{sc["i"]}" class="clip" src="assets/vo/p{sc["i"]}.wav" data-start="{vstart}" data-duration="{adur(f'assets/vo/p{sc["i"]}.wav')}" data-track-index="2" data-volume="1"></audio>')

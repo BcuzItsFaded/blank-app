@@ -5,7 +5,7 @@
 .layer{position:absolute;inset:0}
 .act{position:absolute}
 .act .b{position:absolute;inset:0}
-.paper{filter:drop-shadow(0 7px 0 rgba(0,0,0,.28))}
+.paper{position:absolute;inset:0;z-index:6;filter:drop-shadow(0 7px 0 rgba(0,0,0,.28))}
 .grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.35;z-index:40;
  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0.55 0'/></filter><rect width='400' height='400' filter='url(%23g)'/></svg>");}
 .fibers{position:absolute;inset:0;pointer-events:none;opacity:.18;z-index:41;
@@ -38,15 +38,26 @@
     </filter>
   </defs>
 </svg>
+<div id="s7-cam" class="layer" style="z-index:1">
 
 <div class="layer" style="background:#7a1630;clip-path:polygon(0 0,52% 0,48% 100%,0 100%)"></div>
 <div class="layer" style="background:#b8521f;clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%)"></div>
 <div class="layer" style="top:1250px;background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,0.5 5.0,1.9 10.0,0.3 15.0,1.4 20.0,0.2 25.0,0.5 30.0,2.0 35.0,0.4 40.0,1.3 45.0,0.9 50.0,0.9 55.0,1.0 60.0,0.4 65.0,1.7 70.0,0.2 75.0,0.5 80.0,0.0 85.0,0.5 90.0,0.8 95.0,1.8 100.0,0.8 98.2,50.0 100.0,99.8 95.0,99.5 90.0,98.0 85.0,99.9 80.0,98.8 75.0,99.2 70.0,98.7 65.0,99.3 60.0,98.6 55.0,99.0 50.0,98.7 45.0,98.2 40.0,98.8 35.0,99.7 30.0,99.9 25.0,98.1 20.0,99.0 15.0,99.6 10.0,98.1 5.0,98.8 0.0,98.5 0.6,50.0' fill='%231b1220'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat"></div>
+<svg class="layer" width="1080" height="1920" style="z-index:1"><ellipse cx="404" cy="1329" rx="39.0" ry="13" fill="#00000033" filter="url(#s7-rough)"/><ellipse cx="547" cy="1498" rx="22.0" ry="7" fill="#00000033" filter="url(#s7-rough)"/><ellipse cx="321" cy="1485" rx="32.0" ry="11" fill="#00000033" filter="url(#s7-rough)"/><ellipse cx="984" cy="1473" rx="54.5" ry="18" fill="#00000033" filter="url(#s7-rough)"/><ellipse cx="39" cy="1400" rx="31.0" ry="10" fill="#00000033" filter="url(#s7-rough)"/><ellipse cx="731" cy="1497" rx="41.5" ry="14" fill="#00000033" filter="url(#s7-rough)"/><ellipse cx="852" cy="1375" rx="31.0" ry="10" fill="#00000033" filter="url(#s7-rough)"/><ellipse cx="758" cy="1466" rx="23.0" ry="8" fill="#00000033" filter="url(#s7-rough)"/><ellipse cx="441" cy="1331" rx="32.0" ry="11" fill="#00000033" filter="url(#s7-rough)"/></svg>
 <div class="layer" style="z-index:4"><svg width="1080" height="1920">
 <g id="s7-hex" style="transform-origin:540px 760px"><path d="M750 760 L435 942 L435 578 Z M645 942 L330 760 L645 578 Z" fill="none" stroke="#ff4a6a" stroke-width="10" filter="url(#s7-rough)"/><path d="M690 760 L465 890 L465 630 Z M615 890 L390 760 L615 630 Z" fill="none" stroke="#ff8aa0" stroke-width="5"/></g>
 <g id="s7-ring" style="transform-origin:540px 760px"><circle cx="540" cy="760" r="250" fill="none" stroke="#f7a234" stroke-width="12" stroke-dasharray="60 30" filter="url(#s7-rough)"/></g>
 <circle id="s7-core" cx="540" cy="760" r="90" fill="#ffd27a" filter="url(#s7-glow)"/>
 </svg></div>
+<div style="position:absolute;left:540px;top:760px;width:0;height:0;z-index:5"><div class="s7-pt" data-k="swirl" data-sp="43.23" data-ph="3.18" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-17px;top:-5px;z-index:5;pointer-events:none"><div style="width:15px;height:15px;background:#ff8aa0;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="32.24" data-ph="2.94" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-2px;top:-9px;z-index:5;pointer-events:none"><div style="width:20px;height:20px;background:#ffd27a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="47.31" data-ph="3.76" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-5px;top:-12px;z-index:5;pointer-events:none"><div style="width:16px;height:16px;background:#ff4a6a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="38.88" data-ph="3.47" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-11px;top:-4px;z-index:5;pointer-events:none"><div style="width:14px;height:14px;background:#ff8aa0;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="32.00" data-ph="3.89" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-10px;top:-6px;z-index:5;pointer-events:none"><div style="width:17px;height:17px;background:#ff8aa0;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="30.18" data-ph="3.95" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-9px;top:-9px;z-index:5;pointer-events:none"><div style="width:16px;height:16px;background:#f7a234;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="40.49" data-ph="2.92" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-8px;top:-3px;z-index:5;pointer-events:none"><div style="width:10px;height:10px;background:#ffd27a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="33.17" data-ph="5.79" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-1px;top:-16px;z-index:5;pointer-events:none"><div style="width:14px;height:14px;background:#f7a234;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="47.24" data-ph="6.25" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-8px;top:-2px;z-index:5;pointer-events:none"><div style="width:18px;height:18px;background:#f7a234;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="45.65" data-ph="3.74" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-11px;top:-7px;z-index:5;pointer-events:none"><div style="width:20px;height:20px;background:#ff4a6a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="49.13" data-ph="3.38" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-5px;top:-18px;z-index:5;pointer-events:none"><div style="width:17px;height:17px;background:#ffd27a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="35.84" data-ph="1.42" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-4px;top:-1px;z-index:5;pointer-events:none"><div style="width:15px;height:15px;background:#ff4a6a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="42.02" data-ph="3.10" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-10px;top:-6px;z-index:5;pointer-events:none"><div style="width:15px;height:15px;background:#ffd27a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="42.24" data-ph="2.12" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-13px;top:-17px;z-index:5;pointer-events:none"><div style="width:15px;height:15px;background:#ffd27a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="49.49" data-ph="0.10" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-4px;top:-19px;z-index:5;pointer-events:none"><div style="width:19px;height:19px;background:#ff4a6a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="43.61" data-ph="6.24" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-9px;top:-15px;z-index:5;pointer-events:none"><div style="width:16px;height:16px;background:#ff4a6a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="31.65" data-ph="4.61" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-2px;top:-14px;z-index:5;pointer-events:none"><div style="width:20px;height:20px;background:#ffd27a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="36.66" data-ph="2.71" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-16px;top:-11px;z-index:5;pointer-events:none"><div style="width:13px;height:13px;background:#ff4a6a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="45.28" data-ph="1.31" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-11px;top:-7px;z-index:5;pointer-events:none"><div style="width:14px;height:14px;background:#ff4a6a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="37.85" data-ph="4.88" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-7px;top:-3px;z-index:5;pointer-events:none"><div style="width:15px;height:15px;background:#ffd27a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="38.44" data-ph="1.26" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-16px;top:-2px;z-index:5;pointer-events:none"><div style="width:12px;height:12px;background:#ffd27a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="38.68" data-ph="4.78" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-8px;top:-4px;z-index:5;pointer-events:none"><div style="width:20px;height:20px;background:#ff4a6a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="44.79" data-ph="2.27" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-16px;top:-13px;z-index:5;pointer-events:none"><div style="width:20px;height:20px;background:#ff8aa0;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="39.19" data-ph="4.36" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-18px;top:-2px;z-index:5;pointer-events:none"><div style="width:19px;height:19px;background:#ffd27a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="45.82" data-ph="0.35" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-1px;top:-14px;z-index:5;pointer-events:none"><div style="width:10px;height:10px;background:#ffd27a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="38.28" data-ph="3.98" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-6px;top:-13px;z-index:5;pointer-events:none"><div style="width:12px;height:12px;background:#ff4a6a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="38.46" data-ph="1.34" data-a="380" data-l="900" data-r="45" style="position:absolute;left:3px;top:-6px;z-index:5;pointer-events:none"><div style="width:11px;height:11px;background:#ff8aa0;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="39.34" data-ph="1.18" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-1px;top:-11px;z-index:5;pointer-events:none"><div style="width:20px;height:20px;background:#ff4a6a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="48.30" data-ph="0.16" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-15px;top:-4px;z-index:5;pointer-events:none"><div style="width:16px;height:16px;background:#ffd27a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div><div class="s7-pt" data-k="swirl" data-sp="48.52" data-ph="0.33" data-a="380" data-l="900" data-r="45" style="position:absolute;left:-9px;top:1px;z-index:5;pointer-events:none"><div style="width:16px;height:16px;background:#ff4a6a;box-shadow:0 3px 0 rgba(0,0,0,.25)"></div></div></div>
+<svg class="layer s7-floorc" width="1080" height="1920" style="overflow:visible"><g transform="translate(540,1400) scale(1,0.205)">
+<circle r="440" fill="none" stroke="#ff8aa0" stroke-width="10" filter="url(#s7-glow)" opacity=".8"/>
+<circle r="440" fill="none" stroke="#ff8aa0" stroke-width="6"/>
+<circle r="352" fill="none" stroke="#ff8aa0" stroke-width="3"/>
+<path d="M0.0 -343.2 L201.7 277.7 L-326.4 -106.1 L326.4 -106.1 L-201.7 277.7 Z" fill="none" stroke="#ff8aa0" stroke-width="3"/>
+</g></svg>
+<div class="s7-pt" data-k="drift" data-sp="59.7" data-ph="0.29" data-a="30" style="position:absolute;left:463px;top:1318px;width:477px;height:134px;border-radius:50%;background:#ff8aa0;opacity:0.14;z-index:14"></div><div class="s7-pt" data-k="drift" data-sp="42.9" data-ph="3.04" data-a="30" style="position:absolute;left:548px;top:1289px;width:698px;height:195px;border-radius:50%;background:#ff8aa0;opacity:0.14;z-index:14"></div><div class="s7-pt" data-k="drift" data-sp="60.9" data-ph="1.44" data-a="30" style="position:absolute;left:-24px;top:1487px;width:622px;height:174px;border-radius:50%;background:#ff8aa0;opacity:0.14;z-index:14"></div><div class="s7-pt" data-k="drift" data-sp="46.2" data-ph="1.34" data-a="30" style="position:absolute;left:-79px;top:1301px;width:689px;height:193px;border-radius:50%;background:#ff8aa0;opacity:0.14;z-index:14"></div><div class="s7-pt" data-k="drift" data-sp="88.8" data-ph="0.28" data-a="30" style="position:absolute;left:612px;top:1338px;width:425px;height:119px;border-radius:50%;background:#ff8aa0;opacity:0.14;z-index:14"></div>
+<div class="s7-pt" data-k="fall" data-sp="61.42" data-ph="736.82" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:249px;top:169px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="16" height="38"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="79.60" data-ph="961.19" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:262px;top:140px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="12" height="29"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#c4213a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="96.62" data-ph="1008.18" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:814px;top:245px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="10" height="24"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#ff4a6a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="71.62" data-ph="1367.36" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:1038px;top:205px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="14" height="34"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="74.67" data-ph="901.35" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:672px;top:251px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="16" height="38"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="92.86" data-ph="917.33" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:30px;top:178px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="10" height="24"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="82.25" data-ph="1485.76" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:1067px;top:314px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="16" height="38"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="84.88" data-ph="672.09" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:158px;top:165px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="10" height="24"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#ff4a6a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="91.50" data-ph="559.08" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:323px;top:230px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="13" height="31"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="53.17" data-ph="1091.63" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:97px;top:162px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="10" height="24"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#c4213a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="57.97" data-ph="376.30" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:82px;top:224px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="13" height="31"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="95.82" data-ph="1445.63" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:526px;top:248px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="15" height="36"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#c4213a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="97.63" data-ph="1322.25" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:960px;top:199px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="10" height="24"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#c4213a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="77.23" data-ph="1439.66" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:224px;top:255px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="12" height="29"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#c4213a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="50.50" data-ph="814.30" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:24px;top:203px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="11" height="26"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#ff4a6a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="53.58" data-ph="809.18" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:635px;top:295px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="13" height="31"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="95.24" data-ph="891.44" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:728px;top:137px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="13" height="31"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#ff4a6a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="56.24" data-ph="1160.69" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:754px;top:183px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="15" height="36"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#c4213a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="86.20" data-ph="1317.40" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:1050px;top:381px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="15" height="36"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="67.88" data-ph="370.19" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:753px;top:171px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="13" height="31"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#ff4a6a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="65.02" data-ph="873.93" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:220px;top:163px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="14" height="34"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="72.09" data-ph="306.21" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:386px;top:229px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="16" height="38"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="52.36" data-ph="1131.97" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:116px;top:283px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="13" height="31"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#ff4a6a"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="85.65" data-ph="1261.66" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:697px;top:361px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="13" height="31"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="55.09" data-ph="157.85" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:471px;top:365px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="13" height="31"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div><div class="s7-pt" data-k="fall" data-sp="56.29" data-ph="957.39" data-a="40" data-l="1500" data-r="0" style="position:absolute;left:399px;top:179px;z-index:15;pointer-events:none"><svg viewBox="0 0 20 48" width="14" height="34"><path d="M10 0 C 20 14, 18 34, 10 48 C 2 34, 0 14, 10 0 Z" fill="#f7a234"/><rect x="9" y="8" width="2" height="40" fill="rgba(80,20,0,.5)"/></svg></div>
 <div class="paper"><div id="s7-hope" class="act " style="left:200px;top:796px;width:260px;height:494px;z-index:6">
   <div class="b s7-b"><svg viewBox="-60 -40 320 420" style="position:absolute;left:-78px;top:-52px;width:416px;height:546px;overflow:visible"><g class="s7-hope-body"><rect filter="url(#s7-rough)" x="66" y="250" width="30" height="110" fill="#1d1d24"/>
 <rect filter="url(#s7-rough)" x="104" y="250" width="30" height="110" fill="#1d1d24"/>
@@ -59,7 +70,7 @@
 <path filter="url(#s7-rough)" d="M50 34 Q100 4 150 34 L162 196 L38 196 Z" fill="#e2412b"/>
 <rect filter="url(#s7-rough)" x="62" y="40" width="76" height="80" rx="10" fill="#e9b48a"/>
 <rect filter="url(#s7-rough)" x="58" y="30" width="84" height="26" fill="#e2412b"/>
-<rect x="78" y="70" width="10" height="10" fill="#2a2228"/><rect x="112" y="70" width="10" height="10" fill="#2a2228"/>
+<rect class="s7-eye" x="78" y="70" width="10" height="10" fill="#2a2228"/><rect class="s7-eye" x="112" y="70" width="10" height="10" fill="#2a2228"/>
 <rect x="90" y="100" width="20" height="5" fill="#8a3b33"/></g></svg></div>
 </div></div>
 <div class="paper"><div id="s7-wanda" class="act " style="left:620px;top:796px;width:260px;height:494px;z-index:6">
@@ -77,10 +88,11 @@
 <rect filter="url(#s7-rough)" x="62" y="40" width="76" height="80" rx="10" fill="#e9b48a"/>
 <rect filter="url(#s7-rough)" x="58" y="30" width="84" height="26" fill="#7b2d1e"/>
 <path filter="url(#s7-rough)" d="M70 58 L100 30 L130 58 L120 62 L100 46 L80 62 Z" fill="#c4213a"/>
-<rect x="78" y="70" width="10" height="10" fill="#2a2228"/><rect x="112" y="70" width="10" height="10" fill="#2a2228"/>
+<rect class="s7-eye" x="78" y="70" width="10" height="10" fill="#2a2228"/><rect class="s7-eye" x="112" y="70" width="10" height="10" fill="#2a2228"/>
 <rect x="90" y="100" width="20" height="5" fill="#8a3b33"/></g></svg></div>
 </div></div>
 
+</div>
 <div id="s7-banner" class="banner"><div class="s7-bannerin" style="position:absolute;inset:0">
 <div class="strip" style="background:url(&quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0.0,6.7 4.5,1.6 9.1,1.8 13.6,1.7 18.2,2.4 22.7,1.9 27.3,2.3 31.8,5.4 36.4,3.0 40.9,4.1 45.5,5.0 50.0,1.5 54.5,0.6 59.1,5.6 63.6,2.0 68.2,0.6 72.7,3.9 77.3,6.0 81.8,6.1 86.4,0.5 90.9,1.8 95.5,2.0 100.0,6.1 98.2,50.0 100.0,98.9 95.5,96.6 90.9,96.2 86.4,93.2 81.8,94.0 77.3,95.8 72.7,95.3 68.2,97.3 63.6,96.0 59.1,95.3 54.5,97.1 50.0,94.4 45.5,100.0 40.9,93.1 36.4,94.5 31.8,99.0 27.3,99.8 22.7,97.8 18.2,96.7 13.6,96.6 9.1,97.3 4.5,94.7 0.0,95.7 1.4,50.0' fill='%23efe3c8'/%3E%3C/svg%3E&quot;) center/100% 100% no-repeat"><span>AN UNLIKELY TEAM</span></div>
 <div class="tape" style="left:-30px;transform:rotate(-24deg)"></div>
@@ -102,17 +114,69 @@
 (function(){
   var D = 9.28;
   var tl = gsap.timeline({paused:true});
+  var CAM = "#s7-cam", NOIDLE = ["s7-hope", "s7-wanda"];
+  
+  (function(){
+    // blinks: eyes come in pairs, each pair on its own rhythm
+    var eyes = Array.prototype.slice.call(document.querySelectorAll('.s7-eye'));
+    eyes.forEach(function(el,i){
+      var pair = Math.floor(i/2);
+      for (var bt = 0.7 + (pair*0.61)%2.3; bt < D-0.25; bt += 2.3 + (pair%3)*0.45){
+        tl.set(el,{scaleY:0.12,transformOrigin:"50% 50%"},bt);
+        tl.set(el,{scaleY:1},bt+0.11);
+      }
+    });
+    // idle arm sway, offset per figure
+    var arms = Array.prototype.slice.call(document.querySelectorAll('g[class$="-armL"],g[class$="-armR"]')).filter(function(el){
+      var c = el.getAttribute('class'); return c.indexOf('s7-')===0 && NOIDLE.indexOf(c.replace(/-arm[LR]$/,''))<0;
+    });
+    arms.forEach(function(el,i){
+      var L = /armL$/.test(el.getAttribute('class'));
+      var per = 1.1 + (i%3)*0.25, amp = 3 + (i%2)*2;
+      tl.fromTo(el,{rotation:L?amp:-amp, svgOrigin:L?"47 136":"153 136"},{rotation:L?-amp:amp,duration:per,ease:"sine.inOut",yoyo:true,repeat:Math.max(1,Math.floor(D/per)-1)},(i%4)*0.17);
+    });
+    // camera
+    tl.set(CAM,{scale:1,x:0,y:0,transformOrigin:"50% 48%"},0);
+    if (document.querySelectorAll('.s7-far').length) tl.fromTo('.s7-far',{x:-16},{x:16,duration:D,ease:"none"},0);
+    if (document.querySelectorAll('.s7-fg').length) tl.fromTo('.s7-fg',{x:26},{x:-26,duration:D,ease:"none"},0);
+  })();
+  var __seed = 11;
+  function shake(t,amp,dur){
+    var n=Math.round(dur*30);
+    for (var k=0;k<n;k++){ __seed=(__seed*16807)%2147483647; var a=amp*(1-k/n);
+      tl.set(CAM,{x:((__seed%1000)/500-1)*a, y:((Math.floor(__seed/1000)%1000)/500-1)*a},t+k/30); }
+    tl.set(CAM,{x:0,y:0},t+n/30);
+  }
+  function punch(t,sc,hold){
+    tl.to(CAM,{scale:sc,duration:.22,ease:"expo.out"},t);
+    tl.to(CAM,{scale:1,duration:.8,ease:"power2.inOut"},t+(hold||0.7));
+  }
+  function hop(sel,t,h,stagger){
+    gsap.utils.toArray(sel).forEach(function(el,i){
+      var tt=t+i*(stagger||0.06);
+      tl.to(el,{y:-h,scaleY:1.08,duration:.18,ease:"power2.out"},tt);
+      tl.to(el,{y:0,scaleY:1,duration:.22,ease:"bounce.out"},tt+0.18);
+    });
+  }
+  function cower(sel,t,back){
+    tl.to(sel,{scaleY:.72,scaleX:1.12,duration:.18,ease:"power3.out"},t);
+    if (back) tl.to(sel,{scaleY:1,scaleX:1,duration:.5,ease:"back.out(2)"},back);
+  }
+  function look(sel,t,dx,dur){ tl.to(sel,{x:dx,duration:dur||.25,ease:"power2.inOut"},t); }
+
   tl.fromTo(".s7-bannerin",{y:-260,rotation:-7},{y:0,rotation:-1,duration:.55,ease:"back.out(1.6)"},0.12);
   
 tl.fromTo("#s7-hope",{x:-520},{x:0,duration:.7,ease:"expo.out"},0.35);
 tl.fromTo("#s7-wanda",{x:520},{x:0,duration:.7,ease:"expo.out"},3.3);
-tl.fromTo("#s7-hex",{scale:0,rotation:-60,opacity:0},{scale:1,rotation:0,opacity:1,duration:.8,ease:"back.out(1.8)"},3.6);
-tl.fromTo("#s7-ring",{scale:0,opacity:0},{scale:1,opacity:1,duration:.8,ease:"back.out(1.8)"},1.5);
-tl.fromTo("#s7-ring",{rotation:0},{rotation:120,duration:D,ease:"none"},0);
+tl.fromTo("#s7-hex",{scale:0,rotation:-60,opacity:0,svgOrigin:"540 760"},{scale:1,rotation:0,opacity:1,duration:.8,ease:"back.out(1.8)"},3.6);
+tl.fromTo("#s7-ring",{scale:0,opacity:0,svgOrigin:"540 760"},{scale:1,opacity:1,duration:.8,ease:"back.out(1.8)"},1.5);
+tl.to("#s7-ring",{rotation:120,duration:D,ease:"none"},0);
 tl.to("#s7-hex",{rotation:-90,duration:D-4.45,ease:"none"},4.45);
 tl.fromTo("#s7-core",{scale:0},{scale:1,duration:.6,ease:"back.out(2)"},7.2);
-tl.fromTo(".s7-hope-armR",{rotation:0},{rotation:-120,transformOrigin:"153px 136px",duration:.4,ease:"back.out(2)"},7.1);
-tl.fromTo(".s7-wanda-armL",{rotation:0},{rotation:120,transformOrigin:"47px 136px",duration:.4,ease:"back.out(2)"},7.15);
+tl.fromTo(".s7-hope-armR",{rotation:0,svgOrigin:"153 136"},{rotation:-120,duration:.4,ease:"back.out(2)"},7.1);
+tl.fromTo(".s7-wanda-armL",{rotation:0,svgOrigin:"47 136"},{rotation:120,duration:.4,ease:"back.out(2)"},7.15);
+punch(7.2,1.08,0.8);
+tl.fromTo(".s7-floorc",{opacity:.3},{opacity:1,duration:.4},7.2);
 
   tl.fromTo("#s7-c0w0",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},0.460);
 tl.fromTo("#s7-c0w1",{opacity:0,scale:.55,y:24},{opacity:1,scale:1,y:0,duration:.16,ease:"back.out(2.2)"},0.699);
@@ -157,6 +221,29 @@ tl.fromTo("#s7-wipeout",{y:2000},{y:-120,duration:0.32,ease:"power3.in"},8.960);
       }
     });
   })();
+  
+  (function(){
+    var els = Array.prototype.slice.call(document.querySelectorAll('.s7-pt'));
+    var ds = els.map(function(el){ var d = el.dataset; return {el:el, k:d.k, sp:+d.sp||1, ph:+d.ph||0, a:+d.a||0, L:+d.l||1000, r:+d.r||0}; });
+    function draw(t){
+      ds.forEach(function(o){
+        var x=0, y=0, rot=o.r, op=null, sc=1, t2=t*o.sp+o.ph, m;
+        if (o.k==='rise'){ m=((t2%o.L)+o.L)%o.L; y=-m; x=Math.sin(t*1.7+o.ph)*o.a; op=Math.max(0,1-m/o.L)*Math.min(1,m/40); rot+=t*90; }
+        else if (o.k==='fall'){ m=((t2%o.L)+o.L)%o.L; y=m; x=Math.sin(t*1.3+o.ph)*o.a; rot+=Math.sin(t*2+o.ph)*35; op=Math.min(1,m/40)*Math.min(1,(o.L-m)/60); }
+        else if (o.k==='twinkle'){ op=0.25+0.75*Math.abs(Math.sin(t*o.sp*0.05+o.ph)); }
+        else if (o.k==='drift'){ x=t*o.sp*0.4; y=Math.sin(t*0.8+o.ph)*o.a*0.2; }
+        else if (o.k==='orbit'){ var an=t*o.sp*0.02+o.ph; x=Math.cos(an)*o.a; y=Math.sin(an)*o.a*0.3; op=Math.sin(an)>-0.15?1:0.2; }
+        else if (o.k==='swirl'){ var f=(((t*o.sp*0.01+o.ph/6.28)%1)+1)%1; var rr=o.a*(1-f); var an2=o.ph+f*7; x=Math.cos(an2)*rr; y=Math.sin(an2)*rr*0.7; op=Math.min(1,f*5)*(1-f*0.4); sc=0.5+f*0.9; rot+=f*360; }
+        else if (o.k==='march'){ y=-Math.abs(Math.sin(t*o.sp*0.5+o.ph))*o.a; }
+        o.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
+        if (op!==null) o.el.style.opacity=op.toFixed(3);
+      });
+    }
+    var proxy={t:0};
+    tl.fromTo(proxy,{t:0},{t:D,duration:D,ease:"none",onUpdate:function(){ draw(proxy.t); }},0);
+    draw(0);
+  })();
+
   window.__timelines["s7"] = tl;
 })();
 </script>
