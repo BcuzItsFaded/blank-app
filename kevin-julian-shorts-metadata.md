@@ -646,3 +646,38 @@ A 5-minute dark graphic-novel animated horror episode from Escape Anomaly Storie
 **Thumbnail:** Sofia with gold eyes and the glowing green blade, giant skull-god behind her, text "WHO IS THE LOCK?" (thumbnails/aztec-curse-3-thumb-A.png)
 
 **Shorts cutdowns to post (5):** (1) cold open 0:00–0:20, (2) Mendoza dragged under 1:30–1:40, (3) the truth 2:00–2:40, (4) Sofia vs. the god 3:15–3:30, (5) the Madrid twist 4:45–5:00.
+
+---
+
+## HOW TO ESCAPE THE GRINCH: Welcome to Hellville (5:00, 16:9)
+
+**Title:** How to Escape the Grinch's Deadly Hellville (Christmas Horror Animation)
+
+**Description:**
+He sent us an invitation to a Christmas town that isn't on any map. "Attendance is voluntary. Departure is not." Alex, Marcus and Emily should have read the last sentence. An animated Christmas horror story in 10 chapters.
+
+0:00 Title
+0:03 The invitation
+0:31 The town that smiles
+1:00 Christmas dinner
+1:30 The Grinch arrives
+2:00 The workshop
+2:30 He knows your name
+3:00 The town's secret
+3:30 The escape plan
+4:00 The final chase
+4:36 Special delivery
+
+Unofficial horror fan parody. Not affiliated with or endorsed by any rights holder.
+
+**Hashtags:** #Grinch #ChristmasHorror #Hellville #HorrorAnimation #ScaryStories #Christmas #HorrorStory #AnimatedHorror #CreepyChristmas #Shorts
+
+**Tags:** grinch horror, christmas horror, hellville, scary christmas story, horror animation, animated horror story, grinch scary, christmas creepypasta, how to escape the grinch, dark christmas, creepy town, horror storytime, christmas nightmare, escape the grinch
+
+**TikTok caption:** He invited us for Christmas. Departure is NOT voluntary. 🎄😨 How to escape the Grinch's Hellville… #grinch #christmashorror #horrortok #scarystory #hellville
+
+**Facebook caption:** Free food. Free lodging. A town that smiles a little too much. 🎄😱 Would YOU have read the last line of the invitation? Watch till the very end… the silence is worse than the scream. #ChristmasHorror #Grinch
+
+**Pinned comment:** Rule #1 of Hellville: never scream after sunset. Which rule would you have broken first? 👇 Subscribe for more animated horror every week!
+
+**Thumbnail:** thumbnails/hellville.jpg ("DON'T VISIT HELLVILLE")
