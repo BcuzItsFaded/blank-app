@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doomsday Explained: stickman explainer (9:16)</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  canvas{height:100vh;width:56.25vh;max-width:100vw;max-height:177.8vw;display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Vertical explainer built with the stickman-animation-studio style rules.
+const W = 1080, H = 1920, LEN = 180;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const TAU = Math.PI * 2, INK = '#1a1209', GOLD = '#d9a93c';
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const lerp = (a, b, k) => a + (b - a) * k;
+const env = (t, a, b, f = 0.4) => ease((t - a) / f) - ease((t - b) / f);
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const CAPS = [[0, 1.39, "Doctor Doom won."], [1.39, 3.7, "Avengers: Doomsday ends with the"], [3.7, 5.56, "entire multiverse wiped out,"], [5.56, 7.87, "replaced by a single patchwork"], [7.87, 9.72, "planet called Battleworld"], [9.72, 12.04, "and a final twist that"], [12.04, 14.35, "throws Robert Downey Jr.’s Iron"], [14.35, 16.67, "Man right back into the"], [16.67, 18.98, "game. Here is everything that"], [18.98, 19.91, "actually happened,"], [19.91, 21.76, "why Doom destroyed reality,"], [21.76, 24.07, "and how it sets up"], [24.07, 25.0, "Secret Wars."], [25, 26.96, "The whole collapse starts with"], [26.96, 27.74, "Steve Rogers."], [27.74, 28.52, "After Endgame,"], [28.52, 30.48, "a version of Loki helped"], [30.48, 32.43, "Steve and Peggy Carter evade"], [32.43, 34.39, "the TVA and slip into"], [34.39, 35.17, "Earth-828"], [35.17, 37.13, "the Fantastic Four’s home universe"], [37.52, 39.48, "to live quietly with their"], [39.48, 40.26, "son, James."], [40.26, 41.04, "The problem?"], [41.04, 43.0, "Their foreign dimensional energy destabilized"], [43.0, 44.96, "an experiment Victor von Doom"], [44.96, 45.74, "was running,"], [45.74, 47.7, "triggering an explosion that scarred"], [47.7, 49.65, "him and killed his wife,"], [49.65, 50.83, "Valeria, and son,"], [50.83, 52.78, "Malachi. For nearly 12 years,"], [52.78, 53.96, "Doom plotted revenge."], [53.96, 55.91, "Deciding the multiverse was too"], [55.91, 57.09, "chaotic to exist,"], [57.09, 58.65, "he learned dark sorcery,"], [58.65, 60.22, "wiped out the TVA,"], [60.22, 62.17, "and killed Loki at the"], [62.17, 64.13, "End of Time to rip"], [64.13, 65.7, "out the “World Heart”"], [65.7, 67.26, "holding the timelines together."], [67.26, 69.22, "That triggered a wave of"], [69.22, 70.0, "reality-destroying incursions."], [70, 71.51, "By the time Doomsday picks"], [71.51, 73.02, "up, only three worlds remain:"], [73.02, 73.93, "the X-Men’s Earth-10005,"], [73.93, 75.13, "the Fantastic Four’s Earth-828,"], [75.13, 76.34, "and the Avengers’ Earth-616."], [76.34, 77.85, "Reed Richards recruits his old"], [77.85, 79.36, "college friend Doom to help"], [79.36, 80.87, "build giant plasma cannons to"], [80.87, 82.08, "push the Earths apart."], [82.08, 82.99, "It’s a trap."], [82.99, 84.5, "Doom’s spell needed the final"], [84.5, 85.7, "two worlds to collide."], [85.7, 87.21, "He hijacks the cannons and"], [87.21, 88.42, "aims them at Earth-10005."], [88.42, 89.93, "Scott Lang sacrifices himself to"], [89.93, 90.84, "destroy Earth-828’s cannon,"], [90.84, 92.35, "Sentinels kill Beast and Nightcrawler,"], [92.35, 93.86, "and Cyclops stays behind so"], [93.86, 95.37, "the others can escape before"], [95.37, 96.58, "the X-Men’s world vanishes."], [96.58, 98.09, "Thor even unlocks the Odinforce"], [98.09, 99.6, "and nearly beats Doom"], [99.6, 101.11, "until he rips off the"], [101.11, 102.62, "mask, freezes at the sight"], [102.62, 103.83, "of Tony Stark’s face,"], [103.83, 105.03, "and Doom kills him."], [105.03, 106.54, "Meanwhile, Doom traps dozens of"], [106.54, 108.05, "heroes in magical stasis"], [108.05, 108.96, "including Sam Wilson,"], [108.96, 109.56, "Shuri, M’Baku,"], [109.56, 110.17, "Peggy Carter,"], [110.17, 110.77, "Doctor Strange,"], [110.77, 111.38, "Deadpool, Wolverine,"], [111.38, 112.28, "a masked Spider-Man,"], [112.28, 113.19, "and Scarlet Witch,"], [113.19, 114.7, "whose chaos magic powers his"], [114.7, 115.0, "spell."], [115, 116.03, "In the climax,"], [116.03, 117.74, "Steve can’t summon Mjolnir anymore."], [117.74, 119.44, "Doom’s ritual requires the blood"], [119.44, 120.81, "of an innocent"], [120.81, 122.52, "so to mirror his own"], [122.52, 124.23, "loss, he sacrifices Steve and"], [124.23, 124.91, "Peggy’s son,"], [124.91, 126.62, "James, fusing the World Heart"], [126.62, 128.33, "with the colliding final Earths"], [128.33, 129.36, "to forge Battleworld."], [129.36, 131.07, "Doom now rules as God"], [131.07, 132.78, "Emperor. The Fantastic Four serve"], [132.78, 134.15, "brainwashed at his side,"], [134.15, 135.85, "and every captive’s memory is"], [135.85, 136.54, "wiped"], [136.54, 137.22, "except Steve’s."], [137.22, 137.91, "As punishment,"], [137.91, 139.62, "Doom forces him to remember"], [139.62, 141.32, "everything while fighting as a"], [141.32, 142.35, "gladiator called Nomad."], [142.35, 144.06, "Then comes the final shot:"], [144.06, 145.09, "a “Stark Solutions”"], [145.09, 146.79, "escape pod from the opening"], [146.79, 147.82, "crash-lands on Battleworld."], [147.82, 149.53, "Inside is a Tony Stark"], [149.53, 151.24, "variant who outsmarted Doom and"], [151.24, 152.95, "survived his universe’s incursion"], [152.95, 154.66, "setting off AC/DC’s “Back in"], [154.66, 155.0, "Black”."], [155, 156.89, "If you caught the post-credits"], [156.89, 157.65, "scene"], [157.65, 159.55, "which is exclusive to Infinity"], [159.55, 160.68, "Vision screenings"], [160.68, 162.58, "you saw the title card"], [162.58, 164.47, "“God Emperor Doom will return"], [164.47, 165.23, "in Avengers:"], [165.23, 165.98, "Secret Wars”"], [165.98, 167.88, "followed by a pack of"], [167.88, 169.77, "feral Red Hulks riding red"], [169.77, 170.91, "T-Rexes across Battleworld."], [170.91, 172.8, "It’s a direct nod to"], [172.8, 174.7, "Planet Hulk and sets up"], [174.7, 176.59, "Nomad’s next brutal battleground when"], [176.59, 178.48, "Avengers: Secret Wars hits theaters"], [178.48, 179.62, "on December 17,"], [179.62, 180.0, "2027."]]
+;
+
+// ================= drawing kit =================
+function archPath(c, x, spring, w, bottom){
+  c.moveTo(x, bottom); c.lineTo(x, spring);
+  c.arc(x + w, spring, w, Math.PI, Math.PI + Math.PI / 3); c.arc(x, spring, w, -Math.PI / 3, 0);
+  c.lineTo(x + w, bottom); c.closePath();
+}
+function hatch(c, x, y, w, h, n, seed, a = 0.14, len = 14){
+  const r = rng(seed); c.save(); c.strokeStyle = `rgba(40,25,10,${a})`; c.lineWidth = 1.2; c.beginPath();
+  for(let i = 0; i < n; i++){ const px = x + r() * w, py = y + r() * h, l = len * (0.5 + r()); c.moveTo(px, py); c.lineTo(px + l * .7, py + l * .5); }
+  c.stroke(); c.restore();
+}
+function stars(c, t, n, seed, y0 = 0, y1 = H){
+  const r = rng(seed);
+  for(let i = 0; i < n; i++){ const x = r() * W, y = y0 + r() * (y1 - y0), s = .6 + r() * 2.2, ph = r() * TAU;
+    c.fillStyle = `rgba(255,250,235,${.4 + .6 * (.5 + .5 * Math.sin(t * 2 + ph))})`; c.beginPath(); c.arc(x, y, s, 0, TAU); c.fill(); }
+}
+function glow(c, x, y, r, col, a){
+  c.save(); c.globalCompositeOperation = 'lighter';
+  const g = c.createRadialGradient(x, y, 1, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.restore();
+}
+function label(c, txt, x, y, size = 44, col = '#fff', bg = 'rgba(20,12,4,0.75)'){
+  c.save(); c.font = `900 ${size}px Impact, 'Arial Black', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const w = c.measureText(txt).width + size; c.fillStyle = bg; c.beginPath(); c.roundRect(x - w / 2, y - size * .75, w, size * 1.5, size * .3); c.fill();
+  c.strokeStyle = GOLD; c.lineWidth = 3; c.stroke(); c.fillStyle = col; c.fillText(txt, x, y + 2); c.restore();
+}
+function bigText(c, txt, x, y, size, col = '#fff', k = 1){
+  c.save(); c.globalAlpha = k; c.font = `900 ${size}px Impact, 'Arial Black', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.translate(x, y); c.scale(lerp(1.25, 1, ease(k)), lerp(1.25, 1, ease(k)));
+  c.lineWidth = size * .16; c.strokeStyle = INK; c.lineJoin = 'round'; c.strokeText(txt, 0, 0); c.fillStyle = col; c.fillText(txt, 0, 0); c.restore();
+}
+function planet(c, x, y, r, base, dark, t, lab, seed = 1){
+  c.save(); glow(c, x, y, r * 1.6, '140,180,255', .18);
+  c.beginPath(); c.arc(x, y, r, 0, TAU); c.save(); c.clip();
+  const g = c.createRadialGradient(x - r * .4, y - r * .4, r * .1, x, y, r); g.addColorStop(0, base); g.addColorStop(1, dark);
+  c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+  const rr = rng(seed); c.fillStyle = 'rgba(70,130,60,0.8)';
+  for(let i = 0; i < 6; i++){ const px = x + (rr() - .5) * r * 1.6 + Math.sin(t * .3) * r * .2, py = y + (rr() - .5) * r * 1.4;
+    c.beginPath(); c.ellipse(px, py, r * (.15 + rr() * .2), r * (.1 + rr() * .15), rr() * 3, 0, TAU); c.fill(); }
+  c.fillStyle = 'rgba(0,0,0,0.35)'; c.beginPath(); c.arc(x + r * .35, y + r * .3, r, 0, TAU); c.fill();
+  c.restore(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.lineWidth = 6; c.strokeStyle = INK; c.stroke();
+  if(lab) label(c, lab, x, y + r + 50, 40);
+  c.restore();
+}
+function patchPlanet(c, x, y, r, t){
+  glow(c, x, y, r * 1.8, '120,255,100', .25);
+  c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip();
+  const cols = ['#6b8f3a', '#b0662f', '#3b6ca8', '#c9a46a', '#7a3a7a', '#4f7f6f'];
+  const rr = rng(42);
+  for(let i = 0; i < 14; i++){ c.fillStyle = cols[i % 6]; c.beginPath(); const px = x + (rr() - .5) * 2 * r, py = y + (rr() - .5) * 2 * r;
+    c.moveTo(px, py); for(let k = 0; k < 5; k++){ const a = k / 5 * TAU + rr(); c.lineTo(px + Math.cos(a) * r * .7, py + Math.sin(a) * r * .7); } c.fill(); }
+  c.strokeStyle = 'rgba(140,255,110,0.8)'; c.lineWidth = 3; for(let i = 0; i < 8; i++){ c.beginPath(); c.moveTo(x + (rr() - .5) * 2 * r, y - r); c.quadraticCurveTo(x + (rr() - .5) * r, y, x + (rr() - .5) * 2 * r, y + r); c.stroke(); }
+  c.fillStyle = 'rgba(0,0,0,0.3)'; c.beginPath(); c.arc(x + r * .35, y + r * .3, r, 0, TAU); c.fill();
+  c.restore(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.lineWidth = 6; c.strokeStyle = INK; c.stroke();
+}
+function explosion(c, x, y, k, r = 400, col = '255,190,90'){
+  if(k <= 0 || k >= 1) return; const e = 1 - Math.pow(1 - k, 3);
+  glow(c, x, y, r * 1.5 * e, col, (1 - k) * .9); glow(c, x, y, r * .5 * e, '255,255,230', (1 - k));
+  c.save(); c.strokeStyle = `rgba(${col},${1 - k})`; c.lineWidth = 12 * (1 - k) + 2; c.beginPath(); c.arc(x, y, r * e, 0, TAU); c.stroke();
+  const pr = rng(7); for(let i = 0; i < 40; i++){ const a = pr() * TAU, s = r * (.5 + pr()) * e; c.fillStyle = `rgba(${col},${1 - k})`; c.beginPath(); c.arc(x + Math.cos(a) * s, y + Math.sin(a) * s, 3 + pr() * 5, 0, TAU); c.fill(); }
+  c.restore();
+}
+
+// ---- heads ----
+function hoodMask(c, t, hood = ['#4b8a35', '#244c1a'], glowK = 0){
+  c.beginPath(); c.moveTo(12, -84); c.bezierCurveTo(62, -76, 88, -30, 82, 12); c.bezierCurveTo(80, 52, 62, 84, 40, 98);
+  c.lineTo(-46, 98); c.bezierCurveTo(-72, 72, -88, 30, -82, -2); c.bezierCurveTo(-76, -46, -40, -80, 12, -84); c.closePath();
+  const hg = c.createLinearGradient(-80, -80, 80, 80); hg.addColorStop(0, hood[0]); hg.addColorStop(1, hood[1]);
+  c.fillStyle = hg; c.fill(); c.lineWidth = 7; c.strokeStyle = INK; c.stroke();
+  c.strokeStyle = 'rgba(0,0,0,0.3)'; c.lineWidth = 3; c.beginPath(); c.moveTo(12, -82); c.quadraticCurveTo(50, -60, 70, -20); c.moveTo(12, -82); c.quadraticCurveTo(-30, -66, -66, -26); c.stroke();
+  c.fillStyle = '#132a0e'; c.beginPath(); c.ellipse(4, 10, 60, 70, 0, 0, TAU); c.fill();
+  c.save(); c.translate(0, 4);
+  const mp = new Path2D('M-50 -34 C-40 -54 34 -58 52 -38 L54 18 C48 44 22 62 0 68 C-22 62 -48 44 -54 18 Z');
+  const mg = c.createLinearGradient(-50, -50, 50, 60); mg.addColorStop(0, '#d4d4d4'); mg.addColorStop(.5, '#a3a3a3'); mg.addColorStop(1, '#6c6c6c');
+  c.fillStyle = mg; c.fill(mp); c.save(); c.clip(mp);
+  c.fillStyle = 'rgba(40,40,40,0.35)'; c.fillRect(-55, -20, 110, 8);
+  c.strokeStyle = 'rgba(30,30,30,0.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -56); c.lineTo(0, -12); c.stroke(); c.restore();
+  c.lineWidth = 4; c.strokeStyle = INK; c.stroke(mp);
+  c.fillStyle = '#4a4a4a'; for(const [x, y] of [[-42, -32], [-14, -48], [14, -48], [42, -32], [-48, 0], [48, 0], [-34, 44], [34, 44]]){ c.beginPath(); c.arc(x, y, 2.4, 0, TAU); c.fill(); }
+  for(const sx of [-1, 1]){ c.beginPath(); c.moveTo(sx * 44, -12); c.lineTo(sx * 8, -2); c.lineTo(sx * 10, 9); c.lineTo(sx * 40, 4); c.closePath(); c.fillStyle = INK; c.fill();
+    if(glowK > .01){ c.save(); c.globalCompositeOperation = 'lighter'; c.shadowColor = '#7dff6a'; c.shadowBlur = 20 * glowK; c.fillStyle = `rgba(120,255,100,${glowK})`; c.beginPath(); c.ellipse(sx * 24, 0, 11, 3.5, 0, 0, TAU); c.fill(); c.restore(); } }
+  c.fillStyle = INK; c.fillRect(-15, 28, 30, 26); c.fillStyle = '#8d8d8d'; for(let i = 0; i < 3; i++) c.fillRect(-10 + i * 8, 30, 4, 22);
+  c.restore();
+}
+function face(c, o = {}){
+  c.beginPath(); c.arc(0, 0, 62, 0, TAU); c.fillStyle = o.skin || '#f1e3c6'; c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.stroke();
+  c.fillStyle = INK;
+  const ey = o.eyeY || -4;
+  if(o.angry){ c.lineWidth = 6; c.beginPath(); c.moveTo(-34, -26); c.lineTo(-10, -16); c.moveTo(34, -26); c.lineTo(10, -16); c.stroke(); }
+  if(o.wide){ for(const sx of [-1, 1]){ c.beginPath(); c.arc(sx * 20, ey, 9, 0, TAU); c.fillStyle = '#fff'; c.fill(); c.stroke(); c.fillStyle = INK; c.beginPath(); c.arc(sx * 20, ey, 4, 0, TAU); c.fill(); } }
+  else { c.beginPath(); c.arc(-20, ey, 6, 0, TAU); c.arc(20, ey, 6, 0, TAU); c.fill(); }
+  c.lineWidth = 5; c.beginPath();
+  if(o.mouth === 'o'){ c.arc(0, 28, 9, 0, TAU); c.stroke(); } else if(o.mouth === 'grim'){ c.moveTo(-16, 30); c.lineTo(16, 30); c.stroke(); } else { c.arc(0, 18, 18, .3, Math.PI - .3); c.stroke(); }
+}
+const HEADS = {
+  doom: (c, t, o) => { c.scale(.78, .78); hoodMask(c, t, undefined, o.glow || 0); },
+  emperor: (c, t, o) => { c.scale(.78, .78); hoodMask(c, t, ['#ffffff', '#b9b2a4'], o.glow || 0); },
+  victor: (c, t, o) => { face(c, {mouth: 'grim', angry: true}); c.strokeStyle = '#a0402a'; c.lineWidth = 4; c.beginPath(); c.moveTo(10, -40); c.lineTo(40, 20); c.moveTo(22, -38); c.lineTo(48, 6); c.stroke();
+    c.fillStyle = '#3a2a1a'; c.beginPath(); c.arc(0, -20, 64, Math.PI * 1.05, Math.PI * 1.95); c.fill(); },
+  plain: (c, t, o) => face(c, o),
+  steve: (c, t, o) => { face(c, o); c.fillStyle = '#2f55a8'; c.beginPath(); c.arc(0, -6, 64, Math.PI, TAU); c.lineTo(64, 6); c.lineTo(-64, 6); c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.stroke();
+    c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-58, -22); c.lineTo(-80, -40); c.lineTo(-62, -8); c.fill(); c.beginPath(); c.moveTo(58, -22); c.lineTo(80, -40); c.lineTo(62, -8); c.fill();
+    c.fillStyle = INK; c.beginPath(); c.arc(-20, 18, 5, 0, TAU); c.arc(20, 18, 5, 0, TAU); c.fill(); },
+  peggy: (c, t, o) => { c.fillStyle = '#6a3b1e'; c.beginPath(); c.ellipse(0, 20, 76, 70, 0, 0, TAU); c.fill(); face(c, o);
+    c.fillStyle = '#c0282d'; c.beginPath(); c.ellipse(-6, -52, 62, 16, -.15, 0, TAU); c.fill(); c.stroke(); c.beginPath(); c.ellipse(-4, -62, 32, 18, -.15, 0, TAU); c.fill(); c.stroke(); },
+  thor: (c, t, o) => { c.fillStyle = '#e6c04a'; c.beginPath(); c.ellipse(0, 10, 80, 76, 0, 0, TAU); c.fill(); c.lineWidth = 5; c.strokeStyle = INK; c.stroke(); face(c, o);
+    c.fillStyle = '#d9b040'; c.beginPath(); c.moveTo(-50, 20); c.quadraticCurveTo(0, 90, 50, 20); c.quadraticCurveTo(0, 50, -50, 20); c.fill(); },
+  tony: (c, t, o) => { face(c, o); c.fillStyle = '#3a2618'; c.beginPath(); c.arc(0, -16, 64, Math.PI * 1.08, Math.PI * 1.92); c.fill();
+    c.beginPath(); c.moveTo(-14, 40); c.lineTo(14, 40); c.lineTo(8, 60); c.lineTo(-8, 60); c.fill(); c.fillRect(-22, 30, 44, 5); },
+  scott: (c, t, o) => { c.beginPath(); c.arc(0, 0, 64, 0, TAU); c.fillStyle = '#b3242a'; c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.stroke();
+    c.fillStyle = '#9aa0a8'; c.fillRect(-70, -8, 20, 30); c.fillRect(50, -8, 20, 30); c.fillStyle = '#7ad7ff'; for(const sx of [-1, 1]){ c.beginPath(); c.arc(sx * 22, -4, 14, 0, TAU); c.fill(); c.stroke(); } },
+  cyclops: (c, t, o) => { face(c, o); c.fillStyle = '#1f3a8a'; c.beginPath(); c.arc(0, -6, 64, Math.PI, TAU); c.fill(); c.fillStyle = '#ff3b2f'; c.fillRect(-50, -14, 100, 18); c.strokeRect(-50, -14, 100, 18); },
+  reed: (c, t, o) => { face(c, o); c.fillStyle = '#3a2a1a'; c.beginPath(); c.arc(0, -20, 64, Math.PI * 1.05, Math.PI * 1.95); c.fill(); c.fillStyle = '#ddd'; c.fillRect(-60, -30, 14, 24); c.fillRect(46, -30, 14, 24); },
+  hulk: (c, t, o) => { face(c, {skin: '#c8352b', angry: true, mouth: 'grim'}); },
+  blue: (c, t, o) => { face(c, o); },
+};
+function shield(c, x, y, r){ const cols = ['#c0282d', '#fff', '#c0282d', '#2f55a8'];
+  cols.forEach((col, i) => { c.beginPath(); c.arc(x, y, r * (1 - i * .22), 0, TAU); c.fillStyle = col; c.fill(); }); c.lineWidth = 4; c.strokeStyle = INK; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke();
+  c.fillStyle = '#fff'; c.beginPath(); for(let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .13 : r * .32; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.fill(); }
+function hammer(c, x, y, ang, s = 1){ c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); c.fillStyle = '#6b4a2a'; c.fillRect(-6, 0, 12, 90); c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(-6, 0, 12, 90);
+  const g = c.createLinearGradient(-40, -40, 40, 0); g.addColorStop(0, '#d8d8d8'); g.addColorStop(1, '#7a7a7a'); c.fillStyle = g; c.beginPath(); c.roundRect(-46, -44, 92, 48, 8); c.fill(); c.stroke(); c.restore(); }
+
+// ---- the figure ----
+// o: x,y (feet), s, head, glow, la/ra (arm angles, 0 = right, PI/2 = down), cape:[light,dark], wind, walk, bodyCol, acc(c, hands)
+function fig(c, t, o){
+  const s = o.s || 1, wind = o.wind ?? 1; c.save(); c.translate(o.x, o.y); c.scale(s * (o.flip ? -1 : 1), s);
+  const bob = Math.sin(t * 2.4 + (o.ph || 0)) * 3;
+  const neck = {x: 0, y: -300 + bob}, hip = {x: 0, y: -150 + bob * .5}, sh = {x: 0, y: -272 + bob};
+  // cape
+  if(o.cape){ const w1 = Math.sin(t * 2.2 + 1) * 18 * wind, w2 = Math.sin(t * 3.1) * 14 * wind;
+    c.beginPath(); c.moveTo(-20, neck.y); c.bezierCurveTo(-80, -260 + w2 * .4, -160 + w1, -230, -210 + w1, -190 + w2 * .6);
+    c.bezierCurveTo(-170 + w2 * .6, -150, -150, -110, -110 + w2, -90); c.bezierCurveTo(-70, -80, -40, -86, -20, -80); c.bezierCurveTo(10, -140, 30, -240, 30, neck.y); c.closePath();
+    const cg = c.createLinearGradient(-210, 0, 30, 0); cg.addColorStop(0, o.cape[0]); cg.addColorStop(1, o.cape[1]); c.fillStyle = cg; c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke();
+    c.save(); c.clip(); c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 4; c.beginPath(); c.moveTo(-10, neck.y + 10); c.quadraticCurveTo(-90, -180 + w2, -120 + w1, -100); c.stroke(); c.restore(); }
+  const bc = o.bodyCol || INK; c.strokeStyle = bc; c.lineCap = 'round'; c.lineWidth = 8;
+  // legs
+  const wk = o.walk ?? null; const sw = wk === null ? 0 : Math.sin(wk) * 40, lift = wk === null ? 0 : Math.max(0, Math.sin(wk)) * 14, lift2 = wk === null ? 0 : Math.max(0, -Math.sin(wk)) * 14;
+  const fL = {x: -50 + sw, y: -lift}, fR = {x: 52 - sw, y: -lift2};
+  c.beginPath(); c.moveTo(hip.x, hip.y); c.lineTo(fL.x, fL.y); c.moveTo(hip.x, hip.y); c.lineTo(fR.x, fR.y); c.moveTo(neck.x, neck.y); c.lineTo(hip.x, hip.y); c.stroke();
+  c.fillStyle = INK; c.beginPath(); c.ellipse(fL.x - 8, fL.y + 2, 22, 8, 0, 0, TAU); c.ellipse(fR.x + 8, fR.y + 2, 22, 8, 0, 0, TAU); c.fill();
+  // arms
+  const la = o.la ?? 2.2, ra = o.ra ?? 0.95, L = o.armL || 135;
+  const lh = {x: sh.x + Math.cos(la) * L, y: sh.y + Math.sin(la) * L}, rh = {x: sh.x + Math.cos(ra) * L, y: sh.y + Math.sin(ra) * L};
+  c.beginPath(); c.moveTo(sh.x, sh.y); c.lineTo(lh.x, lh.y); c.moveTo(sh.x, sh.y); c.lineTo(rh.x, rh.y); c.stroke();
+  if(o.acc) o.acc(c, lh, rh);
+  for(const h of [lh, rh]){ c.fillStyle = o.handCol || '#a9a9a9'; c.beginPath(); c.arc(h.x, h.y, 15, 0, TAU); c.fill(); c.lineWidth = 5; c.strokeStyle = INK; c.stroke(); }
+  if(o.cape){ for(const sx of [-1, 1]){ c.fillStyle = '#e0b04a'; c.beginPath(); c.arc(sx * 22, neck.y, 10, 0, TAU); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); } }
+  // head
+  c.save(); c.translate(0, neck.y - 62); c.rotate(o.tilt || 0); (HEADS[o.head || 'plain'])(c, t, o); c.restore();
+  c.restore();
+  return {lh: {x: o.x + lh.x * s * (o.flip ? -1 : 1), y: o.y + lh.y * s}, rh: {x: o.x + rh.x * s * (o.flip ? -1 : 1), y: o.y + rh.y * s}};
+}
+const DOOM = {head: 'doom', cape: ['#3a7a2c', '#1d4216']};
+
+// ---- sets ----
+const bgCache = {};
+function cached(name, draw){ if(!bgCache[name]){ const b = document.createElement('canvas'); b.width = W; b.height = H; draw(b.getContext('2d')); bgCache[name] = b; } return bgCache[name]; }
+function hallBG(c){
+  let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#4a3720'); g.addColorStop(.6, '#8a6a3c'); g.addColorStop(1, '#3a2b17'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  hatch(c, 0, 0, W, H, 3000, 3, .12);
+  for(const [x, w] of [[-60, 300], [390, 300], [840, 300]]){ c.beginPath(); archPath(c, x + 20, 420, w - 40, 1350);
+    const ag = c.createLinearGradient(0, 200, 0, 1350); ag.addColorStop(0, '#0b1230'); ag.addColorStop(1, '#2a2a48'); c.fillStyle = x === 390 ? '#2b1f10' : ag; c.fill(); c.lineWidth = 12; c.strokeStyle = '#5c4524'; c.stroke(); }
+  const r = rng(9); for(let i = 0; i < 120; i++){ const x = r() < .5 ? r() * 240 : 860 + r() * 220; c.fillStyle = `rgba(255,250,235,${.4 + r() * .6})`; c.beginPath(); c.arc(x, 300 + r() * 1000, r() * 2.2, 0, TAU); c.fill(); }
+  for(const x of [0, 340, 740, 1080]){ const cg = c.createLinearGradient(x - 40, 0, x + 40, 0); cg.addColorStop(0, '#a88552'); cg.addColorStop(.4, '#d7b67e'); cg.addColorStop(1, '#5a4224'); c.fillStyle = cg; c.fillRect(x - 40, 0, 80, 1380); }
+  for(const x of [300, 780]){ c.fillStyle = '#8a6420'; c.beginPath(); c.moveTo(x - 75, 0); c.lineTo(x + 75, 0); c.lineTo(x + 75, 520); c.lineTo(x, 600); c.lineTo(x - 75, 520); c.fill();
+    c.fillStyle = '#2f5a28'; c.beginPath(); c.moveTo(x - 66, 0); c.lineTo(x + 66, 0); c.lineTo(x + 66, 512); c.lineTo(x, 586); c.lineTo(x - 66, 512); c.fill();
+    c.fillStyle = GOLD; c.font = '120px serif'; c.textAlign = 'center'; c.fillText('⚜', x, 330); }
+  // throne
+  const tg = c.createLinearGradient(380, 0, 700, 0); tg.addColorStop(0, '#7d5a1c'); tg.addColorStop(.45, '#e2b752'); tg.addColorStop(1, '#6b4c16'); c.fillStyle = tg; c.strokeStyle = INK; c.lineWidth = 4;
+  for(const [x, top] of [[400, 760], [460, 700], [540, 640], [620, 700], [680, 760]]){ c.beginPath(); c.moveTo(x - 16, 1000); c.lineTo(x - 16, top + 60); c.lineTo(x, top); c.lineTo(x + 16, top + 60); c.lineTo(x + 16, 1000); c.fill(); c.stroke(); }
+  c.beginPath(); c.moveTo(420, 1350); c.lineTo(420, 860); c.quadraticCurveTo(540, 760, 660, 860); c.lineTo(660, 1350); c.fill(); c.stroke();
+  c.fillStyle = '#2f5222'; c.beginPath(); c.moveTo(450, 1300); c.lineTo(450, 880); c.quadraticCurveTo(540, 810, 630, 880); c.lineTo(630, 1300); c.fill(); c.stroke();
+  // floor + steps
+  g = c.createLinearGradient(0, 1350, 0, H); g.addColorStop(0, '#9e7c48'); g.addColorStop(1, '#4a3820'); c.fillStyle = g; c.fillRect(0, 1350, W, H - 1350);
+  for(let i = 0; i < 5; i++){ const y = 1440 + i * 95, w2 = 360 + i * 80; c.fillStyle = '#c5a46c'; c.fillRect(0, y, W, 8); c.fillStyle = '#5e4728'; c.fillRect(0, y + 80, W, 10);
+    c.fillStyle = GOLD; c.fillRect(540 - w2 / 2 - 8, y, w2 + 16, 90); c.fillStyle = '#365e27'; c.fillRect(540 - w2 / 2 + 24, y, w2 - 48, 88); }
+  c.fillStyle = '#c5a46c'; c.fillRect(0, 1350, W, 12);
+  hatch(c, 0, 1350, W, 570, 1400, 5, .18);
+}
+function brazier(c, x, y, t, green = 0){
+  c.fillStyle = '#b08835'; c.strokeStyle = INK; c.lineWidth = 4; c.beginPath(); c.moveTo(x - 70, y); c.quadraticCurveTo(x, y + 60, x + 70, y); c.closePath(); c.fill(); c.stroke();
+  const col = green ? ['30,160,40', '110,240,80', '220,255,180'] : ['214,74,18', '250,150,36', '255,226,130'];
+  glow(c, x, y - 40, 220, green ? '90,255,80' : '255,160,60', .4);
+  col.forEach((cc, j) => { c.fillStyle = `rgba(${cc},.92)`; const sc = 1 - j * .28;
+    for(let i = 0; i < 5; i++){ const fx = x + (i - 2) * 22 * sc, h = (90 + 40 * Math.sin(t * (9 + i) + i)) * sc * (i === 2 ? 1.3 : 1), sw = 12 * Math.sin(t * (6 + i)) * sc;
+      c.beginPath(); c.moveTo(fx - 22 * sc, y - 8); c.bezierCurveTo(fx - 26 * sc, y - h * .5, fx + sw - 6, y - h * .7, fx + sw, y - h - 10); c.bezierCurveTo(fx + sw + 6, y - h * .6, fx + 26 * sc, y - h * .4, fx + 22 * sc, y - 8); c.fill(); } });
+}
+function rays(c, t, k = 1){ c.save(); c.globalCompositeOperation = 'lighter';
+  for(const [off, w, a] of [[-120, 220, .16], [0, 140, .22], [120, 200, .14]]){ const g = c.createLinearGradient(0, 0, 0, 1500); const al = a * k * (.75 + .25 * Math.sin(t + off));
+    g.addColorStop(0, `rgba(255,214,130,${al})`); g.addColorStop(1, 'rgba(255,190,90,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(540 + off * .3, 0); c.lineTo(540 + off * .3 + w * .4, 0); c.lineTo(540 + off * 1.8 + w, 1500); c.lineTo(540 + off * 1.8, 1500); c.fill(); }
+  c.restore(); }
+function spaceBG(c, t, tint = '#0a0f26', tint2 = '#241a40'){
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, tint); g.addColorStop(1, tint2); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.save(); c.globalCompositeOperation = 'lighter'; const r = rng(77);
+  for(let i = 0; i < 160; i++){ const k = r(); c.fillStyle = `rgba(${150 + r() * 80 | 0},${100 + r() * 60 | 0},${200 + r() * 55 | 0},0.035)`; c.beginPath(); c.arc(k * W, 1500 - k * 1100 + (r() - .5) * 400, 20 + r() * 60, 0, TAU); c.fill(); }
+  c.restore(); stars(c, t, 220, 5);
+}
+
+// ================= scenes =================
+// each: [start, end, fn(c, lt, t, dur)]
+const SCENES = [];
+const sc = (a, b, f) => SCENES.push([a, b, f]);
+
+// 1. colliding Earths
+sc(0, 5.6, (c, lt, t) => { spaceBG(c, t);
+  const k = ease(lt / 4.2); planet(c, lerp(-150, 420, k), lerp(600, 880, k), 230, '#5d8fd6', '#173063', t, '', 1);
+  planet(c, lerp(1230, 660, k), lerp(1300, 1040, k), 230, '#d68f5d', '#633017', t, '', 2);
+  explosion(c, 540, 960, (lt - 4.1) / 1.4, 900, '255,220,150');
+  bigText(c, 'DOOM WON.', 540, 330, 150, '#9dff7a', ease(lt / .5)); });
+// 2-4. throne room: Doom, Battleworld, the Iron Man twist, title
+function throneScene(c, lt, t, extra){
+  c.drawImage(cached('hall', hallBG), 0, 0); rays(c, t, 1); brazier(c, 120, 1300, t); brazier(c, 960, 1300, t);
+  c.fillStyle = 'rgba(30,18,5,.35)'; c.beginPath(); c.ellipse(540, 1352, 170, 16, 0, 0, TAU); c.fill();
+  return extra(c);
+}
+sc(5.6, 12, (c, lt, t) => throneScene(c, lt, t, c => { const k = ease((lt - .6) / 1.2);
+  const h = fig(c, t, {...DOOM, x: 540, y: 1350, s: 1.35, ra: lerp(.95, -.7, k), glow: k});
+  if(k > .01){ patchPlanet(c, h.rh.x + 20, h.rh.y - 120 * k, 110 * k, t); }
+  if(lt > 1.6) label(c, 'BATTLEWORLD', 540, 300, 64); }));
+sc(12, 17, (c, lt, t) => throneScene(c, lt, t, c => {
+  fig(c, t, {...DOOM, x: 400, y: 1350, s: 1.2, glow: .3, tilt: .1 * ease(lt / .8)});
+  const k = ease((lt - .3) / .8); c.save(); c.globalAlpha = k; fig(c, t, {head: 'tony', x: 790, y: 1350, s: 1.1, ra: -.6 * k, bodyCol: '#7a1a14',
+    acc: (c, l, r) => { glow(c, 0, -240, 90, '160,230,255', .8); c.fillStyle = '#bdf'; c.beginPath(); c.arc(0, -240, 16, 0, TAU); c.fill(); }}); c.restore();
+  bigText(c, 'THE TWIST', 540, 330, 120, '#ffcc4a', ease((lt - .6) / .5)); }));
+sc(17, 25, (c, lt, t) => throneScene(c, lt, t, c => {
+  fig(c, t, {...DOOM, x: 540, y: 1350, s: 1.35, glow: .5 + .5 * Math.sin(t * 3) ** 2, la: 2.6, ra: .55});
+  bigText(c, 'AVENGERS:', 540, 260, 110, '#fff', ease(lt / .5)); bigText(c, 'DOOMSDAY', 540, 380, 150, '#9dff7a', ease((lt - .2) / .5));
+  bigText(c, 'EXPLAINED', 540, 500, 90, '#ffcc4a', ease((lt - .5) / .5)); }));
+// 5. Steve & Peggy escape through a portal to Earth-828
+sc(25, 40.3, (c, lt, t) => { spaceBG(c, t, '#101a33', '#2a2244');
+  c.fillStyle = '#2b2a35'; c.beginPath(); c.moveTo(0, 1450); [[200, 1350], [420, 1420], [700, 1330], [1080, 1420], [1080, H], [0, H]].forEach(p => c.lineTo(...p)); c.fill();
+  const px = 820, py = 1050; // portal
+  c.save(); c.globalCompositeOperation = 'lighter'; for(let i = 0; i < 10; i++){ c.strokeStyle = `rgba(255,${150 + i * 10},60,${.5 - i * .04})`; c.lineWidth = 10; c.beginPath(); c.ellipse(px, py, 170 - i * 12 + Math.sin(t * 6 + i) * 6, 300 - i * 20, 0, t * 2 + i, t * 2 + i + 5.2); c.stroke(); } c.restore();
+  glow(c, px, py, 420, '255,170,60', .35);
+  const k = ease((lt - 1.5) / 11);
+  const shrink = x => 1 - ease((x - 650) / 200) * .85;
+  const sx = lerp(150, 830, k), pxx = lerp(20, 700, k), kx = lerp(80, 760, k);
+  fig(c, t, {head: 'steve', x: sx, y: 1460, s: .95 * shrink(sx), walk: lt * 6, la: 2.4, acc: (c, l) => shield(c, l.x - 20, l.y - 10, 60)});
+  fig(c, t, {head: 'peggy', x: pxx, y: 1470, s: .9 * shrink(pxx), walk: lt * 6 + 1, bodyCol: '#2d3a5a'});
+  fig(c, t, {head: 'plain', x: kx, y: 1475, s: .55 * shrink(kx), walk: lt * 8 + 2});
+  label(c, 'EARTH-828', px, 700, 56);
+  if(lt > 12.3) label(c, 'SON: JAMES', 300, 1650, 46);
+  if(lt < 5) label(c, 'AFTER ENDGAME', 540, 300, 56); });
+// 6. Doom's lab explodes
+sc(40.3, 52.8, (c, lt, t) => {
+  c.fillStyle = '#0f1d22'; c.fillRect(0, 0, W, H); c.save(); for(let i = 0; i < 6; i++){ c.strokeStyle = `rgba(80,200,220,${.25 + .1 * Math.sin(t * 3 + i)})`; c.lineWidth = 8; c.beginPath(); c.ellipse(540, 760, 380 - i * 50, 120 - i * 10, 0, 0, TAU); c.stroke(); } c.restore();
+  c.fillStyle = '#2a3a40'; c.fillRect(120, 1000, 840, 360); c.strokeStyle = INK; c.lineWidth = 6; c.strokeRect(120, 1000, 840, 360);
+  for(let i = 0; i < 6; i++){ c.fillStyle = Math.sin(t * 5 + i) > 0 ? '#7ad7ff' : '#1d4a5a'; c.fillRect(170 + i * 130, 1060, 60, 40); }
+  c.fillStyle = '#3a3a3a'; c.fillRect(0, 1360, W, H - 1360);
+  const boom = (lt - 3.2) / 2.2;
+  if(lt < 5) fig(c, t, {head: 'victor', x: 540, y: 1560, s: 1.2, ra: -.4, la: 3.6, tilt: Math.sin(t * 9) * .05 * ease((lt - 1) / 1)});
+  explosion(c, 540, 760, boom, 900, '120,230,255');
+  if(lt > 1 && lt < 3.2){ c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(255,170,60,.8)'; c.lineWidth = 4; const r = rng((t * 20) | 0);
+    for(let i = 0; i < 6; i++){ c.beginPath(); let x = 540, y = 760; c.moveTo(x, y); for(let s = 0; s < 6; s++){ x += (r() - .5) * 120; y += (r() - .5) * 120; c.lineTo(x, y); } c.stroke(); } c.restore(); label(c, 'UNSTABLE ENERGY', 540, 420, 56); }
+  if(lt >= 5){ const k = ease((lt - 5.2) / 1); c.fillStyle = `rgba(0,0,0,${.6})`; c.fillRect(0, 0, W, H);
+    fig(c, t, {...DOOM, x: 540, y: 1560, s: 1.3, glow: .6 * k, la: 2.3, ra: .9});
+    if(lt > 7.4){ c.save(); c.globalAlpha = ease((lt - 7.4) / .6); c.font = '700 54px Georgia, serif'; c.textAlign = 'center'; c.fillStyle = '#e8d8b8'; c.fillText('In memory of', 540, 360); c.font = '700 70px Georgia, serif'; c.fillText('Valeria & Malachi', 540, 450); c.restore(); }
+    if(lt > 10.5) bigText(c, '12 YEARS OF REVENGE', 540, 620, 80, '#9dff7a', ease((lt - 10.5) / .4)); }
+});
+// 7. End of Time: sorcery, TVA falls, World Heart ripped out, incursions
+sc(52.8, 70, (c, lt, t) => { spaceBG(c, t, '#1a0b26', '#3a1840');
+  c.save(); c.translate(540, 800); for(let i = 0; i < 5; i++){ c.rotate(t * .1 * (i % 2 ? 1 : -1)); c.strokeStyle = `rgba(255,200,120,${.35 - i * .05})`; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 200 + i * 70, 0, TAU); c.stroke();
+    for(let k = 0; k < 12; k++){ const a = k / 12 * TAU; c.beginPath(); c.moveTo(Math.cos(a) * (200 + i * 70), Math.sin(a) * (200 + i * 70)); c.lineTo(Math.cos(a) * (220 + i * 70), Math.sin(a) * (220 + i * 70)); c.stroke(); } } c.restore();
+  const rip = ease((lt - 11.4) / 1.5), heartY = lerp(800, 1030, rip);
+  const pulse = 1 + .1 * Math.sin(t * 6);
+  glow(c, 540, heartY, 260 * pulse, '255,90,140', .7); c.fillStyle = '#ff5f8f'; c.beginPath(); c.arc(540, heartY, 60 * pulse, 0, TAU); c.fill(); c.lineWidth = 5; c.strokeStyle = INK; c.stroke();
+  label(c, 'THE WORLD HEART', 540, 600, 50);
+  const h = fig(c, t, {...DOOM, x: 540, y: 1500, s: 1.25, glow: 1, ra: lerp(.9, -1.2, ease((lt - 9) / 1.5)), la: lerp(2.2, 4.2, ease((lt - 9) / 1.5)), wind: 2});
+  if(lt < 9){ glow(c, h.rh.x, h.rh.y, 160, '120,255,100', .6); glow(c, h.lh.x, h.lh.y, 160, '120,255,100', .6); }
+  if(lt > 4.2 && lt < 7.6) bigText(c, 'TVA: WIPED OUT', 540, 280, 90, '#ff9a6a', ease((lt - 4.2) / .3));
+  if(lt > 7.6 && lt < 12) bigText(c, 'LOKI: KILLED', 540, 280, 100, '#ff9a6a', ease((lt - 7.6) / .3));
+  if(lt > 13.5){ const w = (lt - 13.5) / 3.7; for(let i = 0; i < 4; i++){ const kk = (w * 2 + i * .25) % 1; c.strokeStyle = `rgba(255,120,200,${1 - kk})`; c.lineWidth = 10; c.beginPath(); c.arc(540, 1030, kk * 1300, 0, TAU); c.stroke(); }
+    bigText(c, 'INCURSIONS', 540, 280, 130, '#ff7ad1', ease((lt - 13.5) / .4)); }
+});
+// 8. three worlds remain; Reed & Doom build cannons; it's a trap
+sc(70, 85.7, (c, lt, t) => { spaceBG(c, t);
+  const sep = ease((lt - 9) / 3) * 30 - ease((lt - 12.5) / 2) * 120;
+  planet(c, 280, 420 - sep, 170, '#c58f4a', '#5a2e10', t, 'X-MEN · 10005', 3);
+  planet(c, 800, 640, 170, '#5d8fd6', '#173063', t, 'FF · 828', 4);
+  planet(c, 330, 1000 + sep, 170, '#5fae6a', '#1d4a25', t, 'AVENGERS · 616', 5);
+  if(lt > 9){ for(const [x, y] of [[440, 520], [660, 760], [470, 900]]){ c.fillStyle = '#777'; c.save(); c.translate(x, y); c.rotate(Math.atan2(y - 660, x - 540)); c.fillRect(-10, -18, 90, 36); c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(-10, -18, 90, 36); c.restore(); glow(c, x, y, 80, '120,200,255', .5 * ease((lt - 10) / .5)); } }
+  const kk = ease((lt - 6) / .8);
+  fig(c, t, {head: 'reed', x: 380, y: 1780, s: .95, ra: lerp(.95, .1, kk), armL: lerp(135, 210, kk), bodyCol: '#2a4a9a'});
+  fig(c, t, {...DOOM, x: 720, y: 1780, s: .95, flip: true, ra: lerp(.95, .1, kk), glow: .2});
+  if(lt > 12) bigText(c, "IT'S A TRAP", 540, 1200, 120, '#9dff7a', ease((lt - 12) / .3));
+  if(lt < 6.3) label(c, 'ONLY 3 WORLDS REMAIN', 540, 160, 56);
+});
+// 9. cannons hijacked; Scott, Sentinels, Cyclops; X-world vanishes
+sc(85.7, 96.6, (c, lt, t) => { spaceBG(c, t, '#160a14', '#2a1020');
+  const fade = 1 - ease((lt - 8.6) / 1.5);
+  c.save(); c.globalAlpha = fade; planet(c, 540, 520, 300, '#c58f4a', '#5a2e10', t, '', 3); c.restore();
+  if(fade < .99) explosion(c, 540, 520, (lt - 8.6) / 2, 600, '120,255,100');
+  c.save(); c.globalCompositeOperation = 'lighter'; for(let i = 0; i < 3; i++){ c.strokeStyle = `rgba(120,255,100,${.6 * fade})`; c.lineWidth = 16 - i * 4; c.beginPath(); c.moveTo(120 + i * 420, 1920); c.lineTo(540 + (i - 1) * 80, 600); c.stroke(); } c.restore();
+  if(lt < 1.6) label(c, 'CANNONS HIJACKED', 540, 140, 56);
+  if(lt > 2.7 && lt < 5.1){ const k = (lt - 2.7) / 2.4; fig(c, t, {head: 'scott', x: 540, y: 1600, s: 1 - ease(k * 1.2) * .9, ra: -.6}); explosion(c, 540, 1500, (k - .6) / .4, 300, '255,120,80'); label(c, 'SCOTT LANG', 540, 1780, 50); }
+  if(lt > 5.1 && lt < 6.7){ for(const [x, s2] of [[250, 1], [800, .85]]){ c.save(); c.translate(x, 1400); c.scale(s2, s2); c.fillStyle = '#6a3a8a'; c.beginPath(); c.roundRect(-150, -200, 300, 330, 30); c.fill(); c.lineWidth = 8; c.strokeStyle = INK; c.stroke();
+      c.fillStyle = '#c89a7a'; c.fillRect(-90, -100, 180, 140); c.strokeRect(-90, -100, 180, 140); c.fillStyle = '#ffd24a'; c.fillRect(-70, -70, 50, 20); c.fillRect(20, -70, 50, 20); c.fillStyle = INK; c.fillRect(-50, 0, 100, 14); c.restore(); }
+    label(c, 'SENTINELS', 540, 1720, 56); }
+  if(lt > 6.7){ const h = fig(c, t, {head: 'cyclops', x: 540, y: 1750, s: 1, ra: -1.2, la: 4.0, bodyCol: '#1f3a8a'});
+    c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(255,60,40,.85)'; c.lineWidth = 26; c.beginPath(); c.moveTo(540, 1750 - 362); c.lineTo(540 + Math.sin(t * 3) * 200, 900); c.stroke(); c.restore();
+    label(c, 'CYCLOPS STAYS BEHIND', 540, 1200, 50); }
+});
+// 10. Thor vs Doom, the mask, Tony's face
+sc(96.6, 105, (c, lt, t) => { spaceBG(c, t, '#0b0f20', '#1a1f3a');
+  const charge = ease(lt / 1.2), rip = ease((lt - 4.4) / .5), dead = ease((lt - 7.2) / .6);
+  if(lt < 7.2){ c.save(); c.globalCompositeOperation = 'lighter'; const r = rng((t * 15) | 0); c.strokeStyle = `rgba(160,210,255,${.8 * charge})`; c.lineWidth = 5;
+    for(let i = 0; i < 5; i++){ c.beginPath(); let x = 300, y = 0; c.moveTo(x, y); for(let s = 0; s < 8; s++){ x += (r() - .5) * 120; y += 120; c.lineTo(x, y); } c.stroke(); } c.restore(); }
+  c.save(); if(dead > 0){ c.translate(300, 1500); c.rotate(-1.4 * dead); c.translate(-300, -1500); c.globalAlpha = 1 - dead * .4; }
+  fig(c, t, {head: 'thor', x: 300, y: 1500, s: 1.1, cape: ['#c0282d', '#6a1014'], wind: 2, ra: lerp(.95, -.4, charge), la: lerp(2.2, 3.3, rip), wide: lt > 5,
+    acc: (c, l, r) => { hammer(c, r.x, r.y, -.6, .9); glow(c, r.x, r.y, 140, '160,210,255', .6 * charge); }});
+  c.restore();
+  fig(c, t, {...(rip > .5 ? {head: 'tony', cape: DOOM.cape, mouth: 'grim'} : DOOM), x: 780, y: 1500, s: 1.1, flip: true, glow: 1, ra: lt > 6.6 ? -.3 : .95});
+  if(rip > 0 && rip < 1){ c.save(); c.translate(lerp(780, 520, rip), lerp(1150, 700, rip)); c.rotate(rip * 6); c.scale(.6, .6); hoodMask(c, t); c.restore(); }
+  if(lt > 6.6 && lt < 7.6){ c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(140,255,110,.9)'; c.lineWidth = 30; c.beginPath(); c.moveTo(700, 1250); c.lineTo(330, 1250); c.stroke(); c.restore(); }
+  if(lt < 3.2) bigText(c, 'THE ODINFORCE', 540, 280, 100, '#b5dcff', ease(lt / .3));
+  if(lt > 4.6 && lt < 7) bigText(c, "TONY STARK'S FACE?!", 540, 280, 84, '#ffcc4a', ease((lt - 4.6) / .3));
+  if(lt > 7.2) bigText(c, 'THOR FALLS', 540, 280, 110, '#ff7a6a', ease((lt - 7.2) / .3));
+});
+// 11. heroes trapped in stasis
+sc(105, 115, (c, lt, t) => { spaceBG(c, t, '#0d1a10', '#1a2a1a');
+  const names = ['SAM WILSON', 'SHURI', "M'BAKU", 'PEGGY', 'STRANGE', 'DEADPOOL', 'WOLVERINE', 'SPIDER-MAN', 'SCARLET WITCH'];
+  const heads = ['plain', 'plain', 'plain', 'peggy', 'plain', 'plain', 'plain', 'plain', 'plain'];
+  names.forEach((n, i) => { const appear = ease((lt - 2.8 - i * .6) / .4); if(appear <= 0) return;
+    const col = i % 3, row = (i / 3) | 0, x = 200 + col * 340, y = 620 + row * 430 + Math.sin(t * 1.5 + i) * 12;
+    c.save(); c.globalAlpha = appear; fig(c, t, {head: heads[i], x, y: y + 130, s: .5, la: 2.6, ra: .5, wide: true});
+    glow(c, x, y, 170, '120,255,100', .35); c.strokeStyle = 'rgba(160,255,130,.9)'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, 140, 0, TAU); c.stroke();
+    c.font = '900 34px Impact, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 6; c.strokeText(n, x, y + 185); c.fillText(n, x, y + 185); c.restore(); });
+  bigText(c, 'MAGICAL STASIS', 540, 300, 110, '#9dff7a', ease(lt / .4));
+  if(lt > 8){ glow(c, 540, 1750, 300, '255,60,90', .6); label(c, "SCARLET WITCH'S MAGIC POWERS THE SPELL", 540, 1760, 36); }
+});
+// 12. climax: Steve can't lift the hammer; the ritual; Battleworld forged
+sc(115, 129.4, (c, lt, t) => {
+  if(lt < 8.5){ c.drawImage(cached('hall', hallBG), 0, 0); c.fillStyle = 'rgba(20,10,30,.45)'; c.fillRect(0, 0, W, H);
+    const strain = Math.sin(t * 30) * 4 * env(lt, .5, 3);
+    hammer(c, 560 + strain, 1300, 0, 1.2);
+    fig(c, t, {head: 'steve', x: 500, y: 1350, s: 1.2, ra: .5, la: 1.3, tilt: .15,
+      acc: (c, l, r) => {}});
+    if(lt < 3.4) bigText(c, "CAN'T LIFT MJOLNIR", 540, 300, 90, '#b5dcff', ease((lt - .3) / .3));
+    if(lt > 3.4){ fig(c, t, {...DOOM, x: 800, y: 1350, s: 1.1, flip: true, glow: 1, ra: -.5}); bigText(c, 'THE RITUAL', 540, 300, 120, '#9dff7a', ease((lt - 3.4) / .3)); glow(c, 540, 900, 600, '120,255,100', .2 + .2 * Math.sin(t * 4)); }
+    const fl = ease((lt - 7.6) / .9); c.fillStyle = `rgba(255,255,245,${fl})`; c.fillRect(0, 0, W, H);
+  } else { spaceBG(c, t); const k = ease((lt - 8.5) / 4);
+    planet(c, lerp(260, 540, k), lerp(760, 960, k), lerp(220, 0, k), '#5fae6a', '#1d4a25', t, '', 5);
+    planet(c, lerp(820, 540, k), lerp(1160, 960, k), lerp(220, 0, k), '#5d8fd6', '#173063', t, '', 4);
+    patchPlanet(c, 540, 960, 380 * ease((lt - 10.5) / 2.5), t);
+    const fl = 1 - ease((lt - 8.5) / 1); c.fillStyle = `rgba(255,255,245,${fl})`; c.fillRect(0, 0, W, H);
+    if(lt > 12.5) bigText(c, 'BATTLEWORLD', 540, 1520, 130, '#9dff7a', ease((lt - 12.5) / .4)); }
+});
+// 13. God Emperor Doom with the Fantastic Four
+sc(129.4, 137.2, (c, lt, t) => throneScene(c, lt, t, c => {
+  fig(c, t, {head: 'emperor', cape: ['#ffffff', '#b9b2a4'], x: 540, y: 1350, s: 1.35, glow: 1, la: 2.5, ra: .6});
+  [[160, 'reed'], [330, 'blue'], [750, 'blue'], [920, 'blue']].forEach(([x, h], i) => fig(c, t, {head: h, x, y: 1560, s: .8, bodyCol: '#2a4a9a', ph: i, mouth: 'grim', flip: x > 540}));
+  bigText(c, 'GOD EMPEROR DOOM', 540, 300, 84, '#fff', ease(lt / .4));
+  if(lt > 3) label(c, 'FANTASTIC FOUR: BRAINWASHED', 540, 1800, 44);
+  if(lt > 5.5) label(c, 'MEMORIES WIPED', 540, 450, 50);
+}));
+// 14. Steve as the gladiator Nomad
+sc(137.2, 142.4, (c, lt, t) => {
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d9a45a'); g.addColorStop(1, '#7a4a20'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#8a5a2a'; c.fillRect(0, 500, W, 600); c.strokeStyle = INK; c.lineWidth = 6; for(let x = 20; x < W; x += 140){ c.fillStyle = '#3a2410'; c.beginPath(); archPath(c, x, 700, 100, 1000); c.fill(); c.stroke(); }
+  const r = rng(3); for(let i = 0; i < 200; i++){ c.fillStyle = r() < .5 ? '#3a2410' : '#5a3a1a'; c.beginPath(); c.arc(r() * W, 520 + r() * 150 + Math.sin(t * 8 + i) * 3, 8, 0, TAU); c.fill(); }
+  c.fillStyle = '#c89a5a'; c.fillRect(0, 1100, W, H - 1100); hatch(c, 0, 1100, W, 820, 1500, 8, .2);
+  fig(c, t, {head: 'steve', x: 540, y: 1650, s: 1.4, ra: -.5, la: 2.7, wind: 2, cape: ['#6a5a4a', '#3a2a1a'], acc: (c, l, r) => { shield(c, l.x, l.y, 70); }});
+  bigText(c, 'NOMAD', 540, 300, 170, '#ffcc4a', ease(lt / .4));
+  label(c, 'HE REMEMBERS EVERYTHING', 540, 460, 48);
+});
+// 15. Stark Solutions pod crash-lands; Tony variant; music
+sc(142.4, 155, (c, lt, t) => { spaceBG(c, t, '#2a1810', '#6a3a1a');
+  c.fillStyle = '#5a3a1a'; c.beginPath(); c.moveTo(0, 1350); [[300, 1300], [600, 1380], [1080, 1320], [1080, H], [0, H]].forEach(p => c.lineTo(...p)); c.fill(); hatch(c, 0, 1300, W, 620, 1200, 11, .25);
+  const k = ease((lt - 1.4) / 2.6), land = lt > 4;
+  const px = lerp(1250, 560, k), py = lerp(-200, 1330, k);
+  if(!land){ c.save(); c.globalCompositeOperation = 'lighter'; for(let i = 0; i < 20; i++){ glow(c, px + i * 34, py - i * 70, 60 - i * 2, '255,150,60', .4); } c.restore(); }
+  c.save(); c.translate(px, py); c.rotate(land ? -.2 : .45);
+  c.fillStyle = '#9aa0a8'; c.beginPath(); c.roundRect(-160, -130, 320, 160, 70); c.fill(); c.lineWidth = 7; c.strokeStyle = INK; c.stroke();
+  c.fillStyle = '#7ad7ff'; c.beginPath(); c.arc(-90, -60, 34, 0, TAU); c.fill(); c.stroke();
+  c.fillStyle = '#b3242a'; c.font = '900 34px Impact, sans-serif'; c.textAlign = 'center'; c.fillText('STARK', 50, -70); c.fillText('SOLUTIONS', 50, -30); c.restore();
+  explosion(c, 560, 1300, (lt - 4) / 1.6, 500, '255,180,90');
+  if(lt > 5.4){ const kk = ease((lt - 5.4) / 1); fig(c, t, {head: 'tony', x: lerp(560, 760, kk), y: 1500, s: 1.1, walk: kk < 1 ? lt * 6 : null, ra: kk >= 1 ? -1 : .9, bodyCol: '#7a1a14',
+      acc: (c) => { glow(c, 0, -240, 90, '160,230,255', .8); c.fillStyle = '#bdf'; c.beginPath(); c.arc(0, -240, 16, 0, TAU); c.fill(); }}); }
+  if(lt > 7.4){ bigText(c, 'TONY STARK VARIANT', 540, 300, 76, '#ffcc4a', ease((lt - 7.4) / .3));
+    for(let i = 0; i < 6; i++){ const p = ((lt - 7.4) * .4 + i / 6) % 1; c.save(); c.globalAlpha = 1 - p; c.font = '80px serif'; c.fillStyle = '#fff'; c.fillText(i % 2 ? '♪' : '♫', 200 + i * 130 + Math.sin(p * 6) * 30, 1200 - p * 600); c.restore(); }
+    if(lt > 10.5) label(c, '"BACK IN BLACK"', 540, 1800, 56); }
+});
+// 16. post-credits title card
+sc(155, 166, (c, lt, t) => { c.fillStyle = '#050505'; c.fillRect(0, 0, W, H); stars(c, t, 80, 9);
+  if(lt < 5.6){ bigText(c, 'POST-CREDITS', 540, 800, 120, '#fff', ease(lt / .4)); label(c, 'INFINITY VISION SCREENINGS ONLY', 540, 980, 42); }
+  else { const k = ease((lt - 7.6) / .8); glow(c, 540, 900, 500, '120,255,100', .25 * k);
+    c.save(); c.globalAlpha = k; c.font = 'italic 700 64px Georgia, serif'; c.textAlign = 'center'; c.fillStyle = '#e8e0d0';
+    ['God Emperor Doom', 'will return in', 'AVENGERS:', 'SECRET WARS'].forEach((l, i) => { c.font = i < 2 ? 'italic 700 64px Georgia, serif' : '900 110px Impact, sans-serif'; c.fillStyle = i < 2 ? '#e8e0d0' : (i === 3 ? '#9dff7a' : '#fff'); c.fillText(l, 540, 700 + i * 130); });
+    c.restore(); }
+});
+// 17. Red Hulks riding red T-Rexes
+function trex(c, x, y, s, t){ c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = '#a3241c'; c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(-220, -120); c.quadraticCurveTo(-60, -200, 80, -170); c.lineTo(190, -230); c.lineTo(250, -200); c.lineTo(250, -160); c.lineTo(150, -140); c.quadraticCurveTo(100, -60, 40, -60); c.quadraticCurveTo(-80, -50, -260, -90); c.closePath(); c.fill(); c.stroke();
+  const st = Math.sin(t * 8) * 30; c.lineWidth = 22; c.beginPath(); c.moveTo(-20, -80); c.lineTo(-30 + st, 0); c.moveTo(40, -80); c.lineTo(50 - st, 0); c.stroke();
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(215, -205, 7, 0, TAU); c.fill(); c.restore(); }
+sc(166, 173, (c, lt, t) => {
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3a0a08'); g.addColorStop(.6, '#a0401a'); g.addColorStop(1, '#4a1a0a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#5a1e0c'; c.beginPath(); c.moveTo(0, 1200); [[250, 1050], [500, 1180], [800, 1000], [1080, 1150], [1080, H], [0, H]].forEach(p => c.lineTo(...p)); c.fill(); hatch(c, 0, 1100, W, 820, 1500, 14, .25);
+  [[0, 1500, 1], [1, 1750, .8], [2, 1300, .6]].forEach(([i, y, s]) => { const x = ((lt * 220 + i * 500) % 1700) - 300;
+    trex(c, x, y, s, t + i); fig(c, t + i, {head: 'hulk', x: x - 20 * s, y: y - 150 * s, s: s * 1.0, bodyCol: '#7a1410', la: 3.6, ra: -.6}); });
+  bigText(c, 'RED HULKS', 540, 280, 140, '#ff6a4a', ease(lt / .4)); label(c, 'A NOD TO PLANET HULK', 540, 440, 50);
+});
+// 18. end card
+sc(173, 180, (c, lt, t) => throneScene(c, lt, t, c => {
+  fig(c, t, {head: 'steve', x: 260, y: 1350, s: 1, cape: ['#6a5a4a', '#3a2a1a'], acc: (c, l) => shield(c, l.x, l.y, 55)});
+  fig(c, t, {head: 'emperor', cape: ['#ffffff', '#b9b2a4'], x: 760, y: 1350, s: 1.2, flip: true, glow: 1});
+  bigText(c, 'SECRET WARS', 540, 300, 120, '#9dff7a', ease(lt / .4)); bigText(c, 'DEC 17, 2027', 540, 450, 100, '#fff', ease((lt - .4) / .4));
+}));
+
+// ================= captions & finish =================
+function captions(c, t){
+  const cap = CAPS.find(x => t >= x[0] && t < x[1]); if(!cap) return;
+  const k = ease((t - cap[0]) / .12);
+  c.save(); c.font = '900 64px Impact, "Arial Black", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const words = cap[2].split(' '), lines = []; let cur = '';
+  for(const w of words.map(w => w.toUpperCase())){ const tryL = cur ? cur + ' ' + w : w; if(c.measureText(tryL).width > 960 && cur){ lines.push(cur); cur = w; } else cur = tryL; } lines.push(cur);
+  const y0 = 1560 - (lines.length - 1) * 40;
+  c.translate(540, y0); c.scale(lerp(.9, 1, k), lerp(.9, 1, k)); c.globalAlpha = k;
+  lines.forEach((l, i) => { c.lineWidth = 14; c.strokeStyle = INK; c.lineJoin = 'round'; c.strokeText(l.toUpperCase(), 0, i * 80); c.fillStyle = '#fff'; c.fillText(l.toUpperCase(), 0, i * 80); });
+  c.restore();
+}
+const hatchTex = document.createElement('canvas'); hatchTex.width = W; hatchTex.height = H;
+(function(){ const c = hatchTex.getContext('2d'), r = rng(404); c.lineWidth = 1.4;
+  for(let i = 0; i < 16000; i++){ const x = r() * W, y = r() * H, d = Math.hypot((x / W - .5) * 1.8, (y / H - .5) * 1.4); if(d < .55 + r() * .3) continue;
+    const l = 10 + r() * 16, dir = r() < .5 ? 1 : -1; c.strokeStyle = `rgba(30,15,0,${.15 + .35 * Math.min(1, d - .55)})`; c.beginPath(); c.moveTo(x, y); c.lineTo(x + l * .7 * dir, y + l * .7); c.stroke(); } })();
+const grains = [0, 1, 2, 3].map(k => { const g = document.createElement('canvas'); g.width = W / 2; g.height = H / 2; const c = g.getContext('2d'), id = c.createImageData(g.width, g.height), r = rng(1000 + k);
+  for(let i = 0; i < id.data.length; i += 4){ const v = 128 + (r() - .5) * 70; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 60; } c.putImageData(id, 0, 0); return g; });
+
+function renderFrame(t){
+  t = Math.max(0, Math.min(LEN - 1e-3, t));
+  const i = SCENES.findIndex(s => t >= s[0] && t < s[1]); const [a, b, f] = SCENES[i];
+  const lt = t - a, dur = b - a;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  // camera: slow push per scene
+  const z = 1 + .05 * (lt / dur);
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2 + Math.sin(t * .3) * 10, -H / 2);
+  f(ctx, lt, t, dur);
+  ctx.restore();
+  // grade + texture
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,190,90,0.22)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,5,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = .45; ctx.drawImage(hatchTex, 0, 0); ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'overlay'; ctx.drawImage(grains[Math.floor(t * 12) % 4], 0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+  // dip to black between scenes
+  const edge = Math.min(lt, dur - lt); if(edge < .18 && i > 0 && !(lt > dur / 2 && i === SCENES.length - 1)){ ctx.fillStyle = `rgba(0,0,0,${1 - edge / .18})`; ctx.fillRect(0, 0, W, H); }
+  if(t > LEN - 1.2){ ctx.fillStyle = `rgba(0,0,0,${ease((t - (LEN - 1.2)) / 1.2)})`; ctx.fillRect(0, 0, W, H); }
+  captions(ctx, t);
+  // progress bar
+  ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(0, H - 10, W, 10); ctx.fillStyle = '#9dff7a'; ctx.fillRect(0, H - 10, W * t / LEN, 10);
+}
+window.renderFrame = renderFrame;
+if(!location.search.includes('capture')){ const t0 = performance.now(); (function loop(now){ renderFrame(((now - t0) / 1000) % LEN); requestAnimationFrame(loop); })(t0); } else renderFrame(0);
+</script>
+</body>
+</html>
