@@ -361,20 +361,68 @@ S(296.2,whoosh(.4,100,8000,1),.7)
 kill(298.6,300.4)
 S(298.9,scream(1.4,1),1.0); S(298.9,impact(2,2,70,16),1.0); S(298.9,clang(1,1.6),.8); S(298.9,whoosh(.3,100,9000,1),.9)
 S(299.0,giggle(8,1),.7)
-GR={'4a','4d','6d','7e','8d','9h','10b','10c'}
-for name in Ls:
-    x,sr=sf.read(f'vo35/{name}.wav')
+
+# ============================ NEW VOICE + MIX CHAIN ============================
+GR=['4a','4d','6d','7e','8d','9h','10b','10c']
+def dbf(x): return 20*np.log10(x+1e-9)
+def peq(x,f0,g_db,Q=1.0):
+    A=10**(g_db/40); w=2*np.pi*f0/SR; al=np.sin(w)/(2*Q); c=np.cos(w)
+    b=[1+al*A,-2*c,1-al*A]; a=[1+al/A,-2*c,1-al/A]
+    return signal.lfilter(np.array(b)/a[0],np.array(a)/a[0],x)
+def comp(x,thr=-26,ratio=2.6,rel=.15):
+    e=np.abs(x); e=signal.sosfilt(signal.butter(1,1/rel/2,'low',fs=SR,output='sos'),e)*1.6
+    g=np.minimum(0,(thr-dbf(e))*(1-1/ratio)); g=signal.sosfilt(signal.butter(1,60,'low',fs=SR,output='sos'),g)
+    return x*10**(g/20)
+def norm_rms(x,target):
+    act=np.abs(x)>np.abs(x).max()*.06
+    r=np.sqrt(np.mean(x[act]**2)+1e-12); return x*10**(target/20)/r
+def load_mono(path):
+    x,sr=sf.read(path)
     if x.ndim>1: x=x.mean(axis=1)
-    x=signal.resample(x,int(len(x)*SR/sr))
-    if name in GR:
-        sub=signal.resample(x,int(len(x)*1.35)); sub=np.pad(sub,(0,max(0,len(x)-len(sub))))[:len(x)]
-        x=lp(np.tanh((x*1.0+sub*.8)*3.2),3800,2)*.7
-    place(VOX,x,Ls[name],1.0,0)
-MUSr=reverb(MUS,.3,2.4,3000); SFXr=reverb(SFX,.22,1.6,4500); VOX=np.tanh(VOX*2.5)/np.tanh(2.5); VOXr=reverb(VOX,.06,.8,7000)
-venv=lp(np.abs(VOX).max(axis=1),6,1); venv=np.clip(venv/(venv.max()+1e-9)*2.2,0,1); venv=lp(venv,8,1)
-out=MUSr*.7*(1-.82*venv)[:,None]+SFXr*.8*(1-.6*venv)[:,None]+VOXr*3.0
-out=np.tanh(out*1.1)
-# hard silence after the jumpscare
+    return signal.resample(x,int(len(x)*SR/sr))
+def voice_line(name):
+    x=load_mono(f'vo35/{name}.wav')
+    x=hp(x,75,2); x=peq(x,3000,3.0,.9); x=peq(x,220,1.5,.8); x=lp(x,9500,2)
+    x=comp(norm_rms(x,.089),-24,2.6)               # ~ -21 dB rms
+    return norm_rms(x,.089)
+def grinch_line(name):
+    m=load_mono(f'vo35g/{name}_main.wav'); sb=load_mono(f'vo35g/{name}_sub.wav')
+    n=min(len(m),len(sb)); m,sb=m[:n],sb[:n]
+    t=np.arange(n)/SR
+    m=hp(m,70,2); m=m*(1+.18*np.sin(2*np.pi*58*t))                      # throat rattle
+    grow=np.tanh(bp(m,180,2400)*7)*.16                                 # gravel layer (low mix keeps words clear)
+    sbd=np.pad(lp(sb,420,2),(int(.016*SR),0))[:n]*.5                   # sub-octave body
+    x=m+grow+sbd; x=peq(x,2600,3.5,.9); x=peq(x,140,2.0,.8); x=lp(x,7500,2)
+    x=comp(norm_rms(x,.1),-24,3.0); return norm_rms(x,.108)             # a hair louder than the others
+VOXd=bus()
+for name in Ls:
+    x=grinch_line(name) if name in GR else voice_line(name)
+    place(VOXd,x,Ls[name],1.0,0)
+# little room on the Grinch only
+VOXg=bus()
+for name in GR: place(VOXg,grinch_line(name),Ls[name],1.0,0)
+VOXgw=reverb(VOXg,.4,.9,3500)-VOXg*.8      # wet tail only
+VOXr=reverb(VOXd,.05,.7,7000)
+MUSr=reverb(MUS,.3,2.4,3000); SFXr=reverb(SFX,.22,1.6,4500)
+# voice envelope for ducking
+HOP=512; nfr=N//HOP
+vm=np.abs(VOXr[:nfr*HOP].mean(axis=1)).reshape(nfr,HOP)
+vdb=dbf(np.sqrt((vm**2).mean(axis=1)))
+BG=MUSr*.7+SFXr*.8
+bm=BG[:nfr*HOP].mean(axis=1).reshape(nfr,HOP); bdb=dbf(np.sqrt((bm**2).mean(axis=1)))
+tfr=np.arange(nfr)*HOP/SR
+margin=np.full(nfr,17.0)
+for a,b,mg in [(Ls['6d']-.3,Ls['6d']+Ds['6d']+.3,8.0),(Ls['10b']-.2,Ls['10c']+Ds['10c'],14.0)]: margin[(tfr>=a)&(tfr<=b)]=mg
+want=np.where(vdb>-48,np.minimum(0,vdb-margin-bdb),0.0)
+g=np.zeros(nfr); cur=0.0
+for i in range(nfr):                       # fast duck (~40ms), slow recover (~500ms)
+    tgt=want[i]; k=.55 if tgt<cur else .035
+    cur+=(tgt-cur)*k; g[i]=cur
+gs=np.interp(np.arange(N)/SR,tfr+HOP/SR/2,g)
+BGd=BG*(10**(gs/20))[:,None]
+out=BGd+VOXr+VOXgw*.6
+out=hp(out[:,0],25,1)[:,None]*np.array([[1,0]])+hp(out[:,1],25,1)[:,None]*np.array([[0,1]])
+out=np.tanh(out/.8)*.8                      # only the loud stingers touch the limiter
 i0=int(299.7*SR); out[i0:]=0
-out*=.89/np.abs(out).max()
+out*=.9/np.abs(out).max()
 sf.write('mix35.wav',out[:int(TM['total']*SR)],SR,subtype='PCM_16'); print('ok')
