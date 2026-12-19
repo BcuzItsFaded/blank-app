@@ -1,0 +1,16 @@
+{
+  "duration": 22,
+  "ambience": true,
+  "cues": [
+    {"type": "charge", "at": 5.2, "end": 9.3},
+    {"type": "pulse", "at": 7.35},
+    {"type": "whoosh", "at": 9.25},
+    {"type": "boom", "at": 10.2},
+    {"type": "drone", "at": 11.0, "end": 14.8},
+    {"type": "flutter", "at": 11.0, "end": 14.8},
+    {"type": "step", "at": 16.8},
+    {"type": "step", "at": 18.0},
+    {"type": "step", "at": 19.2},
+    {"type": "shimmer", "at": 19.6}
+  ]
+}
