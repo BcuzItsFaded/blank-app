@@ -9,6 +9,8 @@ Every scene is one self-contained HTML file. It draws each frame from a time `t`
 
 - `templates/scene.html`: the reference scene, a 22s throne-room episode. **Always start a new scene by copying it.**
 - `templates/cues.json`: the sound cue sheet for that scene.
+- `templates/episode_vertical.html`: a full 3-minute 9:16 explainer (18 scenes, captions, sfx cues) built on the v2 character rig. **Start explainers and any scene with many characters from this file.**
+- `templates/rig.js`: the v2 character rig on its own (jointed arms and legs, walk cycles, faces, costumes, props). Paste it into a scene to reuse it.
 - `scripts/capture.js`: renders frames, or spot-check stills.
 - `scripts/sfx.py`: builds a WAV from a cue sheet (offline, free).
 - `scripts/render.sh`: produces the final `<name>.mp4` (16:9) and `<name>_vertical.mp4` (9:16) with sound.
@@ -43,3 +45,19 @@ Every scene is one self-contained HTML file. It draws each frame from a time `t`
 - Dialogue beats: add a caption box layer in `renderFrame`.
 
 Ask before using paid generators, such as ElevenLabs voice or SFX. The built-in `sfx.py` is the free default.
+
+
+## Character rig v2 (in `templates/rig.js` and `episode_vertical.html`)
+
+`fig(c, t, opts)` draws one character each frame. Useful options:
+
+- **Placement:** `x, y` (feet), `s` scale, `flip`, `alpha`, `rot` (rotates about the hip, good for falls and knockbacks).
+- **Look:** `head` picks the face (`doom`, `emperor`, `steve`, `thor`, `tony`, `loki`, `hulk`, and more). The costume follows the head unless you set `outfit`. Add heads in `HEADS` and costumes in `OUT`.
+- **Face:** `mood` (`angry`, `sad`, `scared`, `happy`, `smirk`), `talk: true` for a talking mouth, `look` for where the eyes point. Blinking is automatic.
+- **Walking:** pass `walk: x / (30 * s)` so the walk phase follows distance travelled and the feet stay planted. `walkAmt` (0 to 1) blends between idle and walking. `walkTo(lt, a, b, x0, x1, s)` returns all of it, including `flip`.
+- **Arms:** give an angle with `la/ra`, or an exact hand target with `lT/rT` (figure space, up is negative y). Arms bend with 2-bone IK. `stretch` makes Reed-style long arms.
+- **Body:** `crouch`, `lean`, `tilt`, `hipX`, `stance`, `cape: [light, dark]`, `wind`, `drag`.
+- **Props:** `acc: (c, leftHand, rightHand) => ...` draws something in the hands (`shield`, `hammer`, `spear`, a guitar).
+- **Choreography helpers:** `kf(t, [[time, value], ...])` eases between keyframes, `pulse(lt, a, b)` gives a 0 to 1 envelope, and `SHAKES` lists camera shakes by time.
+
+Keep the Doom character faithful: a thin black stick body, gray ball hands, the steel mask and the green hood and cape. Costumed characters use tube limbs. When you move figures, keep their feet above the caption zone (about y = 1500 in a 1080x1920 frame).
