@@ -12,7 +12,7 @@
 <canvas id="c" width="1600" height="900"></canvas>
 <script>
 // Scene is drawn in 1672x941 "design" coordinates (matching the reference art), scaled to the canvas.
-const W = 1672, H = 941, LOOP = 10; // seconds, seamless loop
+const W = 1672, H = 941, LOOP = 16; // seconds, seamless loop
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const S = cv.width / W;
@@ -282,14 +282,15 @@ function drawDust(c, t){
   c.restore();
 }
 
-function drawFire(c, x, y, t, seed){
+function drawFire(c, x, y, t, seed, gk = 0){
   c.save(); c.globalCompositeOperation = 'lighter';
   const glow = c.createRadialGradient(x, y - 40, 5, x, y - 40, 200);
   const fl = 0.8 + 0.2 * wv(t, 13, seed) * wv(t, 7, seed * 2);
-  glow.addColorStop(0, `rgba(255,170,60,${0.45 * fl})`); glow.addColorStop(1, 'rgba(255,120,30,0)');
+  glow.addColorStop(0, `rgba(${lerp(255,90,gk)|0},${lerp(170,255,gk)|0},${lerp(60,70,gk)|0},${0.45 * fl * (1 + gk * 0.6)})`); glow.addColorStop(1, 'rgba(255,120,30,0)');
   c.fillStyle = glow; c.beginPath(); c.arc(x, y - 40, 200, 0, TAU); c.fill();
   c.globalCompositeOperation = 'source-over';
-  const layers = [['rgba(214,74,18,0.9)', 1.0], ['rgba(250,150,36,0.9)', 0.72], ['rgba(255,226,130,0.95)', 0.42]];
+  const mix = (a, b) => `rgba(${lerp(a[0],b[0],gk)|0},${lerp(a[1],b[1],gk)|0},${lerp(a[2],b[2],gk)|0},0.92)`;
+  const layers = [[mix([214,74,18],[30,150,30]), 1.0 + gk * 0.3], [mix([250,150,36],[90,230,60]), 0.72 + gk * 0.2], [mix([255,226,130],[210,255,170]), 0.42 + gk * 0.1]];
   for(const [col, sc] of layers){
     c.fillStyle = col;
     for(let i = 0; i < 5; i++){
@@ -309,15 +310,29 @@ function drawFire(c, x, y, t, seed){
   c.restore();
 }
 
+// ---------- timeline (16s) ----------
+function TL(t){
+  const o = {};
+  o.turn = ease((t - 2.0) / 0.8) - ease((t - 3.6) / 0.8);
+  o.raise = ease((t - 4.6) / 1.1) - ease((t - 9.4) / 0.5);
+  o.throwK = ease((t - 8.9) / 0.35) - ease((t - 9.6) / 0.6);
+  o.orb = ease((t - 5.2) / 1.0) * (t < 9.3 ? 1 : 0);
+  o.flash = Math.max(0, 1 - Math.abs(t - 7.4) / 0.35);
+  o.proj = (t > 9.3 && t < 10.2) ? (t - 9.3) / 0.9 : -1;
+  o.burst = (t >= 10.2 && t < 12.2) ? (t - 10.2) / 2.0 : -1;
+  o.green = ease((t - 10.2) / 0.3) - ease((t - 12.5) / 1.2);
+  o.pose = ease((t - 11.0) / 0.6) - ease((t - 13.6) / 1.2);
+  o.nod = Math.max(0, 1 - Math.abs(t - 11.4) / 0.4);
+  return o;
+}
+
 // ---------- the hooded stickman ----------
 function drawStickman(c, t){
   // timeline
   const breath = wv(t, 5) * 2.2;
-  const turn = ease((t - 1.6) / 0.8) - ease((t - 3.4) / 0.8);          // glance to the right and back
-  const raise = ease((t - 4.4) / 1.1) - ease((t - 8.2) / 1.0);           // raise right hand
-  const orb = ease((t - 5.0) / 1.0) - ease((t - 8.0) / 0.7);             // orb strength
-  const flash = Math.max(0, 1 - Math.abs(t - 6.9) / 0.35);               // pulse moment
-  const capeGust = 1 + 0.6 * orb + 0.8 * flash;
+  const T = TL(t), {turn, raise, orb, flash, throwK, pose, green, nod} = T;
+  const burstK = T.burst >= 0 ? (1 - T.burst) : 0;
+  const capeGust = 1 + 0.6 * orb + 0.8 * flash + 1.4 * pose + 1.5 * burstK + 0.8 * throwK;
 
   const hx = 872, hy = 300 + breath;                 // head centre
   const neck = {x: 870, y: 396 + breath};
@@ -339,6 +354,10 @@ function drawStickman(c, t){
   c.closePath();
   const cg = c.createLinearGradient(640, 0, 900, 0); cg.addColorStop(0, '#3a7a2c'); cg.addColorStop(0.55, '#2f6624'); cg.addColorStop(1, '#1d4216');
   c.fillStyle = cg; c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke();
+  // inner lining flash along the lower edge
+  c.save(); c.clip(); c.fillStyle = '#163610';
+  c.beginPath(); c.moveTo(tip.x, tip.y); c.bezierCurveTo(690 + w2 * 0.6, 500 + w3, 720 + w1 * 0.5, 560, lowL.x, lowL.y);
+  c.lineTo(lowL.x + 30, lowL.y - 26 - 10 * capeGust); c.bezierCurveTo(740, 530, 720, 500, tip.x + 40, tip.y + 4); c.fill(); c.restore();
   // folds
   c.clip(); c.strokeStyle = 'rgba(10,30,5,0.55)'; c.lineWidth = 4;
   for(const [a, b] of [[0.2, 0.6], [0.45, 0.4], [0.7, 0.25]]){
@@ -355,20 +374,24 @@ function drawStickman(c, t){
   // body
   c.lineWidth = 7; c.beginPath(); c.moveTo(neck.x, neck.y); c.lineTo(hip.x, hip.y); c.stroke();
   // left arm (rest, slight sway)
-  const lh = {x: 802 + wv(t, 5, 1) * 2, y: 532 + breath};
+  const restLA = Math.atan2(532 - 425, 802 - 870);
+  const la = lerp(restLA, -2.3, pose), ll = lerp(Math.hypot(68, 107), 172, pose);
+  const lh = {x: sh.x + Math.cos(la) * ll + wv(t, 5, 1) * 2 * (1 - pose), y: sh.y + Math.sin(la) * ll};
   c.beginPath(); c.moveTo(sh.x, sh.y); c.lineTo(lh.x, lh.y); c.stroke();
   // right arm: rest -> raised
   const restA = Math.atan2(532 - 425, 955 - 870), upA = -0.62;
-  const a = lerp(restA, upA, raise), len = lerp(Math.hypot(85, 107), 175, raise);
+  let a = lerp(restA, upA, raise); a = lerp(a, -1.3, throwK); a = lerp(a, -0.8, pose);
+  const len = lerp(Math.hypot(85, 107), 178, Math.max(raise, throwK, pose));
   const rh = {x: sh.x + Math.cos(a) * len, y: sh.y + breath * 0 + Math.sin(a) * len};
   c.beginPath(); c.moveTo(sh.x, sh.y); c.lineTo(rh.x, rh.y); c.stroke();
   // hands
-  for(const h of [lh, rh]){ c.fillStyle = '#a9a9a9'; c.beginPath(); c.arc(h.x, h.y, 16, 0, TAU); c.fill(); c.lineWidth = 5; c.stroke();
+  for(const h of [lh, rh]){ if(pose > 0.05){ c.save(); c.globalCompositeOperation='lighter'; const hg2=c.createRadialGradient(h.x,h.y,2,h.x,h.y,50); hg2.addColorStop(0,`rgba(120,255,90,${0.5*pose})`); hg2.addColorStop(1,'rgba(0,80,0,0)'); c.fillStyle=hg2; c.beginPath(); c.arc(h.x,h.y,50,0,TAU); c.fill(); c.restore(); }
+    c.fillStyle = '#a9a9a9'; c.beginPath(); c.arc(h.x, h.y, 16, 0, TAU); c.fill(); c.lineWidth = 5; c.stroke();
     c.fillStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.arc(h.x - 5, h.y - 5, 5, 0, TAU); c.fill(); }
   c.restore();
 
   // --- head (hood + mask) ---
-  c.save(); c.translate(hx, hy); c.rotate(-0.03 * turn + 0.015 * wv(t, 2));
+  c.save(); c.translate(hx, hy); c.rotate(-0.03 * turn + 0.015 * wv(t, 2)); c.translate(0, nod * 6 - pose * 4);
   c.lineJoin = 'round';
   // hood
   c.beginPath(); c.moveTo(12, -84);
@@ -376,6 +399,11 @@ function drawStickman(c, t){
   c.lineTo(-46, 98); c.bezierCurveTo(-72, 72, -88, 30, -82, -2); c.bezierCurveTo(-76, -46, -40, -80, 12, -84); c.closePath();
   const hg = c.createLinearGradient(-80, -80, 80, 80); hg.addColorStop(0, '#4b8a35'); hg.addColorStop(1, '#244c1a');
   c.fillStyle = hg; c.fill(); c.lineWidth = 7; c.strokeStyle = INK; c.stroke();
+  // hood folds + seam
+  c.strokeStyle = 'rgba(10,30,5,0.6)'; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(12, -82); c.quadraticCurveTo(50, -60, 70, -20); c.moveTo(12, -82); c.quadraticCurveTo(-30, -66, -66, -26);
+  c.moveTo(-70, 40); c.quadraticCurveTo(-60, 70, -40, 92); c.moveTo(72, 40); c.quadraticCurveTo(62, 72, 38, 94); c.stroke();
+  c.strokeStyle = 'rgba(150,210,110,0.35)'; c.lineWidth = 3; c.beginPath(); c.moveTo(20, -78); c.quadraticCurveTo(66, -58, 76, -6); c.stroke();
   // hood inner shadow
   c.fillStyle = '#132a0e'; c.beginPath(); c.ellipse(4 + turn * 6, 10, 60, 70, 0, 0, TAU); c.fill();
   // mask
@@ -388,12 +416,25 @@ function drawStickman(c, t){
   c.save(); c.clip(); c.strokeStyle = 'rgba(30,30,30,0.6)'; c.lineWidth = 2;
   c.beginPath(); c.moveTo(0, -56); c.lineTo(0, -10); c.moveTo(-52, -14); c.lineTo(52, -14); c.moveTo(-50, 22); c.lineTo(-18, 22); c.moveTo(18, 22); c.lineTo(50, 22); c.stroke();
   c.fillStyle = 'rgba(255,255,255,0.25)'; c.beginPath(); c.ellipse(-22, -38, 20, 8, -0.3, 0, TAU); c.fill(); c.restore();
+  // hood shadow across the top of the mask, brow ridge, cheek plates, scratches
+  c.save(); c.clip();
+  const sgm = c.createLinearGradient(0, -60, 0, -10); sgm.addColorStop(0, 'rgba(10,20,5,0.55)'); sgm.addColorStop(1, 'rgba(10,20,5,0)');
+  c.fillStyle = sgm; c.fillRect(-60, -60, 120, 50);
+  c.fillStyle = 'rgba(40,40,40,0.35)'; c.beginPath(); c.moveTo(-52, -20); c.lineTo(52, -20); c.lineTo(48, -12); c.lineTo(-48, -12); c.fill();
+  c.fillStyle = 'rgba(0,0,0,0.18)'; c.beginPath(); c.moveTo(20, 10); c.lineTo(54, 6); c.lineTo(50, 34); c.lineTo(22, 50); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(-36, 30); c.lineTo(-26, 40); c.moveTo(30, -30); c.lineTo(40, -24); c.moveTo(-20, 52); c.lineTo(-12, 56); c.stroke();
+  c.restore();
+  c.beginPath(); c.moveTo(-50, -34); c.bezierCurveTo(-40, -54, 34, -58, 52, -38); c.lineTo(54, 18); c.bezierCurveTo(48, 44, 22, 62, 0, 68); c.bezierCurveTo(-22, 62, -48, 44, -54, 18); c.closePath();
+  c.lineWidth = 4; c.strokeStyle = INK; c.stroke();
   // rivets
-  c.fillStyle = '#5a5a5a';
+  for(const [x, y] of [[-42, -32], [-30, -44], [-14, -48], [14, -48], [30, -44], [42, -32], [-48, 0], [48, 0], [-46, 20], [46, 20], [-6, -40], [6, -40], [-34, 44], [34, 44], [-8, 30], [8, 30]]){
+    c.fillStyle = 'rgba(255,255,255,0.6)'; c.beginPath(); c.arc(x - 0.8, y - 0.8, 1.6, 0, TAU); c.fill(); }
+  c.fillStyle = '#4a4a4a';
   for(const [x, y] of [[-42, -32], [-30, -44], [-14, -48], [14, -48], [30, -44], [42, -32], [-48, 0], [48, 0], [-46, 20], [46, 20], [-6, -40], [6, -40], [-34, 44], [34, 44], [-8, 30], [8, 30]]){
     c.beginPath(); c.arc(x, y, 2.2, 0, TAU); c.fill(); }
   // eyes (glow green with the orb)
-  const eg = orb * 0.9 + flash * 0.4;
+  const eg = Math.min(1, orb * 0.9 + flash * 0.4 + pose * 0.9 + green * 0.5 + throwK * 0.8);
   for(const sx of [-1, 1]){
     c.beginPath(); c.moveTo(sx * 44, -12); c.lineTo(sx * 8, -2); c.lineTo(sx * 10, 9); c.lineTo(sx * 40, 4); c.closePath();
     c.fillStyle = INK; c.fill();
@@ -435,27 +476,50 @@ function drawStickman(c, t){
       for(let s = 0; s < 5; s++){ px += Math.cos(dir) * rad * 0.5 + (lr() - 0.5) * 14; py += Math.sin(dir) * rad * 0.5 + (lr() - 0.5) * 14; c.lineTo(px, py); } c.stroke(); }
     c.restore();
   }
-  return {flash, orb, rh};
+  return {flash, orb, rh, lh};
 }
 
 // ---------- frame ----------
 function renderFrame(t){
   t = ((t % LOOP) + LOOP) % LOOP;
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.drawImage(bg, 0, 0);
+  const T = TL(t);
+  const z = 1 + 0.07 * (0.5 - 0.5 * Math.cos(TAU * t / LOOP)) + 0.02 * T.pose;
+  const shake = T.burst >= 0 ? 7 * Math.pow(1 - T.burst, 3) : 0;
+  const fx = 880 + 40 * wv(t, 1), fy = 470;
   ctx.setTransform(S, 0, 0, S, 0, 0);
+  ctx.translate(W / 2 + wv(t, 37) * shake, H / 2 + wv(t, 29, 1) * shake); ctx.scale(z, z); ctx.translate(-fx, -fy);
+  ctx.drawImage(bg, 0, 0, W, H);
   drawStars(ctx, t);
-  const preFlash = Math.max(0, 1 - Math.abs(t - 6.9) / 0.35);
-  const preOrb = ease((t - 5.0) / 1.0) - ease((t - 8.0) / 0.7);
-  drawRays(ctx, t, preOrb * 0.5 + preFlash);
-  drawFire(ctx, 195, 552, t, 1.7);
-  drawFire(ctx, 1565, 622, t, 4.3);
+  drawRays(ctx, t, T.orb * 0.5 + T.flash + T.pose * 0.6);
+  drawFire(ctx, 195, 552, t, 1.7, T.green);
+  drawFire(ctx, 1565, 622, t, 4.3, T.green);
   // soft shadow under figure
   ctx.fillStyle = 'rgba(30,18,5,0.35)'; ctx.beginPath(); ctx.ellipse(880, 708, 120, 12, 0, 0, TAU); ctx.fill();
   const st = drawStickman(ctx, t);
   drawDust(ctx, t);
+  // thrown orb
+  if(T.proj >= 0){ const k = 1 - Math.pow(1 - T.proj, 2), ox = lerp(st.rh.x + 6, 880, k), oy = lerp(st.rh.y - 34, 130, k);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for(let i = 0; i < 12; i++){ const kk = Math.max(0, k - i * 0.03); const tx = lerp(st.rh.x, 880, kk), ty = lerp(st.rh.y - 34, 130, kk);
+      ctx.fillStyle = `rgba(120,255,100,${0.5 * (1 - i / 12)})`; ctx.beginPath(); ctx.arc(tx, ty, 18 - i, 0, TAU); ctx.fill(); }
+    const og = ctx.createRadialGradient(ox, oy, 1, ox, oy, 110); og.addColorStop(0, 'rgba(230,255,210,1)'); og.addColorStop(0.2, 'rgba(100,240,80,0.7)'); og.addColorStop(1, 'rgba(0,100,0,0)');
+    ctx.fillStyle = og; ctx.beginPath(); ctx.arc(ox, oy, 110, 0, TAU); ctx.fill(); ctx.restore(); }
+  // burst
+  if(T.burst >= 0){ const b = T.burst, e = 1 - Math.pow(1 - b, 3);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const fl = Math.max(0, 1 - b * 3);
+    const bg2 = ctx.createRadialGradient(880, 130, 5, 880, 130, 900); bg2.addColorStop(0, `rgba(190,255,160,${0.8 * fl})`); bg2.addColorStop(1, 'rgba(0,80,0,0)');
+    ctx.fillStyle = bg2; ctx.fillRect(0, 0, W, H);
+    for(const [rm, lw] of [[1, 14], [0.7, 6]]){ ctx.strokeStyle = `rgba(140,255,110,${(1 - b) * 0.8})`; ctx.lineWidth = lw * (1 - b) + 1;
+      ctx.beginPath(); ctx.ellipse(880, 130, 900 * e * rm, 520 * e * rm, 0, 0, TAU); ctx.stroke(); }
+    const pr = rng(909);
+    for(let i = 0; i < 90; i++){ const ang = pr() * TAU, sp = 300 + pr() * 700; const px = 880 + Math.cos(ang) * sp * e, py = 130 + Math.sin(ang) * sp * e * 0.7 + 260 * b * b;
+      ctx.fillStyle = `rgba(${150 + pr() * 100 | 0},255,${120 + pr() * 80 | 0},${(1 - b)})`; ctx.beginPath(); ctx.arc(px, py, 2 + pr() * 3, 0, TAU); ctx.fill(); }
+    ctx.restore(); }
+  // camera off: screen-space overlays
+  ctx.setTransform(S, 0, 0, S, 0, 0);
   // green light wash during the orb
-  if(st.orb > 0.01){ ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  if(st.orb > 0.01 || T.pose > 0.01){ st.orb = Math.max(st.orb, T.pose * 0.8); ctx.save(); ctx.globalCompositeOperation = 'lighter';
     const g = ctx.createRadialGradient(st.rh.x, st.rh.y - 30, 10, st.rh.x, st.rh.y - 30, 700);
     g.addColorStop(0, `rgba(60,160,50,${0.12 * st.orb + 0.14 * st.flash})`); g.addColorStop(1, 'rgba(20,60,20,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
@@ -464,7 +528,25 @@ function renderFrame(t){
   const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.0);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,5,0,0.6)');
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  // hand-drawn texture: edge cross-hatching + boiling grain
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 0.5; ctx.drawImage(hatchTex, 0, 0); ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'overlay'; ctx.drawImage(grains[Math.floor(t * 12) % grains.length], 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  // letterbox bars for a cinematic look
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height * 0.045); ctx.fillRect(0, cv.height * 0.955, cv.width, cv.height * 0.045);
 }
+const hatchTex = document.createElement('canvas'); hatchTex.width = cv.width; hatchTex.height = cv.height;
+(function(){ const c = hatchTex.getContext('2d'), r = rng(404); c.lineWidth = 1;
+  for(let i = 0; i < 14000; i++){ const x = r() * cv.width, y = r() * cv.height;
+    const d = Math.hypot((x / cv.width - 0.5) * 1.6, (y / cv.height - 0.5) * 1.9); if(d < 0.55 + r() * 0.3) continue;
+    const l = 8 + r() * 14, dir = r() < 0.5 ? 1 : -1; c.strokeStyle = `rgba(30,15,0,${0.15 + 0.35 * Math.min(1, d - 0.55)})`;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + l * 0.7 * dir, y + l * 0.7); c.stroke(); } })();
+const grains = [0, 1, 2, 3].map(k => { const g = document.createElement('canvas'); g.width = cv.width / 2; g.height = cv.height / 2;
+  const c = g.getContext('2d'), id = c.createImageData(g.width, g.height), r = rng(1000 + k);
+  for(let i = 0; i < id.data.length; i += 4){ const v = 128 + (r() - 0.5) * 70; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 60; }
+  c.putImageData(id, 0, 0); const big = document.createElement('canvas'); big.width = cv.width; big.height = cv.height;
+  big.getContext('2d').drawImage(g, 0, 0, cv.width, cv.height); return big; });
 window.renderFrame = renderFrame;
 
 if(!location.search.includes('capture')){
