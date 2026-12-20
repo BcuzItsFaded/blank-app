@@ -100,12 +100,12 @@ def trex_rider(p, rid, x, y, s=1.0, z=8):
 
 
 def capsule(p, k, x, y, look, label, color="#7fe0ff"):
-    inner = actor(p, f"cap{k}", look, 85, 250, 0.55, z=1)
-    return f'''<div id="{p}-cap{k}w" class="{p}-capsule" style="position:absolute;left:{x - 85}px;top:{y}px;width:170px;height:300px;z-index:8">
+    inner = actor(p, f"cap{k}", look, 75, 236, 0.5, z=1)
+    return f'''<div id="{p}-cap{k}w" class="{p}-capsule" style="position:absolute;left:{x - 75}px;top:{y}px;width:150px;height:290px;z-index:8">
 <div class="paper" style="position:absolute;inset:0;z-index:1">{inner}</div>
-<div class="{p}-glass" style="position:absolute;left:6px;top:10px;width:158px;height:250px;border-radius:70px 70px 18px 18px;background:{color}55;border:6px solid {color};box-shadow:0 0 30px {color};z-index:2"></div>
-<div style="position:absolute;left:0;top:252px;width:170px;height:34px;background:#3a3f4a;z-index:3"></div>
-<div style="position:absolute;left:-25px;top:256px;width:220px;text-align:center;font-family:'Archivo Black';font-size:28px;color:#f4f1ea;z-index:4;white-space:nowrap">{label}</div></div>'''
+<div class="{p}-glass" style="position:absolute;left:5px;top:10px;width:140px;height:234px;border-radius:64px 64px 16px 16px;background:{color}55;border:6px solid {color};box-shadow:0 0 30px {color};z-index:2"></div>
+<div style="position:absolute;left:0;top:238px;width:150px;height:32px;background:#3a3f4a;z-index:3"></div>
+<div style="position:absolute;left:-30px;top:240px;width:210px;text-align:center;font-family:'Archivo Black';font-size:28px;color:#f4f1ea;z-index:4;white-space:nowrap">{label}</div></div>'''
 
 
 def hammer(p, hid, x, y, s=1.0, z=7):
@@ -123,6 +123,9 @@ SHURI = dict(suit="#1d1d24", accent="#8a5ad6", mask="eyes", hair="short", hairc=
 MBAKU = dict(suit="#f1ece0", accent="#6b4b2e", mask="eyes", hair="short", hairc="#141414", skin="#5a3420", legs="#6b4b2e", boots="#3a2a1e", arm="#5a3420")
 STRANGE = dict(suit="#1f3c6b", accent="#d9a820", mask="eyes", hair="short", hairc="#3a2a1e", cape="#b8232a", legs="#1d2230", boots="#1d1d24")
 DEADPOOL = dict(suit="#b8232a", accent="#1d1d24", mask="spider", legs="#b8232a", boots="#1d1d24", arm="#1d1d24", glove="#b8232a", straps=True)
+HULK = dict(suit="#5a3a2a", skin="#3f8a3a", accent="#3a2a1a", mask="eyes", hair="short", hairc="#141414", legs="#5a3a2a", boots="#3f8a3a", arm="#3f8a3a", glove="#3f8a3a", belt=True)
+MONICA = dict(suit="#141414", accent="#f4f1ea", mask="eyes", hair="short", hairc="#141414", skin="#6b3f26", legs="#141414", boots="#f4f1ea", glove="#f4f1ea",
+              chest='<path FILT d="M100 136 L108 160 L132 164 L112 176 L118 200 L100 186 L82 200 L88 176 L68 164 L92 160 Z" fill="#f4f1ea"/>')
 LOGAN = dict(suit="#f2c230", accent="#1f3c8f", mask="domino", maskc="#1f3c8f", hair="short", hairc="#1f3c8f", legs="#1f3c8f", boots="#f2c230", arm="#f2c230", glove="#1f3c8f")
 
 
@@ -416,8 +419,10 @@ tl.to("#s8-reed",{scaleY:.9,scaleX:1.05,duration:.2,transformOrigin:"50% 100%"},
 {burst('s9-canboom', 860, 680, 460, p=p)}
 {floor(p, '#141020', 1380, 11)}
 {sentinel(p, 's9-sent', 230, 1460, 1.15, z=5)}
-<div class="paper">{actor(p, 'beast', BEAST, 520, 1460, 1.05, z=6)}</div>
-<div class="paper">{actor(p, 'kurt', KURT, 660, 1460, 0.95, z=6)}</div>
+<div class="paper">{actor(p, 'beast', BEAST, 560, 1460, 1.05, z=6)}</div>
+<div class="paper">{actor(p, 'kurt', KURT, 700, 1460, 0.95, z=6)}</div>
+<div class="paper">{actor(p, 'doom', DOOM, 390, 1470, 1.1, z=7, aura='#5dffa0')}</div>
+{beam('s9-dbolt', 420, 1180, 150, 0, color='#5dffa0', thick=24, z=9)}
 <div class="paper">{actor(p, 'cyc', CYC, 880, 1460, 1.2, z=7)}</div>
 <div class="paper">{actor(p, 'ant', ANT, 900, 760, 0.45, z=9)}</div>
 {beam('s9-optic', 865, 1060, 560, 200, color='#ff2a2a', thick=28, z=9)}
@@ -438,18 +443,25 @@ tl.fromTo("#s9-canboom",{opacity:0,scale:.2},{opacity:1,scale:1.1,duration:.25,e
 tl.to("#s9-canboom",{opacity:0,scale:1.4,duration:.5},6.65);
 tl.to("#s9-can",{y:600,rotation:40,opacity:0,duration:.8,ease:"power2.in"},6.35);
 shake(6.3,16,0.5);
+tl.set("#s9-doom",{opacity:0},0); tl.set(".s9-dbolt-in",{scaleX:0,transformOrigin:"0 50%"},0);
 tl.to("#s9-sent",{y:0,duration:.9,ease:"power3.out"},6.8);
 tl.fromTo(".s9-sent-eyes",{fill:"#ffe04a"},{fill:"#ffffff",duration:.1,yoyo:true,repeat:5},7.7);
-tl.to("#s9-beast",{rotation:70,x:120,y:80,opacity:0,transformOrigin:"50% 100%",duration:.7,ease:"power2.in"},8.1);
-tl.to("#s9-kurt",{opacity:0,scale:.3,duration:.2},8.8);
-tl.fromTo("#s9-flash",{opacity:0},{opacity:.4,duration:.05},8.8); tl.to("#s9-flash",{opacity:0,duration:.3},8.85);
-tl.fromTo(".s9-cyc-visor",{fill:"#ff2a2a"},{fill:"#ffd0c0",duration:.1,yoyo:true,repeat:7},10.0);
-tl.to(".s9-optic-in",{scaleX:1,duration:.15,ease:"expo.out"},10.1);
-tl.to(".s9-optic-in",{scaleY:.4,duration:.2,yoyo:true,repeat:5},10.3);
-tl.to("#s9-sent",{x:-40,duration:.1,yoyo:true,repeat:9},10.2);
-tl.to("#s9-exit",{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},11.4);
-tl.to("#s9-xw",{opacity:0,scale:.2,duration:.6,ease:"power3.in"},12.0);
-punch(10.1,1.08,0.8);
+tl.to("#s9-kurt",{opacity:0,scale:.3,transformOrigin:"50% 100%",duration:.25},8.1);
+tl.fromTo("#s9-flash",{opacity:0},{opacity:.4,duration:.05},8.1); tl.to("#s9-flash",{opacity:0,duration:.3},8.15);
+tl.fromTo("#s9-doom",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},8.7);
+punch(8.75,1.06,0.6);
+tl.fromTo(".s9-doom-armR",{rotation:0,svgOrigin:"153 136"},{rotation:-90,duration:.25,ease:"back.out(2)"},9.3);
+tl.to(".s9-dbolt-in",{scaleX:1,duration:.12,ease:"expo.out"},9.5);
+tl.to(".s9-dbolt-in",{scaleY:0,duration:.3},9.85);
+tl.to("#s9-beast",{rotation:70,x:120,y:80,opacity:0,transformOrigin:"50% 100%",duration:.7,ease:"power2.in"},9.6);
+shake(9.55,12,0.4);
+tl.fromTo(".s9-cyc-visor",{fill:"#ff2a2a"},{fill:"#ffd0c0",duration:.1,yoyo:true,repeat:7},11.2);
+tl.to(".s9-optic-in",{scaleX:1,duration:.15,ease:"expo.out"},11.3);
+tl.to(".s9-optic-in",{scaleY:.4,duration:.2,yoyo:true,repeat:5},11.5);
+tl.to("#s9-sent",{x:-40,duration:.1,yoyo:true,repeat:9},11.4);
+tl.to("#s9-exit",{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},12.6);
+tl.to("#s9-xw",{opacity:0,scale:.2,duration:.6,ease:"power3.in"},13.2);
+punch(11.3,1.08,0.8);
 """, [])
 
     # 10 — Thor vs Doom: the Odinforce, the mask comes off, Thor freezes
@@ -501,17 +513,17 @@ shake(8.05,18,0.5);
 
     # 11 — stasis capsules, one per hero; Wanda's magic powers the spell
     p = "s11"
-    heroes = [(FALCON, "SAM WILSON"), (SHURI, "SHURI"), (MBAKU, "M&#39;BAKU"), (PEGGY, "PEGGY"), (STRANGE, "STRANGE"),
-              (DEADPOOL, "DEADPOOL"), (LOGAN, "WOLVERINE"), (SPIDEY, "SPIDER-MAN"), (WANDA, "WANDA")]
-    pos = [(140, 430), (340, 430), (540, 430), (740, 430), (940, 430), (180, 1230), (420, 1230), (660, 1230), (900, 1230)]
-    caps = "".join(capsule(p, k, x, y, lk, lb, color=("#ff4a6a" if k == 8 else "#7fe0ff")) for k, ((lk, lb), (x, y)) in enumerate(zip(heroes, pos)))
+    heroes = [(FALCON, "SAM"), (SHURI, "SHURI"), (MBAKU, "M&#39;BAKU"), (HULK, "HULK"), (PEGGY, "PEGGY"), (STRANGE, "STRANGE"),
+              (MONICA, "MONICA"), (DEADPOOL, "DEADPOOL"), (LOGAN, "WOLVERINE"), (SPIDEY, "SPIDER-MAN"), (WANDA, "WANDA")]
+    pos = [(145, 440), (303, 440), (461, 440), (619, 440), (777, 440), (935, 440), (150, 1240), (345, 1240), (540, 1240), (735, 1240), (930, 1240)]
+    caps = "".join(capsule(p, k, x, y, lk, lb, color=("#ff4a6a" if k == 10 else "#7fe0ff")) for k, ((lk, lb), (x, y)) in enumerate(zip(heroes, pos)))
     B[11] = ("#101a26", f"""
 {far(bricks(p, '#1e2a3a', '#0c121c', seed=11))}
 {magic_circle(p, 540, 870, 300, 120, '#ff4a6a', 's11-mc')}
 <div class="paper">{actor(p, 'doom', DOOM, 540, 1380, 1.5, z=5, aura='#7fe0ff')}</div>
 {caps}
 {floor(p, '#0a0e16', 1560, 13)}
-<div style="position:absolute;left:900px;top:1300px;width:0;height:0;z-index:12">{pts(p, 'rise', 18, 1101, (-60, 60, -40, 40), sizes=(10, 18), colors=('#ff4a6a', '#ff8aa0', '#c4213a'), sp=(80, 140), a=60, L=600, z=12)}</div>
+<div style="position:absolute;left:930px;top:1300px;width:0;height:0;z-index:12">{pts(p, 'rise', 18, 1101, (-60, 60, -40, 40), sizes=(10, 18), colors=('#ff4a6a', '#ff8aa0', '#c4213a'), sp=(80, 140), a=60, L=600, z=12)}</div>
 {pts(p, 'twinkle', 30, 1111, (0, 1080, 170, 1700), sizes=(5, 10), colors=('#7fe0ff',), sp=(20, 60), z=1)}
 """, """
 var caps = gsap.utils.toArray(".s11-capsule");
@@ -521,14 +533,14 @@ tl.fromTo(".s11-doom-armL",{rotation:0,svgOrigin:"47 136"},{rotation:120,duratio
 tl.fromTo(".s11-doom-armR",{rotation:0,svgOrigin:"153 136"},{rotation:-120,duration:.35,ease:"back.out(2)"},0.85);
 punch(2.7,1.06,0.6);
 tl.to("#s11-doom",{opacity:.25,scale:.85,transformOrigin:"50% 100%",duration:.6},3.4);
-[3.65,4.45,4.85,5.45,6.15,7.05,7.65,8.35,9.15].forEach(function(t,i){
+[3.15,4.2,4.8,5.3,5.6,6.5,7.4,9.3,9.9,10.6,11.4].forEach(function(t,i){
   tl.fromTo(caps[i],{opacity:0,y:-80,scale:.6},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2.4)"},t);
   tl.fromTo(caps[i].querySelector(".s11-glass"),{opacity:0},{opacity:1,duration:.15},t+0.25);
 });
-tl.fromTo(".s11-mc",{opacity:0,scale:.3,transformOrigin:"540px 870px"},{opacity:1,scale:1,duration:.5,ease:"back.out(2)"},10.8);
-tl.to(caps[8],{scale:1.12,duration:.2,yoyo:true,repeat:5},10.9);
-tl.to("#s11-doom",{opacity:1,scale:1,duration:.5},11.4);
-punch(11.0,1.07,0.8);
+tl.fromTo(".s11-mc",{opacity:0,scale:.3,transformOrigin:"540px 870px"},{opacity:1,scale:1,duration:.5,ease:"back.out(2)"},12.9);
+tl.to(caps[10],{scale:1.12,duration:.2,yoyo:true,repeat:5},13.0);
+tl.to("#s11-doom",{opacity:1,scale:1,duration:.5},13.5);
+punch(13.1,1.07,0.8);
 """, ["s11-doom"])
 
     # 12 — the ritual: Mjolnir won't move, James is taken into the light, Battleworld is forged

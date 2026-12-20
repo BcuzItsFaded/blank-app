@@ -213,26 +213,30 @@
  },
  {
   "i": 9,
-  "dur": 12.337,
+  "dur": 13.462,
   "segs": [
    [
     0.05,
-    2.95
+    2.85
    ],
    [
-    3.59,
-    6.65
+    3.47,
+    6.51
    ],
    [
-    7.25,
-    9.28
+    7.05,
+    8.52
    ],
    [
-    9.76,
-    12.28
+    8.99,
+    10.33
+   ],
+   [
+    10.85,
+    13.41
    ]
   ],
-  "text": "He hijacks the cannons, and aims them at the X-Men's world. Scott Lang sacrifices himself to destroy one cannon. Sentinels kill Beast and Nightcrawler. And Cyclops stays behind so the others can escape."
+  "text": "He hijacks the cannons, and aims them at the X-Men's world. Scott Lang sacrifices himself to destroy one cannon. Sentinels kill Nightcrawler. Doom kills Beast himself. And Cyclops stays behind so the others can escape."
  },
  {
   "i": 10,
@@ -255,34 +259,42 @@
  },
  {
   "i": 11,
-  "dur": 12.382,
+  "dur": 14.457,
   "segs": [
    [
     0.05,
-    2.76
+    2.77
    ],
    [
     3.24,
     3.91
    ],
    [
-    4.11,
-    4.59
+    4.15,
+    4.65
    ],
    [
-    4.79,
-    7.63
+    4.84,
+    5.8
    ],
    [
-    7.78,
-    10.08
+    5.96,
+    7.48
    ],
    [
-    10.49,
-    12.31
+    7.68,
+    9.77
+   ],
+   [
+    9.96,
+    12.16
+   ],
+   [
+    12.56,
+    14.38
    ]
   ],
-  "text": "Doom traps dozens of heroes in magical stasis. Sam Wilson, Shuri, M'Baku, Peggy Carter, Doctor Strange, Deadpool, Wolverine, Spider-Man, and Scarlet Witch, whose chaos magic powers his spell."
+  "text": "Doom traps dozens of heroes in magical stasis. Sam Wilson, Shuri, M'Baku, Hulk, Peggy Carter, Doctor Strange, Captain Marvel Monica Rambeau, Deadpool, Wolverine, Spider-Man, and Scarlet Witch, whose chaos magic powers his spell."
  },
  {
   "i": 12,

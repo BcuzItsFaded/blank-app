@@ -10,7 +10,7 @@ ALIGN = json.load(open(os.path.join(ROOT, "build", "align.json")))
 W, H = 1080, 1920
 N = len(ALIGN)
 VO_LEAD = [0.15] + [0.32] * (N - 1)      # VO start inside each scene
-TAIL = [0.42] * (N - 1) + [2.4]           # hold after VO ends
+TAIL = [0.42] * (N - 1) + [1.9]           # hold after VO ends
 WIPE = 0.32
 
 HEADLINES = [
@@ -378,7 +378,7 @@ def banner(p, text, seed):
 </div></div>"""
 
 
-HOT = {"Doom", "Doom.", "Doom's", "won.", "Battleworld.", "Battleworld", "Iron", "Man", "twist", "Wars.", "Steve", "Loki", "James.", "explosion", "revenge.", "sorcery,", "World", "Heart", "three", "trap.", "collide.", "Sentinels", "kill", "Cyclops", "Thor", "Tony", "Stark's", "kills", "stasis.", "Scarlet", "Witch,", "innocent.", "God", "Emperor.", "Emperor", "brainwashed.", "Nomad.", "Stark", "Back", "Black.", "Red", "Hulks", "T-Rexes", "Planet", "Hulk,", "2027.", "Odinforce,", "Mjolnir"}
+HOT = {"Doom", "Doom.", "Doom's", "won.", "Battleworld.", "Battleworld", "Iron", "Man", "twist", "Wars.", "Steve", "Loki", "James.", "explosion", "revenge.", "sorcery,", "World", "Heart", "three", "trap.", "collide.", "Sentinels", "kill", "Beast", "Nightcrawler.", "Hulk,", "Captain", "Marvel", "Cyclops", "Thor", "Tony", "Stark's", "kills", "stasis.", "Scarlet", "Witch,", "innocent.", "God", "Emperor.", "Emperor", "brainwashed.", "Nomad.", "Stark", "Back", "Black.", "Red", "Hulks", "T-Rexes", "Planet", "Hulk,", "2027.", "Odinforce,", "Mjolnir"}
 
 
 def captions(p, a, lead, scene_dur):
@@ -611,9 +611,9 @@ SFX = {
     6: [("whoosh-short", 0.75, 0.5), ("sparkle", 3.3, 0.5), ("impact-bass-2", 7.3, 0.8)],
     7: [("pop", 4.3, 0.6), ("pop", 6.9, 0.6), ("pop", 9.25, 0.6)],
     8: [("impact-bass-1", 6.2, 0.8), ("impact-bass-2", 9.6, 0.7)],
-    9: [("whoosh-short", 1.8, 0.5), ("impact-bass-2", 6.3, 0.8), ("impact-bass-1", 7.0, 0.6), ("whoosh", 10.1, 0.5)],
+    9: [("whoosh-short", 1.8, 0.5), ("impact-bass-2", 6.3, 0.8), ("impact-bass-1", 8.1, 0.6), ("whoosh-short", 9.5, 0.6), ("whoosh", 11.3, 0.5)],
     10: [("impact-bass-1", 1.5, 0.7), ("whoosh-short", 4.4, 0.6), ("impact-bass-2", 8.05, 0.9)],
-    11: [("sparkle", 3.65, 0.35), ("sparkle", 6.15, 0.35), ("sparkle", 9.15, 0.35), ("whoosh-cinematic", 10.8, 0.5)],
+    11: [("sparkle", 3.15, 0.35), ("sparkle", 6.5, 0.35), ("sparkle", 9.9, 0.35), ("whoosh-cinematic", 12.9, 0.5)],
     12: [("riser", 12.7, 0.7), ("impact-bass-2", 12.7, 1.0), ("sparkle", 12.75, 0.5)],
     13: [("impact-bass-1", 1.5, 0.6), ("whoosh", 8.6, 0.5), ("pop", 11.8, 0.7)],
     14: [("whoosh-cinematic", 3.6, 0.6), ("impact-bass-2", 3.6, 1.0), ("pop", 9.2, 0.7)],
