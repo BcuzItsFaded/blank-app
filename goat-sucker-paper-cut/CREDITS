@@ -1,0 +1,22 @@
+The Goat Sucker — a found-footage folk-horror short in red paper-cut (made with the Lemo-Opuscar "Red Paper-cut" style), vertical 9:16
+
+Picture
+- Everything is procedurally generated in code (Canvas2D): paper textures, cut shapes, the jointed figure (Mateo), the goat, the creature, barn, truck, flashlight beam, phone-camera overlay and static. No images or footage are used.
+- Engine modules (paper.js, rig.js, motifs.js, light.js, hud.js, village.js, tuanhua.js) are copied from the Lemo-Opuscar Red Paper-cut demo (github.com/lemomo-ai/lemo-opuscar). Check that repository for its licence terms.
+- cast.js is built after the library's own jointed girl figure (girl.js); pieces.js, base.js and part_*.js (concatenated into main.js, see build.sh) are new.
+
+Fonts (bundled in fonts/)
+- Fraunces by Undercase Type — SIL Open Font License 1.1 (fonts/OFL-Fraunces.txt)
+- Ma Shan Zheng — SIL Open Font License 1.1 (fonts/OFL-MaShanZheng.txt)
+
+Voice
+- Kokoro-82M (hexgrad), run offline via kokoro-onnx (MIT) — Apache License 2.0. Elena: af_nicole (and af_nova for the scream); Mateo: am_onyx. Synthetic voices.
+
+Sound
+- All sound (wind, corrugated metal, steps, the screech, wet breathing, the hiss, the tin-roof landing, the door handle, the shotgun, static, the gurgle) is synthesised in mix.py with numpy/scipy. No recordings, no music.
+
+Script
+- The script is the user's own. The creature (the chupacabra, "goat sucker") is a modern legend, not an established animal. Elena (behind the camera) and Mateo are fictional characters. The film is fiction.
+- Nothing graphic is shown: the goat has only two small punctures and no blood, and the ending is implied (a muzzle flash, static, a sound, black).
+
+Responsibility for what the film says lies with whoever publishes it.

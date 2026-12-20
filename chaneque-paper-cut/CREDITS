@@ -1,0 +1,23 @@
+The Guardians of the Woods — a 2-minute Chaneque folklore short in red paper-cut (made with the Lemo-Opuscar "Red Paper-cut" style), widescreen 16:9
+
+Picture
+- Everything is procedurally generated in code (Canvas2D): paper textures, cut shapes, the layered forest, the river, the trail, stone relief panels, the jointed figures, fireflies and firelight. No images or footage are used.
+- Engine modules (paper.js, rig.js, motifs.js, light.js, hud.js, village.js, tuanhua.js) are copied from the Lemo-Opuscar Red Paper-cut demo (github.com/lemomo-ai/lemo-opuscar). Check that repository for its licence terms.
+- cast.js is built after the library's own jointed girl figure (girl.js); pieces.js, base.js and part_*.js (concatenated into main.js, see build.sh) are new.
+
+Fonts (bundled in fonts/)
+- Fraunces by Undercase Type — SIL Open Font License 1.1 (fonts/OFL-Fraunces.txt)
+- Ma Shan Zheng — SIL Open Font License 1.1 (fonts/OFL-MaShanZheng.txt)
+
+Voice
+- Kokoro-82M (hexgrad), run offline via kokoro-onnx (MIT) — Apache License 2.0. Narrator: bm_george. Synthetic voice. "Chaneque(s)" is respelled phonetically in lines.json ("Chahnekay(s)") for the voice; the on-screen subtitles carry the real spelling. A speech-to-text check of the pronunciation could not be run, so listen for slips.
+
+Sound and music
+- Foley and ambience (river, leaves, rain, crickets, steps, a twig snap, laughter, wind, fire) are synthesised in mix.py with numpy/scipy.
+- Score: a plucked nylon-guitar arpeggio (physical-model pluck from the Lemo-Opuscar audio core) over low cellos from the library's VSCO 2 CE sample set (CC0).
+
+Script
+- The script is the user's own; the narration is used word for word. Chaneques are a figure of Mexican and Mesoamerican folklore with many regional variants; the film tells them as folklore ("according to tradition") and does not claim they exist. The look of the Chaneques (child-sized, leaf-hatted, glowing eyes), the travellers and every scene are invented for this film.
+- Nothing frightening is shown beyond glowing eyes, a giggle and a twisting trail. The "turn your jacket inside out" charm is a traditional folk remedy as told in the script, not advice.
+
+Responsibility for what the film says lies with whoever publishes it.

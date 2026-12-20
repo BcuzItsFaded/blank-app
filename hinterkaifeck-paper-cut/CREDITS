@@ -1,0 +1,24 @@
+The Family Who Lived With a Killer — Hinterkaifeck, 1922 — a red paper-cut film (made with the Lemo-Opuscar "Red Paper-cut" style), vertical 9:16
+
+Picture
+- Everything is procedurally generated in code (Canvas2D): paper textures, cut shapes, the jointed cast, the farmhouse and its cutaway, snow, light. No images or footage are used.
+- Engine modules (paper.js, rig.js, motifs.js, light.js, hud.js, village.js, tuanhua.js) are copied from the Lemo-Opuscar Red Paper-cut demo (github.com/lemomo-ai/lemo-opuscar). Check that repository for its licence terms.
+- cast.js is built after the library's own jointed girl figure (girl.js); pieces.js, base.js and part_*.js (concatenated into main.js by `cat`, see build notes in TREATMENT.md) are new.
+
+Fonts (bundled in fonts/)
+- Fraunces by Undercase Type — SIL Open Font License 1.1 (fonts/OFL-Fraunces.txt)
+- Ma Shan Zheng — SIL Open Font License 1.1 (fonts/OFL-MaShanZheng.txt)
+
+Voice
+- Kokoro-82M (hexgrad), voice bm_george — Apache License 2.0, run offline via kokoro-onnx (MIT). "Hinterkaifeck" is spelled "Hinterkyfeck" and the dates are written out as words in the spoken text so the voice says them clearly; the subtitles use the proper spelling and numerals.
+
+Music and sound
+- The sparse score is original: guqin and pipa notes from the physical-model plucked-string synthesiser in the library (core/audio/pluck.py) plus a synthesised drone.
+- All sound effects (cold wind, creaking wood, heartbeat, snow steps, candle, paper) are synthesised in mix.py with numpy/scipy. No recordings are used.
+
+Narration text and facts
+- The narration script is the user's own ("Plot Twist With A&R"). The film follows it as supplied.
+- Fact-check note: the Hinterkaifeck murders (Bavaria, March 1922) are a real, officially unsolved case. The story of a previous maid quitting because the house was "haunted" is reported but disputed, and the idea that someone was hiding inside the house beforehand is an unproven theory — the film presents both as possibilities, not as established fact.
+- Nothing graphic is shown and no victim is depicted: only exteriors, snow, footprints, windows, silhouettes, candles being snuffed, and darkness. The unseen figure is a plain black silhouette.
+
+Responsibility for what the film says lies with whoever publishes it.

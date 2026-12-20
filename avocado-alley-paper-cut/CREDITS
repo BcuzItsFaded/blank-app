@@ -1,0 +1,23 @@
+The Shadows of Avocado Alley — a 2-minute folklore documentary in red paper-cut (made with the Lemo-Opuscar "Red Paper-cut" style), widescreen 16:9
+
+Picture
+- Everything is procedurally generated in code (Canvas2D): paper textures, cut shapes, the perspective alley, the Virgin's niche, the avocado tree, the jointed figures, lamps and candle light. No images or footage are used.
+- Engine modules (paper.js, rig.js, motifs.js, light.js, hud.js, village.js, tuanhua.js) are copied from the Lemo-Opuscar Red Paper-cut demo (github.com/lemomo-ai/lemo-opuscar). Check that repository for its licence terms.
+- cast.js is built after the library's own jointed girl figure (girl.js); pieces.js, base.js and part_*.js (concatenated into main.js, see build.sh) are new.
+
+Fonts (bundled in fonts/)
+- Fraunces by Undercase Type — SIL Open Font License 1.1 (fonts/OFL-Fraunces.txt)
+- Ma Shan Zheng — SIL Open Font License 1.1 (fonts/OFL-MaShanZheng.txt)
+
+Voice
+- Kokoro-82M (hexgrad), run offline via kokoro-onnx (MIT) — Apache License 2.0. Narrator: bm_george. Synthetic voice. The Spanish names are respelled phonetically in lines.json for the voice ("Koyoakahn", "El Kayehone del Ahwahkahtay"); the on-screen subtitles carry the real spellings. A speech-to-text check of the pronunciation could not be run, so listen for slips.
+
+Sound and music
+- Foley (steps, medals, candles, leaves, wind, a child's laughter, whispers) is synthesised in mix.py with numpy/scipy.
+- Score: a plucked nylon-guitar arpeggio (physical-model pluck from the Lemo-Opuscar audio core) over low cellos from the library's VSCO 2 CE sample set (CC0).
+
+Script
+- The script is the user's own. The story of El Callejón del Aguacate in Coyoacán is told as folklore, "according to legend": it is a local legend with more than one version, not a verified historical event. The film makes no claim that the events happened.
+- The legend involves a child's death and a suicide. Neither is shown: the killing is implied by lamps going out, a swelling shadow and a rolling ball; the second version by an empty tree and a resting cap. Narration is as written.
+
+Responsibility for what the film says lies with whoever publishes it.
