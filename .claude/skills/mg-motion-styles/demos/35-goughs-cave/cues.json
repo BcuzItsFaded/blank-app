@@ -1,0 +1,270 @@
+{
+ "duration": 60,
+ "bpm": 76,
+ "hold": 58.5,
+ "pages": [
+  {
+   "t": 0.3,
+   "lines": [
+    [
+     0.3,
+     "Imagine discovering a prehistoric human"
+    ],
+    [
+     1.97,
+     "skull, only to realize it"
+    ]
+   ]
+  },
+  {
+   "t": 3.64,
+   "lines": [
+    [
+     3.64,
+     "had been turned into a"
+    ],
+    [
+     5.31,
+     "drinking cup. This isn’t a"
+    ]
+   ]
+  },
+  {
+   "t": 6.98,
+   "lines": [
+    [
+     6.98,
+     "horror movie. It’s a real"
+    ],
+    [
+     8.65,
+     "archaeological discovery. At Gough’s Cave"
+    ]
+   ]
+  },
+  {
+   "t": 10.32,
+   "lines": [
+    [
+     10.32,
+     "in England, researchers uncovered human"
+    ],
+    [
+     11.99,
+     "remains dating back approximately 15,000"
+    ]
+   ]
+  },
+  {
+   "t": 13.66,
+   "lines": [
+    [
+     13.66,
+     "years. But these weren’t ordinary"
+    ],
+    [
+     15.33,
+     "burials. The bones showed evidence"
+    ]
+   ]
+  },
+  {
+   "t": 17.0,
+   "lines": [
+    [
+     17.0,
+     "of flesh removal, human bite"
+    ],
+    [
+     18.66,
+     "marks and deliberate breakage,"
+    ]
+   ]
+  },
+  {
+   "t": 20.0,
+   "lines": [
+    [
+     20.0,
+     "consistent with cannibalism. Even more"
+    ],
+    [
+     21.67,
+     "disturbing, human skulls had been"
+    ]
+   ]
+  },
+  {
+   "t": 23.34,
+   "lines": [
+    [
+     23.34,
+     "carefully modified into bowl-shaped vessels"
+    ],
+    [
+     25.01,
+     "known as skull cups."
+    ]
+   ]
+  },
+  {
+   "t": 26.34,
+   "lines": [
+    [
+     26.34,
+     "But here’s where the discovery"
+    ],
+    [
+     28.01,
+     "gets even stranger. Researchers believe"
+    ]
+   ]
+  },
+  {
+   "t": 29.68,
+   "lines": [
+    [
+     29.68,
+     "these prehistoric humans weren’t necessarily"
+    ],
+    [
+     31.35,
+     "eating each other because they"
+    ]
+   ]
+  },
+  {
+   "t": 33.02,
+   "lines": [
+    [
+     33.02,
+     "were starving. Animal remains suggest"
+    ],
+    [
+     34.69,
+     "they had other sources of"
+    ]
+   ]
+  },
+  {
+   "t": 36.36,
+   "lines": [
+    [
+     36.36,
+     "food. Instead, cannibalism may have"
+    ],
+    [
+     38.03,
+     "been part of a funeral"
+    ]
+   ]
+  },
+  {
+   "t": 39.7,
+   "lines": [
+    [
+     39.7,
+     "ritual, possibly a cultural tradition"
+    ],
+    [
+     41.37,
+     "involving the dead. Scientists even"
+    ]
+   ]
+  },
+  {
+   "t": 43.04,
+   "lines": [
+    [
+     43.04,
+     "discovered a human arm bone"
+    ],
+    [
+     44.71,
+     "decorated with deliberately engraved zigzag"
+    ]
+   ]
+  },
+  {
+   "t": 46.38,
+   "lines": [
+    [
+     46.38,
+     "patterns. However, exactly what these"
+    ],
+    [
+     48.05,
+     "rituals meant remains a mystery."
+    ]
+   ]
+  },
+  {
+   "t": 49.72,
+   "lines": [
+    [
+     49.72,
+     "Imagine living in a society"
+    ],
+    [
+     51.39,
+     "where eating the dead was"
+    ]
+   ]
+  },
+  {
+   "t": 53.06,
+   "lines": [
+    [
+     53.06,
+     "considered a tradition. Prehistoric humanity"
+    ],
+    [
+     54.73,
+     "was far stranger than most"
+    ]
+   ]
+  },
+  {
+   "t": 56.4,
+   "lines": [
+    [
+     56.4,
+     "of us realize. Wait, RG…"
+    ],
+    [
+     58.07,
+     "WHAT?!"
+    ]
+   ]
+  }
+ ],
+ "hot": [
+  "Gough’s",
+  "WHAT?!",
+  "Wait,",
+  "bite",
+  "cannibalism",
+  "cannibalism.",
+  "cup.",
+  "cups.",
+  "disturbing,",
+  "funeral",
+  "mystery.",
+  "ritual,",
+  "rituals",
+  "skull",
+  "skull,",
+  "skulls",
+  "starving.",
+  "what",
+  "zigzag"
+ ],
+ "wipe": [
+  9.02,
+  13.69,
+  20.7,
+  26.04,
+  42.07,
+  49.42
+ ]
+}

@@ -1,0 +1,490 @@
+{
+ "duration": 120,
+ "bpm": 92,
+ "hold": 117.5,
+ "wipe": [
+  12.69,
+  35.46,
+  64.94,
+  103.76,
+  111.59
+ ],
+ "leon": 16.35,
+ "roster": 20.08,
+ "mega": 27.92,
+ "instinct": 32.77,
+ "puzzle": 42.85,
+ "magician": 45.09,
+ "gods": 48.45,
+ "holactie": 55.16,
+ "zorc": 61.51,
+ "b_pika": 68.23,
+ "b_char": 72.71,
+ "b_lucario": 75.69,
+ "b_dom": 77.93,
+ "b_traps": 82.41,
+ "b_hol": 86.52,
+ "b_arc": 93.61,
+ "b_chance": 94.73,
+ "verdict": 104.06,
+ "agree": 111.89,
+ "pages": [
+  {
+   "t": 0.3,
+   "lines": [
+    [
+     0.3,
+     "Pokémon versus Yu-Gi-Oh! Two legendary"
+    ],
+    [
+     2.17,
+     "champions, two incredibly powerful arsenals,"
+    ]
+   ]
+  },
+  {
+   "t": 4.03,
+   "lines": [
+    [
+     4.03,
+     "but only one can survive."
+    ],
+    [
+     5.9,
+     "If Ash Ketchum and Yugi"
+    ]
+   ]
+  },
+  {
+   "t": 7.76,
+   "lines": [
+    [
+     7.76,
+     "Muto fought to the death,"
+    ],
+    [
+     9.63,
+     "who would actually win?"
+    ]
+   ]
+  },
+  {
+   "t": 11.12,
+   "lines": [
+    [
+     11.12,
+     "Let’s compare their strongest abilities."
+    ],
+    [
+     12.99,
+     "Ash isn’t just an ordinary"
+    ]
+   ]
+  },
+  {
+   "t": 14.86,
+   "lines": [
+    [
+     14.86,
+     "Pokémon trainer. He defeated Leon"
+    ],
+    [
+     16.72,
+     "to become the world champion."
+    ]
+   ]
+  },
+  {
+   "t": 18.59,
+   "lines": [
+    [
+     18.59,
+     "His strongest Pokémon include Pikachu,"
+    ],
+    [
+     20.45,
+     "Charizard, Sceptile, Lucario, Greninja and"
+    ]
+   ]
+  },
+  {
+   "t": 22.32,
+   "lines": [
+    [
+     22.32,
+     "Dragonite. Pikachu beat Leon’s Charizard"
+    ],
+    [
+     24.19,
+     "in the final, Sceptile defeated"
+    ]
+   ]
+  },
+  {
+   "t": 26.05,
+   "lines": [
+    [
+     26.05,
+     "Tobias’s Darkrai, and Lucario can"
+    ],
+    [
+     27.92,
+     "Mega Evolve to dramatically increase"
+    ]
+   ]
+  },
+  {
+   "t": 29.78,
+   "lines": [
+    [
+     29.78,
+     "its combat power. Ash also"
+    ],
+    [
+     31.65,
+     "possesses incredible battle instincts,"
+    ]
+   ]
+  },
+  {
+   "t": 33.14,
+   "lines": [
+    [
+     33.14,
+     "often defeating stronger opponents through"
+    ],
+    [
+     35.01,
+     "unconventional strategies. But Yugi is"
+    ]
+   ]
+  },
+  {
+   "t": 36.88,
+   "lines": [
+    [
+     36.88,
+     "an entirely different threat."
+    ],
+    [
+     38.37,
+     "With the spirit of Pharaoh"
+    ]
+   ]
+  },
+  {
+   "t": 40.24,
+   "lines": [
+    [
+     40.24,
+     "Atem, Yugi possesses supernatural abilities"
+    ],
+    [
+     42.1,
+     "through the Millennium Puzzle."
+    ]
+   ]
+  },
+  {
+   "t": 43.59,
+   "lines": [
+    [
+     43.59,
+     "His arsenal includes Dark Magician,"
+    ],
+    [
+     45.46,
+     "Dark Magician Girl and the"
+    ]
+   ]
+  },
+  {
+   "t": 47.33,
+   "lines": [
+    [
+     47.33,
+     "three Egyptian Gods: Slifer the"
+    ],
+    [
+     49.19,
+     "Sky Dragon, Obelisk the Tormentor"
+    ]
+   ]
+  },
+  {
+   "t": 51.06,
+   "lines": [
+    [
+     51.06,
+     "and the Winged Dragon of"
+    ],
+    [
+     52.92,
+     "Ra. But his greatest advantage"
+    ]
+   ]
+  },
+  {
+   "t": 54.79,
+   "lines": [
+    [
+     54.79,
+     "is Holactie, the Creator of"
+    ],
+    [
+     56.66,
+     "Light, a divine entity formed"
+    ]
+   ]
+  },
+  {
+   "t": 58.52,
+   "lines": [
+    [
+     58.52,
+     "by combining all three Egyptian"
+    ],
+    [
+     60.39,
+     "Gods. Holactie defeated Zorc Necrophades,"
+    ]
+   ]
+  },
+  {
+   "t": 62.26,
+   "lines": [
+    [
+     62.26,
+     "the ancient evil who threatened"
+    ],
+    [
+     64.12,
+     "the whole world. So,"
+    ]
+   ]
+  },
+  {
+   "t": 65.61,
+   "lines": [
+    [
+     65.61,
+     "how would this battle unfold?"
+    ],
+    [
+     67.48,
+     "Ash sends Pikachu and Greninja"
+    ]
+   ]
+  },
+  {
+   "t": 69.35,
+   "lines": [
+    [
+     69.35,
+     "into battle, overwhelming Yugi’s weaker"
+    ],
+    [
+     71.21,
+     "monsters with their speed."
+    ]
+   ]
+  },
+  {
+   "t": 72.71,
+   "lines": [
+    [
+     72.71,
+     "Charizard battles Slifer in the"
+    ],
+    [
+     74.57,
+     "skies, while Mega Lucario clashes"
+    ]
+   ]
+  },
+  {
+   "t": 76.44,
+   "lines": [
+    [
+     76.44,
+     "with Obelisk. Ash initially dominates"
+    ],
+    [
+     78.3,
+     "through mobility and coordinated attacks."
+    ]
+   ]
+  },
+  {
+   "t": 80.17,
+   "lines": [
+    [
+     80.17,
+     "But Yugi’s magical abilities and"
+    ],
+    [
+     82.04,
+     "defensive traps make him increasingly"
+    ]
+   ]
+  },
+  {
+   "t": 83.9,
+   "lines": [
+    [
+     83.9,
+     "difficult to defeat. If Atem"
+    ],
+    [
+     85.77,
+     "successfully summons Holactie, the balance"
+    ]
+   ]
+  },
+  {
+   "t": 87.63,
+   "lines": [
+    [
+     87.63,
+     "of power shifts dramatically."
+    ],
+    [
+     89.13,
+     "Ash has battled legendary Pokémon,"
+    ]
+   ]
+  },
+  {
+   "t": 90.99,
+   "lines": [
+    [
+     90.99,
+     "but he doesn’t personally command"
+    ],
+    [
+     92.86,
+     "beings like Arceus. His best"
+    ]
+   ]
+  },
+  {
+   "t": 94.73,
+   "lines": [
+    [
+     94.73,
+     "chance would be defeating Yugi"
+    ],
+    [
+     96.59,
+     "before he completes his strongest"
+    ]
+   ]
+  },
+  {
+   "t": 98.46,
+   "lines": [
+    [
+     98.46,
+     "summon. However, if both characters"
+    ],
+    [
+     100.32,
+     "reach their maximum potential,"
+    ]
+   ]
+  },
+  {
+   "t": 101.82,
+   "lines": [
+    [
+     101.82,
+     "Yugi has the greater supernatural"
+    ],
+    [
+     103.68,
+     "advantage. The winner is Yugi"
+    ]
+   ]
+  },
+  {
+   "t": 105.55,
+   "lines": [
+    [
+     105.55,
+     "Muto with Atem! Ash is"
+    ],
+    [
+     107.42,
+     "the Pokémon World Champion,"
+    ]
+   ]
+  },
+  {
+   "t": 108.91,
+   "lines": [
+    [
+     108.91,
+     "but Yugi possesses the power"
+    ],
+    [
+     110.77,
+     "of ancient gods. Do you"
+    ]
+   ]
+  },
+  {
+   "t": 112.64,
+   "lines": [
+    [
+     112.64,
+     "agree, or could Pikachu pull"
+    ],
+    [
+     114.51,
+     "off another impossible victory?"
+    ]
+   ]
+  }
+ ],
+ "hot": [
+  "Arceus.",
+  "Atem",
+  "Atem!",
+  "Atem,",
+  "Champion,",
+  "Charizard",
+  "Charizard,",
+  "Darkrai,",
+  "Dragonite.",
+  "Egyptian",
+  "Greninja",
+  "Holactie",
+  "Holactie,",
+  "Leon",
+  "Leon’s",
+  "Lucario",
+  "Lucario,",
+  "Magician",
+  "Magician,",
+  "Millennium",
+  "Obelisk",
+  "Obelisk.",
+  "Pikachu",
+  "Pikachu,",
+  "Pokémon",
+  "Pokémon,",
+  "Ra.",
+  "Sceptile",
+  "Sceptile,",
+  "Slifer",
+  "Yu-Gi-Oh!",
+  "Yugi",
+  "Yugi’s",
+  "Zorc",
+  "champion.",
+  "champions,",
+  "death,",
+  "survive.",
+  "winner"
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "duration": 30,
+ "bpm": 72,
+ "hold": 29.2,
+ "pages": [
+  {
+   "t": 0.2,
+   "lines": [
+    [
+     0.2,
+     "Imagine being declared dead…"
+    ],
+    [
+     1.8,
+     "while you’re still alive."
+    ]
+   ]
+  },
+  {
+   "t": 3.6,
+   "lines": [
+    [
+     3.6,
+     "In 2023, a 76-year-old woman"
+    ],
+    [
+     5.2,
+     "named Bella Montoya was"
+    ]
+   ]
+  },
+  {
+   "t": 6.8,
+   "lines": [
+    [
+     6.8,
+     "pronounced dead at a hospital"
+    ],
+    [
+     8.2,
+     "in Ecuador."
+    ]
+   ]
+  },
+  {
+   "t": 10.2,
+   "lines": [
+    [
+     10.2,
+     "During her wake, relatives"
+    ],
+    [
+     11.6,
+     "heard a strange knocking"
+    ]
+   ]
+  },
+  {
+   "t": 13.0,
+   "lines": [
+    [
+     13.0,
+     "coming from inside her coffin."
+    ]
+   ]
+  },
+  {
+   "t": 15.0,
+   "lines": [
+    [
+     15.0,
+     "When they opened it,"
+    ],
+    [
+     16.0,
+     "Bella was breathing"
+    ],
+    [
+     17.0,
+     "and struggling for air."
+    ]
+   ]
+  },
+  {
+   "t": 18.2,
+   "lines": [
+    [
+     18.2,
+     "She was rushed back to the hospital"
+    ],
+    [
+     20.0,
+     "but died seven days later."
+    ]
+   ]
+  },
+  {
+   "t": 21.6,
+   "lines": [
+    [
+     21.6,
+     "The most terrifying part?"
+    ]
+   ]
+  },
+  {
+   "t": 23.0,
+   "lines": [
+    [
+     23.0,
+     "If her family hadn’t heard"
+    ],
+    [
+     24.4,
+     "that knocking, she might have"
+    ],
+    [
+     25.8,
+     "been buried alive."
+    ]
+   ]
+  },
+  {
+   "t": 26.8,
+   "lines": [
+    [
+     26.8,
+     "True case: Bella Montoya,"
+    ],
+    [
+     27.6,
+     "Ecuador, June 2023."
+    ]
+   ]
+  },
+  {
+   "t": 28.2,
+   "lines": [
+    [
+     28.2,
+     "Reported by: Associated Press"
+    ],
+    [
+     28.9,
+     "and BBC News."
+    ]
+   ]
+  }
+ ],
+ "hot": [
+  "dead…",
+  "alive.",
+  "Bella",
+  "Montoya",
+  "dead",
+  "knocking",
+  "coffin.",
+  "breathing",
+  "air.",
+  "died",
+  "terrifying",
+  "buried",
+  "alive."
+ ],
+ "wipe": [
+  9.4,
+  14.6,
+  18.0,
+  21.5,
+  26.6
+ ],
+ "breath_sheet": 1.8,
+ "stamp": 7.0,
+ "knocks": [
+  11.6,
+  12.2,
+  12.8,
+  13.4
+ ],
+ "open": [
+  15.0,
+  15.7
+ ],
+ "breath": 15.6,
+ "siren": 17.2,
+ "ambulance": [
+  18.1,
+  19.5
+ ],
+ "days": [
+  19.8,
+  0.24
+ ],
+ "fill": [
+  22.4,
+  25.2
+ ],
+ "knock_under": [
+  22.6,
+  23.2,
+  23.8,
+  24.4,
+  25.0
+ ],
+ "cross": 25.6,
+ "card": 26.7,
+ "source": 28.2
+}

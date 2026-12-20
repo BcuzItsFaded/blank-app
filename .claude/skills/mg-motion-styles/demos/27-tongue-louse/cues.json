@@ -1,0 +1,22 @@
+{
+ "duration": 30, "bpm": 90, "hold": 28.6,
+ "pages": [
+  {"t": 0.2,  "lines": [[0.2, "Imagine a parasite"], [1.2, "crawling into your mouth,"]]},
+  {"t": 2.6,  "lines": [[2.6, "destroying your tongue…"], [4.0, "and taking its place."]]},
+  {"t": 5.4,  "lines": [[5.4, "In the ocean, a real parasite"], [7.2, "called the tongue-eating louse"]]},
+  {"t": 8.6,  "lines": [[8.6, "does exactly that"], [9.6, "to certain fish."]]},
+  {"t": 10.6, "lines": [[10.6, "It enters through the gills,"], [12.2, "attaches itself to the tongue"]]},
+  {"t": 13.4, "lines": [[13.4, "and causes it"], [14.2, "to wither away."]]},
+  {"t": 15.4, "lines": [[15.4, "The parasite then becomes"], [16.8, "the fish’s functional"], [17.7, "replacement tongue."]]},
+  {"t": 18.4, "lines": [[18.4, "Even more disturbing?"]]},
+  {"t": 19.6, "lines": [[19.6, "The fish can continue living"], [21.2, "with the creature"], [22.0, "inside its mouth."]]},
+  {"t": 23.0, "lines": [[23.0, "This isn’t science fiction."], [24.2, "It’s nature."]]},
+  {"t": 25.2, "lines": [[25.2, "Scientific name:"], [26.2, "Cymothoa exigua."]]},
+  {"t": 27.2, "lines": [[27.2, "Source: Natural History"], [28.2, "Museum, London."]]}
+ ],
+ "hot": ["parasite", "mouth,", "tongue…", "place.", "tongue-eating", "louse", "fish.", "gills,", "tongue", "wither", "away.", "replacement", "tongue.", "disturbing?", "living", "creature", "mouth.", "fiction.", "nature.", "exigua."],
+ "wipe": [5.2, 10.5, 15.3, 19.5, 25.1],
+ "louse_in": [0.5, 2.5], "wither_a": [2.7, 4.5], "pass": [5.4, 10.4],
+ "gill_path": [10.7, 12.8], "wither_b": [13.4, 14.8], "question": 18.4,
+ "stamp1": 21.0, "stamp2": 23.2, "card": 25.2, "source": 27.2
+}
