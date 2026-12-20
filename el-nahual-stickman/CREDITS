@@ -1,0 +1,5 @@
+El Nahual — Never Follow It Into the Dark
+Story: original fictional horror, adapted from the pasted script. Nahuales belong to traditional Mesoamerican belief; this is not a claim of fact.
+Picture: drawn in code (HTML canvas), stick-figure style, rendered frame by frame with Playwright/Chromium.
+Voices: Kokoro TTS (Apache-2.0): bm_george (narrator), af_nicole (grandmother), af_bella (the voice at the window, the laugh), am_onyx (the father). All synthetic; the creature's voice, the father and the laugh are processed.
+Sound: synthesised foley and stingers (numpy); cello section samples from VSCO 2 Community Edition (CC0) via the Lemo-Opuscar library's sampler.
