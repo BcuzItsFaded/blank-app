@@ -1,0 +1,12 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});
+await p.goto('file:///home/user/blank-app/dont-open-the-window-part-4.html?render');await p.waitForTimeout(2500);
+await p.evaluate(()=>{tl.time(219);document.querySelectorAll('text[paint-order]').forEach(e=>e.style.display='none');
+ const NS='http://www.w3.org/2000/svg',st=document.querySelector('#stage'),fade=document.querySelector('#fade');
+ const ins=(h)=>{const g=document.createElementNS(NS,'g');g.innerHTML=h;st.insertBefore(g,fade);return g;};
+ ins('<defs><radialGradient id="rv4" cx="40%" cy="55%" r="75%"><stop offset=".45" stop-color="#2a0004" stop-opacity="0"/><stop offset="1" stop-color="#1a0002" stop-opacity=".92"/></radialGradient><linearGradient id="tb4" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset=".45" stop-color="#000" stop-opacity="0"/></linearGradient></defs><rect width="1600" height="900" fill="url(#rv4)"/><rect width="1600" height="900" fill="url(#tb4)"/>');
+ const add=(t,x,y,fs,fill,sw,rot=0)=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('text-anchor','middle');e.setAttribute('class','bang');e.setAttribute('font-size',fs);e.setAttribute('fill',fill);e.setAttribute('stroke','#000');e.setAttribute('stroke-width',sw);e.setAttribute('paint-order','stroke');e.setAttribute('transform','rotate('+rot+' '+x+' '+y+')');e.textContent=t;st.insertBefore(e,fade);};
+ add('THEY',1385,250,130,'#ffffff',24,-4);add('STOLE',1385,400,130,'#ffffff',24,-4);add('OUR',1385,560,140,'#ffe14a',26,-4);add('FAMILY',1385,730,140,'#ff2a2a',26,-4);
+ st.style.filter='saturate(1.25) contrast(1.15) brightness(1.15)';});
+await p.waitForTimeout(300);
+await p.screenshot({path:'/home/user/blank-app/thumbnails/dont-open-the-window-part-4-thumb-A.png'});await b.close()})();

@@ -1,0 +1,17 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+await p.goto('file:///home/user/blank-app/room-309.html?render');await p.waitForTimeout(2500);
+await p.evaluate(()=>{tl.time(0.2);const NS='http://www.w3.org/2000/svg',st=document.querySelector('#stage'),fade=document.querySelector('#fade');
+ const ins=(h)=>{const g=document.createElementNS(NS,'g');g.innerHTML=h;st.insertBefore(g,fade);return g;};
+ const face=`<g><circle r="300" fill="#d6cdc2"/><path d="M-300 -60 Q-310 -360 0 -360 Q310 -360 300 -60 Q180 -140 0 -140 Q-180 -140 -300 -60Z" fill="#3c7a6b"/><path d="M-260 40 Q0 0 260 40 L230 230 Q0 320 -230 230Z" fill="#a9cfc6" stroke="#6f9a90" stroke-width="10"/><path d="M-200 110 H200 M-190 170 H190" stroke="#86ada4" stroke-width="8"/><path d="M-80 160 q20 60 0 140 M100 200 q-10 50 10 90" stroke="#8a0c12" stroke-width="14" fill="none"/></g>`;
+ ins(`<defs><clipPath id="tw"><rect x="250" y="560" width="400" height="360"/></clipPath><radialGradient id="tv" cx="50%" cy="50%" r="70%"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></radialGradient></defs>
+  <rect width="900" height="1600" fill="#1a201e"/><rect x="90" y="300" width="720" height="1300" fill="#58605a" stroke="#0e1210" stroke-width="14"/><rect x="110" y="320" width="680" height="1280" fill="#6a726a"/>
+  <rect x="330" y="360" width="240" height="90" fill="#151917"/><text x="450" y="430" text-anchor="middle" font-family="'Courier New',monospace" font-weight="bold" font-size="76" fill="#e8e0c8">309</text>
+  <rect x="250" y="560" width="400" height="360" fill="#081010"/><g clip-path="url(#tw)"><rect x="250" y="560" width="400" height="360" fill="#203a34"/><ellipse cx="450" cy="600" rx="150" ry="30" fill="#f8f6dc" opacity=".6"/><g transform="translate(450,800) scale(.62)">${face}</g><rect x="250" y="560" width="400" height="360" fill="#9fc8c0" opacity=".12"/></g><rect x="250" y="560" width="400" height="360" fill="none" stroke="#2a2e2c" stroke-width="16"/>
+  <path d="M180 980 q30 60 10 160 q20 80 -10 200 M200 1000 q50 30 40 120 M640 1000 q40 80 20 200 M700 1080 q-20 60 0 140" stroke="#7a0a10" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M580 960 l60 30 l-10 60 l50 20" stroke="#8a0c12" stroke-width="16" fill="none"/>
+  ${[0,1,2,3].map(i=>`<path d="M${520+i*40} 940 l${20} 120" stroke="#8a0c12" stroke-width="12" stroke-linecap="round"/>`).join('')}
+  <ellipse cx="450" cy="1580" rx="420" ry="60" fill="#5a080c"/><rect width="900" height="1600" fill="url(#tv)"/>`);
+ const add=(t,x,y,fs,fill,sw,rot=0)=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('text-anchor','middle');e.setAttribute('class','bang');e.setAttribute('font-size',fs);e.setAttribute('fill',fill);e.setAttribute('stroke','#000');e.setAttribute('stroke-width',sw);e.setAttribute('paint-order','stroke');e.setAttribute('transform','rotate('+rot+' '+x+' '+y+')');e.textContent=t;st.insertBefore(e,fade);};
+ add('NEVER',450,190,150,'#ffffff',24,-3);add('ANSWER',450,1260,150,'#ffe14a',26,3);add('ROOM 309',450,1440,170,'#ff2a2a',28,3);
+ st.style.filter='saturate(1.15) contrast(1.15) brightness(1.1)';});
+await p.waitForTimeout(300);await p.screenshot({path:'/home/user/blank-app/thumbnails/room-309-thumb-A.png'});await b.close()})();

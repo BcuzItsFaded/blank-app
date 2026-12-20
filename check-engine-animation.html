@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chibi Twilight Zone — Check Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#05040a; --ui:rgba(16,14,26,.88); --ink:#f4efe6; --muted:#a39db3; --accent:#ff4d4d; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+  #stage{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+  .bang{font-family:Bangers,Impact,sans-serif;letter-spacing:3px}
+  .sans{font-family:Inter,system-ui,sans-serif}
+
+  #controls{
+    position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
+    width:min(1000px,calc(100% - 32px));display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:10px 14px;border-radius:14px;background:var(--ui);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.5);
+    transition:opacity .35s ease,transform .35s ease;z-index:10
+  }
+  body.idle #controls{opacity:0;transform:translateX(-50%) translateY(12px);pointer-events:none}
+  body.clean #controls{display:none}
+  body.idle,body.clean{cursor:none}
+  #controls button{font:700 13px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:7px 11px;cursor:pointer;white-space:nowrap}
+  #controls button:hover{background:rgba(255,255,255,.16)}
+  #controls button:focus-visible,#scrub:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  #play{background:var(--accent)!important;color:#fff!important;border-color:transparent!important;min-width:84px}
+  #scrub{flex:1 1 220px;accent-color:var(--accent);height:22px;cursor:pointer;min-width:140px}
+  #time{font:700 12px ui-monospace,Menlo,monospace;color:var(--muted);min-width:96px;text-align:right}
+  .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}
+  .chip{font-size:12px!important;padding:5px 9px!important}
+  .chip.active{border-color:var(--accent)!important;color:var(--accent)!important}
+  label.loop{font:700 12px Inter,sans-serif;color:var(--muted);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+  .hint{margin-left:auto;font-size:11px;color:var(--muted)}
+  @media (max-width:640px){.hint{display:none}}
+</style>
+</head>
+<body>
+
+<svg id="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Chibi Twilight Zone: Check Engine">
+  <defs>
+    <linearGradient id="wall1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f3ea"/><stop offset="1" stop-color="#dcd7c8"/></linearGradient>
+    <linearGradient id="floor1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ced8"/><stop offset="1" stop-color="#9aa1b0"/></linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050816"/><stop offset="1" stop-color="#1b2a4a"/></linearGradient>
+    <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f3d"/><stop offset="1" stop-color="#14161e"/></linearGradient>
+    <linearGradient id="beamL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fffbe0" stop-opacity=".95"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
+    <radialGradient id="hlGlow"><stop offset="0" stop-color="#fffde0"/><stop offset=".4" stop-color="#fff2a8" stop-opacity=".8"/><stop offset="1" stop-color="#fff2a8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="redGlow"><stop offset="0" stop-color="#ff2b2b" stop-opacity=".95"/><stop offset="1" stop-color="#ff2b2b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vignette" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+    <linearGradient id="oilG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101018"/><stop offset=".5" stop-color="#2b2447"/><stop offset="1" stop-color="#101018"/></linearGradient>
+    <radialGradient id="hubG" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#f1f5f9"/><stop offset=".6" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></radialGradient>
+    <clipPath id="doorClip"><rect x="1180" y="300" width="260" height="420"/></clipPath>
+    <clipPath id="paintClip"><rect id="paintRect" x="-340" y="-240" width="0" height="300"/></clipPath>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#000"/>
+  <g id="s1"></g><g id="s2"></g><g id="s3"></g><g id="s4"></g><g id="s5"></g><g id="s6"></g>
+  <rect width="1600" height="900" fill="url(#vignette)" pointer-events="none"/>
+  <rect id="flash" width="1600" height="900" fill="#fff" opacity="0" pointer-events="none"/>
+  <rect id="fade" width="1600" height="900" fill="#000" opacity="0" pointer-events="none"/>
+</svg>
+
+<div id="controls" role="group" aria-label="Animation controls">
+  <button id="play" aria-label="Pause">❚❚ Pause</button>
+  <button id="restart" aria-label="Restart">↺</button>
+  <input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Timeline scrubber">
+  <span id="time">0:00 / 0:00</span>
+  <div class="row">
+    <button class="chip" data-label="s1">1 · Trap</button>
+    <button class="chip" data-label="s2">2 · Missiles</button>
+    <button class="chip" data-label="s3">3 · Slick</button>
+    <button class="chip" data-label="s4">4 · Surge</button>
+    <button class="chip" data-label="s5">5 · Heartbeat</button>
+    <button class="chip" data-label="s6">6 · Twist</button>
+    <label class="loop"><input id="loop" type="checkbox" checked> Loop</label>
+    <span class="hint">Space play/pause · ←/→ seek · 1–6 scenes · H hide UI · F fullscreen</span>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const NS = 'http://www.w3.org/2000/svg';
+  const STORE = 'AUTO PARTS';          // change the store name here
+  const GROUND = 800;
+
+  let seed = 11;
+  const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
+  const html = (parent, str) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = str; parent.appendChild(g); return g; };
+
+  /* ------------------------------------------------------------------ *
+   *  Chibi characters (feet at 0,0, facing right; dir:-1 mirrors them)
+   * ------------------------------------------------------------------ */
+  const CAST = {
+    arthur: { skin: '#f2c9a0', top: '#3b82f6', pants: '#1f2a44', shoe: '#f8fafc',
+      back: '', front: `<path d="M-44 -4 Q-48 -50 0 -52 Q48 -50 44 -4 Q30 -26 0 -22 Q-30 -26 -44 -4Z" fill="#5b3a29"/>`,
+      face: `<g fill="rgba(255,255,255,.25)" stroke="#1b1b1b" stroke-width="3.5"><circle cx="-16" cy="4" r="12"/><circle cx="16" cy="4" r="12"/></g><path d="M-4 3 H4" stroke="#1b1b1b" stroke-width="3.5"/>` },
+    james: { skin: '#c98f63', top: '#ff8a1f', pants: '#374151', shoe: '#111827',
+      back: '', front: `<path d="M-45 -4 Q-48 -50 0 -52 Q48 -50 45 -4 Q28 -24 0 -22 Q-28 -24 -45 -4Z" fill="#161616"/><path d="M-40 -24 L-34 -64 L-18 -36 L-6 -72 L8 -38 L24 -68 L30 -32 L46 -50 L42 -14Z" fill="#161616"/><path d="M-6 -72 L-1 -52 L4 -50Z M24 -68 L26 -50 L30 -48Z" fill="#ff8a1f"/>`, face: '' },
+    chloe: { skin: '#f5d0b5', top: '#14b8a6', pants: '#2b2d42', shoe: '#f43f5e',
+      back: `<circle cx="-52" cy="-14" r="17" fill="#ff6fa5"/><path d="M-60 -6 Q-72 20 -58 38 Q-52 20 -50 -2Z" fill="#ff6fa5"/>`,
+      front: `<path d="M-45 -2 Q-50 -54 0 -54 Q50 -54 45 -2 Q24 -32 8 -18 Q-8 -34 -45 -2Z" fill="#ff6fa5"/><circle cx="-38" cy="-30" r="7" fill="#fff"/>`, face: '' },
+    karen: { skin: '#e8b48c', top: '#fbbf24', pants: '#4b5563', shoe: '#7c3aed',
+      back: `<path d="M-54 24 Q-62 -58 0 -58 Q62 -58 54 24 Q42 32 38 8 L-38 8 Q-42 32 -54 24Z" fill="#7c3aed"/>`,
+      front: `<path d="M-45 -4 Q-48 -52 0 -53 Q48 -52 45 -4 Q26 -28 4 -20 Q-14 -34 -45 -4Z" fill="#7c3aed"/>`, face: '' },
+  };
+
+  function mk(name, parent, x, y, o = {}) {
+    const c = CAST[name], dir = o.dir || 1, sc = o.scale || 1, ink = '#3a2a22';
+    const arm = (side, extra = '') => `<g transform="translate(${side * 26},-104)"><g class="arm${side < 0 ? 'L' : 'R'}"><line x1="0" y1="0" x2="0" y2="46" stroke="${c.top}" stroke-width="15" stroke-linecap="round"/><rect x="-7.5" y="30" width="15" height="6" rx="3" fill="#000" opacity=".13"/>${extra}<circle cx="0" cy="49" r="8.5" fill="${c.skin}"/></g></g>`;
+    const leg = side => `<g transform="translate(${side * 11},-44)"><g class="leg${side < 0 ? 'L' : 'R'}"><line x1="0" y1="0" x2="0" y2="38" stroke="${c.pants}" stroke-width="17" stroke-linecap="round"/><ellipse cx="0" cy="42" rx="13" ry="7" fill="${c.shoe}"/><rect x="-13" y="45" width="26" height="3" rx="1.5" fill="#000" opacity=".28"/></g></g>`;
+    const bar = (name === 'karen' && o.bar) ? `<line x1="0" y1="44" x2="0" y2="172" stroke="#8b95a5" stroke-width="9" stroke-linecap="round"/><line x1="0" y1="150" x2="0" y2="174" stroke="#4b5563" stroke-width="13" stroke-linecap="round"/><line x1="-2" y1="60" x2="-2" y2="150" stroke="#fff" stroke-width="2" opacity=".35"/>` : '';
+    const w = html(parent, `<g class="pos">${o.shadow === false ? '' : '<ellipse class="shadow" cx="0" cy="3" rx="48" ry="9" fill="#000" opacity=".28"/>'}<g class="flip" transform="scale(${dir * sc} ${sc})"><g class="root"><g class="bob">
+      ${arm(-1)}${leg(-1)}${leg(1)}
+      <rect x="-29" y="-114" width="58" height="74" rx="26" fill="${c.top}"/>
+      <rect x="-29" y="-66" width="58" height="24" rx="10" fill="${c.pants}" opacity=".35"/>
+      <path d="M0 -108 V-60" stroke="#000" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+      <rect x="-29" y="-62" width="58" height="6" fill="#111827" opacity=".35"/><rect x="-5" y="-63" width="10" height="8" rx="2" fill="#e5e7eb" opacity=".7"/>
+      <path d="M-24 -100 Q-14 -112 -4 -104" stroke="#fff" stroke-opacity=".22" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g transform="translate(0,-152)">${c.back}<circle r="44" fill="${c.skin}"/><path d="M26 -30 Q44 -6 30 26" stroke="#000" stroke-opacity=".08" stroke-width="12" fill="none"/>${c.front}
+        <g class="eyes"><ellipse cx="-16" cy="5" rx="5.5" ry="8" fill="#1b1b1b"/><ellipse cx="16" cy="5" rx="5.5" ry="8" fill="#1b1b1b"/>
+        <circle cx="-14" cy="2" r="2.6" fill="#fff"/><circle cx="18" cy="2" r="2.6" fill="#fff"/><circle cx="-18" cy="9" r="1.4" fill="#fff" opacity=".8"/><circle cx="14" cy="9" r="1.4" fill="#fff" opacity=".8"/></g>
+        <g class="bCalm"><path d="M-23 -10 Q-16 -14 -9 -10 M9 -10 Q16 -14 23 -10" stroke="${ink}" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+        <g class="bWorry" opacity="0"><path d="M-25 -4 L-8 -14 M25 -4 L8 -14" stroke="${ink}" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>
+        <circle cx="-28" cy="18" r="6" fill="#ff8aa0" opacity=".55"/><circle cx="28" cy="18" r="6" fill="#ff8aa0" opacity=".55"/>
+        ${c.face}
+        <path class="mS" d="M-9 20 Q0 28 9 20" stroke="#5a1020" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <ellipse class="mO" cx="0" cy="24" rx="7" ry="10" fill="#5a1020" opacity="0"/><ellipse cx="0" cy="28" rx="4" ry="3" fill="#ff7b8f" opacity="0" class="tongue"/>
+        <path class="sweat" d="M40 -22 Q32 -6 40 2 Q48 -6 40 -22Z" fill="#8fd3ff" stroke="#e6f6ff" stroke-width="1.5" opacity="0"/>
+      </g>
+      ${arm(1, bar)}
+    </g></g></g></g>`).firstChild;
+    gsap.set(w, { x, y });
+    const q = s => w.querySelector(s);
+    return { pos: w, root: q('.root'), bob: q('.bob'), legL: q('.legL'), legR: q('.legR'), armL: q('.armL'), armR: q('.armR'), mS: q('.mS'), mO: q('.mO'),
+      bCalm: q('.bCalm'), bWorry: q('.bWorry'), sweat: q('.sweat'), eyes: q('.eyes'), shadow: q('.shadow') };
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Timeline helpers
+   * ------------------------------------------------------------------ */
+  const tl = gsap.timeline({ repeat: -1, defaults: { ease: 'power2.out' }, onUpdate: sync });
+  const TOP = '50% 0%';
+
+  function walk(c, t, d, rate = .17) {
+    const rep = Math.max(1, Math.round(d / rate)) - 1;
+    const o = { duration: rate, repeat: rep, yoyo: true, ease: 'sine.inOut', transformOrigin: TOP };
+    tl.fromTo(c.legL, { rotation: -34 }, { rotation: 34, ...o }, t)
+      .fromTo(c.legR, { rotation: 34 }, { rotation: -34, ...o }, t)
+      .fromTo(c.armL, { rotation: 38 }, { rotation: -38, ...o }, t)
+      .fromTo(c.armR, { rotation: -38 }, { rotation: 38, ...o }, t)
+      .fromTo(c.bob, { y: 0 }, { y: -9, duration: rate / 2, repeat: rep * 2 + 1, yoyo: true, ease: 'sine.out' }, t);
+  }
+  function run(c, t, d) { walk(c, t, d, .11); }
+  function rest(c, t) {
+    tl.to([c.legL, c.legR, c.armL, c.armR], { rotation: 0, duration: .18, transformOrigin: TOP }, t)
+      .to(c.bob, { y: 0, duration: .15 }, t);
+  }
+  function scare(c, t) { tl.set(c.mS, { opacity: 0 }, t).set(c.mO, { opacity: 1 }, t).set(c.bCalm, { opacity: 0 }, t).set(c.bWorry, { opacity: 1 }, t).set(c.sweat, { opacity: .9 }, t); }
+  function calm(c, t) { tl.set(c.mS, { opacity: 1 }, t).set(c.mO, { opacity: 0 }, t).set(c.bCalm, { opacity: 1 }, t).set(c.bWorry, { opacity: 0 }, t).set(c.sweat, { opacity: 0 }, t); }
+  function blinks(cs, t0, t1) {
+    cs.forEach((c, i) => { for (let t = t0 + .5 + i * .45; t < t1; t += 2.1 + (i % 3) * .5) tl.fromTo(c.eyes, { scaleY: 1 }, { scaleY: .08, duration: .07, yoyo: true, repeat: 1, ease: 'none', transformOrigin: '50% 50%' }, t); });
+  }
+  function beacon(parent, x, y, t, d) {
+    const g = html(parent, `<g transform="translate(${x},${y})" opacity="0"><g class="wedge"><polygon points="0,0 1000,-150 1000,150" fill="#ff2b2b" opacity=".2"/><polygon points="0,0 -1000,-150 -1000,150" fill="#ff2b2b" opacity=".2"/></g><circle r="20" fill="#ff3b3b" filter="url(#glow)"/><rect x="-26" y="14" width="52" height="12" rx="4" fill="#4b5563"/></g>`).firstChild;
+    tl.set(g, { opacity: 1 }, t).fromTo(g.querySelector('.wedge'), { rotation: 0 }, { rotation: 360 * Math.max(1, Math.round(d / 1.4)), duration: d, ease: 'none', transformOrigin: '50% 50%' }, t).set(g, { opacity: 0 }, t + d);
+  }
+  function burst(parent, x, y, t, n = 18, col = '#ffb347', r0 = 80, r1 = 260) {
+    for (let i = 0; i < n; i++) {
+      const sp = html(parent, `<line x1="0" y1="0" x2="${rnd(8, 22)}" y2="0" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity="0"/>`).firstChild;
+      const a = rnd(0, Math.PI * 2), r = rnd(r0, r1);
+      gsap.set(sp, { x, y, rotation: a * 180 / Math.PI });
+      tl.fromTo(sp, { opacity: 1, x, y }, { x: x + Math.cos(a) * r, y: y + Math.sin(a) * r + 40, opacity: 0, duration: rnd(.35, .7), ease: 'power2.out' }, t + (i % 5) * .02);
+    }
+  }
+  function cover(c, t) { tl.to([c.armL, c.armR], { rotation: 165, duration: .15, transformOrigin: TOP }, t); }
+  function shake(el, t, amp = 14, d = .45) {
+    tl.fromTo(el, { x: 0, y: 0 }, { keyframes: { x: [0, -amp, amp, -amp * .6, amp * .5, 0], y: [0, amp * .5, -amp * .4, amp * .3, -amp * .2, 0] }, duration: d, ease: 'none' }, t);
+  }
+  function sfx(parent, text, x, y, t, o = {}) {
+    const el = document.createElementNS(NS, 'text');
+    el.setAttribute('x', x); el.setAttribute('y', y); el.setAttribute('text-anchor', 'middle');
+    el.setAttribute('class', 'bang'); el.setAttribute('font-size', o.size || 120);
+    el.setAttribute('fill', o.fill || '#fff200'); el.setAttribute('stroke', o.stroke || '#1b0b0b');
+    el.setAttribute('stroke-width', 9); el.setAttribute('paint-order', 'stroke'); el.setAttribute('opacity', 0);
+    el.textContent = text; parent.appendChild(el);
+    tl.fromTo(el, { scale: 0, opacity: 0, rotation: -14 }, { scale: 1, opacity: 1, rotation: o.rot ?? -6, duration: .2, ease: 'back.out(3)', transformOrigin: '50% 50%' }, t)
+      .to(el, { opacity: 0, duration: .25, ease: 'none' }, t + (o.hold || .7));
+  }
+  function caption(parent, text, sub) {
+    const g = html(parent, `<rect x="40" y="34" width="${46 + text.length * 19}" height="56" rx="28" fill="#0a0612" opacity=".82"/>
+      <text x="${54}" y="72" class="sans" font-weight="800" font-size="25" letter-spacing="3" fill="#ffd2d2">${text}</text>`);
+    return g;
+  }
+  function sceneIn(n, S) {
+    tl.addLabel('s' + n, S);
+    if (n > 1) tl.fromTo('#s' + n, { autoAlpha: 0 }, { autoAlpha: 1, duration: .4, ease: 'none' }, S - .3).set('#s' + (n - 1), { autoAlpha: 0 }, S + .15);
+  }
+  function shelves(parent, x0, x1, y0, y1, rows, shade = 1) {
+    const cols = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#e5e7eb', '#8b5cf6', '#f97316'];
+    let s = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#475569"/>`;
+    const rh = (y1 - y0) / rows;
+    for (let r = 0; r < rows; r++) {
+      const by = y0 + (r + 1) * rh;
+      let x = x0 + 8;
+      while (x < x1 - 34) { const w = rnd(26, 58), h = rnd(rh * .45, rh * .8); s += `<rect x="${x}" y="${by - 8 - h}" width="${w}" height="${h}" rx="4" fill="${cols[Math.floor(rnd(0, cols.length))]}" opacity="${shade}"/>`; x += w + rnd(4, 14); }
+      s += `<rect x="${x0}" y="${by - 8}" width="${x1 - x0}" height="10" fill="#1f2937"/>`;
+    }
+    s += `<rect x="${x0 - 6}" y="${y0}" width="10" height="${y1 - y0}" fill="#1f2937"/><rect x="${x1 - 4}" y="${y0}" width="10" height="${y1 - y0}" fill="#1f2937"/>`;
+    return html(parent, s);
+  }
+  const rotor = (r = 30) => `<g><circle r="${r}" fill="#a3acb9" stroke="#4b5563" stroke-width="4"/><circle r="${r * .38}" fill="#374151"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${Math.cos(a * Math.PI / 180) * r * .66}" cy="${Math.sin(a * Math.PI / 180) * r * .66}" r="3.5" fill="#4b5563"/>`).join('')}</g>`;
+  const filt = () => `<g><rect x="-20" y="-28" width="40" height="56" rx="7" fill="#f59e0b" stroke="#92400e" stroke-width="4"/>${[-14, -4, 6, 16].map(y => `<line x1="-20" x2="20" y1="${y}" y2="${y}" stroke="#92400e" stroke-width="3"/>`).join('')}</g>`;
+  const battery = () => `<g><rect x="-38" y="-24" width="76" height="48" rx="6" fill="#111827" stroke="#facc15" stroke-width="4"/><rect x="-28" y="-34" width="14" height="12" fill="#ef4444"/><rect x="14" y="-34" width="14" height="12" fill="#9ca3af"/><text y="9" text-anchor="middle" class="bang" font-size="26" fill="#facc15">+  −</text></g>`;
+
+  /* ================================================================== *
+   *  SCENE 1 — The Aisle Trap                                0:00–0:10
+   * ================================================================== */
+  {
+    const S = 0, sc = $('#s1');
+    html(sc, `<rect width="1600" height="900" fill="url(#wall1)"/><rect y="720" width="1600" height="180" fill="url(#floor1)"/>
+      <rect y="716" width="1600" height="8" fill="#7b8294"/>
+      ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${60 + i * 190}" y="40" width="150" height="14" rx="7" fill="#fffef0"/><rect x="${60 + i * 190}" y="54" width="150" height="40" fill="#fffef0" opacity=".25"/>`).join('')}
+      ${Array.from({ length: 12 }, (_, i) => `<line x1="${i * 140}" y1="900" x2="${300 + i * 90}" y2="724" stroke="#8a91a1" stroke-width="2" opacity=".6"/>`).join('')}
+      <rect x="470" y="130" width="560" height="96" rx="14" fill="#d62828"/><text x="750" y="200" text-anchor="middle" class="bang" font-size="78" fill="#fff" letter-spacing="8">${STORE}</text>`);
+    shelves(sc, 60, 420, 280, 716, 4); shelves(sc, 520, 1100, 320, 716, 3, .9);
+    html(sc, `<g transform="translate(110,118)"><rect width="78" height="110" rx="5" fill="#ffd166" stroke="#7a5a00" stroke-width="4"/><circle cx="39" cy="42" r="20" fill="#ef476f"/><rect x="12" y="72" width="54" height="9" fill="#333"/><rect x="12" y="88" width="36" height="7" fill="#333"/></g>
+      <g transform="translate(220,128)"><rect width="92" height="96" rx="5" fill="#06d6a0" stroke="#04694f" stroke-width="4"/><text x="46" y="48" text-anchor="middle" class="bang" font-size="44" fill="#fff">SALE</text><text x="46" y="82" text-anchor="middle" class="bang" font-size="28" fill="#04442f">50% OFF</text></g>
+      <g transform="translate(330,122)"><rect width="84" height="104" rx="5" fill="#118ab2" stroke="#0a5570" stroke-width="4"/><path d="M14 74 L42 24 L70 74Z" fill="#fff"/><rect x="36" y="40" width="12" height="20" fill="#118ab2"/></g>
+      <g transform="translate(1070,128)"><rect width="70" height="90" rx="5" fill="#f4a261" stroke="#8a4b1f" stroke-width="4"/><circle cx="35" cy="40" r="18" fill="#264653"/><circle cx="35" cy="40" r="7" fill="#f4a261"/></g>
+      ${[0, 1, 2].map(i => `<g transform="translate(${436 + i * 28},${716 - 40})"><rect width="26" height="38" rx="5" fill="#d62828" stroke="#7a1111" stroke-width="3"/><rect y="12" width="26" height="12" fill="#fff"/></g>`).join('')}
+      <g transform="translate(450,640)"><rect width="26" height="38" rx="5" fill="#d62828" stroke="#7a1111" stroke-width="3"/><rect y="12" width="26" height="12" fill="#fff"/></g>
+      ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<polygon points="${60 + i * 190 + 10},94 ${60 + i * 190 + 140},94 ${60 + i * 190 + 220},720 ${60 + i * 190 - 70},720" fill="#fffef0" opacity=".05"/><ellipse cx="${60 + i * 190 + 75}" cy="790" rx="96" ry="13" fill="#fff" opacity=".2"/>`).join('')}`);
+    html(sc, `<rect x="1160" y="280" width="300" height="456" rx="10" fill="#27303f"/>
+      <g clip-path="url(#doorClip)"><rect x="1180" y="300" width="260" height="420" fill="url(#night)"/>
+        <rect x="1180" y="640" width="260" height="80" fill="url(#asphalt)"/><circle cx="1330" cy="380" r="40" fill="#ffe9a0" opacity=".6" filter="url(#soft)"/>
+        <g id="dL"><rect x="1180" y="300" width="130" height="420" fill="#9fd4ff" opacity=".35" stroke="#e5e7eb" stroke-width="8"/></g>
+        <g id="dR"><rect x="1310" y="300" width="130" height="420" fill="#9fd4ff" opacity=".35" stroke="#e5e7eb" stroke-width="8"/></g></g>
+      <g id="bolt" opacity="0"><rect x="1160" y="480" width="300" height="34" rx="6" fill="#4b5563" stroke="#111" stroke-width="5"/><rect x="1270" y="470" width="80" height="54" rx="8" fill="#9ca3af" stroke="#111" stroke-width="5"/><circle cx="1310" cy="497" r="9" fill="#111"/></g>
+      <g id="openS"><rect x="1250" y="382" width="120" height="46" rx="10" fill="#16a34a" stroke="#fff" stroke-width="4"/><text x="1310" y="414" text-anchor="middle" class="bang" font-size="32" fill="#fff" letter-spacing="3">OPEN</text></g>
+      <g id="closedS"><rect x="1250" y="382" width="120" height="46" rx="10" fill="#dc2626" stroke="#fff" stroke-width="4"/><text x="1310" y="414" text-anchor="middle" class="bang" font-size="30" fill="#fff" letter-spacing="2">CLOSED</text></g>`);
+    gsap.set('#closedS', { scaleX: 0, transformOrigin: '50% 50%' });
+    gsap.set('#dL', { x: -130 }); gsap.set('#dR', { x: 130 });
+    const names = ['arthur', 'james', 'chloe', 'karen'], fin = [380, 530, 680, 830];
+    const cs = names.map((n, i) => mk(n, sc, 1850, GROUND, { dir: -1 }));
+    const redGlow = html(sc, `<rect id="red1" width="1600" height="900" fill="#ff0000" opacity="0"/><rect id="dark1" width="1600" height="900" fill="#12040a" opacity="0"/>`);
+    html(sc, `<g id="title1" opacity="0"><rect x="330" y="300" width="940" height="260" rx="30" fill="#0a0612" opacity=".88"/>
+      <text x="800" y="395" text-anchor="middle" class="sans" font-weight="800" font-size="30" letter-spacing="12" fill="#ff8a8a">CHIBI TWILIGHT ZONE</text>
+      <text x="800" y="505" text-anchor="middle" class="bang" font-size="130" fill="#fff" letter-spacing="10">CHECK ENGINE</text></g>`);
+    caption(sc, 'ACT I · THE AISLE TRAP', '');
+
+    tl.fromTo('#fade', { opacity: 1 }, { opacity: 0, duration: .6, ease: 'none' }, 0)
+      .fromTo('#title1', { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, transformOrigin: '50% 50%', duration: .6, ease: 'back.out(2)' }, .2)
+      .to('#title1', { opacity: 0, duration: .5 }, 2.2);
+    cs.forEach((c, i) => {
+      const t0 = 1.3 + i * .22, d = 3.0;
+      tl.fromTo(c.pos, { x: 1850 + i * 40 }, { x: fin[i], duration: d, ease: 'power1.out' }, t0);
+      walk(c, t0, d); rest(c, t0 + d);
+    });
+    tl.to('#dL', { x: 0, duration: .3, ease: 'power4.in' }, 5.0).to('#dR', { x: 0, duration: .3, ease: 'power4.in' }, 5.0)
+      .fromTo('#bolt', { opacity: 0, scaleX: .2 }, { opacity: 1, scaleX: 1, transformOrigin: '50% 50%', duration: .18, ease: 'power4.out' }, 5.3);
+    shake(sc, 5.3, 16); sfx(sc, 'CLANG!', 1010, 260, 5.3, { size: 130 });
+    cs.forEach((c, i) => { scare(c, 5.4); tl.fromTo(c.bob, { y: 0 }, { y: -36, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' }, 5.4 + i * .04); });
+    tl.fromTo('#dark1', { opacity: 0 }, { opacity: .5, duration: .6 }, 5.6)
+      .fromTo('#red1', { opacity: 0 }, { keyframes: { opacity: [0, .6, 0, .65, 0, .6, 0, .65, .35] }, duration: 3, ease: 'none' }, 5.7)
+      .fromTo(sc, { scale: 1 }, { scale: 1.06, transformOrigin: '50% 60%', duration: 4.2, ease: 'power1.in' }, 5.5);
+    sfx(sc, 'LOCKED IN', 800, 330, 6.9, { size: 100, fill: '#ff4d4d', hold: 1.4, rot: 3 });
+    tl.to('#openS', { scaleX: 0, duration: .1, transformOrigin: '50% 50%', ease: 'none' }, 5.32).to('#closedS', { scaleX: 1, duration: .1, transformOrigin: '50% 50%', ease: 'none' }, 5.42);
+    beacon(sc, 1310, 252, 5.7, 4.2); blinks(cs, 1.5, 10);
+    burst(sc, 1310, 497, 5.32, 12, '#ffe08a', 30, 130);
+  }
+
+  /* ================================================================== *
+   *  SCENE 2 — Flying parts & headlights                     0:10–0:20
+   * ================================================================== */
+  {
+    const S = 10, sc = $('#s2');
+    sceneIn(2, S);
+    html(sc, `<rect width="1600" height="900" fill="#0b0710"/><rect y="720" width="1600" height="180" fill="#15101c"/><rect y="716" width="1600" height="6" fill="#2b2238"/>`);
+    shelves(sc, 40, 330, 250, 716, 4, .45); shelves(sc, 1010, 1580, 250, 716, 4, .55);
+    // back aisle headlight pairs
+    const hx = [1020, 1160, 1300, 1440];
+    const hl = hx.map(x => html(sc, `<g opacity="0">
+      <polygon points="${x - 34},548 ${x - 1100},330 ${x - 1100},820" fill="url(#beamL)" opacity=".6"/><rect x="${x - 260}" y="556" width="520" height="9" rx="4" fill="#fff" opacity=".55" filter="url(#soft)"/>
+      <circle cx="${x - 34}" cy="560" r="100" fill="url(#hlGlow)"/><circle cx="${x + 34}" cy="560" r="100" fill="url(#hlGlow)"/>
+      <circle cx="${x - 34}" cy="560" r="21" fill="#fffde0"/><circle cx="${x + 34}" cy="560" r="21" fill="#fffde0"/>
+      <path d="M${x - 62} 528 L${x - 8} 546 M${x + 62} 528 L${x + 8} 546" stroke="#0b0710" stroke-width="9" stroke-linecap="round"/></g>`).firstChild);
+    const names = ['arthur', 'james', 'chloe', 'karen'], xs = [230, 350, 470, 590];
+    const cs = names.map((n, i) => mk(n, sc, xs[i], GROUND, { dir: 1 }));
+    const red = html(sc, `<rect id="red2" width="1600" height="900" fill="#ff0000" opacity=".16"/>`);
+    caption(sc, 'ACT I · SHELVES STRIKE BACK', '');
+    cs.forEach(c => scare(c, S));
+    // missiles
+    const miss = [];
+    for (let i = 0; i < 16; i++) {
+      const shape = i % 2 ? rotor(rnd(24, 36)) : filt();
+      const x0 = rnd(1050, 1500), y0 = rnd(300, 640), tx = rnd(120, 700), ty = rnd(420, 800), rot = rnd(-900, 900), dur = rnd(.75, 1.05), st = S + 1.1 + i * .16;
+      [[1, 0], [.22, .045], [.1, .09]].forEach(([op, dl]) => {
+        const el = html(sc, `<g opacity="0">${shape}</g>`).firstChild; gsap.set(el, { x: x0, y: y0 });
+        tl.fromTo(el, { opacity: op, rotation: 0 }, { x: tx, y: ty, rotation: rot, duration: dur, ease: 'power1.in' }, st + dl)
+          .to(el, { opacity: 0, duration: .08 }, S + 2.02 + i * .16 + dl);
+      });
+    }
+    [[1.9, 0], [2.6, 2], [3.3, 1], [3.9, 3]].forEach(([t, k]) => {
+      const c = cs[k];
+      tl.to(c.root, { scaleY: .8, transformOrigin: '50% 100%', duration: .12 }, S + t).to(c.root, { scaleY: 1, duration: .25 }, S + t + .45);
+      cover(c, S + t); tl.to([c.armL, c.armR], { rotation: 0, duration: .2, transformOrigin: TOP }, S + t + .6);
+    });
+    shake(sc, S + 2.0, 8, .3); shake(sc, S + 3.4, 8, .3);
+    beacon(sc, 800, 96, S, 9.7); blinks(cs, S + .5, S + 10);
+    for (let i = 0; i < 34; i++) {
+      const d = html(sc, `<circle r="${rnd(1.5, 3.5)}" fill="#fff" opacity="0"/>`).firstChild, x0 = rnd(300, 1100), y0 = rnd(400, 720);
+      tl.fromTo(d, { x: x0, y: y0, opacity: 0 }, { x: x0 - rnd(60, 200), y: y0 - rnd(20, 90), opacity: rnd(.35, .7), duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, S + 5.0 + rnd(0, 1.5));
+    }
+    burst(sc, 560, 520, S + 2.0, 8, '#ffd9a0', 30, 120);
+    sfx(sc, 'WHOOSH!', 520, 300, S + 1.5, { size: 96, fill: '#fff', rot: -10 });
+    // headlights roar on
+    hl.forEach((g, i) => {
+      tl.fromTo(g, { opacity: 0 }, { keyframes: { opacity: [0, 1, .2, 1, .5, 1] }, duration: .45, ease: 'none' }, S + 4.6 + i * .4)
+        .fromTo(g, { scale: 1 }, { scale: 1.04, transformOrigin: '50% 50%', duration: .12, repeat: 18, yoyo: true, ease: 'none' }, S + 5.0 + i * .4);
+    });
+    sfx(sc, 'VRRROOOOM!', 1000, 330, S + 5.0, { size: 150, fill: '#ff5252', hold: 1.5, rot: -4 });
+    tl.fromTo('#red2', { opacity: .16 }, { keyframes: { opacity: [.16, .35, .12, .4, .16] }, duration: 1.2, ease: 'none', repeat: 3 }, S + 3.0);
+    cs.forEach(c => { tl.fromTo(c.pos, { rotation: 0 }, { keyframes: { rotation: [0, -1.5, 1.5, -1, 1, 0] }, duration: .25, repeat: 6, ease: 'none' }, S + 6.2); });
+    tl.fromTo(sc, { scale: 1 }, { scale: 1.08, transformOrigin: '30% 70%', duration: 5.5, ease: 'power1.in' }, S + 4.2);
+  }
+
+  /* ================================================================== *
+   *  SCENE 3 — Oil slick, hubcaps, tires and carts           0:20–0:30
+   * ================================================================== */
+  {
+    const S = 20, sc = $('#s3');
+    sceneIn(3, S);
+    html(sc, `<rect width="1600" height="900" fill="#1a0f1c"/><rect y="118" width="1600" height="16" fill="#2a2433"/><rect y="150" width="1600" height="10" fill="#2a2433"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<rect x="${i * 190 + 40}" y="110" width="12" height="60" fill="#2a2433"/>`).join("")}<rect y="720" width="1600" height="180" fill="#2a2433"/><rect y="716" width="1600" height="6" fill="#3d3450"/>`);
+    shelves(sc, 60, 520, 300, 716, 3, .5); shelves(sc, 620, 900, 330, 716, 3, .5);
+    html(sc, `<ellipse cx="800" cy="812" rx="600" ry="52" fill="url(#oilG)"/><ellipse cx="620" cy="800" rx="170" ry="9" fill="#9b8cff" opacity=".35"/><ellipse cx="1000" cy="820" rx="120" ry="7" fill="#ff7ad9" opacity=".3"/>`);
+    html(sc, `<rect id="red3" width="1600" height="900" fill="#ff0000" opacity=".12"/>`);
+    // tire pile
+    const tire = (x, y, r = 46) => `<g transform="translate(${x},${y})"><circle r="${r}" fill="#111827" stroke="#0b0f19" stroke-width="3"/><circle r="${r * .58}" fill="#6b7280"/><circle r="${r * .26}" fill="#374151"/></g>`;
+    const pile = html(sc, tire(940, 754) + tire(1035, 754) + tire(988, 676));
+    const pileTires = [...pile.children];
+    // background runners (Arthur & Karen)
+    const arthur = mk('arthur', sc, -120, 718, { dir: 1, scale: .6 }), karen = mk('karen', sc, -260, 718, { dir: 1, scale: .6 });
+    [[arthur, 0], [karen, .5]].forEach(([c, d]) => { tl.fromTo(c.pos, { x: -160 - d * 60 }, { x: 1750, duration: 5.6, ease: 'none' }, S + .4 + d); run(c, S + .4 + d, 5.6); scare(c, S + .4 + d); });
+    // James slide (faces left)
+    const james = mk('james', sc, 1400, GROUND, { dir: -1 });
+    tl.fromTo(james.pos, { x: 1500 }, { x: 1150, duration: 1.1, ease: 'none' }, S + .3); run(james, S + .3, 1.1);
+    tl.to(james.pos, { x: 430, duration: 1.8, ease: 'power2.out' }, S + 1.5)
+      .to(james.root, { rotation: -72, transformOrigin: '50% 100%', duration: .25 }, S + 1.5)
+      .to([james.legL, james.legR], { rotation: -75, transformOrigin: TOP, duration: .2 }, S + 1.5)
+      .to([james.armL, james.armR], { rotation: -150, transformOrigin: TOP, duration: .2 }, S + 1.5)
+      .to(james.bob, { y: 12, duration: .2 }, S + 1.5)
+      .to(james.root, { rotation: 0, duration: .3 }, S + 3.4).to(james.bob, { y: 0, duration: .2 }, S + 3.4)
+      .to([james.legL, james.legR, james.armL, james.armR], { rotation: 0, duration: .25, transformOrigin: TOP }, S + 3.4);
+    scare(james, S + 1.4); calm(james, S + 2.6);
+    // oil spray
+    for (let i = 0; i < 14; i++) {
+      const d = html(sc, `<ellipse rx="${rnd(5, 12)}" ry="${rnd(3, 6)}" fill="#7c6cff" opacity="0"/>`).firstChild;
+      gsap.set(d, { x: 1100 - i * 45, y: 812 });
+      tl.fromTo(d, { opacity: .8, y: 812 }, { opacity: 0, y: 812 - rnd(40, 120), x: '+=' + rnd(-40, 80), duration: .6, ease: 'power1.out' }, S + 1.6 + i * .09);
+    }
+    // hubcaps rolling/spinning
+    for (let i = 0; i < 4; i++) {
+      const h = html(sc, `<g><circle r="32" fill="url(#hubG)" stroke="#334155" stroke-width="4"/>${[0, 60, 120, 180, 240, 300].map(a => `<line x1="0" y1="0" x2="${Math.cos(a * Math.PI / 180) * 26}" y2="${Math.sin(a * Math.PI / 180) * 26}" stroke="#475569" stroke-width="4"/>`).join('')}<circle r="7" fill="#1e293b"/></g>`).firstChild;
+      gsap.set(h, { x: 1750, y: 770 - (i % 2) * 40 });
+      tl.fromTo(h, { x: 1750, rotation: 0 }, { x: -200, rotation: -1800, duration: 2.0, ease: 'none' }, S + 1.2 + i * .65);
+      tl.fromTo(h, { y: 770 - (i % 2) * 40 }, { y: 745 - (i % 2) * 40, duration: .12, repeat: 14, yoyo: true, ease: 'none' }, S + 1.2 + i * .65);
+    }
+    // Chloe vaults the tire pile
+    const chloe = mk('chloe', sc, 1800, GROUND, { dir: -1 });
+    tl.fromTo(chloe.pos, { x: 1800 }, { x: 1130, duration: 3.3, ease: 'none' }, S + 1.2); run(chloe, S + 1.2, 3.3); scare(chloe, S + 1.2);
+    tl.to(chloe.pos, { x: 860, duration: .8, ease: 'none' }, S + 4.5)
+      .to(chloe.pos, { y: GROUND - 250, duration: .4, ease: 'power2.out' }, S + 4.5).to(chloe.pos, { y: GROUND, duration: .4, ease: 'power2.in' }, S + 4.9)
+      .to(chloe.root, { rotation: 360, transformOrigin: '50% 55%', duration: .75, ease: 'none' }, S + 4.52)
+      .set(chloe.root, { rotation: 0 }, S + 5.3)
+      .to(chloe.pos, { x: -200, duration: 1.9, ease: 'none' }, S + 5.3); run(chloe, S + 5.3, 1.9);
+    sfx(sc, 'HUP!', 1000, 420, S + 4.55, { size: 100, fill: '#7dfcc9', rot: -8 });
+    // driverless shop carts
+    const cartSVG = `<g><path d="M-62 -92 L62 -92 L46 -30 L-46 -30Z" fill="#cbd5e1" stroke="#64748b" stroke-width="4"/>${[-70, -50, -30].map(y => `<line x1="-56" x2="56" y1="${y - 10}" y2="${y - 10}" stroke="#94a3b8" stroke-width="3"/>`).join('')}${[-30, 0, 30].map(x => `<line x1="${x}" x2="${x * .8}" y1="-92" y2="-30" stroke="#94a3b8" stroke-width="3"/>`).join('')}
+      <path d="M62 -92 L88 -116" stroke="#64748b" stroke-width="7" stroke-linecap="round"/><circle cx="-34" cy="-12" r="13" fill="#1e293b"/><circle cx="34" cy="-12" r="13" fill="#1e293b"/>
+      <circle cx="-32" cy="-66" r="9" fill="#ff2b2b" filter="url(#glow)"/><circle cx="-6" cy="-66" r="9" fill="#ff2b2b" filter="url(#glow)"/>
+      <path d="M-44 -82 L-24 -74 M10 -82 L-12 -74" stroke="#1a0f1c" stroke-width="5" stroke-linecap="round"/><g stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"><line x1="100" y1="-84" x2="215" y2="-84"/><line x1="96" y1="-58" x2="250" y2="-58"/><line x1="90" y1="-32" x2="195" y2="-32"/></g></g>`;
+    const cartEls = [0, 1, 2, 3].map(i => { const g = html(sc, `<g>${cartSVG}</g>`).firstChild; gsap.set(g, { x: 1900 + i * 150, y: GROUND + 4 }); return g; });
+    cartEls.forEach((g, i) => {
+      tl.fromTo(g, { x: 1900 + i * 150 }, { x: 1085, duration: 2.5 - i * .1, ease: 'none' }, S + 2.2 + i * .12)
+        .fromTo(g, { y: GROUND + 4 }, { y: GROUND - 6, duration: .09, repeat: 24, yoyo: true, ease: 'none' }, S + 2.2 + i * .12);
+    });
+    shake(sc, S + 5.0, 18, .5);
+    pileTires.forEach((t, i) => {
+      tl.to(t, { x: rnd(-700, -200), y: rnd(-450, -250), rotation: rnd(-720, 720), duration: 1.6, ease: 'power1.out' }, S + 5.0)
+        .to(t, { y: '+=' + 600, duration: .7, ease: 'power2.in' }, S + 5.9);
+    });
+    cartEls.forEach((g, i) => { tl.to(g, { x: -300, duration: 2.0 + i * .1, ease: 'power1.in' }, S + 5.0 + i * .08); });
+    sfx(sc, 'CRASH!', 1050, 380, S + 5.0, { size: 130, fill: '#ff9d3d' });
+    burst(sc, 1000, 720, S + 5.0, 26, '#ffb347', 60, 320); beacon(sc, 800, 96, S, 9.7);
+    tl.set(chloe.shadow, { opacity: 0 }, S + 4.5).set(chloe.shadow, { opacity: .28 }, S + 5.3);
+    blinks([james], S + 3.6, S + 10);
+    caption(sc, 'ACT II · UNDER THE HOOD', '');
+    tl.fromTo('#red3', { opacity: .12 }, { keyframes: { opacity: [.12, .3, .1, .32, .12] }, duration: 1.4, ease: 'none', repeat: 4 }, S);
+  }
+
+  /* ================================================================== *
+   *  SCENE 4 — Breaker bar & jumper cables                   0:30–0:40
+   * ================================================================== */
+  {
+    const S = 30, sc = $('#s4');
+    sceneIn(4, S);
+    html(sc, `<rect width="1600" height="900" fill="#130d1b"/><rect y="720" width="1600" height="180" fill="#241d30"/><rect y="716" width="1600" height="6" fill="#3d3450"/>`);
+    shelves(sc, 40, 640, 300, 716, 3, .4);
+    html(sc, `${[0, 1, 2, 3, 4, 5, 6].map(i => `<g class="fx4"><rect x="${40 + i * 230}" y="60" width="150" height="14" rx="7" fill="#fffef0"/><polygon points="${50 + i * 230},74 ${180 + i * 230},74 ${250 + i * 230},700 ${-20 + i * 230},700" fill="#fffef0" opacity=".05"/></g>`).join('')}
+      <g transform="translate(780,520)"><rect width="150" height="90" rx="8" fill="#fbbf24" stroke="#111" stroke-width="5"/>${[0, 1, 2, 3, 4].map(i => `<polygon points="${i * 34},0 ${i * 34 + 17},0 ${i * 34 - 17 + 17},90 ${i * 34 - 17},90" fill="#111" opacity=".85"/>`).join('')}<text x="75" y="58" text-anchor="middle" class="bang" font-size="34" fill="#111" stroke="#fbbf24" stroke-width="3" paint-order="stroke">DANGER</text></g>`);
+    gsap.set('.fx4', { opacity: .5 });
+    // storefront window (right)
+    html(sc, `<rect x="1290" y="170" width="300" height="548" fill="#0a1226"/><rect x="1290" y="170" width="300" height="548" fill="none" stroke="#6b7280" stroke-width="12"/>
+      <circle cx="1440" cy="300" r="60" fill="#dbe7ff" opacity=".12" filter="url(#soft)"/>`);
+    const glass = html(sc, `<g>${Array.from({ length: 5 }, (_, r) => Array.from({ length: 4 }, (_, c) => { const x = 1296 + c * 73, y = 176 + r * 108; return `<polygon class="shard" points="${x},${y} ${x + 73},${y + rnd(-8, 8)} ${x + 73 + rnd(-6, 6)},${y + 108} ${x},${y + 108 + rnd(-6, 6)}" fill="#bfe3ff" opacity=".28" stroke="#e8f6ff" stroke-width="2"/>`; }).join('')).join('')}</g>`);
+    const shards = [...glass.querySelectorAll('.shard')];
+    // breaker box
+    html(sc, `<g transform="translate(1030,430)"><rect x="-70" y="-50" width="140" height="190" rx="12" fill="#6b7280" stroke="#1f2937" stroke-width="6"/><rect x="-50" y="-30" width="100" height="70" rx="6" fill="#111827"/>
+      <rect id="lever" x="-10" y="-22" width="20" height="54" rx="6" fill="#ef4444"/><text y="80" text-anchor="middle" class="bang" font-size="32" fill="#facc15">MAIN</text><text y="115" text-anchor="middle" class="bang" font-size="26" fill="#facc15">⚠ 480V</text>
+      <circle cx="82" cy="-6" r="9" fill="#d1d5db" stroke="#111" stroke-width="3"/><circle cx="82" cy="30" r="9" fill="#d1d5db" stroke="#111" stroke-width="3"/></g>`);
+    const karen = mk('karen', sc, 420, GROUND, { dir: 1, bar: true });
+    const arthur = mk('arthur', sc, 860, GROUND, { dir: 1 });
+    const james = mk('james', sc, 220, GROUND, { dir: 1, scale: .92 }), chloe = mk('chloe', sc, 120, GROUND, { dir: 1, scale: .92 });
+    html(sc, `<rect id="lights4" width="1600" height="900" fill="#05020a" opacity=".25"/>`);
+    caption(sc, 'ACT II · FULL SURGE', '');
+    [james, chloe, karen, arthur].forEach(c => scare(c, S));
+    tl.fromTo(karen.pos, { x: 120 }, { x: 420, duration: 1.0, ease: 'power1.out' }, S); walk(karen, S, 1.0);
+    rest(karen, S + 1.05);
+    tl.fromTo(arthur.pos, { x: 560 }, { x: 910, duration: 1.2, ease: 'power1.out' }, S); walk(arthur, S, 1.2); rest(arthur, S + 1.25);
+    tl.fromTo(james.pos, { x: -120 }, { x: 250, duration: 1.2, ease: 'power1.out' }, S); walk(james, S, 1.2); rest(james, S + 1.25);
+    tl.fromTo(chloe.pos, { x: -240 }, { x: 140, duration: 1.4, ease: 'power1.out' }, S); walk(chloe, S, 1.4); rest(chloe, S + 1.45);
+    // battery arc
+    const bat = html(sc, `<g opacity="0">${battery()}</g>`).firstChild;
+    tl.set(bat, { opacity: 1, x: 1650, y: 140, rotation: 0 }, S + 1.6)
+      .to(bat, { x: 560, duration: 1.3, ease: 'none' }, S + 1.6)
+      .to(bat, { y: 590, duration: .65, ease: 'sine.in' }, S + 1.6).to(bat, { y: 590, duration: .01 }, S + 2.25)
+      .to(bat, { rotation: -540, duration: 1.3, ease: 'none' }, S + 1.6);
+    // windup / swing
+    tl.to(karen.armR, { rotation: 150, transformOrigin: TOP, duration: .55, ease: 'power2.inOut' }, S + 1.9)
+      .to(karen.root, { rotation: 8, transformOrigin: '50% 100%', duration: .5 }, S + 1.9)
+      .to(karen.armR, { rotation: -100, transformOrigin: TOP, duration: .13, ease: 'power4.in' }, S + 2.88)
+      .to(karen.root, { rotation: -12, transformOrigin: '50% 100%', duration: .13 }, S + 2.88)
+      .set(bat, { opacity: 0 }, S + 2.95)
+      .to(karen.armR, { rotation: 0, transformOrigin: TOP, duration: .4 }, S + 3.8).to(karen.root, { rotation: 0, duration: .4 }, S + 3.8);
+    calm(karen, S + 2.9);
+    for (let i = 0; i < 14; i++) {
+      const f = html(sc, `<rect x="-6" y="-6" width="${rnd(8, 18)}" height="${rnd(6, 14)}" fill="${i % 3 ? '#111827' : '#a3e635'}" opacity="0"/>`).firstChild;
+      gsap.set(f, { x: 640, y: 600 });
+      tl.fromTo(f, { opacity: 1, x: 640, y: 600 }, { x: 640 + rnd(-380, 420), y: 600 + rnd(-300, 120), rotation: rnd(-600, 600), duration: .9, ease: 'power2.out' }, S + 2.95)
+        .to(f, { opacity: 0, duration: .25 }, S + 3.6);
+    }
+    html(sc, `<circle id="acid" cx="640" cy="600" r="0" fill="#a3e635" opacity="0"/>`);
+    tl.fromTo('#acid', { attr: { r: 0 }, opacity: .85 }, { attr: { r: 120 }, opacity: 0, duration: .5, ease: 'power2.out' }, S + 2.95);
+    sfx(sc, 'CRACK!', 650, 430, S + 2.95, { size: 150, fill: '#a3e635' }); shake(sc, S + 2.95, 12, .35);
+    // jumper cables
+    const cable = (d, col) => html(sc, `<path d="${d}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" opacity="0"/>`).firstChild;
+    const c1 = cable('M940 700 Q1000 760 1060 640 T1112 424', '#ef4444'), c2 = cable('M930 705 Q1010 800 1070 690 T1112 460', '#111827');
+    [c1, c2].forEach((p, i) => {
+      const L = p.getTotalLength(); gsap.set(p, { strokeDasharray: L, strokeDashoffset: L });
+      tl.fromTo(p, { opacity: 1, strokeDashoffset: L }, { strokeDashoffset: 0, duration: .6, ease: 'power1.inOut' }, S + 3.7 + i * .25);
+    });
+    const clamp = (x, y, col) => html(sc, `<g opacity="0"><path d="M-14 -10 L14 -4 L14 4 L-14 10 L-6 0Z" fill="${col}" stroke="#111" stroke-width="3"/></g>`).firstChild;
+    [[1112, 424, '#ef4444'], [1112, 460, '#111827']].forEach(([x, y, col], i) => {
+      const g = clamp(x, y, col); gsap.set(g, { x, y });
+      tl.fromTo(g, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .15, ease: 'back.out(3)', transformOrigin: '50% 50%' }, S + 4.3 + i * .25);
+    });
+    tl.to(arthur.armR, { rotation: -105, transformOrigin: TOP, duration: .4 }, S + 3.6).to(arthur.armL, { rotation: -100, transformOrigin: TOP, duration: .4 }, S + 3.7);
+    // surge
+    const sparks = [];
+    for (let i = 0; i < 26; i++) {
+      const s = html(sc, `<line x1="0" y1="0" x2="${rnd(10, 26)}" y2="0" stroke="#fff27a" stroke-width="4" stroke-linecap="round" opacity="0"/>`).firstChild;
+      gsap.set(s, { x: 1112, y: 440, rotation: rnd(0, 360) });
+      const a = rnd(0, Math.PI * 2), r = rnd(80, 260);
+      tl.fromTo(s, { opacity: 1, x: 1112, y: 440 }, { x: 1112 + Math.cos(a) * r, y: 440 + Math.sin(a) * r, opacity: 0, duration: .5, ease: 'power2.out' }, S + 4.8 + (i % 8) * .06);
+    }
+    tl.fromTo('#lights4', { opacity: .25 }, { keyframes: { opacity: [.25, .9, .1, .8, 0, .7, 0] }, duration: 1.0, ease: 'none' }, S + 4.8)
+      .to('#lever', { y: 18, duration: .12 }, S + 4.8)
+      .to([james.pos, chloe.pos, karen.pos, arthur.pos], { rotation: -5, duration: .5, ease: 'sine.inOut', yoyo: true, repeat: 7 }, S + 4.8);
+    sfx(sc, 'ZZZAAP!', 1030, 300, S + 4.8, { size: 130, fill: '#fff27a', hold: .9 });
+    for (let k = 0; k < 5; k++) {
+      let pts = [[1112, 440]], a = rnd(Math.PI * .5, Math.PI * 1.5) + (k % 2 ? 0 : Math.PI * .1);
+      for (let j = 0; j < 7; j++) { const [px, py] = pts[pts.length - 1]; a += rnd(-.7, .7); pts.push([px + Math.cos(a) * rnd(18, 34), py + Math.sin(a) * rnd(18, 34)]); }
+      const arc = html(sc, `<polyline points="${pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="#cfeaff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0" filter="url(#glow)"/>`).firstChild;
+      tl.fromTo(arc, { opacity: 0 }, { keyframes: { opacity: [0, 1, 0, .8, 0, 1, 0, .9, 0, 1, 0, .7, 0, 1, 0] }, duration: 1.6, ease: 'none' }, S + 4.8 + k * .07);
+    }
+    tl.fromTo('.fx4', { opacity: .5 }, { keyframes: { opacity: [.5, 1, .1, .9, 0, .8, 0, .6, 0] }, duration: 1.0, ease: 'none' }, S + 4.8);
+    beacon(sc, 800, 96, S + 4.8, 4.9); blinks([james, chloe, karen, arthur], S + 1.6, S + 10);
+    // glass blows out
+    tl.fromTo('#flash', { opacity: 0 }, { opacity: .95, duration: .08, ease: 'none' }, S + 6.4).to('#flash', { opacity: 0, duration: .7, ease: 'power2.out' }, S + 6.48);
+    shards.forEach((s, i) => {
+      tl.to(s, { x: rnd(260, 820), y: rnd(-360, 260), rotation: rnd(-540, 540), opacity: 0, duration: 1.4, ease: 'power2.out', transformOrigin: '50% 50%' }, S + 6.4);
+    });
+    sfx(sc, 'BOOM!', 1100, 360, S + 6.4, { size: 200, fill: '#ff6a3d', hold: 1.4, rot: 5 });
+    shake(sc, S + 6.4, 26, .7);
+    [james, chloe, karen, arthur].forEach(c => { scare(c, S + 6.4); cover(c, S + 6.4); });
+  }
+
+  /* ================================================================== *
+   *  SCENE 5 — Dive-roll & the heartbeat                     0:40–0:50
+   * ================================================================== */
+  {
+    const S = 40, sc = $('#s5');
+    sceneIn(5, S);
+    html(sc, `<rect width="1600" height="900" fill="url(#night)"/>${Array.from({ length: 50 }, () => `<circle cx="${rnd(0, 1600)}" cy="${rnd(0, 360)}" r="${rnd(1, 2.6)}" fill="#fff" opacity="${rnd(.3, .9)}"/>`).join('')}
+      <circle cx="1350" cy="130" r="56" fill="#f6f1d4"/><circle cx="1332" cy="116" r="12" fill="#e2dcb8"/>
+      <rect y="660" width="1600" height="240" fill="url(#asphalt)"/>
+      ${[0, 1, 2, 3, 4].map(i => `<rect x="${760 + i * 170}" y="${760 + i * 6}" width="8" height="${120}" fill="#e5e7eb" opacity=".35" transform="skewX(-12)"/>`).join('')}`);
+    // building
+    html(sc, `<rect x="-20" y="260" width="820" height="420" fill="#1e2740"/><rect x="-20" y="250" width="820" height="26" fill="#12182b"/>
+      <polygon points="430,340 520,326 600,352 690,330 760,360 760,640 430,640" fill="#05070f"/>
+      <polygon points="430,340 452,380 436,420 458,470 440,520 456,560 430,640" fill="#05070f" stroke="#9ec9ff" stroke-width="3" opacity=".9"/>
+      <polygon points="760,360 730,410 752,460 726,520 760,570" fill="#05070f" stroke="#9ec9ff" stroke-width="3" opacity=".9"/>
+      <rect x="60" y="340" width="260" height="300" fill="#0d1224"/><rect x="60" y="340" width="260" height="300" fill="none" stroke="#2b3556" stroke-width="8"/>
+      <rect x="-20" y="676" width="820" height="12" fill="#12182b"/>`);
+    const sign = html(sc, `<g id="sign5"><rect x="130" y="120" width="560" height="96" rx="14" fill="#d62828"/><text x="410" y="192" text-anchor="middle" class="bang" font-size="76" fill="#fff" letter-spacing="8">${STORE}</text></g>
+      <rect id="signDim" x="130" y="120" width="560" height="96" rx="14" fill="#05070f" opacity="0"/>`);
+    const cracks = [...html(sc, `${[[-1, 0], [1, 0], [-1, 1], [1, 1], [0, 1]].map(([dx, dy], k) => { let x = 1115, y = 818 + dy * 18, d = `M${x} ${y}`; for (let j = 0; j < 6; j++) { x += dx * rnd(40, 90) + (dx ? 0 : rnd(-40, 40)); y += rnd(-12, 16) + dy * 6; d += ` L${x} ${y}`; } return `<path d="${d}" stroke="#ff2b4d" stroke-width="${3 + (k % 2)}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".12" filter="url(#glow)"/>`; }).join('')}`).querySelectorAll('path')];
+    html(sc, `<g transform="translate(1500,330)"><rect x="-6" width="12" height="360" fill="#374151"/><rect x="-60" y="-8" width="80" height="14" rx="7" fill="#374151"/><polygon points="-58,6 18,6 120,350 -160,350" fill="#ffe9a0" opacity=".12"/><circle cx="-40" cy="2" r="16" fill="#ffe9a0" filter="url(#glow)"/></g>`);
+    const names = ['arthur', 'james', 'chloe', 'karen'], land = [920, 1050, 1180, 1310];
+    const cs = names.map((n, i) => mk(n, sc, 560 + i * 36, 600, { dir: 1, bar: n === 'karen' }));
+    for (let i = 0; i < 16; i++) {
+      const sm = html(sc, `<circle r="${rnd(26, 52)}" fill="#8b93a7" opacity="0" filter="url(#soft)"/>`).firstChild, x0 = rnd(450, 740);
+      tl.fromTo(sm, { x: x0, y: 560, opacity: 0, scale: .6 }, { x: x0 + rnd(-60, 100), y: 560 - rnd(160, 300), opacity: rnd(.2, .35), scale: 1.6, duration: 3.2, ease: 'sine.out' }, S + .3 + i * .55)
+        .to(sm, { opacity: 0, duration: 1.2 }, S + 2.3 + i * .55);
+    }
+    for (let i = 0; i < 12; i++) {
+      const g = html(sc, `<polygon points="0,0 ${rnd(8, 18)},${rnd(2, 8)} ${rnd(2, 8)},${rnd(14, 26)}" fill="#bfe3ff" opacity="0"/>`).firstChild, x0 = rnd(440, 750);
+      tl.fromTo(g, { x: x0, y: rnd(340, 420), opacity: .9, rotation: 0 }, { y: 680 + rnd(0, 120), rotation: rnd(-360, 360), opacity: .9, duration: rnd(.9, 1.5), ease: 'power2.in' }, S + .1 + i * .08)
+        .to(g, { opacity: 0, duration: .4 }, S + 2.5);
+    }
+    cs.forEach(c => scare(c, S));
+    caption(sc, 'ACT III · THE TWIST', '');
+    // heartbeat rings
+    const rings = [];
+    for (let i = 0; i < 8; i++) { const r = html(sc, `<ellipse cx="1115" cy="${GROUND + 20}" rx="10" ry="3" fill="none" stroke="#ff4d6d" stroke-width="5" opacity="0"/>`).firstChild; rings.push(r); }
+    html(sc, `<rect id="dead5" width="1600" height="900" fill="#02030a" opacity="0"/>`);
+    html(sc, `<g id="silent" opacity="0"><text x="800" y="480" text-anchor="middle" class="sans" font-weight="800" font-size="34" letter-spacing="14" fill="#9fb3d9">. . .  S I L E N C E  . . .</text></g>`);
+    cs.forEach((c, i) => {
+      const t0 = S + .6 + i * .12, x0 = 560 + i * 36;
+      tl.fromTo(c.pos, { x: x0 }, { x: land[i], duration: .9, ease: 'none' }, t0)
+        .fromTo(c.pos, { y: 600 }, { y: 470, duration: .35, ease: 'power2.out' }, t0)
+        .to(c.pos, { y: GROUND, duration: .55, ease: 'power2.in' }, t0 + .35)
+        .fromTo(c.root, { rotation: 0 }, { rotation: 720, transformOrigin: '50% 55%', duration: .9, ease: 'none' }, t0)
+        .set(c.root, { rotation: 0 }, t0 + .92)
+        .to(c.bob, { y: 24, duration: .1 }, t0 + .9).to(c.bob, { y: 0, duration: .35 }, t0 + 1.05)
+        .to([c.legL, c.legR], { rotation: 0, duration: .01 }, t0 + .9);
+      tl.set(c.shadow, { opacity: 0 }, t0).set(c.shadow, { opacity: .28 }, t0 + .92);
+      tl.to([c.legL, c.legR], { rotation: 40, transformOrigin: TOP, duration: .3 }, t0).to([c.armL, c.armR], { rotation: -160, transformOrigin: TOP, duration: .3 }, t0)
+        .to([c.armL, c.armR, c.legL, c.legR], { rotation: 0, duration: .25, transformOrigin: TOP }, t0 + .95);
+    });
+    shake(sc, S + 1.9, 10, .4); sfx(sc, 'THUD!', 1150, 700, S + 1.95, { size: 100, fill: '#fff', rot: 4, hold: .5 });
+    // everything goes dead
+    tl.to('#signDim', { keyframes: { opacity: [0, .9, .1, .95, .3, 1] }, duration: .8, ease: 'none' }, S + 3.3)
+      .to('#dead5', { opacity: .55, duration: 1.2 }, S + 3.4)
+      .to('#silent', { opacity: 1, duration: .8 }, S + 4.0).to('#silent', { opacity: 0, duration: .6 }, S + 6.5);
+    cs.forEach((c, i) => {
+      tl.to(c.pos, { y: GROUND, duration: .01 }, S + 4);
+      tl.to(c.armL, { rotation: 0, duration: .01 }, S + 4);
+      tl.fromTo(c.root, { rotation: 0 }, { rotation: 0, duration: .01 }, S + 4);
+    });
+    // lub-dub
+    const beats = [4.8, 5.45, 6.4, 7.05, 8.0, 8.65];
+    beats.forEach((b, i) => {
+      tl.fromTo(rings[i], { opacity: .9, attr: { rx: 20, ry: 5 } }, { opacity: 0, attr: { rx: 420, ry: 70 }, duration: 1.1, ease: 'power2.out' }, S + b);
+      cs.forEach(c => { tl.fromTo(c.bob, { y: 0 }, { y: -9, duration: .09, yoyo: true, repeat: 1, ease: 'power2.out' }, S + b); });
+      tl.fromTo(cracks, { opacity: .12 }, { keyframes: { opacity: [.12, .95, .35, .9, .12] }, duration: .6, ease: 'none' }, S + b);
+      tl.fromTo('#dead5', { opacity: .55 }, { opacity: .38, duration: .08, yoyo: true, repeat: 1, ease: 'none' }, S + b);
+    });
+    sfx(sc, 'thump-thump', 1200, 650, S + 4.8, { size: 70, fill: '#ff4d6d', stroke: '#1a0710', hold: .8, rot: 0 });
+    sfx(sc, 'thump-thump', 1200, 650, S + 6.4, { size: 80, fill: '#ff4d6d', stroke: '#1a0710', hold: .8, rot: 0 });
+    sfx(sc, 'THUMP-THUMP', 1200, 650, S + 8.0, { size: 100, fill: '#ff4d6d', stroke: '#1a0710', hold: 1.2, rot: 0 });
+    cs.forEach(c => { calm(c, S + 3.9); scare(c, S + 5.5); });
+    tl.fromTo(sc, { scale: 1 }, { scale: 1.1, transformOrigin: '70% 90%', duration: 9, ease: 'power1.in' }, S + .5);
+    blinks(cs, S + 4, S + 10);
+  }
+
+  /* ================================================================== *
+   *  SCENE 6 — Solid-metal car & the sign                    0:50–1:00
+   * ================================================================== */
+  {
+    const S = 50, sc = $('#s6');
+    sceneIn(6, S);
+    html(sc, `<rect width="1600" height="900" fill="url(#night)"/>${Array.from({ length: 40 }, () => `<circle cx="${rnd(0, 1600)}" cy="${rnd(0, 300)}" r="${rnd(1, 2.4)}" fill="#fff" opacity="${rnd(.3, .9)}"/>`).join('')}
+      <rect y="690" width="1600" height="210" fill="url(#asphalt)"/>`);
+    const carBody = '#2f80ed';
+    const carShape = `<path d="M-300 -26 L-300 -92 Q-292 -112 -240 -118 L-175 -124 L-112 -196 Q-100 -208 -60 -208 L100 -208 Q142 -208 162 -176 L212 -124 L272 -116 Q312 -108 312 -72 L312 -26Z" fill="${carBody}" stroke="#12315c" stroke-width="6"/>`;
+    const car = html(sc, `<g transform="translate(1180,770)"><g id="car">
+      <ellipse cx="0" cy="22" rx="340" ry="22" fill="#000" opacity=".4"/>
+      ${carShape}
+      <g id="detail">
+        <path d="M-104 -186 L-62 -198 L-8 -198 L-8 -128 L-168 -128Z" fill="#a8d8ff" stroke="#12315c" stroke-width="5"/>
+        <path d="M8 -198 L98 -198 Q128 -196 144 -170 L176 -128 L8 -128Z" fill="#a8d8ff" stroke="#12315c" stroke-width="5"/>
+        <line x1="0" y1="-198" x2="0" y2="-34" stroke="#12315c" stroke-width="5"/><line x1="-176" y1="-124" x2="-176" y2="-34" stroke="#12315c" stroke-width="4"/><line x1="176" y1="-124" x2="176" y2="-34" stroke="#12315c" stroke-width="4"/>
+        <line x1="-300" y1="-118" x2="-176" y2="-124" stroke="#12315c" stroke-width="4"/>
+        <rect x="-40" y="-122" width="30" height="9" rx="4" fill="#e5e7eb" stroke="#12315c" stroke-width="3"/><rect x="26" y="-122" width="30" height="9" rx="4" fill="#e5e7eb" stroke="#12315c" stroke-width="3"/>
+        <rect x="288" y="-92" width="22" height="26" rx="6" fill="#fde68a"/><rect x="-308" y="-88" width="14" height="30" rx="4" fill="#ef4444"/></g>
+      <g clip-path="url(#paintClip)" id="paint"><g>
+        ${carShape.replace('stroke="#12315c" stroke-width="6"', 'stroke="none"')}
+        <path d="M-92 -176 L-70 -186 L-20 -186" stroke="#7db3ff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/><path d="M30 -186 L92 -186" stroke="#7db3ff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/>
+        <path d="M-210 -92 Q-120 -108 -30 -96" stroke="#7db3ff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".5"/>
+      </g></g>
+      <rect x="-298" y="-62" width="46" height="18" rx="3" fill="#f8fafc" stroke="#12315c" stroke-width="3"/><text x="-275" y="-49" text-anchor="middle" class="sans" font-weight="800" font-size="9" fill="#12315c">CHK ENG</text><circle id="carGlow" cx="300" cy="-80" r="120" fill="url(#hlGlow)" opacity="0"/><g transform="translate(-190,-22)"><circle r="52" fill="#0f172a"/><circle r="30" fill="#cbd5e1"/><circle r="10" fill="#475569"/></g>
+      <g transform="translate(190,-22)"><circle r="52" fill="#0f172a"/><circle r="30" fill="#cbd5e1"/><circle r="10" fill="#475569"/></g></g></g>`).firstChild.firstChild;
+    // glowing sign
+    html(sc, `<g id="sign6" opacity="0"><ellipse cx="800" cy="170" rx="720" ry="150" fill="url(#redGlow)" opacity=".7"/><g class="gear" transform="translate(110,170)"><circle r="26" fill="none" stroke="#ff6b6b" stroke-width="12" stroke-dasharray="9 7"/><circle r="9" fill="#ff6b6b"/></g><g class="gear" transform="translate(1490,170)"><circle r="26" fill="none" stroke="#ff6b6b" stroke-width="12" stroke-dasharray="9 7"/><circle r="9" fill="#ff6b6b"/></g>
+      <rect x="170" y="100" width="1260" height="140" rx="22" fill="#12040a" stroke="#ff4d4d" stroke-width="8" filter="url(#glow)"/>
+      <text x="800" y="205" text-anchor="middle" class="bang" font-size="104" fill="#ff6b6b" letter-spacing="8" filter="url(#glow)">INSTALLATION COMPLETE</text></g>
+      <text id="storeS" x="800" y="76" text-anchor="middle" class="sans" font-weight="800" font-size="22" letter-spacing="10" fill="#ff9a9a" opacity="0">${STORE}</text>`);
+    html(sc, `<rect id="tint6" width="1600" height="900" fill="#ff0000" opacity="0"/>`);
+    caption(sc, 'ACT III · INSTALLATION COMPLETE', '');
+    const names = ['arthur', 'james', 'chloe', 'karen'], stand = [500, 620, 740, 860];
+    const cs = names.map((n, i) => mk(n, sc, -200 - i * 120, 868, { dir: 1, scale: .96, bar: n === 'karen' }));
+    cs.forEach((c, i) => {
+      const t0 = S + .2 + i * .15, d = 2.6;
+      tl.fromTo(c.pos, { x: -200 - i * 120 }, { x: stand[i], duration: d, ease: 'power1.out' }, t0);
+      run(c, t0, d); rest(c, t0 + d); calm(c, S);
+    });
+    // yank on the handles
+    const yankT = S + 3.1;
+    cs.forEach((c, i) => {
+      tl.fromTo([c.armR, c.armL], { rotation: 0 }, { rotation: -80, transformOrigin: TOP, duration: .15 }, yankT + i * .08)
+        .fromTo(c.pos, { rotation: 0 }, { rotation: 0, duration: .01 }, yankT)
+        .to(c.root, { rotation: 10, transformOrigin: '50% 100%', duration: .1, yoyo: true, repeat: 7, ease: 'none' }, yankT + .2 + i * .08)
+        .to([c.armR, c.armL], { rotation: -45, transformOrigin: TOP, duration: .1, yoyo: true, repeat: 7, ease: 'none' }, yankT + .2 + i * .08);
+      scare(c, yankT + .3);
+    });
+    shake(car, yankT + .3, 7, .45); shake(car, yankT + 1.0, 7, .45);
+    sfx(sc, "RATTLE", 1000, 520, yankT + .4, { size: 80, fill: '#fff', rot: -3, hold: .9 });
+    // paint-over reveal
+    tl.fromTo('#paintRect', { attr: { width: 0 } }, { attr: { width: 700 }, duration: 1.6, ease: 'power1.inOut' }, S + 5.4)
+      .to(cs.map(c => c.root), { scale: .95, transformOrigin: '50% 100%', duration: .5 }, S + 5.4);
+    sfx(sc, 'NO DOORS?!', 800, 480, S + 5.5, { size: 120, fill: '#fff', hold: 1.3, rot: -3 });
+    // progress bar: INSTALLING...
+    html(sc, `<g id="inst" opacity="0"><text id="instTxt" x="800" y="118" text-anchor="middle" class="sans" font-weight="800" font-size="30" letter-spacing="6" fill="#ff9a9a">INSTALLING… 0%</text>
+      <rect x="500" y="136" width="600" height="28" rx="14" fill="#12040a" stroke="#ff6b6b" stroke-width="3"/><rect id="instBar" x="505" y="141" width="0" height="18" rx="9" fill="#ff6b6b"/></g>`);
+    const prog = { v: 0 };
+    tl.fromTo('#inst', { opacity: 0 }, { opacity: 1, duration: .3 }, S + 5.2)
+      .fromTo(prog, { v: 0 }, { v: 100, duration: 1.7, ease: 'none', onUpdate() { const v = Math.round(prog.v); $('#instBar').setAttribute('width', 590 * v / 100); $('#instTxt').textContent = 'INSTALLING… ' + v + '%'; } }, S + 5.3)
+      .to('#inst', { opacity: 0, duration: .15 }, S + 7.05)
+      .fromTo('.gear', { rotation: 0 }, { rotation: 360, duration: 3, ease: 'none', transformOrigin: '50% 50%' }, S + 7.1)
+      .to('#carGlow', { opacity: .9, duration: .5 }, S + 7.4);
+    blinks(cs, S + 3, S + 10);
+    // sign buzzes on
+    tl.fromTo('#sign6', { opacity: 0 }, { keyframes: { opacity: [0, 1, 0, .8, .1, 1, .3, 1, .6, 1, .85, 1] }, duration: 1.8, ease: 'none' }, S + 7.1)
+      .fromTo('#tint6', { opacity: 0 }, { keyframes: { opacity: [0, .3, 0, .22, 0, .3, .14] }, duration: 1.8, ease: 'none' }, S + 7.1)
+      .to('#storeS', { opacity: 1, duration: .3 }, S + 7.4)
+      .fromTo('#sign6', { scale: 1 }, { scale: 1.015, transformOrigin: '50% 50%', duration: .06, yoyo: true, repeat: 30, ease: 'none' }, S + 8.9)
+      .to(sc, { scale: 1.08, transformOrigin: '50% 40%', duration: 3, ease: 'power1.in' }, S + 6.8);
+    cs.forEach(c => { scare(c, S + 7.1); });
+    // end: fade out for a clean loop
+    tl.to('#fade', { opacity: 1, duration: .8, ease: 'power1.in' }, S + 9.4).set('#s6', { autoAlpha: 0 }, S + 10.3);
+  }
+
+  // initial scene visibility (re-applied at t=0 on every loop)
+  tl.set(['#s2', '#s3', '#s4', '#s5', '#s6'], { autoAlpha: 0 }, 0).set('#s1', { autoAlpha: 1 }, 0);
+  tl.set({}, {}, 60.4);
+  window.tl = tl;
+  if (/[?&]render/.test(location.search)) { gsap.ticker.lagSmoothing(0); tl.pause(0); document.body.classList.add('clean'); }
+
+  /* ---------------- Controls ---------------- */
+  const playBtn = $('#play'), scrub = $('#scrub'), timeEl = $('#time'), loopBox = $('#loop');
+  const chips = $$('.chip'), labels = ['s1', 's2', 's3', 's4', 's5', 's6'];
+  let scrubbing = false;
+  const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  function sync() {
+    if (!scrubbing) scrub.value = Math.round(tl.progress() * 1000);
+    timeEl.textContent = `${fmt(tl.time())} / ${fmt(tl.duration())}`;
+    const t = tl.time(); let cur = labels[0];
+    labels.forEach(l => { if (t >= tl.labels[l]) cur = l; });
+    chips.forEach(c => c.classList.toggle('active', c.dataset.label === cur));
+  }
+  const setPlayUI = p => { playBtn.textContent = p ? '❚❚ Pause' : '▶ Play'; playBtn.setAttribute('aria-label', p ? 'Pause' : 'Play'); };
+  function togglePlay() { tl.paused(!tl.paused()); setPlayUI(!tl.paused()); }
+  const seek = t => { tl.time(Math.max(0, Math.min(tl.duration(), t))); sync(); };
+  playBtn.addEventListener('click', togglePlay);
+  $('#restart').addEventListener('click', () => { tl.restart(); setPlayUI(true); });
+  scrub.addEventListener('input', () => { scrubbing = true; tl.pause(); setPlayUI(false); tl.progress(scrub.value / 1000); sync(); });
+  scrub.addEventListener('change', () => { scrubbing = false; });
+  loopBox.addEventListener('change', () => tl.repeat(loopBox.checked ? -1 : 0));
+  chips.forEach(c => c.addEventListener('click', () => seek(tl.labels[c.dataset.label])));
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' && e.target.type === 'range' && e.key.startsWith('Arrow')) return;
+    const k = e.key.toLowerCase();
+    if (k === ' ') { e.preventDefault(); togglePlay(); }
+    else if (k === 'arrowright') seek(tl.time() + 2);
+    else if (k === 'arrowleft') seek(tl.time() - 2);
+    else if (k === 'home') { tl.restart(); setPlayUI(true); }
+    else if (k === 'h') document.body.classList.toggle('clean');
+    else if (k === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+    else if (/^[1-6]$/.test(k)) seek(tl.labels[labels[+k - 1]]);
+    wake();
+  });
+  let idleTimer;
+  function wake() { document.body.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (!tl.paused()) document.body.classList.add('idle'); }, 2500); }
+  ['mousemove', 'pointerdown', 'touchstart'].forEach(ev => window.addEventListener(ev, wake, { passive: true }));
+  wake(); sync();
+})();
+</script>
+</body>
+</html>

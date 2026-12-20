@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Visitor in Your Backyard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@500;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#05040a; --ui:rgba(14,16,28,.88); --ink:#eef6ff; --muted:#9aa6bd; --accent:#41d6ff; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+  #stage{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+  .bang{font-family:Bangers,Impact,sans-serif;letter-spacing:3px}
+  .sans{font-family:Inter,system-ui,sans-serif}
+  .orb{font-family:Orbitron,Inter,sans-serif}
+  #controls{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(1060px,calc(100% - 32px));display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:14px;background:var(--ui);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .35s ease,transform .35s ease;z-index:10}
+  body.idle #controls{opacity:0;transform:translateX(-50%) translateY(12px);pointer-events:none}
+  body.clean #controls{display:none}
+  body.idle,body.clean{cursor:none}
+  #controls button{font:700 13px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:7px 11px;cursor:pointer;white-space:nowrap}
+  #controls button:hover{background:rgba(255,255,255,.16)}
+  #controls button:focus-visible,#scrub:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  #play{background:var(--accent)!important;color:#04222b!important;border-color:transparent!important;min-width:84px}
+  #scrub{flex:1 1 220px;accent-color:var(--accent);height:22px;cursor:pointer;min-width:140px}
+  #time{font:700 12px ui-monospace,Menlo,monospace;color:var(--muted);min-width:96px;text-align:right}
+  .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}
+  .chip{font-size:12px!important;padding:5px 9px!important}
+  .chip.active{border-color:var(--accent)!important;color:var(--accent)!important}
+  label.loop{font:700 12px Inter,sans-serif;color:var(--muted);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+  .hint{margin-left:auto;font-size:11px;color:var(--muted)}
+  @media (max-width:640px){.hint{display:none}}
+</style>
+</head>
+<body>
+
+<svg id="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="The Visitor in Your Backyard">
+  <defs>
+    <linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040714"/><stop offset=".6" stop-color="#14203d"/><stop offset="1" stop-color="#2a3a60"/></linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#244a33"/><stop offset="1" stop-color="#0e2216"/></linearGradient>
+    <linearGradient id="garageW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f5e"/><stop offset="1" stop-color="#2d313d"/></linearGradient>
+    <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b6f7a"/><stop offset="1" stop-color="#3d4049"/></linearGradient>
+    <linearGradient id="kitchenW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9c4"/><stop offset="1" stop-color="#ffd09a"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f3b"/><stop offset="1" stop-color="#14161e"/></linearGradient>
+    <radialGradient id="glowC"><stop offset="0" stop-color="#9ff4ff" stop-opacity=".95"/><stop offset="1" stop-color="#41d6ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowO"><stop offset="0" stop-color="#ffcf70" stop-opacity=".95"/><stop offset="1" stop-color="#ff7a1f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowR"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".9"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowY"><stop offset="0" stop-color="#fff2b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="earth" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#6fd0ff"/><stop offset=".55" stop-color="#2a7fd1"/><stop offset="1" stop-color="#0d2f66"/></radialGradient>
+    <radialGradient id="vignette" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+    <linearGradient id="beamF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6c8" stop-opacity=".7"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="beamV" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7ef0ff" stop-opacity=".55"/><stop offset="1" stop-color="#7ef0ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdd6e3"/><stop offset=".5" stop-color="#8d98aa"/><stop offset="1" stop-color="#4a5468"/></linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="tvClip"><rect x="-8" y="-48" width="256" height="196" rx="6"/></clipPath>
+    <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="#000"/>
+  <g id="s1"></g><g id="s2"></g><g id="s3"></g><g id="s4"></g><g id="s5"></g><g id="s6"></g><g id="s7"></g><g id="s8"></g>
+  <g id="subs"></g>
+  <rect width="1600" height="900" fill="url(#vignette)" pointer-events="none"/>
+  <rect id="flash" width="1600" height="900" fill="#fff" opacity="0" pointer-events="none"/>
+  <rect id="fade" width="1600" height="900" fill="#000" opacity="0" pointer-events="none"/>
+</svg>
+
+<div id="controls" role="group" aria-label="Animation controls">
+  <button id="play" aria-label="Pause">❚❚ Pause</button>
+  <button id="restart" aria-label="Restart">↺</button>
+  <input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Timeline scrubber">
+  <span id="time">0:00 / 0:00</span>
+  <div class="row">
+    <button class="chip" data-label="s1">1 · Crash</button><button class="chip" data-label="s2">2 · Contact</button>
+    <button class="chip" data-label="s3">3 · Guest</button><button class="chip" data-label="s4">4 · Warning</button>
+    <button class="chip" data-label="s5">5 · Visitors</button><button class="chip" data-label="s6">6 · Repair</button>
+    <button class="chip" data-label="s7">7 · Escape</button><button class="chip" data-label="s8">8 · Twist</button>
+    <label class="loop"><input id="loop" type="checkbox" checked> Loop</label>
+    <span class="hint">Space play/pause · ←/→ seek · 1–8 scenes · H hide UI · F fullscreen</span>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const NS = 'http://www.w3.org/2000/svg';
+  const GROUND = 735;
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+  let seed = 23;
+  const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
+  const html = (parent, str) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = str; parent.appendChild(g); return g; };
+
+  /* ================================================================== *
+   *  Chibi cast (feet at 0,0, facing right; dir:-1 mirrors)
+   * ================================================================== */
+  const BIGEYES = `<ellipse cx="-19" cy="6" rx="13" ry="18" fill="#0b0b18"/><ellipse cx="19" cy="6" rx="13" ry="18" fill="#0b0b18"/>
+    <ellipse cx="-14" cy="-1" rx="4.5" ry="6" fill="#fff"/><ellipse cx="24" cy="-1" rx="4.5" ry="6" fill="#fff"/><circle cx="-23" cy="12" r="2.4" fill="#9ff4ff"/><circle cx="15" cy="12" r="2.4" fill="#9ff4ff"/>`;
+  const CAST = {
+    you: { skin: '#f2c9a0', top: '#7aa2ff', pants: '#4a55c9', shoe: '#ff9ecb', head: 1,
+      back: '', front: `<path d="M-45 -4 Q-52 -52 0 -54 Q52 -52 45 -4 Q28 -28 2 -22 Q-26 -30 -45 -4Z" fill="#6a4128"/><path d="M-8 -52 Q-14 -72 4 -70 Q-4 -62 2 -52Z" fill="#6a4128"/><path d="M20 -50 Q34 -66 40 -50Z" fill="#6a4128"/>`,
+      face: '', bodyExtra: `<g fill="#fff" opacity=".85"><path d="M-14 -90 l3 7 7 1 -5 5 2 7 -7 -4 -7 4 2 -7 -5 -5 7 -1z" transform="scale(.6) translate(-20,-40)"/><circle cx="12" cy="-80" r="2.5"/><circle cx="-6" cy="-60" r="2"/><circle cx="14" cy="-58" r="2"/></g>` },
+    alien: { skin: '#a9d9ef', top: '#c6d2e2', pants: '#8190a6', shoe: '#566176', head: 1.12, eyesSVG: BIGEYES, noBrows: true,
+      back: '', front: '', mouth: `<path class="mS" d="M-6 27 Q0 31 6 27" stroke="#3b4a68" stroke-width="3.2" fill="none" stroke-linecap="round"/>`, mO: { cx: 0, cy: 29, rx: 5, ry: 7 },
+      face: `<g fill="#7fb8d6" opacity=".55"><circle cx="-30" cy="22" r="3"/><circle cx="30" cy="22" r="3"/><circle cx="-25" cy="27" r="2"/><circle cx="26" cy="28" r="2"/></g>`,
+      bodyExtra: `<path d="M-14 -112 Q0 -88 14 -112" stroke="#7ef0ff" stroke-width="3" fill="none"/><g class="pend"><circle cx="0" cy="-92" r="10" fill="#08242c" stroke="#7ef0ff" stroke-width="3"/><circle class="pendGlow" cx="0" cy="-92" r="5.5" fill="#7ef0ff"/></g>
+        <g><rect x="12" y="-116" width="26" height="20" rx="7" fill="#f4f1ea" stroke="#c9c4b8" stroke-width="2"/><path d="M17 -110 l16 7 M17 -102 l16 -7" stroke="#d2cdc0" stroke-width="2"/><circle cx="31" cy="-104" r="5.5" fill="#b05cff" opacity=".7"/></g>` },
+    suit: { skin: '#e6d3c1', top: '#0e0f14', pants: '#0e0f14', shoe: '#050505', head: 1, noBrows: true,
+      eyesSVG: `<g class="redEyes" opacity="0"><ellipse cx="-17" cy="5" rx="10" ry="4.5" fill="#ff2a2a" filter="url(#glow)"/><ellipse cx="17" cy="5" rx="10" ry="4.5" fill="#ff2a2a" filter="url(#glow)"/></g>`,
+      back: '', front: `<path d="M-45 -6 Q-48 -52 0 -53 Q48 -52 45 -6 Q36 -34 0 -30 Q-36 -34 -45 -6Z" fill="#0b0b0f"/>`,
+      mouth: `<path class="mS" d="M-8 24 H8" stroke="#3a2a28" stroke-width="3.4" stroke-linecap="round"/><path class="creep" d="M-26 18 Q0 50 26 18 Q0 32 -26 18Z" fill="#fff" stroke="#111" stroke-width="3" opacity="0"/>`, mO: { cx: 0, cy: 25, rx: 5, ry: 6 },
+      face: `<g class="shades"><rect x="-32" y="-5" width="28" height="17" rx="6" fill="#050505"/><rect x="4" y="-5" width="28" height="17" rx="6" fill="#050505"/><rect x="-6" y="-1" width="12" height="4" fill="#050505"/><path d="M-28 -2 l10 0 M8 -2 l10 0" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/></g>`,
+      bodyExtra: `<path d="M-12 -112 L0 -86 L12 -112Z" fill="#f4f4f4"/><path d="M-3 -100 L3 -100 L5 -70 L0 -64 L-5 -70Z" fill="#9b1c1c"/><path d="M-29 -112 L0 -86 M29 -112 L0 -86" stroke="#000" stroke-width="3" opacity=".6"/>` },
+  };
+
+  function mk(name, parent, x, y, o = {}) {
+    const c = CAST[name], dir = o.dir || 1, sc = (o.scale || 1) * 1.12, ink = '#3a2a22';
+    const arm = (side, extra = '') => `<g transform="translate(${side * 26},-104)"><g class="arm${side < 0 ? 'L' : 'R'}"><line x1="0" y1="0" x2="0" y2="46" stroke="${c.top}" stroke-width="15" stroke-linecap="round"/><rect x="-7.5" y="30" width="15" height="6" rx="3" fill="#000" opacity=".13"/>${extra}<circle cx="0" cy="49" r="8.5" fill="${c.skin}"/></g></g>`;
+    const leg = side => `<g transform="translate(${side * 11},-44)"><g class="leg${side < 0 ? 'L' : 'R'}"><line x1="0" y1="0" x2="0" y2="38" stroke="${c.pants}" stroke-width="17" stroke-linecap="round"/><ellipse cx="0" cy="42" rx="${name === 'you' ? 15 : 13}" ry="7" fill="${c.shoe}"/><rect x="-13" y="45" width="26" height="3" rx="1.5" fill="#000" opacity=".28"/></g></g>`;
+    const w = html(parent, `<g class="pos">${o.shadow === false ? '' : '<ellipse class="shadow" cx="0" cy="3" rx="48" ry="9" fill="#000" opacity=".3"/>'}<g class="flip" transform="scale(${dir * sc} ${sc})"><g class="root"><g class="bob">
+      ${arm(-1)}${leg(-1)}${leg(1)}
+      <rect x="-29" y="-114" width="58" height="74" rx="26" fill="${c.top}"/>
+      <rect x="-29" y="-66" width="58" height="24" rx="10" fill="${c.pants}" opacity=".35"/>
+      <path d="M-24 -100 Q-14 -112 -4 -104" stroke="#fff" stroke-opacity=".22" stroke-width="5" fill="none" stroke-linecap="round"/>
+      ${c.bodyExtra || ''}
+      <g transform="translate(0,-152) scale(${c.head})">${c.back}<circle r="44" fill="${c.skin}"/><path d="M26 -30 Q44 -6 30 26" stroke="#000" stroke-opacity=".08" stroke-width="12" fill="none"/>${c.front}
+        <g class="eyes">${c.eyesSVG || `<ellipse cx="-16" cy="5" rx="5.5" ry="8" fill="#1b1b1b"/><ellipse cx="16" cy="5" rx="5.5" ry="8" fill="#1b1b1b"/><circle cx="-14" cy="2" r="2.6" fill="#fff"/><circle cx="18" cy="2" r="2.6" fill="#fff"/>`}</g>
+        <g class="bCalm" ${c.noBrows ? 'opacity="0"' : ''}><path d="M-23 -10 Q-16 -14 -9 -10 M9 -10 Q16 -14 23 -10" stroke="${ink}" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+        <g class="bWorry" opacity="0"><path d="M-25 -4 L-8 -14 M25 -4 L8 -14" stroke="${ink}" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>
+        ${name === 'you' ? '<circle cx="-28" cy="18" r="6" fill="#ff8aa0" opacity=".55"/><circle cx="28" cy="18" r="6" fill="#ff8aa0" opacity=".55"/>' : ''}
+        ${c.face}
+        ${c.mouth || `<path class="mS" d="M-9 20 Q0 28 9 20" stroke="#5a1020" stroke-width="3.5" fill="none" stroke-linecap="round"/>`}
+        <ellipse class="mO" cx="${(c.mO || { cx: 0 }).cx}" cy="${(c.mO || { cy: 24 }).cy}" rx="${(c.mO || { rx: 7 }).rx}" ry="${(c.mO || { ry: 10 }).ry}" fill="#3a0f1c" opacity="0"/>
+        <path class="sweat" d="M40 -22 Q32 -6 40 2 Q48 -6 40 -22Z" fill="#8fd3ff" stroke="#e6f6ff" stroke-width="1.5" opacity="0"/>
+      </g>
+      ${arm(1, o.hold || '')}
+    </g></g></g></g>`).firstChild;
+    gsap.set(w, { x, y });
+    const q = s => w.querySelector(s);
+    return { pos: w, root: q('.root'), bob: q('.bob'), legL: q('.legL'), legR: q('.legR'), armL: q('.armL'), armR: q('.armR'), mS: q('.mS'), mO: q('.mO'),
+      bCalm: q('.bCalm'), bWorry: q('.bWorry'), sweat: q('.sweat'), eyes: q('.eyes'), shadow: q('.shadow'),
+      shades: q('.shades'), redEyes: q('.redEyes'), creep: q('.creep'), pendGlow: q('.pendGlow'), pend: q('.pend') };
+  }
+
+  /* ================================================================== *
+   *  Timeline helpers
+   * ================================================================== */
+  const tl = gsap.timeline({ repeat: -1, defaults: { ease: 'power2.out' }, onUpdate: sync });
+  const TOP = '50% 0%';
+  function walk(c, t, d, rate = .17, amp = 34) {
+    const rep = Math.max(1, Math.round(d / rate)) - 1;
+    const o = { duration: rate, repeat: rep, yoyo: true, ease: 'sine.inOut', transformOrigin: TOP };
+    tl.fromTo(c.legL, { rotation: -amp }, { rotation: amp, ...o }, t).fromTo(c.legR, { rotation: amp }, { rotation: -amp, ...o }, t)
+      .fromTo(c.armL, { rotation: amp + 4 }, { rotation: -amp - 4, ...o }, t).fromTo(c.armR, { rotation: -amp - 4 }, { rotation: amp + 4, ...o }, t)
+      .fromTo(c.bob, { y: 0 }, { y: -9, duration: rate / 2, repeat: rep * 2 + 1, yoyo: true, ease: 'sine.out' }, t);
+  }
+  const run = (c, t, d) => walk(c, t, d, .11);
+  function rest(c, t) { tl.to([c.legL, c.legR, c.armL, c.armR], { rotation: 0, duration: .18, transformOrigin: TOP }, t).to(c.bob, { y: 0, duration: .15 }, t); }
+  function scare(c, t) { tl.set(c.mS, { opacity: 0 }, t).set(c.mO, { opacity: 1 }, t).set(c.bCalm, { opacity: 0 }, t).set(c.bWorry, { opacity: 1 }, t).set(c.sweat, { opacity: .9 }, t); }
+  function calm(c, t) { tl.set(c.mS, { opacity: 1 }, t).set(c.mO, { opacity: 0 }, t).set(c.bCalm, { opacity: 1 }, t).set(c.bWorry, { opacity: 0 }, t).set(c.sweat, { opacity: 0 }, t); }
+  function blinks(cs, t0, t1) { cs.forEach((c, i) => { for (let t = t0 + .5 + i * .6; t < t1; t += 2.3 + (i % 3) * .5) tl.fromTo(c.eyes, { scaleY: 1 }, { scaleY: .08, duration: .07, yoyo: true, repeat: 1, ease: 'none', transformOrigin: '50% 50%' }, t); }); }
+  function shake(el, t, amp = 14, d = .45) { tl.fromTo(el, { x: 0, y: 0 }, { keyframes: { x: [0, -amp, amp, -amp * .6, amp * .5, 0], y: [0, amp * .5, -amp * .4, amp * .3, -amp * .2, 0] }, duration: d, ease: 'none' }, t); }
+  function burst(parent, x, y, t, n = 18, col = '#ffb347', r0 = 80, r1 = 260) {
+    for (let i = 0; i < n; i++) {
+      const sp = html(parent, `<line x1="0" y1="0" x2="${rnd(8, 22)}" y2="0" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity="0"/>`).firstChild;
+      const a = rnd(0, Math.PI * 2), r = rnd(r0, r1); gsap.set(sp, { x, y, rotation: a * 180 / Math.PI });
+      tl.fromTo(sp, { opacity: 1, x, y }, { immediateRender: false, x: x + Math.cos(a) * r, y: y + Math.sin(a) * r + 40, opacity: 0, duration: rnd(.35, .7), ease: 'power2.out' }, t + (i % 5) * .02);
+    }
+  }
+  function smoke(parent, x, y, t, n, step, life = 3, col = '#8b93a7', op = .3) {
+    for (let i = 0; i < n; i++) {
+      const sm = html(parent, `<circle r="${rnd(26, 50)}" fill="${col}" opacity="0" filter="url(#soft)"/>`).firstChild, x0 = x + rnd(-40, 40);
+      tl.fromTo(sm, { x: x0, y, opacity: 0, scale: .6 }, { x: x0 + rnd(-50, 90), y: y - rnd(160, 300), opacity: rnd(op * .6, op), scale: 1.7, duration: life, ease: 'sine.out' }, t + i * step)
+        .to(sm, { opacity: 0, duration: life * .4 }, t + i * step + life * .6);
+    }
+  }
+  function sfx(parent, text, x, y, t, o = {}) {
+    const el = document.createElementNS(NS, 'text');
+    el.setAttribute('x', x); el.setAttribute('y', y); el.setAttribute('text-anchor', 'middle'); el.setAttribute('class', 'bang'); el.setAttribute('font-size', o.size || 120);
+    el.setAttribute('fill', o.fill || '#fff200'); el.setAttribute('stroke', o.stroke || '#1b0b0b'); el.setAttribute('stroke-width', 9); el.setAttribute('paint-order', 'stroke'); el.setAttribute('opacity', 0);
+    el.textContent = text; parent.appendChild(el);
+    tl.fromTo(el, { scale: 0, opacity: 0, rotation: -14 }, { scale: 1, opacity: 1, rotation: o.rot ?? -6, duration: .2, ease: 'back.out(3)', transformOrigin: '50% 50%' }, t).to(el, { opacity: 0, duration: .25, ease: 'none' }, t + (o.hold || .7));
+  }
+  function caption(parent, text) {
+    html(parent, `<rect x="40" y="34" width="${46 + text.length * 19}" height="56" rx="28" fill="#05060f" opacity=".8"/><text x="54" y="72" class="sans" font-weight="800" font-size="25" letter-spacing="3" fill="#a7e9ff">${text}</text>`);
+  }
+  function sceneIn(n, S) {
+    tl.addLabel('s' + n, S);
+    if (n > 1) tl.fromTo('#s' + n, { autoAlpha: 0 }, { autoAlpha: 1, duration: .45, ease: 'none' }, S - .35).set('#s' + (n - 1), { autoAlpha: 0 }, S + .15);
+  }
+  const SUBCOL = { n: '#ffffff', a: '#7ef0ff', m: '#d4d8e0', w: '#9bbfd0', tv: '#ffe08a' };
+  function sub(text, t, dur, kind = 'n') {
+    const words = text.split(' '), lines = []; let cur = '';
+    words.forEach(w => { if ((cur + ' ' + w).trim().length > 54) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; }); lines.push(cur.trim());
+    const h = 24 + lines.length * 40, wmax = Math.max(...lines.map(l => l.length)) * 16 + 70;
+    const g = html($('#subs'), `<g opacity="0"><rect x="${800 - wmax / 2}" y="${872 - h}" width="${wmax}" height="${h}" rx="18" fill="#05060f" opacity=".74"/>${lines.map((l, i) => `<text x="800" y="${872 - h + 38 + i * 40}" text-anchor="middle" class="sans" font-weight="700" font-size="30" fill="${SUBCOL[kind]}" ${kind === 'n' ? 'font-style="italic"' : ''}>${esc(l)}</text>`).join('')}</g>`).firstChild;
+    tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: .22, ease: 'none' }, t).to(g, { opacity: 0, duration: .22, ease: 'none' }, t + dur);
+  }
+
+  /* ================================================================== *
+   *  Shared art
+   * ================================================================== */
+  function stars(parent, n, ymax) { return html(parent, Array.from({ length: n }, () => `<circle cx="${rnd(0, 1600)}" cy="${rnd(0, ymax)}" r="${rnd(1, 2.6)}" fill="#fff" opacity="${rnd(.3, .9)}"/>`).join('')); }
+  function yardBG(p, o = {}) {
+    html(p, `<rect width="1600" height="900" fill="url(#skyN)"/>`); stars(p, 70, 420);
+    html(p, `<circle cx="1330" cy="130" r="58" fill="#f6f1d4"/><circle cx="1312" cy="116" r="12" fill="#e2dcb8"/><circle cx="1350" cy="148" r="8" fill="#e2dcb8"/>
+      <path d="M0 560 Q200 470 420 540 T820 520 T1240 548 T1600 500 V700 H0Z" fill="#0f1a30"/>
+      ${[0, 1, 2].map(i => `<g transform="translate(${900 + i * 260},${470 - i * 14})"><rect x="-8" y="30" width="16" height="110" fill="#0a1220"/><circle r="70" cy="0" fill="#0a1a18"/><circle cx="-40" cy="22" r="50" fill="#0a1a18"/><circle cx="40" cy="24" r="52" fill="#0a1a18"/></g>`).join('')}
+      <rect y="640" width="1600" height="260" fill="url(#grass)"/>
+      ${Array.from({ length: 32 }, (_, i) => `<rect x="${i * 52 + 4}" y="560" width="42" height="120" rx="3" fill="#2a2018"/><rect x="${i * 52 + 4}" y="560" width="42" height="14" fill="#3a2d22"/><line x1="${i * 52 + 25}" y1="574" x2="${i * 52 + 25}" y2="680" stroke="#1a130d" stroke-width="2"/>`).join('')}
+      <rect y="560" width="1600" height="10" fill="#1d1510"/><rect y="640" width="1600" height="14" fill="#1d1510"/>
+      <rect y="654" width="1600" height="246" fill="url(#grass)"/>
+      ${Array.from({ length: 5 }, (_, i) => `<path d="M${40 + i * 80} 790 Q${300 + i * 80} ${770 - i * 4} ${900 + i * 40} 800" stroke="#143023" stroke-width="22" fill="none" opacity=".7"/>`).join('')}
+      ${Array.from({ length: 90 }, () => { const x = rnd(0, 1600), y = rnd(670, 880); return `<path d="M${x} ${y} l-3 -14 M${x} ${y} l2 -16 M${x} ${y} l7 -12" stroke="#2f6a45" stroke-width="3" stroke-linecap="round" opacity=".7"/>`; }).join('')}`);
+    if (o.house !== false) html(p, `<g transform="translate(-30,0)"><rect x="0" y="230" width="560" height="430" fill="#1b2036"/><polygon points="-30,240 280,90 590,240" fill="#141829"/>
+      <rect x="40" y="320" width="130" height="130" rx="6" fill="#ffd77a" opacity=".92"/><path d="M105 320 V450 M40 385 H170" stroke="#1b2036" stroke-width="8"/>
+      <rect x="40" y="320" width="130" height="130" rx="6" fill="none" stroke="#10131f" stroke-width="10"/>
+      <rect x="330" y="470" width="110" height="190" rx="6" fill="#2c3350" stroke="#10131f" stroke-width="8"/><rect x="350" y="490" width="70" height="70" rx="4" fill="#ffd77a" opacity=".85"/><circle cx="426" cy="580" r="7" fill="#d4b254"/>
+      <rect x="300" y="650" width="170" height="14" fill="#10131f"/></g>`);
+  }
+  function shipSVG() {
+    return `<g class="ship"><ellipse cx="0" cy="12" rx="260" ry="42" fill="#120a06"/><ellipse cx="0" cy="12" rx="190" ry="26" fill="url(#glowO)"/>
+      <path d="M-250 20 Q-170 -10 -110 18 Z M250 24 Q170 -8 110 20Z" fill="#2a1d12"/>
+      <g class="tilt"><ellipse cx="0" cy="-70" rx="200" ry="66" fill="url(#metal)" stroke="#2f3848" stroke-width="6"/>
+        <ellipse cx="0" cy="-70" rx="200" ry="66" fill="none" stroke="#2f3848" stroke-width="2" opacity=".5" transform="scale(.7 .55) translate(0,-55)"/>
+        <path d="M-150 -60 Q-100 -30 -60 -52 M60 -52 Q110 -30 160 -60" stroke="#46526a" stroke-width="5" fill="none"/>
+        <path d="M-120 -88 L-70 -70 -110 -50Z" fill="#1f2735" opacity=".55"/><path d="M60 -90 L124 -64 80 -56Z" fill="#1f2735" opacity=".5"/>
+        <circle cx="-150" cy="-66" r="9" fill="#ff3b3b" filter="url(#glow)"/><circle cx="150" cy="-66" r="9" fill="#ff7a1f" filter="url(#glow)"/><circle cx="0" cy="-30" r="8" fill="#ffe08a" filter="url(#glow)"/>
+        <path d="M110 -100 L190 -150 L176 -96Z" fill="#6c7890" stroke="#2f3848" stroke-width="4"/>
+        <g class="domeHinge" transform="translate(-92,-118)"><g class="dome"><path d="M0 0 Q90 -150 184 0Z" fill="#7bdcff" fill-opacity=".38" stroke="#bff3ff" stroke-width="5"/>
+          <ellipse cx="92" cy="-14" rx="62" ry="30" fill="#7ef0ff" opacity=".35" class="domeGlow"/><path d="M60 -90 L84 -60 66 -38 100 -10 M120 -86 L106 -56" stroke="#e8fbff" stroke-width="3.5" fill="none" opacity=".9"/></g></g>
+        <path d="M-196 -60 Q-210 -20 -150 -10" stroke="#ff7a1f" stroke-width="10" fill="none" opacity=".6" filter="url(#glow)"/></g></g>`;
+  }
+  const PODSVG = () => `<g class="pod"><ellipse cx="0" cy="8" rx="120" ry="18" fill="#000" opacity=".4"/>
+    <path d="M-80 -20 Q-90 -150 0 -190 Q90 -150 80 -20Z" fill="url(#metal)" stroke="#2f3848" stroke-width="6"/>
+    <path d="M-40 -90 Q0 -170 40 -90 Q0 -60 -40 -90Z" fill="#7bdcff" fill-opacity=".5" stroke="#bff3ff" stroke-width="4" class="podWin"/>
+    <path d="M-80 -20 L-110 10 L-60 -4Z M80 -20 L110 10 L60 -4Z" fill="#46526a" stroke="#2f3848" stroke-width="4"/>
+    <rect x="-70" y="-48" width="140" height="14" rx="7" fill="#1d2433"/><g class="podLights">${[-50, -25, 0, 25, 50].map(x => `<circle cx="${x}" cy="-41" r="4.5" fill="#41d6ff" opacity="0"/>`).join('')}</g>
+    <g class="podHatch"><path d="M-40 -20 H40 V-8 H-40Z" fill="#2a3346"/></g><ellipse class="podRing" cx="0" cy="4" rx="100" ry="14" fill="none" stroke="#41d6ff" stroke-width="6" opacity="0" filter="url(#glow)"/></g>`;
+  const suvSVG = () => `<g class="suv"><ellipse cx="0" cy="6" rx="190" ry="14" fill="#000" opacity=".45"/>
+    <path d="M-180 -30 L-180 -80 Q-170 -100 -130 -102 L-70 -150 Q-60 -158 -30 -158 L90 -158 Q120 -156 134 -130 L156 -100 Q184 -92 184 -60 L184 -30Z" fill="#0b0c11" stroke="#1d2030" stroke-width="5"/>
+    <path d="M-60 -142 L-24 -146 L-24 -104 L-110 -104Z M-10 -146 L90 -146 Q110 -144 120 -124 L128 -104 L-10 -104Z" fill="#1b2438"/><path d="M-60 -142 L-24 -146 L-24 -104 L-110 -104Z" fill="#fff" opacity=".07"/>
+    <line x1="-12" y1="-148" x2="-12" y2="-32" stroke="#1d2030" stroke-width="4"/><rect x="-170" y="-72" width="22" height="14" rx="5" fill="#fff6c8"/>
+    <polygon class="hl" points="-170,-66 -700,-130 -700,10" fill="url(#beamF)" opacity="0"/><rect x="164" y="-72" width="16" height="12" rx="4" fill="#ff2a2a"/>
+    <g class="wheelF"><circle cx="-100" cy="-8" r="38" fill="#08090c"/><circle cx="-100" cy="-8" r="19" fill="#555c6b"/></g><g class="wheelB"><circle cx="100" cy="-8" r="38" fill="#08090c"/><circle cx="100" cy="-8" r="19" fill="#555c6b"/></g></g>`;
+  const metalOrb = () => `<g class="orbObj"><circle r="26" fill="url(#metal)" stroke="#2f3848" stroke-width="4"/><path d="M-22 -4 Q0 8 22 -4 M-18 10 Q0 20 18 10" stroke="#3a4558" stroke-width="3" fill="none"/><circle class="orbGlow" r="9" fill="#7ef0ff" opacity="0" filter="url(#glow)"/></g>`;
+
+  /* ================================================================== *
+   *  SCENE 1 — The Crash                                      S = 0
+   * ================================================================== */
+  {
+    const S = 0, sc = $('#s1');
+    const bedG = html(sc, ''), yardG = html(sc, '');
+    // bedroom
+    html(bedG, `<g id="bedroom"><rect width="1600" height="900" fill="#1e2442"/>${Array.from({ length: 16 }, (_, i) => `<rect x="${i * 100}" y="0" width="50" height="660" fill="#232a4c"/>`).join('')}
+      <rect y="640" width="1600" height="260" fill="#2b2338"/><rect y="636" width="1600" height="10" fill="#171326"/>
+      <ellipse cx="480" cy="800" rx="420" ry="60" fill="#4b3a73" opacity=".55"/>
+      <g><rect x="1020" y="110" width="400" height="330" rx="10" fill="#10172d"/><rect x="1032" y="122" width="376" height="306" fill="url(#skyN)"/><circle cx="1320" cy="190" r="34" fill="#f6f1d4"/><path d="M1220 122 V428 M1032 275 H1408" stroke="#2c2644" stroke-width="10"/><rect x="1020" y="110" width="400" height="330" rx="10" fill="none" stroke="#3a3158" stroke-width="14"/>
+        <path d="M990 100 Q1030 280 1000 470 H1080 Q1060 280 1090 100Z" fill="#5b3f8a"/><path d="M1450 100 Q1410 280 1440 470 H1360 Q1380 280 1350 100Z" fill="#5b3f8a"/></g>
+      <rect id="winOrange" x="1032" y="122" width="376" height="306" fill="#ff8a2a" opacity="0"/>
+      <g id="pic"><rect x="300" y="170" width="170" height="120" rx="6" fill="#3a3158" stroke="#c9b27a" stroke-width="8"/><circle cx="385" cy="230" r="32" fill="#f6f1d4" opacity=".8"/></g>
+      <rect x="100" y="560" width="680" height="130" rx="14" fill="#4b3a73"/><rect x="100" y="470" width="40" height="220" rx="14" fill="#3a2d5b"/><rect x="110" y="500" width="150" height="70" rx="26" fill="#f2efe6"/>
+      <g id="sleeper"><path d="M150 590 Q150 520 230 520 L740 540 Q760 590 740 640 H150Z" fill="#6c8cd9"/><g fill="#fff" opacity=".7">${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${280 + i * 78} ${560 + (i % 2) * 40} l4 9 10 1 -8 7 3 10 -9 -6 -9 6 3 -10 -8 -7 10 -1z"/>`).join('')}</g>
+        <circle cx="205" cy="520" r="44" fill="#f2c9a0"/><path d="M162 514 Q160 468 208 466 Q250 468 248 514 Q230 492 206 496 Q182 494 162 514Z" fill="#6a4128"/><path d="M186 524 q10 6 20 0 M214 524 q10 6 20 0" stroke="#3a2a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="210" cy="544" rx="6" ry="4" fill="#5a1020"/>
+        <g class="zz" fill="#cfe0ff" font-family="Bangers" font-size="40"><text x="260" y="470" opacity="0">Z</text><text x="296" y="430" opacity="0" font-size="52">Z</text><text x="340" y="380" opacity="0" font-size="64">Z</text></g></g>
+      <rect x="840" y="560" width="190" height="140" rx="8" fill="#4a3d63"/><rect x="852" y="610" width="166" height="8" fill="#2f2646"/>
+      <rect x="850" y="498" width="170" height="64" rx="8" fill="#0b070d" stroke="#26203a" stroke-width="5"/><text id="clockTxt" x="935" y="548" text-anchor="middle" class="orb" font-weight="900" font-size="44" fill="#ff3b3b" filter="url(#glow)">2:17</text>
+      <path d="M1100 560 Q1130 480 1170 560Z" fill="#6d4d9c"/><rect x="1128" y="560" width="14" height="110" fill="#3a2d5b"/><ellipse cx="1135" cy="676" rx="50" ry="10" fill="#3a2d5b"/>
+      </g>`);
+    const youBed = mk('you', bedG, 600, 690, { dir: 1 });
+    // yard
+    yardBG(yardG);
+    html(yardG, `<g transform="translate(1130,735)">${shipSVG()}</g>`);
+    const ship = yardG.querySelector('.ship'), dome = yardG.querySelector('.dome'), domeGlow = yardG.querySelector('.domeGlow'), tilt = yardG.querySelector('.tilt');
+    gsap.set(tilt, { rotation: -10, transformOrigin: '50% 100%' });
+    const youYard = mk('you', yardG, -200, GROUND, { dir: 1 });
+    html(yardG, `<g id="torch" opacity="0"><polygon points="640,640 1000,640 1000,720 640,690" fill="url(#beamF)"/></g>
+      <g id="bang1" opacity="0"><text x="520" y="430" text-anchor="middle" class="bang" font-size="120" fill="#ff5a3d" stroke="#1b0b0b" stroke-width="9" paint-order="stroke">!</text></g>`);
+    caption(sc, 'SCENE 1 · THE CRASH');
+    gsap.set(yardG, { opacity: 0 }); gsap.set(youBed.pos, { opacity: 0 });
+    // timeline
+    tl.fromTo('#fade', { opacity: 1 }, { opacity: 0, duration: 1.0, ease: 'none' }, 0)
+      .fromTo('#bedroom', { scale: 1.9, svgOrigin: '935 540' }, { scale: 1, svgOrigin: '935 540', duration: 2.8, ease: 'power2.inOut' }, 0)
+      .fromTo('.zz text', { opacity: 0, y: 0 }, { opacity: 1, y: -30, duration: 1.4, stagger: .5, repeat: 1, ease: 'none' }, .6)
+      .fromTo('#clockTxt', { opacity: 1 }, { keyframes: { opacity: [1, .5, 1, .6, 1] }, duration: 1.2, ease: 'none' }, 2.8);
+    sub("It's two seventeen in the morning, when a deafening explosion shakes your house.", 1.0, 4.4);
+    // explosion
+    tl.set('#sleeper', { opacity: 0 }, 4.4).set(youBed.pos, { opacity: 1 }, 4.4)
+      .fromTo('#flash', { opacity: 0 }, { opacity: 1, duration: .06, ease: 'none' }, 4.4).to('#flash', { opacity: 0, duration: .9, ease: 'power2.out' }, 4.46)
+      .fromTo('#winOrange', { opacity: 0 }, { keyframes: { opacity: [0, .9, .3, .7, .2, .5, .15] }, duration: 2.4, ease: 'none' }, 4.4)
+      .fromTo(youBed.bob, { y: 0 }, { y: -70, duration: .22, yoyo: true, repeat: 1, ease: 'power2.out' }, 4.5)
+      .to('#pic', { y: 420, rotation: 40, duration: .6, ease: 'power2.in', transformOrigin: '50% 0%' }, 4.7)
+      .to(youBed.legL, { rotation: 20, duration: .01 }, 4.5);
+    scare(youBed, 4.4); shake(sc, 4.4, 28, .9);
+    sfx(bedG, 'KABOOM!', 800, 360, 4.45, { size: 190, fill: '#ffb347', hold: 1.2, rot: -4 });
+    for (let i = 0; i < 20; i++) { const d = html(bedG, `<circle r="${rnd(2, 5)}" fill="#cbb89a" opacity="0"/>`).firstChild; tl.fromTo(d, { x: rnd(100, 1500), y: 0, opacity: .8 }, { y: rnd(200, 700), opacity: 0, duration: rnd(1, 2), ease: 'power1.in' }, 4.5 + rnd(0, .8)); }
+    // run out
+    tl.to(youBed.pos, { x: 1750, duration: 1.6, ease: 'power1.in' }, 5.9); run(youBed, 5.9, 1.6);
+    tl.to(bedG, { opacity: 0, duration: .25, ease: 'none' }, 7.0).to(yardG, { opacity: 1, duration: .25, ease: 'none' }, 7.0);
+    // yard
+    tl.fromTo(youYard.pos, { x: -200 }, { x: 540, duration: 2.0, ease: 'power1.out' }, 7.0); run(youYard, 7.0, 2.0); rest(youYard, 9.0); scare(youYard, 9.0);
+    sub("You rush into your backyard... and discover a small spacecraft, buried in your garden.", 8.5, 5.0);
+    smoke(yardG, 1130, 640, 7.0, 12, .9, 3.4, '#8b93a7', .32);
+    burst(yardG, 1090, 640, 9.2, 14, '#ffd36b', 40, 200); burst(yardG, 1200, 650, 11.4, 10, '#8fe8ff', 30, 160); burst(yardG, 1050, 660, 13.6, 10, '#ffd36b', 30, 150);
+    tl.fromTo('#torch', { opacity: 0 }, { opacity: 1, duration: .4 }, 10.2);
+    html(yardG, `<g class="crater-glow"><ellipse cx="1130" cy="745" rx="260" ry="40" fill="url(#glowO)" opacity=".6"/></g>`);
+    tl.fromTo(ship, { y: 0 }, { keyframes: { y: [0, -3, 2, -1, 0] }, duration: .5, repeat: 3, ease: 'none' }, 12.0);
+    sub("Something inside... is moving.", 15.0, 2.3);
+    tl.fromTo(dome, { rotation: 0 }, { keyframes: { rotation: [0, -3, 2, -4, 1, -2, 0] }, duration: .55, repeat: 4, ease: 'none', transformOrigin: '0% 100%' }, 15.0)
+      .fromTo(domeGlow, { opacity: .15 }, { keyframes: { opacity: [.15, .8, .2, .9, .3, .8, .2] }, duration: 1.6, repeat: 1, ease: 'none' }, 15.0)
+      .fromTo('#bang1', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(3)', transformOrigin: '50% 50%' }, 15.2).to('#bang1', { opacity: 0, duration: .3 }, 17.4);
+    tl.to(youYard.armR, { rotation: -80, transformOrigin: TOP, duration: .3 }, 10.3).to(youYard.armR, { rotation: -80, duration: .01 }, 10.4);
+    blinks([youYard], 9.5, 20.5);
+  }
+
+  /* ================================================================== *
+   *  SCENE 2 — First Contact                                  S = 21
+   * ================================================================== */
+  const S2 = 21;
+  {
+    const S = S2, sc = $('#s2');
+    sceneIn(2, S);
+    yardBG(sc);
+    html(sc, `<g transform="translate(1130,735)">${shipSVG()}</g>`);
+    const dome = sc.querySelector('.dome'), domeGlow = sc.querySelector('.domeGlow');
+    gsap.set(sc.querySelector('.tilt'), { rotation: -10, transformOrigin: '50% 100%' });
+    html(sc, `<g class="crater-glow"><ellipse cx="1130" cy="745" rx="260" ry="40" fill="url(#glowO)" opacity=".6"/></g>`);
+    const you = mk('you', sc, 520, GROUND, { dir: 1 });
+    const alien = mk('alien', sc, 1010, 700, { dir: -1 });
+    caption(sc, 'SCENE 2 · FIRST CONTACT');
+    smoke(sc, 1130, 640, S, 6, 1.4, 3.4, '#8b93a7', .3);
+    scare(you, S); tl.to(you.armR, { rotation: -80, transformOrigin: TOP, duration: .01 }, S);
+    html(sc, `<g id="torch2"><polygon points="640,640 1000,640 1000,720 640,690" fill="url(#beamF)"/></g>`);
+    sub("A frightened alien crawls from the wreckage. Pale blue skin. Enormous eyes. An injured shoulder.", S + .8, 6.7);
+    // hatch pops, alien appears
+    tl.fromTo(dome, { rotation: 0 }, { rotation: -78, duration: .6, ease: 'back.out(1.7)', transformOrigin: '0% 100%' }, S + 1.0)
+      .fromTo(domeGlow, { opacity: .3 }, { opacity: 1, duration: .5 }, S + 1.0);
+    burst(sc, 1100, 600, S + 1.0, 12, '#9ff4ff', 40, 180);
+    gsap.set(alien.pos, { opacity: 0 }); gsap.set(alien.root, { rotation: 82, transformOrigin: '50% 100%' });
+    tl.set(alien.pos, { opacity: 1 }, S + 2.0).fromTo(alien.pos, { x: 1060, y: 640 }, { x: 1000, y: 735, duration: .5, ease: 'power2.in' }, S + 2.0);
+    // crawl
+    for (let k = 0; k < 4; k++) {
+      const t0 = S + 2.8 + k * 1.1;
+      tl.to(alien.pos, { x: `-=${50}`, duration: .5, ease: 'power2.out' }, t0)
+        .fromTo(alien.armR, { rotation: -150 }, { rotation: -20, duration: .5 }, t0).fromTo(alien.armL, { rotation: -20 }, { rotation: -150, duration: .5 }, t0 + .5)
+        .fromTo(alien.bob, { y: 0 }, { y: -10, duration: .25, yoyo: true, repeat: 1 }, t0);
+    }
+    scare(alien, S + 2.0);
+    // try to stand, collapse, hands up
+    tl.to(alien.root, { rotation: 0, duration: .9, ease: 'back.out(1.4)', transformOrigin: '50% 100%' }, S + 7.3)
+      .to(alien.root, { scaleY: .82, duration: .3, transformOrigin: '50% 100%' }, S + 8.0)
+      .to([alien.armL, alien.armR], { rotation: -165, duration: .5, transformOrigin: TOP }, S + 8.4)
+      .fromTo([alien.armL, alien.armR], { x: 0 }, { x: 3, duration: .06, yoyo: true, repeat: 40, ease: 'none' }, S + 8.9);
+    sub("Instead of attacking, it raises its hands.", S + 8.2, 2.7);
+    tl.to(you.pos, { x: 430, duration: .5 }, S + 8.6).to(you.armR, { rotation: 0, duration: .3, transformOrigin: TOP }, S + 9);
+    tl.to('#torch2', { opacity: 0, duration: .3 }, S + 9);
+    // translator
+    sub("A strange device around its neck translates its words.", S + 11.6, 3.7);
+    tl.fromTo(alien.pendGlow, { opacity: .3 }, { keyframes: { opacity: [.3, 1, .4, 1, .5, 1] }, duration: .9, ease: 'none' }, S + 11.6)
+      .fromTo(alien.pendGlow, { scale: 1 }, { scale: 1.6, duration: .4, yoyo: true, repeat: 7, transformOrigin: '50% 50%' }, S + 12.5);
+    for (let i = 0; i < 4; i++) {
+      const r = html(sc, `<circle r="30" fill="none" stroke="#7ef0ff" stroke-width="5" opacity="0"/>`).firstChild; gsap.set(r, { x: 965, y: 590 });
+      tl.fromTo(r, { opacity: .9, scale: .4 }, { immediateRender: false, opacity: 0, scale: 3.4, duration: 1.1, ease: 'power1.out', transformOrigin: '50% 50%' }, S + 12.2 + i * .7);
+    }
+    // the line
+    sub("Please... help me.", S + 16.2, 2.0, 'a');
+    html(sc, `<g id="bubble2" opacity="0"><rect x="700" y="380" width="360" height="104" rx="26" fill="#07161d" stroke="#7ef0ff" stroke-width="4"/><path d="M880 484 L900 524 L930 484Z" fill="#07161d" stroke="#7ef0ff" stroke-width="4"/><text x="880" y="436" text-anchor="middle" class="orb" font-weight="700" font-size="34" fill="#7ef0ff" filter="url(#glow)">Please… help me.</text>
+      ${Array.from({ length: 14 }, (_, i) => `<rect class="wv" x="${742 + i * 22}" y="466" width="8" height="10" rx="3" fill="#7ef0ff" opacity=".8"/>`).join('')}</g>`);
+    tl.fromTo('#bubble2', { opacity: 0, scale: .8, svgOrigin: '880 500' }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)', svgOrigin: '880 500' }, S + 16.2).to('#bubble2', { opacity: 0, duration: .3 }, S + 18.6)
+      .fromTo('.wv', { scaleY: 1 }, { scaleY: 3.4, duration: .12, yoyo: true, repeat: 11, ease: 'none', stagger: { each: .02, from: 'random' }, transformOrigin: '50% 100%' }, S + 16.4);
+    tl.to(you.pos, { x: 470, duration: 1.4 }, S + 18.8); calm(you, S + 19.5);
+    blinks([you, alien], S + 8, S + 23);
+    tl.fromTo(sc, { scale: 1 }, { scale: 1.08, svgOrigin: '800 600', duration: 22, ease: 'none' }, S);
+  }
+
+  /* ================================================================== *
+   *  SCENE 3 — An Unexpected Guest                            S = 44
+   * ================================================================== */
+  function garageBG(p) {
+    html(p, `<rect width="1600" height="900" fill="url(#garageW)"/><rect y="640" width="1600" height="260" fill="url(#concrete)"/><rect y="636" width="1600" height="10" fill="#2a2d36"/>
+      ${Array.from({ length: 10 }, (_, i) => `<rect x="${i * 160}" y="0" width="4" height="640" fill="#000" opacity=".12"/>`).join('')}
+      <g><rect x="60" y="120" width="420" height="320" fill="#3a3f4d" stroke="#222631" stroke-width="6"/>${Array.from({ length: 6 }, (_, r) => Array.from({ length: 9 }, (_, c) => `<circle cx="${90 + c * 44}" cy="${150 + r * 50}" r="3" fill="#1d212b"/>`).join('')).join('')}
+        <rect x="100" y="160" width="14" height="110" rx="4" fill="#c0392b"/><rect x="140" y="160" width="14" height="90" rx="4" fill="#e1b12c"/><circle cx="220" cy="210" r="36" fill="none" stroke="#9aa3b5" stroke-width="10"/><rect x="290" y="150" width="30" height="120" rx="6" fill="#6c7a95"/><path d="M360 150 l60 0 0 22 -30 0 0 100 -30 0z" fill="#9aa3b5"/></g>
+      <g><rect x="620" y="400" width="620" height="22" fill="#6a4b31" stroke="#3a281a" stroke-width="4"/><rect x="640" y="422" width="22" height="218" fill="#4a3322"/><rect x="1196" y="422" width="22" height="218" fill="#4a3322"/><rect x="640" y="540" width="578" height="16" fill="#4a3322"/>
+        <rect x="1100" y="360" width="90" height="40" rx="6" fill="#8a96ad"/><rect x="1120" y="330" width="20" height="30" fill="#6a7690"/><ellipse cx="760" cy="394" rx="40" ry="8" fill="#000" opacity=".2"/></g>
+      <g><rect x="1300" y="140" width="250" height="500" fill="#3a3f4d" stroke="#222631" stroke-width="6"/>${[0, 1, 2, 3].map(i => `<rect x="1312" y="${180 + i * 112}" width="226" height="12" fill="#222631"/>`).join('')}
+        <rect x="1330" y="116" width="70" height="64" fill="#c58b4a"/><rect x="1420" y="124" width="90" height="56" fill="#a9733a"/><rect x="1340" y="228" width="80" height="64" fill="#7d8da8"/><rect x="1440" y="236" width="70" height="56" fill="#c58b4a"/><rect x="1330" y="340" width="100" height="52" fill="#a9733a"/><rect x="1450" y="330" width="60" height="62" fill="#7d8da8"/><rect x="1330" y="452" width="90" height="60" fill="#c58b4a"/></g>
+      <rect x="500" y="40" width="600" height="190" fill="#242830" stroke="#15171d" stroke-width="6"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${520 + i * 116}" y="56" width="100" height="70" fill="#2f3440"/>`).join('')}
+      <g id="bulbG"><line x1="800" y1="0" x2="800" y2="190" stroke="#111" stroke-width="4"/><circle cx="800" cy="200" r="16" fill="#fff2b0" filter="url(#glow)"/><circle cx="800" cy="200" r="200" fill="url(#glowY)" opacity=".35"/></g>`);
+  }
+  {
+    const S = 44, sc = $('#s3');
+    sceneIn(3, S);
+    garageBG(sc);
+    html(sc, `<polygon points="620,400 980,400 1240,700 480,700" fill="#ffe9a0" opacity=".05"/>`);
+    const you = mk('you', sc, -120, GROUND, { dir: 1 }), alien = mk('alien', sc, -420, GROUND, { dir: 1 });
+    caption(sc, 'SCENE 3 · AN UNEXPECTED GUEST');
+    // props
+    const bottle = html(sc, `<g opacity="0"><rect x="-10" y="-34" width="20" height="46" rx="8" fill="#9fe3ff" fill-opacity=".8" stroke="#fff" stroke-width="3"/><rect x="-7" y="-44" width="14" height="12" rx="3" fill="#2a8ad6"/></g>`).firstChild;
+    const kit = html(sc, `<g opacity="0"><rect x="-38" y="-26" width="76" height="52" rx="8" fill="#f4f4f4" stroke="#c0392b" stroke-width="4"/><rect x="-6" y="-16" width="12" height="32" fill="#c0392b"/><rect x="-16" y="-6" width="32" height="12" fill="#c0392b"/><rect x="-10" y="-34" width="20" height="10" rx="4" fill="#9aa3b5"/></g>`).firstChild;
+    const ball = html(sc, `<g opacity="0"><circle r="18" fill="#c8e63a" stroke="#6a8a10" stroke-width="3"/><path d="M-14 -8 Q0 4 14 -8 M-14 8 Q0 -4 14 8" stroke="#fff" stroke-width="3" fill="none"/></g>`).firstChild;
+    const duck = html(sc, `<g opacity="0"><ellipse cx="0" cy="8" rx="26" ry="18" fill="#ffd93b"/><circle cx="16" cy="-14" r="15" fill="#ffd93b"/><path d="M28 -14 L44 -10 L28 -6Z" fill="#ff8a1f"/><circle cx="20" cy="-18" r="3" fill="#222"/><path d="M-26 6 Q-40 -8 -26 -10" stroke="#ffd93b" stroke-width="8" fill="none"/></g>`).firstChild;
+    const wrench = html(sc, `<g opacity="0"><rect x="-6" y="-60" width="12" height="120" rx="5" fill="#9aa3b5" stroke="#555e70" stroke-width="3"/><circle cy="-64" r="16" fill="none" stroke="#9aa3b5" stroke-width="10"/></g>`).firstChild;
+    scare(you, S); scare(alien, S);
+    // enter
+    tl.fromTo(you.pos, { x: -120 }, { x: 640, duration: 3.4, ease: 'power1.out' }, S + .5); walk(you, S + .5, 3.4); rest(you, S + 3.9);
+    tl.fromTo(alien.pos, { x: -420 }, { x: 1040, duration: 6.4, ease: 'none' }, S + .5); walk(alien, S + .5, 6.4, .3, 22); rest(alien, S + 6.9);
+    tl.fromTo(alien.root, { rotation: 0 }, { rotation: 8, duration: .3, yoyo: true, repeat: 21, ease: 'sine.inOut', transformOrigin: '50% 100%' }, S + .5);
+    sub("You bring the creature into your garage, keeping a cautious distance, while offering water and medical supplies.", S + .8, 6.7);
+    // water
+    tl.set(bottle, { opacity: 1, x: 700, y: 590 }, S + 3.6).to(you.armR, { rotation: -100, transformOrigin: TOP, duration: .3 }, S + 3.4)
+      .to(bottle, { x: 960, y: 560, duration: .7, ease: 'sine.inOut' }, S + 4.2).to(bottle, { y: 690, duration: .5, ease: 'bounce.out' }, S + 4.9)
+      .to(you.armR, { rotation: 0, duration: .3, transformOrigin: TOP }, S + 4.4);
+    tl.to(alien.pos, { x: 1000, duration: .01 }, S + 7)
+      .to(alien.armR, { rotation: -110, transformOrigin: TOP, duration: .4 }, S + 7.1).to(bottle, { x: 1075, y: 600, rotation: -35, duration: .5 }, S + 7.5)
+      .to(alien.root, { rotation: -10, duration: .3, transformOrigin: '50% 100%' }, S + 7.8).to(bottle, { rotation: -120, duration: .3 }, S + 8.0).to(bottle, { opacity: 0, duration: .01 }, S + 8.6);
+    // kit
+    tl.set(kit, { opacity: 1, x: 700, y: 712 }, S + 5.2).to(kit, { x: 940, duration: .7, ease: 'power2.out' }, S + 5.6)
+      .to(alien.armL, { rotation: -60, transformOrigin: TOP, duration: .3 }, S + 8.8).to(kit, { x: 1010, y: 640, duration: .5 }, S + 9.0);
+    // curiosity
+    sub("It examines your belongings with curiosity.", S + 8.6, 2.6);
+    tl.set(ball, { opacity: 1, x: 880, y: 712 }, S + 9.2).to(ball, { x: 1030, y: 560, duration: .6, ease: 'sine.out' }, S + 9.6).to(alien.armR, { rotation: -140, transformOrigin: TOP, duration: .3 }, S + 9.6)
+      .to(ball, { rotation: 360, duration: .8, ease: 'none' }, S + 10.2).to(alien.root, { rotation: 6, duration: .01 }, S + 10)
+      .set(duck, { opacity: 1, x: 860, y: 706 }, S + 11.0).to(duck, { x: 1020, y: 560, duration: .6 }, S + 11.4)
+      .to(duck, { scale: 1.3, duration: .12, yoyo: true, repeat: 1, transformOrigin: '50% 100%' }, S + 12.2);
+    sfx(sc, 'SQUEAK!', 1030, 430, S + 12.2, { size: 80, fill: '#ffd93b', hold: .6, rot: 5 });
+    tl.set(ball, { opacity: 0 }, S + 11);
+    // the fall — both startled
+    tl.set(wrench, { opacity: 1, x: 1180, y: 330, rotation: 0 }, S + 13.4).to(wrench, { y: 700, rotation: 180, duration: .6, ease: 'power2.in' }, S + 13.4).to(wrench, { rotation: 215, y: 704, duration: .3, ease: 'bounce.out' }, S + 14.0);
+    sfx(sc, 'CLANG!', 1180, 500, S + 14.0, { size: 90, fill: '#fff', rot: -6 });
+    sub("And for a moment, you realize... it's just as frightened of you, as you are of it.", S + 12.4, 5.0);
+    [you, alien].forEach(c => { scare(c, S + 14.0); tl.fromTo(c.bob, { y: 0 }, { y: -40, duration: .16, yoyo: true, repeat: 1 }, S + 14.0); });
+    tl.to(you.pos, { x: 560, duration: .2 }, S + 14.0).to(alien.pos, { x: 1090, duration: .2 }, S + 14.0).to(duck, { opacity: 0, duration: .01 }, S + 14.1);
+    tl.to(alien.armR, { rotation: 0, duration: .01 }, S + 14.0).to(alien.armL, { rotation: 0, duration: .01 }, S + 14.0);
+    [you, alien].forEach(c => calm(c, S + 17.6));
+    tl.to(you.pos, { x: 590, duration: 2 }, S + 17.6).to(alien.pos, { x: 1060, duration: 2 }, S + 17.6);
+    tl.fromTo('#bulbG', { rotation: 0 }, { keyframes: { rotation: [0, 3, -3, 2, -2, 0] }, duration: 2.5, ease: 'sine.inOut', svgOrigin: '800 0' }, S + 14.0);
+    blinks([you, alien], S + 8, S + 21);
+  }
+
+  /* ================================================================== *
+   *  SCENE 4 — The Warning                                    S = 65.5
+   * ================================================================== */
+  {
+    const S = 65.5, sc = $('#s4');
+    sceneIn(4, S);
+    garageBG(sc);
+    const you = mk('you', sc, 520, GROUND, { dir: 1 }), alien = mk('alien', sc, 1000, GROUND, { dir: -1 });
+    caption(sc, 'SCENE 4 · THE WARNING');
+    html(sc, `<rect id="dark4" width="1600" height="900" fill="#02050c" opacity="0"/>`);
+    scare(you, S);
+    // hologram
+    const holo = html(sc, `<g id="holo" opacity="0"><polygon points="975,640 1025,640 1160,240 840,240" fill="url(#beamV)"/><rect x="620" y="130" width="740" height="420" rx="26" fill="#06141c" fill-opacity=".72" stroke="#7ef0ff" stroke-width="4"/>
+      <g stroke="#7ef0ff" stroke-width="1.5" opacity=".25">${Array.from({ length: 9 }, (_, i) => `<line x1="630" x2="1350" y1="${150 + i * 44}" y2="${150 + i * 44}"/>`).join('')}</g>
+      <circle cx="800" cy="360" r="120" fill="url(#earth)"/><path d="M730 330 Q770 280 830 300 Q860 340 820 380 Q770 400 730 360Z M850 400 Q900 380 910 430 Q880 470 850 440Z" fill="#59b56a" opacity=".9"/><circle cx="800" cy="360" r="132" fill="none" stroke="#7ef0ff" stroke-width="2" stroke-dasharray="6 8" opacity=".6"/>
+      <path id="route" d="M1300 170 Q1100 190 940 300" stroke="#7ef0ff" stroke-width="4" fill="none" stroke-dasharray="10 8"/>
+      <g id="holoShip" transform="translate(1300,170)"><ellipse rx="26" ry="9" fill="#cdd6e3"/><path d="M-12 -2 Q0 -22 12 -2Z" fill="#7bdcff"/></g>
+      <g id="holoHunter" opacity="0" transform="translate(1340,120)"><path d="M0 0 L-40 -20 -70 10 -30 14 -52 44 -10 26 0 60 12 24 54 44 34 12 70 6 40 -20Z" fill="#12060a" stroke="#ff3b3b" stroke-width="3"/><circle cx="-10" cy="4" r="5" fill="#ff3b3b" filter="url(#glow)"/><circle cx="12" cy="4" r="5" fill="#ff3b3b" filter="url(#glow)"/></g>
+      <g id="holoHit" opacity="0"><circle r="40" fill="url(#glowR)"/><text y="14" text-anchor="middle" class="bang" font-size="48" fill="#fff">✕</text></g>
+      <g id="holoRadar" opacity="0" transform="translate(1160,340)">${[40, 80, 120].map(r => `<circle r="${r}" fill="none" stroke="#ff4d4d" stroke-width="3" opacity=".7"/>`).join('')}<path d="M0 0 L90 -90 A126 126 0 0 1 120 -40Z" fill="#ff4d4d" opacity=".25" class="sweep"/><circle class="blip" cx="70" cy="-60" r="9" fill="#ff3b3b" filter="url(#glow)"/></g>
+      <text id="holoTxt" x="990" y="170" text-anchor="middle" class="orb" font-weight="700" font-size="28" fill="#7ef0ff" letter-spacing="3">TRAJECTORY: CONTACT LOST</text>
+      <text id="holoEta" x="1160" y="520" text-anchor="middle" class="orb" font-weight="900" font-size="34" fill="#ff5252" opacity="0" filter="url(#glow)">ETA  00:06:00</text></g>`).firstChild;
+    sub("The alien explains that its spacecraft was attacked while traveling through Earth's atmosphere.", S + .8, 5.4);
+    tl.fromTo(alien.pendGlow, { opacity: .3 }, { keyframes: { opacity: [.3, 1, .5, 1] }, duration: .6, ease: 'none' }, S + .5)
+      .fromTo(holo, { opacity: 0, scaleY: .1, svgOrigin: '990 640' }, { opacity: 1, scaleY: 1, duration: .5, ease: 'back.out(1.5)', svgOrigin: '990 640' }, S + .8)
+      .to(alien.armR, { rotation: -80, transformOrigin: TOP, duration: .4 }, S + 1.2)
+      .to('#holoShip', { attr: { transform: 'translate(940,300)' }, duration: 3.2, ease: 'none' }, S + 1.4)
+      .fromTo('#holoHunter', { opacity: 0, x: 0 }, { opacity: 1, x: -40, duration: .5 }, S + 3.4).to('#holoHunter', { x: -420, y: 150, duration: 1.6, ease: 'power2.in', rotation: -10 }, S + 4.0)
+      .fromTo('#holoHit', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1.4, duration: .3, transformOrigin: '50% 50%' }, S + 5.5).set('#holoHit', { attr: { transform: 'translate(940,300)' } }, S + 5.45)
+      .to('#holoShip', { y: 130, rotation: 400, opacity: 0, duration: 1.2, ease: 'power2.in', transformOrigin: '50% 50%' }, S + 5.6);
+    sub("Something is hunting it.", S + 7.0, 1.5);
+    tl.to('#route', { opacity: 0, duration: .3 }, S + 5.6).to('#holoHit', { opacity: 0, duration: .5 }, S + 6.2)
+      .fromTo('#holoTxt', { opacity: 1 }, { keyframes: { opacity: [1, .2, 1, .2, 1] }, duration: .8, ease: 'none' }, S + 6.0)
+      .to('#holoHunter', { opacity: 0, duration: .3 }, S + 6.6)
+      .fromTo('#holoRadar', { opacity: 0 }, { opacity: 1, duration: .4 }, S + 7.0)
+      .fromTo('.sweep', { rotation: 0 }, { rotation: 1440, duration: 11, ease: 'none', transformOrigin: '0% 100%' }, S + 7.0)
+      .fromTo('.blip', { opacity: 1 }, { opacity: .2, duration: .5, yoyo: true, repeat: 15, ease: 'none' }, S + 7.0)
+      .to('#holoEta', { opacity: 1, duration: .3 }, S + 9.0);
+    sub("And whatever destroyed its ship, is coming to finish the job.", S + 9.2, 3.8);
+    tl.to('#dark4', { opacity: .45, duration: 3 }, S + 9.5)
+      .to('#holoRadar .blip', { attr: { cx: 20, cy: -20 }, duration: 6, ease: 'none' }, S + 9.4);
+    scare(alien, S + 6.0);
+    tl.to(you.pos, { x: 460, duration: .3 }, S + 6.0);
+    tl.to(you.root, { rotation: -6, duration: .5, transformOrigin: '50% 100%' }, S + 6.0).to(alien.root, { rotation: 4, duration: .5, transformOrigin: '50% 100%' }, S + 9.6);
+    html(sc, `<g id="redtint4"><rect width="1600" height="900" fill="#ff0000" opacity="0" id="red4"/></g>`);
+    tl.fromTo('#red4', { opacity: 0 }, { keyframes: { opacity: [0, .22, 0, .26, 0, .3, .12] }, duration: 3.2, ease: 'none' }, S + 14);
+    blinks([you, alien], S + 1, S + 21);
+  }
+
+  /* ================================================================== *
+   *  SCENE 5 — Uninvited Visitors                             S = 86.5
+   * ================================================================== */
+  {
+    const S = 86.5, sc = $('#s5');
+    sceneIn(5, S);
+    html(sc, `<rect width="1600" height="900" fill="url(#skyN)"/>`); stars(sc, 60, 380);
+    html(sc, `<circle cx="1380" cy="120" r="50" fill="#f6f1d4"/>
+      <path d="M700 560 Q900 480 1100 540 T1600 520 V700 H700Z" fill="#0f1a30"/>
+      <rect y="640" width="1600" height="260" fill="#16301f"/><rect y="700" width="1600" height="40" fill="#8f98a8"/><rect y="740" width="1600" height="160" fill="url(#road)"/>
+      ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${i * 220 + 30}" y="820" width="110" height="10" rx="4" fill="#e5d58a" opacity=".7"/>`).join('')}
+      <g transform="translate(0,0)"><rect x="-20" y="250" width="780" height="450" fill="#232a44"/><polygon points="-40,260 360,80 780,260" fill="#171c30"/>
+        ${[0, 1].map(i => `<g><rect x="${60 + i * 540}" y="360" width="150" height="150" rx="6" fill="#ffd77a" opacity=".9"/><path d="M${135 + i * 540} 360 V510 M${60 + i * 540} 435 H${210 + i * 540}" stroke="#232a44" stroke-width="8"/><rect x="${60 + i * 540}" y="360" width="150" height="150" rx="6" fill="none" stroke="#10131f" stroke-width="10"/></g>`).join('')}
+        <rect x="260" y="640" width="260" height="22" fill="#10131f"/><rect x="250" y="400" width="14" height="250" fill="#10131f"/><rect x="516" y="400" width="14" height="250" fill="#10131f"/><rect x="250" y="390" width="280" height="22" fill="#10131f"/>
+        <circle cx="390" cy="428" r="14" fill="#fff2b0" filter="url(#glow)"/><circle cx="390" cy="440" r="120" fill="url(#glowY)" opacity=".4"/></g>
+      <rect x="320" y="450" width="130" height="190" rx="8" fill="#2c3350" stroke="#10131f" stroke-width="8"/><rect id="doorOpen" x="326" y="456" width="118" height="178" fill="#05070f" opacity="0"/>
+      <g transform="translate(0,0)"><circle cx="402" cy="548" r="7" fill="#d4b254"/></g>`);
+    const hall = html(sc, `<g id="hallEyes" opacity="0"><ellipse cx="362" cy="520" rx="12" ry="17" fill="#fff"/><ellipse cx="398" cy="520" rx="12" ry="17" fill="#fff"/><circle cx="364" cy="522" r="7" fill="#0b0b18"/><circle cx="400" cy="522" r="7" fill="#0b0b18"/></g>`);
+    caption(sc, 'SCENE 5 · UNINVITED VISITORS');
+    const suvPos = [1330, 1100, 870], suvEls = [];
+    suvPos.forEach((x, i) => { const g = html(sc, `<g>${suvSVG()}</g>`).firstChild; gsap.set(g, { x: 2100 + i * 380, y: 820 }); suvEls.push(g); });
+    const you = mk('you', sc, 390, 640, { dir: -1, scale: .9 }); gsap.set(you.pos, { opacity: 0 });
+    const suits = [0, 1, 2].map(i => mk('suit', sc, suvPos[i] - 60, 800, { dir: -1 })); suits.forEach(c => gsap.set(c.pos, { opacity: 0 }));
+    // arrive
+    sub("Three black vehicles suddenly park outside your house. Men in identical suits approach your front door.", S + .8, 6.7);
+    suvEls.forEach((g, i) => {
+      tl.fromTo(g, { x: 2100 + i * 380 }, { x: suvPos[i], duration: 3.2, ease: 'power3.out' }, S + .6 + i * .3)
+        .to(g.querySelector('.hl'), { opacity: 1, duration: .2 }, S + 1.0 + i * .3).to(g.querySelector('.hl'), { opacity: 0, duration: .3 }, S + 4.3 + i * .15)
+        .fromTo(g.querySelector('.wheelF'), { rotation: 0 }, { rotation: -900, duration: 3.2, ease: 'power3.out', transformOrigin: '50% 50%' }, S + .6 + i * .3);
+      tl.to(g, { rotation: 1.2, duration: .25, yoyo: true, repeat: 1, transformOrigin: '50% 100%' }, S + 3.5 + i * .3);
+    });
+    // exit vehicles and walk to the door in unison
+    suits.forEach((c, i) => {
+      const t0 = S + 4.5 + i * .12;
+      tl.set(c.pos, { opacity: 1, x: suvPos[i] - 40, y: 780 }, t0)
+        .to(c.pos, { x: 640 + i * 70, y: 735, duration: 3.6, ease: 'none' }, t0 + .2);
+      walk(c, t0 + .2, 3.6, .22, 24);
+      rest(c, t0 + 3.9);
+    });
+    tl.to(suits.map(c => c.pos), { x: '-=0', duration: .01 }, S + 8.1);
+    // door
+    tl.fromTo(you.pos, { opacity: 0 }, { opacity: 0, duration: .01 }, S + 8);
+    for (let k = 0; k < 3; k++) { tl.to(suits[0].armR, { rotation: -95, transformOrigin: TOP, duration: .1 }, S + 8.8 + k * .45).to(suits[0].armR, { rotation: -60, transformOrigin: TOP, duration: .1 }, S + 8.9 + k * .45); }
+    sfx(sc, 'KNOCK KNOCK KNOCK', 520, 330, S + 8.8, { size: 70, fill: '#fff', hold: 1.2, rot: -4 });
+    tl.to(suits[0].armR, { rotation: 0, transformOrigin: TOP, duration: .2 }, S + 10.2)
+      .to('#doorOpen', { opacity: 1, duration: .2 }, S + 9.8).set(you.pos, { opacity: 1, x: 395, y: 640 }, S + 9.8)
+      .to('#hallEyes', { opacity: 1, duration: .5 }, S + 10.2);
+    scare(you, S + 9.8);
+    // dialogue
+    sub("We're investigating a gas explosion. Have you noticed anything unusual?", S + 10.3, 4.6, 'm');
+    suits.forEach(c => tl.to(c.pos, { x: '+=0', duration: .01 }, S + 10.3));
+    tl.to(suits.map(c => c.root), { rotation: 3, duration: .3, transformOrigin: '50% 100%' }, S + 11.0).to(suits.map(c => c.root), { rotation: -3, duration: .4, transformOrigin: '50% 100%' }, S + 12.5).to(suits.map(c => c.root), { rotation: 0, duration: .3 }, S + 14);
+    sub("Those aren't humans.", S + 15.5, 1.9, 'w');
+    tl.fromTo('#hallEyes', { scale: 1, svgOrigin: '380 520' }, { scale: 1.06, duration: .3, yoyo: true, repeat: 5, svgOrigin: '380 520' }, S + 15.5);
+    // the reveal: glitch
+    suits.forEach((c, i) => {
+      tl.fromTo(c.pos, { skewX: 0 }, { keyframes: { skewX: [0, 14, -10, 18, -6, 0, 10, 0] }, duration: .7, ease: 'none' }, S + 17.5)
+        .to(c.shades, { keyframes: { opacity: [1, 0, 1, 0, 1, 0] }, duration: .6, ease: 'none' }, S + 17.5)
+        .set(c.redEyes, { opacity: 1 }, S + 18.1).set(c.mS, { opacity: 0 }, S + 18.1).set(c.creep, { opacity: 1 }, S + 18.1)
+        .to(c.root, { rotation: 6, duration: .5, transformOrigin: '50% 100%' }, S + 18.4);
+    });
+    tl.fromTo('#flash', { opacity: 0 }, { keyframes: { opacity: [0, .5, 0, .35, 0] }, duration: .6, ease: 'none' }, S + 17.5);
+    html(sc, `<rect id="red5" width="1600" height="900" fill="#ff0000" opacity="0"/>`);
+    tl.fromTo('#red5', { opacity: 0 }, { opacity: .2, duration: 1.2 }, S + 18.1);
+    burst(sc, 760, 600, S + 17.5, 8, '#8fe8ff', 20, 90);
+    tl.to(you.pos, { x: 372, duration: .4 }, S + 18.2); scare(you, S + 18.2);
+    blinks([you], S + 10, S + 24);
+  }
+
+  /* ================================================================== *
+   *  SCENE 6 — The Repair                                     S = 110.5
+   * ================================================================== */
+  {
+    const S = 110.5, sc = $('#s6');
+    sceneIn(6, S);
+    garageBG(sc);
+    // window with searching flashlights
+    html(sc, `<g id="win6"><rect x="540" y="110" width="520" height="260" fill="#050816" stroke="#15171d" stroke-width="12"/><rect x="552" y="122" width="496" height="236" fill="url(#skyN)"/>
+      <g id="beams6" opacity="0"><polygon points="640,360 560,122 720,122" fill="#fff6c8" opacity=".18" class="bm"/><polygon points="800,360 740,122 880,122" fill="#fff6c8" opacity=".18" class="bm"/><polygon points="940,360 880,122 1030,122" fill="#fff6c8" opacity=".18" class="bm"/></g>
+      <g id="sil6" opacity="0">${[0, 1, 2].map(i => `<g class="sil" transform="translate(${650 + i * 150},350)"><rect x="-14" y="-50" width="28" height="50" fill="#050816"/><circle cy="-62" r="16" fill="#050816"/><rect x="-30" y="-46" width="20" height="8" rx="3" fill="#050816"/></g>`).join('')}</g>
+      <line x1="800" y1="122" x2="800" y2="358" stroke="#15171d" stroke-width="8"/></g>`);
+    const you = mk('you', sc, 700, GROUND, { dir: 1 }), alien = mk('alien', sc, 1030, GROUND, { dir: -1 });
+    caption(sc, 'SCENE 6 · THE REPAIR');
+    // bench pod (miniature escape pod on the bench)
+    html(sc, `<g transform="translate(930,395) scale(.8)">${PODSVG()}</g>`);
+    const podBench = sc.querySelectorAll('.pod'); const pod = podBench[podBench.length - 1];
+    const lights = [...pod.querySelectorAll('.podLights circle')];
+    // items
+    const wire = html(sc, `<g opacity="0"><circle r="26" fill="#b87333" stroke="#6b3f17" stroke-width="4"/><circle r="10" fill="#3a2410"/><path d="M26 0 Q50 10 80 -4" stroke="#b87333" stroke-width="5" fill="none" stroke-linecap="round"/></g>`).firstChild;
+    const bat = html(sc, `<g opacity="0"><rect x="-34" y="-22" width="68" height="44" rx="6" fill="#111827" stroke="#facc15" stroke-width="4"/><rect x="-24" y="-31" width="12" height="10" fill="#ef4444"/><rect x="12" y="-31" width="12" height="10" fill="#9ca3af"/></g>`).firstChild;
+    const board = html(sc, `<g opacity="0"><rect x="-34" y="-24" width="68" height="48" rx="4" fill="#1b8a4a" stroke="#0b4f2a" stroke-width="3"/><rect x="-14" y="-10" width="26" height="20" fill="#222"/><circle cx="-24" cy="-14" r="4" fill="#ffd36b"/><circle cx="22" cy="14" r="4" fill="#ffd36b"/></g>`).firstChild;
+    const radio = html(sc, `<g opacity="0"><rect x="-32" y="-20" width="64" height="40" rx="6" fill="#8a6d3b" stroke="#4a3920" stroke-width="3"/><circle cx="-14" cy="0" r="10" fill="#222"/><rect x="6" y="-8" width="20" height="6" fill="#222"/></g>`).firstChild;
+    sub("The alien needs copper wire, a battery, and several electronic components, to repair its emergency escape pod.", S + .8, 8.1);
+    scare(you, S); calm(alien, S);
+    tl.to(alien.armR, { rotation: -75, transformOrigin: TOP, duration: .4 }, S + 1.5).to(alien.pendGlow, { opacity: 1, duration: .3 }, S + 1.5);
+    // fetch: wire (shelf right), battery (left shelf), components (peg board)
+    const trips = [{ x: 1380, it: wire, t: 2.2 }, { x: 260, it: bat, t: 4.2 }, { x: 360, it: board, t: 6.0 }, { x: 1380, it: radio, t: 7.8 }];
+    let cx = 700;
+    trips.forEach((tr, i) => {
+      const dir = tr.x < cx ? -1 : 1, t0 = S + tr.t, d = Math.abs(tr.x - cx) / 520 + .4;
+      tl.set(you.pos, { x: cx }, t0).to(you.pos, { x: tr.x, duration: d, ease: 'power1.inOut' }, t0); run(you, t0, d);
+      tl.set(you.flip || you.root, {}, t0);
+      cx = tr.x;
+      // grab then run to bench
+      tl.set(tr.it, { opacity: 1, x: tr.x, y: 600 }, t0 + d).to(tr.it, { x: 880, y: 560, duration: .9, ease: 'power1.inOut' }, t0 + d + .1).to(tr.it, { opacity: 0, duration: .15 }, t0 + d + 1.0);
+      tl.to(lights[i], { opacity: 1, duration: .2 }, t0 + d + 1.0);
+    });
+    sub("You gather everything from your garage. Meanwhile, the mysterious visitors begin searching your backyard.", S + 9.8, 6.4);
+    // alien works: sparks
+    for (let k = 0; k < 6; k++) burst(sc, 930, 395, S + 3.2 + k * 2.1, 8, '#ffe08a', 20, 90);
+    tl.fromTo(alien.armR, { rotation: -70 }, { rotation: -100, duration: .18, yoyo: true, repeat: 60, ease: 'none', transformOrigin: TOP }, S + 3);
+    tl.to(you.pos, { x: 700, duration: .5 }, S + 11);
+    tl.to('#beams6', { opacity: 1, duration: .6 }, S + 9.8).to('#sil6', { opacity: 1, duration: .6 }, S + 9.8)
+      .fromTo('.bm', { x: 0 }, { x: 60, duration: 1.2, yoyo: true, repeat: 9, ease: 'sine.inOut', stagger: .25 }, S + 9.8)
+      .fromTo('.sil', { x: 0 }, { x: 50, duration: 1.8, yoyo: true, repeat: 5, ease: 'sine.inOut', stagger: .3 }, S + 9.8);
+    tl.to('#win6', { x: 0, duration: .01 }, S);
+    // pod powering up
+    tl.fromTo(pod.querySelector('.podRing'), { opacity: 0 }, { opacity: .8, duration: .4 }, S + 14).fromTo(pod.querySelector('.podRing'), { scaleX: 1 }, { scaleX: 1.2, duration: .5, yoyo: true, repeat: 13, transformOrigin: '50% 50%' }, S + 14.4)
+      .to(lights, { opacity: 1, duration: .1, stagger: .1 }, S + 14);
+    html(sc, `<g id="clock6" opacity="0"><circle cx="1500" cy="780" r="56" fill="#0b0e18" stroke="#7ef0ff" stroke-width="5"/><path id="hand6" d="M1500 780 V736" stroke="#7ef0ff" stroke-width="6" stroke-linecap="round"/></g>`);
+    tl.to('#clock6', { opacity: 1, duration: .4 }, S + 12).fromTo('#hand6', { rotation: 0 }, { rotation: 1440, duration: 13, ease: 'none', svgOrigin: '1500 780' }, S + 12);
+    scare(alien, S + 14);
+    tl.to(alien.pos, { x: 1050, duration: .01 }, S + 14);
+    tl.fromTo(sc, { scale: 1 }, { scale: 1.06, svgOrigin: '900 500', duration: 26, ease: 'none' }, S);
+    blinks([you, alien], S + 1, S + 26);
+  }
+
+  /* ================================================================== *
+   *  SCENE 7 — The Escape                                     S = 136.5
+   * ================================================================== */
+  {
+    const S = 136.5, sc = $('#s7');
+    sceneIn(7, S);
+    yardBG(sc, { house: false });
+    // rear of house with door
+    html(sc, `<g><rect x="-20" y="230" width="500" height="430" fill="#1b2036"/><polygon points="-40,240 220,90 500,240" fill="#141829"/><rect x="30" y="330" width="130" height="130" rx="6" fill="#ffd77a" opacity=".92"/><rect x="30" y="330" width="130" height="130" rx="6" fill="none" stroke="#10131f" stroke-width="10"/>
+      <rect x="250" y="440" width="150" height="220" rx="6" fill="#10131f"/><rect id="backDoor" x="258" y="448" width="134" height="204" rx="4" fill="#3a2f55" stroke="#251d3a" stroke-width="6"/><rect x="278" y="472" width="94" height="80" rx="4" fill="#ffd77a" opacity=".7"/><circle cx="372" cy="560" r="7" fill="#d4b254"/>
+      <rect x="238" y="650" width="180" height="14" fill="#10131f"/></g>`);
+    html(sc, `<g transform="translate(1130,735)"><g id="podY">${PODSVG()}</g></g>`);
+    const pod = sc.querySelector('#podY .pod'); const hatch = pod.querySelector('.podHatch'), ring = pod.querySelector('.podRing'), lights = [...pod.querySelectorAll('.podLights circle')], podWin = pod.querySelector('.podWin');
+    gsap.set(pod, { scale: 1.25, transformOrigin: '50% 100%' });
+    const suits = [0, 1, 2].map(i => mk('suit', sc, 330, 640, { dir: 1 })); suits.forEach(c => gsap.set(c.pos, { opacity: 0 }));
+    const you = mk('you', sc, 800, GROUND, { dir: 1 }), alien = mk('alien', sc, 980, GROUND, { dir: 1 });
+    html(sc, `<g id="orbItem" opacity="0">${metalOrb()}</g>`);
+    caption(sc, 'SCENE 7 · THE ESCAPE');
+    html(sc, `<g id="launchTrail" opacity="0"><polygon points="1110,0 1150,0 1170,740 1090,740" fill="url(#glowC)"/></g><circle id="shock" cx="1130" cy="745" r="10" fill="none" stroke="#9ff4ff" stroke-width="8" opacity="0"/><ellipse id="shock2" cx="1130" cy="745" rx="20" ry="6" fill="none" stroke="#fff" stroke-width="6" opacity="0"/>`);
+    scare(you, S); scare(alien, S);
+    sub("The escape pod finally activates. As the strangers break through your back door, the alien climbs inside.", S + .8, 7.1);
+    // activation
+    tl.fromTo(ring, { opacity: 0 }, { opacity: .9, duration: .5 }, S + .6).to(lights, { opacity: 1, duration: .1, stagger: .12 }, S + .8)
+      .fromTo(ring, { scaleX: 1 }, { scaleX: 1.25, duration: .4, yoyo: true, repeat: 15, transformOrigin: '50% 50%' }, S + 1.1)
+      .fromTo(pod, { y: 0 }, { keyframes: { y: [0, -3, 2, -2, 1, 0] }, duration: .4, repeat: 12, ease: 'none' }, S + 1.2)
+      .to('#podY', { x: 0 }, S);
+    // alien helped to the hatch
+    tl.to(alien.pos, { x: 1060, duration: 1.2 }, S + 2.0); walk(alien, S + 2, 1.2, .2, 22); rest(alien, S + 3.2);
+    tl.to(you.pos, { x: 900, duration: 1.0 }, S + 2.2);
+    // break-in
+    tl.fromTo('#backDoor', { x: 0, y: 0, rotation: 0 }, { x: 150, y: 90, rotation: 40, duration: .45, ease: 'power3.in', transformOrigin: '0% 100%' }, S + 6.6)
+      .fromTo('#flash', { opacity: 0 }, { opacity: .5, duration: .05, ease: 'none' }, S + 6.6).to('#flash', { opacity: 0, duration: .4 }, S + 6.66);
+    burst(sc, 330, 560, S + 6.6, 18, '#e0b070', 40, 240); shake(sc, S + 6.6, 14, .5);
+    sfx(sc, 'CRASH!', 500, 420, S + 6.6, { size: 110, fill: '#ffb347', hold: .8 });
+    suits.forEach((c, i) => {
+      tl.set(c.pos, { opacity: 1, x: 330, y: 640 }, S + 6.9 + i * .12).to(c.pos, { x: 760 - i * 90, y: GROUND, duration: 2.0, ease: 'power1.in' }, S + 7.0 + i * .12);
+      run(c, S + 7.0 + i * .12, 2.0); rest(c, S + 9.1 + i * .12);
+      tl.set(c.redEyes, { opacity: 1 }, S + 7.0).set(c.shades, { opacity: 0 }, S + 7.0).set(c.creep, { opacity: 1 }, S + 7.0).set(c.mS, { opacity: 0 }, S + 7.0);
+    });
+    // climb
+    tl.to(hatch, { y: -4, duration: .01 }, S + 3.4)
+      .to(alien.pos, { x: 1130, y: GROUND - 100, duration: .6 }, S + 4.4).to(alien.root, { scale: .001, duration: .3, transformOrigin: '50% 100%' }, S + 5.2)
+      .set(alien.pos, { opacity: 0 }, S + 5.6);
+    // alien pops back to hand the object (visible through the window / hatch)
+    tl.set(alien.pos, { opacity: 1, x: 1130, y: GROUND - 140 }, S + 8.6).set(alien.root, { scale: 1 }, S + 8.6)
+      .to(alien.armR, { rotation: -100, transformOrigin: TOP, duration: .3 }, S + 8.8);
+    tl.set('#orbItem', { opacity: 1, x: 1085, y: GROUND - 170 }, S + 9.0).to('#orbItem', { x: 940, y: GROUND - 120, duration: .7, ease: 'power1.inOut' }, S + 9.3)
+      .to('#orbItem', { x: 905, y: GROUND - 90, duration: .4 }, S + 10.0);
+    sub("If they return... press this.", S + 9.0, 2.4, 'a');
+    tl.to(you.armR, { rotation: -90, transformOrigin: TOP, duration: .3 }, S + 9.8).to(you.pos, { x: 940, duration: .5 }, S + 9.4);
+    // launch
+    tl.to(suits.map(c => c.pos), { x: '-=70', duration: .35, ease: 'power3.out' }, S + 12.5)
+      .fromTo('#shock', { opacity: .9, attr: { r: 10 } }, { immediateRender: false, opacity: 0, attr: { r: 520 }, duration: .9, ease: 'power2.out' }, S + 12.5)
+      .fromTo('#shock2', { opacity: .9, attr: { rx: 20, ry: 6 } }, { immediateRender: false, opacity: 0, attr: { rx: 900, ry: 90 }, duration: 1.0, ease: 'power2.out' }, S + 12.5)
+      .to('#podY', { y: -1100, duration: 1.1, ease: 'power3.in' }, S + 12.5)
+      .fromTo('#launchTrail', { opacity: 0 }, { opacity: 1, duration: .2 }, S + 12.5).to('#launchTrail', { opacity: 0, duration: 1.6 }, S + 13.2)
+      .fromTo('#flash', { opacity: 0 }, { opacity: .6, duration: .08, ease: 'none' }, S + 12.5).to('#flash', { opacity: 0, duration: .8 }, S + 12.58)
+      .set(alien.pos, { opacity: 0 }, S + 12.4).set('#orbItem', { opacity: 1 }, S + 12.4);
+    shake(sc, S + 12.5, 22, 1.1); burst(sc, 1130, 740, S + 12.5, 24, '#9ff4ff', 80, 360);
+    sfx(sc, 'WHOOOSH!', 800, 300, S + 12.6, { size: 150, fill: '#9ff4ff', hold: 1.2, rot: -5 });
+    sub("The pod disappears into the night sky.", S + 13.3, 2.4);
+    tl.to(suits.map(c => c.root), { rotation: -8, duration: .6, transformOrigin: '50% 100%' }, S + 13.4);
+    tl.to(suits.map(c => c.pos), { x: '+=0', duration: .01 }, S + 14);
+    // everyone watches the sky
+    tl.fromTo('#stars7', { opacity: 1 }, { opacity: 1, duration: .01 }, S);
+    tl.to(you.root, { rotation: -6, duration: .6, transformOrigin: '50% 100%' }, S + 13.5); calm(you, S + 15);
+    tl.fromTo(sc, { scale: 1 }, { scale: 1.05, svgOrigin: '800 600', duration: 19, ease: 'none' }, S);
+    blinks([you], S + 3, S + 19);
+  }
+
+  /* ================================================================== *
+   *  SCENE 8 — The Twist                                      S = 155.5
+   * ================================================================== */
+  {
+    const S = 155.5, sc = $('#s8');
+    sceneIn(8, S);
+    html(sc, `<rect width="1600" height="900" fill="url(#kitchenW)"/>${Array.from({ length: 16 }, (_, i) => `<rect x="${i * 100}" y="0" width="50" height="640" fill="#ffdcab" opacity=".5"/>`).join('')}
+      <rect y="640" width="1600" height="260" fill="#c98f5a"/><rect y="636" width="1600" height="10" fill="#9a6a3c"/>
+      ${Array.from({ length: 14 }, (_, i) => `<line x1="${i * 120}" y1="900" x2="${i * 120 - 100}" y2="646" stroke="#a87546" stroke-width="2" opacity=".6"/>`).join('')}
+      <g><rect x="90" y="100" width="420" height="330" rx="12" fill="#a7d8ff" stroke="#fff" stroke-width="18"/><path d="M300 100 V430 M90 265 H510" stroke="#fff" stroke-width="12"/><circle cx="400" cy="200" r="46" fill="#fff6b0"/><path d="M100 430 H500 V400 Q300 360 100 400Z" fill="#7ccf72"/>
+        <polygon points="100,100 510,100 880,640 100,640" fill="#fff6b0" opacity=".16"/></g>
+      <g><rect x="560" y="140" width="190" height="130" rx="10" fill="#e9d5b0" stroke="#b79b6c" stroke-width="5"/><rect x="580" y="156" width="70" height="40" fill="#e07a5f"/><rect x="660" y="156" width="70" height="40" fill="#81b29a"/><rect x="580" y="210" width="150" height="40" fill="#f2cc8f"/></g>
+      <g><rect x="150" y="470" width="560" height="190" fill="#8a5a33"/><rect x="150" y="460" width="560" height="22" fill="#d9b88c"/><rect x="180" y="500" width="240" height="140" rx="6" fill="#7a4d2a"/><rect x="440" y="500" width="240" height="140" rx="6" fill="#7a4d2a"/><circle cx="400" cy="570" r="7" fill="#d9b88c"/><circle cx="460" cy="570" r="7" fill="#d9b88c"/>
+        <rect x="520" y="400" width="90" height="62" rx="8" fill="#c0392b"/><rect x="510" y="394" width="110" height="10" rx="5" fill="#8a2a20"/></g>
+      <g id="table"><rect x="780" y="560" width="440" height="22" rx="8" fill="#e2b27a" stroke="#a87546" stroke-width="4"/><rect x="800" y="582" width="20" height="110" fill="#a87546"/><rect x="1180" y="582" width="20" height="110" fill="#a87546"/>
+        <ellipse cx="900" cy="556" rx="48" ry="12" fill="#fff"/><path d="M856 540 Q900 592 944 540Z" fill="#fff" stroke="#c9c4b8" stroke-width="3"/><ellipse cx="900" cy="544" rx="38" ry="8" fill="#f2cc8f"/>
+        <rect x="1030" y="526" width="42" height="34" rx="6" fill="#e9d5b0" stroke="#a87546" stroke-width="3"/><path d="M1072 534 q18 8 0 18" stroke="#a87546" stroke-width="4" fill="none"/></g>`);
+    // TV
+    html(sc, `<g transform="translate(1280,300)"><rect x="-10" y="150" width="260" height="22" fill="#d9b88c"/><rect x="-30" y="170" width="300" height="190" rx="8" fill="#8a5a33"/>
+      <rect x="-20" y="-60" width="280" height="220" rx="12" fill="#12131a" stroke="#2c2f3d" stroke-width="10"/><rect id="tvScr" x="-8" y="-48" width="256" height="196" rx="6" fill="#142b4d"/>
+      <g id="tvContent" clip-path="url(#tvClip)"><rect x="-8" y="-48" width="256" height="196" rx="6" fill="#142b4d"/><g id="tvMap"><ellipse cx="120" cy="40" rx="86" ry="52" fill="#1d4f8a" opacity=".9"/><path d="M70 20 Q100 0 130 16 Q150 40 120 56 Q90 62 66 44Z M130 50 Q160 40 168 66 Q150 86 128 70Z" fill="#59b56a" opacity=".9"/>${Array.from({ length: 70 }, (_, i) => `<circle class="obj" cx="${rnd(-6, 246)}" cy="${rnd(-44, 100)}" r="${rnd(1.6, 3.4)}" fill="#ff4d4d" opacity="0"/>`).join('')}</g>
+        <g><circle cx="38" cy="108" r="14" fill="#f5d0b5"/><path d="M22 106 Q38 84 54 106 Q50 96 38 96 Q26 96 22 106Z" fill="#6a4128"/><rect x="18" y="122" width="40" height="30" rx="10" fill="#c0392b"/><path class="tvMouth" d="M33 112 q5 5 10 0" stroke="#5a1020" stroke-width="2.4" fill="none"/></g>
+        <rect x="-8" y="118" width="256" height="30" fill="#b3122b"/><text id="tick" x="244" y="140" text-anchor="end" class="sans" font-weight="800" font-size="16" fill="#fff">BREAKING: THOUSANDS OF OBJECTS ENTER EARTH'S ATMOSPHERE ◆ BREAKING: THOUSANDS OF OBJECTS ENTER EARTH'S ATMOSPHERE</text></g>
+      <rect x="-20" y="-60" width="280" height="220" rx="12" fill="none" stroke="#2c2f3d" stroke-width="10"/><circle cx="120" cy="40" r="170" fill="url(#glowC)" opacity=".08"/></g>`);
+    const you = mk('you', sc, 760, GROUND, { dir: 1 });
+    html(sc, `<g transform="translate(1100,560)"><g id="orbTable">${metalOrb()}</g></g>`);
+    const orbGlow = sc.querySelector('#orbTable .orbGlow');
+    html(sc, `<g id="orbHalo" opacity="0"><circle cx="1100" cy="560" r="150" fill="url(#glowC)"/></g>
+      <g id="holo8" opacity="0"><polygon points="1085,545 1115,545 1230,300 970,300" fill="url(#beamV)"/><rect x="900" y="150" width="400" height="150" rx="20" fill="#06141c" fill-opacity=".8" stroke="#7ef0ff" stroke-width="4"/>
+        <text x="1100" y="204" text-anchor="middle" class="orb" font-weight="900" font-size="27" fill="#7ef0ff" filter="url(#glow)">GET UNDERGROUND</text><text id="cd8" x="1100" y="268" text-anchor="middle" class="orb" font-weight="900" font-size="56" fill="#ff5252" filter="url(#glow)">06:00</text></g>
+      <rect id="end8" width="1600" height="900" fill="#000" opacity="0"/><text id="endTxt" x="800" y="470" text-anchor="middle" class="bang" font-size="170" fill="#fff" opacity="0" letter-spacing="14">END.</text>`);
+    caption(sc, 'SCENE 8 · THE TWIST');
+    // morning: waking, cereal
+    tl.fromTo('#tick', { x: 0 }, { x: 0, duration: .01 }, S);
+    sub("The following morning, everything seems normal. You turn on the television.", S + .8, 4.7);
+    tl.fromTo(you.pos, { x: -150 }, { x: 760, duration: 2.0, ease: 'power1.out' }, S + .2); walk(you, S + .2, 2.0); rest(you, S + 2.2);
+    tl.fromTo('#tvContent', { opacity: 0 }, { opacity: 1, duration: .5 }, S + 3.2);
+    tl.fromTo('.tvMouth', { scaleY: 1 }, { scaleY: 2.2, duration: .14, yoyo: true, repeat: 28, ease: 'none', transformOrigin: '50% 50%' }, S + 6.2);
+    tl.to('.obj', { opacity: .95, duration: .25, stagger: { each: .06, from: 'random' } }, S + 6.4);
+    sub("Breaking news. Thousands of mysterious objects have entered Earth's atmosphere.", S + 6.2, 4.6, 'tv');
+    tl.fromTo('#tick', { x: 0 }, { x: 260, duration: 8, ease: 'none' }, S + 4);
+    tl.to(you.pos, { x: 640, duration: 1.2 }, S + 6.5); scare(you, S + 7.2); tl.to(you.armR, { rotation: -60, transformOrigin: TOP, duration: .3 }, S + 8.4);
+    // device glows
+    sub("Suddenly... the metallic device begins glowing.", S + 11.4, 3.0);
+    tl.fromTo(orbGlow, { opacity: 0 }, { keyframes: { opacity: [0, 1, .3, 1] }, duration: .6, ease: 'none' }, S + 11.4)
+      .fromTo(orbGlow, { scale: 1 }, { scale: 1.5, duration: .5, yoyo: true, repeat: 13, transformOrigin: '50% 50%' }, S + 12)
+      .to('#orbHalo', { opacity: .9, duration: 1.2 }, S + 11.6).fromTo('#orbHalo', { scale: 1, svgOrigin: '1100 560' }, { scale: 1.1, duration: .5, yoyo: true, repeat: 11, svgOrigin: '1100 560' }, S + 12.8);
+    tl.to(you.pos, { x: 900, duration: .6 }, S + 12.4); tl.to(you.armR, { rotation: -100, transformOrigin: TOP, duration: .3 }, S + 12.8);
+    sub("You helped me. Now let me help you.", S + 15.0, 2.4, 'a');
+    sub("Get underground. You have six minutes.", S + 18.0, 2.5, 'a');
+    tl.fromTo('#holo8', { opacity: 0, scaleY: .1, svgOrigin: '1100 545' }, { opacity: 1, scaleY: 1, duration: .5, ease: 'back.out(1.5)', svgOrigin: '1100 545' }, S + 15.0);
+    const cd = { s: 360 };
+    tl.fromTo(cd, { s: 360 }, { s: 354, duration: 6, ease: 'none', onUpdate() { const v = Math.max(0, Math.round(cd.s)); $('#cd8').textContent = String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0'); } }, S + 17.8);
+    html(sc, `<rect id="red8" width="1600" height="900" fill="#ff0000" opacity="0" pointer-events="none"/>`);
+    tl.fromTo('#red8', { opacity: 0 }, { keyframes: { opacity: [0, .16, 0, .2, 0, .26, 0.14] }, duration: 4.2, ease: 'none' }, S + 18.2);
+    scare(you, S + 15); tl.to(you.root, { rotation: -6, duration: .6, transformOrigin: '50% 100%' }, S + 15);
+    tl.set('#red8', { opacity: 0 }, S + 21.4).to('#end8', { opacity: 1, duration: .15, ease: 'none' }, S + 21.5).to('#endTxt', { opacity: 1, duration: .15, ease: 'none' }, S + 21.6)
+      .to('#subs', { opacity: 0, duration: .1 }, S + 21.5);
+    blinks([you], S + 3, S + 21);
+  }
+
+  /* ---------------- scene reset + exports ---------------- */
+  tl.set(['#s2', '#s3', '#s4', '#s5', '#s6', '#s7', '#s8'], { autoAlpha: 0 }, 0).set('#s1', { autoAlpha: 1 }, 0).set('#subs', { opacity: 1 }, 0);
+  tl.set({}, {}, 179.5);
+  window.tl = tl;
+  if (/[?&]render/.test(location.search)) { gsap.ticker.lagSmoothing(0); tl.pause(0); document.body.classList.add('clean'); }
+
+  /* ---------------- Controls ---------------- */
+  const playBtn = $('#play'), scrub = $('#scrub'), timeEl = $('#time'), loopBox = $('#loop');
+  const chips = $$('.chip'), labels = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
+  let scrubbing = false;
+  const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  function sync() {
+    if (!scrubbing) scrub.value = Math.round(tl.progress() * 1000);
+    timeEl.textContent = `${fmt(tl.time())} / ${fmt(tl.duration())}`;
+    const t = tl.time(); let cur = labels[0]; labels.forEach(l => { if (tl.labels[l] !== undefined && t >= tl.labels[l]) cur = l; });
+    chips.forEach(c => c.classList.toggle('active', c.dataset.label === cur));
+  }
+  const setPlayUI = p => { playBtn.textContent = p ? '❚❚ Pause' : '▶ Play'; playBtn.setAttribute('aria-label', p ? 'Pause' : 'Play'); };
+  function togglePlay() { tl.paused(!tl.paused()); setPlayUI(!tl.paused()); }
+  const seek = t => { tl.time(Math.max(0, Math.min(tl.duration(), t))); sync(); };
+  playBtn.addEventListener('click', togglePlay);
+  $('#restart').addEventListener('click', () => { tl.restart(); setPlayUI(true); });
+  scrub.addEventListener('input', () => { scrubbing = true; tl.pause(); setPlayUI(false); tl.progress(scrub.value / 1000); sync(); });
+  scrub.addEventListener('change', () => { scrubbing = false; });
+  loopBox.addEventListener('change', () => tl.repeat(loopBox.checked ? -1 : 0));
+  chips.forEach(c => c.addEventListener('click', () => seek(tl.labels[c.dataset.label])));
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' && e.target.type === 'range' && e.key.startsWith('Arrow')) return;
+    const k = e.key.toLowerCase();
+    if (k === ' ') { e.preventDefault(); togglePlay(); }
+    else if (k === 'arrowright') seek(tl.time() + 2); else if (k === 'arrowleft') seek(tl.time() - 2);
+    else if (k === 'home') { tl.restart(); setPlayUI(true); }
+    else if (k === 'h') document.body.classList.toggle('clean');
+    else if (k === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+    else if (/^[1-8]$/.test(k)) seek(tl.labels[labels[+k - 1]]);
+    wake();
+  });
+  let idleTimer;
+  function wake() { document.body.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (!tl.paused()) document.body.classList.add('idle'); }, 2500); }
+  ['mousemove', 'pointerdown', 'touchstart'].forEach(ev => window.addEventListener(ev, wake, { passive: true }));
+  wake(); sync();
+})();
+</script>
+</body>
+</html>

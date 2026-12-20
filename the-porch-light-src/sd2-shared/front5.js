@@ -1,0 +1,1 @@
+  const front5 = (p) => { bgc(p, '#9ad0f0', '#fbe6c0'); html(p, `<rect x="380" y="440" width="520" height="780" fill="#b8896a"/><rect x="540" y="620" width="240" height="560" fill="#4a3022"/><rect y="1180" width="900" height="420" fill="#7a7a84"/>`); };

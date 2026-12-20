@@ -1,0 +1,158 @@
+{
+ "n1a": {
+  "text": "It's two seventeen in the morning, when a deafening explosion shakes your house.",
+  "voice": "af_heart",
+  "dur": 4.39,
+  "sr": 24000
+ },
+ "n1b": {
+  "text": "You rush into your backyard... and discover a small spacecraft, buried in your garden.",
+  "voice": "af_heart",
+  "dur": 5.01,
+  "sr": 24000
+ },
+ "n1c": {
+  "text": "Something inside... is moving.",
+  "voice": "af_heart",
+  "dur": 2.33,
+  "sr": 24000
+ },
+ "n2a": {
+  "text": "A frightened alien crawls from the wreckage. Pale blue skin. Enormous eyes. An injured shoulder.",
+  "voice": "af_heart",
+  "dur": 6.66,
+  "sr": 24000
+ },
+ "n2b": {
+  "text": "Instead of attacking, it raises its hands.",
+  "voice": "af_heart",
+  "dur": 2.67,
+  "sr": 24000
+ },
+ "n2c": {
+  "text": "A strange device around its neck translates its words.",
+  "voice": "af_heart",
+  "dur": 3.56,
+  "sr": 24000
+ },
+ "a2": {
+  "text": "Please... help me.",
+  "voice": "af_sky",
+  "dur": 1.54,
+  "sr": 24000
+ },
+ "n3a": {
+  "text": "You bring the creature into your garage, keeping a cautious distance, while offering water and medical supplies.",
+  "voice": "af_heart",
+  "dur": 6.68,
+  "sr": 24000
+ },
+ "n3b": {
+  "text": "It examines your belongings with curiosity.",
+  "voice": "af_heart",
+  "dur": 2.58,
+  "sr": 24000
+ },
+ "n3c": {
+  "text": "And for a moment, you realize... it's just as frightened of you, as you are of it.",
+  "voice": "af_heart",
+  "dur": 4.93,
+  "sr": 24000
+ },
+ "n4a": {
+  "text": "The alien explains that its spacecraft was attacked while traveling through Earth's atmosphere.",
+  "voice": "af_heart",
+  "dur": 5.38,
+  "sr": 24000
+ },
+ "n4b": {
+  "text": "Something is hunting it.",
+  "voice": "af_heart",
+  "dur": 1.43,
+  "sr": 24000
+ },
+ "n4c": {
+  "text": "And whatever destroyed its ship, is coming to finish the job.",
+  "voice": "af_heart",
+  "dur": 3.58,
+  "sr": 24000
+ },
+ "n5a": {
+  "text": "Three black vehicles suddenly park outside your house. Men in identical suits approach your front door.",
+  "voice": "af_heart",
+  "dur": 6.63,
+  "sr": 24000
+ },
+ "m5": {
+  "text": "We're investigating a gas explosion. Have you noticed anything unusual?",
+  "voice": "am_adam",
+  "dur": 4.54,
+  "sr": 24000
+ },
+ "a5": {
+  "text": "Those aren't humans.",
+  "voice": "af_nicole",
+  "dur": 1.83,
+  "sr": 24000
+ },
+ "n6a": {
+  "text": "The alien needs copper wire, a battery, and several electronic components, to repair its emergency escape pod.",
+  "voice": "af_heart",
+  "dur": 8.04,
+  "sr": 24000
+ },
+ "n6b": {
+  "text": "You gather everything from your garage. Meanwhile, the mysterious visitors begin searching your backyard.",
+  "voice": "af_heart",
+  "dur": 6.34,
+  "sr": 24000
+ },
+ "n7a": {
+  "text": "The escape pod finally activates. As the strangers break through your back door, the alien climbs inside.",
+  "voice": "af_heart",
+  "dur": 7.08,
+  "sr": 24000
+ },
+ "a7": {
+  "text": "If they return... press this.",
+  "voice": "af_sky",
+  "dur": 2.26,
+  "sr": 24000
+ },
+ "n7b": {
+  "text": "The pod disappears into the night sky.",
+  "voice": "af_heart",
+  "dur": 2.28,
+  "sr": 24000
+ },
+ "n8a": {
+  "text": "The following morning, everything seems normal. You turn on the television.",
+  "voice": "af_heart",
+  "dur": 4.61,
+  "sr": 24000
+ },
+ "tv8": {
+  "text": "Breaking news. Thousands of mysterious objects have entered Earth's atmosphere.",
+  "voice": "bf_emma",
+  "dur": 4.46,
+  "sr": 24000
+ },
+ "n8b": {
+  "text": "Suddenly... the metallic device begins glowing.",
+  "voice": "af_heart",
+  "dur": 2.94,
+  "sr": 24000
+ },
+ "a8a": {
+  "text": "You helped me. Now let me help you.",
+  "voice": "af_sky",
+  "dur": 2.33,
+  "sr": 24000
+ },
+ "a8b": {
+  "text": "Get underground. You have six minutes.",
+  "voice": "af_sky",
+  "dur": 2.39,
+  "sr": 24000
+ }
+}
