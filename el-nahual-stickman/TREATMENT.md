@@ -1,5 +1,5 @@
 # EL NAHUAL — NEVER FOLLOW IT INTO THE DARK
-**Format:** 2:17 (137 s), vertical 9:16 (1080×1920), 24 fps · **Style:** dark animated stickman horror — white-line stick figures with hollow heads on near-black, moonlight rim-light on the silhouettes, yellow eyes as the only warm accent, grain and vignette · **Voice:** Kokoro (narrator `bm_george`; grandmother `af_nicole` whispered; the voice at the window `af_bella` dropped and layered with a low copy; the father `am_onyx` heard through a door) · **Score:** cello-section drones and hits, risers into impacts, heartbeat, stingers.
+**Format:** 2:17 (137 s), vertical 9:16 (1080×1920), 24 fps · **Style:** dark animated stickman horror, v2 "dressed" — stick-style figures with round heads and thin limbs, now in real clothes (sombreros, plaid shirts, hoodies, rebozo shawls, embroidered skirts, aprons, boots), with expressive faces, blinking, breathing, bent-knee walk and run cycles, and speech-synced mouths on the grandmother; moonlit/lamplit grading and rim-light per figure, adobe villages with a church, papel picado and marigolds, an ofrenda altar indoors, bloom, slow camera pushes, grain and vignette; yellow eyes remain the only supernatural accent · **Voice:** Kokoro (narrator `bm_george`; grandmother `af_nicole` whispered; the voice at the window `af_bella` dropped and layered with a low copy; the father `am_onyx` heard through a door) · **Score:** cello-section drones and hits, risers into impacts, heartbeat, stingers.
 
 The pasted script is voiced word for word. The father's plea ("Please… let me in… Daniel… please…") and the closing laugh are the only lines added; both are described in the script as sounds ("begging to come inside", "distorted laughter").
 
@@ -14,6 +14,11 @@ The pasted script is voiced word for word. The father's plea ("Please… let me 
 | 1:28 | Inside the house | Silence; something crawls across the ceiling; the candle drops; black; a scream; she is gone | silence, scrabbling, scream, abrupt silence |
 | 1:41 | The escape | Daniel runs into the square; villagers step out, eyes glow, bodies twist into animals and close in | creaks, growls, cracks, riser |
 | 1:58 | The final twist | Pale morning; neighbours watch; Daniel will not speak; night, dogs in every window; the last window; the face | birds, heartbeat, riser, impact, scream, laugh, cut to black |
+
+## What changed in v2 (visual upgrade)
+- `kit.js`: figure engine (outfits, auto-planted feet, `gait()` walk/run cycles, idle sway, blink, brows, hats/hair, per-figure lighting and rim) and set dressing (adobe houses, church, cobbles, papel picado, agave, cactus, lamps, motes, ofrenda, furniture).
+- `scenes.js`: the eight scenes rebuilt on that kit, same beats and timings.
+- Fur-edged creature faces with fangs; spiked beast spines; bloom and per-scene camera drift in `scene.html`.
 
 ## Notes
 - Runtime is 2:17 rather than 2:00: the narration alone is 1:52 at natural pace, and the sound beats (knocks, silences, the scream) need their own room.
