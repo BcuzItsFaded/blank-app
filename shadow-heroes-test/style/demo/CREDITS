@@ -1,0 +1,7 @@
+Shadow Heroes demo «Last Light»
+
+Picture: drawn in code (demo/index.html). The rig idea (one curved limb per bone with the joint as control point, two-bone IK, springs) follows Stick-figure Explainer from Lemo-Opuscar, rebuilt here; no code copied. The glow and rim-light approach follows Silhouette Rhythm and Neon Tubes in the same library.
+Library helpers used: core/lib.js (easing, seeded random, noise), core/audio/sfx.py (synthesis helpers), core/render/* (rendering, mux). Lemo-Opuscar is MIT-licensed; see its LICENSE.
+Type: Lilita One, SIL Open Font License 1.1, from core/fonts/ in the library.
+Sound: synthesised by demo/mix.py; no samples.
+Reference: a stick-figure hero-versus-villain group image supplied by the user, used for mood and colour only; no part of it is reproduced.

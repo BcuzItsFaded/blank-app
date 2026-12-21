@@ -1,0 +1,11 @@
+{
+ "slug": "shadow-heroes",
+ "en": "Shadow Heroes",
+ "cn": "暗影英雄",
+ "based_on": "stick-explainer",
+ "borrows": ["silhouette-rhythm", "neon-tubes"],
+ "library_version": "439b98a",
+ "created": "2026-12-21",
+ "line": "Black-bodied stick heroes and villains with glowing eyes and one costume piece each, rim-lit in two colour camps on a night city of rubble, drawn entirely in code.",
+ "line_cn": "黑色躯体、发光眼睛、每人一件标志服饰的火柴人英雄与反派，按两大阵营的颜色勾边发光，站在夜城废墟上，全部用代码绘制。"
+}
