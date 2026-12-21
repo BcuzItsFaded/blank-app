@@ -51,18 +51,21 @@ SCN.warning = (t, u) => {
   if (t >= T.push - .4) {   // the village square: figures in their doorways, one with the wrong shadow
     const a = ez(t, T.push - .4, T.push + .6); g.save(); g.globalAlpha = a; lite('lamp'); AMB = 'rgba(10,12,40,.34)'; RIMC = 'rgba(255,175,100,.8)';
     const zc = 1 + .05 * seg(t, T.push, T.push + 6); g.translate(540, 1100); g.scale(zc, zc); g.translate(-540, -1100);
-    sky(t, 1400, '#010208', '#070d24', '#0e1838', { clouds: 0 }); stars(t, 800, 90); moon(240, 360, 110); ridge(1010, 80, '#070b1e', 4.4, .004);
+    sky(t, 1400, '#010208', '#070d24', '#0e1838', { clouds: 0 }); stars(t, 800, 90); moon(780, 463, 150); ridge(1010, 80, '#070b1e', 4.4, .004);
     const base = 1380; church(560, 1150, .9);
     adobe(160, base, 340, 560, { lit: 0, win: [.0], wall: '#15152c', tile: '#1c0e18' }); adobe(900, base, 380, 620, { lit: 1, win: [-.22], wall: '#1b1a30', tile: '#1c0e18', doorX: .18 * 380 });
-    papel(t, 520, 330, 740, 6); papel(t, 600, 720, 1000, 5);
+    papel(t, 600, 80, 520, 6); papel(t, 700, 560, 760, 3);
     ground(base, '#02030a', '#0a0f22'); cobbles(base + 10, .25);
     const lx = 540, ly = 760; WARM = { x: lx, y: ly, r: 640, a: .30 }; g.save(); g.globalCompositeOperation = 'lighter'; glow(lx, ly, 640, 'rgba(255,170,60,A)', .26); g.restore(); lamp(lx, base, base - ly, t);
     const vl = [[165, 2.15, 'vilM', 0], [370, 1.85, 'vilW', 1], [735, 2.05, 'vilM2', 2], [950, 1.9, 'vilW2', 3]];
     vl.forEach(([vx, s, of, i]) => { const dx = vx - lx, shl = dx * 1.5, wr = i === 2 && t > T.shadow_dog;
       g.save(); g.globalAlpha = .55 * a; g.fillStyle = '#000'; g.beginPath(); g.ellipse(vx + shl * .8, base + 40, 40 + Math.abs(shl) * .25, 14, 0, 0, 7); g.fill();
       if (wr) { const k = ez(t, T.shadow_dog, T.shadow_dog + .5); g.globalAlpha = k * .95; g.save(); g.translate(vx + (dx > 0 ? 220 : -220), base + 40); g.scale(dx > 0 ? 1 : -1, .35); g.scale(2, 2); beastShadow(); g.restore() } g.restore();
-      const turn = i === 1 ? ez(t, T.shadow_dog + .4, T.shadow_dog + 1.2) * .5 : 0;
-      man(vx, base, { outfit: of, s, seed: i, eyes: 1, mouth: i === 3 ? 1 : 4, look: dx > 0 ? -.6 : .6, brow: i === 2 ? 0 : 0, flip: dx > 0 ? -1 : 1, la: [.06, .05 + (i === 1 ? .5 : 0)], ra: [-.06, -.05], idle: 1, amb: 'rgba(8,10,36,.46)', tilt: turn * .2 }) });
+      const pulse = Math.pow(Math.max(0, Math.sin(t * .55 + i * 2.3)), 8), wr2 = i === 2 && t > T.shadow_dog + .8, kk = i === 2 ? ez(t, T.shadow_dog + .8, T.shadow_dog + 2.2) : 0;
+      const gz = Math.sin(t * .45 + i * 1.7) * .8 * (1 - kk), shift = Math.sin(t * .6 + i * 1.9) * .05;
+      man(vx, base, { outfit: of, s, seed: i, eyes: 1, mouth: wr2 ? 1 : (i === 3 ? 1 : 4), look: wr2 ? 0 : gz, brow: 0, flip: dx > 0 ? -1 : 1,
+        la: [.06 - (i % 2 ? 0 : pulse * 2.1), .05 - (i % 2 ? 0 : pulse * 1.2)], ra: [-.06 - (i === 1 ? pulse * .5 : 0), -.05 - (i === 1 ? pulse * 2.3 : 0)],
+        ll: [.05 + shift, .05 + shift], rl: [-.05 + shift, -.05 + shift], lean: shift * .35 * (1 - kk), tilt: wr2 ? kk * .22 : Math.sin(t * .5 + i) * .06, idle: 1.6, amb: 'rgba(8,10,36,.46)' }) });
     fog(t, 1400, 260, .22, 2); motes(t, 22, .3, '255,200,140', 600, 1400, .5); g.restore();
   }
 };
