@@ -45,17 +45,35 @@ function figure(P,lw,mood){
 }
 function face(P,m,lw){
   const [hx,hy,r]=P.head;X.save();X.translate(hx,hy);X.rotate(P.tilt||0);X.strokeStyle=INK;X.fillStyle=INK;X.lineCap='round';X.lineJoin='round';
+  const wedge=(x0,y0,x1,y1,w0,w1)=>{const a=Math.atan2(y1-y0,x1-x0)+Math.PI/2,c=Math.cos(a),s=Math.sin(a);X.beginPath();X.moveTo(x0+c*w0,y0+s*w0);X.lineTo(x1+c*w1,y1+s*w1);X.lineTo(x1-c*w1,y1-s*w1);X.lineTo(x0-c*w0,y0-s*w0);X.closePath();X.fill();};
   if(m==='angry'){
-    X.lineWidth=lw*1.1;X.beginPath();X.moveTo(-r*.62,-r*.28);X.lineTo(-r*.12,-r*.02);X.moveTo(r*.62,-r*.26);X.lineTo(r*.12,-r*.02);X.stroke(); // brows
-    for(const s of[-1,1]){X.beginPath();X.arc(s*r*.34,r*.1,r*.1,0,7);X.fill();}
-    // gritted teeth: rounded box with a grid
-    const bw=r*1.0,bh=r*.52,bx=-bw*.5+r*.06,by=r*.32;X.fillStyle=PAPER;X.lineWidth=lw*.8;X.beginPath();X.roundRect(bx,by,bw,bh,r*.14);X.fill();X.stroke();
-    X.lineWidth=lw*.35;X.beginPath();for(let i=1;i<5;i++){X.moveTo(bx+bw*i/5,by);X.lineTo(bx+bw*i/5,by+bh);}X.moveTo(bx,by+bh/2);X.lineTo(bx+bw,by+bh/2);X.stroke();
-  }else{ // shocked: big eyes with tiny pupils, open mouth
-    X.fillStyle=PAPER;X.lineWidth=lw*.8;
-    for(const [ex,ey,er] of[[-r*.36,-r*.12,r*.3],[r*.4,-r*.05,r*.36]]){X.beginPath();X.arc(ex,ey,er,0,7);X.fill();X.stroke();X.fillStyle=INK;X.beginPath();X.arc(ex-er*.18,ey-er*.22,er*.2,0,7);X.fill();X.fillStyle=PAPER;}
-    X.lineWidth=lw*.7;X.beginPath();X.moveTo(-r*.7,-r*.6);X.lineTo(-r*.12,-r*.5);X.stroke(); // brow
-    X.beginPath();X.ellipse(r*.02,r*.5,r*.24,r*.3,.2,0,7);X.fillStyle='#d83a3a';X.fill();X.lineWidth=lw*.8;X.stroke();
+    // brows: thick wedges, tallest at the outer end, plunging to the nose
+    wedge(-r*.74,-r*.46,-r*.1,-r*.02,r*.085,r*.04);wedge(r*.74,-r*.4,r*.1,-r*.02,r*.085,r*.04);
+    // small hard eyes tucked under the brows
+    for(const s of[-1,1]){X.beginPath();X.ellipse(s*r*.36,r*.09,r*.085,r*.1,0,0,7);X.fill();}
+    // frown wrinkles between brows and at the nose
+    X.lineWidth=lw*.28;X.beginPath();X.moveTo(-r*.07,-r*.2);X.lineTo(-r*.04,r*.06);X.moveTo(r*.07,-r*.2);X.lineTo(r*.04,r*.06);X.moveTo(-r*.5,r*.32);X.quadraticCurveTo(-r*.6,r*.42,-r*.62,r*.5);X.moveTo(r*.5,r*.32);X.quadraticCurveTo(r*.6,r*.42,r*.62,r*.5);X.stroke();
+    // snarl: wide D-shaped mouth, two rows of teeth with a dark gap between, lip curve at the bottom
+    const mx0=-r*.66,mx1=r*.66,my0=r*.3,my1=r*.82;
+    X.beginPath();X.moveTo(mx0,my0+r*.06);X.quadraticCurveTo(0,my0-r*.1,mx1,my0+r*.02);X.quadraticCurveTo(mx1+r*.04,my1*.9,r*.34,my1);X.quadraticCurveTo(0,my1+r*.12,-r*.36,my1-r*.02);X.quadraticCurveTo(mx0-r*.04,my1*.8,mx0,my0+r*.06);X.closePath();
+    X.fillStyle=PAPER;X.fill();X.lineWidth=lw*.85;X.stroke();
+    X.save();X.clip();X.lineWidth=lw*.32;X.beginPath();
+    for(let i=1;i<7;i++){const x=mx0+(mx1-mx0)*i/7;X.moveTo(x,my0-r*.1);X.lineTo(x,my1+r*.1);}
+    X.stroke();X.lineWidth=lw*.5;X.beginPath();X.moveTo(mx0,(my0+my1)/2+r*.02);X.lineTo(mx1,(my0+my1)/2-r*.02);X.stroke();X.restore();
+  }else{
+    // shock: brows flying up, one huge and one big staring eye, pupils tiny and looking up-left, wide open red mouth with a tongue
+    X.lineWidth=lw*.8;
+    X.beginPath();X.moveTo(-r*.78,-r*.5);X.quadraticCurveTo(-r*.5,-r*.7,-r*.18,-r*.56);X.stroke();
+    X.beginPath();X.moveTo(r*.1,-r*.66);X.quadraticCurveTo(r*.42,-r*.9,r*.8,-r*.62);X.stroke();
+    X.fillStyle=PAPER;
+    for(const [ex,ey,er,pr] of[[-r*.38,-r*.12,r*.3,r*.1],[r*.42,-r*.1,r*.4,r*.13]]){
+      X.lineWidth=lw*.85;X.beginPath();X.arc(ex,ey,er,0,7);X.fill();X.stroke();
+      X.fillStyle=INK;X.beginPath();X.arc(ex-er*.28,ey-er*.3,pr,0,7);X.fill();X.fillStyle=PAPER;}
+    X.beginPath();X.ellipse(r*.02,r*.56,r*.3,r*.36,.15,0,7);X.fillStyle='#c8322e';X.fill();X.lineWidth=lw*.85;X.stroke();
+    X.save();X.beginPath();X.ellipse(r*.02,r*.56,r*.3,r*.36,.15,0,7);X.clip();
+    X.fillStyle='#f08a7a';X.beginPath();X.ellipse(r*.06,r*.82,r*.22,r*.2,0,0,7);X.fill();
+    X.fillStyle=PAPER;X.fillRect(-r*.3,r*.16,r*.64,r*.1);X.restore();
+    X.lineWidth=lw*.3;X.beginPath();X.moveTo(r*.62,r*.28);X.lineTo(r*.78,r*.22);X.moveTo(r*.62,r*.4);X.lineTo(r*.8,r*.4);X.stroke(); // cheek stress lines
   }
   X.restore();
 }
