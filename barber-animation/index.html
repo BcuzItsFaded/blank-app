@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Barber Oops</title>
+<style>html,body{margin:0;background:#111}svg{display:block;width:540px;height:960px}</style></head>
+<body>
+<svg id="s" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <clipPath id="hairClip"><path id="hairShape" d="M222 640 C205 560 235 520 320 520 C405 520 435 560 418 640 C410 600 395 580 370 572 C340 590 300 590 270 572 C245 580 230 600 222 640Z"/></clipPath>
+  <clipPath id="clipperClip"><rect x="-30" y="-14" width="60" height="28" rx="6"/></clipPath>
+</defs>
+<!-- wall + floor -->
+<rect width="540" height="960" fill="#f2d9a8"/>
+<g opacity=".5"><rect x="0" y="0" width="540" height="60" fill="#c0392b"/>
+ <g id="stripes"></g></g>
+<text x="270" y="130" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="44" fill="#7b3f1d" letter-spacing="4">FADE &amp; CO.</text>
+<!-- mirror -->
+<rect x="360" y="200" width="150" height="220" rx="75" fill="#bfe6f2" stroke="#8a5a2b" stroke-width="10"/>
+<path d="M385 260 L430 215 M385 320 L475 220" stroke="#fff" stroke-width="8" opacity=".6" stroke-linecap="round"/>
+<!-- pole -->
+<g transform="translate(40,170)"><rect width="34" height="220" rx="17" fill="#fff" stroke="#555" stroke-width="3"/>
+<g id="pole" clip-path="inset(0 round 17px)"></g></g>
+<rect x="0" y="880" width="540" height="80" fill="#6b4a2f"/>
+<rect x="0" y="880" width="540" height="8" fill="#4d3320"/>
+
+<!-- chair -->
+<rect x="215" y="690" width="210" height="190" rx="30" fill="#8b1e2d"/>
+<rect x="190" y="840" width="260" height="40" rx="14" fill="#444"/>
+
+<!-- client -->
+<g id="client">
+  <path d="M215 720 Q320 690 425 720 L470 900 L170 900Z" fill="#3a6ea5"/>
+  <rect x="290" y="710" width="60" height="40" fill="#e8b48a"/>
+  <path d="M255 725 Q320 765 385 725 L395 745 Q320 790 245 745Z" fill="#2d5782"/>
+  <ellipse cx="226" cy="650" rx="16" ry="24" fill="#e8b48a"/><ellipse cx="414" cy="650" rx="16" ry="24" fill="#e8b48a"/>
+  <circle cx="320" cy="640" r="95" fill="#f0bf96"/>
+  <!-- hair -->
+  <path d="M222 640 C205 560 235 520 320 520 C405 520 435 560 418 640 C410 600 395 580 370 572 C340 590 300 590 270 572 C245 580 230 600 222 640Z" fill="#4a2c17"/>
+  <g clip-path="url(#hairClip)">
+    <rect id="stripe1" x="250" y="548" width="0" height="30" fill="#f0bf96"/>
+    <path id="patch" d="M240 560 L270 535 L300 548 L335 530 L372 545 L400 560 L395 600 L360 590 L320 604 L280 592 L248 600Z" fill="#f0bf96" transform-origin="320 570"/>
+  </g>
+  <path id="tuft" d="M262 560 C250 520 270 500 290 520" stroke="#4a2c17" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- face -->
+  <g id="cEyes">
+    <circle cx="285" cy="655" r="15" fill="#fff"/><circle cx="355" cy="655" r="15" fill="#fff"/>
+    <circle id="cp1" cx="285" cy="655" r="7" fill="#222"/><circle id="cp2" cx="355" cy="655" r="7" fill="#222"/>
+    <rect id="cl1" x="268" y="638" width="34" height="0" fill="#f0bf96"/><rect id="cl2" x="338" y="638" width="34" height="0" fill="#f0bf96"/>
+  </g>
+  <path id="cb1" stroke="#3a2012" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path id="cb2" stroke="#3a2012" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path id="cMouth" stroke="#7a2e2e" stroke-width="6" stroke-linecap="round" fill="#7a2e2e"/>
+  <ellipse id="tear" cx="270" cy="685" rx="5" ry="8" fill="#6ec6ff" opacity="0"/>
+</g>
+
+<!-- falling hair -->
+<g id="hairs"></g>
+
+<!-- barber -->
+<g id="barber">
+  <rect x="80" y="520" width="150" height="380" rx="45" fill="#fff"/>
+  <rect x="105" y="600" width="100" height="300" rx="20" fill="#222"/>
+  <path d="M130 520 L155 575 L180 520Z" fill="#c0392b"/>
+  <rect x="135" y="475" width="40" height="50" fill="#e8b48a"/>
+</g>
+<path id="armL1" stroke="#fff" stroke-width="34" stroke-linecap="round" fill="none"/>
+<path id="armL2" stroke="#e8b48a" stroke-width="26" stroke-linecap="round" fill="none"/>
+<circle id="handL" r="19" fill="#e8b48a"/>
+<path id="armR1" stroke="#fff" stroke-width="34" stroke-linecap="round" fill="none"/>
+<path id="armR2" stroke="#e8b48a" stroke-width="26" stroke-linecap="round" fill="none"/>
+<g id="clipper">
+  <rect x="-30" y="-14" width="60" height="28" rx="6" fill="#2b2b2b"/>
+  <rect x="-34" y="-8" width="12" height="16" fill="#bbb"/>
+  <g stroke="#555" stroke-width="2"><path d="M-30 -8 v16 M-26 -8 v16"/></g>
+  <circle cx="14" cy="0" r="5" fill="#e74c3c"/>
+  <g id="buzz" stroke="#555" stroke-width="3" stroke-linecap="round"><path d="M-44 -14 l-8 -6 M-46 0 l-12 0 M-44 14 l-8 6"/></g>
+</g>
+<circle id="handR" r="19" fill="#e8b48a"/>
+
+<g id="bhead">
+  <ellipse cx="82" cy="430" rx="14" ry="22" fill="#e8b48a" transform="translate(66,0)"/>
+  <circle cx="150" cy="430" r="70" fill="#f0c9a2"/>
+  <path d="M80 415 C80 345 150 345 150 360 C150 345 220 345 220 415 C205 385 190 375 150 375 C110 375 95 385 80 415Z" fill="#222"/>
+  <rect x="88" y="342" width="124" height="16" rx="8" fill="#222"/>
+  <!-- cheeks -->
+  <circle cx="108" cy="458" r="12" fill="#ff8a80" opacity=".55"/><circle cx="192" cy="458" r="12" fill="#ff8a80" opacity=".55"/>
+  <circle cx="125" cy="425" r="17" fill="#fff"/><circle cx="175" cy="425" r="17" fill="#fff"/>
+  <circle id="bp1" cx="125" cy="425" r="8" fill="#222"/><circle id="bp2" cx="175" cy="425" r="8" fill="#222"/>
+  <rect id="bl1" x="106" y="406" width="38" height="0" fill="#f0c9a2"/><rect id="bl2" x="156" y="406" width="38" height="0" fill="#f0c9a2"/>
+  <path id="bb1" stroke="#222" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path id="bb2" stroke="#222" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M122 450 Q150 440 178 450 Q150 458 122 450Z" fill="#222"/>
+  <path id="bMouth" stroke="#7a2e2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <ellipse id="sw1" rx="6" ry="9" fill="#6ec6ff" opacity="0"/>
+  <ellipse id="sw2" rx="6" ry="9" fill="#6ec6ff" opacity="0"/>
+  <ellipse id="sw3" rx="6" ry="9" fill="#6ec6ff" opacity="0"/>
+</g>
+
+<g id="oops" opacity="0" transform-origin="270 250">
+  <text x="270" y="270" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="90" fill="#ffeb3b" stroke="#222" stroke-width="8" paint-order="stroke" transform="rotate(-8 270 250)">OOPS!</text>
+</g>
+</svg>
+<script>
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const sm=x=>{x=clamp(x);return x*x*(3-2*x)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const seg=(t,a,b)=>sm((t-a)/(b-a));
+// bg stripes
+for(let i=0;i<14;i++){const r=document.createElementNS(NS,'rect');r.setAttribute('x',i*40);r.setAttribute('y',0);r.setAttribute('width',20);r.setAttribute('height',60);r.setAttribute('fill','#fff');$('stripes').appendChild(r)}
+for(let i=0;i<8;i++){const p=document.createElementNS(NS,'path');p.setAttribute('d',`M-10 ${i*36} l50 -40 l0 18 l-50 40z`);p.setAttribute('fill','#d62828');$('pole').appendChild(p)}
+// rng + hair particles
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const P=[];
+for(let i=0;i<90;i++){
+  const ts=1.2+rnd()*2.2;
+  const sx= ts<2.2 ? lerp(380,250,(ts-1.2)/1.0)+ (rnd()-.5)*20 : 250+rnd()*150;
+  P.push({ts,sx,sy:552+rnd()*20,vx:(rnd()-.5)*110,vy:-30-rnd()*50,rot:rnd()*360,vr:(rnd()-.5)*500,sz:4+rnd()*7,floor:895+rnd()*40,el:null});
+}
+P.forEach(p=>{const e=document.createElementNS(NS,'ellipse');e.setAttribute('fill','#4a2c17');e.setAttribute('rx',p.sz);e.setAttribute('ry',p.sz*.35);$('hairs').appendChild(e);p.el=e});
+
+function elbow(S,T,sign,l1=100,l2=100){
+  let dx=T[0]-S[0],dy=T[1]-S[1];let d=Math.hypot(dx,dy);const m=l1+l2-1;
+  if(d>m){T=[S[0]+dx*m/d,S[1]+dy*m/d];dx=T[0]-S[0];dy=T[1]-S[1];d=m}
+  d=Math.max(d,20);
+  const ux=dx/d,uy=dy/d,a=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-a*a));
+  return {E:[S[0]+ux*a-uy*h*sign,S[1]+uy*a+ux*h*sign],T};
+}
+function setArm(id1,id2,hid,S,T,sign){
+  const r=elbow(S,T,sign);
+  $(id1).setAttribute('d',`M${S[0]} ${S[1]} L${r.E[0]} ${r.E[1]}`);
+  $(id2).setAttribute('d',`M${r.E[0]} ${r.E[1]} L${r.T[0]} ${r.T[1]}`);
+  $(hid).setAttribute('cx',r.T[0]);$(hid).setAttribute('cy',r.T[1]);
+  return r.T;
+}
+function blink(t,times){for(const b of times){const k=t-b;if(k>0&&k<.18)return Math.sin(k/.18*Math.PI)}return 0}
+
+function render(t){
+  const panic=seg(t,2.45,2.9);               // 0 -> 1 after slip
+  const jit=(f,a)=>Math.sin(t*f)*a;
+  // ---- right (clipper) arm target
+  let R;
+  if(t<0.9){const k=sm(t/0.9);R=[lerp(230,380,k*k),lerp(740,552,sm(Math.min(1,k*2)))]}
+  else if(t<1.2){R=[380+jit(40,1.5),552+jit(33,1.5)]}
+  else if(t<2.2){const k=(t-1.2);R=[lerp(380,250,k)+jit(60,2),552+jit(70,3)]}
+  else if(t<2.5){R=[250+jit(25,2),552+jit(25,2)]}
+  else if(t<2.75){const k=seg(t,2.5,2.75);R=[lerp(250,300,k),lerp(552,608,k)]}
+  else if(t<3.1){const k=seg(t,2.75,3.1);R=[lerp(300,205,k),lerp(608,470,k)]}
+  else {R=[205+jit(45,5),470+jit(38,6)]}
+  // ---- left arm
+  let L;
+  if(t<2.4)L=[70+jit(3,8),730+jit(4,6)];
+  else{const k=seg(t,2.4,2.95);L=[lerp(70,125,k)+(k>.9?jit(50,4):0),lerp(730,395,k)+(k>.9?jit(44,4):0)]}
+  const Sr=[200,575],Sl=[110,575];
+  const hr=setArm('armR1','armR2','handR',Sr,R,1);
+  setArm('armL1','armL2','handL',Sl,L,-1);
+  // clipper pose
+  const ang=t<2.5?-8+jit(60,3):(t<2.9?lerp(-8,40,seg(t,2.5,2.9)):40+jit(30,8));
+  $('clipper').setAttribute('transform',`translate(${hr[0]+24},${hr[1]-8}) rotate(${ang})`);
+  const on=(t>1.0&&t<3.0)||(t>=3.0&&t<3.3);
+  $('buzz').setAttribute('opacity',on&&Math.sin(t*90)>0?1:0);
+  // ---- stripe 1 (clipper cuts)
+  const sx0=380,cur=clamp(R[0]+14,250,380);
+  const w=t<1.2?0:(t<2.2?sx0-cur:(sx0-250));
+  $('stripe1').setAttribute('x',sx0-w);$('stripe1').setAttribute('width',Math.max(0,w+0));
+  $('stripe1').setAttribute('x',380-w);
+  // patch
+  const pk=seg(t,2.5,2.85);
+  $('patch').setAttribute('transform',`translate(320 570) scale(${pk}) translate(-320 -570)`);
+  $('patch').setAttribute('opacity',pk>0?1:0);
+  // tuft flop
+  $('tuft').setAttribute('transform',`rotate(${t<2.9?0:jit(8,10)-6} 262 560)`);
+  // ---- barber head shake/tremble
+  const nerv=seg(t,1.0,1.6);
+  const trem=nerv*(0.8+panic*2.2);
+  const bx=jit(47,trem)+(panic?jit(23,panic*3):0), by=jit(37,trem*0.7)+Math.sin(t*3)*2;
+  $('bhead').setAttribute('transform',`translate(${bx},${by})`);
+  // pupils (look at hair, then dart)
+  const look=t<2.5?[5,3]:[4+jit(20,4),0+jit(17,3)];
+  [['bp1',125],['bp2',175]].forEach(([id,x])=>{$(id).setAttribute('cx',x+look[0]);$(id).setAttribute('cy',425+look[1])});
+  // eyelids / blinking
+  let bb=blink(t,[0.6,1.9,3.4,4.5]);
+  const bwide=panic>.3?0:0; // eyes stay wide when panicking (no squint)
+  ['bl1','bl2'].forEach(id=>{$(id).setAttribute('height',bb*34)});
+  // eyebrows: worried
+  const wr=0.5+nerv*0.5+panic*0.6;
+  const up=panic*8+Math.sin(t*20)*panic*2;
+  $('bb1').setAttribute('d',`M100 ${402-up+4*(1-wr)} L140 ${384-up-8*wr}`);
+  $('bb2').setAttribute('d',`M200 ${402-up+4*(1-wr)} L160 ${384-up-8*wr}`);
+  // wobbly mouth
+  let pts=[];const n=9,amp=1.5+nerv*3+panic*3;
+  for(let i=0;i<n;i++){const x=125+i*(50/(n-1)),yb=485+Math.sin(i/(n-1)*Math.PI)*(-3)*(1-panic);
+    pts.push(`${x},${yb+Math.sin(i*1.9+t*(24+panic*14))*amp*(i>0&&i<n-1?1:0.3)}`)}
+  $('bMouth').setAttribute('d','M'+pts.join(' L'));
+  // sweat drops
+  [[0,2.3,118,380],[1,2.9,185,376],[2,3.6,150,372]].forEach(([i,t0,x,y])=>{
+    const e=$('sw'+(i+1)),k=t-t0;
+    if(k>0){const f=(k%1.1)/1.1;e.setAttribute('cx',x);e.setAttribute('cy',y+f*55);e.setAttribute('opacity',clamp(1-f*1.1)*.9)}else e.setAttribute('opacity',0);
+  });
+  // ---- client face
+  const cb=blink(t,[0.9,2.2,3.9,4.7]);
+  const shock=seg(t,2.5,2.8);
+  const ch=cb*(1-shock)*30;
+  ['cl1','cl2'].forEach(id=>$(id).setAttribute('height',ch));
+  const cpx=t<1.2?0:(t<2.5?2:-6),cpy=t<1.2?0:(t<2.5?-5:2+jit(30,1));
+  $('cp1').setAttribute('cx',285+cpx);$('cp2').setAttribute('cx',355+cpx);$('cp1').setAttribute('cy',655+cpy);$('cp2').setAttribute('cy',655+cpy);
+  const r=15+shock*5;
+  $('cEyes').children[0].setAttribute('r',r);$('cEyes').children[1].setAttribute('r',r);
+  $('cp1').setAttribute('r',7-shock*3);$('cp2').setAttribute('r',7-shock*3);
+  const clr=t<2.5?0:shock;
+  $('cb1').setAttribute('d',`M260 ${628-clr*14} L305 ${634-clr*18}`);
+  $('cb2').setAttribute('d',`M380 ${628-clr*14} L335 ${634-clr*18}`);
+  // client mouth: calm smile -> O -> wobbly frown
+  const mo=$('cMouth');
+  if(t<2.5){mo.setAttribute('d','M295 695 Q320 712 345 695');mo.setAttribute('fill','none')}
+  else{const o=seg(t,2.5,2.8),qw=jit(35,2)*(t>3?1:0);
+    mo.setAttribute('d',`M${320-lerp(25,16,o)} ${700} Q${320} ${lerp(712,670,o)+qw} ${320+lerp(25,16,o)} 700 Q320 ${lerp(712,740,o)+qw} ${320-lerp(25,16,o)} 700Z`);
+    mo.setAttribute('fill','#7a2e2e')}
+  const tk=clamp((t-3.4)/.8);$('tear').setAttribute('opacity',tk*(1-0));$('tear').setAttribute('cy',685+((t-3.4)*45%40)*(tk>0?1:0));
+  $('client').setAttribute('transform',`translate(${t>2.5?jit(45,2.5)*(t>2.6?1:0):0},0)`);
+  // ---- hair particles
+  P.forEach(p=>{
+    const k=t-p.ts;
+    if(k<0){p.el.setAttribute('opacity',0);return}
+    const g=520;let y=p.sy+p.vy*k+.5*g*k*k,x=p.sx+p.vx*k+Math.sin(k*6+p.rot)*10;
+    if(y>p.floor)y=p.floor;
+    const rot=y>=p.floor?p.rot:p.rot+p.vr*k;
+    p.el.setAttribute('opacity',1);
+    p.el.setAttribute('transform',`translate(${x},${y}) rotate(${rot})`);
+  });
+  // ---- OOPS
+  const ok=seg(t,3.2,3.5);const sc=ok*(1+.08*Math.sin((t-3.5)*8)*(t>3.5?1:0));
+  $('oops').setAttribute('opacity',ok);
+  $('oops').setAttribute('transform',`translate(270 250) scale(${sc||0.001}) translate(-270 -250)`);
+}
+window.render=render;render(0);
+</script>
+</body></html>
