@@ -1,0 +1,4 @@
+Stickman Chronicles demo
+Fonts (SIL Open Font License 1.1), fetched from Google Fonts by fetch_fonts.mjs: Anton (Vernon Adams), Bangers (Vernon Adams).
+Techniques and rendering tools adapted from Lemo-Opuscar (https://github.com/lemomo-ai/lemo-opuscar), MIT notice: see its LICENSE.
+Sound: synthesized in music.py (numpy); no samples.

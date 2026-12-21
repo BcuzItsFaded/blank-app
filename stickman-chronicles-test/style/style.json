@@ -1,0 +1,12 @@
+{
+ "slug": "stickman-chronicles",
+ "en": "Stickman Chronicles",
+ "cn": "火柴人编年史",
+ "based_on": "halftone-dossier",
+ "borrows": ["risograph", "pop-art"],
+ "size": "1080x1920",
+ "library_version": "439b98a",
+ "created": "2026-12-21",
+ "line": "Comic-book stickman fights, printed: thick ink lines, purple and orange plates off-register, halftone dots and WHAM! bursts, animated smoothly in code.",
+ "line_cn": "印出来的漫画火柴人打斗：粗墨线、错位的紫橙色版、网点和 WHAM! 爆炸字，全部用代码做成流畅动画。"
+}
