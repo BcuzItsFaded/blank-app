@@ -1,0 +1,305 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #05070f; }
+    #forest-svg { width: 100%; height: 100%; display: block; }
+  </style>
+  <div id="root" data-composition-id="forest" data-width="1920" data-height="1080">
+    <svg id="forest-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+      <defs>
+        <linearGradient id="f-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a1030" /><stop offset=".55" stop-color="#1d3a55" /><stop offset=".85" stop-color="#3d6a6c" /><stop offset="1" stop-color="#1c3536" />
+        </linearGradient>
+        <radialGradient id="f-moonglow"><stop offset="0" stop-color="#e8f4d8" stop-opacity=".75" /><stop offset=".25" stop-color="#9fd0bd" stop-opacity=".3" /><stop offset="1" stop-color="#9fd0bd" stop-opacity="0" /></radialGradient>
+        <radialGradient id="f-lamp"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9" /><stop offset=".3" stop-color="#ff9d3c" stop-opacity=".35" /><stop offset="1" stop-color="#ff7a1a" stop-opacity="0" /></radialGradient>
+        <radialGradient id="f-eye"><stop offset="0" stop-color="#d9ff8a" stop-opacity=".8" /><stop offset="1" stop-color="#8dff5a" stop-opacity="0" /></radialGradient>
+        <linearGradient id="f-fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0a8" stop-opacity="0" /><stop offset=".6" stop-color="#7fb0a8" stop-opacity=".38" /><stop offset="1" stop-color="#7fb0a8" stop-opacity="0" /></linearGradient>
+        <radialGradient id="f-vig" cx=".5" cy=".55" r=".72"><stop offset=".5" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".8" /></radialGradient>
+        <filter id="f-soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+      </defs>
+
+      <rect width="1920" height="1080" fill="url(#f-sky)" />
+      <g id="f-L0"><circle cx="1330" cy="230" r="330" fill="url(#f-moonglow)" /><circle cx="1330" cy="230" r="78" fill="#eef5dc" /><circle cx="1305" cy="212" r="17" fill="#d5e2c6" /><circle cx="1354" cy="254" r="11" fill="#d5e2c6" /></g>
+      <g id="f-L1"></g>
+      <rect id="f-fog1" x="-200" y="520" width="2320" height="400" fill="url(#f-fog)" />
+      <g id="f-L2"></g>
+      <g id="f-fogA" filter="url(#f-soft)" fill="#8fc0b4" opacity=".14"></g>
+      <g id="f-L3">
+        <path d="M-300 905 C200 870 500 915 960 890 C1400 868 1750 900 2220 875 L2220 1300 L-300 1300Z" fill="#0f1a1d" />
+        <path d="M-300 965 C300 920 700 925 1000 940 C1400 960 1800 935 2220 950 L2220 1030 C1700 1010 1300 1050 900 1010 C500 975 100 1030 -300 1050Z" fill="#1d2b29" />
+        <g id="f-trees"></g>
+        <g id="f-traveler"></g>
+      </g>
+      <g id="f-fogB" filter="url(#f-soft)" fill="#6f9f97" opacity=".16"></g>
+      <g id="f-L4" fill="#04060a"></g>
+      <rect id="f-dark" width="1920" height="1080" fill="#02040a" opacity="0" />
+      <g id="f-lampglow" style="mix-blend-mode: screen"><circle r="360" fill="url(#f-lamp)" /></g>
+      <g id="f-eyes"></g>
+      <g id="f-flies" fill="#e6ffb0"></g>
+      <rect width="1920" height="1080" fill="url(#f-vig)" />
+      <rect id="f-fade" width="1920" height="1080" fill="#000" />
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (id) => document.querySelector("#f-" + id);
+      const el = (parent, tag, attrs = {}) => {
+        const n = document.createElementNS(NS, tag);
+        for (const k in attrs) n.setAttribute(k, attrs[k]);
+        parent.appendChild(n);
+        return n;
+      };
+      const set = (n, k, v) => n.setAttribute(k, v);
+      let seed = 7;
+      const rnd = (a = 0, b = 1) => a + (b - a) * ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const clamp = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => clamp((t - a) / (b - a));
+      const ease = (p) => p * p * (3 - 2 * p);
+      const lerp = (a, b, p) => a + (b - a) * p;
+
+      // a tapering trunk with root flare
+      const trunkPath = (w, h, bend) =>
+        `M${-w * 1.05} 20 C${-w * 0.5} -10 ${-w * 0.55} ${-h * 0.2} ${-w * 0.45 + bend} ${-h * 0.55} L${-w * 0.3 + bend * 0.3} ${-h} L${w * 0.3 + bend * 0.3} ${-h} L${w * 0.48 + bend} ${-h * 0.55} C${w * 0.55} ${-h * 0.2} ${w * 0.5} -10 ${w * 1.1} 20 Z`;
+      // gnarled branch: recursive strokes
+      const branch = (g, x, y, ang, len, wid, color, depth) => {
+        const mx = x + Math.cos(ang + rnd(-0.35, 0.35)) * len * 0.55;
+        const my = y + Math.sin(ang + rnd(-0.35, 0.35)) * len * 0.55;
+        const ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len;
+        el(g, "path", { d: `M${x} ${y}Q${mx} ${my} ${ex} ${ey}`, stroke: color, "stroke-width": wid, "stroke-linecap": "round", fill: "none" });
+        if (depth > 0)
+          for (const s of [-1, 1]) branch(g, ex, ey, ang + s * rnd(0.35, 0.85), len * rnd(0.55, 0.75), wid * 0.55, color, depth - 1);
+      };
+      const simpleTree = (parent, x, y, w, h, color) => {
+        const g = el(parent, "g", { transform: `translate(${x} ${y})` });
+        el(g, "path", { d: trunkPath(w, h, rnd(-25, 25)), fill: color });
+        for (let i = 0; i < 4; i++) {
+          const s = i % 2 ? 1 : -1;
+          branch(g, s * w * 0.2, -h * rnd(0.45, 0.9), s > 0 ? rnd(-1.0, -0.2) : rnd(-2.9, -2.1), w * rnd(1.6, 2.8), w * 0.22, color, 2);
+        }
+      };
+
+      for (let i = 0; i < 17; i++) simpleTree($("L1"), i * 130 - 140 + rnd(-40, 40), 830, rnd(18, 32), rnd(520, 780), "#264a58");
+      for (let i = 0; i < 10; i++) simpleTree($("L2"), i * 235 - 160 + rnd(-50, 50), 885, rnd(30, 48), rnd(700, 950), "#152c37");
+
+      // hero trees: each hides a face on its far side
+      const specs = [
+        // x, base y, half width, face y, turn start, side the face comes from, lean
+        { x: 250, y: 930, w: 95, fy: -470, t: 7.0, side: -1, lean: 4.5 },
+        { x: 640, y: 895, w: 72, fy: -420, t: 8.3, side: -1, lean: 3 },
+        { x: 1290, y: 900, w: 82, fy: -450, t: 6.4, side: 1, lean: -4 },
+        { x: 1660, y: 940, w: 110, fy: -500, t: 7.6, side: 1, lean: -5 },
+      ];
+      const trees = specs.map((s, i) => {
+        const bark = "#0b161b";
+        const root = el($("trees"), "g");
+        const back = el(root, "g");
+        for (let k = 0; k < 5; k++) {
+          const d = k % 2 ? 1 : -1;
+          branch(back, d * s.w * 0.25, -rnd(560, 830), d > 0 ? rnd(-1.0, -0.15) : rnd(-3.0, -2.15), rnd(150, 250), s.w * 0.24, bark, 2);
+        }
+        const d = trunkPath(s.w, 1200, -s.side * 14);
+        const clip = el(root, "clipPath", { id: "f-clip" + i });
+        el(clip, "path", { d });
+        el(root, "path", { d, fill: bark });
+        const skin = el(root, "g", { "clip-path": `url(#f-clip${i})` });
+        const grain = el(skin, "g", { stroke: "#1c2e33", "stroke-width": 5, fill: "none", "stroke-linecap": "round" });
+        for (let k = 0; k < 46; k++) {
+          const gx = rnd(-s.w * 3, s.w * 3), gy = -rnd(0, 1000), l = rnd(40, 150);
+          el(grain, "path", { d: `M${gx} ${gy}q${rnd(-14, 14)} ${l / 2} ${rnd(-8, 8)} ${l}` });
+        }
+        const rim = el(root, "path", { d, fill: "none", stroke: "#4d8079", "stroke-width": 4, opacity: 0.45 });
+        const face = el(skin, "g");
+        const u = s.w;
+        // brow, sockets, knot nose, mouth
+        el(face, "path", { d: `M${-u * 0.75} ${-u * 0.28}Q${-u * 0.35} ${-u * 0.6} ${-u * 0.06} ${-u * 0.12}L0 ${u * 0.5}L${u * 0.06} ${-u * 0.12}Q${u * 0.35} ${-u * 0.6} ${u * 0.75} ${-u * 0.28}`, stroke: "#39575a", "stroke-width": u * 0.11, fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round" });
+        for (const e of [-1, 1]) el(face, "ellipse", { cx: e * u * 0.37, cy: 0, rx: u * 0.27, ry: u * 0.17, fill: "#010204", transform: `rotate(${-e * 14} ${e * u * 0.37} 0)` });
+        const mouth = el(face, "path", { fill: "#010204", stroke: "#39575a", "stroke-width": 4 });
+        // eyes live above the darkening layer so they stay lit
+        const eyeRoot = el($("eyes"), "g");
+        const eyes = [-1, 1].map((e) => {
+          const g = el(eyeRoot, "g");
+          el(g, "circle", { r: u * 0.45, fill: "url(#f-eye)" });
+          el(g, "ellipse", { rx: u * 0.15, ry: u * 0.085, fill: "#e4ff9a" });
+          const pupil = el(g, "ellipse", { rx: u * 0.035, ry: u * 0.075, fill: "#14240a" });
+          return { g, pupil, e };
+        });
+        return { ...s, root, back, grain, rim, face, mouth, eyes, eyeRoot };
+      });
+
+      // foreground framing
+      const fg = $("L4");
+      el(fg, "path", { d: "M-120 1100 C-40 800 -90 400 -40 -40 L110 -40 C60 380 140 800 210 1100Z" });
+      el(fg, "path", { d: "M1850 1100 C1900 760 1810 380 1880 -40 L2040 -40 L2040 1100Z" });
+      const fgb = el(fg, "g");
+      branch(fgb, 40, 140, 0.15, 260, 34, "#04060a", 3);
+      branch(fgb, 1880, 90, 2.9, 300, 38, "#04060a", 3);
+      for (let i = 0; i < 90; i++) {
+        const x = rnd(-60, 1980), h = rnd(30, 100);
+        el(fg, "path", { d: `M${x - 14} 1090Q${x - 4} ${1080 - h * 0.6} ${x + rnd(-24, 24)} ${1080 - h}Q${x + 6} ${1080 - h * 0.5} ${x + 14} 1090Z` });
+      }
+
+      const puffs = (g, n, y0, y1) =>
+        Array.from({ length: n }, () => {
+          const p = { x: rnd(0, 2400), y: rnd(y0, y1), v: rnd(10, 32) };
+          p.n = el(g, "ellipse", { rx: rnd(180, 380), ry: rnd(22, 52) });
+          return p;
+        });
+      const fogs = [...puffs($("fogA"), 9, 760, 870), ...puffs($("fogB"), 7, 940, 1050)];
+      const flies = Array.from({ length: 26 }, () => ({ x: rnd(100, 1820), y: rnd(380, 960), p: rnd(0, 6.28), v: rnd(0.4, 1.1), n: el($("flies"), "circle", { r: rnd(1.5, 3.5) }) }));
+
+      // ---- traveler rig (origin = between the feet) ----
+      const T = $("traveler");
+      const shadow = el(T, "ellipse", { rx: 95, ry: 14, fill: "#000", opacity: 0.45 });
+      const rig = el(T, "g");
+      const leg = (c) => ({ p: el(rig, "path", { stroke: c, "stroke-width": 22, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }), boot: el(rig, "path", { d: "M-13 -12h22q22 2 22 14h-44Z", fill: "#23140f" }) });
+      const legBack = leg("#2a2a44"), legFront = leg("#38385c");
+      const body = el(rig, "g");
+      const scarf = el(body, "path", { fill: "#d9a13b" });
+      el(body, "rect", { x: -70, y: -178, width: 48, height: 78, rx: 18, fill: "#6b4630" });
+      el(body, "rect", { x: -76, y: -196, width: 60, height: 24, rx: 12, fill: "#8a7a57" });
+      el(body, "path", { d: "M-28 -182C-55 -130 -62 -85 -68 -52Q0 -34 60 -54C48 -100 42 -150 24 -184Z", fill: "#8e2f3c" });
+      el(body, "path", { d: "M24 -184C42 -150 48 -100 60 -54Q38 -49 22 -47C28 -100 20 -150 4 -182Z", fill: "#b8473f" });
+      const head = el(body, "g");
+      el(head, "path", { d: "M-44 -4C-58 -62 -20 -100 16 -96C52 -92 60 -52 46 -8Q4 10 -44 -4Z", fill: "#8e2f3c" });
+      el(head, "path", { d: "M-44 -4C-58 -62 -20 -100 16 -96C-6 -108 -50 -112 -68 -76Q-52 -74 -46 -62Z", fill: "#7a2634" });
+      el(head, "ellipse", { cx: 18, cy: -46, rx: 29, ry: 34, fill: "#e9b48a" });
+      el(head, "path", { d: "M-8 -66Q12 -92 46 -66Q22 -70 8 -54Q4 -64 -8 -66Z", fill: "#3a2118" });
+      const eyeA = el(head, "ellipse", { fill: "#1b1210" }), eyeB = el(head, "ellipse", { fill: "#1b1210" });
+      const brow = el(head, "path", { stroke: "#3a2118", "stroke-width": 4, fill: "none", "stroke-linecap": "round" });
+      const lips = el(head, "path", { stroke: "#5a2620", "stroke-width": 3.5, "stroke-linecap": "round" });
+      el(body, "path", { d: "M-32 -190Q0 -168 30 -190L36 -170Q0 -148 -34 -170Z", fill: "#e8b249" });
+      const arm = el(body, "path", { stroke: "#b8473f", "stroke-width": 18, fill: "none", "stroke-linecap": "round" });
+      const hand = el(body, "circle", { r: 10, fill: "#e9b48a" });
+      const lantern = el(body, "g");
+      el(lantern, "path", { d: "M0 0v18M-13 24q13 -16 26 0", stroke: "#2a2018", "stroke-width": 4, fill: "none" });
+      el(lantern, "rect", { x: -17, y: 24, width: 34, height: 44, rx: 8, fill: "#ffb04a" });
+      const flame = el(lantern, "ellipse", { cx: 0, cy: 48, fill: "#fff3c4" });
+      el(lantern, "path", { d: "M-20 24h40M-20 68h40M-8 24v44M8 24v44", stroke: "#2a2018", "stroke-width": 4 });
+
+      // walk: eases to a stop, later one startled step back
+      const walkEnd = 6.0;
+      const walkX = (t) => {
+        const a = Math.min(t, 4.8) * 150;
+        const u = seg(t, 4.8, walkEnd);
+        return 190 + a + 150 * 1.2 * (u - (u * u) / 2);
+      };
+      const xAt = (t) => walkX(t) - 70 * ease(seg(t, 10.35, 10.85));
+
+      const draw = (t) => {
+        const x = xAt(t), y = 962;
+        const gait = 1 - ease(seg(t, 5.2, walkEnd));
+        const phase = (walkX(t) - 190) / 38;
+        const step = seg(t, 10.35, 10.85);
+        const crouch = Math.sin(Math.PI * seg(t, 10.05, 10.4)) * 9;
+        const hop = Math.sin(Math.PI * step) * 26;
+        const bob = -Math.abs(Math.sin(phase)) * 9 * gait + crouch - hop + Math.sin(t * 2.3) * 1.6 * (1 - gait);
+        set(T, "transform", `translate(${x} ${y})`);
+        set(shadow, "rx", 95 - hop);
+        [legBack, legFront].forEach((l, i) => {
+          const ph = phase + i * Math.PI;
+          const fx = lerp(i ? 24 : -26, Math.sin(ph) * 46, gait) + (i ? -10 : -30) * ease(step);
+          const fy = -Math.max(0, Math.cos(ph)) * 24 * gait - hop * (i ? 0.7 : 1);
+          set(l.p, "d", `M${i ? 8 : -8} ${-70 + bob}Q${fx * 0.5 + 12} ${-38 + fy * 0.6} ${fx} ${fy - 10}`);
+          set(l.boot, "transform", `translate(${fx} ${fy})`);
+        });
+        const lean = 4 * gait - 7 * ease(seg(t, 10.2, 10.8)) + 3 * ease(seg(t, 11.4, 12.2));
+        set(body, "transform", `translate(0 ${bob}) rotate(${lean} 0 -60)`);
+        // head: looks up at the creak, then back over the shoulder, then ahead again
+        const look = ease(seg(t, 6.5, 7.0)) * (1 - ease(seg(t, 8.0, 8.4)));
+        const back = ease(seg(t, 8.35, 8.6)) * (1 - ease(seg(t, 9.7, 9.95)));
+        const flip = lerp(1, -1, back);
+        const fx = Math.abs(flip) < 0.15 ? 0.15 * Math.sign(flip || 1) : flip;
+        set(head, "transform", `translate(2 -178) rotate(${-17 * look}) scale(${fx} 1)`);
+        const scared = ease(seg(t, 9.95, 10.25));
+        const blink = [2.1, 4.4, 7.7, 12.1].some((b) => t > b && t < b + 0.12) ? 0.12 : 1;
+        [[eyeA, 20], [eyeB, 40]].forEach(([e, ex]) => {
+          set(e, "cx", ex); set(e, "cy", -48);
+          set(e, "rx", 3.6 + scared * 1.6); set(e, "ry", (4.6 + scared * 3) * blink);
+        });
+        set(brow, "d", `M13 ${-60 - scared * 8}q8 ${-4 - scared * 3} 15 ${scared * 2}M35 ${-58 - scared * 6}q6 ${-4} 12 ${scared * -3}`);
+        set(lips, "d", `M28 -29q6 ${3 - scared * 6} 13 0`);
+        set(lips, "fill", scared > 0.5 ? "#3a1512" : "none");
+        // scarf trails behind and flutters
+        const w = (k) => Math.sin(t * 5 - k) * (4 + 6 * gait);
+        set(scarf, "d", `M-20 -184Q-60 ${-188 + w(1)} -105 ${-170 + w(2) - 14 * gait + 30 * (1 - gait)}L-112 ${-150 + w(3) + 30 * (1 - gait)}Q-66 ${-166 + w(2)} -20 -166Z`);
+        // arm and lantern
+        const swing = Math.sin(phase + 1) * 10 * gait + (t > walkEnd ? Math.sin((t - walkEnd) * 6) * 9 * Math.exp(-(t - walkEnd) * 1.3) : 0)
+          + (t > 10.35 ? Math.sin((t - 10.35) * 9) * 24 * Math.exp(-(t - 10.35) * 1.4) : 0)
+          + Math.sin(t * 26) * 1.6 * seg(t, 11.2, 11.6);
+        const hx = 78 + 8 * scared, hy = -128 - 20 * scared;
+        set(arm, "d", `M16 -160Q46 ${-118 - 10 * scared} ${hx} ${hy}`);
+        set(hand, "cx", hx); set(hand, "cy", hy);
+        set(lantern, "transform", `translate(${hx} ${hy}) rotate(${swing})`);
+
+        // the lantern gutters and dies
+        const flick = 0.9 + 0.1 * Math.sin(t * 17) * Math.sin(t * 7.3);
+        const sputter = t > 11.7 && t < 12.9 ? (Math.sin(t * 41) + Math.sin(t * 23) > 0.3 ? 1 : 0.3) : 1;
+        const lit = flick * sputter * (1 - ease(seg(t, 12.75, 13.0)));
+        set(flame, "rx", 7 * lit); set(flame, "ry", 13 * lit);
+        set(lantern.childNodes[1], "fill", lit > 0.05 ? "#ffb04a" : "#2b2a26");
+        $("dark").setAttribute("opacity", 0.22 * ease(seg(t, 6.5, 10)) + 0.66 * ease(seg(t, 12.75, 13.1)));
+
+        // trees turn
+        trees.forEach((tr, i) => {
+          const p = ease(seg(t, tr.t, tr.t + 2.3));
+          const creep = p * (1 + 0.25 * ease(seg(t, 11.2, 13.6)));
+          const lean = tr.lean * creep;
+          set(tr.root, "transform", `translate(${tr.x} ${tr.y}) rotate(${lean})`);
+          set(tr.back, "transform", `rotate(${tr.side * -2.5 * (1 - p)}) scale(${lerp(0.86, 1, p)} 1)`);
+          set(tr.grain, "transform", `translate(${-tr.side * p * tr.w * 1.8} 0)`);
+          const off = tr.side * (1 - p) * tr.w * 1.7;
+          const sq = lerp(0.25, 1, p);
+          set(tr.face, "transform", `translate(${off} ${tr.fy}) scale(${sq} 1)`);
+          const u = tr.w;
+          const gape = ease(seg(t, tr.t + 2.4, tr.t + 3.4)) + 0.5 * ease(seg(t, 12.6, 13.6));
+          set(tr.mouth, "d", `M${-u * 0.45} ${u * 0.85}Q0 ${u * (0.75 - 0.08 * gape)} ${u * 0.45} ${u * 0.85}L${u * 0.24} ${u * (0.95 + 0.3 * gape)}L${u * 0.08} ${u * (0.9 + 0.1 * gape)}L${-u * 0.1} ${u * (0.98 + 0.45 * gape)}L${-u * 0.28} ${u * (0.92 + 0.1 * gape)}Z`);
+          const open = ease(seg(t, tr.t + 1.7, tr.t + 2.15));
+          const shut = t > 11.0 + i * 0.3 && t < 11.14 + i * 0.3 ? 0.1 : 1;
+          // eye positions follow the tree's lean
+          const r = (lean * Math.PI) / 180;
+          tr.eyes.forEach(({ g, pupil, e }) => {
+            const lx = off + e * u * 0.37 * sq, ly = tr.fy;
+            const ex = tr.x + lx * Math.cos(r) - ly * Math.sin(r);
+            const ey = tr.y + lx * Math.sin(r) + ly * Math.cos(r);
+            set(g, "transform", `translate(${ex} ${ey}) rotate(${-e * 14}) scale(${sq} ${Math.max(0.001, open * shut)})`);
+            set(g, "opacity", open);
+            set(pupil, "cx", Math.max(-1, Math.min(1, (x - ex) / 500)) * u * 0.07);
+            set(pupil, "cy", Math.max(-1, Math.min(1, (y - 180 - ey) / 400)) * u * 0.02);
+          });
+        });
+
+        // camera: slow push toward the traveler, parallax per layer
+        const push = ease(seg(t, 0, 14));
+        const close = ease(seg(t, 9.6, 13.4));
+        const pan = lerp(40, -40, ease(seg(t, 0, 9)));
+        const shake = t > 6.4 && t < 6.9 ? Math.sin(t * 70) * 3 * (1 - seg(t, 6.4, 6.9)) : 0;
+        const cam = (depth) => {
+          const s = 1 + (0.05 * push + 0.1 * close) * depth;
+          return `translate(${960 + pan * depth + shake * depth} 760) scale(${s}) translate(-960 -760)`;
+        };
+        const depths = { L0: 0.12, L1: 0.3, L2: 0.6, L3: 1, L4: 1.9 };
+        for (const k in depths) set($(k), "transform", cam(depths[k]));
+        set($("eyes"), "transform", cam(1));
+        const s = 1 + 0.05 * push + 0.1 * close;
+        const lampX = 960 + pan + (x + hx - 960) * s, lampY = 760 + (y + hy + 46 + bob - 760) * s;
+        set($("lampglow"), "transform", `translate(${lampX} ${lampY}) scale(${Math.max(0.001, lit)})`);
+        set($("lampglow"), "opacity", 0.85 * lit);
+
+        fogs.forEach((f) => { set(f.n, "cx", ((f.x + f.v * t) % 2400) - 240); set(f.n, "cy", f.y); });
+        flies.forEach((f) => {
+          set(f.n, "cx", f.x + Math.sin(t * f.v + f.p) * 45);
+          set(f.n, "cy", f.y + Math.cos(t * f.v * 1.4 + f.p) * 28);
+          set(f.n, "opacity", (0.25 + 0.55 * Math.abs(Math.sin(t * f.v * 2 + f.p))) * (1 - ease(seg(t, 7, 9))));
+        });
+        $("fade").setAttribute("opacity", Math.max(1 - ease(seg(t, 0, 1.2)), ease(seg(t, 13.55, 13.95))));
+      };
+
+      const clock = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(clock, { t: 0 }, { t: 14, duration: 14, ease: "none", onUpdate: () => draw(clock.t) }, 0);
+      draw(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["forest"] = tl;
+    })();
+  </script>
+</template>
