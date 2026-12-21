@@ -2,7 +2,7 @@
 <style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script>
 // Stickman Chronicles — style-frame page (canvas 2D, no WebGL). Page contract: READY, DUR, render(t).
-const W=1080,H=1920,c=document.getElementById('c'),X=c.getContext('2d');window.DUR=4;
+const W=1080,H=1920,c=document.getElementById('c'),X=c.getContext('2d');
 const INK='#14101a',PAPER='#eee3c8',PUR='#6b3fa0',ORG='#f06a2a',LAV='#b7a6c8',TAN='#c9b48f';
 const rnd=(s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296);
 const lerp=(a,b,t)=>a+(b-a)*t, cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -60,6 +60,12 @@ function face(P,m,lw){
     X.save();X.clip();X.lineWidth=lw*.32;X.beginPath();
     for(let i=1;i<7;i++){const x=mx0+(mx1-mx0)*i/7;X.moveTo(x,my0-r*.1);X.lineTo(x,my1+r*.1);}
     X.stroke();X.lineWidth=lw*.5;X.beginPath();X.moveTo(mx0,(my0+my1)/2+r*.02);X.lineTo(mx1,(my0+my1)/2-r*.02);X.stroke();X.restore();
+  }else if(m==='calm'){
+    for(const sx of[-1,1]){X.beginPath();X.arc(sx*r*.34,-r*.05,r*.09,0,7);X.fill();}
+    X.lineWidth=lw*.7;X.beginPath();X.moveTo(-r*.28,r*.42);X.lineTo(r*.28,r*.42);X.stroke();
+  }else if(m==='dazed'){
+    X.lineWidth=lw*.7;for(const sx of[-1,1]){const ex=sx*r*.36,ey=-r*.08,q=r*.17;X.beginPath();X.moveTo(ex-q,ey-q);X.lineTo(ex+q,ey+q);X.moveTo(ex+q,ey-q);X.lineTo(ex-q,ey+q);X.stroke();}
+    X.beginPath();X.moveTo(-r*.4,r*.5);for(let i=1;i<=6;i++)X.lineTo(-r*.4+i*r*.8/6,r*.5+(i%2?-1:1)*r*.07);X.stroke();
   }else{
     // shock: brows flying up, one huge and one big staring eye, pupils tiny and looking up-left, wide open red mouth with a tongue
     X.lineWidth=lw*.8;
@@ -142,21 +148,70 @@ const A={neck:[410,690],spine:[360,850],hip:[470,1040],head:[400,500,172],tilt:-
 const V={neck:[820,1340],spine:[780,1450],hip:[660,1590],head:[890,1185,152],tilt:.35,
   arms:[{e:[700,1330],h:[560,1290],ang:3.4},{e:[1000,1420],h:[1020,1300],ang:-1.2}],
   legs:[{k:[520,1570],f:[400,1500],shoe:[-85,10]},{k:[640,1760],f:[540,1830],shoe:[-75,15]}]};
+// timeline poses
+const A0={neck:[170,840],spine:[150,960],hip:[180,1080],head:[165,650,172],tilt:.1,
+  arms:[{e:[330,900],h:[470,850],ang:-.3},{e:[30,930],h:[-30,1010],ang:3.3}],
+  legs:[{k:[280,1210],f:[360,1340],shoe:[70,-30]},{k:[120,1230],f:[40,1360],shoe:[-80,-10]}]};
+const A1={neck:[235,800],spine:[200,930],hip:[245,1055],head:[215,620,172],tilt:.0,
+  arms:[{e:[380,860],h:[520,830],ang:-.4},{e:[100,880],h:[20,940],ang:3.4}],
+  legs:[{k:[360,1160],f:[470,1230],shoe:[70,-35]},{k:[180,1220],f:[100,1330],shoe:[-85,-10]}]};
+const AL0={neck:[430,1150],spine:[420,1280],hip:[450,1410],head:[430,950,150],tilt:-.05,
+  arms:[{e:[560,1230],h:[640,1320],ang:.7},{e:[310,1240],h:[250,1330],ang:2.4}],
+  legs:[{k:[520,1520],f:[540,1650],shoe:[60,0]},{k:[380,1530],f:[350,1650],shoe:[-60,0]}]};
+const sh=(P,dx)=>{const q=JSON.parse(JSON.stringify(P));const m=a=>Array.isArray(a)&&typeof a[0]==='number'?(a[0]+=dx,a):a;m(q.neck);m(q.spine);m(q.hip);q.head[0]+=dx;q.arms.forEach(r=>{m(r.e);m(r.h)});q.legs.forEach(l=>{m(l.k);m(l.f)});return q;};
+const AL=sh(AL0,-200);
+const V0={neck:[850,1300],spine:[850,1420],hip:[850,1560],head:[850,1150,150],tilt:0,
+  arms:[{e:[780,1390],h:[740,1490],ang:2},{e:[930,1390],h:[960,1490],ang:1}],
+  legs:[{k:[800,1680],f:[780,1810],shoe:[-60,0]},{k:[900,1680],f:[920,1810],shoe:[60,0]}]};
+const V1={neck:[860,1310],spine:[880,1430],hip:[860,1560],head:[890,1160,150],tilt:.2,
+  arms:[{e:[780,1380],h:[700,1420],ang:2.8},{e:[960,1400],h:[1010,1380],ang:.2}],
+  legs:[{k:[800,1680],f:[770,1810],shoe:[-60,0]},{k:[900,1680],f:[930,1800],shoe:[60,0]}]};
+const VD={...V,head:[890,1185,152],tilt:.1}; // dazed rest pose (V, a little straighter)
+function lp(a,b,t){if(typeof a==='number')return a+(b-a)*t;if(Array.isArray(a))return a.map((v,i)=>lp(v,b[i],t));const o={};for(const k in a)o[k]=lp(a[k],b[k],t);return o;}
+const eo=t=>1-Math.pow(1-cl(t),3),ei=t=>Math.pow(cl(t),3),eio=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+const track=(t,ks)=>{if(t<=ks[0][0])return ks[0][1];for(let i=1;i<ks.length;i++)if(t<=ks[i][0]){const [t0,p0]=ks[i-1],[t1,p1,e]=ks[i];return lp(p0,p1,(e||eio)((t-t0)/(t1-t0)));}return ks[ks.length-1][1];};
+const HIT=1.2,HOLD=4/24,LAND=2.4;
+const stamp=dt=>dt<0?0:dt<.1?lerp(2.6,1,Math.pow(dt/.1,2)):1+.14*Math.exp(-(dt-.1)*12)*Math.cos((dt-.1)*38);
+function speed2(cx,cy,k,seed){ // k = 0..1 length/amount
+  if(k<=.01)return;const R=rnd(seed);X.save();X.beginPath();X.rect(34,176,W-68,H-210);X.clip();X.fillStyle=INK;
+  for(let i=0;i<150;i++){const a=R()*Math.PI*2,d0=520+R()*620,len=60+R()*420,w=.0018+R()*.0045;if(R()>k+.15)continue;
+    const d1=d0+len*k,p=(d,da)=>[cx+Math.cos(a+da)*d,cy+Math.sin(a+da)*d*1.35];
+    X.beginPath();X.moveTo(...p(d0,-w));X.lineTo(...p(d1,0));X.lineTo(...p(d0,w));X.closePath();X.fill();}X.restore();}
+function caption(txt,t0,t){
+  const dt=t-t0;if(dt<0)return;const sc=cl(dt/.35),k=1+Math.sin(sc*Math.PI)*.0+(1-eo(sc))*-.0,pop=sc<1?(1.0+.18*Math.sin(sc*Math.PI))*eo(sc):1;
+  X.save();X.translate(W/2,1810);X.scale(pop,pop);X.font='80px Anton';const w=X.measureText(txt).width+90;
+  X.fillStyle=PUR;X.beginPath();X.roundRect(-w/2+10,-62+12,w,124,40);X.fill();
+  X.fillStyle=INK;X.beginPath();X.roundRect(-w/2,-62,w,124,40);X.fill();
+  X.fillStyle=PAPER;X.textAlign='center';X.textBaseline='middle';X.fillText(txt,0,4);X.restore();}
 
+window.DUR=6.2;
 window.render=function(t){
-  const hit=cl((t-1.0)/.12),sh=t>1&&t<1.6?Math.pow(1-(t-1)/.6,2)*12:0; // impact shake after the hit
+  const a=t<HIT?t:t<HIT+HOLD?HIT:t-HOLD; // time in the animation: it freezes 4 frames on the hit
+  const PA=track(a,[[0,A0],[.75,A1],[1.2,A,ei],[1.9,AL,eo],[9,AL]]);
+  const PV=track(a,[[0,V0],[1.2,V0],[1.3,V1,eo],[2.25,V,eo],[2.4,V],[9,V]]);
+  const vm=a<1.1?'calm':a<2.9?'shock':'dazed', am='angry';
+  const sinceHit=t-HIT,sinceLand=t-LAND;
+  let sh=0;for(const t0 of[HIT,LAND])if(t>t0&&t<t0+.6)sh=Math.max(sh,Math.pow(1-(t-t0)/.6,2)*(t0===HIT?14:10));
+  const punch=Math.max(sinceHit>0?Math.exp(-sinceHit*9)*.06:0,sinceLand>0?Math.exp(-sinceLand*9)*.04:0);
+  const push=1+t*.004+punch;
   X.save();X.clearRect(0,0,W,H);
-  X.translate((Math.sin(t*90)*sh)|0,(Math.cos(t*77)*sh)|0);
+  X.translate(W/2+((Math.sin(t*90)*sh)|0),H/2+((Math.cos(t*77)*sh)|0));X.scale(push,push);X.rotate(Math.sin(t*50)*sh*.0004+(sinceHit>0&&sinceHit<.5?.015*Math.exp(-sinceHit*8):0));X.translate(-W/2,-H/2);
   sky();
-  speed(860,1010,t);
-  figure(V,18,'shock');
-  burst(690,830,200,11,.15,'#3fb0c8',3);burst(670,822,160,9,.5,'#f2a62b',4);
-  sfx('WHAM!',690,835,150,-.14,'#e0432c','#f2a62b','#f6c844');
-  burst(880,1745,150,10,.3,'#2fa6c4',9);burst(880,1745,122,8,.8,'#f2c844',10);
-  sfx('POW!',885,1748,150,-.16,'#e0432c','#f2a62b','#f6c844');
-  figure(A,18,'angry');
+  // speed lines: whoosh in while A flies (0.4..1.2), burst on impacts
+  speed2(860,1010,cl((t-.4)/.8)*(t<HIT+HOLD?1:0)+(t>=HIT+HOLD?Math.max(0,1-(t-HIT)/.9):0)+(t>LAND?Math.max(0,.7-(t-LAND)/.5):0),31);
+  figure(PV,18,vm);
+  if(t>=HIT&&t<2.1){const s=stamp(t-HIT)*(t>1.95?cl((2.1-t)/.15):1);X.save();X.translate(690,830);X.scale(s,s);X.translate(-690,-830);
+    burst(690,830,200,11,.15,'#3fb0c8',3);burst(670,822,160,9,.5,'#f2a62b',4);sfx('WHAM!',690,835,150,-.14,'#e0432c','#f2a62b','#f6c844');X.restore();}
+  if(t>=LAND&&t<3.3){const s=stamp(t-LAND)*(t>3.15?cl((3.3-t)/.15):1);X.save();X.translate(880,1745);X.scale(s,s);X.translate(-880,-1745);
+    burst(880,1745,150,10,.3,'#2fa6c4',9);burst(880,1745,122,8,.8,'#f2c844',10);sfx('POW!',885,1748,150,-.16,'#e0432c','#f2a62b','#f6c844');X.restore();}
+  figure(PA,18,am);
+  // dazed stars circling the victim's head
+  if(a>2.9){X.save();X.fillStyle='#f2c844';X.strokeStyle=INK;X.lineWidth=5;for(let i=0;i<3;i++){const an=t*4+i*2.09,sx=PV.head[0]+Math.cos(an)*150,sy=PV.head[1]-PV.head[2]-30+Math.sin(an)*30;
+    X.beginPath();for(let j=0;j<10;j++){const r=j%2?11:26,b=j/10*Math.PI*2-Math.PI/2;X.lineTo(sx+Math.cos(b)*r,sy+Math.sin(b)*r);}X.closePath();X.fill();X.stroke();}X.restore();}
   X.restore();
-  title();frame();paperGrain();
+  // flashes (capped at .5, 3 frames)
+  for(const t0 of[HIT,LAND]){const d=t-t0;if(d>=0&&d<.14){X.fillStyle=`rgba(255,250,235,${.5*(1-d/.14)})`;X.fillRect(0,0,W,H);}}
+  title();caption('TO BE CONTINUED...',4.4,t);frame();paperGrain();
 };
 document.fonts.load('96px Anton');document.fonts.load('170px Bangers');
 document.fonts.ready.then(()=>{window.READY=true;});
