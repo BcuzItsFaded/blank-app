@@ -1,0 +1,130 @@
+[
+ {
+  "id": "n1",
+  "who": "narr",
+  "t": 0.8,
+  "voice": "am_onyx",
+  "speed": 0.88,
+  "text": "The night the sky broke, humanity discovered something terrifying. Our universe wasn't alone. And something on the other side was trying to get in."
+ },
+ {
+  "id": "n2",
+  "who": "narr",
+  "t": 15.3,
+  "voice": "am_onyx",
+  "speed": 0.88,
+  "text": "Kai was nobody special. No military training. No extraordinary abilities. Just an ordinary guy who happened to be standing in the wrong place at the worst possible moment."
+ },
+ {
+  "id": "k1",
+  "who": "kai",
+  "t": 28.4,
+  "voice": "am_liam",
+  "speed": 1.0,
+  "text": "What the hell is that?"
+ },
+ {
+  "id": "n3",
+  "who": "narr",
+  "t": 33.0,
+  "voice": "am_onyx",
+  "speed": 0.88,
+  "text": "The fragment didn't kill him. It fused with his body, connecting him to the space between universes."
+ },
+ {
+  "id": "k2",
+  "who": "kai",
+  "t": 41.8,
+  "voice": "am_liam",
+  "speed": 1.0,
+  "text": "What's happening to me?!"
+ },
+ {
+  "id": "n4",
+  "who": "narr",
+  "t": 45.6,
+  "voice": "am_onyx",
+  "speed": 0.88,
+  "text": "For the first time, Kai bent reality itself. He could open doorways through space. But controlling them was another story."
+ },
+ {
+  "id": "k3",
+  "who": "kai",
+  "t": 56.4,
+  "voice": "am_liam",
+  "speed": 1.0,
+  "text": "Okay... that's new."
+ },
+ {
+  "id": "n5",
+  "who": "narr",
+  "t": 60.4,
+  "voice": "am_onyx",
+  "speed": 0.88,
+  "text": "But Kai wasn't the only thing transformed that night. Something had crossed over. And it was hunting him."
+ },
+ {
+  "id": "c1",
+  "who": "beast",
+  "t": 70.6,
+  "voice": "am_fenrir",
+  "speed": 0.72,
+  "text": "Return... the fragment."
+ },
+ {
+  "id": "k4",
+  "who": "kai",
+  "t": 75.8,
+  "voice": "am_liam",
+  "speed": 1.0,
+  "text": "You want it? Come get it!"
+ },
+ {
+  "id": "n6",
+  "who": "narr",
+  "t": 79.4,
+  "voice": "am_onyx",
+  "speed": 0.88,
+  "text": "Every portal made him stronger. Every strike brought him closer to understanding what he had become."
+ },
+ {
+  "id": "n7",
+  "who": "narr",
+  "t": 91.0,
+  "voice": "am_onyx",
+  "speed": 0.88,
+  "text": "That night, the city survived. An ordinary man became something extraordinary. The world would soon know him as Riftborn."
+ },
+ {
+  "id": "k5",
+  "who": "kai",
+  "t": 100.6,
+  "voice": "am_liam",
+  "speed": 1.0,
+  "text": "I really hope that's the last one."
+ },
+ {
+  "id": "l1",
+  "who": "null",
+  "t": 104.5,
+  "voice": "bm_george",
+  "speed": 0.82,
+  "text": "The fragment has chosen a host?"
+ },
+ {
+  "id": "c2",
+  "who": "beast",
+  "t": 108.5,
+  "voice": "am_fenrir",
+  "speed": 0.72,
+  "text": "Yes... my lord."
+ },
+ {
+  "id": "l2",
+  "who": "null",
+  "t": 111.65,
+  "voice": "bm_george",
+  "speed": 0.9,
+  "text": "Excellent. Let him discover his power. Then I'll take everything from him."
+ }
+]
