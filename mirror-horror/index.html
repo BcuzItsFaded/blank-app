@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Mirror — 5s Horror Animation (9:16)</title>
+<meta name="claude:search" content="A five-second vertical (9:16) horror animation drawn on a canvas: a dim bathroom mirror under a flickering light, a pale creature creeping closer in the reflection while the reflection itself moves on its own, then a blackout and a sudden jumpscare with cracking glass and a scream. Tap to play with sound; replay button at the end. Short horror clip, creepypasta, found-footage style.">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif}
+  body{display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;height:100vh;max-width:100vw;aspect-ratio:9/16;background:#000}
+  canvas{width:100%;height:100%;display:block}
+  #ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#cfd6c8;
+      background:rgba(0,0,0,.55);cursor:pointer;text-align:center;padding:24px;box-sizing:border-box}
+  #ui.hide{display:none}
+  #ui button{font:600 18px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#e8efe0;background:#2a0b0b;border:1px solid #7a1f1f;
+      padding:14px 28px;border-radius:2px;cursor:pointer}
+  #ui small{opacity:.6;font-size:13px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="ui"><button id="btn">▶ Play</button><small id="hint">Sound on · 5 seconds · contains flashing lights and a jumpscare</small></div>
+</div>
+<script>
+const W = 1080, H = 1920, DUR = 5;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const ui = document.getElementById('ui'), btn = document.getElementById('btn'), hint = document.getElementById('hint');
+
+// ---------- helpers ----------
+const fr = x => x - Math.floor(x);
+const hs = n => fr(Math.sin(n * 127.1 + 311.7) * 43758.5453);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => k * k * (3 - 2 * k);
+
+const MIR = { x: 150, y: 390, w: 780, h: 980, r: 46 };
+const MCX = MIR.x + MIR.w / 2;
+const FLOOR_Y = 1250;
+const IMPACT = 3.95;     // jumpscare time
+const BLACKOUT = 3.55;   // lights die
+
+// ---------- the light ----------
+const DIPS = [[0.35,.07],[0.62,.05],[1.10,.14],[1.27,.06],[1.90,.20],[2.14,.05],[2.40,.10],[2.56,.08],[2.90,.26],[3.20,.06],[3.30,.07],[3.42,.09]];
+function light(t){
+  if (t >= IMPACT + 0.07) {                 // post-scare strobe
+    return hs(Math.floor(t * 24) + 9) > 0.38 ? 0.8 : 0.1;
+  }
+  if (t >= IMPACT) return 1;
+  if (t >= BLACKOUT) return 0;
+  for (const [s, d] of DIPS) if (t >= s && t < s + d) return 0.05 + hs(Math.floor(t * 60)) * 0.12;
+  const buzz = 0.9 + 0.1 * hs(Math.floor(t * 40));
+  return 0.74 * buzz;
+}
+
+// ---------- creature path (jumps forward while lights flick) ----------
+const STAGES = [
+  { t: 0.00, x: 190, s: 300 },
+  { t: 0.62, x: 185, s: 320 },
+  { t: 1.10, x: 170, s: 370 },
+  { t: 1.90, x: 150, s: 440 },
+  { t: 2.40, x: 135, s: 500 },
+  { t: 2.90, x: 120, s: 580 },
+  { t: 3.42, x: 100, s: 700 },
+];
+function stageAt(t){ let st = STAGES[0]; for (const s of STAGES) if (t >= s.t) st = s; return st; }
+
+// ---------- drawing: pieces ----------
+function wallTiles(c, x0, y0, x1, y1, step, col, a){
+  c.strokeStyle = col; c.globalAlpha = a; c.lineWidth = 3; c.beginPath();
+  for (let x = x0; x <= x1; x += step) { c.moveTo(x, y0); c.lineTo(x, y1); }
+  for (let y = y0; y <= y1; y += step) { c.moveTo(x0, y); c.lineTo(x1, y); }
+  c.stroke(); c.globalAlpha = 1;
+}
+
+function drawRoomWall(t){
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#3b4a47'); g.addColorStop(1, '#1e2a29');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  wallTiles(ctx, 0, 0, W, H, 90, '#0e1514', 0.9);
+  // water stain
+  const s = ctx.createRadialGradient(860, 300, 10, 860, 300, 300);
+  s.addColorStop(0, 'rgba(20,10,0,.35)'); s.addColorStop(1, 'rgba(20,10,0,0)');
+  ctx.fillStyle = s; ctx.fillRect(500, 0, 580, 700);
+}
+
+function rrect(c, x, y, w, h, r){
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+
+function drawBackRoom(t){
+  // wall behind you, as seen in reflection
+  const g = ctx.createLinearGradient(0, MIR.y, 0, FLOOR_Y);
+  g.addColorStop(0, '#46564f'); g.addColorStop(1, '#2c3a35');
+  ctx.fillStyle = g; ctx.fillRect(MIR.x, MIR.y, MIR.w, FLOOR_Y - MIR.y);
+  wallTiles(ctx, MIR.x, MIR.y, MIR.x + MIR.w, FLOOR_Y, 70, '#101a17', 0.8);
+  // floor
+  const f = ctx.createLinearGradient(0, FLOOR_Y, 0, MIR.y + MIR.h);
+  f.addColorStop(0, '#1c1f1d'); f.addColorStop(1, '#0a0c0b');
+  ctx.fillStyle = f; ctx.fillRect(MIR.x, FLOOR_Y, MIR.w, MIR.y + MIR.h - FLOOR_Y);
+  // doorway (dark, slightly open)
+  ctx.fillStyle = '#020303'; ctx.fillRect(600, 610, 250, FLOOR_Y - 610);
+  ctx.fillStyle = '#5b6158'; ctx.fillRect(588, 598, 12, FLOOR_Y - 598); ctx.fillRect(850, 598, 12, FLOOR_Y - 598); ctx.fillRect(588, 598, 274, 12);
+  // shower curtain
+  for (let i = 0; i < 9; i++){
+    const x = MIR.x + 10 + i * 34, sway = Math.sin(t * 0.9 + i * 0.7) * 4;
+    ctx.fillStyle = i % 2 ? '#6a6f68' : '#565b54';
+    ctx.beginPath(); ctx.moveTo(x, MIR.y);
+    ctx.quadraticCurveTo(x + 14 + sway, 800, x + sway, FLOOR_Y - 20); ctx.lineTo(x + 34 + sway, FLOOR_Y - 20);
+    ctx.quadraticCurveTo(x + 40 + sway, 800, x + 34, MIR.y); ctx.fill();
+  }
+  ctx.fillStyle = '#2a2d29'; ctx.fillRect(MIR.x, MIR.y, 330, 14);
+  // old stain on curtain
+  const st = ctx.createRadialGradient(300, 900, 5, 300, 900, 120);
+  st.addColorStop(0, 'rgba(70,10,10,.5)'); st.addColorStop(1, 'rgba(70,10,10,0)');
+  ctx.fillStyle = st; ctx.fillRect(160, 760, 280, 280);
+}
+
+function drawCreature(x, y, s, t){
+  const tw = (hs(Math.floor(t * 13)) > 0.78) ? (hs(Math.floor(t * 13) + 3) - 0.5) * 46 : 0;
+  const sw = Math.sin(t * 2.3) * 9;
+  const tilt = Math.sin(t * 1.3) * 0.08 + tw * 0.004;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s / 1000, s / 1000);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // legs
+  ctx.strokeStyle = '#0b0c0e'; ctx.lineWidth = 34;
+  ctx.beginPath(); ctx.moveTo(-26, -470); ctx.lineTo(-34, -240); ctx.lineTo(-30, -6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(26, -470); ctx.lineTo(36, -240); ctx.lineTo(32, -6); ctx.stroke();
+  // torso
+  ctx.fillStyle = '#101214';
+  ctx.beginPath(); ctx.moveTo(-82, -790); ctx.quadraticCurveTo(-60 + sw * .3, -620, -48, -440);
+  ctx.lineTo(48, -440); ctx.quadraticCurveTo(60 + sw * .3, -620, 82, -790); ctx.quadraticCurveTo(0, -830, -82, -790); ctx.fill();
+  // arms: too long, hanging, swaying
+  ctx.strokeStyle = '#0d0f11'; ctx.lineWidth = 24;
+  for (const d of [-1, 1]){
+    const ph = t * 1.7 + (d > 0 ? 1.6 : 0);
+    ctx.beginPath(); ctx.moveTo(d * 84, -780);
+    ctx.quadraticCurveTo(d * (130 + Math.sin(ph) * 14), -520, d * (96 + Math.sin(ph + 1) * 26), -150 + Math.sin(ph) * 10);
+    ctx.stroke();
+    ctx.strokeStyle = '#7d8174'; ctx.lineWidth = 8;               // pale finger tips
+    for (let f = 0; f < 4; f++){
+      const hx = d * (96 + Math.sin(ph + 1) * 26), hy = -150 + Math.sin(ph) * 10;
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + (f - 1.5) * 12 * d + d * 6, hy + 78 + f % 2 * 16); ctx.stroke();
+    }
+    ctx.strokeStyle = '#0d0f11'; ctx.lineWidth = 24;
+  }
+  // neck + head
+  ctx.strokeStyle = '#1a1c1a'; ctx.lineWidth = 22;
+  ctx.beginPath(); ctx.moveTo(0, -810); ctx.lineTo(sw * .5 + tw * .5, -880); ctx.stroke();
+  ctx.save(); ctx.translate(sw + tw, -930); ctx.rotate(tilt);
+  const hg = ctx.createRadialGradient(-10, -20, 8, 0, 0, 120);
+  hg.addColorStop(0, '#d8dacb'); hg.addColorStop(1, '#6c7064');
+  ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, 0, 64, 98, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#000';
+  ctx.beginPath(); ctx.ellipse(-26, -14, 17, 28, 0.2, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(26, -14, 17, 28, -0.2, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 56, 12, 6 + Math.abs(Math.sin(t * 5)) * 20, 0, 0, 7); ctx.fill();
+  ctx.restore(); ctx.restore();
+}
+
+// "you" in the mirror: a reflection that stops copying you
+function drawReflection(t){
+  const cx = MCX - 40;
+  const breathe = Math.sin(t * 1.8) * 5;
+  // phase 1 (<1.7s): obeys. phase 2: looks at the creature. phase 3 (>2.6s): looks at YOU and grins.
+  let look = 0, tilt = 0, grin = 0;
+  if (t > 1.7) look = ease(clamp((t - 1.7) / 0.5, 0, 1)) * 1;       // glance toward door
+  if (t > 2.5) { look = lerp(1, 0, ease(clamp((t - 2.5) / 0.2, 0, 1))); tilt = ease(clamp((t - 2.5) / 0.4, 0, 1)) * 0.28; grin = ease(clamp((t - 2.7) / 0.5, 0, 1)); }
+  ctx.save(); ctx.translate(cx, 1370);
+  // shoulders
+  ctx.fillStyle = '#07090a';
+  ctx.beginPath(); ctx.moveTo(-340, 10); ctx.quadraticCurveTo(-320, -170 + breathe, -120, -215 + breathe);
+  ctx.lineTo(120, -215 + breathe); ctx.quadraticCurveTo(320, -170 + breathe, 340, 10); ctx.fill();
+  ctx.strokeStyle = 'rgba(140,160,150,.18)'; ctx.lineWidth = 4; ctx.stroke();
+  // neck
+  ctx.fillStyle = '#0c0e0e'; ctx.fillRect(-42, -300 + breathe, 84, 100);
+  // head
+  ctx.translate(0, -400 + breathe); ctx.rotate(tilt);
+  ctx.scale(1 - Math.abs(look) * 0.08, 1);
+  const hg = ctx.createRadialGradient(-20, -30, 10, 0, 0, 150);
+  hg.addColorStop(0, '#7f7a70'); hg.addColorStop(1, '#2b2a27');
+  ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(look * 14, 0, 98, 128, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#050505'; ctx.beginPath(); ctx.ellipse(look * 14, -62, 106, 78, 0, Math.PI, 0); ctx.fill();   // hair
+  ctx.beginPath(); ctx.moveTo(-104 + look * 14, -62); ctx.quadraticCurveTo(-120, 40, -84, 70); ctx.lineTo(-90, -60); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(104 + look * 14, -62); ctx.quadraticCurveTo(120, 40, 84, 70); ctx.lineTo(90, -60); ctx.fill();
+  // eyes: follow creature early, then lock onto the viewer
+  const ex = look * 26;
+  for (const d of [-1, 1]){
+    ctx.fillStyle = '#c9c9bb'; ctx.beginPath(); ctx.ellipse(d * 38 + look * 14, -8, 17 + grin * 4, 9 + grin * 6, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(d * 38 + look * 14 + ex * .4, -8, 7 + grin * 2, 0, 7); ctx.fill();
+  }
+  // mouth: neutral → wrong grin
+  ctx.strokeStyle = '#0a0606'; ctx.lineWidth = 6 + grin * 4; ctx.beginPath();
+  ctx.moveTo(-34 - grin * 20 + look * 14, 62); ctx.quadraticCurveTo(look * 14, 62 + grin * 54, 34 + grin * 20 + look * 14, 62); ctx.stroke();
+  if (grin > 0.1){ ctx.fillStyle = `rgba(200,200,180,${grin * .8})`; ctx.beginPath(); ctx.ellipse(look * 14, 74 + grin * 10, 38 + grin * 14, 6 + grin * 10, 0, 0, Math.PI); ctx.fill(); }
+  ctx.restore();
+}
+
+function drawMirrorScene(t){
+  ctx.save(); rrect(ctx, MIR.x, MIR.y, MIR.w, MIR.h, MIR.r); ctx.clip();
+  drawBackRoom(t);
+  const st = stageAt(t);
+  if (t < BLACKOUT) drawCreature(MCX + st.x, FLOOR_Y, st.s, t);
+  if (t < IMPACT - 0.2) drawReflection(t);
+  // glass gloss + fog
+  const gl = ctx.createLinearGradient(MIR.x, MIR.y, MIR.x + MIR.w, MIR.y + MIR.h);
+  gl.addColorStop(0, 'rgba(255,255,255,.10)'); gl.addColorStop(.35, 'rgba(255,255,255,0)'); gl.addColorStop(.6, 'rgba(255,255,255,.05)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = gl; ctx.fillRect(MIR.x, MIR.y, MIR.w, MIR.h);
+  ctx.restore();
+}
+
+function drawFrame(){
+  ctx.lineWidth = 26; ctx.strokeStyle = '#6e7470'; rrect(ctx, MIR.x - 6, MIR.y - 6, MIR.w + 12, MIR.h + 12, MIR.r + 6); ctx.stroke();
+  ctx.lineWidth = 5; ctx.strokeStyle = '#1b1f1e'; rrect(ctx, MIR.x - 22, MIR.y - 22, MIR.w + 44, MIR.h + 44, MIR.r + 20); ctx.stroke();
+}
+
+function drawSink(t){
+  // counter
+  const g = ctx.createLinearGradient(0, 1440, 0, 1920);
+  g.addColorStop(0, '#8a8f86'); g.addColorStop(.12, '#565b54'); g.addColorStop(1, '#161a18');
+  ctx.fillStyle = g; ctx.fillRect(0, 1440, W, 480);
+  // basin
+  const b = ctx.createRadialGradient(540, 1640, 30, 540, 1640, 330);
+  b.addColorStop(0, '#2b302d'); b.addColorStop(1, '#8c918a');
+  ctx.fillStyle = b; ctx.beginPath(); ctx.ellipse(540, 1640, 330, 150, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#050606'; ctx.beginPath(); ctx.ellipse(540, 1655, 36, 14, 0, 0, 7); ctx.fill();
+  // faucet
+  ctx.strokeStyle = '#a9afa8'; ctx.lineWidth = 28; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(540, 1470); ctx.lineTo(540, 1420); ctx.quadraticCurveTo(540, 1390, 600, 1400); ctx.lineTo(640, 1446); ctx.stroke();
+  // drip
+  const k = fr(t * 1.1);
+  ctx.fillStyle = 'rgba(200,220,230,.8)';
+  if (k < .55){ const yy = 1500 + k * 260 * k * 2; ctx.beginPath(); ctx.ellipse(640, yy, 5, 9 + k * 10, 0, 0, 7); ctx.fill(); }
+  else { const r = (k - .55) * 130; ctx.strokeStyle = 'rgba(200,220,230,' + (1 - (k - .55) * 2.2) + ')'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(640, 1626, r, r * .3, 0, 0, 7); ctx.stroke(); }
+  // toothbrush cup
+  ctx.fillStyle = '#4a4f4a'; ctx.fillRect(200, 1380, 70, 62);
+}
+
+function drawLightBar(L){
+  const x = 260, w = 560, y = 235;
+  const g = ctx.createRadialGradient(540, y, 20, 540, y, 520);
+  g.addColorStop(0, `rgba(255,236,190,${L * .55})`); g.addColorStop(1, 'rgba(255,236,190,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 800);
+  ctx.fillStyle = '#26292a'; rrect(ctx, x - 20, y - 20, w + 40, 44, 14); ctx.fill();
+  ctx.fillStyle = `rgb(${50 + L * 205},${48 + L * 190},${40 + L * 150})`;
+  for (let i = 0; i < 4; i++){ ctx.beginPath(); ctx.arc(x + 70 + i * 140, y, 14, 0, 7); ctx.fill(); }
+}
+
+// ---------- jumpscare ----------
+const CRACKS = (() => {
+  const out = [];
+  for (let i = 0; i < 16; i++){
+    const a = (i / 16) * Math.PI * 2 + (hs(i) - .5) * .35, pts = [[0, 0]]; let r = 0, ang = a;
+    for (let j = 0; j < 7; j++){ r += 70 + hs(i * 9 + j) * 90; ang += (hs(i * 5 + j * 3) - .5) * .35; pts.push([Math.cos(ang) * r, Math.sin(ang) * r]); }
+    out.push(pts);
+  }
+  return out;
+})();
+
+function drawFace(p, t){
+  const sc = (1 + 0.28 * Math.exp(-p * 16) + 0.1 * p) * 0.93;
+  const jx = (hs(Math.floor(t * 50)) - .5) * 14, jy = (hs(Math.floor(t * 50) + 1) - .5) * 10;
+  ctx.save(); ctx.translate(MCX + jx, 880 + jy); ctx.scale(sc, sc);
+  ctx.lineCap = 'round';
+  // hands on glass
+  for (const d of [-1, 1]){
+    ctx.save(); ctx.translate(d * 355, 280);
+    const wig = Math.sin(t * 40 + d) * 4;
+    ctx.fillStyle = '#9fa292'; ctx.beginPath(); ctx.ellipse(0, 0, 80, 100, d * .15, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#9fa292'; ctx.lineWidth = 30;
+    for (let f = 0; f < 5; f++){
+      const a = -Math.PI / 2 + d * (f - 2) * .38 + d * .35; const L = 150 + (f === 2 ? 40 : 0);
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * 50, Math.sin(a) * 50);
+      ctx.lineTo(Math.cos(a + wig * .01) * L, Math.sin(a) * L); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // skull
+  const sg = ctx.createRadialGradient(-30, -120, 40, 0, 0, 520);
+  sg.addColorStop(0, '#e3e5d6'); sg.addColorStop(.6, '#8d9183'); sg.addColorStop(1, '#14160f');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.ellipse(0, -10, 330, 480, 0, 0, 7); ctx.fill();
+  // cheek hollows
+  ctx.fillStyle = 'rgba(15,15,10,.55)';
+  for (const d of [-1, 1]){ ctx.beginPath(); ctx.ellipse(d * 200, 150, 70, 130, d * .25, 0, 7); ctx.fill(); }
+  // veins
+  ctx.strokeStyle = 'rgba(70,20,20,.7)'; ctx.lineWidth = 3;
+  for (let i = 0; i < 9; i++){ const x0 = -150 + i * 38; ctx.beginPath(); ctx.moveTo(x0, -440); ctx.quadraticCurveTo(x0 + (hs(i) - .5) * 80, -300, x0 + (hs(i + 4) - .5) * 120, -200 + hs(i + 2) * 60); ctx.stroke(); }
+  // eye sockets
+  for (const d of [-1, 1]){
+    ctx.save(); ctx.translate(d * 125, -120); ctx.rotate(d * -.22);
+    const eg = ctx.createRadialGradient(0, 0, 5, 0, 0, 130);
+    eg.addColorStop(0, '#000'); eg.addColorStop(.75, '#050403'); eg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = eg; ctx.beginPath(); ctx.ellipse(0, 0, 100, 135, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#f2f2e6'; ctx.beginPath(); ctx.arc(d * 6 + jx * .2, 14, 10, 0, 7); ctx.fill();   // tiny pupil
+    ctx.restore();
+  }
+  // nose
+  ctx.fillStyle = '#0a0806';
+  ctx.beginPath(); ctx.ellipse(-20, 50, 8, 26, .3, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(20, 50, 8, 26, -.3, 0, 7); ctx.fill();
+  // mouth, shaking open
+  const m = 0.78 + 0.22 * Math.sin(p * 70);
+  const my = 215 + m * 40, mh = 70 + m * 190, mw = 205;
+  const mg = ctx.createRadialGradient(0, my, 10, 0, my, 220);
+  mg.addColorStop(0, '#000'); mg.addColorStop(.7, '#1a0303'); mg.addColorStop(1, '#3b0707');
+  ctx.fillStyle = mg; ctx.beginPath(); ctx.ellipse(0, my + mh * .35, mw, mh, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#e7e2c4';
+  for (let i = -6; i <= 6; i++){            // upper teeth
+    const x = i * 29, topY = my + mh * .35 - mh * Math.sqrt(Math.max(0, 1 - (x / mw) ** 2));
+    ctx.beginPath(); ctx.moveTo(x - 12, topY - 2); ctx.lineTo(x + 12, topY - 2); ctx.lineTo(x, topY + 38 + (i % 2) * 18); ctx.fill();
+  }
+  for (let i = -5; i <= 5; i++){            // lower teeth
+    const x = i * 31, botY = my + mh * .35 + mh * Math.sqrt(Math.max(0, 1 - (x / mw) ** 2));
+    ctx.beginPath(); ctx.moveTo(x - 12, botY + 2); ctx.lineTo(x + 12, botY + 2); ctx.lineTo(x, botY - 36 - (i % 2) * 16); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawCracks(p){
+  const reveal = clamp(p * 9, 0, 1); if (reveal <= 0) return;
+  ctx.save(); rrect(ctx, MIR.x, MIR.y, MIR.w, MIR.h, MIR.r); ctx.clip(); ctx.translate(MCX, 880);
+  for (const pass of [0, 1]){
+    ctx.strokeStyle = pass ? 'rgba(235,240,235,.85)' : 'rgba(0,0,0,.6)'; ctx.lineWidth = pass ? 2.5 : 6;
+    for (const pts of CRACKS){
+      const n = Math.max(1, Math.floor(pts.length * reveal)); ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < n; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function drawEyeGlints(t){
+  // in the pitch black: two pale points rushing at the glass
+  const k = clamp((t - 3.62) / (IMPACT - 3.62), 0, 1); if (k <= 0 || t >= IMPACT) return;
+  const r = 2 + k * k * 26, gap = 40 + k * k * 120, a = clamp(k * 3, 0, 1);
+  ctx.fillStyle = `rgba(235,240,225,${a})`;
+  ctx.shadowColor = '#cfe'; ctx.shadowBlur = 18;
+  ctx.beginPath(); ctx.arc(MCX - gap, 860, r, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(MCX + gap, 860, r, 0, 7); ctx.fill();
+  ctx.shadowBlur = 0;
+}
+
+// ---------- film look ----------
+const grain = document.createElement('canvas'); grain.width = grain.height = 256;
+(() => { const g = grain.getContext('2d'), d = g.createImageData(256, 256);
+  for (let i = 0; i < d.data.length; i += 4){ const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  g.putImageData(d, 0, 0); })();
+const grainPat = ctx.createPattern(grain, 'repeat');
+
+// ---------- render a frame at time t ----------
+function render(t){
+  t = clamp(t, 0, DUR);
+  const L = light(t), p = t - IMPACT;
+  ctx.save();
+  if (p > 0 && p < 0.7){ const k = 1 - p / 0.7; ctx.translate((hs(t * 91) - .5) * 40 * k, (hs(t * 53) - .5) * 40 * k); }
+  drawRoomWall(t);
+  drawMirrorScene(t);
+  drawFrame();
+  drawSink(t);
+  drawLightBar(L);
+  // jumpscare face lives inside the glass
+  if (p >= 0){
+    ctx.save(); rrect(ctx, MIR.x, MIR.y, MIR.w, MIR.h, MIR.r); ctx.clip();
+    ctx.fillStyle = '#020202'; ctx.fillRect(MIR.x, MIR.y, MIR.w, MIR.h);
+    drawFace(p, t); ctx.restore(); drawCracks(p);
+  }
+  // darkness from the bulb state
+  ctx.fillStyle = `rgba(0,5,6,${(1 - L) * 0.96})`; ctx.fillRect(-60, -60, W + 120, H + 120);
+  drawEyeGlints(t);
+  ctx.restore();
+  // vignette
+  const v = ctx.createRadialGradient(W / 2, H / 2, 380, W / 2, H / 2, 1180);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.78)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  // post-scare blood tint
+  if (p > 0.07){ ctx.fillStyle = `rgba(110,0,0,${0.18 + 0.1 * Math.sin(t * 30)})`; ctx.fillRect(0, 0, W, H); }
+  // grain
+  ctx.save(); ctx.globalAlpha = 0.09; ctx.translate(-hs(Math.floor(t * 24)) * 256, -hs(Math.floor(t * 24) + 7) * 256);
+  ctx.fillStyle = grainPat; ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore();
+  // impact flash
+  if (p >= 0 && p < 0.08){ ctx.fillStyle = `rgba(255,255,255,${1 - p / 0.08})`; ctx.fillRect(0, 0, W, H); }
+  // end fade: cut to black
+  if (t > 4.82){ ctx.fillStyle = `rgba(0,0,0,${clamp((t - 4.82) / 0.18, 0, 1)})`; ctx.fillRect(0, 0, W, H); }
+}
+window.render = render;
+
+// ---------- sound ----------
+let ac = null, master = null;
+function noiseBuf(sec){ const b = ac.createBuffer(1, ac.sampleRate * sec, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
+function env(g, t0, a, peak, d){ g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.exponentialRampToValueAtTime(0.0001, t0 + a + d); }
+function startAudio(){
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination);
+    const T = ac.currentTime + 0.05;
+    // drone, cut at blackout
+    const dg = ac.createGain(); dg.gain.setValueAtTime(0.0001, T); dg.gain.exponentialRampToValueAtTime(0.16, T + 1.2);
+    dg.gain.setValueAtTime(0.16, T + BLACKOUT); dg.gain.exponentialRampToValueAtTime(0.0001, T + BLACKOUT + 0.08); dg.connect(master);
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 220; lp.connect(dg);
+    for (const f of [55, 58.3, 82.4]){ const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(lp); o.start(T); o.stop(T + BLACKOUT + 0.1); }
+    // rising tension whine
+    const w = ac.createOscillator(), wg = ac.createGain(); w.type = 'sine'; w.frequency.setValueAtTime(900, T); w.frequency.exponentialRampToValueAtTime(2400, T + BLACKOUT);
+    wg.gain.setValueAtTime(0.0001, T); wg.gain.exponentialRampToValueAtTime(0.025, T + BLACKOUT - 0.1); wg.gain.exponentialRampToValueAtTime(0.0001, T + BLACKOUT + 0.05);
+    w.connect(wg); wg.connect(master); w.start(T); w.stop(T + BLACKOUT + 0.1);
+    // bulb buzz + pop at each flicker dip
+    const nb = noiseBuf(1);
+    for (const [s, d] of DIPS){
+      const n = ac.createBufferSource(); n.buffer = nb; const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 2;
+      const g = ac.createGain(); env(g, T + s, 0.004, 0.22, d + 0.03); n.connect(bp); bp.connect(g); g.connect(master); n.start(T + s, 0, d + 0.1);
+      const o = ac.createOscillator(); o.type = 'square'; o.frequency.value = 120; const og = ac.createGain(); env(og, T + s, 0.004, 0.05, d); o.connect(og); og.connect(master); o.start(T + s); o.stop(T + s + d + 0.1);
+    }
+    // creature steps (low thumps when it jumps closer)
+    for (const st of STAGES.slice(1)){
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(70, T + st.t); o.frequency.exponentialRampToValueAtTime(34, T + st.t + 0.2);
+      const g = ac.createGain(); env(g, T + st.t, 0.006, 0.55, 0.22); o.connect(g); g.connect(master); o.start(T + st.t); o.stop(T + st.t + 0.3);
+    }
+    // jumpscare: slam + scream
+    const I = T + IMPACT;
+    const sl = ac.createOscillator(); sl.type = 'sine'; sl.frequency.setValueAtTime(110, I); sl.frequency.exponentialRampToValueAtTime(28, I + 0.5);
+    const sg = ac.createGain(); env(sg, I, 0.004, 1.0, 0.6); sl.connect(sg); sg.connect(master); sl.start(I); sl.stop(I + 0.8);
+    const sh = (() => { const c = new Float32Array(1024); for (let i = 0; i < 1024; i++){ const x = i / 512 - 1; c[i] = Math.tanh(x * 7); } return c; })();
+    const ws = ac.createWaveShaper(); ws.curve = sh; ws.oversample = '2x';
+    const sgain = ac.createGain(); sgain.gain.setValueAtTime(0.0001, I); sgain.gain.exponentialRampToValueAtTime(0.42, I + 0.015); sgain.gain.setValueAtTime(0.42, I + 0.8); sgain.gain.exponentialRampToValueAtTime(0.0001, I + 1.05);
+    ws.connect(sgain); sgain.connect(master);
+    const vib = ac.createOscillator(); vib.frequency.value = 9; const vg = ac.createGain(); vg.gain.value = 55; vib.connect(vg); vib.start(I); vib.stop(I + 1.2);
+    for (const [f0, f1, dt] of [[760, 1250, 0], [1010, 1620, 7], [535, 900, -5]]){
+      const o = ac.createOscillator(); o.type = 'sawtooth'; o.detune.value = dt; o.frequency.setValueAtTime(f0, I); o.frequency.exponentialRampToValueAtTime(f1, I + 0.18); o.frequency.linearRampToValueAtTime(f1 * 0.88, I + 1);
+      vg.connect(o.frequency); o.connect(ws); o.start(I); o.stop(I + 1.2);
+    }
+    const sn = ac.createBufferSource(); sn.buffer = noiseBuf(1.2); const sbp = ac.createBiquadFilter(); sbp.type = 'bandpass'; sbp.Q.value = 0.8;
+    sbp.frequency.setValueAtTime(900, I); sbp.frequency.exponentialRampToValueAtTime(4500, I + 0.4);
+    const sng = ac.createGain(); env(sng, I, 0.004, 0.8, 0.8); sn.connect(sbp); sbp.connect(sng); sng.connect(master); sn.start(I);
+    // glass crack
+    const cn = ac.createBufferSource(); cn.buffer = noiseBuf(0.5); const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5000;
+    const cg = ac.createGain(); env(cg, I + 0.02, 0.003, 0.7, 0.3); cn.connect(hp); hp.connect(cg); cg.connect(master); cn.start(I + 0.02);
+  } catch (e) { ac = null; }
+}
+
+// ---------- playback ----------
+let t0 = 0, playing = false;
+function loop(now){
+  if (!playing) return;
+  const t = (now - t0) / 1000;
+  render(t);
+  if (t >= DUR){ playing = false; btn.textContent = '↻ Replay'; hint.textContent = 'It was only 5 seconds.'; ui.classList.remove('hide'); return; }
+  requestAnimationFrame(loop);
+}
+function play(){
+  try { if (ac) ac.close(); } catch (e) {}
+  ui.classList.add('hide'); startAudio();
+  playing = true; t0 = performance.now(); requestAnimationFrame(loop);
+}
+ui.addEventListener('click', play);
+render(0.2);
+</script>
+</body>
+</html>
