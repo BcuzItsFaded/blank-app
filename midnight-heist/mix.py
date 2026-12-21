@@ -17,7 +17,7 @@ first = lambda typ: [e for e in EV if e['type'] == typ]
 K = lambda xs, ys: np.interp(tt, xs, ys)
 
 # ---- drone and hums ----
-amp = K([0, 6, 17, 21.45, 21.5, TH + FZ, TH + FZ + .15, 24, 28.5, 30, 34, 38, 40], [.22, .3, .45, .8, 0, 0, .7, .55, .4, .2, .15, .08, 0])
+amp = K([0, 6, 17, 21.45, 21.5, TH + FZ, TH + FZ + .15, 24, 28.5, 30, 34, 41, 46, 47.5], [.22, .3, .45, .8, 0, 0, .7, .55, .4, .2, .2, .15, .08, 0])
 dr = (np.sin(2 * np.pi * 36.71 * tt) * .55 + np.sin(2 * np.pi * 73.42 * tt + .4) * .2 + np.sin(2 * np.pi * 55 * tt) * .15 + np.sin(2 * np.pi * 87.31 * tt) * .08) * amp * (1 + .06 * np.sin(2 * np.pi * .13 * tt))
 saw = 2 * ((tt * 73.5) % 1) - 1; dr += lp((saw + (2 * ((tt * 73.0) % 1) - 1)) * .5, 520) * .12 * amp
 buf[:, 0] += dr; buf[:, 1] += np.roll(dr, 120)
@@ -67,10 +67,26 @@ for e in first('blast'):
     add(buf, norm(th_), e['t'], .7 * big, -.3); add(buf, crash(1), e['t'], .3 * big, -.3)
 # ---- the handoff and the light ----
 for f, g_ in [(587.33, .22), (740.0, .16), (880.0, .18), (1174.66, .12)]: add(buf, np.sin(2 * np.pi * f * t_(2.2)) * env_exp(2.2, .8), 29.0, g_, .2)
-pad = sum(np.sin(2 * np.pi * f * tt + .5 * j) for j, f in enumerate([146.83, 185.0, 220.0, 293.66, 369.99])) / 5 * K([29.5, 31.5, 34.2, 38.5], [0, .3, .3, 0])
+pad = sum(np.sin(2 * np.pi * f * tt + .5 * j) for j, f in enumerate([146.83, 185.0, 220.0, 293.66, 369.99])) / 5 * K([29.5, 31.5, 41, 46.5], [0, .3, .3, 0])
 buf[:, 0] += pad * .6; buf[:, 1] += np.roll(pad, 200) * .6
 add(buf, ding(1), 29.95, .25, -.2); add(buf, ding(1), 30.3, .18, .3); riser(29.9, 31.3, 800, 7000, .25)
-taiko(34.4, 1.0, 55); add(buf, ding(1), 34.45, .22, -.2); add(buf, ding(1), 34.6, .14, .3)
+taiko(44.0, 1.0, 55); add(buf, ding(1), 44.05, .22, -.2); add(buf, ding(1), 44.2, .14, .3)
+# the lights come back: bells climb a D-major scale left to right as the sweep crosses the city
+for j, f in enumerate([587.33, 659.25, 739.99, 880.0, 987.77, 1174.66, 1318.5, 1480.0, 1760.0, 1975.5]):
+    add(buf, np.sin(2 * np.pi * f * t_(1.6)) * env_exp(1.6, .5), 31.0 + j * .62, .09, -.8 + .18 * j)
+# the guards' eyes die: three falling tones
+for at, f0 in [(33.4, 160), (33.8, 130), (34.2, 105)]:
+    kk = t_(1.2); add(buf, np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f0 * (1 - .7 * kk / 1.2)) / SR)) * env_exp(1.2, .5), at, .2, .5)
+# ---- narration: the music ducks under every line ----
+from scipy.signal import resample_poly
+lines = json.load(open(os.path.join(HERE, 'voice', 'lines.json'))); vdur = json.load(open(os.path.join(HERE, 'voice', 'dur.json')))
+duck = np.ones(N)
+for l in lines: duck[int((l['t'] - .15) * SR):int((l['t'] + vdur[l['id']] + .3) * SR)] = .5
+duck = np.convolve(duck, np.ones(4800) / 4800, 'same'); buf *= duck[:, None]
+for l in lines:
+    x, sr_ = sf.read(os.path.join(HERE, 'voice', l['id'] + '.wav')); x = x.mean(1) if x.ndim > 1 else x
+    x = resample_poly(x, SR, sr_); x = compress(x / (np.abs(x).max() + 1e-9) * .8, thr=.25, ratio=3.0, att=.003, rel=.12)
+    add(buf, x, l['t'], 1.0, 0)
 buf *= np.interp(tt, [DUR - 1.4, DUR], [1, 0])[:, None]
 for c in range(2): buf[:, c] = compress(buf[:, c], thr=.4, ratio=2.2)
 buf *= .9 / max(1e-9, np.abs(buf).max())

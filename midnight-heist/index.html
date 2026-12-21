@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Midnight Heist — Shadow Heroes, episode 1</title>
+<html lang="en"><head><meta charset="utf-8"><title>Midnight Heist — Shadow Heroes, episode 1 (v2)</title>
 <link rel="stylesheet" href="/core/fonts/fonts.css">
 <style>html,body{margin:0;background:#05040a;overflow:hidden}canvas{display:block}</style>
 </head><body>
@@ -8,7 +8,7 @@
 // Page contract: window.render(t), window.DUR, window.EV, window.TEXTS, window.READY.
 import { clamp, lerp, seg, ss, eio, eo, mulberry, hash, vnoise, TAU } from '/core/lib.js';
 
-const W = 1920, H = 1080, DUR = 40.0;
+const W = 1920, H = 1080, DUR = 47.5;
 const TH = 21.5, FZ = 0.30;                 // the hit-frame: animation freezes at TH for FZ seconds, the sky keeps going
 const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
 const cv = mk(); document.body.appendChild(cv);
@@ -28,14 +28,17 @@ const rimAt = x => mix(COL.hero, COL.crimson, ss((x + 260) / 520));       // rim
 
 // ---------- camera ----------
 const SCOUT_KEYS = [[0, -620], [6.4, -620], [19.4, -150], [22.0, -150], [27.0, -860], [DUR + 1, -860]];
-const scoutX = t => { for (let i = 0; i < SCOUT_KEYS.length - 1; i++) { const a = SCOUT_KEYS[i], b = SCOUT_KEYS[i + 1]; if (t < b[0]) return lerp(a[1], b[1], ss((t - a[0]) / (b[0] - a[0]))); } return SCOUT_KEYS[SCOUT_KEYS.length - 1][1]; };
+const mkPath = keys => t => { for (let i = 0; i < keys.length - 1; i++) { const a = keys[i], b = keys[i + 1]; if (t < b[0]) return lerp(a[1], b[1], ss((t - a[0]) / (b[0] - a[0]))); } return keys[keys.length - 1][1]; };
+const scoutX = mkPath(SCOUT_KEYS);
 const SHOTS = [
   { a: 0,    b: 6.5,  f: { x: -250, y: 480, z: .88 }, t: { x: -200, y: 475, z: .98 } },                                   // night, the crystal between two camps
   { a: 6.5,  b: 13.5, f: { x: 0, y: 545, z: 1.3 }, t: { x: 0, y: 540, z: 1.38 }, track: t => scoutX(t) + 190 },          // sneaking
   { a: 13.5, b: 17.5, f: { x: 205, y: 535, z: 1.6 }, t: { x: 215, y: 515, z: 1.85 } },                                   // the sleeping king
   { a: 17.5, b: 23.0, f: { x: -60, y: 560, z: 1.55 }, t: { x: -60, y: 545, z: 1.75 } },                                  // the crystal
   { a: 23.0, b: 28.5, f: { x: -330, y: 540, z: .98 }, t: { x: -800, y: 540, z: 1.06 } },                                 // the run
-  { a: 28.5, b: 40.1, f: { x: -980, y: 520, z: 1.45 }, t: { x: -985, y: 485, z: 1.62 } },                                // the light
+  { a: 28.5, b: 33.0, f: { x: -980, y: 520, z: 1.45 }, t: { x: -985, y: 485, z: 1.6 } },                                 // the light
+  { a: 33.0, b: 40.5, f: { x: -520, y: 530, z: 1.02 }, t: { x: 560, y: 530, z: 1.02 } },                                 // the lights reach the guards
+  { a: 40.5, b: 48.1, f: { x: -760, y: 520, z: .95 }, t: { x: -730, y: 510, z: 1.04 } },                                 // the city, remembered
 ];
 function cam(t) {
   const s = SHOTS.find(s => t >= s.a && t < s.b) || SHOTS[SHOTS.length - 1];
@@ -69,18 +72,18 @@ const SIM_DT = 1 / 240;
 const CAST = [
   { id: 'mage',   x: -1230, S: .90, gy: 796, face: 1,  rim: COL.violet,  eye: '#f0dcff', piece: 'hood2',   ph: .4,  on: .8 },
   { id: 'hero',   x: -1050, S: 1.0, gy: 800, face: 1,  rim: COL.hero,    eye: '#ffffff', piece: 'hood',    ph: 0,   on: 1.0 },
-  { id: 'chem',   x: 700,   S: .86, gy: 792, face: -1, rim: COL.toxic,   eye: '#f4ffe0', piece: 'chem',    ph: 1.7, on: TH, breath: .009 },
-  { id: 'reaper', x: 430,   S: .96, gy: 796, face: -1, rim: COL.reaper,  eye: '#ffd8dc', piece: 'skull',   ph: 3.1, on: TH, breath: .009 },
-  { id: 'king',   x: 170,   S: 1.04, gy: 802, face: -1, rim: COL.crimson, eye: '#fff0f0', piece: 'crown',  ph: .8,  on: TH, breath: .009 },
+  { id: 'chem',   x: 700,   S: .86, gy: 792, face: -1, rim: COL.toxic,   eye: '#f4ffe0', piece: 'chem',    ph: 1.7, on: TH, breath: .009, off: 34.2, path: mkPath([[0, 700], [36.1, 700], [40, 1120], [DUR + 1, 1120]]), faceFn: ta => ta < 36.1 ? -1 : 1 },
+  { id: 'reaper', x: 430,   S: .96, gy: 796, face: -1, rim: COL.reaper,  eye: '#ffd8dc', piece: 'skull',   ph: 3.1, on: TH, breath: .009, off: 33.8, path: mkPath([[0, 430], [35.8, 430], [39.5, 880], [DUR + 1, 880]]), faceFn: ta => ta < 35.8 ? -1 : 1 },
+  { id: 'king',   x: 170,   S: 1.04, gy: 802, face: -1, rim: COL.crimson, eye: '#fff0f0', piece: 'crown',  ph: .8,  on: TH, breath: .009, off: 33.4, path: mkPath([[0, 170], [35.4, 170], [39, 640], [DUR + 1, 640]]), faceFn: ta => ta < 35.4 ? -1 : 1 },
   { id: 'scout',  x: -620,  S: .86, gy: 797, face: 1,  rim: '#4AFFD0',   eye: '#e8fff8', piece: 'goggles', ph: 2.2, on: 6.4, path: scoutX, faceFn: ta => ta <= TH ? 1 : -1, carry: ta => ta >= 21.1 && ta < 29.0 },
 ];
 const TL = {
   scout:  [[0, 'stand'], [6.4, 'sneak'], [19.0, 'reach'], [21.0, 'raise'], [TH, 'runup'], [27.4, 'raise'], [29.0, 'cast'], [29.9, 'stand']],
   hero:   [[0, 'stand'], [23.3, 'charge'], [23.9, 'hurl'], [28.6, 'stand'], [29.9, 'raise']],
   mage:   [[0, 'stand'], [24.6, 'cast'], [26.4, 'stand'], [27.4, 'cast'], [28.6, 'stand']],
-  king:   [[0, 'sleep'], [TH, 'stand'], [22.8, 'charge'], [23.1, 'hurl'], [24.8, 'stand'], [26.5, 'charge'], [26.9, 'hurl'], [28.5, 'stand']],
-  reaper: [[0, 'sleep'], [TH + .1, 'stand'], [24.0, 'cast'], [26.0, 'stand']],
-  chem:   [[0, 'sleep'], [TH + .2, 'stand'], [25.2, 'point'], [26.9, 'stand']],
+  king:   [[0, 'sleep'], [TH, 'stand'], [22.8, 'charge'], [23.1, 'hurl'], [24.8, 'stand'], [26.5, 'charge'], [26.9, 'hurl'], [28.5, 'stand'], [33.5, 'sleep']],
+  reaper: [[0, 'sleep'], [TH + .1, 'stand'], [24.0, 'cast'], [26.0, 'stand'], [33.9, 'sleep']],
+  chem:   [[0, 'sleep'], [TH + .2, 'stand'], [25.2, 'point'], [26.9, 'stand'], [34.3, 'sleep']],
 };
 const NS = Math.ceil(DUR / SIM_DT) + 2;
 function simulate(tl) {
@@ -114,7 +117,8 @@ function eyeLevel(f, ta, t) {
   let e = ss((ta - f.on) / .35);
   const pop = ta - f.on; if (pop < .5) e += .9 * Math.exp(-pop * 7) * Math.sin(pop * 30) * .5 + .5 * Math.exp(-pop * 5);
   for (const s of FLARES[f.id] || []) { const d = ta - s; if (d > 0 && d < 1.2) e += .7 * Math.exp(-d * 4); }
-  if (t >= TH && t < TH + .7) e += .9 * Math.exp(-(t - TH) * 5);          // every eye flares on the impact
+  if (t >= TH && t < TH + .7) e += .9 * Math.exp(-(t - TH) * 5);
+  if (f.off) e *= 1 - ss((ta - f.off) / 1.0);          // every eye flares on the impact
   return e;
 }
 
@@ -329,6 +333,7 @@ function beam(ctx, p0, p1, w, col, t, seed = 0) {
   ctx.shadowBlur = 0; ctx.strokeStyle = '#fff'; ctx.lineWidth = w * .36; path(); ctx.stroke(); ctx.restore();
 }
 // ---------- the crystal, projectiles, blasts ----------
+const TAGS = [[2.0, 5.6, 'scout', 'THE SCOUT'], [14.0, 17.2, 'king', 'THE KING'], [14.8, 17.4, 'reaper', 'THE REAPER'], [23.8, 26.4, 'hero', 'THE HERO'], [24.1, 26.6, 'mage', 'THE MAGE']];
 function crystal(ctx, x, y, s, t, k = 1) {
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const hg = ctx.createRadialGradient(x, y, 0, x, y, s * 6); hg.addColorStop(0, `rgba(190,245,255,${.7 * k})`); hg.addColorStop(.25, `rgba(80,210,255,${.35 * k})`); hg.addColorStop(1, 'rgba(40,140,255,0)');
@@ -390,6 +395,12 @@ function drawFx(ctx, list, t, ta) {
     if (aid === 'mage' && ta > p.t1 - 1.5 && ta < p.t1 - .95) orb(ctx, by.mage.j.fa.h[0], by.mage.j.fa.h[1], 34 * ss((ta - (p.t1 - 1.5)) / .55), COL.violet, ta, 8);
   }
   for (const b of BLASTS) blast(ctx, b.x, b.y, ta - b.t, b.col, b.big);
+  // name tags, the first time we see them
+  for (const [t0, t1, id, txt] of TAGS) { const o = by[id], al = Math.min(seg(t, t0, t0 + .4), 1 - seg(t, t1 - .4, t1)); if (!o || al <= 0) continue;
+    const fs = 36 / ZB, up = ['hood', 'hood2', 'skull', 'crown', 'flames'].includes(o.f.piece) ? .5 : .3, x = o.j.Hd[0], y = o.j.Hd[1] - o.j.hr - up * o.j.U;
+    ctx.save(); ctx.globalAlpha = al; ctx.font = `${fs}px "Lilita One"`; ctx.textAlign = 'center'; const w = ctx.measureText(txt).width + fs * .9;
+    ctx.fillStyle = 'rgba(8,6,15,.78)'; ctx.strokeStyle = o.f.rim; ctx.lineWidth = Math.max(1.5, fs * .06); ctx.shadowColor = o.f.rim; ctx.shadowBlur = 12 * ZB;
+    ctx.beginPath(); ctx.roundRect(x - w / 2, y - fs * 1.15, w, fs * 1.45, fs * .4); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0; ctx.fillStyle = '#F2ECE4'; ctx.fillText(txt, x, y - fs * .1); ctx.restore(); }
   // the crystal
   crystal(ctx, cp.x, cp.y, cp.s, t, cp.k * (1 + .12 * Math.sin(t * 6)));
   // the hit-frame: the alarm
@@ -424,6 +435,7 @@ function buildClouds(tint, hi) {
 const CLD = { b: buildClouds('b', '#6aa6ff'), r: buildClouds('r', '#ff4a66') };
 function buildSkyline(side, far) {
   const c = document.createElement('canvas'); c.width = 4400; c.height = 1500; const x = c.getContext('2d'), r = mulberry(far ? 21 : 33);
+  const cw = document.createElement('canvas'); cw.width = 4400; cw.height = 1500; const xw = cw.getContext('2d');
   const base = far ? 860 : 880, body = far ? (side === 'b' ? '#10153a' : '#2a0b1f') : (side === 'b' ? '#080a22' : '#17050f'), edge = side === 'b' ? '#4aa8ff' : '#ff3a52';
   let px = 0;
   while (px < 4400) {
@@ -432,8 +444,8 @@ function buildSkyline(side, far) {
     x.fillStyle = rgba(edge, far ? .35 : .5); x.fillRect(px, base - h, w, 3); x.fillRect(px, base - h, 2, h);
     const cols = Math.floor(w / 22), rows = Math.floor(h / 30);
     for (let cI = 0; cI < cols; cI++) for (let rI = 0; rI < rows; rI++) { if (r() > .38) continue;
-      const q = r(); x.fillStyle = q < .65 ? 'rgba(255,214,130,.85)' : q < .85 ? 'rgba(255,120,170,.8)' : 'rgba(130,220,255,.8)';
-      x.fillRect(px + 8 + cI * 22, base - h + 14 + rI * 30, 9, 13); }
+      const q = r(); xw.fillStyle = q < .65 ? 'rgba(255,214,130,.9)' : q < .85 ? 'rgba(255,120,170,.85)' : 'rgba(130,220,255,.85)';
+      xw.fillRect(px + 8 + cI * 22, base - h + 14 + rI * 30, 9, 13); }
     px += w + (r() < .3 ? 14 : 0);
   }
   if (far) {                                                                // the tower in the middle, as in the picture
@@ -442,7 +454,7 @@ function buildSkyline(side, far) {
   }
   const hz = x.createLinearGradient(0, base - 300, 0, base + 20); hz.addColorStop(0, rgba(side === 'b' ? '#5a46c8' : '#d03a58', 0)); hz.addColorStop(1, rgba(side === 'b' ? '#5a46c8' : '#d03a58', far ? .55 : .38));
   x.fillStyle = hz; x.fillRect(0, base - 300, 4400, 320); x.fillStyle = body; x.fillRect(0, base + 18, 4400, 700);
-  return c;
+  return { body: c, win: cw };
 }
 const SKY = { bF: buildSkyline('b', true), bN: buildSkyline('b', false), rF: buildSkyline('r', true), rN: buildSkyline('r', false) };
 const stars = (() => { const r = mulberry(9); return Array.from({ length: 150 }, () => ({ x: r() * 2400 - 1200, y: r() * 560, s: .6 + r() * 1.6, p: r() * 6 })); })();
@@ -451,6 +463,15 @@ function layerXf(ctx, c, pf, zf, shk) {
   const z = lerp(1, c.z, zf);
   ctx.setTransform(z, 0, 0, z, W / 2 - c.x * pf * z + shk[0], H / 2 - c.y * z + shk[1]);
   return z;
+}
+const frontX = t => t < 31 ? -4000 : -1300 + 4500 * Math.min(1.2, (t - 31) / 7);   // the light sweeping east across the city
+function drawCity(ctx, sk, ox, oy, t) {
+  ctx.drawImage(sk.body, ox, oy);
+  ctx.globalAlpha = .07 + .05 * Math.sin(t * 2.3 + ox); ctx.drawImage(sk.win, ox, oy); ctx.globalAlpha = 1;      // a few dead windows flicker
+  const fx0 = frontX(t); if (fx0 > -3900) {
+    ctx.save(); ctx.beginPath(); ctx.rect(-4000, -2000, fx0 + 4000, 5000); ctx.clip(); ctx.drawImage(sk.win, ox, oy); ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; const lg = ctx.createLinearGradient(fx0 - 160, 0, fx0 + 20, 0); lg.addColorStop(0, 'rgba(150,230,255,0)'); lg.addColorStop(1, 'rgba(190,245,255,.35)'); ctx.fillStyle = lg; ctx.fillRect(fx0 - 160, oy, 180, 1100); ctx.restore();
+  }
 }
 function drawSide(ctx, side, c, t, shk) {
   const b = side === 'b';
@@ -473,8 +494,8 @@ function drawSide(ctx, side, c, t, shk) {
   const cl = b ? CLD.b : CLD.r;
   for (const [sp, yy, al] of [[11, -120, .95], [19, 60, .85]]) { ctx.globalAlpha = al; const off = (t * sp) % 3600; ctx.drawImage(cl, -1800 - off, yy); ctx.drawImage(cl, 1800 - off, yy); ctx.drawImage(cl, 5400 - off, yy); } ctx.globalAlpha = 1;
   // skyline, two depths
-  z = layerXf(ctx, c, .42, .4, shk); ctx.drawImage(b ? SKY.bF : SKY.rF, -2200 + 0, -60);
-  z = layerXf(ctx, c, .62, .6, shk); ctx.drawImage(b ? SKY.bN : SKY.rN, -2200, -20);
+  z = layerXf(ctx, c, .42, .4, shk); drawCity(ctx, b ? SKY.bF : SKY.rF, -2200, -60, t);
+  z = layerXf(ctx, c, .62, .6, shk); drawCity(ctx, b ? SKY.bN : SKY.rN, -2200, -20, t);
 }
 const rubble = (() => { const r = mulberry(44), a = [];
   for (let i = 0; i < 70; i++) { const x = -1700 + r() * 3400, w = 70 + r() * 210, h = 24 + r() * 90; a.push({ x, w, h, y: 800 + r() * 8, n: r(), k: r() }); } return a; })();
@@ -493,7 +514,8 @@ const EMBERS = (() => { const r = mulberry(88); return Array.from({ length: 160 
 
 // ---------- frame ----------
 const TITLE = 'MIDNIGHT HEIST';
-const CAPS = [[.8, 5.4, 'MIDNIGHT. THE HEARTSTONE SLEEPS.'], [7.2, 11.4, 'ONE THIEF. ONE CHANCE.'], [14.2, 18.2, 'THE GUARDS ARE ALMOST ASLEEP.'], [23.3, 25.6, 'RUN!'], [29.4, 33.8, 'THE LIGHT BELONGS TO EVERYONE.']];
+let CAPS = [[25.6, 27.6, 'RUN!']];
+const wrap = txt => { if (txt.length < 44) return [txt]; const m = txt.length >> 1; let i = txt.lastIndexOf(' ', m + 6); if (i < m - 14) i = txt.indexOf(' ', m); return [txt.slice(0, i), txt.slice(i + 1)]; };
 function frame(t) {
   const ta = tA(t), c = cam(t);
   const shk = [0, 0];
@@ -544,10 +566,11 @@ function frame(t) {
   const vg = g.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
   if (t >= TH) { const d = t - TH, a = Math.max(0, 1 - d / .45); if (a > 0) { g.fillStyle = `rgba(255,255,255,${a * .72})`; g.fillRect(0, 0, W, H); } }
   // captions (bottom-left) and the end card
-  for (const [t0, t1, txt] of CAPS) { const al = Math.min(seg(t, t0, t0 + .35), 1 - seg(t, t1 - .35, t1)); if (al <= 0) continue;
-    g.save(); g.globalAlpha = al; g.font = '50px "Lilita One"'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = 'rgba(8,6,15,.9)'; g.strokeText(txt, 110, 975 - (1 - al) * 0); g.fillStyle = '#F2ECE4'; g.fillText(txt, 110, 975); g.restore(); }
-  const fade = seg(t, 34.0, 34.8); if (fade > 0) { g.fillStyle = `rgba(5,4,10,${fade * .94})`; g.fillRect(0, 0, W, H); }
-  const ta2 = seg(t, 34.4, 34.9);
+  for (const [t0, t1, txt] of CAPS) { const al = Math.min(seg(t, t0, t0 + .35), 1 - seg(t, t1 - .35, t1)); if (al <= 0) continue; const ls = wrap(txt);
+    g.save(); g.globalAlpha = al; g.font = '46px "Lilita One"'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = 'rgba(8,6,15,.9)';
+    ls.forEach((l, i) => { const y = 975 - (ls.length - 1 - i) * 56; g.strokeText(l, 110, y); g.fillStyle = '#F2ECE4'; g.fillText(l, 110, y); }); g.restore(); }
+  const fade = seg(t, 43.6, 44.4); if (fade > 0) { g.fillStyle = `rgba(5,4,10,${fade * .94})`; g.fillRect(0, 0, W, H); }
+  const ta2 = seg(t, 44.0, 44.5);
   if (ta2 > 0) {
     g.save(); g.globalAlpha = ta2; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '160px "Lilita One"';
     const w = g.measureText(TITLE).width, gx = g.createLinearGradient(W / 2 - w / 2, 0, W / 2 + w / 2, 0); gx.addColorStop(0, '#6fb8ff'); gx.addColorStop(.48, '#e8fffa'); gx.addColorStop(.52, '#ffe0e4'); gx.addColorStop(1, '#ff4a60');
@@ -564,13 +587,15 @@ window.render = t => frame(clamp(t, 0, DUR));
 const STEPS = (() => { const sc = byName('scout'), o = []; let last = -1;
   for (let i = 1; i < NS; i++) { const k = Math.floor(sc.gph[i] / Math.PI), t = i * SIM_DT; if (sc.gv[i] > 3 && k !== last) { if (last >= 0) o.push({ t, type: 'step', v: clamp(sc.gv[i] / 150) }); last = k; } } return o; })();
 window.EV = [
-  ...[6.5, 13.5, 17.5, 23.0, 28.5].map(t => ({ t, type: 'cut' })),
+  ...[6.5, 13.5, 17.5, 23.0, 28.5, 33.0, 40.5].map(t => ({ t, type: 'cut' })),
   { t: 1.0, type: 'eye', side: 'h' }, { t: 6.4, type: 'eye', side: 'h' }, { t: TH, type: 'eye', side: 'v' },
   { t: 21.1, type: 'lift' }, { t: TH, type: 'hit' }, { t: 19.9, type: 'touch' },
   ...HOSTILE.map(p => ({ t: p.t0, type: 'shot', col: p.col })), ...BLASTS.map(b => ({ t: b.t, type: 'blast', big: b.big })),
-  { t: 29.0, type: 'handoff' }, { t: 29.9, type: 'raise' }, { t: 34.4, type: 'title' }, ...STEPS,
+  { t: 29.0, type: 'handoff' }, { t: 29.9, type: 'raise' }, { t: 31.0, type: 'lights' }, { t: 33.4, type: 'dim' }, { t: 33.8, type: 'dim' }, { t: 34.2, type: 'dim' }, { t: 44.0, type: 'title' }, ...STEPS,
 ];
-window.TEXTS = t => { const o = CAPS.filter(c => t >= c[0] && t < c[1]).map((c, i) => ({ id: 'cap' + c[0], text: c[2], x0: 110, y0: 930, x1: 110 + c[2].length * 26, y1: 990 }));
-  if (t >= 34.4) o.push({ id: 'title', text: TITLE, x0: 400, y0: 400, x1: 1520, y1: 580 }); return o; };
-document.fonts.load('160px "Lilita One"', TITLE).then(() => { window.render(0); window.READY = true; });
+window.TEXTS = t => { const o = [];
+  for (const c of CAPS) if (t >= c[0] && t < c[1]) { const ls = wrap(c[2]); o.push({ id: 'cap' + c[0], text: c[2], x0: 110, y0: 975 - 56 * ls.length - 10, x1: 110 + Math.max(...ls.map(l => l.length)) * 24, y1: 990, pass: c[2] !== 'RUN!' }); }
+  if (t >= 44.0) o.push({ id: 'title', text: TITLE, x0: 400, y0: 400, x1: 1520, y1: 580 }); return o; };
+Promise.all([fetch('voice/lines.json').then(r => r.json()), fetch('voice/dur.json').then(r => r.json()), document.fonts.load('160px "Lilita One"', TITLE), document.fonts.load('46px "Lilita One"', 'ABC')])
+  .then(([lines, dur]) => { CAPS = [...lines.map(l => [l.t, l.t + dur[l.id] + .7, l.text]), ...CAPS]; window.render(0); window.READY = true; });
 </script></body></html>

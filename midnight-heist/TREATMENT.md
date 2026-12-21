@@ -26,3 +26,6 @@ D-minor drone and heartbeat in the sneak, a crystal hum that dies when it is lif
 
 ## Native moves used
 Standoff (opening), the charge (heroes' beams), the hit-frame (alarm), the one still standing → here, the one who holds the light (ending).
+
+## Revision 2 (after "this seems dumb, it makes no sense")
+Fixes: **stakes** (the city starts dark because the king stole the Heartstone; when the hero raises it a sweep of light brings the windows back), **a narrator** (seven short lines, Kokoro `am_onyx`, with matching subtitles), **name tags** the first time each character appears, and **a real ending** (the guards' eyes go out as the light reaches them and they walk away; the city is lit; "Tonight, the city remembers its name."). Length 47.5 s. The v1 cut is kept as `midnight-heist-v1.mp4`.
