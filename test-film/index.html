@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');window.DUR=3;window.EV=[];
+window.render=function(t){
+  x.fillStyle='#0a0a1a';x.fillRect(0,0,1920,1080);
+  for(let i=0;i<8;i++){const a=t*2+i*0.8,r=120+i*40;
+    x.strokeStyle=`hsl(${(i*45+t*90)%360} 90% 60%)`;x.lineWidth=14;x.shadowBlur=30;x.shadowColor=x.strokeStyle;
+    x.beginPath();x.arc(960+Math.cos(a)*200,540+Math.sin(a)*120,r,0,Math.PI*2);x.stroke();}
+  x.shadowBlur=0;x.fillStyle='#fff';x.font='bold 90px sans-serif';x.textAlign='center';
+  x.globalAlpha=Math.min(1,t/0.8);x.fillText('Render test',960,1000);x.globalAlpha=1;
+};
+window.READY=true;
+</script></body></html>
