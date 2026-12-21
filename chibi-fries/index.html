@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+      #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="5" data-track-index="0">
+        <svg id="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+          <defs>
+            <clipPath id="winClip"><rect x="150" y="230" width="780" height="530" rx="10" /></clipPath>
+            <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#18203d" />
+              <stop offset="1" stop-color="#4a4670" />
+            </linearGradient>
+            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f7dfae" />
+              <stop offset="1" stop-color="#f0c98a" />
+            </linearGradient>
+            <pattern id="check" width="160" height="160" patternUnits="userSpaceOnUse">
+              <rect width="160" height="160" fill="#f4efe6" />
+              <rect width="80" height="80" fill="#2b2b3a" />
+              <rect x="80" y="80" width="80" height="80" fill="#2b2b3a" />
+            </pattern>
+          </defs>
+
+          <g id="cam">
+            <!-- ============ restaurant ============ -->
+            <rect width="1080" height="1920" fill="url(#wall)" />
+            <rect x="0" y="1060" width="1080" height="300" fill="#2a9d8f" />
+            <rect x="0" y="1050" width="1080" height="18" fill="#1f776c" />
+            <!-- pendant lamp (decor above safe band) -->
+            <line x1="540" y1="0" x2="540" y2="90" stroke="#5a3a22" stroke-width="6" />
+            <path d="M470 150 Q540 60 610 150 Z" fill="#e63946" />
+            <ellipse cx="540" cy="152" rx="40" ry="10" fill="#ffe28a" />
+            <!-- curtains -->
+            <path d="M110 200 L190 200 Q170 420 195 790 L110 790 Z" fill="#c9302c" />
+            <path d="M970 200 L890 200 Q910 420 885 790 L970 790 Z" fill="#c9302c" />
+
+            <!-- ============ window ============ -->
+            <g id="win">
+              <rect x="130" y="210" width="820" height="590" rx="22" fill="#7b4a2a" />
+              <rect x="150" y="230" width="780" height="530" rx="10" fill="url(#night)" />
+              <g clip-path="url(#winClip)">
+                <circle cx="800" cy="320" r="46" fill="#fff6c9" opacity="0.9" />
+                <path d="M150 700 L150 560 L230 560 L230 480 L300 480 L300 700 Z" fill="#232a4a" />
+                <path d="M780 700 L780 540 L850 540 L850 460 L930 460 L930 700 Z" fill="#232a4a" />
+                <rect x="150" y="700" width="780" height="60" fill="#2d3552" />
+
+                <!-- zombie -->
+                <g id="zom">
+                  <ellipse cx="540" cy="730" rx="240" ry="115" fill="#3d4a5c" />
+                  <path d="M430 650 L460 700 L400 720 Z M650 650 L620 700 L680 720 Z" fill="#2e3846" />
+                  <ellipse cx="540" cy="490" rx="140" ry="130" fill="#8fbf6a" stroke="#4d7a3a" stroke-width="6" />
+                  <path d="M420 410 L440 350 L470 395 L500 330 L530 392 L565 335 L590 395 L630 345 L650 410 Q540 360 420 410 Z" fill="#2a2e1f" />
+                  <path d="M470 400 L610 405" stroke="#4d7a3a" stroke-width="4" />
+                  <g stroke="#3a4f2a" stroke-width="4"><line x1="500" y1="392" x2="502" y2="414" /><line x1="530" y1="394" x2="532" y2="416" /><line x1="560" y1="395" x2="562" y2="417" /><line x1="590" y1="396" x2="592" y2="418" /></g>
+                  <ellipse cx="490" cy="475" rx="42" ry="38" fill="#5c7f45" />
+                  <ellipse cx="598" cy="482" rx="34" ry="30" fill="#5c7f45" />
+                  <circle cx="490" cy="472" r="32" fill="#f4f0d2" />
+                  <circle cx="480" cy="478" r="10" fill="#b3202a" />
+                  <circle cx="598" cy="480" r="24" fill="#f4f0d2" />
+                  <circle cx="604" cy="474" r="7" fill="#b3202a" />
+                  <path d="M540 505 L528 535 L552 535 Z" fill="#6e9a52" />
+                  <ellipse cx="540" cy="582" rx="76" ry="40" fill="#3a0d14" />
+                  <g fill="#f4f0d2"><rect x="478" y="548" width="20" height="26" rx="4" /><rect x="506" y="552" width="20" height="22" rx="4" /><rect x="534" y="552" width="20" height="22" rx="4" /><rect x="562" y="550" width="20" height="24" rx="4" /><rect x="588" y="546" width="20" height="26" rx="4" /></g>
+                  <ellipse cx="545" cy="608" rx="38" ry="14" fill="#c4505c" />
+                  <path d="M610 590 Q620 640 612 668" stroke="#a31621" stroke-width="9" fill="none" stroke-linecap="round" />
+                </g>
+                <!-- slapped hands -->
+                <g id="zhL">
+                  <ellipse cx="340" cy="640" rx="56" ry="64" fill="#8fbf6a" stroke="#4d7a3a" stroke-width="5" />
+                  <ellipse cx="296" cy="592" rx="14" ry="30" fill="#8fbf6a" stroke="#4d7a3a" stroke-width="4" />
+                  <ellipse cx="326" cy="574" rx="14" ry="34" fill="#8fbf6a" stroke="#4d7a3a" stroke-width="4" />
+                  <ellipse cx="358" cy="574" rx="14" ry="34" fill="#8fbf6a" stroke="#4d7a3a" stroke-width="4" />
+                  <ellipse cx="386" cy="592" rx="13" ry="28" fill="#8fbf6a" stroke="#4d7a3a" stroke-width="4" />
+                </g>
+                <g id="zhR">
+                  <ellipse cx="740" cy="650" rx="56" ry="64" fill="#8fbf6a" stroke="#4d7a3a" stroke-width="5" />
+                  <ellipse cx="694" cy="602" rx="13" ry="28" fill="#8fbf6a" stroke="#4d7a3a" stroke-width="4" />
+                  <ellipse cx="722" cy="584" rx="14" ry="34" fill="#8fbf6a" stroke="#4d7a3a" stroke-width="4" />
+                  <ellipse cx="754" cy="584" rx="14" ry="34" fill="#8fbf6a" stroke="#4d7a3a" stroke-width="4" />
+                  <ellipse cx="784" cy="602" rx="14" ry="30" fill="#8fbf6a" stroke="#4d7a3a" stroke-width="4" />
+                </g>
+                <!-- glass -->
+                <polygon points="170,240 330,240 190,760 170,760" fill="#ffffff" opacity="0.09" />
+                <polygon points="360,240 420,240 280,760 220,760" fill="#ffffff" opacity="0.06" />
+                <g id="burst" stroke="#ffffff" stroke-width="9" stroke-linecap="round">
+                  <line x1="540" y1="330" x2="540" y2="270" /><line x1="640" y1="370" x2="690" y2="320" /><line x1="700" y1="500" x2="780" y2="490" />
+                  <line x1="650" y1="640" x2="710" y2="690" /><line x1="430" y1="640" x2="370" y2="690" /><line x1="380" y1="500" x2="300" y2="490" />
+                  <line x1="440" y1="370" x2="390" y2="320" />
+                </g>
+                <g fill="none" stroke="#e8f6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                  <path id="c1" d="M540 500 L470 380 L440 300 M470 380 L380 400" stroke-dasharray="400" />
+                  <path id="c2" d="M540 500 L640 410 L700 330 M640 410 L740 430" stroke-dasharray="400" />
+                  <path id="c3" d="M540 500 L600 620 L640 730" stroke-dasharray="400" />
+                  <path id="c4" d="M540 500 L430 600 L360 710 M430 600 L330 590" stroke-dasharray="400" />
+                  <path id="c5" d="M540 500 L560 340 L520 250 M540 500 L700 520 L820 560 M540 500 L480 690" stroke-dasharray="600" />
+                </g>
+              </g>
+              <rect x="150" y="230" width="780" height="530" rx="10" fill="none" stroke="#5a3318" stroke-width="10" />
+              <line x1="540" y1="230" x2="540" y2="230" stroke="#5a3318" stroke-width="0" />
+              <rect x="110" y="770" width="860" height="40" rx="10" fill="#6a3f22" />
+            </g>
+
+            <!-- ============ table top (behind character) ============ -->
+            <path d="M40 1275 L1040 1275 L1070 1345 L10 1345 Z" fill="#d9a066" />
+            <path d="M40 1275 L1040 1275" stroke="#b9824a" stroke-width="6" />
+
+            <!-- ============ character ============ -->
+            <g id="shakeAll">
+              <g id="chibi">
+                <g id="legs">
+                  <rect x="470" y="1360" width="52" height="110" rx="22" fill="#3d5a99" />
+                  <rect x="558" y="1360" width="52" height="110" rx="22" fill="#3d5a99" />
+                  <ellipse cx="490" cy="1478" rx="40" ry="20" fill="#fff3d6" stroke="#b9a37a" stroke-width="4" />
+                  <ellipse cx="590" cy="1478" rx="40" ry="20" fill="#fff3d6" stroke="#b9a37a" stroke-width="4" />
+                </g>
+                <rect x="445" y="1125" width="190" height="270" rx="70" fill="#e8553d" />
+                <circle cx="540" cy="1250" r="26" fill="#fff3d6" />
+                <circle cx="540" cy="1250" r="14" fill="#e8553d" />
+                <line id="armL" x1="462" y1="1180" x2="452" y2="1245" stroke="#e8553d" stroke-width="46" stroke-linecap="round" />
+                <line id="armR" x1="618" y1="1180" x2="628" y2="1245" stroke="#e8553d" stroke-width="46" stroke-linecap="round" />
+
+                <g id="head">
+                  <ellipse cx="337" cy="975" rx="26" ry="34" fill="#ffd9b8" stroke="#c98f6a" stroke-width="5" />
+                  <ellipse cx="743" cy="975" rx="26" ry="34" fill="#ffd9b8" stroke="#c98f6a" stroke-width="5" />
+                  <ellipse id="headShape" cx="540" cy="960" rx="205" ry="190" fill="#ffd9b8" stroke="#c98f6a" stroke-width="6" />
+                  <ellipse id="chL" cx="425" cy="1022" rx="34" ry="20" fill="#ff8f8f" opacity="0.55" />
+                  <ellipse id="chR" cx="655" cy="1022" rx="34" ry="20" fill="#ff8f8f" opacity="0.55" />
+
+                  <g id="eyeL">
+                    <ellipse id="wL" cx="475" cy="945" rx="50" ry="58" fill="#ffffff" stroke="#2b1a14" stroke-width="5" />
+                    <g id="irisL">
+                      <circle id="iL" cx="475" cy="945" r="44" fill="#6b4429" />
+                      <circle id="pL" cx="475" cy="945" r="26" fill="#1a0f0a" />
+                      <circle id="hL1" cx="461" cy="929" r="13" fill="#fff" />
+                      <circle id="hL2" cx="491" cy="963" r="6" fill="#fff" />
+                    </g>
+                  </g>
+                  <g id="eyeR">
+                    <ellipse id="wR" cx="605" cy="945" rx="50" ry="58" fill="#ffffff" stroke="#2b1a14" stroke-width="5" />
+                    <g id="irisR">
+                      <circle id="iR" cx="605" cy="945" r="44" fill="#6b4429" />
+                      <circle id="pR" cx="605" cy="945" r="26" fill="#1a0f0a" />
+                      <circle id="hR1" cx="591" cy="929" r="13" fill="#fff" />
+                      <circle id="hR2" cx="621" cy="963" r="6" fill="#fff" />
+                    </g>
+                  </g>
+
+                  <!-- mouths -->
+                  <path id="mA" d="M505 1052 Q540 1086 575 1052" stroke="#5a1f1f" stroke-width="9" fill="none" stroke-linecap="round" />
+                  <ellipse id="mB" cx="540" cy="1062" rx="22" ry="14" fill="#5a1f1f" />
+                  <ellipse id="mO" cx="540" cy="1066" rx="17" ry="20" fill="#5a1f1f" />
+                  <g id="mS">
+                    <ellipse cx="540" cy="1078" rx="50" ry="60" fill="#5a1f1f" stroke="#3a1010" stroke-width="5" />
+                    <ellipse cx="540" cy="1120" rx="32" ry="16" fill="#e8707a" />
+                  </g>
+                  <path id="mW" d="M486 1086 Q505 1060 524 1086 T562 1086 T600 1086" stroke="#5a1f1f" stroke-width="10" fill="none" stroke-linecap="round" />
+
+                  <!-- tears -->
+                  <path id="tearL" d="M0,-20 C13,-2 13,14 0,14 C-13,14 -13,-2 0,-20 Z" fill="#8fdcff" stroke="#3a9ad9" stroke-width="3" />
+                  <path id="tearR" d="M0,-20 C13,-2 13,14 0,14 C-13,14 -13,-2 0,-20 Z" fill="#8fdcff" stroke="#3a9ad9" stroke-width="3" />
+
+                  <!-- hair -->
+                  <path d="M335 930 C325 790 420 735 540 740 C660 735 755 790 745 930 C725 870 700 845 660 835 C620 860 590 850 560 830 C520 855 470 860 430 835 C390 850 360 875 335 930 Z" fill="#2f1d14" />
+                  <g id="spikes" fill="#2f1d14">
+                    <polygon id="sp1" points="455,768 480,690 520,748" />
+                    <polygon id="sp2" points="505,750 548,655 580,748" />
+                    <polygon id="sp3" points="565,752 625,700 632,775" />
+                  </g>
+                  <g id="browL"><line x1="430" y1="872" x2="515" y2="864" stroke="#1c1008" stroke-width="12" stroke-linecap="round" /></g>
+                  <g id="browR"><line x1="565" y1="864" x2="650" y2="872" stroke="#1c1008" stroke-width="12" stroke-linecap="round" /></g>
+                </g>
+
+                <circle id="handL" cx="452" cy="1245" r="28" fill="#ffd9b8" stroke="#c98f6a" stroke-width="5" />
+                <circle id="handR" cx="628" cy="1245" r="28" fill="#ffd9b8" stroke="#c98f6a" stroke-width="5" />
+              </g>
+            </g>
+
+            <!-- ============ props: fries, carton ============ -->
+            <g id="props">
+              <g id="f1"><rect x="478" y="1104" width="16" height="100" rx="5" fill="#ffd23f" stroke="#e0a500" stroke-width="2.5" /></g>
+              <g id="f2"><rect x="498" y="1092" width="16" height="100" rx="5" fill="#ffd23f" stroke="#e0a500" stroke-width="2.5" /></g>
+              <g id="f3"><rect x="518" y="1110" width="16" height="100" rx="5" fill="#ffd23f" stroke="#e0a500" stroke-width="2.5" /></g>
+              <g id="f4"><rect x="538" y="1088" width="16" height="100" rx="5" fill="#ffd23f" stroke="#e0a500" stroke-width="2.5" /></g>
+              <g id="f5"><rect x="578" y="1100" width="16" height="100" rx="5" fill="#ffd23f" stroke="#e0a500" stroke-width="2.5" /></g>
+              <g id="f7"><rect x="598" y="1106" width="16" height="100" rx="5" fill="#ffd23f" stroke="#e0a500" stroke-width="2.5" /></g>
+              <g id="box">
+                <path d="M458 1195 L622 1195 L600 1290 L480 1290 Z" fill="#e63946" stroke="#a31621" stroke-width="5" stroke-linejoin="round" />
+                <path d="M470 1232 L610 1232 L604 1262 L476 1262 Z" fill="#ffd23f" />
+                <circle cx="540" cy="1247" r="10" fill="#e63946" />
+              </g>
+              <g id="fryM"><rect x="540" y="1051" width="90" height="15" rx="6" fill="#ffd23f" stroke="#e0a500" stroke-width="2.5" /></g>
+            </g>
+            <g id="fryHairW"><g id="f6"><rect x="558" y="1100" width="16" height="100" rx="5" fill="#ffd23f" stroke="#e0a500" stroke-width="2.5" /></g></g>
+
+            <!-- table front + floor (decor, below action band) -->
+            <rect x="0" y="1345" width="1080" height="230" fill="#8d5a34" />
+            <rect x="0" y="1345" width="1080" height="14" fill="#6f4426" />
+            <rect x="0" y="1575" width="1080" height="345" fill="url(#check)" />
+
+            <!-- sweat -->
+            <path id="sw1" d="M0,-24 C16,-2 16,16 0,16 C-16,16 -16,-2 0,-24 Z" fill="#8fdcff" stroke="#3a9ad9" stroke-width="3" />
+            <path id="sw2" d="M0,-24 C16,-2 16,16 0,16 C-16,16 -16,-2 0,-24 Z" fill="#8fdcff" stroke="#3a9ad9" stroke-width="3" />
+            <path id="sw3" d="M0,-24 C16,-2 16,16 0,16 C-16,16 -16,-2 0,-24 Z" fill="#8fdcff" stroke="#3a9ad9" stroke-width="3" />
+            <path id="swBig" d="M0,-30 C20,-2 20,20 0,20 C-20,20 -20,-2 0,-30 Z" fill="#8fdcff" stroke="#3a9ad9" stroke-width="3" />
+          </g>
+          <rect id="flash" x="0" y="0" width="1080" height="1920" fill="#ffffff" opacity="0" />
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const IMPACT = 1.4;
+
+      /* ---------- initial states ---------- */
+      tl.set("#cam", { svgOrigin: "540 800" }, 0);
+      tl.set("#chibi", { svgOrigin: "540 1330" }, 0);
+      tl.set(["#shakeAll", "#fryHairW"], { svgOrigin: "540 1330" }, 0);
+      tl.set("#head", { svgOrigin: "540 1150" }, 0);
+      tl.set("#eyeL", { svgOrigin: "475 945" }, 0);
+      tl.set("#eyeR", { svgOrigin: "605 945" }, 0);
+      tl.set("#browL", { svgOrigin: "472 868" }, 0);
+      tl.set("#browR", { svgOrigin: "608 868" }, 0);
+      tl.set("#spikes polygon", { svgOrigin: "540 780" }, 0);
+      tl.set("#mS", { svgOrigin: "540 1020", opacity: 0 }, 0);
+      tl.set("#mW", { svgOrigin: "540 1086", opacity: 0 }, 0);
+      tl.set(["#mB", "#mO"], { opacity: 0 }, 0);
+      tl.set("#win", { svgOrigin: "540 500" }, 0);
+      tl.set("#zom", { svgOrigin: "540 520", scale: 0.3, opacity: 0.8, y: -10 }, 0);
+      tl.set("#zhL", { svgOrigin: "340 640", opacity: 0, scale: 0.4 }, 0);
+      tl.set("#zhR", { svgOrigin: "740 650", opacity: 0, scale: 0.4 }, 0);
+      tl.set("#burst", { svgOrigin: "540 500", opacity: 0 }, 0);
+      tl.set(["#c1", "#c2", "#c3", "#c4"], { strokeDashoffset: 400 }, 0);
+      tl.set("#c5", { strokeDashoffset: 600 }, 0);
+      tl.set(["#sw1", "#sw2", "#sw3", "#swBig", "#tearL", "#tearR"], { opacity: 0 }, 0);
+      tl.set("#sw1", { x: 350, y: 880 }, 0);
+      tl.set("#sw2", { x: 735, y: 880 }, 0);
+      tl.set("#sw3", { x: 610, y: 830 }, 0);
+      tl.set("#swBig", { x: 640, y: 840 }, 0);
+      tl.set("#tearL", { x: 440, y: 1000 }, 0);
+      tl.set("#tearR", { x: 640, y: 1000 }, 0);
+      tl.set("#box", { svgOrigin: "540 1242" }, 0);
+      tl.set("#props", { svgOrigin: "540 1242" }, 0);
+      tl.set("#fryM", { svgOrigin: "585 1058" }, 0);
+
+      /* ---------- 0.0-1.0: happy munching, zombie shuffles closer ---------- */
+      tl.to("#chibi", { scaleY: 1.015, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+      for (let i = 0; i < 4; i++) {
+        const t = 0.12 + i * 0.24;
+        tl.set("#mB", { opacity: 1 }, t).set("#mA", { opacity: 0 }, t);
+        tl.set("#mB", { opacity: 0 }, t + 0.12).set("#mA", { opacity: 1 }, t + 0.12);
+      }
+      tl.to("#eyeL", { scaleY: 0.08, duration: 0.05, yoyo: true, repeat: 1, ease: "none" }, 0.55);
+      tl.to("#eyeR", { scaleY: 0.08, duration: 0.05, yoyo: true, repeat: 1, ease: "none" }, 0.575);
+      // zombie approach: slow shamble, then lunge
+      tl.to("#zom", { scale: 0.45, opacity: 1, y: 0, rotation: 3, duration: 1.0, ease: "sine.inOut" }, 0);
+      tl.to("#zom", { rotation: -4, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.1);
+
+      // notices: eyes up, brows lift, mouth to "o", fry droops
+      tl.to(["#irisL", "#irisR"], { y: -12, duration: 0.12, ease: "power2.out" }, 0.95);
+      tl.to("#browL", { y: -14, rotation: -6, duration: 0.12 }, 0.98);
+      tl.to("#browR", { y: -12, rotation: 6, duration: 0.12 }, 1.0);
+      tl.set(["#mA", "#mB"], { opacity: 0 }, 1.0);
+      tl.set("#mO", { opacity: 1 }, 1.0);
+      tl.to("#fryM", { rotation: 22, duration: 0.15, ease: "power2.out" }, 1.0);
+      tl.to("#zom", { scale: 1.1, duration: 0.4, ease: "power3.in" }, 1.0);
+
+      /* ---------- 1.40 SLAM ---------- */
+      tl.set(["#zhL", "#zhR"], { opacity: 1 }, 1.3);
+      tl.to("#zhL", { scale: 1, duration: 0.1, ease: "back.out(3)" }, 1.3);
+      tl.to("#zhR", { scale: 1, duration: 0.1, ease: "back.out(3)" }, 1.32);
+      tl.to("#zom", { scaleX: 1.2, scaleY: 0.92, duration: 0.05, ease: "power4.out" }, IMPACT);
+      tl.to("#zom", { scaleX: 1.12, scaleY: 1.12, duration: 0.3, ease: "power2.out" }, IMPACT + 0.05);
+      tl.to("#flash", { opacity: 0.55, duration: 0.03 }, IMPACT).to("#flash", { opacity: 0, duration: 0.12 }, IMPACT + 0.03);
+      tl.fromTo("#burst", { opacity: 1, scale: 0.7 }, { opacity: 0, scale: 1.35, duration: 0.25, ease: "power2.out" }, IMPACT);
+      ["#c1", "#c2", "#c3", "#c4", "#c5"].forEach((id, i) => {
+        if (id === "#c5") return;
+        tl.to(id, { strokeDashoffset: 0, duration: 0.14, ease: "power2.out" }, IMPACT + i * 0.015);
+      });
+      // window + camera shake
+      [[10, 0.6], [-9, -0.5], [6, 0.3], [-4, -0.2], [2, 0.1], [0, 0]].forEach(([x, r], i) => {
+        tl.to("#win", { x, rotation: r, duration: 0.05, ease: "none" }, IMPACT + i * 0.05);
+        tl.to("#cam", { x: x * 0.5, duration: 0.05, ease: "none" }, IMPACT + i * 0.05);
+      });
+      tl.to("#cam", { scale: 1.05, duration: 0.05, ease: "power2.out" }, IMPACT);
+      tl.to("#cam", { scale: 1, duration: 0.3, ease: "power2.out" }, IMPACT + 0.05);
+
+      /* ---------- chibi reaction ---------- */
+      // anticipation squash after a 2-frame hit-lag
+      tl.to("#chibi", { scaleY: 0.88, scaleX: 1.1, duration: 0.07, ease: "power2.in" }, 1.43);
+      tl.to("#props", { y: 8, duration: 0.07, ease: "power2.in" }, 1.43);
+      // eyes bulge in two stages (pop, settle)
+      tl.to(["#wL", "#wR"], { attr: { rx: 68, ry: 80 }, duration: 0.07, ease: "power4.out" }, 1.43);
+      tl.to(["#wL", "#wR"], { attr: { rx: 61, ry: 72 }, duration: 0.2, ease: "elastic.out(1,0.5)" }, 1.5);
+      tl.to(["#iL", "#iR"], { attr: { r: 20 }, duration: 0.08, ease: "power4.out" }, 1.43);
+      tl.to(["#pL", "#pR"], { attr: { r: 8 }, duration: 0.08, ease: "power4.out" }, 1.43);
+      tl.to(["#hL1", "#hR1"], { attr: { r: 8 }, duration: 0.08 }, 1.43);
+      tl.to(["#hL2", "#hR2"], { attr: { r: 4 }, duration: 0.08 }, 1.43);
+      tl.to(["#irisL", "#irisR"], { y: -10, duration: 0.08 }, 1.43);
+      tl.to("#browL", { y: -34, rotation: -17, duration: 0.1, ease: "back.out(2)" }, 1.45);
+      tl.to("#browR", { y: -38, rotation: 15, duration: 0.1, ease: "back.out(2)" }, 1.47);
+      // scream
+      tl.set("#mO", { opacity: 0 }, 1.5).set("#mS", { opacity: 1 }, 1.5);
+      tl.fromTo("#mS", { scaleY: 0.25, scaleX: 0.6 }, { scaleY: 1, scaleX: 1, duration: 0.14, ease: "back.out(2.5)" }, 1.5);
+      tl.to("#mS", { scaleY: 0.93, scaleX: 1.04, duration: 0.08, ease: "sine.inOut", yoyo: true, repeat: 19 }, 1.7);
+      // spikes jolt up, staggered and uneven
+      tl.to("#sp1", { scaleY: 1.5, rotation: -10, duration: 0.1, ease: "back.out(3)" }, 1.5);
+      tl.to("#sp2", { scaleY: 1.85, rotation: 4, duration: 0.1, ease: "back.out(3)" }, 1.52);
+      tl.to("#sp3", { scaleY: 1.4, rotation: 12, duration: 0.1, ease: "back.out(3)" }, 1.54);
+      // blush drains, skin goes pale
+      tl.to(["#chL", "#chR"], { opacity: 0, duration: 0.5 }, 1.5);
+      tl.to("#headShape", { fill: "#efe6d9", duration: 0.9, ease: "sine.out" }, 1.5);
+
+      // the jump: stretch up, hang, fall, squash, elastic settle
+      tl.to("#chibi", { y: -175, scaleY: 1.2, scaleX: 0.86, duration: 0.16, ease: "power3.out" }, 1.5);
+      tl.to("#chibi", { y: -195, scaleY: 1.05, scaleX: 0.97, duration: 0.26, ease: "sine.out" }, 1.66);
+      tl.to("#chibi", { y: 0, scaleY: 1.12, scaleX: 0.92, duration: 0.28, ease: "power2.in" }, 1.92);
+      tl.to("#chibi", { scaleY: 0.78, scaleX: 1.2, duration: 0.07, ease: "power2.out" }, 2.2);
+      tl.to("#chibi", { scaleY: 1, scaleX: 1, duration: 0.38, ease: "elastic.out(1,0.45)" }, 2.27);
+      tl.to("#props", { y: 0, duration: 0.03 }, 1.5);
+      // head lags behind the body
+      tl.to("#head", { y: 18, duration: 0.1, ease: "power2.out" }, 1.5);
+      tl.to("#head", { y: -9, duration: 0.2, ease: "sine.inOut" }, 1.6);
+      tl.to("#head", { y: 0, rotation: 4, duration: 0.3, ease: "sine.inOut" }, 1.8);
+      tl.to("#head", { y: 26, rotation: 0, duration: 0.07, ease: "power2.out" }, 2.2);
+      tl.to("#head", { y: 0, duration: 0.45, ease: "elastic.out(1,0.4)" }, 2.27);
+
+      // arms fling up, flail out of sync, then clutch the cheeks
+      const hand = (side, x, y, t, d, ease) => {
+        tl.to("#arm" + side, { attr: { x2: x, y2: y }, duration: d, ease }, t);
+        tl.to("#hand" + side, { attr: { cx: x, cy: y }, duration: d, ease }, t);
+      };
+      hand("L", 322, 872, 1.5, 0.14, "back.out(2)");
+      hand("R", 764, 906, 1.54, 0.13, "back.out(2.5)");
+      hand("L", 340, 842, 1.66, 0.11, "sine.inOut");
+      hand("R", 748, 868, 1.68, 0.14, "sine.inOut");
+      hand("L", 312, 890, 1.78, 0.12, "sine.inOut");
+      hand("R", 770, 850, 1.84, 0.1, "sine.inOut");
+      hand("L", 330, 860, 1.92, 0.12, "sine.inOut");
+      hand("R", 755, 892, 1.96, 0.14, "sine.inOut");
+      hand("L", 392, 1048, 2.34, 0.14, "back.out(2)");
+      hand("R", 690, 1056, 2.4, 0.14, "back.out(2)");
+
+      // sweat flies off
+      [["#sw1", -90, -110, 1.55], ["#sw2", 100, -90, 1.58], ["#sw3", 40, -150, 1.6]].forEach(([id, dx, dy, t]) => {
+        tl.to(id, { opacity: 1, duration: 0.03 }, t);
+        tl.to(id, { x: "+=" + dx, y: "+=" + dy, rotation: dx > 0 ? 40 : -40, duration: 0.3, ease: "power2.out" }, t);
+        tl.to(id, { y: "+=70", opacity: 0, duration: 0.3, ease: "power1.in" }, t + 0.3);
+      });
+
+      /* ---------- thrown props (gravity) ---------- */
+      const fries = [
+        { id: "#f1", x: 478, top: 1104, dx: -330, up: -310, spin: -445, d: 0.0, ty: 148 },
+        { id: "#f2", x: 498, top: 1092, dx: -190, up: -350, spin: 275, d: 0.03, ty: 152 },
+        { id: "#f3", x: 518, top: 1110, dx: -60, up: -300, spin: -100, d: 0.06, ty: 146 },
+        { id: "#f4", x: 538, top: 1088, dx: 110, up: -380, spin: 440, d: 0.02, ty: 150 },
+        { id: "#f5", x: 578, top: 1100, dx: 250, up: -330, spin: -455, d: 0.08, ty: 147 },
+        { id: "#f7", x: 598, top: 1106, dx: 340, up: -290, spin: 260, d: 0.1, ty: 149 },
+      ];
+      fries.forEach((f) => {
+        tl.set(f.id, { svgOrigin: f.x + 8 + " " + (f.top + 50) }, 0);
+        const s = f.dx > 0 ? 1 : -1;
+        tl.to(f.id, { x: f.dx * 0.55, y: f.up, rotation: f.spin * 0.5, duration: 0.42, ease: "power2.out" }, 1.5 + f.d);
+        tl.to(f.id, { x: f.dx, y: f.ty, rotation: f.spin, duration: 0.58, ease: "power2.in" }, 1.92 + f.d);
+        tl.to(f.id, { x: f.dx + s * 22, y: f.ty - 26, rotation: f.spin + s * 14, duration: 0.11, ease: "power2.out" }, 2.5 + f.d);
+        tl.to(f.id, { x: f.dx + s * 34, y: f.ty, rotation: f.spin + s * 4, duration: 0.11, ease: "power2.in" }, 2.61 + f.d);
+      });
+
+      // fry from the mouth: jaw drops, it falls straight down
+      tl.to("#fryM", { x: 30, y: 245, rotation: 372, duration: 0.4, ease: "power2.in" }, 1.5);
+      tl.to("#fryM", { x: 52, y: 222, rotation: 384, duration: 0.1, ease: "power2.out" }, 1.9);
+      tl.to("#fryM", { x: 62, y: 245, rotation: 376, duration: 0.1, ease: "power2.in" }, 2.0);
+
+      // the carton tumbles away and lands upside down
+      tl.to("#box", { x: 60, y: -330, rotation: -200, duration: 0.45, ease: "power2.out" }, 1.5);
+      tl.to("#box", { x: 160, y: 58, rotation: -540, duration: 0.6, ease: "power2.in" }, 1.95);
+      tl.to("#box", { x: 176, y: 36, rotation: -528, duration: 0.1, ease: "power2.out" }, 2.55);
+      tl.to("#box", { x: 186, y: 58, rotation: -540, duration: 0.1, ease: "power2.in" }, 2.65);
+
+      // one last fry sails up and sticks in his hair
+      tl.set("#f6", { svgOrigin: "566 1150" }, 0);
+      tl.to("#f6", { x: -10, y: -640, rotation: 200, duration: 0.58, ease: "power2.out" }, 1.5);
+      tl.to("#f6", { x: -18, y: -455, rotation: 374, duration: 0.34, ease: "power2.in" }, 2.08);
+      tl.to("#f6", { rotation: 366, y: -462, duration: 0.08, ease: "power2.out" }, 2.42);
+      tl.to("#f6", { rotation: 374, y: -455, duration: 0.12, ease: "power2.in" }, 2.5);
+
+      /* ---------- 2.6-5.0: the frightened hold ---------- */
+      tl.to(["#irisL", "#irisR"], { y: -8, duration: 0.2 }, 2.3);
+      tl.fromTo(["#irisL", "#irisR"], { x: -2 }, { x: 2, duration: 0.07, yoyo: true, repeat: 31, ease: "none" }, 2.6);
+      // tremble (shared by body and the fry in his hair)
+      const T = ["#shakeAll", "#fryHairW"];
+      tl.fromTo(T, { x: -3, rotation: -0.5 }, { x: 3, rotation: 0.5, duration: 0.045, yoyo: true, repeat: 27, ease: "none" }, 2.6);
+      tl.fromTo(T, { x: -7, rotation: -1.2 }, { x: 7, rotation: 1.2, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, 3.9);
+      tl.fromTo(T, { x: -3, rotation: -0.5 }, { x: 3, rotation: 0.5, duration: 0.045, yoyo: true, repeat: 15, ease: "none" }, 4.2);
+      tl.to(T, { x: 0, rotation: 0, duration: 0.08 }, 4.92);
+
+      // tears
+      tl.fromTo("#tearL", { opacity: 0, scale: 0.4, y: 1000 }, { opacity: 1, scale: 1, y: 1006, duration: 0.2 }, 2.7);
+      tl.to("#tearL", { y: 1070, opacity: 0, duration: 0.7, ease: "power1.in" }, 2.95);
+      tl.fromTo("#tearR", { opacity: 0, scale: 0.4, y: 1000 }, { opacity: 1, scale: 1, y: 1006, duration: 0.2 }, 3.1);
+      tl.to("#tearR", { y: 1070, opacity: 0, duration: 0.7, ease: "power1.in" }, 3.35);
+
+      // mouth: scream collapses into a wobbly whimper
+      tl.to("#mS", { opacity: 0, duration: 0.08 }, 3.3);
+      tl.to("#mW", { opacity: 1, duration: 0.08 }, 3.3);
+      tl.to("#mW", { scaleY: 0.65, duration: 0.06, yoyo: true, repeat: 27, ease: "sine.inOut" }, 3.3);
+      tl.to(["#browL", "#browR"], { y: "+=8", duration: 0.3, ease: "sine.inOut" }, 3.3);
+      // cold sweat
+      tl.fromTo("#swBig", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 3.0);
+      tl.to("#swBig", { y: 930, duration: 1.0, ease: "sine.in" }, 3.3);
+      tl.to("#swBig", { opacity: 0, duration: 0.2 }, 4.1);
+
+      // zombie keeps clawing; second thump
+      tl.to(["#zhL"], { y: 36, duration: 1.4, ease: "sine.inOut" }, 2.0);
+      tl.to(["#zhR"], { y: 28, duration: 1.2, ease: "sine.inOut" }, 2.1);
+      tl.to("#zom", { rotation: 7, y: 8, duration: 1.4, ease: "sine.inOut" }, 2.0);
+      tl.to("#zom", { scale: 0.92, duration: 0.25, ease: "power2.out" }, 3.6);
+      tl.to(["#zhL", "#zhR"], { scale: 0.85, duration: 0.25 }, 3.6);
+      tl.to("#zom", { scaleX: 1.2, scaleY: 0.95, duration: 0.05, ease: "power4.in" }, 3.88);
+      tl.to("#zom", { scaleX: 1.14, scaleY: 1.14, duration: 0.3, ease: "power2.out" }, 3.93);
+      tl.to(["#zhL", "#zhR"], { scale: 1.05, duration: 0.08 }, 3.88);
+      tl.to("#c5", { strokeDashoffset: 0, duration: 0.15, ease: "power2.out" }, 3.9);
+      [[7, 0.4], [-6, -0.3], [4, 0.2], [-2, 0], [0, 0]].forEach(([x, r], i) => {
+        tl.to("#win", { x, rotation: r, duration: 0.05, ease: "none" }, 3.9 + i * 0.05);
+      });
+      // character flinches
+      tl.to("#chibi", { scaleY: 0.93, scaleX: 1.05, duration: 0.04, ease: "power2.in" }, 3.88);
+      tl.to("#chibi", { y: -26, scaleY: 1.08, scaleX: 0.96, duration: 0.1, ease: "power2.out" }, 3.92);
+      tl.to("#chibi", { y: 0, scaleY: 0.9, scaleX: 1.08, duration: 0.1, ease: "power2.in" }, 4.02);
+      tl.to("#chibi", { scaleY: 1, scaleX: 1, duration: 0.3, ease: "elastic.out(1,0.4)" }, 4.12);
+      tl.to(["#wL", "#wR"], { attr: { rx: 66, ry: 77 }, duration: 0.05 }, 3.9);
+      tl.to(["#wL", "#wR"], { attr: { rx: 61, ry: 72 }, duration: 0.3, ease: "elastic.out(1,0.5)" }, 3.95);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
