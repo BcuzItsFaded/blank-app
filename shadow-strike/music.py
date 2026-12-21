@@ -2,7 +2,7 @@
 import sys, wave, numpy as np
 SR=48000; D=60.6; rng=np.random.default_rng(31)
 buf=np.zeros((int(SR*D),2))
-HOLDS=[8.2,23.0,37.0,50.0]; HOLD=4/24
+HOLDS=[8.2,23.0,37.0,42.2,50.0,52.4]; HOLD=4/24
 rt=lambda a:a+sum(HOLD for h in HOLDS if a>=h+1e-4)
 t=lambda d:np.arange(int(SR*d))/SR
 def add(snd,a,gain=1.0,pan=0.0):
@@ -38,6 +38,7 @@ plucks(3.0,16.0,.8,1)
 for a in np.arange(3.0,16.0,B): add(wood(),a,.5)
 plucks(16.0,28.0,1.0,1)
 for a in np.arange(16.0,29.0,B): add(kick(.25,120,50),a,.6); add(wood(),a+B/2,.5)
+add(riser(1.4,120,700),28.4,.6); add(kick(.6,130,36),29.6,.9); add(brass(98,1.0),29.6,.7); add(crash(1.0),29.6,.35)
 plucks(28.0,36.0,1.1,1)
 for a in np.arange(28.0,36.0,B/2): add(hat(),a,.35)
 for a in np.arange(28.0,36.0,B): add(kick(.25,120,50),a,.7)
@@ -66,8 +67,14 @@ add(whirr(2.8),43.8,.45); add(riser(2.0,200,1400),44.6,.5)
 add(riser(1.8,200,900),44.6,.6); add(ding(1100,1.6),46.4,.6); add(brass(110,1.0),46.4,.6); add(kick(.6,120,34),46.4,1.0)
 for a in np.arange(46.9,48.2,.11): add(clang(.12)*.6,a+rng.random()*.03,.2,rng.uniform(-.8,.8))
 for a in np.arange(47.7,49.0,.1): add(wood(.07),a,.5,-.6)
-add(kick(.9,110,26),50.0,1.3); add(noise(3.0,4)*np.exp(-t(3.0)*1.6)*3.0,50.0,.9); add(crash(2.2),50.0,.7); add(brass(73,1.5),50.0,.9)
-add(whoosh(1.0),50.05,.7); add(ding(),51.4,.5,-.4)
+# exchange: kick into guard, slash, punch
+add(thump(.2,90),40.6,.9); add(clang(.6),40.6,.7); add(swish(.4,2200,900),41.3,.7,.3); add(whoosh(.3),41.3,.4)
+add(kick(.4,200,40),42.2,1.0); add(snare(.2),42.2,.8); add(crash(.5),42.2,.3)
+# uppercut, launch, axe kick slam (no explosion)
+add(kick(.7,170,34),50.0,1.2); add(snare(.2),50.0,.8); add(riser(.5,300,1500),49.5,.5); add(whoosh(1.4),50.1,.7)
+add(riser(1.2,200,900),51.0,.5); add(swish(.6,3000,500),51.9,.6)
+add(kick(1.0,100,24),52.4,1.4); add(noise(2.0,6)*np.exp(-t(2.0)*3)*3.0,52.4,.8); add(crash(1.8),52.4,.6); add(brass(73,1.2),52.4,.8)
+add(ding(),53.2,.5,-.4)
 for k,f in enumerate([880,1100,1320]): add(ding(f,.9),54.0+k*.3,.18)
 add(brass(147,.9),57.0,.7); add(brass(220,.9),57.0,.4); add(kick(.5,150,40),57.0,.8); add(crash(1.5),57.0,.35)
 buf=np.tanh(buf*.75)*.92
