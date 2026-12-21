@@ -1,0 +1,407 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1b1220; }
+    #root svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="w-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b2a63" />
+          <stop offset="0.45" stop-color="#b8527a" />
+          <stop offset="1" stop-color="#ffc58a" />
+        </linearGradient>
+        <linearGradient id="w-earth" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9a6a45" />
+          <stop offset="0.5" stop-color="#6e4631" />
+          <stop offset="1" stop-color="#3b2430" />
+        </linearGradient>
+        <linearGradient id="w-salt" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff4ee" />
+          <stop offset="1" stop-color="#e5c9d6" />
+        </linearGradient>
+        <clipPath id="w-cavClip">
+          <rect x="400" y="780" width="280" height="70" />
+          <rect x="520" y="850" width="40" height="90" />
+          <rect x="380" y="940" width="320" height="70" />
+          <rect x="700" y="975" width="330" height="35" />
+          <rect x="1020" y="495" width="22" height="515" />
+        </clipPath>
+        <clipPath id="w-landClip"><rect id="w-landClipRect" x="800" y="470" width="300" height="130" /></clipPath>
+        <clipPath id="w-lakeClip"><rect x="0" y="400" width="1080" height="500" /></clipPath>
+      </defs>
+
+      <!-- sky -->
+      <rect x="0" y="0" width="1080" height="560" fill="url(#w-sky)" />
+      <circle id="w-sun" cx="150" cy="470" r="62" fill="#ffe3a8" opacity="0.9" />
+      <g id="w-clouds" opacity="0.55" fill="#ffd6c8">
+        <ellipse cx="260" cy="170" rx="90" ry="22" /><ellipse cx="330" cy="156" rx="60" ry="20" />
+        <ellipse cx="820" cy="420" rx="80" ry="18" /><ellipse cx="880" cy="408" rx="50" ry="16" />
+      </g>
+
+      <!-- earth -->
+      <rect x="0" y="580" width="1080" height="1340" fill="url(#w-earth)" />
+      <g id="w-strata" fill="none" stroke-width="10" stroke-linecap="round" opacity="0.35"></g>
+      <rect x="0" y="1330" width="1080" height="590" fill="#1b1220" opacity="0.55" />
+
+      <!-- salt dome -->
+      <path d="M 300,1330 L 320,820 Q 330,650 540,636 Q 750,650 760,820 L 780,1330 Z"
+        fill="url(#w-salt)" stroke="#2a1d2e" stroke-width="5" />
+      <g id="w-sparkles" fill="#ffffff"></g>
+
+      <!-- mine cavities -->
+      <g fill="#3a2733" stroke="#2a1d2e" stroke-width="3">
+        <rect x="400" y="780" width="280" height="70" rx="6" />
+        <rect x="520" y="850" width="40" height="90" />
+        <rect x="380" y="940" width="320" height="70" rx="6" />
+        <rect x="700" y="975" width="330" height="35" />
+        <rect x="1020" y="495" width="22" height="515" />
+      </g>
+      <g clip-path="url(#w-cavClip)">
+        <rect id="w-mineWater" x="370" y="1400" width="700" height="700" fill="#3d9bd4" opacity="0.92" />
+      </g>
+      <line id="w-stream" x1="540" y1="790" x2="540" y2="1010" stroke="#8ed0f2" stroke-width="12" stroke-dasharray="14 10" opacity="0" />
+
+      <!-- miners -->
+      <g id="w-miners" stroke="#2a1d2e" stroke-width="2"></g>
+      <g id="w-cage"><rect x="1021" y="975" width="20" height="34" fill="#e8b84a" stroke="#2a1d2e" stroke-width="3" /></g>
+
+      <!-- land -->
+      <g clip-path="url(#w-landClip)" id="w-land">
+        <rect x="800" y="494" width="290" height="92" fill="#8a5a3a" />
+        <rect x="800" y="480" width="290" height="16" fill="#5fae4f" stroke="#2a1d2e" stroke-width="3" />
+      </g>
+      <g id="w-headframe">
+        <path d="M 1010,480 L 1030,420 L 1050,480 Z M 1018,462 L 1042,462" fill="none" stroke="#2a1d2e" stroke-width="5" />
+        <rect x="1000" y="452" width="14" height="28" fill="#d9644a" stroke="#2a1d2e" stroke-width="3" />
+      </g>
+      <g id="w-tree" transform="translate(0,0)">
+        <rect x="838" y="440" width="10" height="40" fill="#6e4631" stroke="#2a1d2e" stroke-width="3" />
+        <circle cx="843" cy="428" r="26" fill="#3f8f4a" stroke="#2a1d2e" stroke-width="4" />
+      </g>
+      <g id="w-greenhouse">
+        <rect x="892" y="454" width="58" height="26" fill="#bde8e0" fill-opacity="0.7" stroke="#2a1d2e" stroke-width="3" />
+        <path d="M 892,454 L 921,436 L 950,454" fill="#bde8e0" fill-opacity="0.7" stroke="#2a1d2e" stroke-width="3" />
+      </g>
+      <g id="w-truck">
+        <rect x="964" y="458" width="30" height="16" fill="#d9644a" stroke="#2a1d2e" stroke-width="3" />
+        <rect x="994" y="464" width="14" height="10" fill="#e8b84a" stroke="#2a1d2e" stroke-width="3" />
+        <circle cx="974" cy="476" r="5" fill="#2a1d2e" /><circle cx="1000" cy="476" r="5" fill="#2a1d2e" />
+      </g>
+      <g id="w-chunks" fill="#8a5a3a" stroke="#2a1d2e" stroke-width="2">
+        <rect id="w-ch0" x="805" y="490" width="22" height="16" opacity="0" />
+        <rect id="w-ch1" x="830" y="494" width="18" height="14" opacity="0" />
+        <rect id="w-ch2" x="858" y="490" width="26" height="16" opacity="0" />
+      </g>
+
+      <!-- canal + lip -->
+      <path id="w-canal" fill="#3d9bd4" stroke="#2a1d2e" stroke-width="3" d="M 0,510 L 110,510 L 110,548 L 0,548 Z" />
+      <g id="w-chevrons" fill="none" stroke="#e8f6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#w-lakeClip)"></g>
+      <path id="w-fall" fill="#bfe6fa" opacity="0" stroke="#e8f6ff" stroke-width="2" d="" />
+
+      <!-- lake -->
+      <path id="w-lake" fill="#3d9bd4" fill-opacity="0.88" stroke="#e8f6ff" stroke-width="3" d="" />
+      <g id="w-rings" fill="none" stroke="#f2fbff" stroke-width="5" stroke-linecap="round"></g>
+      <g id="w-foam" fill="#ffffff"></g>
+
+      <!-- barges and tug -->
+      <g id="w-barges"></g>
+      <g id="w-tug">
+        <path d="M -26,-4 L 26,-4 L 20,10 L -20,10 Z" fill="#e8b84a" stroke="#2a1d2e" stroke-width="3" />
+        <rect x="-10" y="-20" width="20" height="16" fill="#f4efe6" stroke="#2a1d2e" stroke-width="3" />
+        <rect x="-3" y="-30" width="6" height="10" fill="#d9644a" stroke="#2a1d2e" stroke-width="2" />
+      </g>
+
+      <!-- drill pipe + rig -->
+      <line id="w-pipe" x1="540" y1="520" x2="540" y2="520" stroke="#2a1d2e" stroke-width="7" />
+      <g id="w-rig">
+        <rect x="-96" y="-8" width="192" height="24" rx="6" fill="#f2b8a2" stroke="#2a1d2e" stroke-width="4" />
+        <path d="M -40,-8 L -10,-112 L 10,-112 L 40,-8 Z" fill="none" stroke="#2a1d2e" stroke-width="5" stroke-linejoin="round" />
+        <path d="M -33,-34 L 33,-34 M -26,-60 L 26,-60 M -19,-86 L 19,-86 M -40,-8 L 10,-112 M 40,-8 L -10,-112" fill="none" stroke="#2a1d2e" stroke-width="3" />
+        <rect x="-16" y="-124" width="32" height="14" fill="#e8b84a" stroke="#2a1d2e" stroke-width="4" />
+        <rect x="52" y="-34" width="34" height="26" fill="#f4efe6" stroke="#2a1d2e" stroke-width="4" />
+        <text x="-62" y="9" font-family="Archivo Black" font-size="15" fill="#2a1d2e" text-anchor="middle">OIL RIG</text>
+      </g>
+      <g id="w-boat">
+        <path d="M -22,0 L 22,0 L 15,10 L -15,10 Z" fill="#f4efe6" stroke="#2a1d2e" stroke-width="3" />
+        <circle cx="-7" cy="-7" r="6" fill="#ffd9a0" stroke="#2a1d2e" stroke-width="2" />
+        <circle cx="8" cy="-7" r="6" fill="#ffd9a0" stroke="#2a1d2e" stroke-width="2" />
+      </g>
+
+      <!-- labels -->
+      <g font-family="Space Mono" font-weight="700" font-size="28" fill="#fff4ee" stroke="#2a1d2e" stroke-width="6" paint-order="stroke">
+        <text id="w-lbLake" x="130" y="610" opacity="0">LAKE</text>
+        <text id="w-lbMine" x="110" y="900" opacity="0">SALT MINE</text>
+        <text id="w-lbMine2" x="110" y="936" opacity="0">BELOW ▸</text>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (id) => document.getElementById(id);
+      const W0 = 510, BED = 580, CX = 540;
+
+      function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      const rnd = mulberry32(1980);
+      const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+      /* ---------- static decoration ---------- */
+      const strata = $("w-strata");
+      ["#c98f5a", "#4a2f3a", "#b5774b", "#2d1b2c"].forEach((c, i) => {
+        const y = 650 + i * 170;
+        mk("path", { d: `M 0,${y} Q 270,${y - 30} 540,${y + 10} T 1080,${y - 12}`, stroke: c }, strata);
+      });
+      const sparkles = [];
+      for (let i = 0; i < 46; i++) {
+        const x = 330 + rnd() * 420, y = 680 + rnd() * 600;
+        sparkles.push({ el: mk("path", { d: "M0,-6 L2,0 L0,6 L-2,0 Z", transform: `translate(${x.toFixed(1)},${y.toFixed(1)})`, opacity: 0 }, $("w-sparkles")), ph: rnd() * 6.28 });
+      }
+
+      /* ---------- state driven by the timeline ---------- */
+      const S = {
+        clock: 0, drillY: 520, tilt: 0, shake: 0,
+        waterY: W0, crater: 0, fun: 0, bank: 0, mineY: 1400, jet: 0, fall: 0,
+        canalPhase: 0, cage: 0, rigP: 0,
+        bp: new Array(11).fill(0), rp: new Array(11).fill(0), tugP: 0, boat: 0,
+      };
+
+      /* geometry helpers: pure functions of S */
+      function bedY(x) {
+        let y = x < 110 ? 548 : BED;
+        const dx = Math.abs(x - CX);
+        y += S.crater * 215 * Math.exp(-Math.pow(dx / (45 + S.crater * 95), 1.6));
+        return y;
+      }
+      function surfY(x) {
+        const dx = Math.abs(x - CX);
+        let y = S.waterY + 2.4 * Math.sin(x * 0.035 + S.clock * 2.1) * (1 - 0.7 * S.fun);
+        y += S.fun * 150 * Math.exp(-Math.pow(dx / (38 + 40 * S.fun), 1.3));
+        return Math.min(y, bedY(x) - 1.5);
+      }
+      const rightEdge = () => 800 + S.bank * 160;
+
+      /* barges */
+      const bargeEls = [], bargeX0 = [], bargeTilt = [];
+      const gB = $("w-barges");
+      for (let i = 0; i < 11; i++) {
+        const g = mk("g", {}, gB);
+        mk("path", { d: "M -17,-6 L 17,-6 L 13,7 L -13,7 Z", fill: i % 2 ? "#d9644a" : "#e8b84a", stroke: "#2a1d2e", "stroke-width": 3 }, g);
+        mk("rect", { x: -10, y: -13, width: 20, height: 7, fill: i % 2 ? "#4a6fa5" : "#7a8f4a", stroke: "#2a1d2e", "stroke-width": 2 }, g);
+        bargeEls.push(g); bargeX0.push(130 + i * 36); bargeTilt.push((rnd() - 0.5) * 30);
+      }
+      const bargeRx = [150, 215, 280, 0, 345, 410, 470, 0, 640, 700, 760];
+      const tug = $("w-tug"), TUGX = 700;
+
+      /* chevrons on canal */
+      const chev = $("w-chevrons");
+      const chevEls = [];
+      for (let i = 0; i < 4; i++) chevEls.push(mk("path", { d: "M -7,-8 L 3,0 L -7,8" }, chev));
+
+      /* rings + foam */
+      const ringEls = [], foamEls = [];
+      for (let k = 0; k < 5; k++) ringEls.push(mk("ellipse", { cx: CX, cy: 0, rx: 10, ry: 2, "stroke-dasharray": "34 18", opacity: 0 }, $("w-rings")));
+      for (let i = 0; i < 18; i++) foamEls.push({ el: mk("circle", { r: 3 + (i % 3), cx: 0, cy: 0, opacity: 0 }, $("w-foam")), ph: rnd() * 6.28, ring: i % 5 });
+
+      /* miners */
+      const minerHome = [[450, 840], [620, 840], [430, 1000], [650, 1000], [520, 1000], [760, 1000]];
+      const minerEls = minerHome.map(([x, y]) => {
+        const g = mk("g", {}, $("w-miners"));
+        mk("circle", { cx: 0, cy: -16, r: 6, fill: "#ffd9a0" }, g);
+        mk("rect", { x: -6, y: -9, width: 12, height: 14, fill: "#e8b84a" }, g);
+        mk("rect", { x: -7, y: -24, width: 14, height: 5, fill: "#f2c94c" }, g);
+        gsap.set(g, { x, y }); return g;
+      });
+      const M = { run: 0, up: 0 };   // 0..1 progress of evacuation / surface hop
+
+      /* ---------- render ---------- */
+      function render() {
+        const t = S.clock;
+        /* sparkles */
+        sparkles.forEach((s) => s.el.setAttribute("opacity", (0.25 + 0.55 * Math.max(0, Math.sin(t * 1.6 + s.ph))).toFixed(2)));
+
+        /* lake polygon */
+        const xr = rightEdge();
+        let top = "", bot = "";
+        for (let x = 110; x <= xr; x += 5) {
+          top += (top ? " L " : "M ") + x + "," + surfY(x).toFixed(1);
+        }
+        for (let x = xr; x >= 110; x -= 5) bot += " L " + x + "," + bedY(x).toFixed(1);
+        $("w-lake").setAttribute("d", top + bot + " Z");
+        $("w-landClipRect").setAttribute("x", xr);
+
+        /* canal chevrons (flow direction follows canalPhase) */
+        chevEls.forEach((c, i) => {
+          const base = i * 28;
+          const x = 14 + ((((base + S.canalPhase) % 112) + 112) % 112);
+          c.setAttribute("opacity", x < 100 ? 0.9 : 0);
+          c.setAttribute("transform", `translate(${x.toFixed(1)},529) scale(${S.canalPhase < -100 ? -1 : 1},1)`);
+        });
+
+        /* waterfall off the lip */
+        const lakeAtLip = surfY(112);
+        const fallH = Math.max(0, lakeAtLip - 512);
+        if (S.fall > 0.01 && fallH > 6) {
+          const w = 20 + 22 * S.fall, x0 = 108 - w * 0.5;
+          $("w-fall").setAttribute("d", `M ${x0},512 L ${x0 + w},512 Q ${x0 + w + 8},${512 + fallH * 0.6} ${x0 + w + 16},${lakeAtLip} L ${x0 + 4},${lakeAtLip} Q ${x0 + 2},${512 + fallH * 0.5} ${x0},512 Z`);
+          $("w-fall").setAttribute("opacity", (0.85 * Math.min(1, S.fall * 1.6)).toFixed(2));
+          $("w-fall").setAttribute("stroke-dasharray", "20 10");
+          $("w-fall").setAttribute("stroke-dashoffset", (-t * 90).toFixed(1));
+        } else $("w-fall").setAttribute("opacity", 0);
+
+        /* mine water, stream, cage */
+        $("w-mineWater").setAttribute("y", S.mineY.toFixed(1));
+        const st = $("w-stream");
+        st.setAttribute("opacity", (S.jet * (S.mineY > 800 ? 1 : 0)).toFixed(2));
+        st.setAttribute("y2", Math.min(1010, S.mineY).toFixed(1));
+        st.setAttribute("stroke-dashoffset", (-t * 160).toFixed(0));
+        gsap.set($("w-cage"), { y: -S.cage * 480 });
+
+        /* pipe */
+        const pipeOp = Math.max(0, 1 - S.crater * 1.8);
+        const pipe = $("w-pipe");
+        pipe.setAttribute("y1", W0 + 6);
+        pipe.setAttribute("y2", S.drillY);
+        pipe.setAttribute("x1", CX); pipe.setAttribute("x2", CX);
+        pipe.setAttribute("opacity", S.drillY > 530 ? pipeOp : 0);
+
+        /* rig placement */
+        const rigY = surfY(CX - 2);
+        const shk = S.shake * Math.sin(t * 46);
+        const sink = Math.pow(S.rigP, 2);
+        gsap.set($("w-rig"), {
+          x: CX + shk, y: S.waterY + sink * 250,
+          rotation: S.tilt + S.rigP * 55, transformOrigin: "0px 8px",
+          scale: 1 - S.rigP * 0.35, opacity: 1 - Math.pow(S.rigP, 6),
+        });
+
+        /* crew boat */
+        gsap.set($("w-boat"), { x: 600 + S.boat * 190, y: surfY(600 + S.boat * 190) - 8, opacity: S.boat > 0 && S.boat < 1 ? 1 : (S.boat >= 1 ? 1 : 0) });
+
+        /* barges */
+        for (let i = 0; i < 11; i++) {
+          const g = bargeEls[i], p = S.bp[i], r = S.rp[i];
+          const bob = 1.4 * Math.sin(t * 1.9 + i);
+          if (r > 0) {
+            const x = bargeRx[i];
+            if (x === 0) { gsap.set(g, { opacity: 0 }); continue; }
+            gsap.set(g, { x, y: surfY(x) - 6 + (1 - r) * 36, rotation: bargeTilt[i] * r, scale: 0.6 + 0.4 * r, opacity: Math.min(1, r * 2.5), transformOrigin: "0 0" });
+          } else if (p >= 1) { gsap.set(g, { opacity: 0 }); }
+          else if (p > 0) {
+            const e = Math.pow(p, 2.1);
+            const x = bargeX0[i] + (CX - bargeX0[i]) * e;
+            const dive = Math.max(0, (p - 0.78) / 0.22);
+            const sy = surfY(x), sl = (surfY(x + 4) - surfY(x - 4)) / 8;
+            const rot = Math.max(-90, Math.min(90, Math.atan(sl) * 57.3 * 1.4)) + dive * 45;
+            gsap.set(g, { x: x + (x < CX ? 0 : 0), y: sy - 6 + dive * dive * 70, rotation: rot, scale: 1 - dive * 0.55, opacity: 1 - Math.pow(dive, 3), transformOrigin: "0 0" });
+          } else {
+            gsap.set(g, { x: bargeX0[i], y: surfY(bargeX0[i]) - 6 + bob, rotation: 0, scale: 1, opacity: 1, transformOrigin: "0 0" });
+          }
+        }
+        /* tug */
+        const tp = S.tugP;
+        if (tp >= 1) gsap.set(tug, { opacity: 0 });
+        else {
+          const e = Math.pow(tp, 2.1), x = TUGX + (CX - TUGX) * e, dive = Math.max(0, (tp - 0.78) / 0.22);
+          const sl = (surfY(x + 4) - surfY(x - 4)) / 8;
+          gsap.set(tug, { x, y: surfY(x) - 6 + (tp > 0 ? 0 : 1.4 * Math.sin(t * 1.7)) + dive * dive * 70, rotation: Math.atan(sl) * 57.3 * 1.4 + dive * 45, scale: 1 - dive * 0.55, opacity: 1 - Math.pow(dive, 3), transformOrigin: "0 0" });
+        }
+
+        /* whirlpool rings + foam */
+        ringEls.forEach((r, k) => {
+          const rx = (150 - k * 26) * S.fun;
+          const y = surfY(CX + rx * 0.9);
+          r.setAttribute("rx", Math.max(1, rx).toFixed(1));
+          r.setAttribute("ry", Math.max(0.5, rx * 0.17).toFixed(1));
+          r.setAttribute("cy", (y - 2).toFixed(1));
+          r.setAttribute("stroke-dashoffset", (-t * (70 + k * 30)).toFixed(1));
+          r.setAttribute("opacity", (S.fun * (0.85 - k * 0.1)).toFixed(2));
+        });
+        foamEls.forEach((f) => {
+          const k = f.ring, rx = (150 - k * 26) * S.fun;
+          const a = f.ph + t * (2.2 + k * 0.7);
+          const x = CX + Math.cos(a) * rx, y = surfY(CX + rx * 0.9) - 2 + Math.sin(a) * rx * 0.17;
+          f.el.setAttribute("cx", x.toFixed(1)); f.el.setAttribute("cy", y.toFixed(1));
+          f.el.setAttribute("opacity", (S.fun > 0.05 ? 0.8 : 0).toFixed(2));
+        });
+
+        /* miners evacuate */
+        minerEls.forEach((g, i) => {
+          const [hx, hy] = minerHome[i];
+          const run = Math.max(0, Math.min(1, (M.run * 1.5) - i * 0.07));
+          const e = run * run * (3 - 2 * run);
+          let x = hx + (1030 - hx) * e, y = hy + (992 - hy) * e;
+          let op = 1, rot = 0;
+          if (M.up > 0) { // surface hop
+            op = 1; x = 1000 + ((i * 17) % 60); y = 480 - Math.abs(Math.sin(t * 7 + i)) * 22; rot = Math.sin(t * 9 + i) * 8;
+          } else if (run >= 1) op = 0;
+          else if (run === 0) { y = hy + Math.sin(t * 6 + i) * 1.5; }
+          gsap.set(g, { x, y, opacity: M.up > 0 ? M.up : op, rotation: rot, transformOrigin: "0 0" });
+        });
+
+        /* labels */
+        $("w-lbLake").setAttribute("y", (surfY(180) + 38).toFixed(1));
+      }
+
+      /* ---------- timeline ---------- */
+      const tl = gsap.timeline({ paused: true, onUpdate: render });
+      tl.to(S, { clock: 60, duration: 60, ease: "none" }, 0);
+
+      /* drilling (14.5-17.5), stuck + chatter */
+      tl.to(S, { drillY: 760, duration: 3, ease: "none" }, 14.5);
+      tl.to(S, { shake: 3, duration: 0.3 }, 17.5).to(S, { shake: 0, duration: 0.4 }, 19.5);
+      /* tilt */
+      tl.to(S, { tilt: 24, duration: 3, ease: "power2.in" }, 19.5);
+      tl.to(S, { boat: 1, duration: 4, ease: "power1.inOut" }, 20.5);
+      /* hole opens, jet into mine */
+      tl.to(S, { jet: 1, duration: 0.6 }, 23);
+      tl.to(S, { crater: 1, duration: 19, ease: "power1.in" }, 23);
+      tl.to(S, { mineY: 790, duration: 12, ease: "power1.out" }, 24);
+      /* funnel and drain */
+      tl.to(S, { fun: 1, duration: 8, ease: "power2.in" }, 29);
+      tl.to(S, { waterY: 600, duration: 16, ease: "power1.inOut" }, 29);
+      /* rig sinks */
+      tl.to(S, { rigP: 1, duration: 4.5, ease: "power1.in" }, 31);
+      /* barges + tug swallowed */
+      for (let i = 0; i < 11; i++) tl.to(S.bp, { [i]: 1, duration: 3.4, ease: "none" }, 36.5 + (10 - i) * 0.5);
+      tl.to(S, { tugP: 1, duration: 3.4, ease: "none" }, 41.5);
+      /* bank collapse */
+      tl.to(S, { bank: 1, duration: 4, ease: "power2.in" }, 38.5);
+      /* canal reverses */
+      tl.to(S, { canalPhase: -14, duration: 37, ease: "none" }, 0);
+      tl.to(S, { canalPhase: 130, duration: 15, ease: "none" }, 37);
+      tl.to(S, { fall: 1, duration: 6, ease: "power1.out" }, 37);
+      tl.to(S, { fall: 0, duration: 4, ease: "power1.in" }, 50);
+      /* refill, salt water */
+      tl.to(S, { waterY: W0, duration: 6, ease: "power2.inOut" }, 46);
+      tl.to(S, { fun: 0, duration: 3, ease: "power1.out" }, 45);
+      tl.to("#w-lake", { fill: "#2aa89a", duration: 4 }, 46);
+      tl.to("#w-canal", { fill: "#2aa89a", duration: 4 }, 46);
+      tl.to("#w-mineWater", { fill: "#2aa89a", duration: 3 }, 40);
+      /* barges resurface */
+      for (let i = 0; i < 11; i++) if (bargeRx[i]) tl.to(S.rp, { [i]: 1, duration: 1.2, ease: "back.out(2)" }, 51.4 + i * 0.16);
+
+      /* miners escape */
+      tl.to(M, { run: 1, duration: 2.8, ease: "none" }, 24.8);
+      tl.to(S, { cage: 1, duration: 2, ease: "power2.inOut" }, 27.6);
+      tl.to(M, { up: 1, duration: 0.2 }, 29.6);
+
+      /* land chunks and island things tumble in */
+      const fall = (sel, x, y, rot, at, dur) => tl.to(sel, { x, y, rotation: rot, opacity: 0, duration: dur, ease: "power2.in", svgOrigin: "900 480" }, at);
+      fall("#w-tree", -120, 140, -70, 38.6, 3.2);
+      fall("#w-greenhouse", -200, 150, 40, 39.6, 3.2);
+      fall("#w-truck", -260, 160, -50, 40.6, 3);
+      ["#w-ch0", "#w-ch1", "#w-ch2"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 1, x: 0, y: 0, rotation: 0 }, { opacity: 0, x: -100 - i * 30, y: 130 + i * 20, rotation: -80, duration: 2.6, ease: "power2.in" }, 38.6 + i * 0.6);
+      });
+      /* labels */
+      tl.fromTo("#w-lbLake", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4).to("#w-lbLake", { opacity: 0, duration: 0.4 }, 9.2);
+      tl.fromTo(["#w-lbMine", "#w-lbMine2"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.8).to(["#w-lbMine", "#w-lbMine2"], { opacity: 0, duration: 0.4 }, 14.2);
+      /* the island pieces must be visible again on rewind: fromTo above keeps that deterministic */
+
+      window.__timelines["world"] = tl;
+      render();
+    })();
+  </script>
+</template>

@@ -1,0 +1,136 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #root svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  </style>
+  <div id="root" data-composition-id="derby" data-width="1080" data-height="1920">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="d-clipL"><ellipse id="d-clipLe" cx="88" cy="92" rx="16" ry="20" /></clipPath>
+        <clipPath id="d-clipR"><ellipse id="d-clipRe" cx="152" cy="92" rx="16" ry="20" /></clipPath>
+        <pattern id="d-scan" width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect width="6" height="2" fill="#000" opacity="0.28" />
+        </pattern>
+      </defs>
+      <ellipse cx="190" cy="1316" rx="130" ry="12" fill="#000" opacity="0.28" />
+      <g id="d-derby">
+        <!-- keyboard base -->
+        <path d="M 4,246 L 24,206 L 216,206 L 236,246 Z" fill="#d9ccaa" stroke="#2a1d2e" stroke-width="5" stroke-linejoin="round" />
+        <g fill="#b9a98a">
+          <rect x="44" y="216" width="22" height="8" rx="2" /><rect x="72" y="216" width="22" height="8" rx="2" />
+          <rect x="100" y="216" width="40" height="8" rx="2" /><rect x="146" y="216" width="22" height="8" rx="2" />
+          <rect x="174" y="216" width="22" height="8" rx="2" />
+          <rect x="52" y="230" width="136" height="8" rx="2" />
+        </g>
+        <!-- body -->
+        <rect x="10" y="14" width="220" height="196" rx="30" fill="#ece0c2" stroke="#2a1d2e" stroke-width="5" />
+        <rect x="22" y="26" width="196" height="132" rx="24" fill="#cdbf9b" stroke="#2a1d2e" stroke-width="3" />
+        <!-- screen -->
+        <rect x="34" y="38" width="172" height="108" rx="20" fill="#0f2a1f" stroke="#2a1d2e" stroke-width="4" />
+        <rect x="34" y="38" width="172" height="108" rx="20" fill="url(#d-scan)" />
+        <path d="M 46,52 Q 60,44 84,44" fill="none" stroke="#7dffb0" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round" />
+        <!-- face -->
+        <g id="d-face" stroke="#7dffb0" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse id="d-eyeL" cx="88" cy="92" rx="16" ry="20" fill="#d8ffe6" stroke="none" />
+          <ellipse id="d-eyeR" cx="152" cy="92" rx="16" ry="20" fill="#d8ffe6" stroke="none" />
+          <circle id="d-pupL" cx="88" cy="92" r="7" fill="#0f2a1f" stroke="none" />
+          <circle id="d-pupR" cx="152" cy="92" r="7" fill="#0f2a1f" stroke="none" />
+          <g clip-path="url(#d-clipL)"><rect id="d-lidLt" x="60" y="60" width="56" height="0" fill="#0f2a1f" stroke="none" /><rect id="d-lidLb" x="60" y="120" width="56" height="0" fill="#0f2a1f" stroke="none" /></g>
+          <g clip-path="url(#d-clipR)"><rect id="d-lidRt" x="124" y="60" width="56" height="0" fill="#0f2a1f" stroke="none" /><rect id="d-lidRb" x="124" y="120" width="56" height="0" fill="#0f2a1f" stroke="none" /></g>
+          <line id="d-browL" x1="72" y1="62" x2="104" y2="62" stroke-width="5" />
+          <line id="d-browR" x1="136" y1="62" x2="168" y2="62" stroke-width="5" />
+          <path id="d-mouth" d="" fill="#0a1a13" stroke-width="5" />
+        </g>
+        <!-- details -->
+        <rect x="46" y="170" width="92" height="9" rx="4" fill="#2a1d2e" />
+        <circle id="d-led" cx="196" cy="174" r="6" fill="#ff6b5b" stroke="#2a1d2e" stroke-width="2" />
+        <g transform="translate(150,166)">
+          <rect x="0" y="0" width="34" height="5" fill="#e0524a" /><rect x="0" y="5" width="34" height="5" fill="#f2a33a" />
+          <rect x="0" y="10" width="34" height="5" fill="#5fae4f" /><rect x="0" y="15" width="34" height="5" fill="#3d7fd0" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const D = {
+        clock: 0, eyeW: 1.35, lidT: 0, lidB: 0, wink: 0, pupil: 4, lookX: 0, lookY: 0,
+        browA: 0, browY: -10, mW: 12, mOpen: 22, mCurve: 0, shake: 0, squash: 0, talk: 0, lean: 0,
+      };
+      const TALK = [[0,3.4],[3.8,9.1],[9.5,14.1],[14.5,19.1],[19.5,24.1],[24.5,29.6],[30,36.1],[36.5,44.1],[44.5,50.6],[51,55.1],[55.5,59.6]];
+
+      function render() {
+        const t = D.clock;
+        /* blink: seeded by clock, never random */
+        const ph = t % 3.7, blink = ph > 3.55 ? Math.sin(((ph - 3.55) / 0.15) * Math.PI) : 0;
+        const rx = 16 * D.eyeW, ry = 20 * D.eyeW;
+        ["L", "R"].forEach((s, i) => {
+          const cx = i ? 152 : 88, cy = 92;
+          [$("d-eye" + s), $("d-clip" + s + "e")].forEach((e) => { e.setAttribute("rx", rx.toFixed(1)); e.setAttribute("ry", ry.toFixed(1)); });
+          const wk = i ? D.wink : 0;
+          const lt = Math.max(D.lidT, blink, wk), lb = D.lidB;
+          const top = cy - ry, h = ry * 2;
+          $("d-lid" + s + "t").setAttribute("y", (top - 1).toFixed(1)); $("d-lid" + s + "t").setAttribute("height", (h * lt * 0.55 + (lt > 0.99 ? h : 0)).toFixed(1));
+          $("d-lid" + s + "b").setAttribute("y", (cy + ry - h * lb * 0.7).toFixed(1)); $("d-lid" + s + "b").setAttribute("height", (h * lb * 0.7 + 1).toFixed(1));
+          $("d-lid" + s + "t").setAttribute("x", cx - 40); $("d-lid" + s + "t").setAttribute("width", 80);
+          $("d-lid" + s + "b").setAttribute("x", cx - 40); $("d-lid" + s + "b").setAttribute("width", 80);
+          const px = cx + D.lookX * (rx - D.pupil - 2), py = cy + D.lookY * (ry - D.pupil - 2);
+          $("d-pup" + s).setAttribute("cx", px.toFixed(1)); $("d-pup" + s).setAttribute("cy", py.toFixed(1)); $("d-pup" + s).setAttribute("r", D.pupil.toFixed(1));
+        });
+        /* brows: browA > 0 worried (inner ends up), < 0 angry */
+        const by = 62 + D.browY - (D.eyeW - 1) * 12;
+        $("d-browL").setAttribute("y1", (by + D.browA).toFixed(1)); $("d-browL").setAttribute("y2", (by - D.browA).toFixed(1));
+        $("d-browR").setAttribute("y1", (by - D.browA).toFixed(1)); $("d-browR").setAttribute("y2", (by + D.browA).toFixed(1));
+        /* mouth */
+        let talkOpen = 0;
+        if (D.talk > 0) talkOpen = D.talk * (0.35 + 0.65 * Math.abs(Math.sin(t * 15.5 + Math.cos(t * 4.3) * 2))) * 8;
+        const open = D.mOpen + talkOpen, w = D.mW, c = D.mCurve, y0 = 126;
+        const d = `M ${120 - w},${y0} Q 120,${y0 + c * 2 * 0.5 - 0} ${120 + w},${y0} Q 120,${y0 + c + open * 2} ${120 - w},${y0} Z`;
+        $("d-mouth").setAttribute("d", d);
+        $("d-led").setAttribute("opacity", (0.55 + 0.45 * Math.abs(Math.sin(t * 2.2))).toFixed(2));
+        /* body: breath, shake, squash */
+        const breath = 0.012 * Math.sin(t * 2.4);
+        const sh = D.shake * Math.sin(t * 38), sh2 = D.shake * 0.5 * Math.sin(t * 53 + 1);
+        gsap.set($("d-derby"), {
+          x: 70 + sh, y: 1052 + sh2, transformOrigin: "120px 246px",
+          scaleX: 0.98 * (1 + D.squash * 0.18 + breath * -0.5), scaleY: 0.98 * (1 - D.squash * 0.2 + breath),
+          rotation: D.lean + sh * 0.25,
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true, onUpdate: render });
+      tl.to(D, { clock: 60, duration: 60, ease: "none" }, 0);
+      TALK.forEach(([a, b]) => { tl.set(D, { talk: 1 }, a); tl.set(D, { talk: 0 }, b); });
+
+      const face = (t, st, d = 0.4, ease = "back.out(1.6)") => {
+        tl.to(D, { squash: 0.55, duration: 0.1, ease: "power2.in" }, t - 0.1);
+        tl.to(D, { squash: 0, duration: 0.45, ease: "elastic.out(1,0.45)" }, t);
+        tl.to(D, Object.assign({ duration: d, ease }, st), t);
+      };
+      const base = { eyeW: 1, lidT: 0, lidB: 0, pupil: 7, lookX: 0, lookY: 0, browA: 0, browY: 0, mW: 22, mOpen: 3, mCurve: 12, shake: 0, lean: 0 };
+      const S_ = (o) => Object.assign({}, base, o);
+
+      /* 0 shocked (hook) */
+      tl.set(D, {}, 0);
+      face(3.8, S_({ lookX: 0.8, lookY: -0.2, mW: 24, mOpen: 5, mCurve: 14, browY: -3 }));
+      face(9.5, S_({ lookX: 0.2, lookY: 0.8, mW: 16, mOpen: 6, mCurve: 6, browY: -4, lean: -3 }));
+      face(14.5, S_({ lookX: 0.5, lookY: -0.4, eyeW: 1.1, mW: 20, mOpen: 2, mCurve: 4, browY: -5 }));
+      face(17.5, S_({ lookX: 0.4, lookY: -0.2, eyeW: 1.1, browA: 6, mW: 18, mOpen: 0, mCurve: -5, lean: 2 }), 0.5);
+      face(19.5, S_({ lookX: 0.6, lookY: -0.3, eyeW: 1.3, pupil: 5, browA: 8, browY: -8, mW: 14, mOpen: 12, mCurve: -4, shake: 1, lean: 5 }));
+      face(24.5, S_({ lookX: 0, lookY: 0.9, eyeW: 1.4, pupil: 4, browA: 9, browY: -10, mW: 26, mOpen: 22, mCurve: -6, shake: 3.2, lean: -4 }), 0.3);
+      face(30, S_({ lookX: 0.1, lookY: 0.5, eyeW: 1.25, pupil: 5, browA: 4, browY: -9, mW: 14, mOpen: 18, mCurve: 0, shake: 0.8 }));
+      face(36.5, S_({ lookX: -0.6, lookY: 0.2, eyeW: 1.5, pupil: 4, browA: 10, browY: -12, mW: 28, mOpen: 26, mCurve: -8, shake: 4.5, lean: -6 }), 0.3);
+      tl.to(D, { lookX: 0.5, duration: 1.2, ease: "sine.inOut" }, 39.5);
+      tl.to(D, { lookX: -0.8, duration: 1.2, ease: "sine.inOut" }, 41.8);
+      face(44.5, S_({ lookX: -0.9, lookY: 0.1, eyeW: 1.15, browA: 6, browY: -6, mW: 15, mOpen: 12, mCurve: 0, shake: 0.6, lean: 3 }));
+      face(51, S_({ lidB: 0.85, eyeW: 1.05, mW: 30, mOpen: 10, mCurve: 18, lookY: -0.2, lean: 0 }));
+      face(55.5, S_({ lidB: 0.2, mW: 24, mOpen: 3, mCurve: 12, browY: -2 }));
+      tl.to(D, { wink: 1, duration: 0.12 }, 58.6).to(D, { wink: 0, duration: 0.18 }, 59.3);
+
+      window.__timelines["derby"] = tl;
+      render();
+    })();
+  </script>
+</template>

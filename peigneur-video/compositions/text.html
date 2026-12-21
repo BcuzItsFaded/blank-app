@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Outfit", sans-serif; }
+    .head { position: absolute; left: 90px; right: 90px; top: 226px; text-align: center; opacity: 0; }
+    .kick {
+      display: inline-block; font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.04em; color: #2a1d2e; background: #ffd35a; padding: 6px 18px; border-radius: 10px;
+      border: 4px solid #2a1d2e;
+    }
+    .title {
+      margin-top: 14px; font-family: "Archivo Black", sans-serif; font-size: 70px; line-height: 1.04;
+      color: #fff4ee; text-transform: uppercase; letter-spacing: -0.01em;
+      -webkit-text-stroke: 10px #2a1d2e; paint-order: stroke fill;
+    }
+    .bubble {
+      position: absolute; left: 332px; top: 1078px; width: 620px; height: 230px; background: #fff4ee;
+      border: 6px solid #2a1d2e; border-radius: 34px; opacity: 0;
+    }
+    .tail {
+      position: absolute; left: 294px; top: 1160px; width: 0; height: 0; border-style: solid;
+      border-width: 22px 44px 22px 0; border-color: transparent #2a1d2e transparent transparent; opacity: 0;
+    }
+    .tail::after {
+      content: ""; position: absolute; left: 9px; top: -14px; border-style: solid; border-width: 14px 30px 14px 0;
+      border-color: transparent #fff4ee transparent transparent;
+    }
+    .cap {
+      position: absolute; left: 362px; width: 564px; top: 1092px; height: 202px; display: flex; align-items: center;
+      font-weight: 700; font-size: 42px; line-height: 1.16; color: #2a1d2e; opacity: 0;
+    }
+    .cap b { color: #a8202a; }
+  </style>
+  <div id="root" data-composition-id="text" data-width="1080" data-height="1920">
+    <div id="t-h0" class="head"><span class="kick">LAKE PEIGNEUR · LOUISIANA · NOV 20, 1980</span><div class="title">The lake that<br />vanished</div></div>
+    <div id="t-h1" class="head"><span class="kick">ONLY ~10 FEET DEEP</span><div class="title">A shallow lake</div></div>
+    <div id="t-h2" class="head"><span class="kick">SALT MINED NEARBY SINCE 1919</span><div class="title">A salt mine below</div></div>
+    <div id="t-h3" class="head"><span class="kick">14-INCH BIT · STUCK ~1,228 FT DOWN</span><div class="title">An oil rig drills</div></div>
+    <div id="t-h4" class="head"><span class="kick">CREW ABANDONS THE RIG</span><div class="title">The rig tilts</div></div>
+    <div id="t-h5" class="head"><span class="kick">ALL MINERS GET OUT ALIVE</span><div class="title">The mine floods</div></div>
+    <div id="t-h6" class="head"><span class="kick">THE LAKE DRAINS DOWN THE HOLE</span><div class="title">A whirlpool forms</div></div>
+    <div id="t-h7" class="head"><span class="kick">RIG · 11 BARGES · TUG · ~65 ACRES</span><div class="title">Swallowed whole</div></div>
+    <div id="t-h8" class="head"><span class="kick">WATERFALL REPORTED UP TO 164 FT</span><div class="title">The canal runs backward</div></div>
+    <div id="t-h9" class="head"><span class="kick">NOW SALT WATER · 9 BARGES FLOAT UP</span><div class="title">Then it refills</div></div>
+    <div id="t-h10" class="head"><span class="kick">TODAY: LOUISIANA'S DEEPEST LAKE</span><div class="title">No one died</div></div>
+
+    <div id="t-bubble" class="bubble"></div>
+    <div id="t-tail" class="tail"></div>
+    <div id="t-c0" class="cap"><div>A whole lake… <b>gone in hours</b>?!</div></div>
+    <div id="t-c1" class="cap"><div>Lake Peigneur, Louisiana: pretty, but only about <b>10 feet</b> deep.</div></div>
+    <div id="t-c2" class="cap"><div>Under it sat a working <b>salt mine</b>, with miners below the lakebed.</div></div>
+    <div id="t-c3" class="cap"><div>An oil crew drills a <b>14-inch hole</b>… and the bit gets stuck.</div></div>
+    <div id="t-c4" class="cap"><div>The rig starts to <b>tilt</b>. The crew abandons it.</div></div>
+    <div id="t-c5" class="cap"><div>The hole breaks into the mine. Water <b>pours in</b>. Every miner escapes.</div></div>
+    <div id="t-c6" class="cap"><div>The hole widens and the lake drains in a giant <b>whirlpool</b>.</div></div>
+    <div id="t-c7" class="cap"><div>It swallows the rig, <b>11 barges</b>, a tug… even part of an island!</div></div>
+    <div id="t-c8" class="cap"><div>The canal flows <b>backward</b>, making a waterfall reported up to 164 ft.</div></div>
+    <div id="t-c9" class="cap"><div>The lake refills with <b>salt water</b>. Nine barges pop back up.</div></div>
+    <div id="t-c10" class="cap"><div>Nobody died. Blame was never settled; <b>$32M</b> went to the mine's owner.</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const SEG = [0, 3.8, 9.5, 14.5, 19.5, 24.5, 30, 36.5, 44.5, 51, 55.5, 60];
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#t-bubble", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.01, transformOrigin: "0% 60%" }, 0);
+      tl.fromTo("#t-tail", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0);
+      for (let i = 0; i < 11; i++) {
+        const a = SEG[i], b = SEG[i + 1];
+        const first = i === 0, last = i === 10;
+        tl.fromTo("#t-h" + i, { opacity: 0, y: first ? 0 : 26, scale: first ? 1 : 0.94 }, { opacity: 1, y: 0, scale: 1, duration: first ? 0.01 : 0.35, ease: "power3.out", transformOrigin: "50% 0%" }, a);
+        tl.fromTo("#t-c" + i, { opacity: 0, y: first ? 0 : 18 }, { opacity: 1, y: 0, duration: first ? 0.01 : 0.3, ease: "power2.out" }, a + 0.05);
+        if (!last) {
+          tl.to("#t-h" + i, { opacity: 0, y: -18, duration: 0.25, ease: "power2.in" }, b - 0.28);
+          tl.to("#t-c" + i, { opacity: 0, duration: 0.2 }, b - 0.22);
+        }
+      }
+      window.__timelines["text"] = tl;
+    })();
+  </script>
+</template>
