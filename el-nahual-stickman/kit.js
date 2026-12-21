@@ -161,7 +161,7 @@ function man(x, gy, o = {}) {
   g.restore();
   // glowing eyes for the 'wrong' villagers (drawn on the main canvas)
   const hx = x + o.flip * (hcx * o.s), hy = gy + hcy * o.s;
-  if (o.eyes === 3) eyes(hx, hy, o.s * .55, o.alpha, { glowA: .25 });
+  if (o.eyes === 3) eyes(hx, hy - 2 * o.s, o.s * .36, o.alpha, { glowA: .16, gap: 20 });
   return [lAr[1], rAr[1]];
 }
 // a lit candle held in a hand; returns the flame position

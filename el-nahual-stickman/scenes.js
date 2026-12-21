@@ -105,7 +105,7 @@ SCN.arrival = (t, u) => {
       const k = ez(t, T.whisper - .4, T.whisper + .3), lampA = .5 + .12 * Math.sin(t * 9) + .06 * Math.sin(t * 23);
       g.save(); g.globalAlpha = k; plaster(0, 1480, '#1a0e14', '#0c0608', 9); beams(500, 4); tiles(1480, '#241008', '#0a0505'); g.save(); g.globalCompositeOperation = 'lighter'; glow(540, 900, 1000, 'rgba(255,150,50,A)', lampA * .6); g.restore();
       ofrenda(150, 1480, t, .9, 1);
-      g.globalAlpha = .6 * k; g.fillStyle = '#000'; g.beginPath(); g.ellipse(900, 700, 220, 330, .1, 0, 7); g.fill(); g.globalAlpha = k;
+      man(925, 1290, { outfit: 'grandma', s: 5.4, flip: -1, sil: 1, alpha: .42 * k, shadow: 0, mouth: 4, lean: .02, rimc: 'rgba(0,0,0,0)' }); g.globalAlpha = k;
       const dg = ez(t, T.stare + .2, T.stare + 1.2); if (dg > 0) { g.globalAlpha = .75 * dg; g.save(); g.translate(560, 920); g.scale(-2.6, 2.6); beastShadow(); g.restore() } g.globalAlpha = k;
       WARM = { x: 540, y: 1000, r: 900, a: .30 };
       const lau = ez(t, T.laugh, T.laugh + .2), sh = Math.sin(t * 22) * 7 * lau * (1 - ez(t, T.stare, T.stare + .3));
@@ -149,8 +149,8 @@ SCN.animal = (t, u) => {
   if (sit < .5) { g.save(); g.translate(bx0 - 70, by - 258); g.fillStyle = SKIN[0]; g.beginPath(); g.ellipse(0, 0, 50, 52, 0, 0, 7); g.fill(); g.fillStyle = '#2a1a12'; g.beginPath(); g.moveTo(-50, 4); g.quadraticCurveTo(-54, -58, 0, -56); g.quadraticCurveTo(54, -58, 50, 4); g.quadraticCurveTo(30, -26, 0, -22); g.quadraticCurveTo(-30, -26, -50, 4); g.fill();
     g.strokeStyle = '#3a1612'; g.lineWidth = 4; if (wake < .15) { g.beginPath(); g.moveTo(-26, 4); g.quadraticCurveTo(-18, 9, -9, 4); g.moveTo(9, 4); g.quadraticCurveTo(18, 9, 26, 4); g.stroke(); g.beginPath(); g.arc(0, 26, 6, .3, 2.8); g.stroke() } else { for (const d of [-1, 1]) { g.fillStyle = '#f4efe2'; g.beginPath(); g.arc(d * 18, 4, 9, 0, 7); g.fill(); g.fillStyle = '#17110d'; g.beginPath(); g.arc(d * 18 + 3, 5, 4.4, 0, 7); g.fill() } g.beginPath(); g.moveTo(-8, 28); g.lineTo(8, 28); g.stroke() }
     g.restore(); quilt() }
-  else { quilt(); const sb = spring(t, T.dogwin - 1, 7, 6); man(bx0 + 60, by - 140, { outfit: 'pajama', s: 1.5, plant: 0, lean: .12 * sb, eyes: 2, mouth: 3, la: [-.3, .6], ra: [.5, .9], look: 1, tilt: .1, ll: [1.4, 1.4], rl: [1.4, 1.5], mo: .8, brow: 1, shadow: 0 }) ;
-    g.fillStyle = '#1a2152'; g.globalAlpha = .9; g.beginPath(); g.roundRect(bx0 + 20, by - 214, 500, 90, 40); g.fill(); g.globalAlpha = 1 }
+  else { quilt(); const sb = spring(t, T.dogwin - 1, 7, 6); man(bx0 + 40, by - 190, { outfit: 'pajama', s: 1.5, plant: 0, lean: .1 * sb, eyes: 2, mouth: 3, la: [-.3, .6], ra: [.5, .9], look: 1, tilt: .1, ll: [1.45, 1.45], rl: [1.45, 1.5], mo: .8, brow: 1, shadow: 0 });
+    g.save(); g.beginPath(); g.roundRect(bx0 - 20, by - 236, 560, 118, 46); g.fillStyle = '#1a2152'; g.fill(); g.clip(); const cols = ['#3a4a8a', '#7a3a4a', '#3a6a5a', '#8a6a3a']; for (let i = 0; i < 11; i++) for (let j = 0; j < 3; j++) { g.fillStyle = cols[(i + j) % 4]; g.globalAlpha = .45; g.fillRect(bx0 - 20 + i * 54, by - 236 + j * 40, 52, 38) } g.restore() }
   g.restore();
 };
 
@@ -166,7 +166,7 @@ SCN.morph = (t, u) => {
   if (zi < .9) beast(bx_, 1360, { s: 1.75, up, tw: tw * (1 - up * .7), stretch, jaw: 0, t, eye: 1 });
   if (zi > 0) { g.save(); g.globalAlpha = zi; g.fillStyle = '#000'; g.fillRect(-200, -200, W + 400, H + 400); g.restore() }
   g.restore();
-  if (zi > 0) { const k = ez(t, T.smile - .5, T.smile + 1.5); g.save(); g.globalAlpha = zi; g.fillStyle = BLK; g.fillRect(0, 0, W, H); faceFront(540, 800, 1.9 + .25 * k, { dog: 0, smile: ez(t, T.smile, T.smile + .35), eye: ez(t, T.smile - .4, T.smile), alpha: 1 }); g.restore() }
+  if (zi > 0) { const k = ez(t, T.smile - .5, T.smile + 1.5); g.save(); g.globalAlpha = zi; g.fillStyle = BLK; g.fillRect(0, 0, W, H); faceFront(540, 800, 1.9 + .25 * k, { dog: 0, smile: ez(t, T.smile, T.smile + .35), eye: ez(t, T.smile - 1.3, T.smile - .7), alpha: 1 }); g.restore() }
   if (zi < .6) { g.strokeStyle = '#150d08'; g.lineWidth = 140; g.strokeRect(-30, -30, W + 60, H + 60); g.lineWidth = 26; g.beginPath(); g.moveTo(540, 0); g.lineTo(540, H); g.moveTo(0, 820); g.lineTo(W, 820); g.stroke(); g.strokeStyle = 'rgba(255,220,180,.06)'; g.lineWidth = 6; g.strokeRect(70, 70, W - 140, H - 140) }
 };
 
@@ -217,14 +217,17 @@ SCN.inside = (t, u) => {
       g.beginPath(); g.moveTo(150, 6); g.lineTo(220, 40 + Math.sin(cph) * 10); g.stroke() }
     g.fillStyle = BLK; g.beginPath(); g.arc(232, 50 + Math.sin(cph) * 10, 36, 0, 7); g.fill(); g.restore(); eyes(cx + 232 * 1.35, cy + (62 + Math.sin(cph) * 10) * 1.35, 1.1, 1, { gap: 14 }); }
   const drop = ez(t, T.drop, T.drop + .5), gone = t >= T.lights, dpose = ez(t, T.crawl, T.crawl + 1.2);
-  WARM = { x: 340, y: 1250, r: 700, a: dark ? 0 : .2 };
-  if (!gone) { const gx = 330, cl = man(gx, 1500, { outfit: 'grandma', s: 2.3, eyes: 2, mouth: t > T.drop ? 3 : 4, lean: .05, tilt: -.1 * dpose, la: [-.9 + drop * .9, -1.1 + drop * 1.0], ra: [-.1, -.05], look: -1, mo: 1, brow: 1 });
-    const hx = gx + cl[0][0] * 2.3, hy = 1500 + cl[0][1] * 2.3; if (drop < 1) candle(hx, hy + 4, t, .8); else { const fy = lerp(hy, 1500, Math.min(1, (t - T.drop - .5) / .3)); candle(hx, fy, t, .8, 0) } }
-  man(700, 1500, { outfit: 'daniel', s: 2.0, eyes: 2, mouth: 3, look: -1, tilt: -.18 * dpose, la: [.5 * dpose, .3], ra: [-.5 * dpose, -.3], lean: -.06 * dpose, mo: .6, brow: 1 });
-  const lampA = (!dark) ? (t < T.drop ? .24 + .05 * Math.sin(t * 18) : .24 * (1 - flickOut)) : 0;
+  const dk = t < T.drop ? .5 - .08 * Math.sin(t * 5) : (t < T.dark ? .72 + .28 * flickOut : (t < T.lights ? 1 : .55 * (1 - ez(t, T.lights, T.lights + .5)) + .42));
+  g.fillStyle = `rgba(0,0,4,${dk})`; g.fillRect(0, 0, W, H);
+  const lampA = (!dark) ? (t < T.drop ? .3 + .05 * Math.sin(t * 18) : .3 * (1 - flickOut)) : 0;
+  if (lampA > 0) { g.save(); g.globalCompositeOperation = 'lighter'; glow(340, 1230, 760, 'rgba(255,150,40,A)', lampA); g.restore() }
+  WARM = { x: 340, y: 1250, r: 700, a: dark ? 0 : .16 }; const fam = `rgba(0,0,6,${Math.min(.8, dk * .85)})`;
+  if (!dark) {
+    if (!gone) { const gx = 330, cl = man(gx, 1500, { outfit: 'grandma', s: 2.3, eyes: 2, mouth: t > T.drop ? 3 : 4, lean: .05, tilt: -.1 * dpose, la: [-.9 + drop * .9, -1.1 + drop * 1.0], ra: [-.1, -.05], look: -1, mo: 1, brow: 1, amb: fam });
+      const hx = gx + cl[0][0] * 2.3, hy = 1500 + cl[0][1] * 2.3; if (drop < 1) candle(hx, hy + 4, t, .8); else { const fy = lerp(hy, 1500, Math.min(1, (t - T.drop - .5) / .3)); candle(hx, fy, t, .8, 0) } }
+    man(700, 1500, { outfit: 'daniel', s: 2.0, eyes: 2, mouth: 3, look: -1, tilt: -.18 * dpose, la: [.5 * dpose, .3], ra: [-.5 * dpose, -.3], lean: -.06 * dpose, mo: .6, brow: 1, amb: fam });
+  }
   if (gone) { g.save(); g.globalCompositeOperation = 'lighter'; glow(560, 1420, 700, 'rgba(255,150,40,A)', .22 + .05 * Math.sin(t * 21)); g.restore(); g.save(); g.translate(500, 1490); g.rotate(1.45); g.fillStyle = '#efe4c8'; g.fillRect(-7, -50, 14, 50); g.restore(); g.fillStyle = '#ffcf5a'; g.beginPath(); g.ellipse(460 + Math.sin(t * 20) * 3, 1480, 14, 8, 0, 0, 7); g.fill(); g.fillStyle = '#4a3020'; g.beginPath(); g.ellipse(520, 1496, 24, 6, 0, 0, 7); g.fill() }
-  const dk = t < T.drop ? .62 - .08 * Math.sin(t * 5) : (t < T.dark ? .78 + .22 * flickOut : (t < T.lights ? 1 : .55 * (1 - ez(t, T.lights, T.lights + .5)) + .42));
-  g.fillStyle = `rgba(0,0,4,${dk})`; g.fillRect(0, 0, W, H); if (lampA > 0) { g.save(); g.globalCompositeOperation = 'lighter'; glow(340, 1230, 700, 'rgba(255,150,40,A)', lampA); g.restore() }
 };
 
 // =============================================================== 7  ESCAPE  101.06 – 117.83 — the village square
@@ -237,7 +240,7 @@ SCN.escape = (t, u) => {
   const kinds = ['dog', 'cat', 'goat', 'dog', 'cat', 'dog', 'goat'], pos = [[110, 1440, 1.6, 'vilM'], [320, 1380, 1.3, 'vilW'], [560, 1450, 1.7, 'vilM2'], [800, 1390, 1.3, 'vilW2'], [980, 1440, 1.6, 'vilM3'], [200, 1500, 1.9, 'vilW'], [880, 1500, 1.9, 'vilM']];
   pos.forEach(([vx0, vy, s, of], i) => {
     const e0 = T.emerge + i * .55, em = ez(t, e0, e0 + .9), glw = ez(t, T.glow, T.glow + .6), tw0 = T.twist + i * .18, k = ez(t, tw0, tw0 + 1.6), ci = ez(t, T.circle, T.circle + 2.4);
-    if (em <= 0) return; const x = vx0 * (1 - ci * .25) + 540 * ci * .25, stepIn = em < 1 ? gait(t * 5 + i, .22) : {};
+    if (em <= 0) return; const x = vx0 * (1 - ci * .12) + 540 * ci * .12, stepIn = em < 1 ? gait(t * 5 + i, .22) : {};
     if (k < .05) man(x, vy, { outfit: of, s, seed: i, eyes: glw > .1 ? 3 : 1, mouth: 4, alpha: em, ...stepIn, la: [.08, .05], ra: [-.08, -.05], flip: x < 540 ? 1 : -1, sil: .72 - .4 * glw, look: x < 540 ? .6 : -.6 });
     else beast(x, vy, { s: s * .75, up: 1 - k, tw: k < 1 ? 1 : 0, kind: kinds[i], flip: x < 540 ? 1 : -1, ph: t * 5 + i, walk: k > .9 ? .4 : 0, alpha: em, t, eye: Math.max(glw, k) }) });
   const rn = ez(t, T.run, T.run + 2.4), dxp = lerp(-120, 540, rn), running = rn > 0 && rn < 1, stop = rn >= 1, look = stop ? Math.sin(t * .9) * .6 : 0, rg = running ? gait(t * 13, .7, 1) : {};
