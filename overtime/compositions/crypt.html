@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #140d1c; }
+    #crypt-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #crypt-title{position:absolute;left:40px;width:1000px;top:610px;height:300px;text-align:center;font:400 204px/300px Creepster;color:#c4152c;-webkit-text-stroke:22px #140d1c;paint-order:stroke fill;z-index:3}#crypt-title-in{display:inline-block}
+  </style>
+  <div id="root" data-composition-id="crypt" data-width="1080" data-height="1920">
+    <canvas id="crypt-cv" width="1080" height="1920"></canvas>
+    <h1 id="crypt-title" class="clip" data-start="12.95" data-duration="2.05" data-layout-allow-occlusion data-layout-allow-overlap><span id="crypt-title-in" data-var-text="title">OVERTIME</span></h1>
+  </div>
+  <script>
+(function () {
+  const O = window.OT, S = O.sets, { K, clamp, lerp, noise } = O;
+  const cues = [['h1', 0.5], ['h2', 2.4], ['h3', 4.45], ['h4', 6.85], ['h5', 8.95]];
+  const flash = (t) => Math.max(0, ...[0, 0.16, 4.2, 8.75].map((f, i) => (t < f ? 0 : Math.exp(-(t - f) * (i ? 5 : 7)))));
+  const W = [800, 905]; // the watch
+  const tl = O.mount('crypt', 'crypt-cv', 15, (t, c) => {
+    const fl = flash(t), z = K(t, [0, 1.42], [1.9, 1.36], [2.35, 1, 'io'], [6.7, 1.04], [8.9, 1.22, 'io'], [12.3, 1.3], [12.95, 4.2, 'in'], [15, 4.3, 'lin']);
+    const cx = K(t, [0, 540], [2.35, 540], [6.7, 540], [8.9, 560], [12.3, 580], [12.95, W[0], 'io']), cy = K(t, [0, 610], [1.9, 610], [2.35, 760], [6.7, 750], [8.9, 700], [12.3, 700], [12.95, W[1], 'io']);
+    const sh = O.shake(t, 0, 0.6, 16), op = O.talk(t, cues), laugh = t > 0.5 && t < 2 ? Math.sin((t - 0.5) * 26) : 0;
+    O.cam(cx - sh[0], cy - sh[1], z, noise(t * 0.4) * 0.012, () => {
+      S.crypt(t, fl); S.fog(t, 1080, 0.35);
+      O.rim(fl > 0.2 ? 'rgba(225,235,255,.85)' : 'rgba(255,170,80,.5)');
+      const tap = [2.45, 2.85, 3.25].reduce((a, q) => a + (t > q - 0.12 && t < q + 0.18 ? Math.sin(((t - q + 0.12) / 0.3) * Math.PI) : 0), 0);
+      const hand = K(t, [0, [300, 1010]], [1.9, [300, 1010]], [2.3, [640, 1010], 'back'], [3.5, [640, 1010]], [4.3, [250, 900], 'back'], [5.4, [230, 860]], [6.7, [270, 910]], [7.3, [330, 800], 'back'], [8.7, [340, 830]], [9.2, [420, 880], 'back'], [9.9, [330, 830]], [10.9, [400, 900], 'back'], [12.2, [360, 960]]);
+      const lean = K(t, [0, 0], [6.7, 0], [7.4, 1], [12.4, 1]);
+      O.host({ t, x: 520, y: 640 + lean * 20, s: 1.13 + lean * 0.05, open: Math.max(op, t < 0.5 ? 0.35 : 0), hx: noise(t * 0.7, 3) * 8, hy: laugh * 9 + noise(t * 0.9, 5) * 5 - op * 9, r: K(t, [0, -0.06], [2.2, -0.06], [2.6, 0.09, 'back'], [4.4, 0.05], [4.8, -0.08, 'back'], [6.8, -0.04], [7.3, 0.08, 'back'], [9, -0.05, 'io'], [10.6, 0.07, 'io'], [12.4, 0]) + laugh * 0.015,
+        turn: K(t, [0, 0], [2.4, 0.9], [4.2, 0.3], [6.6, -0.3], [7.4, 0.2], [12.2, 0.8]), ex: K(t, [2.2, 0], [2.4, 0.9, 'out'], [3.6, 0.9], [3.9, 0, 'out'], [12, 0], [12.3, 1, 'out']), ey: K(t, [2.2, 0], [2.4, 0.8, 'out'], [3.6, 0.8], [3.9, 0, 'out'], [12, 0], [12.3, 0.9, 'out']),
+        lid: K(t, [0, 0.05], [2, 0.15], [5.7, 0.15], [5.78, 1], [5.88, 0.15], [7.2, 0.35], [9, 0.3], [10.8, 0.05, 'out']), wink: K(t, [6.0, 0], [6.1, 1], [6.45, 1], [6.55, 0]), brow: K(t, [0, 12], [2, 0], [7, -8], [8.8, 0], [9.2, 16, 'back'], [12, 6]) + op * 5 });
+      const wy = W[1] + noise(t * 0.8, 9) * 3 * (t < 12 ? 1 : 0), sec = Math.floor(t * 2) / 2;
+      O.arm(760, 1100, W[0] + 6, wy + 118, 46, 74, '#46285f'); O.clock(W[0], wy + tap * 5, 92, [0.99, 0.985, sec / 8 - Math.exp(-(t * 2 % 1) * 9) * 0.02], { watch: 1, crack: 1 });
+      O.glow(W[0] - 30, wy - 40, 150, '#8a6a20', 0.5);
+      O.cap([[W[0] - 96, wy + 40], [W[0] - 70, wy + 92], [W[0] - 20, wy + 116]], 17, '#ece0bb', 5); O.hand(W[0] + 10, wy + 122, 0.1, 'fist', '#ece0bb', 1.2, { bone: 1 });
+      const pt = t > 2 && t < 3.7; O.arm(330, 1110, hand[0] - 10, hand[1] + 24, -30, 74, '#46285f'); O.hand(hand[0] + tap * 22, hand[1] - tap * 18, pt ? 0.95 - tap * 0.15 : K(t, [3.7, 0.4], [4.4, -0.3], [7.3, 0.2], [9.2, 0.5], [12, 0]), pt || (t > 7.2 && t < 8.8) ? 'point' : t < 2 || t > 9 ? 'claw' : 'open', '#ece0bb', 1.35, { bone: 1, flip: -1 });
+      O.rim(null); S.coffin(); S.candle(130, 1184, 150, t, 1); S.candle(985, 1184, 96, t, 2); S.fog(t + 40, 1290, 0.28);
+    });
+    O.vignette(540, 720, 420, 1250, fl > 0.4 ? '#4a4a90' : '#150628', 0.92 - fl * 0.5); O.full('#dfe6ff', fl * 0.28, 'screen');
+  });
+  tl.fromTo('#crypt-title-in', { scale: 2.4, opacity: 0, rotation: -9 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.28, ease: 'back.out(1.6)' }, 12.98);
+  tl.to('#crypt-title-in', { scale: 1.5, opacity: 0, duration: 0.16, ease: 'power3.in' }, 14.78);
+})();
+
+  </script>
+</template>
