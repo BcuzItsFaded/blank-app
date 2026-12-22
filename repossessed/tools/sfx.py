@@ -138,6 +138,7 @@ C=[('thunder',0.0,.7),('rain',0.0,.1),('thunder',2.2,.35),('thunder',10.2,.5),('
 ('drone',D+18.3,.5),('bones',D+18.75,.45),('shimmer',D+19.3,.15),('bones',D+20.1,.4),('shift',D+21.12,.95),('hearse-start',D+21.6,.7),
 ('thunder',O+.05,.45),('rain',O,.1),*[('keys',O+x,.32) for x in (.1,2.7,5.1,7.7)],('thunder',O+6.2,.35),('swish',O+10.42,.6),('lid-slam',O+10.71,1.0)]
 C=[c for c in C if c[2]>0]
+C+=[('creak',81.0+.12,.5),('slam',81.0+.5,.4)]
 json.dump([list(c) for c in C],open('scenes/sfx.json','w'))
 import os,glob
 used={c[0] for c in C}

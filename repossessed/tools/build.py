@@ -1,6 +1,6 @@
 """Writes scene files, captions and index.html from the scene scripts in scenes/*.js"""
 import json,re
-SC=[('crypt',0,14.6),('alley',14.6,17.4),('cab',32.0,14.2),('road',46.2,22.4),('outro',68.6,12.4)]; TOTAL=81.0
+SC=[('crypt',0,14.6),('alley',14.6,17.4),('cab',32.0,14.2),('road',46.2,22.4),('outro',68.6,12.4),('endcard',81.0,3.2)]; TOTAL=84.2
 for id,s,d in SC:
     title='<h1 id="crypt-title" class="clip" data-start="12.45" data-duration="2.15" data-layout-allow-occlusion data-layout-allow-overlap><span id="crypt-title-in" data-var-text="title">REPOSSESSED</span></h1>' if id=='crypt' else ''
     css='#crypt-title{position:absolute;left:40px;width:1000px;top:610px;height:300px;text-align:center;font:400 138px/300px Creepster;color:#c4152c;-webkit-text-stroke:22px #140d1c;paint-order:stroke fill;z-index:3}#crypt-title-in{display:inline-block}' if id=='crypt' else ''
@@ -28,16 +28,18 @@ caps=[];tw=[]
 for id,s,t in V:
     parts=t.split('@'); d=D[id]
     for i,p in enumerate(parts):
-        a=s+d*(i*.57); b=s+d*(.57 if len(parts)>1 and i==0 else 1)+(.0 if len(parts)>1 and i==0 else .25); k=f'cap-{id}{"b" if i else ""}'
+        a=s+d*(i*.57); b=s+d*(.57 if len(parts)>1 and i==0 else 1)+(.0 if len(parts)>1 and i==0 else .25); b=min(b,{'h5':12.43,'v1':44.35}.get(id,b)); k=f'cap-{id}{"b" if i else ""}'
         who={'e':'al','v':'ghost'}.get(id[0],'host')
         caps.append(f'    <div id="{k}" class="clip cap {who}" data-start="{a:.2f}" data-duration="{b-a:.2f}"><span id="{k}-t">{p.replace("|","<br>")}</span></div>')
         tw.append(f'    tl.fromTo("#{k}-t",{{scale:.7,opacity:0}},{{scale:1,opacity:1,duration:.12,ease:"back.out(2)"}},{a:.2f});')
+caps.append('    <div id="page-tag" class="clip tag" data-start="0" data-duration="81.0">No Sleeps Here</div>')
 open('compositions/captions.html','w').write('''<template>
   <style>
     #root { position: absolute; inset: 0; }
     .cap { position: absolute; left: 130px; width: 820px; top: 1075px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; font: 400 70px/80px Bangers; letter-spacing: .02em; }
     .cap span { display: inline-block; -webkit-text-stroke: 16px #140d1c; paint-order: stroke fill; }
-    .host { color: #c9f06a; } .al { color: #ffd45a; } .ghost { color: #ff6a5a; top: 1240px; }
+    .tag { position: absolute; left: 340px; width: 400px; top: 1400px; height: 50px; text-align: center; font: 400 42px/50px Bangers; letter-spacing: .04em; color: #fff; opacity: .8; -webkit-text-stroke: 9px #140d1c; paint-order: stroke fill; }
+    .host { color: #c9f06a; } .al { color: #ffd45a; } .ghost { color: #ff6a5a; top: 1170px; }
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
 '''+'\n'.join(caps)+'''

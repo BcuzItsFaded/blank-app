@@ -19,15 +19,16 @@
     } else if (t < 11.0) { // hook on the bumper
       const bp = R.bumper(700, 1200, 0), k = K(t, [8.8, 0], [9.9, 1, 'out']), hxx = lerp(30, bp[0], k), hyy = lerp(880, bp[1] - 6, k);
       shot(230, 1030, K(t, [8.8, 2.1], [11.0, 2.35, 'lin']), () => { R.hearse(700, 1200, {}); R.truck(-150, 1200, { t, flash: 1 }); R.chain(242, 768, hxx, hyy, (1 - k) * 60);
-        if (t < 10.35) { O.arm(hxx + 230, hyy - 140, hxx + 42, hyy - 6, 30, 52, '#4f6a4a'); O.hand(hxx + 24, hyy, -1.6, 'grip', '#e3a57a', 1.2); }
+        if (t < 10.35) { O.arm(Math.max(hxx + 230, 580), hyy - 140, hxx + 42, hyy - 6, 30, 52, '#4f6a4a'); O.hand(hxx + 24, hyy, -1.6, 'grip', '#e3a57a', 1.2); }
         if (t > 9.9 && t < 10.5) { for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU, d = (t - 9.9) / 0.6; O.ln([[bp[0] + Math.cos(a) * (30 + d * 40), bp[1] + Math.sin(a) * (30 + d * 40)], [bp[0] + Math.cos(a) * (58 + d * 60), bp[1] + Math.sin(a) * (58 + d * 60)]], 8 * (1 - d) + 1, '#fff4cc'); } O.text('CLANK!', 250, 915, 66, '#ffd23a', { rot: -0.1 }); } });
     } else if (t < 12.8) { // the winch takes the weight
       const sh = noise(t * 40, 3) * 5;
       shot(330 + sh, 900, K(t, [11.0, 0.86], [12.8, 0.92, 'lin']), () => { rig(); for (let i = 0; i < 3; i++) { const q = (t * 1.6 + i / 3) % 1; O.text('WHIRRR', 110 + i * 40, 640 - q * 140, 56 * Math.sin(q * Math.PI) + 4, '#bfe8ff', { rot: -0.12 + i * 0.1, lw: 10 }); } });
     } else { // back in the cab, and away
-      const inx = K(t, [12.8, 160], [13.9, -360, 'io']);
-      shot(K(t, [12.8, -120], [14.6, -160], [17.4, -620, 'io']), 890, K(t, [12.8, 0.9], [14.6, 0.84], [17.4, 0.7]), () => { rig();
-        if (t < 14.0) R.earl({ x: inx, y: K(t, [13.5, 1300], [14.0, 1100, 'io']), s: K(t, [13.5, 0.8], [14.0, 0.62]), flip: -1, pt: t, walk: t < 13.7 ? t * 2 : null, lean: 0.08, turn: 0.8, eyes: { x: 0.8, lid: 0.35 }, mouth: { open: 8, cv: 14 } });
+      const inx = K(t, [12.8, 160], [13.95, -285, 'io']);
+      shot(K(t, [12.8, -120], [14.6, -160], [17.4, -620, 'io']), 890, K(t, [12.8, 0.9], [14.6, 0.84], [17.4, 0.7]), () => {
+        if (t < 14.0) R.earl({ x: inx, nolegs: t > 13.35, y: K(t, [13.3, 1196], [13.75, 1290, 'io']), s: 0.62, flip: -1, pt: t, walk: t < 13.85 ? t * 2 : null, lean: 0.08, turn: 0.8, eyes: { x: 0.8, lid: 0.35 }, mouth: { open: 8, cv: 14 } });
+        rig();
         if (t > 14.0) for (let i = 0; i < 10; i++) { const q = ((t - 14.0) * 1.4 + i / 10) % 1; O.glow(tx + 270 + q * 260 + drive * q * 0.2, 1130 - q * 130, 40 + q * 90, '#8a8a9a', 0.8 * (1 - q)); }
         if (t > 14.05 && t < 14.7) O.text('VRRRM!', tx - 100, 660, 90, '#ff8a3a', { rot: -0.08 });
       });

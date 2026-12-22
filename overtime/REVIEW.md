@@ -26,3 +26,6 @@ Edit `scenes/*.js`, `assets/js/*.js` or `tools/*`, not `compositions/` or `index
 
 ## Weakest
 - Foley realism, especially rain, yawn and footsteps.
+
+## Revision 2
+Now 83.0 s with a page tag and a 3.2 s end card (scenes/endcard.js). Pointing hand redrawn with index finger and thumb; page-by-page fixes are in the commit message.

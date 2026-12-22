@@ -87,13 +87,13 @@ function eye(x, y, rx, ry, px, py, pr, lid, skin, o = {}) {
 function hand(x, y, a, pose, col, s = 1, o = {}) {
   at(x, y, a, [s * (o.flip || 1), s], () => {
     const fw = o.bone ? 11 : lerp(19, 12, o.age || 0);
-    const F = { open: [[-24, -16, -44, -58], [-9, -24, -16, -74], [9, -24, 14, -74], [24, -16, 40, -56]], claw: [[-24, -16, -48, -40, -34, -66], [-9, -24, -22, -58, -2, -78], [9, -24, 14, -60, 32, -74], [24, -16, 44, -40, 52, -62]], point: [[-10, -20, -10, -56, -12, -92]] }[pose];
-    const th = pose === 'open' ? [[26, 8], [48, -6], [56, -26]] : pose === 'claw' ? [[26, 10], [52, 4], [56, -22]] : null;
+    const F = { open: [[-24, -16, -44, -58], [-9, -24, -16, -74], [9, -24, 14, -74], [24, -16, 40, -56]], claw: [[-24, -16, -48, -40, -34, -66], [-9, -24, -22, -58, -2, -78], [9, -24, 14, -60, 32, -74], [24, -16, 44, -40, 52, -62]], point: [[-25, -14, -32, -50, -42, -88]] }[pose];
+    const th = pose === 'open' ? [[26, 8], [48, -6], [56, -26]] : pose === 'claw' ? [[26, 10], [52, 4], [56, -22]] : pose === 'point' ? [[-26, 12], [-54, 6], [-66, -16]] : null;
     const fing = (f) => { const p = []; for (let i = 0; i < f.length; i += 2) p.push([f[i], f[i + 1]]); if (o.bone && p.length === 2) p.splice(1, 0, [lerp(p[0][0], p[1][0], 0.5) - 4, lerp(p[0][1], p[1][1], 0.5)]); cap(p, fw, col, 5); if (o.bone) p.slice(1).forEach((q) => paint(ell(q[0], q[1], 8.5, 8.5, 0, 7), col, { lw: 4, sh: 0 })); };
     if (th) cap(th, fw, col, 5);
     if (F) F.forEach(fing);
     paint(ell(0, 0, 33, 31), col, { lw: 6, sh: 7, dot: 0 });
-    if (pose === 'fist' || pose === 'grip' || pose === 'point') for (let i = pose === 'point' ? 0 : -1; i < 3; i++) cap([[-20 + i * 14, -20], [-19 + i * 14, 2]], 13, col, 3.5);
+    if (pose === 'fist' || pose === 'grip' || pose === 'point') for (let i = pose === 'point' ? 1 : -1; i < 4 - (pose === 'point' ? 0 : 1); i++) cap([[-20 + i * 14, -20], [-19 + i * 14, 2]], 13, col, 3.5);
     if (o.bone) { ln([[-10, 14], [-12, -8]], 3.5); ln([[8, 14], [8, -8]], 3.5); }
   });
 }
@@ -250,6 +250,6 @@ const shake = (t, t0, d, a) => (t < t0 || t > t0 + d ? [0, 0] : [noise(t * 34, 1
 /* mouth openness from the recorded voice */
 const talk = (t, cues) => { for (const [id, t0] of cues) { const v = (window.OT_VOICE || {})[id]; if (!v) continue; const f = (t - t0) * 30; if (f >= 0 && f < v.length - 1) { const i = Math.floor(f); return lerp(v[i], v[i + 1], f - i); } } return 0; };
 /* mount: a gsap tween writes scene time to a setter, so any seek draws exactly that frame */
-const mount = (id, canvasId, dur, draw) => { const cv = document.getElementById(canvasId), g = cv.getContext('2d'); cv.width = 1080; cv.height = 1920; const go = (t) => { c = g; RIM = null; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, 1080, 1920); boil(t); draw(t, c); }; const box = { _t: 0, get t() { return this._t; }, set t(v) { this._t = v; go(v); } }; const tl = gsap.timeline({ paused: true }); tl.fromTo(box, { t: 0 }, { t: dur, duration: dur, ease: 'none' }, 0); window.__timelines = window.__timelines || {}; window.__timelines[id] = tl; go(0); if (document.fonts) document.fonts.load('20px Bangers').then(() => go(box._t)); return tl; };
+const mount = (id, canvasId, dur, draw) => { const cv = document.getElementById(canvasId), g = cv.getContext('2d'); cv.width = 1080; cv.height = 1920; const go = (t) => { c = g; RIM = null; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, 1080, 1920); boil(t); draw(t, c); }; const box = { _t: 0, get t() { return this._t; }, set t(v) { this._t = v; go(v); } }; const tl = gsap.timeline({ paused: true }); tl.fromTo(box, { t: 0 }, { t: dur, duration: dur, ease: 'none' }, 0); window.__timelines = window.__timelines || {}; window.__timelines[id] = tl; go(0); if (document.fonts) Promise.all([document.fonts.load('20px Bangers'), document.fonts.load('20px Creepster')]).then(() => go(box._t)); return tl; };
 Object.assign(O, { TAU, INK, clamp, lerp, hash, noise, E, K, mixc, boil, curve, poly, ell, rect, paint, ln, cap, at, glow, text, mouth, eye, hand, arm, hourglass, clock, al, alHead, host, woman, crowbar, bag, bill, gem, star, receipt, ash, cached, onLayer, cam, full, freeze, vignette, shake, talk, mount, rim: (r) => (RIM = r), ctx: () => c });
 })();

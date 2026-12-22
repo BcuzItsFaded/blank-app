@@ -82,4 +82,5 @@ C=[('thunder',0.0,.75),('rain',0.0,.13),('thunder',4.15,.42),('thunder',8.72,.6)
 ('slam',P+3.4,.75),('gears',P+3.42,.6),('ticks-fast',P+3.45,.7),('thunder',P+3.5,.3),('creak',P+5.0,.45),('crumble',P+5.3,.18),('shimmer',P+7.2,.4),('tick',P+8.4,.6),('slam',P+9.3,.25),('creak',P+10.5,.4),('gasp',P+10.6,.55),('crumble',P+11.0,.6),('poof',P+12.95,.8),('crumble',P+13.0,.35),
 ('creak',P+14.3,.5),('bell',P+14.36,.6),('step',P+15.0,.25),('step',P+15.45,.25),('step',P+15.9,.25),('shimmer',P+17.4,.3),('sweep',P+18.15,.55),('gems',P+21.5,.45),('tick',P+21.85,.4),
 ('thunder',O+.02,.55),('rain',O,.11),('sweep',O+.3,.25),('thunder',O+7.45,.45),('swish',O+11.4,.4),('blow',O+11.95,.95),('slam',O+13.05,.35)]
+C+=[('creak',79.8+.12,.5),('slam',79.8+.5,.4)]
 json.dump([list(c) for c in C],open('scenes/sfx.json','w'))

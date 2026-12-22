@@ -1,6 +1,6 @@
 """Writes scene files, captions and index.html from the scene scripts in scenes/*.js"""
 import json,re
-SC=[('crypt',0,15),('shop',15,17.4),('vault',32.4,10.4),('payback',42.8,22.6),('outro',65.4,14.4)]; TOTAL=79.8
+SC=[('crypt',0,15),('shop',15,17.4),('vault',32.4,10.4),('payback',42.8,22.6),('outro',65.4,14.4),('endcard',79.8,3.2)]; TOTAL=83.0
 for id,s,d in SC:
     title='<h1 id="crypt-title" class="clip" data-start="12.95" data-duration="2.05" data-layout-allow-occlusion data-layout-allow-overlap><span id="crypt-title-in" data-var-text="title">OVERTIME</span></h1>' if id=='crypt' else ''
     css='#crypt-title{position:absolute;left:40px;width:1000px;top:610px;height:300px;text-align:center;font:400 204px/300px Creepster;color:#c4152c;-webkit-text-stroke:22px #140d1c;paint-order:stroke fill;z-index:3}#crypt-title-in{display:inline-block}' if id=='crypt' else ''
@@ -32,11 +32,13 @@ for id,s,t in V:
         who='al' if id[0]=='a' else 'host'
         caps.append(f'    <div id="{k}" class="clip cap {who}" data-start="{a:.2f}" data-duration="{b-a:.2f}"><span id="{k}-t">{p.replace("|","<br>")}</span></div>')
         tw.append(f'    tl.fromTo("#{k}-t",{{scale:.7,opacity:0}},{{scale:1,opacity:1,duration:.12,ease:"back.out(2)"}},{a:.2f});')
+caps.append('    <div id="page-tag" class="clip tag" data-start="0" data-duration="79.8">No Sleeps Here</div>')
 open('compositions/captions.html','w').write('''<template>
   <style>
     #root { position: absolute; inset: 0; }
     .cap { position: absolute; left: 130px; width: 820px; top: 1075px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; font: 400 74px/84px Bangers; letter-spacing: .02em; }
     .cap span { display: inline-block; -webkit-text-stroke: 16px #140d1c; paint-order: stroke fill; }
+    .tag { position: absolute; left: 340px; width: 400px; top: 1400px; height: 50px; text-align: center; font: 400 42px/50px Bangers; letter-spacing: .04em; color: #fff; opacity: .8; -webkit-text-stroke: 9px #140d1c; paint-order: stroke fill; }
     .host { color: #c9f06a; } .al { color: #ffd45a; }
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">

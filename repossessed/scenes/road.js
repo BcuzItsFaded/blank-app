@@ -11,9 +11,9 @@
     const shot = (x, y, z, live, r) => { O.cam(x, y, z, r || 0, () => { R.road(); O.boil(t); O.rim(lights > 0.5 ? 'rgba(255,250,210,.6)' : 'rgba(150,170,255,.4)'); live(); O.rim(null); R.fog(t, 1240, 0.3); }); };
 
     if (t < 3.4) { // out of the cab with a torch
-      const x = t < 0.7 ? lerp(-330, -230, t / 0.7) : K(t, [0.7, -230], [3.4, 1400, 'lin']), jy = t < 0.7 ? 1100 + E.grav(clamp(t / 0.6)) * 215 : 1315, sq = 1 - (t > 0.6 ? 0.18 * Math.exp(-(t - 0.6) * 9) * Math.cos((t - 0.6) * 20) : 0);
+      const x = t < 0.7 ? lerp(-330, -230, t / 0.7) : K(t, [0.7, -230], [2.9, 1330, 'lin']), jy = t < 0.7 ? 1100 + E.grav(clamp(t / 0.6)) * 215 : 1315, sq = 1 - (t > 0.6 ? 0.18 * Math.exp(-(t - 0.6) * 9) * Math.cos((t - 0.6) * 20) : 0);
       shot(K(t, [0, -200], [0.8, -180], [3.4, 1130]), 900, K(t, [0, 0.98], [3.4, 0.92]), () => { R.truck(tx, 1200, { t, flash: 1 }); car(); whip(); const sw = Math.sin(t * 3.4) * 0.14;
-        R.earl({ x, y: jy, s: 0.95, sq, pt: t, walk: t > 0.8 ? (t - 0.8) * 1.15 : null, lean: 0.06, turn: 0.7, eyes: { x: 0.8, lid: 0.3, sq: 0.1 }, brow: { a: -8 }, mouth: { open: 5, cv: -8 }, R: { x: 150, y: -300 + Math.sin(t * 7) * 8, a: 1.2, pose: 'grip', hold: () => R.flashlight(0.05 + sw) } }); mud(t, 0.62, x, 1315); });
+        R.earl({ x, y: jy, s: K(t, [0, 0.66], [0.9, 0.95]), flip: t > 2.9 ? -1 : 1, sq, pt: t, walk: t > 0.8 && t < 2.9 ? (t - 0.8) * 1.15 : null, lean: 0.06, turn: 0.7, eyes: { x: 0.8, lid: 0.3, sq: 0.1 }, brow: { a: -8 }, mouth: { open: 5, cv: -8 }, R: { x: 150, y: -300 + Math.sin(t * 7) * 8, a: 1.2, pose: 'grip', hold: () => R.flashlight(0.05 + sw) } }); mud(t, 0.62, x, 1315); });
     } else if (t < 6.3) { // the door is wide open
       const z = K(t, [3.4, 1.35], [4.4, 1.55], [4.9, 1.6], [5.25, 2.35, 'out'], [6.3, 2.5, 'lin']), flick = noise(t * 3, 8) * 26;
       shot(K(t, [3.4, 1090], [4.9, 1000], [5.25, 915, 'out']), K(t, [3.4, 950], [4.9, 960], [5.25, 1010, 'out']), z, () => { R.truck(tx, 1200, { t, flash: 1 }); car(); whip(); O.glow(920 + flick, 1000, 190, '#e8d070', 0.55);
@@ -39,7 +39,7 @@
     } else if (t < 16.4) { // down, and the wheels come
       const dive = E.io(clamp((t - 12.3) / 0.5)), flat = clamp((t - 12.8) / 0.5), rot = -Math.PI / 2 * E.in(flat) - dive * 0.25 * (1 - flat);
       const ex = lerp(lerp(-100, -40, dive), 40, E.in(flat)), ey = lerp(lerp(1290, 1180, Math.sin(dive * Math.PI / 2)), 1135, E.in(flat)), down = flat >= 1, pin = t > 15.3, j = noise(t * 28) * (down ? 5 : 2), sh = O.shake(t, 13.3, 0.4, 24);
-      shot(K(t, [12.2, -60], [13.3, -190], [14.0, -150], [16.4, -110]) + sh[0], K(t, [12.2, 880], [13.3, 940]) + sh[1], K(t, [12.2, 1.05], [13.3, 1.12], [16.4, 1.28, 'lin']), () => { R.truck(tx, 1200, { t, flash: 1 }); whip();
+      shot(K(t, [12.2, -60], [13.3, -190], [14.0, -190], [16.4, -190]) + sh[0], K(t, [12.2, 880], [13.3, 940]) + sh[1], K(t, [12.2, 1.05], [13.3, 1.12], [16.4, 1.2, 'lin']), () => { R.truck(tx, 1200, { t, flash: 1 }); whip();
         R.earl({ x: ex, y: ey, rot, s: 0.92, pt: t, kick: down ? 0 : Math.sin(t * 22) * 0.8, turn: down ? -0.2 : -0.7, head: { x: j, r: down ? 0.12 + j * 0.01 : 0 }, eyes: { x: down ? 0.3 : -0.8, y: down ? 0.7 : 0, lid: 0, size: 1.2, pr: pin ? 5 : 8 }, brow: { y: 26, a: 14 }, mouth: { open: down ? 62 + j * 3 : 44, w: 62, cv: -12, teeth: 'grin' }, pale: 1, sweat: down ? 2 : 1, st: t * 2.4, pick: false, capY: flat * -46, capR: flat * 0.5, L: { x: -170 - j * 4, y: down ? -470 + Math.sin(t * 17) * 60 : -440, a: -0.6, pose: 'open' }, R: { x: 170 + j * 4, y: down ? -520 - Math.sin(t * 17) * 60 : -300, a: 0.6, pose: 'open' } });
         car(); mud(t, 13.3, -230, 1200); pop(t, 12.35, 0.6, 'WHOOPS!', -360, 700, 92, '#ffd23a', -0.1); pop(t, 13.3, 0.7, 'SPLAT!', -250, 850, 130, '#c89a70', -0.07); pop(t, 15.3, 1.0, 'CRUNCH.', 80, 800, 110, '#ffd23a', 0.08); });
     } else if (t < 18.3) { // the coffin slides out, empty

@@ -13,7 +13,7 @@ L=[ # id, who, text, speed
 ('h3','H',"Time flies, when you're having fun!",.98),
 ('h4','H',"But wait till you see what happens",1.0),
 ('h5','H',"when a greedy crook tries to steal, a few extra seconds!",1.0),
-('a1','A','Five bucks for a magic, antique?',.88),
+('a1','A','Five bucks, for a magic antique?',.88),
 ('a2','A','Suckers!',.85),
 ('a3','A','Ha! ha! ha! ha!',1.05),
 ('h6','H','Guess Al really ran out of spare time!',1.0),

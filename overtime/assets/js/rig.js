@@ -87,13 +87,13 @@ function eye(x, y, rx, ry, px, py, pr, lid, skin, o = {}) {
 function hand(x, y, a, pose, col, s = 1, o = {}) {
   at(x, y, a, [s * (o.flip || 1), s], () => {
     const fw = o.bone ? 11 : lerp(19, 12, o.age || 0);
-    const F = { open: [[-24, -16, -44, -58], [-9, -24, -16, -74], [9, -24, 14, -74], [24, -16, 40, -56]], claw: [[-24, -16, -48, -40, -34, -66], [-9, -24, -22, -58, -2, -78], [9, -24, 14, -60, 32, -74], [24, -16, 44, -40, 52, -62]], point: [[-10, -20, -10, -56, -12, -92]] }[pose];
-    const th = pose === 'open' ? [[26, 8], [48, -6], [56, -26]] : pose === 'claw' ? [[26, 10], [52, 4], [56, -22]] : null;
+    const F = { open: [[-24, -16, -44, -58], [-9, -24, -16, -74], [9, -24, 14, -74], [24, -16, 40, -56]], claw: [[-24, -16, -48, -40, -34, -66], [-9, -24, -22, -58, -2, -78], [9, -24, 14, -60, 32, -74], [24, -16, 44, -40, 52, -62]], point: [[-25, -14, -32, -50, -42, -88]] }[pose];
+    const th = pose === 'open' ? [[26, 8], [48, -6], [56, -26]] : pose === 'claw' ? [[26, 10], [52, 4], [56, -22]] : pose === 'point' ? [[-26, 12], [-54, 6], [-66, -16]] : null;
     const fing = (f) => { const p = []; for (let i = 0; i < f.length; i += 2) p.push([f[i], f[i + 1]]); if (o.bone && p.length === 2) p.splice(1, 0, [lerp(p[0][0], p[1][0], 0.5) - 4, lerp(p[0][1], p[1][1], 0.5)]); cap(p, fw, col, 5); if (o.bone) p.slice(1).forEach((q) => paint(ell(q[0], q[1], 8.5, 8.5, 0, 7), col, { lw: 4, sh: 0 })); };
     if (th) cap(th, fw, col, 5);
     if (F) F.forEach(fing);
     paint(ell(0, 0, 33, 31), col, { lw: 6, sh: 7, dot: 0 });
-    if (pose === 'fist' || pose === 'grip' || pose === 'point') for (let i = pose === 'point' ? 0 : -1; i < 3; i++) cap([[-20 + i * 14, -20], [-19 + i * 14, 2]], 13, col, 3.5);
+    if (pose === 'fist' || pose === 'grip' || pose === 'point') for (let i = pose === 'point' ? 1 : -1; i < 4 - (pose === 'point' ? 0 : 1); i++) cap([[-20 + i * 14, -20], [-19 + i * 14, 2]], 13, col, 3.5);
     if (o.bone) { ln([[-10, 14], [-12, -8]], 3.5); ln([[8, 14], [8, -8]], 3.5); }
   });
 }
@@ -115,9 +115,9 @@ function hourglass(x, y, sc, rot, s, o = {}) {
     for (let i = 0; i < 14; i++) { const a = Math.max(0, Math.sin(t * 5 + i * 2.4)), yy = hash(i) * 90 + (i / 14 < s ? -92 : 22); c.fillStyle = `rgba(255,255,225,${a * 0.8})`; c.fillRect((hash(i + 30) - 0.5) * 80, yy, 4, 4); }
     c.fillStyle = 'rgba(255,255,255,.4)'; c.fill(curve([[-46, -92], [-48, -66], [-34, -40], [-36, -66], [-36, -92]], true, 0)); c.restore(); c.strokeStyle = INK; c.lineWidth = 5; c.stroke(g);
     for (const q of [-1, 1]) { paint(poly([[-100, q * 110], [100, q * 110], [108, q * 122], [108, q * 156], [-108, q * 156], [-108, q * 122]], true, 0.5), brass, { lw: 6, sh: 7, dot: 0 }); for (const u of [-1, 1]) paint(ell(u * 90, q * 108, 12, 9), brass, { lw: 4, sh: 0 }); if (!o.inscribe) ln([[-70, q * 134], [-35, q * 128], [0, q * 138], [35, q * 128], [70, q * 134]], 3, '#7a4a12', 0.3); }
-    if (o.inscribe) { const g2 = 'XVIAKMZWY7'; [['ONE MINUTE STOLEN.', 125, o.inscribe[0]], ['ONE DECADE OWED.', 143.5, o.inscribe[1]]].forEach(([S, yy, k]) => {
+    if (o.inscribe) { [['ONE MINUTE STOLEN.', 125, o.inscribe[0]], ['ONE DECADE OWED.', 143.5, o.inscribe[1]]].forEach(([S, yy, k]) => {
       c.font = '17px Bangers'; c.textAlign = 'left'; c.textBaseline = 'middle'; let xx = -c.measureText(S).width / 2 - S.length * 0.45;
-      [...S].forEach((ch, i) => { const on = k * (S.length + 5) - i, w = c.measureText(ch).width + 0.9; if (on > 0 && ch !== ' ') { const done = on > 4; c.save(); if (done) { c.shadowColor = '#ff3a10'; c.shadowBlur = 14; } c.fillStyle = done ? '#fff0b8' : '#5a1608'; if (done) { c.strokeStyle = '#4a0a04'; c.lineWidth = 2.6; c.strokeText(ch, xx, yy); } c.fillText(done ? ch : g2[Math.floor(hash(i * 3 + Math.floor(t * 15)) * g2.length)], xx, yy + (done ? 0 : jit() * 0.6)); c.restore(); } xx += w; }); }); }
+      [...S].forEach((ch, i) => { const on = k * (S.length + 5) - i, w = c.measureText(ch).width + 0.9; if (on > 0 && ch !== ' ') { const done = on > 4; c.save(); if (done) { c.shadowColor = '#ff3a10'; c.shadowBlur = 14; } c.fillStyle = done ? '#fff0b8' : '#5a1608'; if (done) { c.strokeStyle = '#4a0a04'; c.lineWidth = 2.6; c.strokeText(ch, xx, yy); } c.fillText(ch, xx, yy + (done ? 0 : jit() * 0.6)); c.restore(); } xx += w; }); }); }
   });
 }
 /* clock face; a = [h,m,s] angles in turns */
@@ -250,6 +250,6 @@ const shake = (t, t0, d, a) => (t < t0 || t > t0 + d ? [0, 0] : [noise(t * 34, 1
 /* mouth openness from the recorded voice */
 const talk = (t, cues) => { for (const [id, t0] of cues) { const v = (window.OT_VOICE || {})[id]; if (!v) continue; const f = (t - t0) * 30; if (f >= 0 && f < v.length - 1) { const i = Math.floor(f); return lerp(v[i], v[i + 1], f - i); } } return 0; };
 /* mount: a gsap tween writes scene time to a setter, so any seek draws exactly that frame */
-const mount = (id, canvasId, dur, draw) => { const cv = document.getElementById(canvasId), g = cv.getContext('2d'); cv.width = 1080; cv.height = 1920; const go = (t) => { c = g; RIM = null; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; boil(t); draw(t, c); }; const box = { _t: 0, get t() { return this._t; }, set t(v) { this._t = v; go(v); } }; const tl = gsap.timeline({ paused: true }); tl.fromTo(box, { t: 0 }, { t: dur, duration: dur, ease: 'none' }, 0); window.__timelines = window.__timelines || {}; window.__timelines[id] = tl; go(0); if (document.fonts) document.fonts.load('20px Bangers').then(() => go(box._t)); return tl; };
+const mount = (id, canvasId, dur, draw) => { const cv = document.getElementById(canvasId), g = cv.getContext('2d'); cv.width = 1080; cv.height = 1920; const go = (t) => { c = g; RIM = null; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, 1080, 1920); boil(t); draw(t, c); }; const box = { _t: 0, get t() { return this._t; }, set t(v) { this._t = v; go(v); } }; const tl = gsap.timeline({ paused: true }); tl.fromTo(box, { t: 0 }, { t: dur, duration: dur, ease: 'none' }, 0); window.__timelines = window.__timelines || {}; window.__timelines[id] = tl; go(0); if (document.fonts) Promise.all([document.fonts.load('20px Bangers'), document.fonts.load('20px Creepster')]).then(() => go(box._t)); return tl; };
 Object.assign(O, { TAU, INK, clamp, lerp, hash, noise, E, K, mixc, boil, curve, poly, ell, rect, paint, ln, cap, at, glow, text, mouth, eye, hand, arm, hourglass, clock, al, alHead, host, woman, crowbar, bag, bill, gem, star, receipt, ash, cached, onLayer, cam, full, freeze, vignette, shake, talk, mount, rim: (r) => (RIM = r), ctx: () => c });
 })();

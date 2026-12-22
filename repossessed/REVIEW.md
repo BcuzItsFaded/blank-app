@@ -19,3 +19,6 @@ crypt 0-14.6, alley 14.6-32, cab 32-46.2, road 46.2-68.6, outro 68.6-81
 ## Not verified
 - Motion and sound were not watched or heard; frames were viewed as stills and levels measured
 - Rendered mix measured at -14.5 LUFS, peak -1.2 dBFS
+
+## Revision 2
+Now 84.2 s with a page tag and a 3.2 s end card (scenes/endcard.js). Pointing hand redrawn with index finger and thumb; page-by-page fixes are in the commit message.
