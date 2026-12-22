@@ -1,0 +1,101 @@
+{
+ "show": "WAIT RG… WHAT?! FACTS",
+ "sub": "",
+ "voice": "am_michael",
+ "speed": 1.35,
+ "gap": 0.18,
+ "secgap": 0.4,
+ "lead": 0.3,
+ "tail": 2.2,
+ "sections": [
+  {
+   "title": "THE HOOK",
+   "clock": "",
+   "lines": [
+    "Imagine disconnecting a machine from its power source, only to discover that it still works.",
+    "Now imagine electrical sparks shooting from communication equipment while the night sky turns blood red.",
+    "In 1859, something like this actually happened.",
+    "And the source of the disturbance was approximately 93 million miles away.",
+    "The Sun."
+   ]
+  },
+  {
+   "title": "THE DISCOVERY",
+   "clock": "",
+   "lines": [
+    "On September 1, 1859, British astronomer Richard Carrington was studying sunspots when he noticed two incredibly bright patches of light appearing on the Sun’s surface.",
+    "The mysterious eruption lasted approximately five minutes before fading away.",
+    "Another astronomer, Richard Hodgson, independently witnessed the same phenomenon.",
+    "They had recorded what scientists now recognize as a solar flare."
+   ]
+  },
+  {
+   "title": "THE STORM REACHES EARTH",
+   "clock": "",
+   "lines": [
+    "Associated with the eruption was an enormous release of magnetized material from the Sun.",
+    "When this material reached Earth, it disturbed our planet’s magnetic field, producing one of the most powerful geomagnetic storms in recorded history.",
+    "But people living in 1859 had no satellites or modern space-weather warning systems.",
+    "They were about to witness something extraordinary."
+   ]
+  },
+  {
+   "title": "THE SKY TURNS RED",
+   "clock": "",
+   "lines": [
+    "Spectacular auroras appeared in places where they were rarely seen, including regions far south of their usual locations.",
+    "Witnesses described brilliant red skies, with some reporting that the light was bright enough to read a newspaper at night.",
+    "While people watched the extraordinary display, something dangerous was happening inside the world’s communication networks."
+   ]
+  },
+  {
+   "title": "ELECTRICAL CHAOS",
+   "clock": "",
+   "lines": [
+    "Back then, telegraph machines were essential for sending messages across long distances.",
+    "But the solar storm induced electrical currents in their wires.",
+    "Communication systems malfunctioned. Operators reported sparks, dangerously hot equipment and difficulties transmitting messages.",
+    "Then came perhaps the strangest discovery of the entire event.",
+    "Some telegraph operators disconnected their batteries.",
+    "And their machines continued working."
+   ]
+  },
+  {
+   "title": "POWERED BY A SOLAR STORM",
+   "clock": "",
+   "lines": [
+    "Historical records describe operators in Boston and Portland, Maine, communicating without their normal batteries.",
+    "The electrical currents induced by the geomagnetic disturbance were temporarily providing enough energy for their equipment to function.",
+    "In other words, a disturbance originating from the Sun was indirectly powering communication equipment on Earth.",
+    "This wasn’t a supernatural event.",
+    "It was electromagnetic induction on an enormous scale."
+   ]
+  },
+  {
+   "title": "WHAT IF IT HAPPENED TODAY?",
+   "clock": "",
+   "lines": [
+    "Today, we depend on technology far more than people did in 1859.",
+    "A similarly powerful geomagnetic storm could disrupt satellite operations, interfere with GPS navigation, affect radio communications and damage parts of electrical power grids.",
+    "However, the exact consequences would depend on the storm’s characteristics, infrastructure protection and emergency preparations.",
+    "A worldwide technological collapse is not guaranteed."
+   ]
+  },
+  {
+   "title": "THE TERRIFYING REALITY",
+   "clock": "",
+   "lines": [
+    "Scientists continue studying the Carrington Event because it demonstrates how dramatically solar activity can affect life on Earth.",
+    "The same star that provides our planet with light and warmth can also generate powerful disturbances capable of interfering with our technology.",
+    "And although scientists understand the basic cause, predicting the precise timing and severity of future extreme solar storms remains challenging.",
+    "The Carrington Event wasn’t science fiction.",
+    "It really happened.",
+    "And powerful solar storms can happen again.",
+    {
+     "t": "Follow WAIT RG… WHAT?! FACTS for more true stories that sound impossible.",
+     "say": "Follow Wait R G, what? Facts. for more true stories that sound impossible."
+    }
+   ]
+  }
+ ]
+}
