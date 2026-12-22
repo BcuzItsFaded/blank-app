@@ -139,13 +139,16 @@ def resolver(name, starts, words):
 def adur(path):
     return round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(ROOT, path)])), 3)
 
+GAIN = {"impact-bass-1": .2, "impact-bass-2": .2, "riser": .3, "whoosh": .6, "whoosh-short": .6, "whoosh-cinematic": .45, "sparkle": .5, "pop": .6}   # keeps effects under the voice
+TIGHT = {"impact-bass-1": "impact-tight-1", "impact-bass-2": "impact-tight-2"}   # same hits, shorter tail
+BIG = {("a4", "impact-bass-1"), ("a4", "impact-bass-2"), ("a46", "impact-bass-1"), ("a46", "impact-bass-2")}   # the two "No more mutants" hits play in the clear
 PEAK = {"impact-bass-1": .07, "impact-bass-2": .37, "pop": .12, "riser": 3.97, "sparkle": .03, "whoosh-cinematic": 2.55, "whoosh-short": .16, "whoosh": .16}
 
 
 def main():
     out = os.path.join(ROOT, "compositions"); os.makedirs(out, exist_ok=True)
     for f in os.listdir(out): os.remove(os.path.join(out, f))
-    durs = {n: adur(f"assets/sfx/{n}.mp3") for n in PEAK}
+    durs = {n: adur(f"assets/sfx/{TIGHT.get(n, n)}.mp3") for n in PEAK}
     hosts, audio, report, marks = [], [], [], {}
     by = {}
     for sh in SHOTS: by.setdefault(sh["scene"], []).append(sh)
@@ -225,10 +228,10 @@ def main():
             st = round(sc["start"] + t0, 3)
             hosts.append(f'<div id="{p}" data-composition-id="{p}" data-composition-src="compositions/{p}.html" data-start="{st}" data-duration="{D}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>')
             if wi:
-                audio.append(f'<audio id="seam{i}" class="clip" src="assets/sfx/whoosh.mp3" data-start="{st - .13:.3f}" data-duration="{durs["whoosh"]}" data-track-index="3" data-volume="0.4"></audio>')
+                audio.append(f'<audio id="seam{i}" class="clip" src="assets/sfx/whoosh.mp3" data-start="{st - .13:.3f}" data-duration="{durs["whoosh"]}" data-track-index="3" data-volume="0.25"></audio>')
             for m, (nm, tx, vol) in enumerate(sh.get("sfx", [])):
                 t = float(res(str(tx))); a0 = max(0, round(st + t - PEAK[nm] + .03, 3))
-                audio.append(f'<audio id="fx{n}_{m}" class="clip" src="assets/sfx/{nm}.mp3" data-start="{a0}" data-duration="{min(durs[nm], round(TOTAL - a0, 3))}" data-track-index="4" data-volume="{vol}"></audio>')
+                audio.append(f'<audio id="fx{n}_{m}" class="clip" src="assets/sfx/{TIGHT.get(nm, nm)}.mp3" data-start="{a0}" data-duration="{min(durs[nm], round(TOTAL - a0, 3))}" data-track-index="4" data-volume="{vol * (.45 if (p, nm) in BIG else GAIN[nm]):.3f}"></audio>')
             report.append({"id": p, "scene": i, "start": st, "dur": D, "caps": cap_words})
         assert used == len(sc["lines"]), f"scene {i}: shots cover {used} of {len(sc['lines'])} lines"
     if os.path.exists(os.path.join(ROOT, "assets/score/score.mp3")):
