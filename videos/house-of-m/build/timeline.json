@@ -1,0 +1,1550 @@
+[
+ {
+  "i": 1,
+  "start": 0.0,
+  "dur": 25.79,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Imagine possessing enough power to rewrite history, resurrect the dead and completely transform civilization with a single thought.",
+    "t": 0.403,
+    "dur": 7.373,
+    "segs": [
+     [
+      0.03,
+      2.5
+     ],
+     [
+      3.01,
+      3.39
+     ],
+     [
+      3.55,
+      6.22
+     ],
+     [
+      6.5,
+      7.29
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Now imagine what happens when that power belongs to someone whose entire life has been consumed by tragedy.",
+    "t": 7.937,
+    "dur": 6.352,
+    "segs": [
+     [
+      0.03,
+      1.37
+     ],
+     [
+      1.65,
+      3.5
+     ],
+     [
+      3.75,
+      4.5
+     ],
+     [
+      4.68,
+      6.26
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "In 2005, Scarlet Witch changed the Marvel Universe forever.",
+    "t": 14.45,
+    "dur": 4.049,
+    "segs": [
+     [
+      0.03,
+      0.93
+     ],
+     [
+      1.38,
+      3.95
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And all it took...",
+    "t": 18.999,
+    "dur": 0.891,
+    "segs": [
+     [
+      0.03,
+      0.73
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "was three words.",
+    "t": 20.34,
+    "dur": 0.995,
+    "segs": [
+     [
+      0.03,
+      0.91
+     ]
+    ]
+   },
+   {
+    "who": "W",
+    "text": "No more mutants.",
+    "t": 22.335,
+    "dur": 1.255,
+    "segs": [
+     [
+      0.06,
+      1.15
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "start": 25.79,
+  "dur": 31.07,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Before everything collapsed, Wanda Maximoff was an Avenger who desperately wanted a family.",
+    "t": 0.403,
+    "dur": 5.003,
+    "segs": [
+     [
+      0.04,
+      1.29
+     ],
+     [
+      1.69,
+      4.83
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Using her extraordinary powers, she had created two children with Vision, named Billy and Tommy.",
+    "t": 5.567,
+    "dur": 5.291,
+    "segs": [
+     [
+      0.03,
+      1.7
+     ],
+     [
+      2.02,
+      3.84
+     ],
+     [
+      4.09,
+      5.21
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But after losing them, Wanda's memories of her children were suppressed.",
+    "t": 11.02,
+    "dur": 3.627,
+    "segs": [
+     [
+      0.04,
+      0.95
+     ],
+     [
+      1.4,
+      3.54
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "When those memories resurfaced, her grief became overwhelming.",
+    "t": 14.807,
+    "dur": 3.325,
+    "segs": [
+     [
+      0.03,
+      1.46
+     ],
+     [
+      1.76,
+      3.23
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "During the events of Avengers Disassembled, Wanda unleashed devastating attacks that left several heroes dead and destroyed the Avengers as they once existed.",
+    "t": 18.294,
+    "dur": 9.008,
+    "segs": [
+     [
+      0.02,
+      2.01
+     ],
+     [
+      2.54,
+      3.44
+     ],
+     [
+      3.56,
+      6.1
+     ],
+     [
+      6.61,
+      8.9
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And her powers were becoming increasingly difficult to control.",
+    "t": 27.463,
+    "dur": 3.289,
+    "segs": [
+     [
+      0.03,
+      3.17
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "start": 56.86,
+  "dur": 30.33,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Wanda is taken to Genosha, where Magneto and Professor Charles Xavier attempt to help her.",
+    "t": 0.403,
+    "dur": 5.104,
+    "segs": [
+     [
+      0.03,
+      1.58
+     ],
+     [
+      2.02,
+      4.14
+     ],
+     [
+      4.32,
+      5.01
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But even one of the world's most powerful telepaths can no longer contain her abilities.",
+    "t": 5.668,
+    "dur": 4.905,
+    "segs": [
+     [
+      0.03,
+      1.39
+     ],
+     [
+      1.52,
+      2.65
+     ],
+     [
+      2.96,
+      4.63
+     ],
+     [
+      4.75,
+      4.84
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Xavier gathers the Avengers and X-Men to discuss their remaining options.",
+    "t": 10.734,
+    "dur": 4.319,
+    "segs": [
+     [
+      0.03,
+      2.22
+     ],
+     [
+      2.52,
+      4.07
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Some believe Wanda can still be saved.",
+    "t": 15.214,
+    "dur": 2.008,
+    "segs": [
+     [
+      0.03,
+      1.74
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Others believe she's become too dangerous to remain alive.",
+    "t": 17.384,
+    "dur": 3.024,
+    "segs": [
+     [
+      0.03,
+      2.91
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Meanwhile, her twin brother, Pietro, better known as Quicksilver, becomes convinced that the heroes are preparing to execute his sister.",
+    "t": 20.569,
+    "dur": 7.533,
+    "segs": [
+     [
+      0.03,
+      1.39
+     ],
+     [
+      1.51,
+      2.03
+     ],
+     [
+      2.39,
+      3.48
+     ],
+     [
+      3.93,
+      7.43
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And he refuses to let that happen.",
+    "t": 28.263,
+    "dur": 1.751,
+    "segs": [
+     [
+      0.03,
+      1.64
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "start": 87.19,
+  "dur": 29.98,
+  "lines": [
+   {
+    "who": "N",
+    "text": "When the heroes arrive in Genosha to confront Wanda, something extraordinary happens.",
+    "t": 0.403,
+    "dur": 4.793,
+    "segs": [
+     [
+      0.03,
+      2.63
+     ],
+     [
+      3.02,
+      4.5
+     ],
+     [
+      4.68,
+      4.69
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Reality itself changes.",
+    "t": 5.357,
+    "dur": 1.487,
+    "segs": [
+     [
+      0.03,
+      1.31
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Suddenly, mutants are the dominant population, while ordinary humans are treated as second-class citizens.",
+    "t": 7.006,
+    "dur": 6.147,
+    "segs": [
+     [
+      0.04,
+      0.5
+     ],
+     [
+      0.62,
+      2.44
+     ],
+     [
+      2.91,
+      5.87
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Magneto has become one of the most powerful figures on Earth, and his family enjoys extraordinary wealth, influence and royal status.",
+    "t": 13.314,
+    "dur": 7.869,
+    "segs": [
+     [
+      0.03,
+      2.86
+     ],
+     [
+      3.41,
+      5.59
+     ],
+     [
+      6.1,
+      7.54
+     ],
+     [
+      7.67,
+      7.79
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Together, they are known as the House of Magnus.",
+    "t": 21.344,
+    "dur": 2.368,
+    "segs": [
+     [
+      0.02,
+      0.41
+     ],
+     [
+      0.59,
+      2.29
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "The House of M.",
+    "t": 24.212,
+    "dur": 0.984,
+    "segs": [
+     [
+      0.03,
+      0.91
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And almost everyone has forgotten that the original world ever existed.",
+    "t": 25.996,
+    "dur": 3.673,
+    "segs": [
+     [
+      0.03,
+      3.56
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "start": 117.17,
+  "dur": 28.56,
+  "lines": [
+   {
+    "who": "N",
+    "text": "What's particularly disturbing about this universe is how happy many of the heroes have become.",
+    "t": 0.403,
+    "dur": 4.858,
+    "segs": [
+     [
+      0.03,
+      2.27
+     ],
+     [
+      2.6,
+      4.76
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Peter Parker is a celebrated public figure, married to Gwen Stacy, who is alive alongside Uncle Ben.",
+    "t": 5.422,
+    "dur": 6.173,
+    "segs": [
+     [
+      0.03,
+      2.27
+     ],
+     [
+      2.7,
+      3.84
+     ],
+     [
+      4.24,
+      6.07
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Steve Rogers has grown old after living through the decades he originally lost.",
+    "t": 11.756,
+    "dur": 4.458,
+    "segs": [
+     [
+      0.04,
+      3.11
+     ],
+     [
+      3.45,
+      4.38
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Wanda has her children back.",
+    "t": 16.375,
+    "dur": 1.575,
+    "segs": [
+     [
+      0.03,
+      1.34
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Almost everyone seems to have received something they've always wanted.",
+    "t": 18.111,
+    "dur": 3.512,
+    "segs": [
+     [
+      0.03,
+      2.26
+     ],
+     [
+      2.47,
+      3.39
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But one man's greatest desire accidentally threatens the entire illusion.",
+    "t": 21.784,
+    "dur": 4.174,
+    "segs": [
+     [
+      0.04,
+      2.23
+     ],
+     [
+      2.65,
+      4.06
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "That man...",
+    "t": 26.119,
+    "dur": 0.694,
+    "segs": [
+     [
+      0.03,
+      0.59
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "is Wolverine.",
+    "t": 27.364,
+    "dur": 0.879,
+    "segs": [
+     [
+      0.03,
+      0.76
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "start": 145.73,
+  "dur": 28.73,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Wolverine awakens aboard a S.H.I.E.L.D. Helicarrier and immediately realizes something is wrong.",
+    "t": 0.403,
+    "dur": 4.927,
+    "segs": [
+     [
+      0.03,
+      2.29
+     ],
+     [
+      2.7,
+      4.81
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "He remembers both realities.",
+    "t": 5.491,
+    "dur": 1.525,
+    "segs": [
+     [
+      0.03,
+      1.45
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But why?",
+    "t": 7.366,
+    "dur": 0.656,
+    "segs": [
+     [
+      0.03,
+      0.57
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "For years, Logan's greatest desire was to recover the memories of his mysterious past.",
+    "t": 8.183,
+    "dur": 4.967,
+    "segs": [
+     [
+      0.05,
+      0.44
+     ],
+     [
+      0.78,
+      2.09
+     ],
+     [
+      2.37,
+      4.7
+     ],
+     [
+      4.82,
+      4.89
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And in a universe designed to fulfill people's deepest wishes, he finally receives them.",
+    "t": 13.311,
+    "dur": 4.684,
+    "segs": [
+     [
+      0.03,
+      2.87
+     ],
+     [
+      3.38,
+      4.57
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Unfortunately, those memories include the world Wanda erased.",
+    "t": 18.156,
+    "dur": 3.563,
+    "segs": [
+     [
+      0.03,
+      0.74
+     ],
+     [
+      1.13,
+      3.48
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "By giving Wolverine exactly what he wanted, the new reality may have created the one person capable of bringing it down.",
+    "t": 21.881,
+    "dur": 6.527,
+    "segs": [
+     [
+      0.03,
+      1.01
+     ],
+     [
+      1.17,
+      1.51
+     ],
+     [
+      1.63,
+      2.28
+     ],
+     [
+      2.76,
+      6.4
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "start": 174.46,
+  "dur": 32.19,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Wolverine eventually encounters a human resistance movement led by Luke Cage.",
+    "t": 0.403,
+    "dur": 4.788,
+    "segs": [
+     [
+      0.03,
+      0.56
+     ],
+     [
+      0.8,
+      3.25
+     ],
+     [
+      3.58,
+      4.47
+     ],
+     [
+      4.65,
+      4.71
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Among its members is Hawkeye, a hero who died in the original reality.",
+    "t": 5.352,
+    "dur": 4.173,
+    "segs": [
+     [
+      0.03,
+      1.32
+     ],
+     [
+      1.82,
+      4.0
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But their most important discovery is a mysterious young girl named Layla Miller.",
+    "t": 9.686,
+    "dur": 4.203,
+    "segs": [
+     [
+      0.03,
+      1.55
+     ],
+     [
+      1.95,
+      4.09
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "She possesses the extraordinary ability to restore people's memories of their original lives.",
+    "t": 14.05,
+    "dur": 5.25,
+    "segs": [
+     [
+      0.04,
+      3.54
+     ],
+     [
+      3.87,
+      4.91
+     ],
+     [
+      5.13,
+      5.18
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "One by one, the heroes begin remembering everything.",
+    "t": 19.461,
+    "dur": 2.996,
+    "segs": [
+     [
+      0.03,
+      0.69
+     ],
+     [
+      0.98,
+      2.92
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And for Spider-Man, that knowledge is devastating.",
+    "t": 22.619,
+    "dur": 2.671,
+    "segs": [
+     [
+      0.03,
+      0.9
+     ],
+     [
+      1.19,
+      2.55
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "He must now face the possibility of losing Gwen Stacy, Uncle Ben and the family he's always dreamed of having.",
+    "t": 25.451,
+    "dur": 6.422,
+    "segs": [
+     [
+      0.03,
+      2.85
+     ],
+     [
+      3.31,
+      3.92
+     ],
+     [
+      4.25,
+      6.34
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "start": 206.65,
+  "dur": 28.8,
+  "lines": [
+   {
+    "who": "N",
+    "text": "The awakened heroes believe Magneto is responsible for everything.",
+    "t": 0.403,
+    "dur": 3.905,
+    "segs": [
+     [
+      0.04,
+      2.16
+     ],
+     [
+      2.44,
+      3.81
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "After all, this reality represents almost everything he's fought for.",
+    "t": 4.469,
+    "dur": 3.498,
+    "segs": [
+     [
+      0.03,
+      0.57
+     ],
+     [
+      0.72,
+      3.37
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Mutant supremacy.",
+    "t": 8.128,
+    "dur": 1.082,
+    "segs": [
+     [
+      0.03,
+      0.94
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Political dominance.",
+    "t": 9.371,
+    "dur": 1.215,
+    "segs": [
+     [
+      0.03,
+      1.13
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And a powerful dynasty built around his family.",
+    "t": 10.747,
+    "dur": 2.568,
+    "segs": [
+     [
+      0.03,
+      1.22
+     ],
+     [
+      1.46,
+      2.46
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "The resistance launches an attack on Genosha during a royal celebration.",
+    "t": 13.476,
+    "dur": 4.28,
+    "segs": [
+     [
+      0.03,
+      0.67
+     ],
+     [
+      0.97,
+      2.58
+     ],
+     [
+      2.81,
+      4.17
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But while the heroes battle Magneto's forces, Doctor Strange discovers Wanda spending time with her children.",
+    "t": 17.918,
+    "dur": 6.001,
+    "segs": [
+     [
+      0.03,
+      1.21
+     ],
+     [
+      1.33,
+      2.43
+     ],
+     [
+      2.83,
+      5.88
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "He begins questioning her about what really happened.",
+    "t": 24.08,
+    "dur": 2.672,
+    "segs": [
+     [
+      0.03,
+      1.25
+     ],
+     [
+      1.5,
+      2.58
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And the truth changes everything.",
+    "t": 26.913,
+    "dur": 1.569,
+    "segs": [
+     [
+      0.03,
+      1.43
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "start": 235.45,
+  "dur": 27.42,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Magneto never ordered Wanda to rewrite reality.",
+    "t": 0.403,
+    "dur": 2.992,
+    "segs": [
+     [
+      0.03,
+      0.54
+     ],
+     [
+      0.74,
+      1.73
+     ],
+     [
+      1.91,
+      2.88
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "The person who convinced her to do it was her own brother.",
+    "t": 3.556,
+    "dur": 2.852,
+    "segs": [
+     [
+      0.04,
+      1.59
+     ],
+     [
+      1.9,
+      2.75
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Quicksilver.",
+    "t": 7.008,
+    "dur": 0.735,
+    "segs": [
+     [
+      0.02,
+      0.64
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Terrified that the Avengers and X-Men would kill his sister, Pietro persuaded Wanda to create a world where everyone could be happy.",
+    "t": 8.343,
+    "dur": 7.451,
+    "segs": [
+     [
+      0.03,
+      3.15
+     ],
+     [
+      3.67,
+      7.34
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "A world where nobody would have a reason to hurt her.",
+    "t": 15.955,
+    "dur": 2.607,
+    "segs": [
+     [
+      0.03,
+      1.12
+     ],
+     [
+      1.38,
+      2.51
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "He believed that by giving the heroes their greatest desires, he could protect his sister forever.",
+    "t": 18.723,
+    "dur": 5.022,
+    "segs": [
+     [
+      0.03,
+      2.9
+     ],
+     [
+      3.03,
+      3.1
+     ],
+     [
+      3.48,
+      4.92
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Instead, he had manipulated the lives of everyone on Earth.",
+    "t": 23.906,
+    "dur": 3.204,
+    "segs": [
+     [
+      0.03,
+      0.43
+     ],
+     [
+      0.61,
+      2.95
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "start": 262.87,
+  "dur": 28.08,
+  "lines": [
+   {
+    "who": "N",
+    "text": "When Magneto discovers the truth, he's consumed by rage.",
+    "t": 0.403,
+    "dur": 3.322,
+    "segs": [
+     [
+      0.03,
+      1.58
+     ],
+     [
+      1.91,
+      3.02
+     ],
+     [
+      3.18,
+      3.24
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "He confronts Pietro, furious that his son used Wanda's abilities and committed such an enormous deception in his name.",
+    "t": 3.886,
+    "dur": 6.749,
+    "segs": [
+     [
+      0.03,
+      1.03
+     ],
+     [
+      1.46,
+      3.86
+     ],
+     [
+      4.2,
+      6.64
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Then Magneto does something horrifying.",
+    "t": 10.797,
+    "dur": 2.016,
+    "segs": [
+     [
+      0.03,
+      0.75
+     ],
+     [
+      0.89,
+      1.9
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "He kills Quicksilver.",
+    "t": 13.263,
+    "dur": 1.09,
+    "segs": [
+     [
+      0.03,
+      0.99
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Wanda immediately uses her powers to resurrect her brother.",
+    "t": 14.514,
+    "dur": 3.325,
+    "segs": [
+     [
+      0.03,
+      2.04
+     ],
+     [
+      2.23,
+      3.25
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But witnessing what Magneto has done finally pushes her beyond her breaking point.",
+    "t": 18.001,
+    "dur": 4.438,
+    "segs": [
+     [
+      0.03,
+      1.91
+     ],
+     [
+      2.13,
+      2.63
+     ],
+     [
+      2.8,
+      3.25
+     ],
+     [
+      3.41,
+      4.33
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "She accuses him of caring more about his mutant ideology than the lives of his own children.",
+    "t": 22.6,
+    "dur": 5.16,
+    "segs": [
+     [
+      0.03,
+      3.24
+     ],
+     [
+      3.62,
+      5.08
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "start": 290.95,
+  "dur": 30.62,
+  "lines": [
+   {
+    "who": "N",
+    "text": "For years, Wanda has watched her family suffer through conflict surrounding mutant identity, prejudice and Magneto's obsession with his cause.",
+    "t": 0.403,
+    "dur": 8.008,
+    "segs": [
+     [
+      0.05,
+      0.57
+     ],
+     [
+      0.79,
+      4.67
+     ],
+     [
+      5.16,
+      7.75
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "In that moment, she decides to remove the very thing she associates with their suffering.",
+    "t": 8.572,
+    "dur": 4.448,
+    "segs": [
+     [
+      0.03,
+      0.62
+     ],
+     [
+      1.03,
+      4.34
+     ]
+    ]
+   },
+   {
+    "who": "W",
+    "text": "No more mutants.",
+    "t": 14.12,
+    "dur": 1.255,
+    "segs": [
+     [
+      0.06,
+      1.15
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "The original reality returns.",
+    "t": 18.575,
+    "dur": 1.695,
+    "segs": [
+     [
+      0.04,
+      1.62
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But across the planet, the overwhelming majority of mutants suddenly lose their powers.",
+    "t": 20.431,
+    "dur": 4.901,
+    "segs": [
+     [
+      0.03,
+      0.85
+     ],
+     [
+      1.28,
+      3.22
+     ],
+     [
+      3.39,
+      4.56
+     ],
+     [
+      4.74,
+      4.81
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "This devastating event becomes known as M-Day.",
+    "t": 25.494,
+    "dur": 2.669,
+    "segs": [
+     [
+      0.04,
+      1.04
+     ],
+     [
+      1.33,
+      2.55
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And mutantkind is pushed toward extinction.",
+    "t": 28.324,
+    "dur": 1.98,
+    "segs": [
+     [
+      0.03,
+      1.9
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "start": 321.57,
+  "dur": 38.43,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Wanda disappears.",
+    "t": 0.403,
+    "dur": 1.152,
+    "segs": [
+     [
+      0.03,
+      1.06
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Professor Xavier is missing.",
+    "t": 1.715,
+    "dur": 1.48,
+    "segs": [
+     [
+      0.03,
+      1.34
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Hawkeye appears to have returned from the dead, and an enormous concentration of mysterious energy gathers beyond Earth.",
+    "t": 3.357,
+    "dur": 6.431,
+    "segs": [
+     [
+      0.05,
+      1.9
+     ],
+     [
+      2.42,
+      6.2
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "The heroes have recovered their original world.",
+    "t": 9.949,
+    "dur": 2.329,
+    "segs": [
+     [
+      0.03,
+      2.09
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But the damage remains.",
+    "t": 12.44,
+    "dur": 1.308,
+    "segs": [
+     [
+      0.02,
+      1.22
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And that's what makes House of M such a devastating tragedy.",
+    "t": 13.909,
+    "dur": 3.114,
+    "segs": [
+     [
+      0.03,
+      1.41
+     ],
+     [
+      1.65,
+      3.02
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Pietro wanted to protect his sister.",
+    "t": 17.184,
+    "dur": 1.901,
+    "segs": [
+     [
+      0.03,
+      1.8
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Magneto wanted to secure the future of mutantkind.",
+    "t": 19.247,
+    "dur": 2.711,
+    "segs": [
+     [
+      0.03,
+      2.62
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And Wanda simply wanted her children back.",
+    "t": 22.118,
+    "dur": 2.043,
+    "segs": [
+     [
+      0.03,
+      1.93
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Yet their desperate attempts to protect what they loved nearly destroyed everything.",
+    "t": 24.322,
+    "dur": 4.132,
+    "segs": [
+     [
+      0.03,
+      1.69
+     ],
+     [
+      2.01,
+      2.66
+     ],
+     [
+      2.79,
+      4.04
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "The most powerful person in the Marvel Universe couldn't give herself the one thing she truly needed.",
+    "t": 28.616,
+    "dur": 5.084,
+    "segs": [
+     [
+      0.03,
+      2.55
+     ],
+     [
+      2.75,
+      5.0
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Peace.",
+    "t": 34.699,
+    "dur": 0.531,
+    "segs": [
+     [
+      0.03,
+      0.45
+     ]
+    ]
+   }
+  ]
+ }
+]
