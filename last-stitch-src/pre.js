@@ -1,0 +1,3 @@
+  const FROWN = '<path class="mS" d="M-11 27 Q0 20 11 27" stroke="#000" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+  const flick = (p, t0, d, a = .5) => { const r = html(p, '<rect x="-100" y="-100" width="1100" height="1800" fill="#000" opacity="0"/>').firstChild; for (let t = t0; t < t0 + d; t += rnd(.25, .8)) tl.set(r, { opacity: a }, t).set(r, { opacity: 0 }, t + rnd(.04, .1)); };
+  const mist = (w, t0, d) => [0, 1, 2].forEach(i => { const m = html(w, `<ellipse cx="450" cy="${1240 + i * 90}" rx="720" ry="80" fill="#d8f4ff" opacity=".2"/>`).firstChild; tl.fromTo(m, { x: -120 + i * 90 }, { x: 120 - i * 90, duration: d, ease: 'none', immediateRender: false }, t0); });

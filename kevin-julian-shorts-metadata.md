@@ -753,3 +753,38 @@ He just wanted a burger at 3 in the morning. 🍔 The cashier burst into tears, 
 
 **Pinned comment:**
 Watch the first 10 seconds again. Now you know why the cashier was crying. 😭 Would YOU have warned the next customer?
+
+
+---
+
+# THE LAST STITCH (vertical short, 1:59)
+
+**File:** `last-stitch.mp4` · **Thumbnail:** `thumbnails/last-stitch-thumb.jpg`
+
+**Title:** The Woman Fixing Her Wedding Dress Died 30 Years Ago 👰😳
+
+**Alternate titles:**
+- 5 Brides Wore This Dress. None Survived The Night.
+- Never Wear A Dress Your Fiancé Gives You (Animated Horror)
+
+**Description:**
+Elena is trying on her vintage wedding dress when the old seamstress asks one question: "What's your husband's name, darling?" When she hears the answer, she cries. "He's still doing it?"
+
+Then the lights flicker and she is gone. The shop owner says that woman died thirty years ago. And there are five names sewn inside the dress.
+
+THE LAST STITCH is an original animated horror short with a twist ending.
+
+👇 Did the seamstress save Elena, or use her?
+
+**Hashtags:** #HorrorShorts #AnimatedHorror #GhostStory #ScaryStories #Shorts
+
+**Tags:** the last stitch, haunted wedding dress, cursed wedding dress, ghost bride, ghost seamstress, bridal shop horror, animated horror story, scary animated short, ghost story animated, immortal groom, wedding horror, supernatural horror, horror short film, plot twist ending, cursed dress story, original horror animation, 2 minute horror, horror shorts, twist ending short film, scary stories
+
+**TikTok caption:**
+Five brides wore this dress before her. Same groom in every photo 😳👰 Watch her wrist at the end. #horrortok #ghoststory #weddingdress #scarystories #plottwist
+
+**Facebook caption:**
+"What's your husband's name, darling?" She told the seamstress. The old woman started to cry. 👰 Then the shop owner said that seamstress had been dead for thirty years. Watch to the last snip, then tell us: did the ghost save her, or use her? 👇
+
+**Pinned comment:**
+Did the seamstress save Elena… or trade her? ✂️ Tell me which side you're on.
