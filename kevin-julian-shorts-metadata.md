@@ -681,3 +681,38 @@ Unofficial horror fan parody. Not affiliated with or endorsed by any rights hold
 **Pinned comment:** Rule #1 of Hellville: never scream after sunset. Which rule would you have broken first? 👇 Subscribe for more animated horror every week!
 
 **Thumbnail:** thumbnails/hellville.jpg ("DON'T VISIT HELLVILLE")
+
+
+---
+
+# SIMON SAYS (vertical short, 1:59)
+
+**File:** `simon-says.mp4` · **Thumbnail:** `thumbnails/simon-says-thumb.jpg`
+
+**Title:** He Got A Call From Himself: "Don't Play With Your Kids Tonight" 😳
+
+**Alternate titles:**
+- Simon Says… Stop Breathing (Animated Horror)
+- Never Let Your Kids Say "Simon Says"
+
+**Description:**
+Daniel is washing dishes when his phone rings. The caller ID is his own number. The voice on the line is him, ten years older, with one warning: whatever your children ask you to do tonight, don't do it.
+
+Then Emma and Lucas come downstairs. They just want to play one game before bed.
+
+SIMON SAYS is an original animated psychological horror short. Watch the ending twice: what does "again" mean?
+
+👇 Would YOU have touched your nose?
+
+**Hashtags:** #SimonSays #HorrorShorts #AnimatedHorror #ScaryStories #Shorts
+
+**Tags:** simon says, simon says horror, animated horror story, scary animated short, psychological horror, creepy kids, scary stories animated, horror short film, time loop horror, call from future self, phone call from myself, supernatural thriller, mind control horror, plot twist ending, creepy children story, original horror animation, 2 minute horror, horror shorts, twist ending short film, scary story
+
+**TikTok caption:**
+Your own number is calling. It's you, 10 years from now. And the kids want to play 😶 Would you touch your nose? #simonsays #horrortok #scarystories #animation #plottwist
+
+**Facebook caption:**
+His phone rang. The caller ID was his own number. 📞 "Whatever your children ask you to do tonight, don't do it." Two minutes later, he had already forgotten the call. Watch to the last line, then tell us: how many times do you think this has happened? 👇
+
+**Pinned comment:**
+Simon says: comment how many times you think Daniel has answered that call. 👀 (Look at the wall behind him.)
