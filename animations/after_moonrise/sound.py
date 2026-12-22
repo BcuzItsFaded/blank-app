@@ -128,3 +128,20 @@ def drip():
 def water(seconds):
     t = times(seconds)
     return fade(noise(seconds, 150, 900) * (0.55 + 0.45 * np.sin(t * 2.1) * np.sin(t * 0.8)), 1.0, 1.0)
+
+
+def deep_call(seconds=3.0):
+    t = times(seconds)
+    f = np.interp(t / seconds, [0, .3, .65, 1], [95, 210, 140, 70]) * (1 + .03 * np.sin(2 * np.pi * 4 * t))
+    phase = 2 * np.pi * np.cumsum(f) / SR
+    a = fade(np.sin(phase) + .5 * np.sin(2 * phase) + .25 * np.sin(3 * phase), .5, 1.0)
+    out = np.zeros(len(a) + SR)
+    for delay, gain in ((0, 1), (.31, .4), (.67, .2)):
+        i = int(delay * SR)
+        out[i:i + len(a)] += a * gain
+    return out / np.abs(out).max()
+
+
+def splash():
+    t = times(1.4)
+    return fade(noise(1.4, 200, 3500) * np.exp(-t * 3.5), .03, .3)
