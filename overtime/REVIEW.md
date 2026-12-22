@@ -16,6 +16,7 @@ Edit `scenes/*.js`, `assets/js/*.js` or `tools/*`, not `compositions/` or `index
 
 ## Checked
 - `hyperframes check`: 0 errors.
+- Rendered mix measured at -16.6 LUFS, true peak -1.0 dBFS (measured, not heard).
 - Picture checked on still frames only. The motion and the sound have not been watched or listened to.
 - Voice lines were spot-checked with speech recognition (laughs and "kiddies" transcribe poorly).
 
