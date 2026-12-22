@@ -106,10 +106,6 @@ def house(t):
     d.rectangle([528, 500, 552, 1300], fill=(5, 3, 8))
     d.rectangle([260, 760, 820, 780], fill=(5, 3, 8))
     d.rectangle([200, 1320, 880, 1370], fill=(3, 2, 5))
-    img.paste(pane, (260, 500))
-    d.rectangle([528, 500, 552, 1300], fill=(5, 3, 8))
-    d.rectangle([260, 760, 820, 780], fill=(5, 3, 8))
-    d.rectangle([200, 1320, 880, 1370], fill=(3, 2, 5))
     # A black feather drifts past: the thread into episode 2.
     u = smooth(1.2, 4.6, t)
     if u:
@@ -117,8 +113,8 @@ def house(t):
         a = math.sin(u * 9 + 1) * .9 + .5
         ux, uy = math.cos(a), math.sin(a)
         d.polygon([(fx - ux * 75, fy - uy * 75), (fx - uy * 22, fy + ux * 22),
-                   (fx + ux * 75, fy + uy * 75), (fx + uy * 16, fy - ux * 16)], fill=(1, 0, 3))
-        d.line([(fx - ux * 100, fy - uy * 100), (fx + ux * 70, fy + uy * 70)], fill=(60, 50, 80), width=4)
+                   (fx + ux * 75, fy + uy * 75), (fx + uy * 16, fy - ux * 16)], fill=(78, 64, 112), outline=(178, 165, 215), width=5)
+        d.line([(fx - ux * 100, fy - uy * 100), (fx + ux * 70, fy + uy * 70)], fill=(178, 165, 215), width=4)
     return show.camera(img, 1 + .14 * smooth(0, 4.6, t), cy=900)
 
 
