@@ -1,0 +1,5 @@
+The Crystal Graveyard Below Naica
+Script: supplied by the channel owner; narrated word for word (dashes read as commas).
+Picture: drawn in code (HTML canvas), dressed stick-figure style, rendered frame by frame with Playwright/Chromium. Illustrations, not archive footage: the "April 2000" sequence is a stylised re-creation, and the people shown are cartoon figures, not likenesses.
+Voice: Kokoro TTS (Apache-2.0), bm_george. Synthetic.
+Sound: synthesised foley (numpy); string section samples from VSCO 2 Community Edition (CC0) via the Lemo-Opuscar library's sampler.

@@ -1,0 +1,189 @@
+{
+ "dur": 119.96,
+ "vo": [
+  {
+   "id": "N01",
+   "t": 0.8,
+   "dur": 9.836,
+   "text": "A thousand feet beneath the dusty desert floor of Chihuahua, Mexico, lies a chamber that looks less like Earth and more like an alien planet.",
+   "spk": "N"
+  },
+  {
+   "id": "N02",
+   "t": 11.34,
+   "dur": 6.707,
+   "text": "Towering beams of translucent gypsum, some longer than a city bus, crisscross in total silence.",
+   "spk": "N"
+  },
+  {
+   "id": "N03",
+   "t": 18.84,
+   "dur": 2.994,
+   "text": "Locals call it the Cave of the Crystals.",
+   "spk": "N"
+  },
+  {
+   "id": "N04",
+   "t": 22.34,
+   "dur": 4.955,
+   "text": "It is breathtaking, ancient, and lethal to any human who lingers too long.",
+   "spk": "N"
+  },
+  {
+   "id": "N05",
+   "t": 28.99,
+   "dur": 9.575,
+   "text": "In April 2000, two brothers, Juan and Pedro S\u00e1nchez, were blasting a new tunnel deep inside the Naica silver and lead mine.",
+   "spk": "N"
+  },
+  {
+   "id": "N06",
+   "t": 39.07,
+   "dur": 10.982,
+   "text": "When they broke through a limestone wall, their lamps illuminated something unimaginable: a sealed cavern filled with the largest natural crystals ever discovered.",
+   "spk": "N"
+  },
+  {
+   "id": "N07",
+   "t": 50.65,
+   "dur": 11.75,
+   "text": "For half a million years, mineral-rich groundwater heated by magma below had bathed the chamber, growing gypsum spears up to thirty-six feet long and weighing fifty-five tons.",
+   "spk": "N"
+  },
+  {
+   "id": "N08",
+   "t": 64.1,
+   "dur": 3.718,
+   "text": "The moment humans stepped inside, the cave fought back.",
+   "spk": "N"
+  },
+  {
+   "id": "N09",
+   "t": 68.32,
+   "dur": 8.434,
+   "text": "Temperatures inside climb past 136 degrees Fahrenheit, with humidity hovering near one hundred percent.",
+   "spk": "N"
+  },
+  {
+   "id": "N10",
+   "t": 77.35,
+   "dur": 11.948,
+   "text": "Without specialized refrigerated suits, your lungs can no longer evaporate moisture, meaning the hottest, coolest surface inside the cave becomes the inside of your own chest.",
+   "spk": "N"
+  },
+  {
+   "id": "N11",
+   "t": 89.8,
+   "dur": 5.546,
+   "text": "Without protection, a human being begins losing consciousness within ten minutes.",
+   "spk": "N"
+  },
+  {
+   "id": "N12",
+   "t": 97.05,
+   "dur": 4.559,
+   "text": "Today, the Cave of the Crystals is sealed off from the world once more.",
+   "spk": "N"
+  },
+  {
+   "id": "N13",
+   "t": 102.1,
+   "dur": 8.258,
+   "text": "When mining operations paused, the massive pumps were shut down, allowing superheated water to slowly flood the cavern again.",
+   "spk": "N"
+  },
+  {
+   "id": "N14",
+   "t": 110.96,
+   "dur": 7.141,
+   "text": "Now hidden beneath the desert floor, the giants of Naica are back in the dark, growing silently in the deep.",
+   "spk": "N"
+  }
+ ],
+ "scenes": [
+  [
+   "desert",
+   0
+  ],
+  [
+   "shaft",
+   5.4
+  ],
+  [
+   "reveal",
+   10.94
+  ],
+  [
+   "archive",
+   28.49
+  ],
+  [
+   "growth",
+   50.35
+  ],
+  [
+   "heat",
+   63.8
+  ],
+  [
+   "lungs",
+   77.05
+  ],
+  [
+   "collapse",
+   89.5
+  ],
+  [
+   "sealed",
+   96.75
+  ],
+  [
+   "flood",
+   101.9
+  ],
+  [
+   "final",
+   110.66
+  ]
+ ],
+ "T": {
+  "chyron": 1.0,
+  "cut": 5.4,
+  "depth": 5.8,
+  "reveal": 11.34,
+  "title": 18.84,
+  "warn": 22.54,
+  "year": 29.49,
+  "juan": 31.99,
+  "pedro": 33.39,
+  "charge": 35.39,
+  "blast": 39.57,
+  "hole": 40.77,
+  "lamps": 43.07,
+  "wide": 45.47,
+  "water": 51.25,
+  "count0": 50.95,
+  "count1": 56.25,
+  "feet": 58.05,
+  "tons": 60.05,
+  "enter": 64.3,
+  "therm": 69.22,
+  "humid": 73.12,
+  "sweat": 77.35,
+  "xray": 80.55,
+  "chest": 85.75,
+  "timer": 89.8,
+  "sway": 91.4,
+  "fall": 93.2,
+  "door": 98.05,
+  "lightsout": 100.05,
+  "pumps": 102.1,
+  "stop": 105.1,
+  "rise": 106.7,
+  "fin": 110.96,
+  "swing": 114.36,
+  "lampoff": 116.36,
+  "fade": 117.16,
+  "end": 118.36
+ }
+}
