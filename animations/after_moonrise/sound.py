@@ -103,3 +103,28 @@ class Mix:
     def pcm(self):
         a = self.a / max(np.abs(self.a).max(), 1e-9) * 0.9
         return (a * 32767).astype("<i2").tobytes()
+
+
+def flap():
+    t = times(0.16)
+    return noise(0.16, 150, 1400) * np.sin(np.pi * t / 0.16) ** 2
+
+
+def caw(pitch=620):
+    t = times(0.32)
+    f = pitch * (1 - 0.35 * t / 0.32)
+    phase = 2 * np.pi * np.cumsum(f) / SR
+    a = sum(np.sin(h * phase) / h ** 0.6 for h in range(1, 9))
+    a = a * (0.55 + 0.45 * np.sin(2 * np.pi * 75 * t)) + 2 * noise(0.32, 900, 3000)
+    return fade(a / np.abs(a).max(), 0.02, 0.12)
+
+
+def drip():
+    t = times(0.5)
+    f = 500 + 900 * np.minimum(t / 0.06, 1)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 14)
+
+
+def water(seconds):
+    t = times(seconds)
+    return fade(noise(seconds, 150, 900) * (0.55 + 0.45 * np.sin(t * 2.1) * np.sin(t * 0.8)), 1.0, 1.0)

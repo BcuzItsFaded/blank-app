@@ -80,3 +80,19 @@ def export(out, seconds, frame, mix):
         if ff.wait():
             raise SystemExit("ffmpeg failed")
     print(out)
+
+
+def captions(img, t, lines, durations, y=1700):
+    """lines is [(start, words)]; durations is the spoken length of each."""
+    for (at, words), length in zip(lines, durations):
+        text(img, words, y, 54, window(t, at - .1, at + length + .5, .25), ITALIC)
+
+
+def narration(mix, lines, gain=0.7):
+    """Speak every line into the mix and return how long each one lasts."""
+    durations = []
+    for at, words in lines:
+        voice = sound.narrate(words.replace("\n", " "))
+        mix.add(voice, at, gain)
+        durations.append(len(voice) / sound.SR)
+    return durations
