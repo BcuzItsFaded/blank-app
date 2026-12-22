@@ -31,7 +31,7 @@ Why did Doom destroy reality? How was Battleworld born? Who is Nomad? And who cl
 
 💬 Can anyone stop God Emperor Doom in Secret Wars? Tell me in the comments.
 
-🔔 Subscribe to PlotTwistWith R&A for easy summaries, major plot twists and endings explained.
+🔔 Subscribe for easy summaries, major plot twists and endings explained.
 
 This is a fan-made recap and commentary. Avengers and all related characters are owned by Marvel. Not affiliated with or endorsed by Marvel.
 ```
@@ -50,7 +50,7 @@ TikTok / Instagram set:
 ## Tags (YouTube Studio → Tags)
 
 ```
-avengers doomsday, avengers doomsday explained, avengers doomsday ending explained, doomsday post credits scene, doctor doom, god emperor doom, battleworld, secret wars, avengers secret wars, tony stark variant, robert downey jr, steve rogers, nomad, x-men, fantastic four, thor vs doom, marvel, mcu, movie recap, ending explained, plot twist, PlotTwistWith R&A
+avengers doomsday, avengers doomsday explained, avengers doomsday ending explained, doomsday post credits scene, doctor doom, god emperor doom, battleworld, secret wars, avengers secret wars, tony stark variant, robert downey jr, steve rogers, nomad, x-men, fantastic four, thor vs doom, marvel, mcu, movie recap, ending explained, plot twist
 ```
 
 ## Pinned comment

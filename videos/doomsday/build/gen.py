@@ -618,7 +618,7 @@ SFX = {
     13: [("impact-bass-1", 1.5, 0.6), ("whoosh", 8.6, 0.5), ("pop", 11.8, 0.7)],
     14: [("whoosh-cinematic", 3.6, 0.6), ("impact-bass-2", 3.6, 1.0), ("pop", 9.2, 0.7)],
     15: [("impact-bass-1", 4.9, 0.6), ("whoosh", 6.1, 0.6)],
-    16: [("impact-bass-1", 4.45, 0.7), ("impact-bass-2", 6.65, 0.7), ("pop", 8.6, 0.7)],
+    16: [("impact-bass-1", 4.45, 0.7), ("impact-bass-2", 6.65, 0.7)],
 }
 PEAK = {"impact-bass-1": 0.07, "impact-bass-2": 0.37, "pop": 0.12, "riser": 3.97, "sparkle": 0.03,
         "whoosh-cinematic": 2.55, "whoosh-short": 0.16, "whoosh": 0.16}

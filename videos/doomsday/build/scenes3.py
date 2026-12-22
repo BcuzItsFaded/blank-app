@@ -698,7 +698,7 @@ gsap.utils.toArray(".s15-rider").forEach(function(el,i){
 shake(6.4,8,2.0);
 """, [])
 
-    # 16 — Planet Hulk arena, Nomad; Secret Wars title + date; channel stamp
+    # 16 — Planet Hulk arena, Nomad; Secret Wars title + date
     p = "s16"
     crowd = "".join(f'<circle cx="{x}" cy="{y}" r="22" fill="{c}" class="s16-fan"/>' for x, y, c in [(x, 560 + (x * 13) % 60 + row * 70, ['#e9b48a', '#7a4a2e', '#3a8a4a', '#f1cfae', '#5a3420', '#c22a22'][(x // 40 + row) % 6]) for row in range(3) for x in range(30, 1080, 62)])
     B[16] = ("#3a2a1e", f"""
@@ -710,12 +710,10 @@ shake(6.4,8,2.0);
 <div class="paper">{actor(p, 'hulk', dict(BEN, skin="#3f8a3a", arm="#3f8a3a", glove="#3f8a3a", legs="#5a3a2a", suit="#5a3a2a", boots="#3a2a1a", chest=None, belt=True), 900, 1300, 1.1, z=5)}</div>
 {tag('AVENGERS: SECRET WARS', 540, 560, 700, rot=-3, bg='#141210', color='#e0402b', size=42, tid='s16-title', z=21, seed=161)}
 {tag('DEC. 17, 2027', 540, 700, 580, rot=2, bg='#f7c948', color='#141210', size=64, tid='s16-date', z=22, seed=162)}
-<div id="s16-stamp" style="position:absolute;left:300px;top:440px;width:480px;z-index:32;display:flex;justify-content:center">
- <div style="background:#141210;color:#efe3c8;font-family:'Archivo Black';font-size:34px;padding:12px 26px">PlotTwistWith R&amp;A</div></div>
 {rocks(p, 1600, 161, '#2a1a0e', n=6)}
 {pts(p, 'rise', 20, 1616, (0, 1080, 1300, 1600), sizes=(8, 14), colors=('#e2c59a',), sp=(40, 80), a=40, L=500, z=16)}
 """, """
-tl.set(["#s16-title","#s16-date","#s16-stamp"],{opacity:0},0);
+tl.set(["#s16-title","#s16-date"],{opacity:0},0);
 tl.fromTo("#s16-nomad",{x:-500},{x:0,duration:.6,ease:"expo.out"},0.3);
 tl.fromTo("#s16-hulk",{x:500},{x:0,duration:.6,ease:"expo.out"},1.0);
 gsap.utils.toArray(".s16-fan").forEach(function(el,i){ tl.fromTo(el,{y:0},{y:-12,duration:.25,ease:"sine.inOut",yoyo:true,repeat:Math.max(1,Math.floor((D-1)/.25)-1)},(i%7)*0.06); });
@@ -724,6 +722,5 @@ tl.fromTo("#s16-title",{opacity:0,scale:2.4,rotation:-14},{opacity:1,scale:1,rot
 punch(4.45,1.07,0.8); shake(4.45,10,0.3);
 tl.fromTo("#s16-date",{opacity:0,scale:2.4,rotation:12},{opacity:1,scale:1,rotation:2,duration:.3,ease:"power4.out"},6.65);
 shake(6.7,12,0.3);
-tl.fromTo("#s16-stamp",{scale:2.2,opacity:0,rotation:-12},{scale:1,opacity:1,rotation:-4,duration:.3,ease:"power4.out"},8.6);
 """, ["s16-nomad"])
     return B

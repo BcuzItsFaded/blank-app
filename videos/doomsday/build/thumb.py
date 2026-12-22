@@ -91,7 +91,6 @@ body_v = f'''
 {taped('DOOM WON', 90, 200, 900, 250, 128, 11)}
 {strip('AVENGERS: DOOMSDAY', 110, 1180, 860, 120, '#b9481f', '#fbeedd', 66, font="'Playfair Display'", weight=900, rot=-3, seed=21)}
 {strip('ENDING EXPLAINED', 190, 1315, 700, 100, '#f3e7c9', '#a81f26', 56, font="'Playfair Display'", weight=900, rot=2, seed=22)}
-<div style="position:absolute;left:340px;top:1450px;z-index:32;transform:rotate(-4deg);background:#141210;color:#efe3c8;font-size:34px;padding:12px 26px">PlotTwistWith R&amp;A</div>
 '''
 dv = project("vertical", page(p, 1080, 1920, "#18261c", body_v))
 
