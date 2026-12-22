@@ -17,7 +17,7 @@ Narrator: Kokoro voice `bm_george`. The thing's whisper: Kokoro voice `bm_lewis`
 |---|---|---|---|---|
 | 1. Look back | The man in the top hat | The people he left | The thing behind him is the last person who never looked back | A stranger in yellow finds a door |
 | 2. The yellow coat | The woman from episode 1 | Going home to say sorry | Every room in the house is right except the family | Her red umbrella, open in an empty hall |
-| 3. Three knocks | A boy awake at night | Telling the truth about a broken window | The knocking comes from inside his closet | His bed is made and the closet is red |
+| 3. Three knocks | A boy awake at night | Telling the truth about a broken window | The knocks count the people in the house, and there is one too many | Two small hands pressing out from inside the wall |
 | 4. The locksmith | A proud locksmith | Admitting a mistake | The lock is on the other side | A ring of keys, still swinging |
 | 5. Lost and found | A station clerk | A letter he never delivered | Everything lost in the season is on his shelf | The mother holds up the top hat |
 | 6. Open | The mother from the train | Nothing: she looks straight at it | She walks toward the monster | An empty field, then two doors |
@@ -54,21 +54,25 @@ Far away, in the real house, a phone began to ring. Her sister picked it up. The
 
 ## Episode 3: Three knocks
 
-Knock. Knock. Knock. Sam sat up in bed. It was only the window, he told himself. But the window was broken. He had broken it that morning. And he had blamed his little brother.
+*From here on the season is full horror: near-dark rooms lit by one flashlight, long silences, the white-masked creature, black captions.*
 
-Knock. Knock. Knock. It was not the window. It was the closet. And the closet had never been red.
+**[Knock. Knock. Knock.]** Three knocks. In the middle of the night. Sam counted the people in his house. His mother. His little brother, Ben. And himself. Three.
 
-"Who's there?" said Sam. And a small voice answered, "Tell them." He pulled the blanket over his head. That is what blankets are for.
+That morning, Sam had broken a window. And he had said... that Ben did it. Ben cried until he fell asleep.
 
-Two knocks, now. Closer. From under the floor. One knock. From inside the wall, beside his ear. Then no knocks at all. Sam counted to ten. He lowered the blanket. The closet door was open.
+It was coming from the closet. And the closet... had never been red. Sam pulled the blanket over his head. That is what blankets are for.
 
-Inside was his own room. His own bed. And a boy, with a blanket over his head. Behind that boy, something tall was bending down.
+**[Four knocks.]** Four knocks. He counted again. His mother. Ben. Himself. Then who... was the fourth?
 
-"I did it!" Sam shouted. "I broke the window!" The light came on. His mother was at the door. The closet was only a closet. "I know," she said. "Your brother told me."
+When he looked again, the closet was open. He moved the light to the left. Nothing. To the right. Nothing. Then he moved it... up.
 
-Sam breathed out. "Where is he?" His mother frowned. She looked at the other bed. It was neatly made. "Sam," she said. "Who are you talking about?"
+It leaned down, very close. And in his brother's voice, it asked him. *"Who broke the window?"* He could have told the truth. It would have taken two words. *"Ben did."*
 
-Knock. Knock. Knock.
+The light came on. The closet was only a closet. And his mother was at the door. "Sam? Who are you talking to?" He pointed to his brother's bed. There was no bed. "Sweetheart. Who's Ben?"
+
+And from inside the wall, very small... two knocks. *"Sam?"*
+
+How many people... are in your house? **[Knock. Knock. Knock.]**
 
 ## Episode 4: The locksmith
 
