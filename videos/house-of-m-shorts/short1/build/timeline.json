@@ -1,0 +1,298 @@
+[
+ {
+  "i": 1,
+  "head": "HOUSE OF M",
+  "start": 0.0,
+  "dur": 5.16,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Three words took the powers of almost every mutant on Earth.",
+    "t": 0.12,
+    "dur": 3.051,
+    "segs": [
+     [
+      0.03,
+      2.82
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And one grieving mother said them.",
+    "t": 3.391,
+    "dur": 1.648,
+    "segs": [
+     [
+      0.03,
+      1.54
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "head": "HER TWO SONS",
+  "start": 5.16,
+  "dur": 10.12,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Scarlet Witch used her magic to create two sons, Billy and Tommy.",
+    "t": 0.3,
+    "dur": 3.845,
+    "segs": [
+     [
+      0.04,
+      2.45
+     ],
+     [
+      2.59,
+      2.62
+     ],
+     [
+      2.93,
+      3.71
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Then she lost them.",
+    "t": 4.445,
+    "dur": 0.986,
+    "segs": [
+     [
+      0.03,
+      0.9
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And when those buried memories came back, her grief tore the Avengers apart.",
+    "t": 5.731,
+    "dur": 4.272,
+    "segs": [
+     [
+      0.03,
+      1.95
+     ],
+     [
+      2.41,
+      4.18
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "head": "A NEW REALITY",
+  "start": 15.28,
+  "dur": 12.4,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Then, in House of M, she rewrote reality itself.",
+    "t": 0.3,
+    "dur": 2.864,
+    "segs": [
+     [
+      0.03,
+      0.93
+     ],
+     [
+      1.23,
+      2.6
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Mutants ruled the world.",
+    "t": 3.364,
+    "dur": 1.363,
+    "segs": [
+     [
+      0.03,
+      1.28
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Her father, Magneto, wore the crown.",
+    "t": 4.878,
+    "dur": 2.077,
+    "segs": [
+     [
+      0.04,
+      1.1
+     ],
+     [
+      1.31,
+      1.94
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And Wanda had her boys back.",
+    "t": 7.154,
+    "dur": 1.542,
+    "segs": [
+     [
+      0.03,
+      1.31
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But the heroes remembered the truth, and the dream fell apart.",
+    "t": 8.947,
+    "dur": 3.331,
+    "segs": [
+     [
+      0.02,
+      1.74
+     ],
+     [
+      2.04,
+      3.25
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "head": "THE BREAKING POINT",
+  "start": 27.68,
+  "dur": 9.13,
+  "lines": [
+   {
+    "who": "N",
+    "text": "In a rage, Magneto killed her brother, and Wanda brought him back.",
+    "t": 0.3,
+    "dur": 3.648,
+    "segs": [
+     [
+      0.03,
+      2.03
+     ],
+     [
+      2.37,
+      3.42
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But something inside her broke.",
+    "t": 4.248,
+    "dur": 1.571,
+    "segs": [
+     [
+      0.03,
+      1.36
+     ]
+    ]
+   },
+   {
+    "who": "W",
+    "text": "No more mutants.",
+    "t": 6.569,
+    "dur": 1.255,
+    "segs": [
+     [
+      0.06,
+      1.15
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "head": "M-DAY",
+  "start": 36.81,
+  "dur": 12.58,
+  "lines": [
+   {
+    "who": "N",
+    "text": "The old world returned.",
+    "t": 0.4,
+    "dur": 1.341,
+    "segs": [
+     [
+      0.03,
+      1.13
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But across the planet, millions of mutants lost their powers.",
+    "t": 1.941,
+    "dur": 3.323,
+    "segs": [
+     [
+      0.03,
+      0.9
+     ],
+     [
+      1.24,
+      3.02
+     ],
+     [
+      3.16,
+      3.25
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Marvel calls it M-Day.",
+    "t": 5.514,
+    "dur": 1.394,
+    "segs": [
+     [
+      0.03,
+      1.29
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "And Wanda disappeared.",
+    "t": 7.258,
+    "dur": 1.284,
+    "segs": [
+     [
+      0.03,
+      1.11
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "All she ever wanted was her children back.",
+    "t": 8.892,
+    "dur": 2.393,
+    "segs": [
+     [
+      0.03,
+      1.05
+     ],
+     [
+      1.28,
+      2.18
+     ]
+    ]
+   }
+  ]
+ }
+]

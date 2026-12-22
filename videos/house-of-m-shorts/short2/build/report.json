@@ -1,0 +1,366 @@
+[
+ {
+  "id": "a1",
+  "scene": 1,
+  "start": 0.0,
+  "dur": 3.43,
+  "caps": [
+   [
+    "Everyone",
+    "thought"
+   ],
+   [
+    "Magneto",
+    "stole",
+    "reality."
+   ],
+   [
+    "They",
+    "were",
+    "wrong."
+   ]
+  ]
+ },
+ {
+  "id": "a2",
+  "scene": 2,
+  "start": 3.43,
+  "dur": 3.79,
+  "caps": [
+   [
+    "In",
+    "Marvel's"
+   ],
+   [
+    "House",
+    "of",
+    "M,"
+   ],
+   [
+    "the",
+    "whole",
+    "world",
+    "changes"
+   ],
+   [
+    "in",
+    "an",
+    "instant."
+   ]
+  ]
+ },
+ {
+  "id": "a3",
+  "scene": 2,
+  "start": 7.22,
+  "dur": 2.56,
+  "caps": [
+   [
+    "Mutants",
+    "rule,"
+   ],
+   [
+    "and",
+    "Magneto",
+    "is",
+    "royalty."
+   ]
+  ]
+ },
+ {
+  "id": "a4",
+  "scene": 2,
+  "start": 9.78,
+  "dur": 2.61,
+  "caps": [
+   [
+    "The",
+    "heroes",
+    "get",
+    "everything"
+   ],
+   [
+    "they",
+    "ever",
+    "wanted."
+   ]
+  ]
+ },
+ {
+  "id": "a5",
+  "scene": 2,
+  "start": 12.39,
+  "dur": 3.31,
+  "caps": [
+   [
+    "Spider-Man",
+    "even"
+   ],
+   [
+    "has",
+    "Gwen",
+    "Stacy",
+    "and"
+   ],
+   [
+    "Uncle",
+    "Ben",
+    "back."
+   ]
+  ]
+ },
+ {
+  "id": "a6",
+  "scene": 3,
+  "start": 15.7,
+  "dur": 4.77,
+  "caps": [
+   [
+    "But",
+    "Wolverine",
+    "wanted"
+   ],
+   [
+    "his",
+    "lost",
+    "memories."
+   ],
+   [
+    "So",
+    "he",
+    "remembers"
+   ],
+   [
+    "the",
+    "real",
+    "world."
+   ]
+  ]
+ },
+ {
+  "id": "a7",
+  "scene": 3,
+  "start": 20.47,
+  "dur": 4.0,
+  "caps": [
+   [
+    "With",
+    "help",
+    "from",
+    "a",
+    "girl"
+   ],
+   [
+    "named",
+    "Layla",
+    "Miller,"
+   ],
+   [
+    "he",
+    "wakes",
+    "up",
+    "the"
+   ],
+   [
+    "other",
+    "heroes."
+   ]
+  ]
+ },
+ {
+  "id": "a8",
+  "scene": 3,
+  "start": 24.47,
+  "dur": 2.51,
+  "caps": [
+   [
+    "They",
+    "attack",
+    "Magneto,"
+   ],
+   [
+    "sure",
+    "he",
+    "planned",
+    "it",
+    "all."
+   ]
+  ]
+ },
+ {
+  "id": "a9",
+  "scene": 4,
+  "start": 26.98,
+  "dur": 2.59,
+  "caps": [
+   [
+    "But",
+    "Magneto",
+    "never"
+   ],
+   [
+    "gave",
+    "the",
+    "order."
+   ]
+  ]
+ },
+ {
+  "id": "a10",
+  "scene": 4,
+  "start": 29.57,
+  "dur": 2.73,
+  "caps": [
+   [
+    "It",
+    "was",
+    "his",
+    "own",
+    "son."
+   ],
+   [
+    "Quicksilver."
+   ]
+  ]
+ },
+ {
+  "id": "a11",
+  "scene": 4,
+  "start": 32.3,
+  "dur": 3.93,
+  "caps": [
+   [
+    "He",
+    "thought",
+    "the",
+    "Avengers"
+   ],
+   [
+    "and",
+    "X-Men",
+    "were",
+    "about"
+   ],
+   [
+    "to",
+    "kill",
+    "his",
+    "sister,",
+    "Wanda."
+   ]
+  ]
+ },
+ {
+  "id": "a12",
+  "scene": 4,
+  "start": 36.23,
+  "dur": 3.42,
+  "caps": [
+   [
+    "So",
+    "he",
+    "talked",
+    "her",
+    "into"
+   ],
+   [
+    "making",
+    "a",
+    "world",
+    "where"
+   ],
+   [
+    "everyone",
+    "was",
+    "happy."
+   ]
+  ]
+ },
+ {
+  "id": "a13",
+  "scene": 5,
+  "start": 39.65,
+  "dur": 2.54,
+  "caps": [
+   [
+    "When",
+    "Magneto",
+    "found",
+    "out,"
+   ],
+   [
+    "he",
+    "killed",
+    "him."
+   ]
+  ]
+ },
+ {
+  "id": "a14",
+  "scene": 5,
+  "start": 42.19,
+  "dur": 3.48,
+  "caps": [
+   [
+    "Wanda",
+    "brought",
+    "her"
+   ],
+   [
+    "brother",
+    "back."
+   ],
+   [
+    "But",
+    "she'd",
+    "had",
+    "enough."
+   ]
+  ]
+ },
+ {
+  "id": "a15",
+  "scene": 5,
+  "start": 45.67,
+  "dur": 2.68,
+  "caps": [
+   [
+    "No",
+    "more",
+    "mutants."
+   ]
+  ]
+ },
+ {
+  "id": "a16",
+  "scene": 6,
+  "start": 48.35,
+  "dur": 6.41,
+  "caps": [
+   [
+    "Pietro",
+    "only",
+    "wanted"
+   ],
+   [
+    "to",
+    "save",
+    "his",
+    "sister."
+   ],
+   [
+    "Instead,"
+   ],
+   [
+    "he",
+    "nearly",
+    "doomed"
+   ],
+   [
+    "his",
+    "own",
+    "kind."
+   ]
+  ]
+ }
+]

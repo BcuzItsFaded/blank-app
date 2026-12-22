@@ -1,0 +1,350 @@
+[
+ {
+  "i": 1,
+  "head": "WHO STOLE REALITY?",
+  "start": 0.0,
+  "dur": 3.43,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Everyone thought Magneto stole reality.",
+    "t": 0.12,
+    "dur": 2.186,
+    "segs": [
+     [
+      0.03,
+      2.07
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "They were wrong.",
+    "t": 2.556,
+    "dur": 0.749,
+    "segs": [
+     [
+      0.03,
+      0.65
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "head": "A STOLEN WORLD",
+  "start": 3.43,
+  "dur": 12.27,
+  "lines": [
+   {
+    "who": "N",
+    "text": "In Marvel's House of M, the whole world changes in an instant.",
+    "t": 0.3,
+    "dur": 3.406,
+    "segs": [
+     [
+      0.03,
+      1.1
+     ],
+     [
+      1.5,
+      3.31
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Mutants rule, and Magneto is royalty.",
+    "t": 3.906,
+    "dur": 2.364,
+    "segs": [
+     [
+      0.03,
+      0.73
+     ],
+     [
+      0.94,
+      2.29
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "The heroes get everything they ever wanted.",
+    "t": 6.47,
+    "dur": 2.405,
+    "segs": [
+     [
+      0.05,
+      0.76
+     ],
+     [
+      1.01,
+      2.3
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Spider-Man even has Gwen Stacy and Uncle Ben back.",
+    "t": 9.075,
+    "dur": 3.079,
+    "segs": [
+     [
+      0.04,
+      1.86
+     ],
+     [
+      2.15,
+      2.97
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "head": "WOLVERINE REMEMBERS",
+  "start": 15.7,
+  "dur": 11.28,
+  "lines": [
+   {
+    "who": "N",
+    "text": "But Wolverine wanted his lost memories.",
+    "t": 0.3,
+    "dur": 2.345,
+    "segs": [
+     [
+      0.02,
+      2.04
+     ],
+     [
+      2.18,
+      2.27
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "So he remembers the real world.",
+    "t": 2.845,
+    "dur": 1.845,
+    "segs": [
+     [
+      0.03,
+      1.61
+     ],
+     [
+      1.76,
+      1.77
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "With help from a girl named Layla Miller, he wakes up the other heroes.",
+    "t": 4.889,
+    "dur": 3.798,
+    "segs": [
+     [
+      0.03,
+      1.86
+     ],
+     [
+      2.27,
+      3.49
+     ],
+     [
+      3.65,
+      3.73
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "They attack Magneto, sure he planned it all.",
+    "t": 8.888,
+    "dur": 2.269,
+    "segs": [
+     [
+      0.03,
+      1.07
+     ],
+     [
+      1.28,
+      2.19
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "head": "THE REAL MASTERMIND",
+  "start": 26.98,
+  "dur": 12.67,
+  "lines": [
+   {
+    "who": "N",
+    "text": "But Magneto never gave the order.",
+    "t": 0.35,
+    "dur": 2.058,
+    "segs": [
+     [
+      0.02,
+      0.74
+     ],
+     [
+      0.99,
+      1.96
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "It was his own son.",
+    "t": 2.708,
+    "dur": 1.124,
+    "segs": [
+     [
+      0.03,
+      1.01
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Quicksilver.",
+    "t": 4.332,
+    "dur": 0.759,
+    "segs": [
+     [
+      0.03,
+      0.68
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "He thought the Avengers and X-Men were about to kill his sister, Wanda.",
+    "t": 5.442,
+    "dur": 3.729,
+    "segs": [
+     [
+      0.03,
+      2.85
+     ],
+     [
+      3.25,
+      3.63
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "So he talked her into making a world where everyone was happy.",
+    "t": 9.37,
+    "dur": 3.188,
+    "segs": [
+     [
+      0.04,
+      3.07
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "head": "THE PRICE",
+  "start": 39.65,
+  "dur": 8.7,
+  "lines": [
+   {
+    "who": "N",
+    "text": "When Magneto found out, he killed him.",
+    "t": 0.35,
+    "dur": 1.962,
+    "segs": [
+     [
+      0.03,
+      1.12
+     ],
+     [
+      1.32,
+      1.86
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Wanda brought her brother back.",
+    "t": 2.662,
+    "dur": 1.514,
+    "segs": [
+     [
+      0.03,
+      1.29
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "But she'd had enough.",
+    "t": 4.376,
+    "dur": 1.013,
+    "segs": [
+     [
+      0.03,
+      0.9
+     ]
+    ]
+   },
+   {
+    "who": "W",
+    "text": "No more mutants.",
+    "t": 6.139,
+    "dur": 1.255,
+    "segs": [
+     [
+      0.06,
+      1.15
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "head": "THE TWIST",
+  "start": 48.35,
+  "dur": 6.41,
+  "lines": [
+   {
+    "who": "N",
+    "text": "Pietro only wanted to save his sister.",
+    "t": 0.4,
+    "dur": 2.173,
+    "segs": [
+     [
+      0.03,
+      2.08
+     ]
+    ]
+   },
+   {
+    "who": "N",
+    "text": "Instead, he nearly doomed his own kind.",
+    "t": 2.873,
+    "dur": 2.239,
+    "segs": [
+     [
+      0.03,
+      1.97
+     ]
+    ]
+   }
+  ]
+ }
+]
