@@ -15,7 +15,7 @@ s12=r('kw2/s12.js'); s12h=s12[:s12.index('  /* ============ 1 — THE GRAB')]
 k3=r('kw3/s.js'); k3h=k3[:k3.index('  /* ============ 1 — SOMETHING IN THE DARK')]
 h4=r('kw4/h.js'); nbs=r('nb/s.js'); nbh=nbs[:nbs.index('  /* ============ 1 — THE BREATHING')]
 rv=r('rv2/s.js'); rv2h=rv[:rv.index('  /* ============ 1 — THE CELLAR')]
-js=first+"\n  const TM = "+json.dumps(TM)+";\n"+rest+r('kz/cast.js')+r('kz/cast2.js')+r('ll/lib.js')+r('kz/lib2.js')+kjh+kzh+r('kp/art_base.js')+r('kp/art.js')+kwh+s12h+k3h+h4+nbh+rv2h+r('az2/helpers.js')+r('ls/hdr.js')+'\n{\n'+r('ss/gx.js')+r('ls/pre.js')+r('ls/gx.js')+r('ls/s.js')+'\n}\n'+"\n"+foot
+js=first+"\n  const TM = "+json.dumps(TM)+";\n"+rest+r('kz/cast.js')+r('kz/cast2.js')+r('ll/lib.js')+r('kz/lib2.js')+kjh+kzh+r('kp/art_base.js')+r('kp/art.js')+kwh+s12h+k3h+h4+nbh+rv2h+r('az2/helpers.js')+r('ls/hdr.js')+'\n{\n'+r('ls/ss.js')+r('ls/pre.js')+r('ls/gx.js')+r('ls/s.js')+'\n}\n'+"\n"+foot
 head=r('kp/head.html').replace('Disneyland After Dark',"The Last Stitch")
 svg=svg.replace('Kevin and Julian: Disneyland After Dark',"The Last Stitch")
 head=head.replace('</style>','#stage{filter:contrast(1.22) saturate(.9) brightness(1.2) sepia(.12)}</style>',1)

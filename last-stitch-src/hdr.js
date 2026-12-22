@@ -12,24 +12,24 @@
     const mouthD = c.mouth || `<path class="mS" d="M-9 22 Q0 25 9 21" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
     const mo = c.mO || { cx: 0, cy: 24, rx: 8, ry: 9 };
     const w = html(parent, `<g class="pos"><ellipse class="shadow" cx="0" cy="3" rx="64" ry="10" fill="#000" opacity=".5"/><g class="flip" transform="scale(${dir * sc} ${sc})"><g class="root"><g class="bob">
-      ${arm(-1)}${leg(-1)}${leg(1)}
-      <g transform="translate(0,-214)"><path d="M-27 0 L27 0 L23 54 L26 100 L-26 100 L-23 54Z" fill="${top}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${sh('M8 0 L27 0 L23 54 L26 100 L8 100Z')}<path d="M-30 86 L30 86 L38 156 Q0 168 -38 156Z" fill="${c.skirt || pants}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M10 88 L32 88 L38 156 Q24 162 14 162Z" fill="#000" opacity=".3"/><path d="M-30 96 H30" stroke="${INK}" stroke-width="4"/><path d="M-24 4 L-22 54" stroke="#ffb070" stroke-width="3.5" opacity=".9"/>${c.bx || ''}</g>
-      <g transform="translate(0,-252)">${c.back || ''}<rect x="-9" y="14" width="18" height="30" fill="${sk}" stroke="${INK}" stroke-width="5"/>${sh('M2 14 H9 V44 H2Z')}
+      <g class="br">${arm(-1)}${c.noLegs ? '' : leg(-1) + leg(1)}
+      <g transform="translate(0,-214)"><path d="M-27 0 L27 0 L23 54 L26 100 L-26 100 L-23 54Z" fill="${top}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${sh('M8 0 L27 0 L23 54 L26 100 L8 100Z')}${c.noSkirt ? '' : `<path d="M-30 86 L30 86 L38 156 Q0 168 -38 156Z" fill="${c.skirt || pants}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M10 88 L32 88 L38 156 Q24 162 14 162Z" fill="#000" opacity=".3"/><path d="M-30 96 H30" stroke="${INK}" stroke-width="4"/>`}<path d="M-24 4 L-22 54" stroke="#fff" stroke-width="3" opacity=".16"/>${c.bx || ''}</g>
+      <g transform="translate(0,-252)"><g class="head">${c.back || ''}<rect x="-9" y="14" width="18" height="30" fill="${sk}" stroke="${INK}" stroke-width="5"/>${sh('M2 14 H9 V44 H2Z')}
         <path d="M0 -33 C20 -33 28 -14 26 6 C25 22 14 35 0 37 C-14 35 -25 22 -26 6 C-28 -14 -20 -33 0 -33Z" fill="${sk}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${sh('M4 -33 C20 -33 28 -14 26 6 C25 22 14 35 2 37 C10 20 12 -10 4 -33Z')}
         <path d="M-5 0 L-8 14 L-2 15" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
         <g class="eyes">${eyesD}</g>
         <g class="bCalm" ${c.noBrows ? 'opacity="0"' : ''}><path d="M-21 -9 L-4 -8 M5 -8 L21 -9" stroke="${c.brow || INK}" stroke-width="4" fill="none" stroke-linecap="round"/></g>
         <g class="bWorry" opacity="0"><path d="M-21 -4 L-5 -14 M21 -4 L5 -14" stroke="${c.brow || INK}" stroke-width="4.4" fill="none" stroke-linecap="round"/></g>
         ${c.face || ''}${mouthD}
-        <ellipse class="mO" cx="${mo.cx}" cy="${mo.cy}" rx="${mo.rx}" ry="${mo.ry}" fill="#2a0a0e" stroke="${INK}" stroke-width="3" opacity="0"/>
-        <path class="sweat" d="M28 -20 Q22 -6 28 2 Q34 -6 28 -20Z" fill="#9ad8ff" stroke="${INK}" stroke-width="2" opacity="0"/>
+        <g class="mO" opacity="0"><ellipse cx="0" cy="26" rx="9.5" ry="7.5" fill="#2a0a0e" stroke="${INK}" stroke-width="3"/><path d="M-6.4 21.6 Q0 19.4 6.4 21.6 L5.4 24 Q0 25 -5.4 24Z" fill="#f4f0e4"/><path d="M-5 30 Q0 26.6 5 30 Q0 33.4 -5 30Z" fill="#b8404a"/></g>
+        <path class="sweat" display="none" d="M28 -20 Q22 -6 28 2 Q34 -6 28 -20Z" fill="#9ad8ff" stroke="${INK}" stroke-width="2" opacity="0"/>
         ${c.hair || ''}
-      </g>
+      </g></g>
       ${arm(1, o.hold || '')}
-    </g></g></g></g>`).firstChild;
+    </g></g></g></g></g>`).firstChild;
     gsap.set(w, { x, y });
     const q = s => w.querySelector(s); if (c.z) { const zz = w.querySelectorAll('.az'); zz.forEach((e, i) => tl.fromTo(e, { rotation: -66 }, { rotation: -84, duration: .8 + i * .17, yoyo: true, repeat: 120, ease: 'sine.inOut', svgOrigin: '0 0', immediateRender: false }, 0)); const dm = n => html(w, '<g></g>').firstChild; return { pos: w, root: q('.root'), bob: q('.bob'), legL: q('.legL'), legR: q('.legR'), armL: dm(), armR: dm(), mS: q('.mS'), mO: q('.mO'), bCalm: q('.bCalm'), bWorry: q('.bWorry'), sweat: q('.sweat'), eyes: q('.eyes'), shadow: q('.shadow') }; }
-    return { pos: w, root: q('.root'), bob: q('.bob'), legL: q('.legL'), legR: q('.legR'), armL: q('.armL'), armR: q('.armR'), mS: q('.mS'), mO: q('.mO'), bCalm: q('.bCalm'), bWorry: q('.bWorry'), sweat: q('.sweat'), eyes: q('.eyes'), shadow: q('.shadow') };
+    return { pos: w, head: q('.head'), br: q('.br'), root: q('.root'), bob: q('.bob'), legL: q('.legL'), legR: q('.legR'), armL: q('.armL'), armR: q('.armR'), mS: q('.mS'), mO: q('.mO'), bCalm: q('.bCalm'), bWorry: q('.bWorry'), sweat: q('.sweat'), eyes: q('.eyes'), shadow: q('.shadow') };
   };
   const RIMC = '#ff9a5a';
   const FEATH = '<path d="M0 -20 Q-70 -60 -60 -140 Q-20 -90 0 -30Z" fill="#1f9a6a" stroke="#000" stroke-width="4"/><path d="M0 -24 Q-30 -90 -20 -170 Q10 -110 6 -30Z" fill="#c8202c" stroke="#000" stroke-width="4"/><path d="M4 -24 Q40 -100 70 -150 Q60 -80 14 -26Z" fill="#1f9a6a" stroke="#000" stroke-width="4"/><path d="M0 -20 Q70 -40 100 -100 Q80 -40 14 -14Z" fill="#e8c060" stroke="#000" stroke-width="4"/><path d="M-4 -20 Q-90 -30 -100 -90 Q-70 -40 -14 -14Z" fill="#e8c060" stroke="#000" stroke-width="4"/>';

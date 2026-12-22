@@ -375,7 +375,7 @@ def comp(x,thr=-26,ratio=2.6,rel=.15):
     return x*10**(g/20)
 def norm_rms(x,target):
     act=np.abs(x)>np.abs(x).max()*.06
-    r=np.sqrt(np.mean(x[act]**2)+1e-12); return x*10**(target/20)/r
+    r=np.sqrt(np.mean(x[act]**2)+1e-12); return x*target/r
 def load_mono(path):
     x,sr=sf.read(path)
     if x.ndim>1: x=x.mean(axis=1)
@@ -413,16 +413,30 @@ bm=BG[:nfr*HOP].mean(axis=1).reshape(nfr,HOP); bdb=dbf(np.sqrt((bm**2).mean(axis
 tfr=np.arange(nfr)*HOP/SR
 margin=np.full(nfr,17.0)
 for a,b,mg in [(Ls['6d']-.3,Ls['6d']+Ds['6d']+.3,8.0),(Ls['10b']-.2,Ls['10c']+Ds['10c'],14.0)]: margin[(tfr>=a)&(tfr<=b)]=mg
-want=np.where(vdb>-48,np.minimum(0,vdb-margin-bdb),0.0)
+want=np.where(vdb>-52,np.minimum(0,vdb-margin-bdb),0.0)
+STING=[0.3, 90.0, 96.2, 116.0, 169.4, 172.2, 173.5, 203.2, 267.85, 298.9]
+ceil=np.full(nfr,-27.0)
+for t in STING: m=(tfr>=t-.05)&(tfr<t+1.6); ceil[m]=-16.0
+def sm(d,w): return 10*np.log10(np.convolve(10**(d/10),np.ones(w)/w,'same')+1e-9)
+want=np.minimum(want,np.minimum(0,ceil-sm(bdb,24)))
 g=np.zeros(nfr); cur=0.0
 for i in range(nfr):                       # fast duck (~40ms), slow recover (~500ms)
     tgt=want[i]; k=.55 if tgt<cur else .035
     cur+=(tgt-cur)*k; g[i]=cur
 gs=np.interp(np.arange(N)/SR,tfr+HOP/SR/2,g)
+rv=lambda B,a,b: dbf(np.sqrt((B[int(a*SR):int(b*SR)]**2).mean()))
+for _ in range(2):
+    BGd=BG*(10**(gs/20))[:,None]; ex=np.zeros(nfr)
+    for k in Ls:
+        df=13.5-(rv(VOXr,Ls[k],Ls[k]+Ds[k])-rv(BGd,Ls[k],Ls[k]+Ds[k]))
+        if df>0: m=(tfr>=Ls[k]-.12)&(tfr<=Ls[k]+Ds[k]+.12); ex[m]=np.maximum(ex[m],df+.5)
+    ex=np.convolve(ex,np.ones(9)/9,'same'); gs=gs-np.interp(np.arange(N)/SR,tfr+HOP/SR/2,ex)
 BGd=BG*(10**(gs/20))[:,None]
 out=BGd+VOXr+VOXgw*.6
 out=hp(out[:,0],25,1)[:,None]*np.array([[1,0]])+hp(out[:,1],25,1)[:,None]*np.array([[0,1]])
 out=np.tanh(out/.8)*.8                      # only the loud stingers touch the limiter
 i0=int(299.7*SR); out[i0:]=0
 out*=.9/np.abs(out).max()
-sf.write('mix35.wav',out[:int(TM['total']*SR)],SR,subtype='PCM_16'); print('ok')
+rv=lambda B,a,b: dbf(np.sqrt((B[int(a*SR):int(b*SR)]**2).mean()))
+print('voice-bg lowest',sorted([(round(float(rv(VOXr,Ls[k],Ls[k]+Ds[k])-rv(BGd,Ls[k],Ls[k]+Ds[k])),1),k) for k in Ls])[:5])
+sf.write('mix35b.wav',out[:int(TM['total']*SR)],SR,subtype='PCM_16'); print('ok')
