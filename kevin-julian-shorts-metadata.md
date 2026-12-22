@@ -716,3 +716,40 @@ His phone rang. The caller ID was his own number. 📞 "Whatever your children a
 
 **Pinned comment:**
 Simon says: comment how many times you think Daniel has answered that call. 👀 (Look at the wall behind him.)
+
+
+---
+
+# OPEN 24 HOURS (vertical short, 2:00)
+
+**File:** `open-24-hours.mp4` · **Thumbnail:** `thumbnails/open-24-hours-thumb.jpg`
+
+**Title:** He Stopped For A Burger At 3AM… Now He Can Never Leave 🍔😳
+
+**Alternate titles:**
+- Never Eat Here At 3AM (Animated Horror)
+- Why This Restaurant NEVER Closes
+
+**Description:**
+At 3:00 in the morning, Daniel stops at an empty burger place on a lonely highway. The cashier asks him one strange question: "Please tell me you're eating here." When Daniel says yes, the cashier cries, grabs his things and runs.
+
+Then the door locks. And the receipt says: DEPARTURE: PENDING.
+
+OPEN 24 HOURS is an original animated horror short with a twist ending. Go back and watch the first ten seconds again. The cashier's question means something very different now.
+
+👇 Would you have let the next customer in?
+
+This is a work of fiction. The restaurant, its rules and its characters are invented.
+
+**Hashtags:** #HorrorShorts #AnimatedHorror #3AM #ScaryStories #Shorts
+
+**Tags:** open 24 hours, 3am horror story, haunted restaurant, fast food horror, animated horror story, scary animated short, night shift horror, night shift rules, strange rules horror, trapped in a restaurant, supernatural horror, horror short film, plot twist ending, creepy receipt, scary story animated, original horror animation, 2 minute horror, horror shorts, twist ending short film, scary stories
+
+**TikTok caption:**
+The cashier cried when he said he was dining in 😳 Wait for the second receipt. #3am #horrortok #nightshift #scarystories #plottwist
+
+**Facebook caption:**
+He just wanted a burger at 3 in the morning. 🍔 The cashier burst into tears, said "Thank God," and ran out the door. Then the receipt printed: DEPARTURE: PENDING. Watch to the end, then tell us: whose fault was it? 👇
+
+**Pinned comment:**
+Watch the first 10 seconds again. Now you know why the cashier was crying. 😭 Would YOU have warned the next customer?
