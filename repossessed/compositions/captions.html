@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .cap { position: absolute; left: 130px; width: 820px; top: 1075px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; font: 400 70px/80px Bangers; letter-spacing: .02em; }
+    .cap span { display: inline-block; -webkit-text-stroke: 16px #140d1c; paint-order: stroke fill; }
+    .host { color: #c9f06a; } .al { color: #ffd45a; } .ghost { color: #ff6a5a; top: 1240px; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-h1" class="clip cap host" data-start="0.40" data-duration="1.74"><span id="cap-h1-t">Heh-heh-heh!</span></div>
+    <div id="cap-h2" class="clip cap host" data-start="2.20" data-duration="2.29"><span id="cap-h2-t">Buckle up, roadkill!</span></div>
+    <div id="cap-h3" class="clip cap host" data-start="4.60" data-duration="2.47"><span id="cap-h3-t">Tonight’s joyride<br>is about a guy</span></div>
+    <div id="cap-h4" class="clip cap host" data-start="6.85" data-duration="1.81"><span id="cap-h4-t">who loved taking things</span></div>
+    <div id="cap-h4b" class="clip cap host" data-start="8.66" data-duration="1.62"><span id="cap-h4b-t">that didn’t belong to him...</span></div>
+    <div id="cap-h5" class="clip cap host" data-start="10.25" data-duration="2.34"><span id="cap-h5-t">right down to<br>the last mile!</span></div>
+    <div id="cap-e1" class="clip cap al" data-start="18.50" data-duration="2.09"><span id="cap-e1-t">Sixty days behind<br>on payments.</span></div>
+    <div id="cap-e2" class="clip cap al" data-start="21.00" data-duration="1.90"><span id="cap-e2-t">Nobody’s gonna miss<br>a dead ride.</span></div>
+    <div id="cap-e3" class="clip cap al" data-start="39.30" data-duration="1.29"><span id="cap-e3-t">Heh... heh-heh...</span></div>
+    <div id="cap-v1" class="clip cap ghost" data-start="41.70" data-duration="2.89"><span id="cap-v1-t">You forgot<br>the driver.</span></div>
+    <div id="cap-h6" class="clip cap host" data-start="69.00" data-duration="3.07"><span id="cap-h6-t">Looks like Earl finally<br>got taken for a ride!</span></div>
+    <div id="cap-h7" class="clip cap host" data-start="72.10" data-duration="2.80"><span id="cap-h7-t">Don’t forget to tip<br>your driver, kiddies—</span></div>
+    <div id="cap-h8" class="clip cap host" data-start="74.80" data-duration="2.19"><span id="cap-h8-t">or you might end up<br>under the hood!</span></div>
+    <div id="cap-h9" class="clip cap host" data-start="77.00" data-duration="1.95"><span id="cap-h9-t">Heh-heh-heh!</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-h1-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},0.40);
+    tl.fromTo("#cap-h2-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},2.20);
+    tl.fromTo("#cap-h3-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},4.60);
+    tl.fromTo("#cap-h4-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},6.85);
+    tl.fromTo("#cap-h4b-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},8.66);
+    tl.fromTo("#cap-h5-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},10.25);
+    tl.fromTo("#cap-e1-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},18.50);
+    tl.fromTo("#cap-e2-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},21.00);
+    tl.fromTo("#cap-e3-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},39.30);
+    tl.fromTo("#cap-v1-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},41.70);
+    tl.fromTo("#cap-h6-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},69.00);
+    tl.fromTo("#cap-h7-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},72.10);
+    tl.fromTo("#cap-h8-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},74.80);
+    tl.fromTo("#cap-h9-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},77.00);
+    tl.set({}, {}, 81.0);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
