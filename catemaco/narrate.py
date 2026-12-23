@@ -64,5 +64,11 @@ for n, (_, _, sents) in enumerate(SECTIONS):
         t += len(c) / SR
 cuts.append(DUR)
 sf.write(f"{out}/narration.wav", track, SR)
-json.dump({"cuts": cuts, "cues": cues}, open(f"{out}/timing.json", "w"), indent=1)
+def at(i, f=0):                       # a moment inside spoken sentence i
+    return round(cues[i]["t"] + f * (cues[i]["end"] - cues[i]["t"]) - 0.25, 2)
+shots = [("lake", 0), ("road", at(1)), ("altar", at(1, .57)), ("brujo", at(2)),
+         ("olmec", cuts[1]), ("herbs", at(4, .66)), ("stars", at(4, .86)), ("church", at(5)), ("port", at(6)), ("jars", at(6, .68)),
+         ("procession", cuts[2]), ("shore", at(8)), ("cave", at(8, .36)), ("divine", at(8, .72)), ("headlines", at(9)), ("split", at(9, .48)),
+         ("dawn", cuts[3]), ("sign", at(11)), ("veil", at(11, .62))]
+json.dump({"cuts": cuts, "cues": cues, "shots": shots}, open(f"{out}/timing.json", "w"), indent=1)
 print("cuts", cuts, "last word ends", cues[-1]["end"])
