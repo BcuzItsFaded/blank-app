@@ -25,4 +25,6 @@ a='translate(62,-60) scale(.6)'; assert a in s; s=s.replace(a,'translate(62,-46)
 for x,n in ((969,985),(1056,1072)):
     a='M%d 300 q16 -14 32 0 q-16 14 -32 0Z'%x; assert a in s,a; s=s.replace(a,'M%d 274 q12 26 0 52 q-12 -26 0 -52Z'%n)
 a='M${x - 34} 214 q34 -34 68 0 q-34 34 -68 0Z'; assert a in s; s=s.replace(a,'M${x} 150 q30 64 0 128 q-30 -64 0 -128Z')
+for a,b in (("vsay(v3, '3c');","vsay(v3, '3c'); v3.pos.querySelector('.vt').style.display = 'none';"),("const dr = html(g, '<g></g>').firstChild;","const dr = html(g, '<g></g>').firstChild; g.insertBefore(dr.parentNode, bt.pos.parentNode);")):
+    assert a in s,a; s=s.replace(a,b,1)
 open(P+'s.js','w').write(s)
