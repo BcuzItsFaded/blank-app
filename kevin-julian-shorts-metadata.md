@@ -788,3 +788,38 @@ Five brides wore this dress before her. Same groom in every photo 😳👰 Watch
 
 **Pinned comment:**
 Did the seamstress save Elena… or trade her? ✂️ Tell me which side you're on.
+
+
+---
+
+# NEVER LET HIM IN (horizontal 16:9, 2:50)
+
+**File:** `never-let-him-in.mp4` · **Thumbnail:** `thumbnails/never-let-him-in-thumb.jpg`
+
+**Title:** Never Let Him In | Animated Horror Short Film
+
+**Alternate titles:**
+- He Knocked Three Times. Then He Was Already Inside. | Animated Horror
+- Finish The Story Before He Does | Animated Horror Short
+
+**Description:**
+Three knocks. Nobody at the door. And when Daniel turns around, someone is already in the living room.
+
+Mister Vellum has brought an inkwell, three little helpers and three games. Win, and Daniel and Sarah get to go home. Lose, and he writes the ending himself.
+
+NEVER LET HIM IN is an original animated horror short. No blood, no gore. Just something in the house that should not be there.
+
+👇 Did you spot him in the photograph? Who do you think he visits next?
+
+**Hashtags:** #AnimatedHorror #HorrorShortFilm #ScaryStories #Creepy #HorrorAnimation
+
+**Tags:** never let him in, animated horror short film, horror animation, scary animated story, mister vellum, creepy visitor story, haunted house animation, psychological horror animation, hide and seek horror, mirror horror story, cursed book story, scary story animated, supernatural horror short, horror short film, original horror animation, no gore horror, creepy animation, jumpscare short film, twist ending horror, scary stories
+
+**TikTok caption:**
+He knocked three times. Nobody was at the door. Then Daniel turned around 😳📖 Watch the photo at the end. #horrortok #animatedhorror #scarystories #creepy #plottwist
+
+**Facebook caption:**
+Three knocks. An empty doorstep. And a very tall guest already standing in the living room. 📖 He says there are three games, and three chances to go home. Watch the family photograph at the end, then tell us: is it really over? 👇
+
+**Pinned comment:**
+You have ten seconds to hide. Where are you going? 🕯️
