@@ -1,0 +1,1 @@
+  document.querySelectorAll('#stage .legL,#stage .legR').forEach(e => gsap.set(e, { transformOrigin: '400px 400px', smoothOrigin: false })); document.querySelectorAll('#stage .az').forEach(z => { const e = z.parentNode; gsap.set(e, { transformOrigin: '400px 400px', smoothOrigin: false }); });

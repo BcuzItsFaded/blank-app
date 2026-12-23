@@ -897,3 +897,47 @@ Which Sarah would you have picked in the mirror? Tell me in the comments 👇
 **Facebook caption:** They opened their mom's old book and found only one drawing: a smiling cat in a crooked hat. Then someone knocked three times. Would you play his three games? 😳📖
 
 **Pinned comment:** He was in every family photo. Did you spot him in the car before Sarah did? 👁️🎩
+
+---
+
+# Captain Hook's Warning (2:00, horizontal)
+
+**File:** `captain-hooks-warning.mp4` · **Thumbnail:** `thumbnails/captain-hooks-warning-thumb.jpg`
+
+**Title:** Peter Pan Was Never the Hero | Animated Horror Short Film
+
+**Alternate titles:**
+- Captain Hook Was Right About Peter Pan 😳 Animated Horror
+- Why Captain Hook Wanted To Escape Neverland | Animated Horror
+- Nobody Ever Leaves Neverland 🌙 Animated Horror Story
+
+**Description:**
+Everyone remembers Peter Pan as the boy who never grew up. Nobody ever asked why Captain Hook was so desperate to escape Neverland.
+
+The children who fly there never come home. The Lost Boys can't remember their own mothers. And the man with the hook is the only one who still knows his real name.
+
+Watch the shadow on the ship. It doesn't move when Peter does 👀
+
+A dark retelling of J. M. Barrie's classic story. No blood, no gore.
+
+⏱️ Chapters
+0:00 Welcome to Neverland
+0:15 The Missing Children
+0:27 Something Is Wrong With Peter
+0:41 Captain Hook's Secret
+1:00 The Ticking Crocodile
+1:16 Peter's True Face
+1:30 Escape From Neverland
+1:44 The Second Star
+
+Would you open the window? Tell me in the comments 👇
+
+**Hashtags:** #animatedhorror #peterpan #scarystories
+
+**Tags:** peter pan horror, captain hook, peter pan was the villain, captain hook was right, evil peter pan, dark neverland, neverland horror, lost boys, peter pan dark theory, peter pan shadow, animated horror, animated horror short film, scary animated story, dark fairy tales, fairy tale horror, creepy fairy tale, horror animation, scary stories animated, ticking crocodile, second star to the right
+
+**TikTok caption:** Captain Hook was never the villain. He was trying to go home 😳🌙 #peterpan #captainhook #animatedhorror #horrortok #darkfairytales #fyp
+
+**Facebook caption:** Captain Hook wasn't chasing Peter Pan. He was running from him. What if the villain was the only one telling the truth? 🌙🏴‍☠️
+
+**Pinned comment:** Hook remembered his real name. The Lost Boy couldn't remember his own mother. So who was the real villain? 🏴‍☠️👇
