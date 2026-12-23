@@ -851,3 +851,49 @@ An original animated horror short. No blood, no gore.
 
 **Pinned comment:**
 You have ten seconds to hide. Where are you going? 🕯️
+
+
+---
+
+# NEVER LET HIM IN: Full Episode with the cat (horizontal 16:9, 5:08)
+
+**File:** `never-let-him-in-full-episode.mp4` · **Thumbnail:** `thumbnails/never-let-him-in-full-episode-thumb.jpg`
+
+**Title:** Never Let This Cat In 😳🎩 Full Animated Horror Story
+
+**Alternate titles:**
+- We Opened Mom's Old Book. He Climbed Out. | Animated Horror
+- 3 Games. Win Or You Stay In The Book 📖 Animated Horror
+- He Was In Every Family Photo 👁️ Animated Horror Story
+
+**Description:**
+Daniel and Sarah find an old book their mom never let them read after sunset. Every page is blank except one. Then come three knocks, and the smiling cat in the picture is gone.
+
+Mister Vellum has three games. Win them and they can leave. Lose, and they become part of the story. Watch the back seat at the end 👀
+
+An original animated horror story. No blood, no gore.
+
+⏱️ Chapters
+0:00 The Forgotten Book
+0:25 The Uninvited Guest
+0:50 The Rules
+1:15 Hide and Seek
+1:47 Childhood Memories
+2:12 The Reflection
+2:43 Mother's Warning
+3:10 Inside the Story
+3:31 The Final Page
+4:08 The Escape
+4:32 The Passenger
+
+Which Sarah would you have picked in the mirror? Tell me in the comments 👇
+
+**Hashtags:** #animatedhorror #scarystories #horrorstory
+
+**Tags:** never let him in, creepy cat, evil cat animation, scary cat story, animated horror, animated horror story, scary animated story, mister vellum, creepy visitor, haunted book, cursed book, haunted house animation, psychological horror, hide and seek horror, mirror horror, scary story animated, supernatural horror, horror animation, original horror, plot twist horror, no gore horror
+
+**TikTok caption:** Mom said never read it after sunset. We should have listened 😳🎩 #animatedhorror #scarystories #horrortok #creepycat #fyp
+
+**Facebook caption:** They opened their mom's old book and found only one drawing: a smiling cat in a crooked hat. Then someone knocked three times. Would you play his three games? 😳📖
+
+**Pinned comment:** He was in every family photo. Did you spot him in the car before Sarah did? 👁️🎩
