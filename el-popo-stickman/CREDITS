@@ -1,0 +1,5 @@
+The Lights Inside El Popo
+Script: supplied by the channel owner, narrated as written (dashes read as commas). The closing "watch UFO at Popocatépetl..." video recommendation is not narrated.
+Picture: drawn in code (HTML canvas), dressed stick-figure style, rendered frame by frame with Playwright/Chromium. All "webcam" views are illustrations, labelled as such on screen; no real footage, agency feed or likeness of any person is used.
+Voice: Kokoro TTS (Apache-2.0), bm_george. Synthetic.
+Sound: synthesised foley and synth pads (numpy); string samples from VSCO 2 Community Edition (CC0) via the Lemo-Opuscar library's sampler.
