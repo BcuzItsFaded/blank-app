@@ -1,0 +1,224 @@
+[
+{
+"text": "You know Robin Hood as the legendary hero who stole from the rich and gave to the poor.",
+"s": 0.5,
+"e": 5.43,
+"sc": 0
+},
+{
+"text": "But in A24's terrifying version of the legend, Robin Hood is actually a murderer.",
+"s": 5.59,
+"e": 10.69,
+"sc": 0
+},
+{
+"text": "And the families of his victims are hunting him down.",
+"s": 10.94,
+"e": 13.77,
+"sc": 0
+},
+{
+"text": "In England, 1247, an elderly Robin Hood lives alone in the wilderness.",
+"s": 14.27,
+"e": 19.42,
+"sc": 1
+},
+{
+"text": "A young woman approaches him, seeking revenge for her murdered family.",
+"s": 19.58,
+"e": 23.44,
+"sc": 1
+},
+{
+"text": "Robin kills her and buries her alongside countless others who attempted the same thing.",
+"s": 23.6,
+"e": 28.93,
+"sc": 1
+},
+{
+"text": "Then an old friend returns.",
+"s": 29.13,
+"e": 30.71,
+"sc": 1
+},
+{
+"text": "Little John.",
+"s": 31.16,
+"e": 32.01,
+"sc": 1
+},
+{
+"text": "Little John needs Robin's help reclaiming his farm and rescuing his family.",
+"s": 32.51,
+"e": 37.23,
+"sc": 2
+},
+{
+"text": "Together, they attack the men occupying the property.",
+"s": 37.39,
+"e": 40.2,
+"sc": 2
+},
+{
+"text": "John's daughter, Margaret, survives.",
+"s": 40.36,
+"e": 42.39,
+"sc": 2
+},
+{
+"text": "His wife doesn't.",
+"s": 42.69,
+"e": 43.69,
+"sc": 2
+},
+{
+"text": "During the attack, Robin shoots a young boy named Hendrie to prevent him from warning the others.",
+"s": 44.09,
+"e": 49.7,
+"sc": 2
+},
+{
+"text": "The boy dies.",
+"s": 50.05,
+"e": 51.01,
+"sc": 2
+},
+{
+"text": "Hendrie's family retaliates, burning the farm and leaving Robin critically wounded.",
+"s": 51.51,
+"e": 56.18,
+"sc": 3
+},
+{
+"text": "Little John takes him to an isolated religious sanctuary.",
+"s": 56.34,
+"e": 59.93,
+"sc": 3
+},
+{
+"text": "There, a mysterious healer named Sister Brigid saves his life.",
+"s": 60.09,
+"e": 63.65,
+"sc": 3
+},
+{
+"text": "Robin conceals his identity, introducing himself as Randolph.",
+"s": 63.81,
+"e": 67.84,
+"sc": 3
+},
+{
+"text": "After Little John is killed, his daughter Margaret arrives at the sanctuary.",
+"s": 68.34,
+"e": 72.67,
+"sc": 4
+},
+{
+"text": "Robin takes responsibility for her, teaching her how to hunt and survive.",
+"s": 72.83,
+"e": 77.02,
+"sc": 4
+},
+{
+"text": "For perhaps the first time in years, he's using his abilities to protect someone.",
+"s": 77.18,
+"e": 81.72,
+"sc": 4
+},
+{
+"text": "But his past is about to catch up with him.",
+"s": 81.88,
+"e": 84.23,
+"sc": 4
+},
+{
+"text": "A dying man reveals himself as Guy of Gisbourne, Robin's former enemy.",
+"s": 84.73,
+"e": 89.23,
+"sc": 5
+},
+{
+"text": "He warns Robin never to reveal his identity to Sister Brigid.",
+"s": 89.39,
+"e": 93.44,
+"sc": 5
+},
+{
+"text": "Robin eventually confesses anyway.",
+"s": 93.6,
+"e": 95.8,
+"sc": 5
+},
+{
+"text": "And that's when he discovers the horrifying truth.",
+"s": 96.15,
+"e": 98.84,
+"sc": 5
+},
+{
+"text": "Years earlier, Robin burned Brigid's husband and children alive.",
+"s": 99.14,
+"e": 102.81,
+"sc": 5
+},
+{
+"text": "The woman who saved him was one of his victims.",
+"s": 103.21,
+"e": 105.91,
+"sc": 5
+},
+{
+"text": "Brigid briefly considers taking revenge.",
+"s": 106.41,
+"e": 108.91,
+"sc": 6
+},
+{
+"text": "But Robin, overwhelmed by the destruction he's caused, asks her to let him die through bloodletting.",
+"s": 109.21,
+"e": 114.74,
+"sc": 6
+},
+{
+"text": "When she offers to stop the bleeding, he refuses.",
+"s": 114.9,
+"e": 117.63,
+"sc": 6
+},
+{
+"text": "He can no longer live with the memories of the people he's destroyed.",
+"s": 117.88,
+"e": 121.5,
+"sc": 6
+},
+{
+"text": "Before dying, Robin tells Margaret a heroic version of his adventures with her father.",
+"s": 122.0,
+"e": 127.08,
+"sc": 7
+},
+{
+"text": "He gives her a bow and helps her release an arrow.",
+"s": 127.24,
+"e": 129.95,
+"sc": 7
+},
+{
+"text": "As it flies, Robin dies.",
+"s": 130.35,
+"e": 131.99,
+"sc": 7
+},
+{
+"text": "The murderer is gone.",
+"s": 132.54,
+"e": 133.74,
+"sc": 7
+},
+{
+"text": "But the legend of the hero lives forever.",
+"s": 134.19,
+"e": 136.58,
+"sc": 7
+}
+]
