@@ -15,13 +15,13 @@ function glow(cx, cy, r, rgb, a){ const g = x.createRadialGradient(cx, cy, 0, cx
 function oval(cx, cy, rx, ry, col, rot = 0){ x.fillStyle = col; x.beginPath(); x.ellipse(cx, cy, rx, ry, rot, 0, TAU); x.fill(); }
 function poly(pts, col){ x.fillStyle = col; x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fill(); }
 function ridge(base, amp, seed, col, drift = 0, rough = 1){
-  x.fillStyle = col; x.beginPath(); x.moveTo(-200, base);
-  for (let px = -200; px <= W + 200; px += 14){
-    const u = (px + drift) * .0041;
-    const h = amp * (.55 + .3 * Math.sin(u * 1.3 + seed) + .15 * Math.sin(u * 3.1 + seed * 2)) + hs(Math.floor((px + drift) / 14) + seed * 99) * 16 * rough;
-    x.lineTo(px, base - h);
+  x.fillStyle = col; x.beginPath(); x.moveTo(-200, base + 70);
+  for (let n = Math.floor((drift - 200) / 14); n * 14 - drift <= W + 214; n++){
+    const u = n * 14 * .0041;
+    const h = amp * (.55 + .3 * Math.sin(u * 1.3 + seed) + .15 * Math.sin(u * 3.1 + seed * 2)) + hs(n + seed * 99) * 16 * rough;
+    x.lineTo(n * 14 - drift, base - h);
   }
-  x.lineTo(W + 200, base); x.fill();
+  x.lineTo(W + 200, base + 70); x.lineTo(-200, base + 70); x.fill();   // overlap the layer below, so no sky slivers
 }
 function mist(y, T, a, speed, seed, rgb = '200,214,220'){
   for (let i = 0; i < 6; i++){
@@ -40,12 +40,12 @@ function jungleFrame(T, col, s = 1){
     leaf(bx, by, (130 + hs(i + 5) * 220) * s, (side > 0 ? Math.PI : 0) + (hs(i + 7) - .5) * 1.5 + sway, col);
   }
 }
-function flame(cx, cy, s, T, seed){
+function flame(cx, cy, s, T, seed, core = true){
   const f = Math.sin(T * 11 + seed) * .12 + Math.sin(T * 23 + seed * 3) * .08;
   glow(cx, cy - 20 * s, 130 * s, '255,150,50', .32 + f * .25);
   x.fillStyle = '#ff8a1f'; x.beginPath(); x.moveTo(cx - 13 * s, cy);
   x.quadraticCurveTo(cx - 16 * s, cy - 26 * s, cx + f * 40 * s, cy - (58 + f * 60) * s); x.quadraticCurveTo(cx + 16 * s, cy - 26 * s, cx + 13 * s, cy); x.quadraticCurveTo(cx, cy + 10 * s, cx - 13 * s, cy); x.fill();
-  oval(cx, cy - 9 * s, 6 * s, 14 * s, '#fff1b8');
+  if (core) oval(cx, cy - 9 * s, 6 * s, 14 * s, '#fff1b8');
 }
 function candle(cx, base, h, w, red, T, seed){
   const g = x.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0);
@@ -63,12 +63,12 @@ function smoke(cx, cy, T, n, a, spread, seed, rgb = '205,205,200'){
 function water(y0, T, top, bot, shine, shineX){
   fill(grad(y0, H, [[0, top], [1, bot]]), 0, y0, W, H - y0);
   for (let i = 0; i < 150; i++){
-    const p = hs(i), py = y0 + p * p * (H - y0), w = 14 + p * 120, px = fr(hs(i + 4) + T * (.004 + p * .008)) * (W + 200) - 100;
+    const p = hs(i), py = y0 + p * p * (H - y0), w = 14 + p * 120, px = fr(hs(i + 4) + T * (.004 + p * .008)) * (W + 320) - 200;
     x.fillStyle = `rgba(${shine},${.07 + .09 * Math.sin(T * 1.6 + i)})`; x.fillRect(px, py + Math.sin(T + i) * 3, w, 2 + p * 3);
   }
   if (shineX !== undefined) for (let i = 0; i < 46; i++){
     const p = i / 46, py = y0 + 8 + p * 760, w = (30 + p * 200) * (.4 + .6 * hs(i)) * (1 + .2 * Math.sin(T * 2 + i));
-    x.fillStyle = `rgba(${shine},${.42 * (1 - p)})`; x.fillRect(shineX - w / 2 + Math.sin(T * 1.4 + i * 2) * 14, py, w, 5);
+    x.fillStyle = `rgba(${shine},${.42 * (1 - p) * clamp((i - 2) / 6)})`; x.fillRect(shineX - w / 2 + Math.sin(T * 1.4 + i * 2) * 14, py, w, 5);
   }
 }
 
@@ -83,8 +83,10 @@ function shotLake(T, k){
   ridge(1030, 200, 5, '#1f3a37', k * 160);
   ridge(1055, 110, 8, '#10251f', k * 240);
   water(1050, T, '#567082', '#071019', '255,200,160', 700);
-  ridge(1250, 46, 4, '#081a15', k * 320); // near islet
-  x.fillStyle = '#081a15'; for (let i = 0; i < 40; i++) oval(330 + hs(i) * 420, 1205 + hs(i + 1) * 20, 24 + hs(i + 2) * 30, 34 + hs(i + 3) * 30, '#081a15');
+  const ix = 540 - k * 120;                                                   // near islet
+  oval(ix, 1232, 270, 26, '#081a15');
+  for (let i = 0; i < 46; i++){ const d = hs(i) * 2 - 1; oval(ix + d * 225, 1222 - (1 - d * d) * 30 * hs(i + 1), 24 + hs(i + 2) * 26, 26 + (1 - d * d) * 30, '#081a15'); }
+  x.globalAlpha = .35; oval(ix, 1268, 250, 20, '#081a15'); x.globalAlpha = 1;
   mist(1060, T, .42, 30, 11); mist(1330, T, .2, 46, 21);
   x.restore();
   for (let i = 0; i < 5; i++){ const bx = 200 + i * 60 + k * 420, by = 560 + Math.sin(i * 2) * 40 - k * 60, f = Math.sin(T * 7 + i) * 8; x.strokeStyle = '#0b141c'; x.lineWidth = 3; x.beginPath(); x.moveTo(bx - 14, by - f); x.quadraticCurveTo(bx, by + 4, bx, by); x.quadraticCurveTo(bx, by + 4, bx + 14, by - f); x.stroke(); }
@@ -136,7 +138,6 @@ function shotOlmec(T, k){
   for (let i = 0; i < 90; i++) leaf(hs(i) * W, 1430 + hs(i + 1) * 400, 90 + hs(i + 2) * 130, -Math.PI / 2 + (hs(i + 3) - .5) * 2 + Math.sin(T + i) * .04, ['#242d17', '#2e391d', '#182010'][i % 3]);
   jungleFrame(T, '#11170c', 1.1);
   fill('rgba(120,90,40,.22)');
-  x.strokeStyle = 'rgba(240,230,200,.25)'; x.lineWidth = 2; if (hs(Math.floor(T * 12)) > .6){ const sx = hs(Math.floor(T * 12) + 1) * W; x.beginPath(); x.moveTo(sx, 0); x.lineTo(sx + 8, H); x.stroke(); }
 }
 function room(top, bot){ fill(grad(0, H, [[0, top], [1, bot]])); }
 function shotHerbs(T, k){
@@ -205,7 +206,9 @@ function shotCave(T, k){
 function bonfire(cx, base, s, T, seed){
   glow(cx, base - 90 * s, 520 * s, '255,120,30', .45 + .06 * Math.sin(T * 9 + seed));
   for (let i = 0; i < 3; i++){ x.save(); x.translate(cx, base); x.rotate((i - 1) * .5); fill('#1a0d07', -95 * s, -12 * s, 190 * s, 24 * s); x.restore(); }
-  for (let i = 0; i < 7; i++){ const o = (i - 3) * 22 * s; flame(cx + o, base - 8 * s, s * (3.6 - Math.abs(i - 3) * .6) * (.85 + .15 * Math.sin(T * 8 + i * 2 + seed)), T, seed + i); }
+  for (let i = 0; i < 7; i++){ const o = (i - 3) * 22 * s; flame(cx + o, base - 8 * s, s * (3.6 - Math.abs(i - 3) * .6) * (.85 + .15 * Math.sin(T * 8 + i * 2 + seed)), T, seed + i, false); }
+  for (let i = 0; i < 3; i++) flame(cx + (i - 1) * 24 * s, base - 8 * s, s * (i === 1 ? 2 : 1.4), T, seed + i + 20, false);
+  glow(cx, base - 45 * s, 110 * s, '255,226,140', .75);
   for (let i = 0; i < 28; i++){ const p = fr(hs(seed + i) + T * (.25 + hs(i) * .2)); oval(cx + (hs(i + seed) - .5) * 130 * s + Math.sin(p * 9 + i) * 40 * s, base - p * 620 * s, 3.5 * s, 3.5 * s, `rgba(255,190,90,${1 - p})`); }
 }
 function shotFire(T, k){
@@ -262,7 +265,7 @@ const grain = document.createElement('canvas'); grain.width = grain.height = 256
 { const g = grain.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4){ const v = hs(i) * 255; d.data.set([v, v, v, 255], i); } g.putImageData(d, 0, 0); }
 function wrap(text, max){ const out = []; let line = ''; for (const w of text.split(' ')){ const t = line ? line + ' ' + w : w; if (x.measureText(t).width > max && line){ out.push(line); line = w; } else line = t; } out.push(line); return out; }
 function render(T){
-  const XF = 1.2;
+  const XF = 0.6;
   let i = 0; while (i < SHOTS.length - 1 && T >= SHOTS[i + 1][0]) i++;
   const draw = (n, alpha) => {
     const a = SHOTS[n][0], b = n + 1 < SHOTS.length ? SHOTS[n + 1][0] : DUR;
