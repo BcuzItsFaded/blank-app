@@ -28,7 +28,7 @@ caps=[];tw=[]
 for id,s,t in V:
     parts=t.split('@'); d=D[id]
     for i,p in enumerate(parts):
-        a=s+d*(i*.57); b=s+d*(.57 if len(parts)>1 and i==0 else 1)+(.0 if len(parts)>1 and i==0 else .25); k=f'cap-{id}{"b" if i else ""}'
+        a=s+d*(i*.57); b=s+d*(.57 if len(parts)>1 and i==0 else 1)+(.0 if len(parts)>1 and i==0 else .25); b=min([b]+[q for _,q,_ in V if q>s]); k=f'cap-{id}{"b" if i else ""}'
         who='al' if id[0]=='a' else 'host'
         caps.append(f'    <div id="{k}" class="clip cap {who}" data-start="{a:.2f}" data-duration="{b-a:.2f}"><span id="{k}-t">{p.replace("|","<br>")}</span></div>')
         tw.append(f'    tl.fromTo("#{k}-t",{{scale:.7,opacity:0}},{{scale:1,opacity:1,duration:.12,ease:"back.out(2)"}},{a:.2f});')
