@@ -823,3 +823,30 @@ Three knocks. An empty doorstep. And a very tall guest already standing in the l
 
 **Pinned comment:**
 You have ten seconds to hide. Where are you going? 🕯️
+
+
+---
+
+# NEVER LET HIM IN: YouTube Shorts version (vertical 9:16, 2:50)
+
+**File:** `never-let-him-in-vertical.mp4` · **Cover:** `thumbnails/never-let-him-in-vertical-thumb.jpg`
+
+**Title:** He Knocked 3 Times. Then He Was Already Inside 😳 #shorts
+
+**Alternate titles:**
+- Never Let Him In 📖 Animated Horror #shorts
+- You Have 10 Seconds To Hide 🕯️ #shorts
+
+**Description:**
+Three knocks. Nobody at the door. Then Daniel turns around.
+
+Mister Vellum has three games. Win and they go home. Lose and he writes the ending. Watch the family photo at the end 👀
+
+An original animated horror short. No blood, no gore.
+
+**Hashtags:** #shorts #animatedhorror #scarystories #horrorshorts #creepy
+
+**Tags:** never let him in, animated horror, horror shorts, scary animated story, mister vellum, creepy visitor, haunted house animation, psychological horror, hide and seek horror, mirror horror, cursed book, scary story animated, supernatural horror, horror animation, original horror, plot twist horror, youtube shorts horror, scary shorts
+
+**Pinned comment:**
+You have ten seconds to hide. Where are you going? 🕯️

@@ -1,0 +1,26 @@
+const { chromium } = require('playwright');
+const { spawn } = require('child_process');
+const FPS = 30, [out, K, M] = process.argv.slice(2);
+const log = m => console.log(new Date().toISOString().slice(11, 19), m);
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  await p.goto('file:///home/user/blank-app/never-let-him-in-vertical.html?render', { waitUntil: 'load' });
+  await p.waitForTimeout(2500);
+  const dur = await p.evaluate(() => tl.duration());
+  const n = Math.floor(dur * FPS);
+  log('duration ' + dur + ' frames ' + n);
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'ignore', 'inherit'] });
+  let closed=false; ff.on('close',()=>closed=true); ff.stdin.on('error',()=>closed=true);
+  const i0 = +K, i1 = +M;
+  for (let i = i0; i < i1 && !closed; i++) {
+    await p.evaluate(t => { tl.time(t); }, i / FPS);
+    const buf = await p.screenshot({ type: 'jpeg', quality: 95 });
+    if (!ff.stdin.write(buf)) await new Promise(r => { ff.stdin.once('drain', r); ff.once('close', r); });
+    if (i % 100 === 0) log('frame ' + i + '/' + i1);
+  }
+  ff.stdin.end();
+  if(!closed) await new Promise(r => ff.on('close', r));
+  await b.close(); log('done');
+})().catch(e => { console.log('ERR', e.message); process.exit(1); });
