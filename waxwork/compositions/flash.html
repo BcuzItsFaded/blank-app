@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #140d1c; }
+    #flash-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    
+  </style>
+  <div id="root" data-composition-id="flash" data-width="1080" data-height="1920">
+    <canvas id="flash-cv" width="1080" height="1920"></canvas>
+    
+  </div>
+  <script>
+(function () {
+  const O = window.OT, W = O.wax, { K, clamp, lerp, noise, hash, TAU, INK, E } = O, WX = '#ecd898';
+  const mob = [['butcher', -1, -0.14], ['queen', 1, 0.2], ['gent', -1, 0.18], ['old', 1, -0.22], ['queen2', -1, 0.24]];
+  const yel = (t) => { O.full('#ffd84a', 0.16, 'screen'); O.full('#ffe9a0', 0.5, 'multiply'); O.vignette(540, 760, 380, 1150, '#1a1204', 1); };
+  const brush = (t) => { O.cap([[0, 60], [0, -70]], 15, '#8a5c3c', 4); O.paint(O.rect(-19, -92, 38, 28, 0.4), '#c9962e', { sh: 4, lw: 5 }); O.paint(O.curve([[-20, -92], [-26, -130], [0, -172], [26, -130], [20, -92]]), '#ffe29a', { sh: 6, dot: 0, lw: 6 }); O.glow(0, -130, 230, '#ffb040', 0.85 + 0.15 * noise(t * 14)); for (let i = 0; i < 3; i++) { const u = (t * 0.9 + i / 3) % 1; O.paint(O.ell(-10 + i * 11, -96 + u * 130, 6, 10), '#ffe9b0', { sh: 0, lw: 4 }); O.glow(Math.sin(t * 2 + i * 2) * 26, -190 - u * 150, 40 + u * 40, '#a89880', 0.45 * (1 - u)); } };
+  const paw = (x, y, a, s, f, slv) => { O.at(x, y, a, [s * f, s], () => { O.cap([[0, 420], [6, 200], [0, 30]], 62, slv, 7); for (let i = 0; i < 4; i++) O.cap([[-24 + i * 16, -16], [-27 + i * 18, -58], [-14 + i * 14, -86 + Math.abs(i - 1.5) * 7]], 17, '#d9c596', 5); O.cap([[28, 6], [52, -12], [50, -40]], 17, '#d9c596', 5); O.paint(O.ell(0, 0, 35, 33), '#d9c596', { sh: 9, lw: 6 }); }); };
+  /* wax sliding down over the face; bottom edge reaches y (head space) */
+  const pour = (y0, y1, w, t, s, k) => { const c = O.ctx(), h = y1 - y0; if (h < 6) return; O.boil(null); const base = O.curve([[-w, y0], [0, y0 - 18], [w, y0], [w + 4, y0 + h * 0.5], [w - 6, y1 - 8], [w * 0.4, y1 + 5], [0, y1 - 5], [-w * 0.4, y1 + 5], [-w + 6, y1 - 8], [-w - 4, y0 + h * 0.5]]), D = []; for (let i = 0; i < 6; i++) { const x = lerp(-w + 16, w - 16, i / 5), l = (18 + hash(i + s) * 46) * k, r = 8 + hash(i * 3 + s) * 6; D.push([x, y1 - 12, x, y1 + l, r]); }
+    c.lineCap = c.lineJoin = 'round'; c.strokeStyle = INK; for (const [x, y, u, v, r] of D) { c.lineWidth = r * 2 + 11; c.beginPath(); c.moveTo(x, y); c.lineTo(u, v); c.stroke(); } O.paint(base, WX, { sh: 13, lw: 6 }); c.strokeStyle = WX; for (const [x, y, u, v, r] of D) { c.lineWidth = r * 2; c.beginPath(); c.moveTo(x, y); c.lineTo(u, v); c.stroke(); } c.fillStyle = 'rgba(255,255,244,.85)'; for (const [, , u, v, r] of D) c.fill(O.ell(u - r * 0.35, v - 4, r * 0.28, r * 0.8)); O.boil(t); };
+  /* the face still showing through the wax */
+  const relief = (a) => { const c = O.ctx(); c.save(); c.globalAlpha = a; for (const q of [-1, 1]) { O.paint(O.ell(q * 46, -18, 33, 27), '#f3e4b2', { sh: 7, dot: 0, lw: 0 }); O.ln([[q * 46 - 29, -14], [q * 46, 0], [q * 46 + 29, -14]], 5, '#a98f5a', 0); } O.paint(O.curve([[-9, -10], [9, -10], [24, 38], [0, 54], [-24, 38]]), '#f3e4b2', { sh: 7, dot: 0, lw: 0 }); O.ln([[-24, 38], [0, 54], [24, 38]], 5, '#a98f5a', 0); c.fillStyle = 'rgba(255,255,244,.8)'; c.fill(O.ell(-62, -62, 8, 20, 0.5)); c.restore(); };
+  O.mount('flash', 'flash-cv', 18.6, (t, c) => {
+    if (t < 4.7) {
+      const F = [[0.45, 0.95], [1.65, 2.2], [2.95, 4.5]], i = F.findIndex(([a, b]) => t >= a && t < b);
+      if (i < 0) { c.fillStyle = '#04030a'; c.fillRect(0, 0, 1080, 1920); if (t > 0.95) { const k = F.filter(([, b]) => t >= b).length; O.glow(540, 760, 420, '#2a2210', 0.5 * Math.exp(-(t - F[k - 1][1]) * 6)); } return; }
+      O.boil(t);
+      if (i === 0) O.cam(640, 860, 0.92, 0, () => { W.wall(); W.ropes(300, 1500); mob.forEach(([k, f, r], j) => W.fig(k, { x: 640 + (j - 2) * 150, y: 1236 + (j % 2) * 14, s: 0.62, flip: f, head: { r: 0 } }, t)); });
+      else if (i === 1) O.cam(640, 860, 1, 0, () => { W.wall(); W.ropes(300, 1500); [1, 3, 0, 4, 2].forEach((j) => { const [k, f, r] = mob[j]; W.fig(k, { x: 640 + (j - 2) * 205, y: 1330 + (j % 2 ? 0 : 60), s: 0.98, flip: f, head: { r: r * 0.6 }, turn: 0.2 }, t); }); });
+      else { const z = K(t, [2.95, 1.0], [4.5, 1.1, 'lin']); O.cam(640, 830, z, 0, () => { W.wall(); for (const j of [1, 3]) W.fig(mob[j][0], { x: 640 + (j - 2) * 165, y: 1300, s: 1.05, flip: j < 2 ? 1 : -1, head: { r: mob[j][2] * 1.7 }, turn: 0.4, ex: 0.4, ey: 0.4, wet: 0.7 }, t); W.fig('gent', { x: 640, y: 1240, s: 1.05, head: { r: 0.3 }, ey: 0.6, wet: 0.7 }, t); W.gabe({ x: 640, y: 1420, s: 0.92, t, pale: 0.8, sweat: 2, eyes: { x: Math.sin(t * 9) * 0.9, lid: 0, size: 1.2, pr: 6 }, brow: { y: 24, a: 12 }, mouth: { open: 40, cv: -14, w: 46 }, L: { x: -110, y: -420, pose: 'open', a: -0.3 }, R: { x: 110, y: -420, pose: 'open', a: 0.3 } }); for (const [j, x, f] of [[0, 250, 1], [4, 1030, -1]]) W.fig(mob[j][0], { x, y: 1500, s: 1.25, flip: f, head: { r: mob[j][2] * 1.6 }, turn: 0.8, ex: 0.8, wet: 0.7 }, t); }); }
+      yel(t); return;
+    }
+    if (t < 7.2) { // against the mirror
+      const x = K(t, [4.7, 1500], [5.5, 1770, 'io']), hit = t > 5.5, sh = O.shake(t, 5.5, 0.4, 20), g = hit ? Math.max(0, Math.sin((t - 5.9) * 7)) : 0;
+      W.shot(t, 1740 + sh[0], 960 + sh[1], K(t, [4.7, 1.05], [5.5, 1.15], [7.2, 1.4, 'lin']), { dark: '#12142e', lights: () => { O.glow(x, 1080, 560, '#e8d8b0', 1); O.glow(1500, 800, 300, '#4a4a80', 0.7); } }, () => { W.mirror(t); W.gabe({ x, y: 1400, kneel: 1, t, lean: hit ? 0.03 : -0.1, pale: 0.85, sweat: 2, turn: -0.4, head: { y: -g * 6 }, eyes: { x: -0.7, y: -0.5, lid: 0, size: 1.2, pr: 6 }, brow: { y: 24, a: 13 }, mouth: { open: 14 + g * 34, cv: -14, w: 36 }, hat: 0.1, L: { x: -130, y: -200, pose: 'open', a: -1.2 }, R: { x: 130, y: -190, pose: 'open', a: 1.2 } }); for (const [k, X, s] of [['queen2', 1380, 1.35]]) { W.fig(k, { x: X, y: 1640, s, turn: 0.8, ex: 0.8, head: { r: 0.2 } }, t); } });
+      W.pop(t, 5.5, 0.6, 'CLANG!', 560, 330, 150, '#ffd23a', -0.06); W.pop(t, 6.1, 0.8, 'hhk—', 740, 520, 80, '#e8f0ff', 0.08);
+    } else if (t < 9.7) { // she steps out
+      const st = K(t, [7.3, 0], [8.4, 1, 'io']); W.shot(t, 640, K(t, [7.2, 860], [9.7, 900]), K(t, [7.2, 1.1], [9.7, 1.55, 'io']), { dark: '#0c0e24', lights: () => { O.glow(770, 900, 620 * (0.5 + st * 0.5), '#ffd890', 1); } }, () => { for (const [k, x, f, r] of [['butcher', 330, 1, 0.16], ['old', 990, -1, 0.2]]) W.fig(k, { x, y: 1310, s: 1.02, flip: f, turn: 0.4, head: { r } }, t); W.fig('hag', { x: 640, y: lerp(1290, 1400, st), s: lerp(0.95, 1.18, st), ear: 1, tear: 1, ey: 0.05, lid: 0.12, ang: 1, grin: 1, turn: 0, head: { r: K(t, [8.4, 0], [9.2, -0.14]) }, L: { x: -72, y: -240, pose: 'claw', a: 0.3 }, R: { x: 120, y: -330, pose: 'grip', a: 0.1, b: 40, hold: () => brush(t) } }, t); });
+      W.pop(t, 7.9, 1.2, 'SSSSSS', 540, 330, 90, '#ffb03a', -0.08);
+    } else { // held very still
+      const g = K(t, [9.75, 0], [10.15, 1, 'in']), got = t > 10.15, sh = O.shake(t, 10.15, 0.4, 24), j = got && t < 14.6 ? noise(t * 32) * 5 * (1 - 0.7 * clamp((t - 10.5) / 3)) : 0, p1 = K(t, [12.2, 0], [14.0, 1, 'io']), p2 = K(t, [14.5, 0], [15.8, 1, 'io']), lid = K(t, [12.6, 0], [13.3, 0.96, 'in']);
+      O.cam(540 + sh[0], 760 + sh[1], K(t, [9.7, 0.94], [11.8, 1.0], [12.1, 1.16, 'io'], [17.4, 1.3, 'lin']), 0, () => { c.fillStyle = '#1c1226'; c.fillRect(-500, -500, 2100, 3000); O.glow(540, 700, 900, '#6a4420', 0.8); O.boil(null); for (const [k, x, f, r] of [['queen', 150, 1, 0.2], ['gent', 930, -1, 0.16]]) W.fig(k, { x, y: 1560, s: 1.6, flip: f, turn: 0.6, ex: 0.7, ey: 0.4, head: { r } }, t); O.full('#0a0818', 0.5); O.boil(t); O.rim('rgba(255,190,90,.6)');
+        O.at(540, 1960, 0, 2.05, () => W.gabe({ t, x: j, pale: 0.9, sweat: t < 12.2 ? 2 : 0, head: { r: j * 0.004 + K(t, [10.15, 0], [10.6, 0.05]) }, eyes: { x: got ? j * 0.06 : Math.sin(t * 20) * 0.8, y: K(t, [11.4, 0], [12, -0.7]), lid, size: 1.25, pr: 6 }, brow: { y: 26, a: 14 }, mouth: { open: got ? 34 : 50, cv: -10, w: 40 }, L: { x: -400, y: -210, b: -20, pose: 'none' }, R: { x: 400, y: -210, b: 20, pose: 'none' }, hat: 0.12 }));
+        O.at(540 + j * 2, 820, 0.05, 2.05, () => { pour(-72, lerp(-72, 58, p1), 104, t, 3, p1); if (p1 > 0.75) relief((p1 - 0.75) * 4); if (p2 > 0) { pour(74, lerp(76, 142, p2), 94, t, 11, p2); if (p2 > 0.8) O.ln([[-34, 104], [0, 98], [34, 104], [0, 118], [-34, 104]], 5, '#a98f5a', 0); } });
+        for (const [x, y, a, f, s, i] of [[250, 960, 1.15, 1, 1.7, 0], [830, 960, -1.15, -1, 1.7, 1], [250, 1220, 0.9, 1, 1.6, 2], [830, 1220, -0.9, -1, 1.6, 3], [330, 560, 1.9, 1, 1.5, 4], [760, 540, -1.95, -1, 1.5, 5]]) { const q = clamp(g * 1.5 - i * 0.08), d = (1 - q) * 520; paw(x - Math.sin(a) * d, y + Math.cos(a) * d, a, s, f, ['#8d3b34', '#2b2a3c', '#6c2f63', '#59604c', '#3d7074', '#83407a'][i]); }
+        const bx = t < 14.3 ? K(t, [11.6, 1300], [12.2, 420, 'out'], [13.1, 680], [13.9, 430], [14.3, 700]) : K(t, [14.3, 700], [14.6, 430], [15.6, 680, 'io'], [16.2, 1400, 'in']), by = t < 14.3 ? lerp(700, 860, p1) : lerp(1010, 1120, p2); if (t > 11.5 && t < 16.2) O.at(bx, by + 330, 0.12, 2, () => { O.cap([[60, 420], [30, 120], [0, 30]], 46, '#7a4038', 6); brush(t); O.hand(0, 40, 0, 'grip', '#aaa594', 1.1); }); O.rim(null); });
+      W.pop(t, 10.15, 0.7, 'CLAMP!', 540, 260, 150, '#8fd0ff', -0.06);
+      O.full('#000000', K(t, [15.9, 0], [17.4, 1]));
+    }
+    O.vignette(540, 720, 420, 1250, '#0a0818', 0.85);
+  });
+})();
+
+  </script>
+</template>

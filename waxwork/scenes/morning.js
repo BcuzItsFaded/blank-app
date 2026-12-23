@@ -1,0 +1,27 @@
+(function () {
+  const O = window.OT, W = O.wax, { K, clamp, lerp, noise, hash, TAU, INK, E } = O;
+  const plinth = (x) => { O.boil(null); O.paint(O.poly([[x - 210, 1330], [x - 176, 1216], [x + 176, 1216], [x + 210, 1330]], true, 0.4), '#8a5c3c', { sh: 12, lw: 9 }); O.paint(O.rect(x - 186, 1196, 372, 32, 0.4), '#a97a4e', { sh: 6, lw: 7 }); };
+  const guyP = (o = {}) => ({ x: -1560, y: 1200, s: 0.92, wax: 1, turn: 0, eyes: { x: o.ex || 0, y: 0, lid: 0, size: 1.28, pr: 7 }, brow: { y: 26, a: 13 }, mouth: { open: 40, cv: -10, w: 40 }, L: { x: -150, y: -400, pose: 'claw', a: -0.5 }, R: { x: 150, y: -390, pose: 'claw', a: 0.5 } });
+  const guy = (t, o) => { plinth(-1560); O.boil(null); W.gabe(guyP(o)); O.boil(t); };
+  const plaque = (x, y, s, r) => O.at(x, y, r, s, () => { O.paint(O.rect(-170, -44, 340, 88, 0.4), '#e6b83c', { sh: 10, lw: 7 }); for (const [u, v] of [[-154, -30], [154, -30], [-154, 30], [154, 30]]) O.paint(O.ell(u, v, 6), '#a8781c', { sh: 0, lw: 3 }); O.text('THE NEW GUY', 0, 2, 60, INK, { lw: 0 }); });
+  const day = (a) => { const c = O.ctx(); c.save(); c.globalCompositeOperation = 'screen'; c.globalAlpha *= a; for (let i = 0; i < 3; i++) { c.fillStyle = 'rgba(255,220,150,.16)'; c.beginPath(); c.moveTo(-2470 + i * 130, 400); c.lineTo(-2370 + i * 130, 400); c.lineTo(-1500 + i * 230, 1700); c.lineTo(-1760 + i * 230, 1700); c.fill(); } c.restore(); };
+  O.mount('morning', 'morning-cv', 14.2, (t, c) => {
+    if (t < 3.4) { // keys, doors, lights
+      const op = K(t, [0.9, 0], [1.5, 1, 'io']), x = K(t, [1.3, -2300], [3.4, -1960, 'lin']), on = t < 2.1 ? 0 : t < 2.25 ? 0.6 : 1;
+      W.shot(t, K(t, [0, -2190], [3.4, -1990]), 850, K(t, [0, 1.15], [3.4, 1.0]), { dark: O.mixc('#3a3650', '#fffaf0', on), lights: () => { O.glow(-2300, 800, 900 * (0.35 + op * 0.65), '#ffe8b0', 1); } }, () => { if (op > 0) { const k = 1 - op * 0.8; O.paint(O.rect(-2504, 356, 404, 850, 0.4), '#ffe9b8', { sh: 0, lw: 8 }); O.glow(-2300, 780, 600, '#fff4d0', 0.8); for (const q of [0, 1]) { const x0 = q ? -2104 : -2500, w = (q ? -1 : 1) * 196 * k; O.paint(O.poly([[x0, 360], [x0 + w, 360 - op * 20], [x0 + w, 1206 + op * 34], [x0, 1206]], true, 0.4), '#7a4a2c', { sh: 10, lw: 9 }); } } W.crowd(t, -1900, -1750); if (t > 1.2) W.guide({ x, y: 1330, t, walk: t > 2.0 && t < 2.35 ? null : t * 1.2, turn: 0.5, eyes: { x: 0.4 }, R: t > 1.9 && t < 2.4 ? { x: 150, y: -440, pose: 'point', a: 0.9 } : { x: 90, y: -260, pose: 'fist' }, L: { x: -90, y: -240, pose: 'fist', back: 1 } }); day(op); });
+      W.pop(t, 0.35, 0.5, 'CLACK', 560, 420, 100, '#ffd23a', -0.06);
+    } else if (t < 6.2) { // past the regulars
+      const x = K(t, [3.4, 860], [6.2, 1560, 'lin']); W.shot(t, x + 90, 850, 0.98, { dark: 0 }, () => { W.fig('hag', { x: 1330 - 260, y: 1262, s: 0.95, ear: 0, lid: 0.3 }, t); W.fig('gent', { x: 1340, y: 1214, s: 0.92, turn: 0.2, ex: 0.1 }, t); W.fig('old2', { x: 880, y: 1214, s: 0.92 }, t); W.ropes(500, 1500); W.guide({ x, y: 1340, t, walk: t * 1.2, turn: 0.5, eyes: { x: 0.5 }, L: { x: -80 + Math.sin(t * 7.5) * 40, y: -240, back: 1, pose: 'fist' }, R: { x: 90 - Math.sin(t * 7.5) * 40, y: -240, pose: 'fist' } }); });
+    } else if (t < 7.6) { // good as new
+      W.shot(t, 1135, 850, K(t, [6.2, 2.3], [7.6, 2.6, 'lin']), { dark: 0 }, () => { W.fig('hag', { x: 1070, y: 1262, s: 0.95, ear: 0, lid: 0.3, ex: 0.6, ey: 0.1 }, t); O.star(1192, 838, 60 * Math.max(0, Math.sin((t - 6.4) * 3.4))); });
+    } else if (t < 10.2) { // the centrepiece
+      const x = K(t, [7.6, -2060], [8.6, -1840, 'out']); W.shot(t, K(t, [7.6, -1640], [10.2, -1660]), K(t, [7.6, 850], [10.2, 800]), K(t, [7.6, 1.0], [10.2, 1.15]), { dark: 0 }, () => { W.crowd(t, -1700, -1100); guy(t); plaque(-1560, 1276, 0.62, 0.05); W.guide({ x, y: 1360, t, walk: t < 8.6 ? t * 1.2 : null, turn: 0.7, head: { r: -0.04 }, eyes: { x: 0.8, y: -0.3, lid: 0.2 }, mo: 18, L: { x: -70, y: -230, pose: 'fist', back: 1 }, R: t > 8.8 ? { x: 60, y: -360, pose: 'open', a: 0.4 } : { x: 90, y: -240, pose: 'fist' } }); day(1); });
+    } else if (t < 12.3) { // the plaque
+      const r = K(t, [10.6, 0.09], [11.3, 0, 'back']), hx = K(t, [10.2, 900], [10.55, 0, 'out'], [11.4, 0], [11.9, 900, 'in']);
+      O.cam(540, 760, K(t, [10.2, 1], [12.3, 1.1, 'lin']), 0, () => { c.fillStyle = '#8a5c3c'; c.fillRect(-400, -400, 1900, 2800); O.boil(null); for (let i = 0; i < 8; i++) O.ln([[-300, 460 + i * 170], [300, 480 + i * 166], [1400, 450 + i * 172]], 7, '#6e462c', 1); O.paint(O.rect(-400, 250, 1900, 130, 0.5), '#a97a4e', { sh: 14, lw: 10 }); for (const q of [-1, 1]) { O.paint(O.curve([[540 + q * 150 - 130, 262], [540 + q * 150 - 120, 90], [540 + q * 150 + 40, 100], [540 + q * 150 + 170, 190], [540 + q * 150 + 175, 262]]), '#1c1a22', { sh: 24, lw: 11 }); O.cap([[540 + q * 150 - 40, -300], [540 + q * 150 - 44, 90]], 170, '#28304c', 10); } O.boil(t); plaque(540, 740, 2.5, r); O.cap([[1500, 1300], [1180 + hx, 1010], [1034 + hx, 850]], 120, '#1f7f78', 10); O.hand(1010 + hx, 830, -0.9, 'open', '#a8694a', 2.5, { flip: -1 }); if (t > 11.4) O.star(250, 650, 130 * Math.max(0, Math.sin((t - 11.4) * 3.6))); });
+    } else { // he is still in there
+      const ex = K(t, [13.1, 0], [13.18, 0.9, 'out'], [13.5, 0.9], [13.58, 0, 'out']); W.shot(t, -1560, 690, K(t, [12.3, 2.0], [14.2, 2.5, 'lin']), { dark: 0 }, () => guy(t, { ex }));
+    }
+    O.vignette(540, 720, 520, 1350, '#5a3a40', 0.55); O.full('#000000', K(t, [0, 1], [0.7, 0]) + K(t, [13.9, 0], [14.15, 1]));
+  });
+})();

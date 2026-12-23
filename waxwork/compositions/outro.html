@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #140d1c; }
+    #outro-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <canvas id="outro-cv" width="1080" height="1920"></canvas>
+    
+  </div>
+  <script>
+(function () {
+  const O = window.OT, S = O.sets, { K, clamp, lerp, noise, hash, TAU, E } = O;
+  const SN = 1.0, cues = [['h6', 1.4], ['h7', 5.6], ['h8', 9.05], ['h9', 11.5]], OUT = 14.1;
+  O.mount('outro', 'outro-cv', 17.9, (t, c) => {
+    c.fillStyle = '#000'; c.fillRect(0, 0, 1080, 1920); if (t >= OUT) return;
+    const sh = t > 1.4 && t < 4.1, jag = sh ? noise(t * 24) : 0, op = Math.max(O.talk(t, cues) * (sh ? 1.25 : 1), sh ? 0.45 : 0), lit = K(t, [0, 1], [11.4, 1], [13.7, 0.7], [OUT, 0.2]) * (0.92 + 0.12 * noise(t * 9) + (t > 12 ? 0.12 * noise(t * 16, 3) : 0));
+    const z = K(t, [0, 1.6], [1.2, 1.7], [1.5, 1.35, 'back'], [4.1, 1.5, 'lin'], [5.3, 1.5], [5.6, 1.12, 'io'], [8.8, 1.18], [9.1, 1.4, 'back'], [11.3, 1.45], [11.6, 1.7, 'out'], [14.1, 2.0, 'lin']), cy = K(t, [0, 700], [1.5, 690], [5.3, 690], [5.6, 780], [8.8, 770], [9.1, 690], [11.6, 660]), F = [880, 1184 - 150];
+    O.cam(540 + jag * 6, cy, z, noise(t * 0.4) * 0.012 + jag * 0.01, () => {
+      S.crypt(t, 0); S.fog(t, 1080, 0.35); O.rim('rgba(255,170,80,.6)');
+      const hx = noise(t * 0.7, 3) * 8 + jag * 10, hy = jag * 12 + noise(t * 0.9, 5) * 5 - op * 9;
+      O.host({ t, x: 520, y: 635, s: 1.13, open: t < SN ? 0.1 : op, hx, hy, r: K(t, [0, 0], [SN, 0.02], [SN + 0.1, -0.1, 'out'], [1.4, 0], [3.2, -0.11], [5.4, 0], [5.8, 0.07, 'back'], [9, 0.03], [9.3, -0.08, 'back'], [11.6, 0.04]) + jag * 0.03, turn: K(t, [5.6, 0], [7, 0.3], [9, 0]), lid: K(t, [0, 0.35], [SN, 0.4], [1.4, 0, 'out'], [5.2, 0], [5.8, 0.35], [9, 0.3], [9.2, 0, 'out'], [11.5, 0.4]), wink: K(t, [8.2, 0], [8.3, 1], [8.65, 1], [8.75, 0]), ex: K(t, [11.5, 0], [12, 0.7], [13.2, 0.7], [13.4, 0, 'out']), ey: K(t, [11.5, 0], [12, 0.6], [13.2, 0.6], [13.4, 0]), brow: K(t, [0, 6], [1.4, 24, 'back'], [5.3, 18], [5.8, 4], [9.2, 20, 'back'], [11.6, 8]) + op * 5 });
+      // the waxed match goes between his teeth and snaps
+      const mt = (x, y, r, a, b) => O.at(x, y, r, 1, () => { O.cap([[a, 0], [b, 0]], 17, '#d8b070', 5); if (a < -60) { O.paint(O.curve([[-190, 0], [-184, -21], [-150, -24], [-110, -14], [-96, 0], [-112, 15], [-150, 24], [-182, 20]]), '#efe0b4', { sh: 6, dot: 0, lw: 5 }); O.cap([[-140, 18], [-140, 40]], 9, '#efe0b4', 4); } });
+      const Y = 752 + hy, X = 540 + hx, h = t < SN ? K(t, [0, [820, 1010]], [0.6, [X + 176, Y + 14], 'io']) : K(t, [SN, [X + 176, Y + 14]], [SN + 0.2, [860, 830], 'out'], [2, [800, 860]], [5.3, [800, 860]], [5.7, [770, 760], 'back'], [8.8, [780, 780]], [9.1, [790, 740], 'back'], [11.4, [790, 800]]);
+      O.arm(770, 1115, h[0] + 12, h[1] + 34, 40, 74, '#46285f'); if (t < SN) mt(h[0] - 30, h[1] - 14, 0.03, -190, 40); else { if (t < SN + 0.9) { const u = t - SN; mt(X - 40 - u * 260, Y + u * u * 900 - u * 200, -u * 6, -190, -70); } if (t < 5.4) mt(h[0] - 20, h[1] - 14, 0.3, -52, 40); }
+      O.hand(h[0], h[1], t < SN ? -0.5 : 0, t < 5.4 ? 'grip' : 'claw', '#ece0bb', 1.35, { bone: 1, flip: -1 });
+      const o2 = K(t, [0, [260, 860]], [1.4, [260, 860]], [1.7, [220, 720], 'back'], [5.3, [230, 760]], [5.7, [260, 760], 'back'], [8.8, [260, 800]], [9.1, [250, 720], 'back'], [11.4, [250, 780]]); O.arm(310, 1110, o2[0] - 14, o2[1] + 22, -34, 74, '#46285f'); O.hand(o2[0], o2[1], jag * 0.1, t > 9 && t < 11.4 ? 'point' : 'claw', '#ece0bb', 1.35, { bone: 1 });
+      O.rim(null); S.coffin(); O.at(0, 0, 0, 1, () => S.candle(F[0], 1184, 150 - clamp(t / 14) * 70, t, 1)); S.fog(t + 80, 1290, 0.2);
+    });
+    O.vignette(570, 680, 420 * lit, 1250 * lit, '#050209', 1);
+    if (t >= SN && t < SN + 0.5) O.text('SNAP!', 330, 420, 150 * E.back(clamp((t - SN) / 0.12)), '#ffd23a', { rot: -0.1 });
+  });
+})();
+
+  </script>
+</template>
