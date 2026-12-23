@@ -20,6 +20,12 @@ head=r('kp/head.html').replace('Disneyland After Dark',"Never Let Him In")
 svg=svg.replace('Kevin and Julian: Disneyland After Dark',"Never Let Him In")
 head=head.replace('</style>','#stage{filter:contrast(1.22) saturate(.9) brightness(1.2) sepia(.12)}</style>',1)
 js=js.replace('transformOrigin: TOP, ','').replace(', transformOrigin: TOP','')
+def sub(a,b):
+    global js
+    assert js.count(a)>=1,a[:60]; js=js.replace(a,b)
+i=js.index('  function walk(c, t, d'); k=js.index('  const run = ',i)
+js=js[:i]+r('nv5/walk.js')+js[k:]
+sub("t < t1 - .02; t += r * (n % 3","t < t1 - .1; t += r * (n % 3")
 out=head+svg+js
 open('/home/user/blank-app/never-let-him-in-full-episode.html','w').write(out)
 print(len(out), TM['total'])
