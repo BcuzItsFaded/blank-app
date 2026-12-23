@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #140d1c; }
+    #drawers-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    
+  </style>
+  <div id="root" data-composition-id="drawers" data-width="1080" data-height="1920">
+    <canvas id="drawers-cv" width="1080" height="1920"></canvas>
+    
+  </div>
+  <script>
+(function () {
+  const O = window.OT, N = O.night, { K, clamp, lerp, noise, hash, TAU, INK, E } = O, G = N.GLOVE, BL = '#7fa3bd';
+  const POP = [[13, 1, 1.0], [15, 1, 1.8], [12, 1, 2.45], [16, 1, 2.9], [11, 1, 3.22], [14, 0, 3.45], [13, 2, 3.6], [15, 0, 3.72], [12, 0, 3.82], [16, 2, 3.9]], POPT = {};
+  POP.forEach(([n, r, q]) => (POPT[n + '_' + r] = q)); for (let n = 7; n <= 20; n++) for (let r = 0; r < 3; r++) { const id = n + '_' + r; if (!(id in POPT) && id !== '14_1') POPT[id] = 4.0 + Math.max(0, n - 14) * 0.26 + hash(n * 7 + r) * 0.24; }
+  const all = (t, f) => { for (let r = 0; r < 3; r++) for (let n = 7; n <= 20; n++) if (!(n === 14 && r === 1)) f(n, r, POPT[n + '_' + r]); };
+  const run = (t, p) => N.troy({ y: 1320, s: 1, t, hair: 0.3, ...p });
+  const red = { dark: 0.86, tint: '#4a1626', pool: 2060, poolY: 420, poolR: 2600, lit: () => 0, exit: 1, rim: 'rgba(255,70,50,.7)' };
+  const grab = (x, y, s, k, t, bare) => { for (const q of [-1, 1]) { if (!bare) O.cap([[x + q * 760 * s, y + 460 * s], [x + q * 330 * s, y + 130 * s], [x + q * lerp(260, 74, k) * s, y + 14 * s]], 46 * s, BL, 7); O.at(x + q * lerp(250, 60, k) * s, y + 6 * s, q * -1.35, [s * 1.35 * q, s * 1.35], () => { for (let i = 0; i < 4; i++) O.cap([[-22 + i * 15, -14], [-26 + i * 17, -48], [-14 + i * 14, -74 + Math.abs(i - 1.5) * 6]], 15, BL, 5); O.paint(O.ell(0, 0, 32, 30), BL, { sh: 8, lw: 6 }); }); } };
+  O.mount('drawers', 'drawers-cv', 27.4, (t, c) => {
+    const lone = { dark: 0.95, pool: 0, poolR: K(t, [2, 760], [5, 1100]), lit: (i) => (i === 0 ? 0.95 : 0), exit: 0.5 };
+    if (t < 4.6) { // 13. 15. 12. 16. 11.
+      N.shot(t, K(t, [0, 0], [2, 0], [4.6, 40]), 840, K(t, [0, 1.75], [0.9, 1.7], [2.4, 1.25, 'io'], [4.6, 0.72, 'io']), lone, () => { all(t, (n, r, q) => N.drawer(n, r, K(t, [q, 0], [q + 0.08, 0.13, 'back']), {})); });
+      N.pop(t, 1.0, 0.5, 'CLICK.', 250, 420, 84, '#bfe8ff', -0.06); N.pop(t, 1.8, 0.5, 'CLICK.', 830, 420, 84, '#bfe8ff', 0.06); for (const [n, r, q] of POP.slice(2)) N.pop(t, q, 0.22, 'CLICK', 540 + (n - 14) * 190, 300 + r * 70, 60, '#bfe8ff', (n - 14) * 0.03);
+    } else if (t < 6.8) { // the wave chases him
+      const x = K(t, [4.6, 300], [6.8, 1900, 'lin']);
+      N.shot(t, x - 60, 840, 0.86, { dark: 0.9, pool: x, poolR: 1100, lit: () => 0, exit: 0.7, rim: 'rgba(255,90,70,.5)' }, () => { all(t, (n, r) => { const q = 4.72 + (N.x(n) - 300) / 727 + r * 0.05; N.drawer(n, r, n < 14 ? 0.5 : K(t, [q, 0], [q + 0.1, 0.24, 'back'], [q + 0.6, 0.5]), {}); }); run(t, { x, walk: t * 2.6, lean: 0.22, turn: Math.sin(t * 5) > 0.3 ? -0.6 : 0.8, eyes: { x: Math.sin(t * 5) > 0.3 ? -0.9 : 0.8, lid: 0, size: 1.14, pr: 7 }, brow: { y: 22, a: 9 }, mouth: { open: 50, w: 46, cv: -8 }, pale: 0.7, sweat: 1.8, L: { x: -110 - Math.sin(t * 16) * 80, y: -310 }, R: { x: 110 + Math.sin(t * 16) * 80, y: -310 } }); });
+    } else if (t < 8.7) { // locked
+      const h = t < 7.3 ? 0 : Math.abs(Math.sin((t - 7.3) * 9)), sh = O.shake(t, 6.95, 0.4, 26);
+      N.shot(t, 2010 + sh[0], 830 + sh[1], K(t, [6.8, 1.05], [8.7, 1.2, 'lin']), { dark: 0.75, tint: '#1c0a1c', pool: 2060, poolY: 500, poolR: 1100, lit: () => 0, exit: 0.8, rim: 'rgba(255,90,70,.7)' }, () => { O.cap([[2010, 818], [2110, 818]], 26, '#59657c', 6); O.cap([[2020, 820], [2040, 880], [2085, 880], [2100, 820]], 15, '#8b97ad', 5); run(t, { x: 1880, y: 1330, turn: 0.8, lean: t < 7.2 ? 0.12 : h * 0.05, eyes: { x: 0.9, lid: 0.02, pr: 7, size: 1.12 }, brow: { y: 16, a: t > 7.3 ? -8 : 10 }, mouth: { open: 40 + h * 16, w: 48, cv: -10, teeth: 'grin' }, pale: 0.75, sweat: 2, R: t < 7.3 ? { x: 215, y: -420, pose: 'open', a: 0.8 } : { x: 170 + h * 60, y: -640 + h * 20, pose: 'fist', b: 60 }, L: t < 7.3 ? { x: 140, y: -400, pose: 'open', a: 0.8 } : { x: 150 + (1 - h) * 70, y: -430, pose: 'fist', b: -20 } }); });
+      N.pop(t, 6.95, 0.8, 'LOCKED!', 500, 330, 130, '#ff5a3a', -0.06); for (let i = 0; i < 4; i++) N.pop(t, 7.45 + i * 0.35, 0.28, 'BAM!', 680 + (i % 2) * 130, 420 + (i % 3) * 60, 92, '#ffd23a', 0.1 - i * 0.06);
+    } else if (t < 10.0) { // from the black hallway
+      const h = Math.abs(Math.sin((t - 8.7) * 9)), v = h > 0.9 ? noise(t * 60) * 8 : 0;
+      O.cam(540 + v, 760, K(t, [8.7, 1], [10, 1.1, 'lin']), 0, () => { c.fillStyle = '#04050a'; c.fillRect(-300, -300, 1700, 2600); const P = O.rect(230, 300, 620, 860, 0.6); c.save(); c.clip(P); c.fillStyle = '#5a1a20'; c.fillRect(200, 280, 700, 900); O.glow(540, 340, 640, '#ff4a30', 0.8); O.boil(t); O.at(540, 820, noise(t * 6) * 0.06, 1.5, () => N.troyHead({ t, pale: 0.8, sweat: 2, hair: 0.3, eyes: { lid: 0, size: 1.15, pr: 7 }, brow: { y: 22, a: 12 }, mouth: { open: 60, w: 52, cv: -10 } })); for (const q of [-1, 1]) O.hand(540 + q * 210, 880 - (q > 0 ? h : 1 - h) * 40, q * 0.2, 'open', G, 2.3, { flip: q }); c.fillStyle = 'rgba(150,175,190,.38)'; c.fillRect(200, 280, 700, 900); for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(220,235,245,${0.1 + hash(i) * 0.16})`; c.beginPath(); c.arc(230 + hash(i + 3) * 620, 300 + hash(i + 9) * 860, 5 + hash(i + 5) * 16, 0, TAU); c.fill(); } c.restore(); c.lineWidth = 26; c.strokeStyle = '#1c2630'; c.stroke(P); c.lineWidth = 6; c.strokeStyle = '#3c4c5a'; c.stroke(P); });
+    } else if (t < 13.8) { // every drawer
+      const k = K(t, [10.1, 0.24], [12.0, 1, 'io']);
+      N.shot(t, K(t, [10, 1150], [13.8, 260, 'io']), 850, K(t, [10, 0.78], [13.8, 0.86]), { ...red, dark: 0.68, poolR: 4800 }, () => { for (let r = 0; r < 3; r++) for (let n = 7; n <= 20; n++) N.drawer(n, r, n === 14 && r === 1 ? K(t, [12.2, 0], [13.2, 1, 'io']) : clamp(k + (hash(n + r * 9) - 0.5) * 0.24 * (k < 0.95 ? 1 : 0.4)), { limp: !(n === 14 && r === 1), body: !(n === 14 && r === 1), t }); run(t, { x: 1870, flip: -1, turn: 0.4, eyes: { x: 0.6, lid: 0, size: 1.15, pr: 6 }, brow: { y: 24, a: 12 }, mouth: { open: 30, cv: -12 }, pale: 0.8, sweat: 1.5, L: { x: -150, y: -400, pose: 'open', a: -0.6 }, R: { x: 140, y: -330, pose: 'open', a: 0.4 } }); });
+    } else if (t < 16.6) { // it burns
+      const pu = K(t, [15.3, 0], [15.9, 1, 'io']), b = K(t, [14.1, 0], [14.9, 1]) * (0.85 + 0.15 * noise(t * 20));
+      N.shot(t, 1700, 840, K(t, [13.8, 1.35], [16.6, 1.6, 'lin']), red, () => { for (let r = 0; r < 3; r++) for (let n = 17; n <= 20; n++) N.drawer(n, r, 1, { limp: 1, body: 1, t }); const hx = lerp(-47, 120, pu), hy = lerp(-250, -420, pu); run(t, { x: 1700, y: 1330, burn: pu < 0.3 ? b : 0, head: { y: 6, r: noise(t * 14) * 0.02 }, turn: K(t, [13.8, -0.4], [14.4, -0.1], [15.6, 0.3]), eyes: { x: K(t, [13.8, -0.7], [14.4, -0.4], [15.6, 0.6]), y: K(t, [14.2, 0], [14.5, 0.9, 'out'], [15.4, 0.9], [15.9, 0.6]), lid: 0.04, size: 1.12, pr: 8 }, brow: { y: 18, a: 12 }, mouth: { open: 26 + b * 14, cv: -12, teeth: 'grin' }, pale: 0.8, sweat: 2, L: { x: -160, y: -300, pose: 'open', a: -0.4 }, R: { x: t < 15 ? 130 : hx, y: t < 15 ? -300 : hy, pose: t < 15 ? 'open' : 'grip', b: 40, hold: () => { if (pu > 0.2) N.ring(-4, -52, 0.42, { live: 1, t, lid: 0.6 }); } } }); for (let i = 0; i < 6; i++) { const q = (t * 0.8 + i / 6) % 1; O.glow(1650 + Math.sin(t * 3 + i) * 20, 1080 - q * 260, 26 + q * 46, '#8a7a78', 0.5 * b * (1 - q) * (pu < 0.3 ? 1 : 0.2)); } O.glow(1650, 1090, 260, '#ff6a1a', 0.7 * b * (1 - pu)); });
+      N.pop(t, 14.35, 0.9, 'SSSSSS', 330, 1010, 80, '#ff9a3a', -0.1);
+    } else if (t < 19.6) { // the eye
+      const lid = Math.max(K(t, [16.6, 1], [17.0, 1], [17.3, 0.12, 'back']), K(t, [18.1, 0], [18.18, 1], [18.26, 1], [18.38, 0]), K(t, [18.6, 0], [18.66, 1], [18.72, 1], [18.82, 0]));
+      O.cam(540, 760, K(t, [16.6, 1.0], [19.6, 1.25, 'lin']), 0, () => { c.fillStyle = '#22060e'; c.fillRect(-300, -300, 1700, 2600); O.glow(540, 700, 800, '#a01a10', 0.7); O.boil(t); O.rim('rgba(255,90,60,.7)'); O.paint(O.curve([[180, 1160], [160, 900], [300, 800], [540, 860], [780, 800], [920, 900], [900, 1160], [760, 1500], [320, 1500]]), G, { sh: 50, lw: 12 }); for (let i = 0; i < 4; i++) O.cap([[250 + i * 190, 900], [200 + i * 222, 640 - (i % 3 ? 60 : 0)], [250 + i * 192, 470 - (i % 3 ? 60 : 0)]], 96, G, 10); O.cap([[880, 1160], [1040, 960], [1010, 800]], 100, G, 10); O.rim(null); N.ring(540, 860, 3.2, { live: 0.7, t, lid, x: K(t, [17.3, 0], [17.5, -0.9, 'out'], [17.8, -0.9], [17.95, 0.9, 'out'], [18.1, 0.9], [18.3, 0]), y: K(t, [17.3, 0.4], [18.3, 0], [19.2, 0], [19.4, -0.9, 'out']) }); });
+    } else if (t < 22.2) { // hands
+      const g = K(t, [20.0, 0], [20.35, 1, 'in']), y0 = K(t, [19.7, 420], [20.1, 0, 'out']), got = t > 20.35, dr = K(t, [21.2, 0], [22.2, 1, 'in']), sh = O.shake(t, 20.35, 0.6, 30), j = got ? noise(t * 30) * 7 : 0;
+      N.shot(t, 1650 + sh[0] - dr * 120, 830 + sh[1], K(t, [19.6, 1.5], [20.35, 1.5], [20.5, 1.75, 'out'], [22.2, 1.5]), red, () => { for (let r = 0; r < 3; r++) for (let n = 17; n <= 20; n++) N.drawer(n, r, 1, { limp: 1, body: 1, t }); run(t, { x: 1660 + j - dr * 760, y: 1330 - dr * 30, rot: -dr * 0.7, kick: got ? Math.abs(Math.sin(t * 13)) : 0, hair: got ? 1 : 0.3, head: { r: j * 0.01 }, eyes: { x: got ? 0 : 0.5, y: got ? -0.4 : 0.6, lid: 0, size: got ? 1.3 : 1.12, pr: got ? 5 : 8 }, brow: { y: got ? 30 : 16, a: 14 }, mouth: { open: got ? 84 + j * 2 : 16, w: 54, cv: -14 }, pale: 0.95, sweat: 2, neck: () => { if (y0 < 400) grab(0, -404 + y0, 1, g, t); }, L: { x: got ? -120 + j * 3 : -140, y: got ? -430 : -300, pose: 'open', a: 0.6 }, R: { x: got ? 130 - j * 3 : 130, y: got ? -430 : -390, pose: 'open', a: -0.6 } }); });
+      N.pop(t, 20.35, 0.8, 'GRRRAB!', 540, 300, 130, '#8fd0ff', -0.06);
+    } else if (t < 24.0) { // heels
+      const u = clamp((t - 22.2) / 1.8), x = lerp(1250, 300, E.io(u)), j = noise(t * 30) * 8;
+      N.shot(t, x - 40, 870, 1.0, { ...red, poolR: 3400 }, () => { for (let r = 0; r < 3; r++) for (let n = 9; n <= 20; n++) N.drawer(n, r, 1, { limp: !(n === 14 && r === 1), body: !(n === 14 && r === 1), t }); for (const q of [0, 26]) O.ln([[x + 330, 1322 + q], [x + 700, 1322 + q], [2000, 1322 + q]], 9, '#1c2a30', 0.5); for (const q of [-1, 1]) O.cap([[q * 50, 850], [(x - 46) / 2, 900 + q * 34], [x - 46, 1100 + q * 40]], 44, BL, 7); run(t, { x: x + 300, y: 1270, rot: -1.12, s: 0.95, kick: Math.sin(t * 22), hair: 1, turn: 0.3, eyes: { x: 0.8, lid: 0, size: 1.3, pr: 5 }, brow: { y: 30, a: 14 }, mouth: { open: 90 + j, w: 56, cv: -12 }, pale: 0.95, sweat: 2, neck: () => grab(0, -404, 1, 1, t, 1), L: { x: -150 + j * 3, y: -300, pose: 'claw', a: -0.6 }, R: { x: 170 - j * 3, y: -240, pose: 'claw', a: 0.8 } }); });
+      N.pop(t, 22.4, 1.4, 'AAAAAAH!', 560, 330, 170, '#ffd23a', -0.08);
+    } else { // the mouth of drawer 14
+      const inn = K(t, [24.0, 0], [24.5, 0.25, 'out'], [25.0, 0.3], [25.35, 1, 'in']), k = K(t, [24, 1], [25.45, 1], [26.05, 0, 'in']), sh = O.shake(t, 26.05, 0.4, 24), j = noise(t * 30) * 5;
+      N.shot(t, sh[0], 850 + sh[1], K(t, [24, 1.9], [26, 1.75], [27.4, 1.9, 'lin']), { ...red, dark: 0.55, poolR: 5200 }, () => { for (const n of [12, 13, 15, 16]) for (let r = 0; r < 3; r++) N.drawer(n, r, K(t, [25.5, 1], [26.05, 0, 'in']), { limp: 1, body: 1, t });
+        N.drawer(14, 1, k, { inside: () => { if (inn >= 1) return; const P = O.rect(-122, 3, 244, 200, 0); c.save(); c.clip(P); O.at(j, 78 + inn * 20, j * 0.01, lerp(0.46, 0.14, inn), () => N.troyHead({ t, pale: 0.95, hair: 1, sweat: 2, eyes: { lid: 0, size: 1.3, pr: 5 }, brow: { y: 30, a: 14 }, mouth: { open: 88, w: 56, cv: -12 } })); c.fillStyle = `rgba(4,5,12,${inn * 0.9})`; c.fill(P); c.restore(); } });
+        if (inn < 0.99) for (const q of [-1, 1]) { const sl = K(t, [24.5, 0], [25.05, 1, 'lin'], [25.35, 1.3]), hx = q * lerp(150, 128, sl), hy = 742 + 170 * clamp(sl); if (t < 25.15) { for (let i = 0; i < 4; i++) O.ln([[q * (152) + i * 7 - 10, 750], [hx + i * 7 - 10, hy]], 4, '#eaf2f6', 0.6); O.hand(hx, hy, q * -0.9, 'claw', G, 0.95, { flip: q }); } } });
+      N.pop(t, 26.05, 0.9, 'CLANK.', 540, 380, 150, '#ffd23a', -0.05); O.full('#000000', K(t, [26.7, 0], [27.1, 1]));
+    }
+    if ((t >= 10 && t < 13.8) || (t >= 22.2 && t < 26.05)) O.full('#ff2a14', 0.1, 'screen');
+    O.vignette(540, 720, 420, 1250, '#0a0410', 0.85);
+  });
+})();
+
+  </script>
+</template>
