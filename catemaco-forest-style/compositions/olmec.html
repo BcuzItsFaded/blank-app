@@ -8,7 +8,7 @@
   </div>
   <script>
     (() => {
-      const { W, H, TAU, clamp, lerp, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, brush, soft, glow, mist, smoke, embers, flicker, flame, candle, bonfire, ridge, canopy, palm, leaf, frond, person, herbs, stars, cam, scene, P, treeRow, sky, moon, foreground, ground, fireflies, faceTree, folk, hero, BRUJO, HEALER } = Art;
+      const { W, H, TAU, clamp, lerp, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, brush, soft, glow, mist, smoke, embers, flicker, flame, candle, bonfire, ridge, canopy, palm, leaf, frond, person, herbs, stars, cam, scene, P, treeRow, sky, moon, foreground, ground, fireflies, faceTree, folk, BRUJO, HEALER } = Art;
 
       const nightSky = sky();
       const rowA = treeRow(2300, { seed: 51, step: 125, tw: [18, 32], th: [560, 800], base: 830, col: "#264a58" }), rowB = treeRow(2300, { seed: 55, step: 235, tw: [32, 50], th: [760, 980], base: 890, col: "#152c37" });
@@ -54,20 +54,20 @@
       const headDark = tint("rgba(12,34,44,.74)"), headMoss = tint("rgba(40,84,82,.28)");
       const sideTrees = [faceTree({ w: 100, seed: 61, side: -1 }), faceTree({ w: 92, seed: 62, side: 1 })];
       const head = (c, t) => {
-        const p = seg(t, -3, 13), stop = 3.2, x = 90 + Math.min(t, stop) * 118 + 118 * 0.4 * seg(t, stop, stop + 0.8), g = 1 - seg(t, stop - 0.1, stop + 0.6), up = seg(t, 4.3, 5.6), fl = flicker(t, 70), aw = seg(t, 7.4, 9);
-        c.drawImage(nightSky, 0, 0); moon(c, 430, 210, 70);
+        const p = seg(t, -3, 13), up = seg(t, 2.5, 5.6), fl = flicker(t, 70), aw = seg(t, 7.4, 9);
+        c.drawImage(nightSky, 0, 0); moon(c, 330, 210, 70);
         cam(c, 1 + 0.03 * p, -150, 0, () => c.drawImage(rowA, 0, 0)); mist(c, t, { y: 700, h: 190, n: 12, rgb: "127,176,168", a: 0.15, v: 14, seed: 14 });
         cam(c, 1 + 0.06 * p, -150, 0, () => c.drawImage(rowB, 0, 0));
         cam(c, 1 + 0.1 * p, -30 * p, 0, () => {
           ground(c, 965); sideTrees[0].draw(c, 130, 935, 0, t); sideTrees[1].draw(c, 1830, 935, 0, t);
-          c.fillStyle = "rgba(0,0,0,.5)"; c.beginPath(); c.ellipse(1190, 965, 430, 46, 0, 0, TAU); c.fill();
-          c.drawImage(headDark, 790, 122, 800, 853);
-          c.globalAlpha *= (0.25 + 0.6 * up) * (0.85 + 0.15 * fl); c.drawImage(headMoss, 790, 122, 800, 853); c.globalAlpha = 1;
-          glow(c, 1010, 620, 480, "255,150,60", 0.34 * up * fl);
+          c.fillStyle = "rgba(0,0,0,.5)"; c.beginPath(); c.ellipse(960, 965, 430, 46, 0, 0, TAU); c.fill();
+          c.drawImage(headDark, 560, 122, 800, 853);
+          c.globalAlpha *= (0.25 + 0.6 * up) * (0.85 + 0.15 * fl); c.drawImage(headMoss, 560, 122, 800, 853); c.globalAlpha = 1;
+          glow(c, 960, 800, 620, "255,150,60", 0.34 * up * fl);
           // the stone seems to look back
-          for (const e of [-1, 1]) glow(c, 1190 + e * 112, 552, 80, "150,255,150", 0.6 * aw * (0.8 + 0.2 * Math.sin(t * 2)));
-          for (let i = 0; i < 44; i++) { const gx = 780 + i * 19, h = 40 + 80 * hash(i); c.strokeStyle = ["#1b3a33", "#28514a", "#102622"][i % 3]; c.lineWidth = 7; c.lineCap = "round"; c.beginPath(); c.moveTo(gx, 1000); c.quadraticCurveTo(gx, 985 - h * 0.6, gx + (hash(i + 0.4) - 0.5) * 70 + Math.sin(t * 1.3 + i) * 7, 985 - h); c.stroke(); }
-          hero(c, x, 1000, 1.02, { gait: g, phase: x / 42, t, swing: Math.sin(x / 42) * 10 * g + 3 * Math.sin(t * 2), look: 0.85 * seg(t, 3.7, 4.6), front: [lerp(78, 92, up), lerp(-128, -226, up)], scared: 0.4 * aw });
+          for (const e of [-1, 1]) glow(c, 960 + e * 112, 552, 80, "150,255,150", 0.6 * aw * (0.8 + 0.2 * Math.sin(t * 2)));
+          for (let i = 0; i < 44; i++) { const gx = 550 + i * 19, h = 40 + 80 * hash(i); c.strokeStyle = ["#1b3a33", "#28514a", "#102622"][i % 3]; c.lineWidth = 7; c.lineCap = "round"; c.beginPath(); c.moveTo(gx, 1000); c.quadraticCurveTo(gx, 985 - h * 0.6, gx + (hash(i + 0.4) - 0.5) * 70 + Math.sin(t * 1.3 + i) * 7, 985 - h); c.stroke(); }
+          [[560, 992, 26, 62, "white"], [622, 1008, 30, 90, "red"], [690, 1000, 26, 54, "white"], [1240, 1004, 28, 70, "white"], [1306, 994, 26, 48, "red"], [1368, 1008, 30, 84, "white"]].forEach(([x, y, w, h, k], i) => candle(c, x, y, w, h, k, t, i + 50));
         });
         mist(c, t, { y: 1000, h: 90, n: 9, rgb: "111,159,151", a: 0.13, v: 34, seed: 18 }); fireflies(c, t, 24, 12);
         cam(c, 1 + 0.16 * p, -70, 0, () => c.drawImage(lens, 0, 0));
@@ -107,7 +107,6 @@
         c.save(); c.globalAlpha *= faith; c.strokeStyle = "#e0b35c"; c.lineWidth = 13; c.lineCap = "round"; c.beginPath(); c.moveTo(1010, 862); c.lineTo(1010, 690); c.moveTo(966, 738); c.lineTo(1054, 738); c.stroke(); glow(c, 1010, 740, 150, "255,205,120", 0.45); c.restore(); c.restore();
         c.save(); c.translate(pan * 1.25, 0);
         const gr = Math.sin(t * 3.2);
-        hero(c, 560, 1120, 1.55, { t, look: 0.25 + 0.6 * seg(t, 12.6, 13.4) * (1 - seg(t, 15.4, 16)), front: [70, -112], swing: 3 * Math.sin(t * 1.8), smile: 7 });
         c.fillStyle = "#1a2a2e"; c.beginPath(); c.roundRect(985, 985, 350, 130, 12); c.fill(); c.fillStyle = "#35504f"; c.fillRect(985, 985, 350, 8);
         folk(c, 1440, 1125, 1.62, { ...HEALER, t, dir: -1, seed: 2, look: -0.35 + 0.3 * seg(t, 16, 17), closed: 0, front: [118 + gr * 9, -168], held: (q) => { q.strokeStyle = "#5f7472"; q.lineWidth = 17; q.lineCap = "round"; q.beginPath(); q.moveTo(-4, -26); q.lineTo(12 - gr * 5, 68); q.stroke(); } });
         c.fillStyle = "#243638"; c.fill(P("M1130 912C1138 1000 1310 1000 1318 912Z")); c.fillStyle = "#4b6664"; c.beginPath(); c.ellipse(1224, 912, 95, 17, 0, 0, TAU); c.fill(); c.fillStyle = "#6fae6c"; c.beginPath(); c.ellipse(1224, 914, 76, 11, 0, 0, TAU); c.fill();
@@ -136,7 +135,6 @@
           ST.forEach((s, k) => icon(c, k, s.x, 885, t, seg(t, s.at - 0.7, s.at + 0.5)));
           glow(c, 960, 230, 460 * (0.6 + 0.4 * bloom), "230,255,190", 0.5 * bloom); if (bloom > 0.01) { c.save(); c.globalAlpha *= bloom; moon(c, 960, 230, 62); c.restore(); }
           for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU + t * 0.06, l = (i % 2 ? 95 : 140) * (0.5 + 0.5 * bloom); c.globalAlpha = bloom; c.strokeStyle = ["#7fe0b4", "#ffd98a", "#ff9270"][i % 3]; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(960 + Math.cos(a) * 80, 230 + Math.sin(a) * 80); c.lineTo(960 + Math.cos(a) * l, 230 + Math.sin(a) * l); c.stroke(); } c.globalAlpha = 1;
-          hero(c, 690, 1010, 1.02, { t, look: 0.35 + 0.55 * seg(t, 22, 24), smile: 3 + 5 * bloom, swing: 3 * Math.sin(t * 1.7), front: [72, -118] });
         });
         fireflies(c, t, 40, 17, 1, 300, 980); cam(c, 1 + 0.12 * p, -70, 0, () => c.drawImage(lens, 0, 0));
       };

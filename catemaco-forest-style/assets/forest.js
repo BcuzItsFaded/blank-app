@@ -102,9 +102,7 @@
     c.restore();
     return [x + dir * s * hd[0], y + s * (hd[1] + bob)];
   };
-  const HERO = { hood: 1, scarf: "#d9a13b", collar: "#e8b249", pack: 1, skin: "#e9b48a", lantern: 1 };
-  const hero = (c, x, y, s, o) => folk(c, x, y, s, { ...HERO, front: [78, -128], ...o });
   const BRUJO = { robe: ["#b3a68f", "#d8ccb4"], hat: "#a88652", skin: "#8a5638", hair: "#d8d2c8", beard: "#d8d2c8", brow: "#d8d2c8", collar: "#2f8a86", pants: ["#7f7565", "#978b78"] };
   const HEALER = { robe: ["#b9ac98", "#ded2bd"], skirt: 1, trim: "#a33a3f", hair: "#8d8792", skin: "#9a6242", collar: "#a33a3f", brow: "#6d6670" };
-  Object.assign(Art, { P, branch, trunk, treeRow, sky, moon, foreground, ground, fireflies, faceTree, folk, hero, BRUJO, HEALER });
+  Object.assign(Art, { P, branch, trunk, treeRow, sky, moon, foreground, ground, fireflies, faceTree, folk, BRUJO, HEALER });
 })();

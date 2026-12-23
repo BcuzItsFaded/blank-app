@@ -11,7 +11,7 @@
   </div>
   <script>
     (() => {
-      const { W, H, TAU, clamp, lerp, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, brush, soft, glow, mist, smoke, embers, flicker, flame, candle, bonfire, ridge, canopy, palm, leaf, frond, person, herbs, stars, cam, scene, P, treeRow, sky, moon, foreground, ground, fireflies, faceTree, folk, hero, BRUJO, HEALER } = Art;
+      const { W, H, TAU, clamp, lerp, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, brush, soft, glow, mist, smoke, embers, flicker, flame, candle, bonfire, ridge, canopy, palm, leaf, frond, person, herbs, stars, cam, scene, P, treeRow, sky, moon, foreground, ground, fireflies, faceTree, folk, BRUJO, HEALER } = Art;
 
       const nightSky = sky(), LW = 3400;
       const peaks = layer(2300, 700, (c) => { ridge(c, 2300, 640, { base: 575, amp: 30, freq: 0.004, seed: 3, top: "#2b5264", bottom: "#4a7a7c", peaks: [[1050, 250, 560], [1850, 130, 420]] }); ridge(c, 2300, 640, { base: 598, amp: 34, freq: 0.006, seed: 8, top: "#1c3d4c", bottom: "#2b5259", trees: 11 }); });
@@ -29,7 +29,8 @@
         c.drawImage(nearRow, -s * 0.5, 0);
         ground(c, 965);
         heroes.forEach((h, i) => h.tr.draw(c, h.x - s, 940 - (i % 2) * 14, 0, t));
-        hero(c, x, 968, 1, { gait: 1, phase: ph, t, swing: Math.sin(ph + 1) * 10, look: 0.5 * seg(t, 4, 5.5) * (1 - seg(t, 9, 10)) });
+        // the people who come searching, on the shore path
+        [[330, 0.8, { robe: ["#2c4448", "#467072"], skirt: 1, shawl: "#28545a" }], [185, 0.84, { robe: ["#4a3140", "#74495d"], skirt: 1, hair: "#1a1018" }], [0, 0.88, { robe: ["#26384a", "#3a5870"], hat: "#7a5a38", hair: "#15101c", lantern: 1, front: [74, -126] }]].forEach(([d, k, o], i) => { const q = ph * 1.18 + i * 1.9; folk(c, x + 150 - d, 962, k, { front: [44, -112], ...o, t, seed: i, gait: 1, phase: q, swing: Math.sin(q) * 8, look: 0.4 * seg(t, 4 + i * 0.4, 5.5 + i * 0.4) * (1 - seg(t, 9, 10)) }); });
         mist(c, t, { y: 1000, h: 90, n: 9, rgb: "111,159,151", a: 0.12, v: 50, seed: 7, w: 560 });
         fireflies(c, t, 26, 3); c.drawImage(lens, -s * 0.72, 0);
       };
@@ -67,7 +68,7 @@
       const lensB = foreground(9, 2100);
       const T3 = [{ x: 150, w: 105, at: 21.0, side: -1 }, { x: 500, w: 76, at: 21.7, side: -1 }, { x: 1790, w: 112, at: 21.3, side: 1 }].map((o, i) => ({ ...o, tr: faceTree({ w: o.w, seed: 41 + i, side: o.side, lean: 4 }) }));
       const roadside = (c, t) => {
-        const u = t - 10.8, p = u / 13.2, z = 1 + 0.08 * p, wk = Math.min(u, 4.6), g = 1 - seg(t, 14.8, 15.6), x = 110 + wk * 66 + 66 * 0.35 * seg(t, 15.2, 15.9), who = seg(t, 19.6, 21.2);
+        const u = t - 10.8, p = u / 13.2, z = 1 + 0.08 * p, who = seg(t, 19.6, 21.2);
         c.drawImage(nightSky, 0, 0); moon(c, 760, 200, 62);
         cam(c, 1 + 0.03 * p, -140, 0, () => c.drawImage(rowA, 0, 0)); mist(c, t, { y: 730, h: 160, n: 12, rgb: "127,176,168", a: 0.14, v: 14, seed: 12 });
         cam(c, 1 + 0.05 * p, -140, 0, () => c.drawImage(rowB, 0, 0));
@@ -82,8 +83,7 @@
           [[-150, 718, 26, 70, "white"], [-95, 718, 22, 48, "red"], [105, 718, 22, 60, "white"], [155, 718, 26, 42, "red"], [-215, 830, 30, 66, "red"], [-150, 830, 26, 42, "white"], [-62, 830, 30, 80, "white"], [30, 830, 26, 52, "red"], [100, 830, 30, 74, "white"], [195, 830, 30, 50, "red"]].forEach(([dx, y, w, h, k], i) => candle(c, AX + dx, y, w, h, k, t, i + 1));
           picado(c, t);
           smoke(c, t, { x: 800, y: 1000, h: 640, n: 26, a: 0.2 * seg(t, 18.6, 20) * (1 - 0.5 * who), spread: 230, size: 150, seed: 11, rgb: "170,205,198" });
-          hero(c, x, 1000, 1.12, { gait: g, phase: (x - 110) / 40, t, swing: Math.sin(x / 40) * 10 * g + 6 * Math.sin((t - 15.5) * 5) * Math.exp(-Math.max(0, t - 15.5)) * seg(t, 15.4, 15.6), look: 0.45 * seg(t, 16, 16.8), scared: seg(t, 21.3, 21.7), lean: -6 * seg(t, 21.3, 21.7), back: null });
-          T3.forEach((o) => o.tr.eyes(c, o.x, 940, seg(t, o.at, o.at + 1.7), seg(t, o.at + 1.1, o.at + 1.6), x, 720));
+          T3.forEach((o) => o.tr.eyes(c, o.x, 940, seg(t, o.at, o.at + 1.7), seg(t, o.at + 1.1, o.at + 1.6), 800, 720));
         });
         mist(c, t, { y: 1010, h: 90, n: 8, rgb: "111,159,151", a: 0.12, v: 30, seed: 17 }); fireflies(c, t, 18, 8, 1 - seg(t, 20.5, 21.5));
         cam(c, 1 + 0.14 * p, -60, 0, () => c.drawImage(lensB, 0, 0));
