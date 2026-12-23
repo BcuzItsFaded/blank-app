@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #lake-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #lake-title { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #lake-title-in { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font-family: "EB Garamond", serif; font-weight: 500; font-size: 104px; line-height: 1.05; color: #fff1d8; text-shadow: 0 3px 34px rgba(24, 16, 52, 0.85); }
+  </style>
+  <div id="root" data-composition-id="lake" data-width="1920" data-height="1080">
+    <canvas id="lake-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+    <div id="lake-title" class="clip" data-start="1.3" data-duration="6" data-track-index="1"><div id="lake-title-in" data-var-text="title">The Sorcerers of Lake Catemaco</div></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, brush, soft, glow, mist, smoke, embers, flicker, flame, candle, bonfire, ridge, canopy, palm, leaf, frond, person, herbs, stars, cam, scene, P, treeRow, sky, moon, foreground, ground, fireflies, faceTree, folk, hero, BRUJO, HEALER } = Art;
+
+      const nightSky = sky(), LW = 3400;
+      const peaks = layer(2300, 700, (c) => { ridge(c, 2300, 640, { base: 575, amp: 30, freq: 0.004, seed: 3, top: "#2b5264", bottom: "#4a7a7c", peaks: [[1050, 250, 560], [1850, 130, 420]] }); ridge(c, 2300, 640, { base: 598, amp: 34, freq: 0.006, seed: 8, top: "#1c3d4c", bottom: "#2b5259", trees: 11 }); });
+      const nearRow = treeRow(LW, { seed: 21, step: 330, tw: [30, 46], th: [760, 960], base: 890, col: "#152c37", skip: (x) => (x > 700 && x < 1500) || (x > 2050 && x < 2500) });
+      const lens = foreground(5, 2900);
+      const heroes = [[240, 100, 11, -1], [1560, 84, 12, 1], [2420, 105, 13, -1]].map(([x, w, seed, side]) => ({ x, tr: faceTree({ w, seed, side }) }));
+      const shoreWalk = (c, t) => {
+        const s = t * 96, x = 520 + t * 26, ph = (s + t * 26) / 42;
+        c.drawImage(nightSky, 0, 0); stars(c, t, 90, 4, 420, 0.7); moon(c, 1745 - t * 3, 235, 86);
+        c.drawImage(peaks, -60 - s * 0.07, 0);
+        // the lake, silver under the moon
+        c.fillStyle = vgrad(c, 632, 890, [[0, "#6fa39c"], [0.35, "#34636d"], [1, "#15303a"]]); c.fillRect(0, 634, W, 280);
+        for (let i = 0; i < 95; i++) { const q = hash(i), m = i < 45, y = 642 + q * q * 235, mx = m ? 1745 - t * 3 + (hash(i + 0.4) - 0.5) * (120 + q * 260) : hash(i + 0.4) * W; c.globalAlpha = (m ? 0.6 : 0.2) * (0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.7)); c.fillStyle = m ? "#eef5dc" : "#a5d0c4"; c.beginPath(); c.ellipse(mx + Math.sin(t + i) * 7, y, 16 + q * 52, 1.2 + q * 2.6, 0, 0, TAU); c.fill(); } c.globalAlpha = 1;
+        mist(c, t, { y: 655, h: 80, n: 12, rgb: "150,205,192", a: 0.17, v: 16, seed: 2 }); mist(c, t, { y: 790, h: 120, n: 10, rgb: "127,176,168", a: 0.12, v: 28, seed: 5 });
+        c.drawImage(nearRow, -s * 0.5, 0);
+        ground(c, 965);
+        heroes.forEach((h, i) => h.tr.draw(c, h.x - s, 940 - (i % 2) * 14, 0, t));
+        hero(c, x, 968, 1, { gait: 1, phase: ph, t, swing: Math.sin(ph + 1) * 10, look: 0.5 * seg(t, 4, 5.5) * (1 - seg(t, 9, 10)) });
+        mist(c, t, { y: 1000, h: 90, n: 9, rgb: "111,159,151", a: 0.12, v: 50, seed: 7, w: 560 });
+        fireflies(c, t, 26, 3); c.drawImage(lens, -s * 0.72, 0);
+      };
+      // ---------- the altar among the trees ----------
+      const AX = 1330, AY = 940;
+      const altar = layer(W, H, (c) => {
+        // whitewashed niche with an arched recess
+        c.fillStyle = vgrad(c, 330, AY, [[0, "#6f6684"], [1, "#4a4059"]]); c.beginPath(); c.moveTo(AX - 330, AY); c.lineTo(AX - 330, 470); c.quadraticCurveTo(AX - 180, 430, AX, 300); c.quadraticCurveTo(AX + 180, 430, AX + 330, 470); c.lineTo(AX + 330, AY); c.fill();
+        c.strokeStyle = "#2c7f86"; c.lineWidth = 16; c.beginPath(); c.moveTo(AX - 330, 470); c.quadraticCurveTo(AX - 180, 430, AX, 300); c.quadraticCurveTo(AX + 180, 430, AX + 330, 470); c.stroke();
+        const g = c.createRadialGradient(AX, 720, 40, AX, 680, 330); g.addColorStop(0, "#d3752f"); g.addColorStop(0.55, "#7a2f2a"); g.addColorStop(1, "#2b1423"); c.fillStyle = g;
+        c.beginPath(); c.moveTo(AX - 225, 830); c.lineTo(AX - 225, 610); c.arc(AX, 610, 225, Math.PI, 0); c.lineTo(AX + 225, 830); c.fill();
+        c.strokeStyle = "#c08a3e"; c.lineWidth = 9; c.stroke();
+        brush(c, W, H, 17, 1400, 0.07, 26);
+        c.strokeStyle = "#e6b65c"; c.lineCap = "round"; c.lineWidth = 15; c.beginPath(); c.moveTo(AX, 465); c.lineTo(AX, 700); c.moveTo(AX - 62, 535); c.lineTo(AX + 62, 535); c.stroke();
+        // shelves
+        for (const [y, w, k] of [[718, 200, "#5b2b24"], [830, 270, "#6d3427"]]) { c.fillStyle = k; c.fillRect(AX - w, y, w * 2, 20); c.fillStyle = "#e0a455"; c.fillRect(AX - w, y, w * 2, 4); }
+        // marigold garland + heaps
+        const r = rng(19), flower = (x, y, s) => { for (let k = 0; k < 9; k++) { c.fillStyle = ["#f59a1c", "#ffc23e", "#d9680f"][k % 3]; c.beginPath(); c.arc(x + r(-s, s) * 0.6, y + r(-s, s) * 0.6, s * 0.5, 0, TAU); c.fill(); } };
+        for (let i = 0; i <= 34; i++) { const a = Math.PI + (i / 34) * Math.PI; flower(AX + Math.cos(a) * 247, 610 + Math.sin(a) * 247, 17); }
+        for (let i = 0; i < 44; i++) flower(AX + r(-300, 300), 925 - r(0, 34), 17);
+      });
+      const picado = (c, t) => { // paper banners on a string
+        const cols = ["#d8437a", "#38a7a0", "#f0a62f", "#7f58b5", "#d9502f"];
+        c.strokeStyle = "#d9c7a0"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(640, 250); c.quadraticCurveTo(1300, 400, 1990, 190); c.stroke();
+        for (let i = 0; i < 12; i++) {
+          const p = 0.05 + i * 0.08, x = (1 - p) ** 2 * 640 + 2 * p * (1 - p) * 1300 + p * p * 1990, y = (1 - p) ** 2 * 250 + 2 * p * (1 - p) * 400 + p * p * 190;
+          c.save(); c.translate(x, y); c.rotate(0.05); c.transform(1, 0, Math.sin(t * 1.8 + i * 0.7) * 0.16, 1, 0, 0); c.fillStyle = cols[i % 5]; c.globalAlpha *= 0.78;
+          c.beginPath(); c.moveTo(-40, 0); c.lineTo(40, 0); c.lineTo(40, 66); for (let k = 0; k < 4; k++) { c.lineTo(30 - k * 20, 80); c.lineTo(20 - k * 20, 66); } c.closePath();
+          for (const [dx, dy, s] of [[0, 34, 11], [-22, 20, 6], [22, 20, 6], [-22, 50, 6], [22, 50, 6]]) { c.moveTo(dx, dy - s); c.lineTo(dx - s, dy); c.lineTo(dx, dy + s); c.lineTo(dx + s, dy); c.closePath(); }
+          c.fill("evenodd"); c.restore();
+        }
+      };
+
+      const rowA = treeRow(2200, { seed: 31, step: 125, tw: [18, 32], th: [560, 800], base: 830, col: "#264a58" }), rowB = treeRow(2200, { seed: 35, step: 240, tw: [30, 48], th: [740, 960], base: 890, col: "#152c37" });
+      const lensB = foreground(9, 2100);
+      const T3 = [{ x: 150, w: 105, at: 21.0, side: -1 }, { x: 500, w: 76, at: 21.7, side: -1 }, { x: 1790, w: 112, at: 21.3, side: 1 }].map((o, i) => ({ ...o, tr: faceTree({ w: o.w, seed: 41 + i, side: o.side, lean: 4 }) }));
+      const roadside = (c, t) => {
+        const u = t - 10.8, p = u / 13.2, z = 1 + 0.08 * p, wk = Math.min(u, 4.6), g = 1 - seg(t, 14.8, 15.6), x = 110 + wk * 66 + 66 * 0.35 * seg(t, 15.2, 15.9), who = seg(t, 19.6, 21.2);
+        c.drawImage(nightSky, 0, 0); moon(c, 760, 200, 62);
+        cam(c, 1 + 0.03 * p, -140, 0, () => c.drawImage(rowA, 0, 0)); mist(c, t, { y: 730, h: 160, n: 12, rgb: "127,176,168", a: 0.14, v: 14, seed: 12 });
+        cam(c, 1 + 0.05 * p, -140, 0, () => c.drawImage(rowB, 0, 0));
+        cam(c, z, -45 * p, 0, () => {
+          ground(c, 965);
+          T3.forEach((o) => o.tr.draw(c, o.x, 940, seg(t, o.at, o.at + 1.7), t));
+          // the others who came searching
+          [[905, 0.66, { robe: ["#26384a", "#35506a"], hat: "#1b2833" }], [800, 0.63, { robe: ["#3a2f4c", "#54436a"], hair: "#120f1c" }], [690, 0.66, { robe: ["#4a3140", "#6d4558"], skirt: 1, hair: "#1a1018" }], [590, 0.62, { robe: ["#2c4448", "#3f6265"], skirt: 1, shawl: "#28545a" }]].forEach(([bx, s, o], i) => folk(c, bx, 918, s, { ...o, t, seed: i, look: 0.3 + 0.2 * Math.sin(t * 0.6 + i), front: [46, -118 + 5 * Math.sin(t + i)] }));
+          c.globalAlpha *= who; const bs = Math.sin(t * 1.3);
+          folk(c, 800, 985, 1.3, { ...BRUJO, t, dir: -1, seed: 5, front: [82, -150 + bs * 4], back: [-40, -96], held: (k) => { k.rotate(Math.PI); herbs(k, 0, -30, 120, bs * 0.07, ["#4d7b45", "#76994f", "#35603d"], 6); } }); c.globalAlpha = 1;
+          c.drawImage(altar, 0, 0); glow(c, AX, 690, 760 * flicker(t, 9), "255,130,50", 0.3);
+          [[-150, 718, 26, 70, "white"], [-95, 718, 22, 48, "red"], [105, 718, 22, 60, "white"], [155, 718, 26, 42, "red"], [-215, 830, 30, 66, "red"], [-150, 830, 26, 42, "white"], [-62, 830, 30, 80, "white"], [30, 830, 26, 52, "red"], [100, 830, 30, 74, "white"], [195, 830, 30, 50, "red"]].forEach(([dx, y, w, h, k], i) => candle(c, AX + dx, y, w, h, k, t, i + 1));
+          picado(c, t);
+          smoke(c, t, { x: 800, y: 1000, h: 640, n: 26, a: 0.2 * seg(t, 18.6, 20) * (1 - 0.5 * who), spread: 230, size: 150, seed: 11, rgb: "170,205,198" });
+          hero(c, x, 1000, 1.12, { gait: g, phase: (x - 110) / 40, t, swing: Math.sin(x / 40) * 10 * g + 6 * Math.sin((t - 15.5) * 5) * Math.exp(-Math.max(0, t - 15.5)) * seg(t, 15.4, 15.6), look: 0.45 * seg(t, 16, 16.8), scared: seg(t, 21.3, 21.7), lean: -6 * seg(t, 21.3, 21.7), back: null });
+          T3.forEach((o) => o.tr.eyes(c, o.x, 940, seg(t, o.at, o.at + 1.7), seg(t, o.at + 1.1, o.at + 1.6), x, 720));
+        });
+        mist(c, t, { y: 1010, h: 90, n: 8, rgb: "111,159,151", a: 0.12, v: 30, seed: 17 }); fireflies(c, t, 18, 8, 1 - seg(t, 20.5, 21.5));
+        cam(c, 1 + 0.14 * p, -60, 0, () => c.drawImage(lensB, 0, 0));
+      };
+      scene("lake", 24, [{ from: 0, to: 12.2, draw: shoreWalk }, { from: 10.8, to: 24, draw: roadside }], {
+        fadeIn: 1.4, fadeOut: 0.6,
+        extra: (tl) => {
+          tl.fromTo("#lake-title-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.4, ease: "power2.out" }, 1.4);
+          tl.to("#lake-title-in", { opacity: 0, duration: 0.9, ease: "power2.in" }, 6.3);
+        },
+      });
+    })();
+  </script>
+</template>

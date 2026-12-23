@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #dawn-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  </style>
+  <div id="root" data-composition-id="dawn" data-width="1920" data-height="1080">
+    <canvas id="dawn-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, brush, soft, glow, mist, smoke, embers, flicker, flame, candle, bonfire, ridge, canopy, palm, leaf, frond, person, herbs, stars, cam, scene, P, treeRow, sky, moon, foreground, ground, fireflies, faceTree, folk, hero, BRUJO, HEALER } = Art;
+
+      const HZ = 560, sk = sky([[0, "#17304c"], [0.25, "#3f7480"], [0.44, "#a9c4ac"], [0.53, "#f0d3a0"], [1, "#f0d3a0"]]);
+      const hills = layer(2300, 640, (c) => { ridge(c, 2300, 620, { base: 520, amp: 30, freq: 0.003, seed: 211, top: "#5f9094", bottom: "#a9c4ac", peaks: [[1250, 240, 640], [420, 130, 460]] }); ridge(c, 2300, 620, { base: 552, amp: 34, freq: 0.005, seed: 231, top: "#2f5f69", bottom: "#4d7f80", trees: 13, peaks: [[2050, 120, 420]] }); });
+      const row = treeRow(2300, { seed: 81, step: 150, tw: [20, 34], th: [420, 560], base: HZ + 6, col: "#214652", skip: (x) => x > 760 && x < 1560 });
+      const TR = [[205, 0.62, -1, 10.6], [470, 0.5, -1, 11.6], [1440, 0.5, 1, 11.1], [1715, 0.64, 1, 12.2]].map(([x, z, side, at], i) => ({ x, z, at, tr: faceTree({ w: 100, seed: 91 + i, side, lean: 5, bark: "#12303a", grain: "#23505a", rim: "#7fb0a8" }) }));
+      const lens = foreground(35, 2150);
+      const boat = (c, t, lit) => {
+        c.save(); hero(c, 20, 26, 0.86, { t, noShadow: 1, legless: 1, lantern: lit, look: 0.5 * seg(t, 9.8, 10.8) * (1 - seg(t, 13, 14)), turn: seg(t, 13.4, 13.8) * (1 - seg(t, 16.6, 17)), scared: 0.35 * seg(t, 11, 11.5) * (1 - seg(t, 17, 18)), smile: 3 + 5 * seg(t, 17, 18), swing: 4 * Math.sin(t * 1.1), front: [84, -128] }); c.restore();
+        c.fillStyle = "#3a2622"; c.fill(P("M-225 -52Q-130 26 0 28Q140 26 220 -44Q110 -16 0 -16Q-120 -16 -225 -52Z")); c.strokeStyle = "#b9794a"; c.lineWidth = 6; c.stroke(P("M-223 -51Q-120 -15 0 -15Q110 -15 218 -43")); c.strokeStyle = "#2f8a86"; c.lineWidth = 9; c.stroke(P("M-172 -12Q0 24 172 -8"));
+      };
+      const world = (c, t, back, wake) => {
+        c.drawImage(sk, 0, 0); glow(c, 1080, 520, 620, "255,225,160", 0.5); stars(c, t, 50, 42, 260, 0.6 * (1 - seg(t, 4, 14)));
+        cam(c, 1 + 0.08 * back, -190, 0, () => c.drawImage(hills, 0, 0), 1150, HZ); mist(c, t, { y: 515, h: 80, n: 11, rgb: "225,236,214", a: 0.16, v: 12, seed: 60 });
+        cam(c, 1 + 0.2 * back, -190, 0, () => c.drawImage(row, 0, 0), 1150, HZ);
+        cam(c, 1 + 0.28 * back, 0, 0, () => TR.forEach((o) => o.tr.draw(c, o.x, HZ + 26, seg(t, o.at, o.at + 2.2), t, 0, o.z)), W / 2, HZ);
+      };
+      const dawn = (c, t) => {
+        const p = seg(t, -3, 27), back = 1 - p, lit = 1 - seg(t, 20.7, 21.1);
+        world(c, t, back);
+        c.save(); c.beginPath(); c.rect(0, HZ + 22, W, H); c.clip(); c.translate(0, (HZ + 22) * 2); c.scale(1, -1); c.drawImage(c.canvas, 0, 0, W, HZ + 22, 0, 0, W, HZ + 22); c.restore();
+        c.fillStyle = vgrad(c, HZ, H, [[0, "rgba(40,90,100,.25)"], [1, "rgba(8,28,40,.8)"]]); c.fillRect(0, HZ + 22, W, H);
+        for (let i = 0; i < 80; i++) { const q = hash(i); c.globalAlpha = 0.25 * (0.5 + 0.5 * Math.sin(t * 1.3 + i * 2.3)); c.fillStyle = i % 3 ? "#f7e6bb" : "#1f4a56"; c.beginPath(); c.ellipse(hash(i + 0.3) * W + Math.sin(t * 0.5 + i) * 12, HZ + 32 + q * q * 500, 30 + q * 130, 1 + q * 2, 0, 0, TAU); c.fill(); } c.globalAlpha = 1;
+        const s = lerp(1.75, 0.8, p), bx = lerp(1000, 940, p), by = lerp(900, 800, p) + Math.sin(t * 1.1) * 2.5, roll = Math.sin(t * 0.9) * 0.018;
+        c.save(); c.translate(bx, by + 34 * s); c.scale(s, -s * 0.8); c.rotate(-roll); c.globalAlpha *= 0.35; boat(c, t, 0); c.restore(); soft(c, bx + 90 * s, by + 90 * s, 60 * s, 130 * s, "255,170,80", 0.5 * lit * flicker(t, 77));
+        for (let i = 0; i < 4; i++) { const q = frac(t * 0.16 + i / 4); c.strokeStyle = `rgba(240,245,220,${0.4 * (1 - q)})`; c.lineWidth = 2.5; c.beginPath(); c.ellipse(bx, by + 20 * s, (190 + q * 240) * s, (12 + q * 24) * s, 0, 0, TAU); c.stroke(); }
+        c.save(); c.translate(bx, by); c.scale(s, s); c.rotate(roll); boat(c, t, lit); c.restore();
+        const veil = seg(t, 9, 23); mist(c, t, { y: 610, h: 120, n: 13, rgb: "225,236,214", a: 0.12 + 0.14 * veil, v: 22, seed: 71, w: 540 }); mist(c, t, { y: 880, h: 240, n: 12, rgb: "190,215,205", a: 0.06 + 0.13 * veil, v: 36, seed: 73, w: 660 });
+        fireflies(c, t, 22, 48, 1 - seg(t, 8, 13)); cam(c, 1 + 0.3 * back, -70, 0, () => c.drawImage(lens, 0, 0));
+        // last beat: the lantern dies, the light goes, the eyes stay
+        c.fillStyle = `rgba(2,6,12,${0.93 * seg(t, 20.7, 23.6)})`; c.fillRect(0, 0, W, H);
+        cam(c, 1 + 0.28 * back, 0, 0, () => TR.forEach((o, i) => { const b = 24.4 + i * 0.35, blink = Math.abs(t - 17 - i * 0.3) < 0.08 || Math.abs(t - 22.6 - i * 0.1) < 0.08 ? 0.1 : 1; o.tr.eyes(c, o.x, HZ + 26, seg(t, o.at, o.at + 2.2), seg(t, o.at + 1.5, o.at + 2) * blink * (1 - seg(t, b, b + 0.35)), bx, by - 100, o.z); }), W / 2, HZ);
+      };
+      scene("dawn", 30, [{ from: 0, to: 30, draw: dawn }], { fadeIn: 1.4, fadeOut: 1.6, outAt: 27.8 });
+    })();
+  </script>
+</template>

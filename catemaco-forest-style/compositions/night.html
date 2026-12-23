@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #night-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  </style>
+  <div id="root" data-composition-id="night" data-width="1920" data-height="1080">
+    <canvas id="night-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, brush, soft, glow, mist, smoke, embers, flicker, flame, candle, bonfire, ridge, canopy, palm, leaf, frond, person, herbs, stars, cam, scene, P, treeRow, sky, moon, foreground, ground, fireflies, faceTree, folk, hero, BRUJO, HEALER } = Art;
+      const CW = 2700;
+      const rock = (w, h, s, cols, spikes) => layer(w, h, (c) => {
+        const r = rng(s), g = vgrad(c, 0, h, cols); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(w, 0); c.lineTo(w, 300);
+        for (let x = w; x >= 0; x -= 14) { const sp = spikes.reduce((m, [px, d, k]) => Math.max(m, d * Math.pow(Math.max(0, 1 - Math.abs(x - px) / k), 1.8)), 0); c.lineTo(x, 175 + fbm(x * 0.006, s) * 90 + sp); }
+        c.closePath(); c.fill(); c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w; x += 14) c.lineTo(x, h - 215 + fbm(x * 0.005, s + 4) * 60); c.lineTo(w, h); c.fill(); brush(c, w, h, s + 7, 1700, 0.05, 50);
+        c.save(); c.globalCompositeOperation = "source-atop"; for (let i = 0; i < 80; i++) { c.strokeStyle = `rgba(8,3,8,${r(0.15, 0.4)})`; c.lineWidth = r(2, 7); const x = r(0, w), y = r(0, h); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + r(-50, 50), y + 60, x + r(-60, 60), y + r(80, 190)); c.stroke(); } c.restore();
+      });
+      const wall = layer(CW, H, (c) => { c.fillStyle = vgrad(c, 0, H, [[0, "#170d18"], [0.5, "#5a2c26"], [0.8, "#7c3d28"], [1, "#2a1414"]]); c.fillRect(0, 0, CW, H); const r = rng(103); for (let i = 0; i < 190; i++) { const x = r(0, CW), y = r(0, H); c.fillStyle = r() > 0.5 ? "rgba(255,170,100,.06)" : "rgba(14,5,12,.16)"; poly(c, [[x, y], [x + r(60, 200), y + r(-40, 40)], [x + r(40, 160), y + r(60, 190)], [x + r(-60, 30), y + r(50, 160)]]); c.fill(); } brush(c, CW, H, 104, 1600, 0.05, 70); });
+      const spk = (s, n, d) => { const r = rng(s); return Array.from({ length: n }, () => [r(0, CW), r(d * 0.4, d), r(28, 74)]); };
+      const back = rock(CW, H, 111, [[0, "#1d1019"], [0.4, "#3f1f22"], [1, "#33191b"]], spk(112, 24, 260));
+      const front = rock(3000, H, 121, [[0, "#0a060d"], [1, "#0c070c"]], spk(122, 14, 330));
+      const wax = (() => { const r = rng(131), a = []; [[668, 26, 0.5], [735, 32, 0.68], [815, 36, 0.86], [905, 34, 1.08]].forEach(([y, n, s]) => { for (let i = 0; i < n; i++) a.push({ x: 180 + (i + r(-0.3, 0.3)) * (2300 / n), y: y + r(-16, 16), w: 30 * s * r(0.8, 1.15), h: r(42, 118) * s, k: r() > 0.45 ? "white" : "red", s: r(1, 400) }); }); return a; })();
+
+      const cool = (im) => layer(im.width, H, (c) => { c.drawImage(im, 0, 0); c.globalCompositeOperation = "source-atop"; c.fillStyle = "rgba(6,34,48,.62)"; c.fillRect(0, 0, im.width, H); });
+      const wallN = cool(wall), backN = cool(back), few = wax.filter((_, i) => i % 5 !== 1 && i % 5 !== 3);
+      const peep = [[250, 250, 34, 9.2], [700, 150, 26, 10.4], [1660, 190, 32, 9.8], [1330, 120, 24, 11.2]];
+      const cave = (c, t) => {
+        const p = t / 17, x0 = -40 - 520 * p, g = 1 - seg(t, 5.6, 6.5), tx = 270 + Math.min(t, 6) * 88;
+        c.save(); c.translate(x0 * 0.72, 0); c.drawImage(wallN, 0, 0); [[620, 640], [1300, 700], [1960, 640]].forEach(([x, y], i) => glow(c, x, y, 580 * flicker(t, i + 60), "255,130,50", 0.36)); c.restore();
+        c.save(); c.translate(x0, 0); c.drawImage(backN, 0, 0);
+        [[690, "#1f2f36"], [760, "#263840"], [840, "#2b3e44"], [930, "#18262c"]].forEach(([y, k], i) => { c.fillStyle = k; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= CW; x += 30) c.lineTo(x, y - 16 + fbm(x * 0.008, i + 140) * 26); c.lineTo(CW, H); c.fill(); });
+        const lift = Math.sin(t * 0.8) * 7, bundle = (s) => (q) => { q.rotate(Math.PI + s * 0.25); herbs(q, 0, -28, 105, Math.sin(t * 1.5 + s) * 0.08, ["#4b8a55", "#7fb06a", "#2f6448"], 9 + s); };
+        // his shadow, huge on the wall
+        c.save(); c.globalAlpha *= 0.3; folk(c, 1570 + noise(t * 1.6, 2) * 12, 880, 2.35, { robe: ["#03080c", "#03080c"], skin: "#03080c", hat: "#03080c", hair: "#03080c", brow: "#03080c", noShadow: 1, legless: 1, t: 1, front: [74, -262 + lift], back: [-70, -262 - lift] }); c.restore();
+        const cast = [
+          { y: 772, f: () => folk(c, 1130, 780, 0.98, { robe: ["#2f4858", "#45677a"], skirt: 1, shawl: "#a3454a", t, seed: 1, front: [52, -128 + lift * 0.6], closed: 1 }) },
+          { y: 806, f: () => folk(c, 1510, 822, 1.32, { ...BRUJO, t, seed: 4, look: 0.4, closed: t > 8 && t < 13, front: [72, -262 + lift], back: [-68, -262 - lift], held: bundle(1), heldBack: bundle(-1) }) },
+          { y: 776, f: () => folk(c, 1850, 786, 0.98, { robe: ["#3d3456", "#5a4d7a"], skirt: 1, hair: "#15101c", t, dir: -1, seed: 3, front: [52, -128 - lift * 0.6], closed: 1 }) },
+          { y: 842, f: () => hero(c, tx, 850, 1.12, { t, gait: g, phase: tx / 44, swing: Math.sin(tx / 44) * 10 * g + 3 * Math.sin(t * 2), look: 0.4 * seg(t, 6.4, 7.2), turn: seg(t, 11.2, 11.5) * (1 - seg(t, 13.6, 13.9)), scared: 0.8 * seg(t, 11, 11.4) * (1 - seg(t, 14, 14.5)) }) }];
+        [...few.map((q) => ({ y: q.y, f: () => candle(c, q.x, q.y, q.w, q.h, q.k, t, q.s) })), ...cast].sort((a, b) => a.y - b.y).forEach((q) => q.f()); c.restore();
+        smoke(c, t, { x: 1510 + x0, y: 830, h: 720, n: 28, a: 0.12, spread: 220, size: 120, seed: 31, rgb: "160,205,195", rate: 0.09 }); embers(c, t, { x: 960, y: 960, w: 1900, h: 760, n: 30, seed: 41 });
+        c.save(); c.translate(x0 * 1.45 + 40, 0); c.drawImage(front, 0, 0); c.restore();
+        peep.forEach(([x, y, r, at], i) => { const o = seg(t, at, at + 0.5) * (t % 3.1 > 2.95 ? 0.1 : 1); for (const e of [-1, 1]) { glow(c, x + e * r * 0.8, y, r * 1.3, "150,255,90", 0.5 * o); c.fillStyle = "#e4ff9a"; c.beginPath(); c.ellipse(x + e * r * 0.8, y, r * 0.34, r * 0.2 * o, -e * 0.24, 0, TAU); if (o > 0.02) c.fill(); } });
+      };
+      const nsky = layer(W, H, (c) => { c.fillStyle = vgrad(c, 0, 600, [[0, "#060a20"], [0.6, "#14214a"], [1, "#2f3f68"]]); c.fillRect(0, 0, W, H); const r = rng(150); for (let i = 0; i < 40; i++) soft(c, r(0, W), r(250, 520), r(200, 460), r(10, 30), "90,110,165", r(0.05, 0.16)); });
+      const hills = layer(2200, 700, (c) => { ridge(c, 2200, 620, { base: 520, amp: 40, freq: 0.004, seed: 153, top: "#131c3c", bottom: "#1c2850", peaks: [[700, 190, 520], [1750, 120, 420]] }); ridge(c, 2200, 620, { base: 560, amp: 40, freq: 0.006, seed: 155, top: "#0b1229", bottom: "#111a38", trees: 14 }); brush(c, 2200, 700, 156, 400, 0.03, 60); });
+
+      const nightSky = sky(), hillsN = layer(2200, 700, (c) => { ridge(c, 2200, 620, { base: 530, amp: 34, freq: 0.004, seed: 153, top: "#2b5264", bottom: "#3f6f74", peaks: [[700, 200, 520], [1750, 120, 420]] }); ridge(c, 2200, 620, { base: 572, amp: 34, freq: 0.006, seed: 155, top: "#1b3b49", bottom: "#25484f", trees: 13 }); });
+      const lens = foreground(25, 2100), TR = [{ x: 175, w: 100, at: 27.2, side: -1 }, { x: 1790, w: 105, at: 27.8, side: 1 }].map((o, i) => ({ ...o, tr: faceTree({ w: o.w, seed: 71 + i, side: o.side }) }));
+      const shoreShot = (c, t) => {
+        const p = seg(t, 12, 36), heal = seg(t, 22.5, 24.5), sw = Math.sin(t * 1.5);
+        c.drawImage(nightSky, 0, 0); stars(c, t, 140, 22, 480, 0.8); moon(c, 1290, 190, 72); cam(c, 1 + 0.04 * p, -140, 0, () => c.drawImage(hillsN, 0, 0));
+        c.fillStyle = vgrad(c, 588, 860, [[0, "#5c918d"], [0.4, "#2d5964"], [1, "#122b35"]]); c.fillRect(0, 592, W, 320);
+        for (let i = 0; i < 90; i++) { const q = hash(i), m = i < 40; c.globalAlpha = (m ? 0.55 : 0.18) * (0.55 + 0.45 * Math.sin(t * 2.4 + i * 1.7)); c.fillStyle = m ? "#eef5dc" : "#a5d0c4"; c.beginPath(); c.ellipse((m ? 1290 + (hash(i + 0.4) - 0.5) * (80 + q * 190) : hash(i + 0.4) * W) + Math.sin(t + i) * 6, 600 + q * q * 210, 14 + q * 46, 1 + q * 2, 0, 0, TAU); c.fill(); } c.globalAlpha = 1;
+        mist(c, t, { y: 620, h: 80, n: 11, rgb: "150,205,192", a: 0.16, v: 14, seed: 33 });
+        cam(c, 1.0 + 0.12 * p, -40 * p, 0, () => {
+          ground(c, 880, "#13221f", "#22322d"); TR.forEach((o) => o.tr.draw(c, o.x, 930, seg(t, o.at, o.at + 1.8), t));
+          soft(c, 330, 800, 260, 40, "255,125,50", 0.5); soft(c, 860, 950, 620, 100, "255,125,50", 0.5 * flicker(t, 3));
+          const R = [["#26384a", "#3a5870"], ["#4a3140", "#74495d"], ["#2c4448", "#467072"], ["#3a2f4c", "#5b4a75"]];
+          [[205, 0.5, 1], [262, 0.47, 1], [400, 0.48, -1], [456, 0.5, -1]].forEach(([x, s, d], i) => folk(c, x, 812, s, { robe: R[i], skirt: i % 2, hat: i % 2 ? null : "#1b2833", hair: "#15101c", dir: d, t, seed: i, front: [58, -126 + 8 * Math.sin(t * 1.1 + i)] })); bonfire(c, 330, 806, 74, t, 1);
+          folk(c, 585, 925, 0.98, { robe: R[1], skirt: 1, shawl: "#28545a", t, seed: 6, front: [60, -128 + 5 * Math.sin(t)], smile: 6 }); folk(c, 1130, 915, 0.98, { robe: R[0], hat: "#7a5a38", hair: "#15101c", dir: -1, t, seed: 8, front: [60, -124 + 5 * Math.cos(t)] });
+          bonfire(c, 860, 960, 165, t, 3);
+          // the traveler sits for the cleansing
+          c.fillStyle = "#2a1c18"; c.beginPath(); c.roundRect(1305, 925, 110, 92, 8); c.fill();
+          hero(c, 1360, 1012, 1.18, { t, dir: -1, sit: 1, noShadow: 1, lantern: null, pack: 0, closed: t > 23, look: -0.25 * heal, front: [48, -92], smile: 3 + 5 * heal });
+          folk(c, 1640, 1030, 1.5, { ...HEALER, t, dir: -1, seed: 2, look: -0.3, smile: 6, front: [lerp(70, 118, heal) + sw * 12, lerp(-130, -212, heal) + sw * 16 * heal], back: [30, -110], held: (q) => { q.rotate(-0.2 + sw * 0.22); herbs(q, 0, -22, 108, 0, ["#4b8a55", "#7fb06a", "#2f6448"], 15); } });
+          glow(c, 1370, 800, 240, "150,255,150", 0.26 * heal); for (let i = 0; i < 10; i++) { const q = frac(t * 0.35 + i / 10); leaf(c, 1420 - q * 100 + Math.sin(q * 9 + i) * 28, 720 + q * 280, 17, t * 2 + i, `rgba(130,200,120,${heal * (1 - q)})`); }
+          TR.forEach((o) => o.tr.eyes(c, o.x, 930, seg(t, o.at, o.at + 1.8), seg(t, o.at + 1.2, o.at + 1.7), 1360, 800));
+        });
+        glow(c, 860, 830, 950 * flicker(t, 3), "255,110,40", 0.15); fireflies(c, t, 20, 28); cam(c, 1 + 0.16 * p, -60, 0, () => c.drawImage(lens, 0, 0));
+      };
+      scene("night", 32.5, [{ from: 0, to: 16.7, draw: cave }, { from: 15.2, to: 32.5, draw: shoreShot }], { fadeIn: 0.9, fadeOut: 0.9 });
+    })();
+  </script>
+</template>
