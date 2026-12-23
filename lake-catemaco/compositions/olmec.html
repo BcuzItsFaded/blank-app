@@ -1,0 +1,149 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #olmec-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  </style>
+  <div id="root" data-composition-id="olmec" data-width="1920" data-height="1080">
+    <canvas id="olmec-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, seg, hash, rng, noise, fbm, layer, vgrad, poly, brush, soft, glow, mist, smoke, embers, flicker, flame, candle, bonfire, ridge, canopy, palm, leaf, frond, person, herbs, stars, cam, scene } = Art;
+
+      // ---------- shot A: colossal head, archival tint ----------
+      const bgJ = layer(2200, H, (c) => {
+        c.fillStyle = vgrad(c, 0, H, [[0, "#c9b98a"], [0.5, "#8d8a62"], [1, "#3a3f2c"]]); c.fillRect(0, 0, 2200, H);
+        const r = rng(31);
+        for (let k = 0; k < 3; k++) { const col = ["#94906a", "#6b6d4c", "#434a34"][k]; for (let i = 0; i < 13; i++) { const x = r(-50, 2250), w = r(16, 34) * (1 + k * 0.7); c.fillStyle = col; c.beginPath(); c.moveTo(x - w, H); c.quadraticCurveTo(x - w * 0.4, 500, x - w * 0.5, -10); c.lineTo(x + w * 0.5, -10); c.quadraticCurveTo(x + w * 0.5, 500, x + w * 1.2, H); c.fill(); c.strokeStyle = col; c.lineWidth = 3 + k; c.beginPath(); c.moveTo(x + 40, -10); c.bezierCurveTo(x + 80, 300, x - 20, 500, x + r(-60, 90), r(500, 800)); c.stroke(); } for (let i = 0; i < 9; i++) canopy(c, r(0, 2200), 40 + r(-60, 70), r(180, 320), r(90, 170), 300 + k * 20 + i, ["#34392a", "#4b5038", "#666a48", "#8d8a5c"], 200, 22); }
+        brush(c, 2200, H, 32, 1100, 0.06, 60);
+      });
+      const headL = layer(900, 960, (c) => { // basalt head, drawn facing us
+        const cx = 450, stone = c.createLinearGradient(90, 100, 820, 860); stone.addColorStop(0, "#b7ac90"); stone.addColorStop(0.45, "#857c68"); stone.addColorStop(1, "#38352f");
+        c.fillStyle = stone; c.beginPath(); c.moveTo(118, 470); c.bezierCurveTo(95, 180, 240, 42, 455, 42); c.bezierCurveTo(680, 42, 810, 180, 786, 470); c.bezierCurveTo(795, 690, 730, 900, 455, 905); c.bezierCurveTo(180, 900, 110, 690, 118, 470); c.fill();
+        brush(c, 900, 960, 35, 1500, 0.1, 22);
+        const dark = "rgba(28,24,20,", light = "rgba(235,224,192,";
+        const shade = (x, y, rx, ry, k, a) => { c.save(); c.globalCompositeOperation = "source-atop"; soft(c, x, y, rx, ry, k, a); c.restore(); };
+        // helmet band and strap
+        c.strokeStyle = dark + ".62)"; c.lineWidth = 11; c.lineCap = "round"; c.beginPath(); c.moveTo(122, 372); c.quadraticCurveTo(450, 288, 784, 372); c.moveTo(130, 285); c.quadraticCurveTo(450, 200, 774, 285); c.stroke();
+        c.strokeStyle = light + ".4)"; c.lineWidth = 5; c.beginPath(); c.moveTo(126, 384); c.quadraticCurveTo(450, 300, 780, 384); c.moveTo(134, 296); c.quadraticCurveTo(450, 212, 770, 296); c.stroke();
+        for (let i = -4; i <= 4; i++) { c.strokeStyle = dark + ".45)"; c.lineWidth = 6; c.beginPath(); c.arc(cx + i * 71, 296 + Math.abs(i) * Math.abs(i) * 3.4, 21, 0, TAU); c.stroke(); }
+        c.strokeStyle = dark + ".4)"; c.lineWidth = 7; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(cx + s * 95, 215); c.quadraticCurveTo(cx + s * 80, 120, cx + s * 30, 62); c.stroke(); }
+        // ear flares
+        for (const s of [-1, 1]) { shade(cx + s * 285, 560, 75, 150, "20,16,14", 0.7); c.fillStyle = s < 0 ? "#978d76" : "#59523f"; c.beginPath(); c.ellipse(cx + s * 290, 530, 34, 90, s * 0.06, 0, TAU); c.fill(); c.fillStyle = dark + ".5)"; c.beginPath(); c.arc(cx + s * 290, 565, 15, 0, TAU); c.fill(); }
+        // brows, sockets and almond eyes
+        for (const s of [-1, 1]) {
+          shade(cx + s * 128, 470, 130, 70, "18,14,12", 0.85);
+          c.strokeStyle = light + ".34)"; c.lineWidth = 15; c.beginPath(); c.moveTo(cx + s * 38, 440); c.quadraticCurveTo(cx + s * 135, 392, cx + s * 222, 448); c.stroke();
+          c.fillStyle = s < 0 ? "#a69c82" : "#847b66"; c.beginPath(); c.moveTo(cx + s * 58, 492); c.quadraticCurveTo(cx + s * 125, 440, cx + s * 205, 486); c.quadraticCurveTo(cx + s * 130, 528, cx + s * 58, 492); c.fill();
+          c.strokeStyle = dark + ".8)"; c.lineWidth = 6; c.stroke(); c.lineWidth = 4; c.beginPath(); c.arc(cx + s * 126, 484, 19, 0, TAU); c.stroke();
+          shade(cx + s * 165, 610, 90, 80, "235,220,185", s < 0 ? 0.35 : 0.12);
+        }
+        // broad nose
+        shade(cx + 40, 620, 120, 60, "18,14,12", 0.6);
+        c.fillStyle = "#9d937a"; c.beginPath(); c.moveTo(cx - 33, 470); c.bezierCurveTo(cx - 45, 560, cx - 108, 575, cx - 102, 622); c.bezierCurveTo(cx - 90, 660, cx - 40, 640, cx, 652); c.bezierCurveTo(cx + 40, 640, cx + 90, 660, cx + 102, 622); c.bezierCurveTo(cx + 108, 575, cx + 45, 560, cx + 33, 470); c.fill();
+        shade(cx - 22, 560, 36, 100, "245,232,198", 0.6); c.fillStyle = dark + ".75)"; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 50, 638, 24, 11, s * 0.2, 0, TAU); c.fill(); }
+        // full lips
+        shade(cx, 750, 200, 75, "18,14,12", 0.65);
+        c.fillStyle = "#9a8f78"; c.beginPath(); c.moveTo(cx - 146, 742); c.bezierCurveTo(cx - 95, 690, cx - 30, 686, cx, 702); c.bezierCurveTo(cx + 30, 686, cx + 95, 690, cx + 146, 742); c.bezierCurveTo(cx + 70, 752, cx - 70, 752, cx - 146, 742); c.fill();
+        c.fillStyle = "#867c67"; c.beginPath(); c.moveTo(cx - 146, 746); c.bezierCurveTo(cx - 70, 760, cx + 70, 760, cx + 146, 746); c.bezierCurveTo(cx + 90, 822, cx - 90, 822, cx - 146, 746); c.fill();
+        c.strokeStyle = dark + ".85)"; c.lineWidth = 7; c.beginPath(); c.moveTo(cx - 146, 745); c.quadraticCurveTo(cx, 764, cx + 146, 745); c.stroke();
+        // weathering: pits, cracks, moss
+        const r = rng(41); c.save(); c.globalCompositeOperation = "source-atop";
+        for (let i = 0; i < 420; i++) { c.fillStyle = r() > 0.35 ? dark + r(0.12, 0.4) + ")" : light + "0.2)"; c.beginPath(); c.ellipse(r(100, 800), r(40, 900), r(1.5, 6), r(1, 4), 0, 0, TAU); c.fill(); }
+        for (let i = 0; i < 240; i++) { const a = r(0, Math.PI); c.fillStyle = ["#5d6b3a", "#748147", "#47532f"][i % 3]; c.globalAlpha = r(0.25, 0.7); c.beginPath(); c.ellipse(cx - Math.cos(a) * r(210, 345), 330 - Math.sin(a) * r(200, 300), r(6, 24), r(4, 11), r(-1, 1), 0, TAU); c.fill(); }
+        c.globalAlpha = 1; const g = c.createLinearGradient(300, 0, 850, 300); g.addColorStop(0, "rgba(20,16,14,0)"); g.addColorStop(1, "rgba(20,16,14,.55)"); c.fillStyle = g; c.fillRect(0, 0, 900, 960); c.restore();
+      });
+      const head = (c, t) => {
+        const p = seg(t, -5, 13);
+        cam(c, 1 + 0.05 * p, -140 - 60 * p, 0, () => c.drawImage(bgJ, 0, 0));
+        // light shafts
+        c.save(); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 6; i++) { const x = 260 + i * 290 + Math.sin(t * 0.2 + i) * 30; c.globalAlpha = 0.1 + 0.05 * Math.sin(t * 0.6 + i * 2); c.fillStyle = vgrad(c, 0, 950, [[0, "#ffe9ae"], [1, "rgba(255,233,174,0)"]]); poly(c, [[x, -20], [x + 90, -20], [x - 190, 980], [x - 420, 980]]); c.fill(); } c.restore();
+        mist(c, t, { y: 760, h: 200, n: 10, rgb: "226,214,170", a: 0.22, v: 16, seed: 14 });
+        cam(c, 0.9 + 0.17 * p, 80 - 60 * p, 30, () => {
+          soft(c, 960, 985, 560, 90, "18,18,10", 0.85); c.drawImage(headL, 510, 70);
+          const r = rng(51); for (let i = 0; i < 60; i++) { const x = 440 + i * 18, h = r(50, 150); c.strokeStyle = ["#3b4327", "#535b34", "#2b321f"][i % 3]; c.lineWidth = r(4, 9); c.lineCap = "round"; c.beginPath(); c.moveTo(x, 1060); c.quadraticCurveTo(x, 1040 - h * 0.6, x + r(-40, 40) + Math.sin(t * 1.3 + i) * 7, 1045 - h); c.stroke(); }
+        });
+        // drifting dust
+        for (let i = 0; i < 40; i++) soft(c, (hash(i) * W + t * 14 * (0.4 + hash(i + 0.2))) % W, hash(i + 0.5) * H + Math.sin(t * 0.7 + i) * 30, 4, 4, "255,240,200", 0.6);
+        frond(c, -60, 1010, 620, -0.55, "#1b2016", t, 1); frond(c, 1990, 960, 640, -2.6, "#1b2016", t, 5); frond(c, 1930, -40, 520, 2.35, "#22281a", t, 8); frond(c, 10, -50, 480, 0.8, "#22281a", t, 12);
+        c.save(); c.globalCompositeOperation = "color"; c.globalAlpha *= 0.42; c.fillStyle = "#a57b43"; c.fillRect(0, 0, W, H); c.restore();
+      };
+
+      // ---------- shot B: herbs, jars, star window ----------
+      const room = layer(2200, H, (c) => {
+        c.fillStyle = vgrad(c, 0, H, [[0, "#22131c"], [0.55, "#4d2a26"], [1, "#24130f"]]); c.fillRect(0, 0, 2200, H);
+        for (let i = 0; i < 24; i++) { c.fillStyle = `rgba(12,5,8,${0.12 + 0.18 * hash(i)})`; c.fillRect(i * 95 + 2, 0, 5, 760); }
+        c.clearRect(1400, 150, 420, 430); brush(c, 2200, H, 61, 1500, 0.05, 90);
+        c.strokeStyle = "#2a1512"; c.lineWidth = 32; c.strokeRect(1400, 150, 420, 430); c.lineWidth = 15; c.beginPath(); c.moveTo(1610, 150); c.lineTo(1610, 580); c.stroke(); c.strokeStyle = "#8b5636"; c.lineWidth = 4; c.strokeRect(1384, 134, 452, 462);
+        c.fillStyle = "#1c0e10"; c.fillRect(0, 78, 2200, 26);
+        c.fillStyle = vgrad(c, 830, H, [[0, "#8a5532"], [0.1, "#5a3220"], [1, "#1d0f0c"]]); c.fillRect(0, 830, 2200, 250); c.fillStyle = "#c98c4d"; c.fillRect(0, 830, 2200, 5);
+      });
+      const JX = [170, 350, 520, 720, 1090, 1270, 1480, 1700];
+      const jar = (c, x, y, w, h, i, t) => {
+        const fill = ["#9b4a2c", "#5f7a3d", "#c9983e", "#7b3558", "#3c6e66", "#b5662c", "#6b5a35", "#8b2f2c"][i], lv = 0.55 + 0.3 * hash(i + 3);
+        const body = (k) => { c.beginPath(); c.moveTo(x - w * k * 0.36, y - h * k); c.quadraticCurveTo(x - w * k * 0.52, y - h * k * 0.9, x - w * k * 0.5, y - h * k * 0.76); c.lineTo(x - w * k * 0.47, y - 4); c.quadraticCurveTo(x, y + 6, x + w * k * 0.47, y - 4); c.lineTo(x + w * k * 0.5, y - h * k * 0.76); c.quadraticCurveTo(x + w * k * 0.52, y - h * k * 0.9, x + w * k * 0.36, y - h * k); c.closePath(); };
+        c.save(); body(0.97); c.clip(); c.fillStyle = "rgba(180,205,190,.16)"; c.fillRect(x - w, y - h * 1.1, w * 2, h * 1.2); c.fillStyle = fill; c.fillRect(x - w, y - h * lv, w * 2, h);
+        const r = rng(70 + i); for (let k = 0; k < 90; k++) { c.fillStyle = r() > 0.5 ? "rgba(255,230,170,.22)" : "rgba(20,8,8,.3)"; c.beginPath(); c.ellipse(x + r(-w / 2, w / 2), y - r(0, h * lv), r(4, 13), r(2, 6), r(0, 3), 0, TAU); c.fill(); } c.restore();
+        body(1); c.strokeStyle = "rgba(225,235,215,.42)"; c.lineWidth = 3; c.stroke();
+        c.strokeStyle = `rgba(255,214,150,${0.5 * flicker(t, i + 20)})`; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(x + (x < 940 ? 1 : -1) * w * 0.36, y - h * 0.74); c.lineTo(x + (x < 940 ? 1 : -1) * w * 0.35, y - h * 0.22); c.stroke();
+        c.fillStyle = "#8c6238"; c.fillRect(x - w * 0.36, y - h - 22, w * 0.72, 28); c.fillStyle = "#c69758"; c.fillRect(x - w * 0.36, y - h - 22, w * 0.72, 5);
+      };
+      const apothecary = (c, t) => {
+        const u = t - 9.6, pan = -30 - 21 * u, star = seg(t, 13, 14), faith = seg(t, 15.2, 16.4);
+        c.fillStyle = vgrad(c, 0, 620, [[0, "#0a1238"], [1, "#2d3f74"]]); c.fillRect(0, 0, W, 640);
+        for (let i = 0; i < 70; i++) { const x = 1330 + hash(i) * 500 + pan * 0.92, y = 130 + hash(i + 0.5) * 460, r = 2 + 3 * hash(i + 0.2); soft(c, x, y, r * 2, r * 2, "240,240,255", 0.7 + 0.3 * Math.sin(t * 3 + i)); }
+        // a constellation draws itself on "star-gazing"
+        const pts = [[1420, 480], [1475, 390], [1555, 420], [1600, 300], [1690, 265], [1650, 190]]; c.strokeStyle = "rgba(255,240,190,.75)"; c.lineWidth = 3; c.beginPath();
+        pts.forEach(([x, y], i) => { const k = clamp(star * 5 - i + 1); if (!i) c.moveTo(x + pan * 0.92, y); else if (k > 0) { const q = pts[i - 1]; c.lineTo(lerp(q[0], x, k) + pan * 0.92, lerp(q[1], y, k)); } }); c.stroke();
+        pts.forEach(([x, y], i) => glow(c, x + pan * 0.92, y, 24, "255,235,180", clamp(star * 5 - i + 1)));
+        c.save(); c.translate(pan, 0); c.drawImage(room, 0, 0);
+        glow(c, 930, 730, 760 * flicker(t, 2), "255,125,50", 0.34);
+        for (let i = 0; i < 9; i++) herbs(c, 110 + i * 158 + (i > 7 ? 580 : 0), 98, 300 + 80 * hash(i), Math.sin(t * 0.9 + i * 1.3) * 0.045, [["#5e7b3e", "#8aa054", "#3f5c33"], ["#7c5a7c", "#a07b98", "#4e5a3a"], ["#b0893c", "#d0ad5a", "#6d6a35"]][i % 3], 80 + i);
+        JX.forEach((x, i) => jar(c, x, 850 + (i % 2) * 14, 128 + 30 * hash(i), 190 + 90 * hash(i + 0.4), i, t));
+        // Catholic candle and small cross join the shelf
+        candle(c, 930, 862, 44, 120, "white", t, 6);
+        c.save(); c.globalAlpha *= faith; c.strokeStyle = "#e0b35c"; c.lineWidth = 13; c.lineCap = "round"; c.beginPath(); c.moveTo(1010, 862); c.lineTo(1010, 690); c.moveTo(966, 738); c.lineTo(1054, 738); c.stroke(); glow(c, 1010, 740, 150, "255,205,120", 0.4); c.restore();
+        candle(c, 860, 868, 34, 78, "red", t, 8, faith);
+        c.restore();
+        // mortar and close smoke
+        c.save(); c.translate(pan * 1.7 + 120, 0); c.fillStyle = "#2e2422"; c.beginPath(); c.moveTo(560, 905); c.bezierCurveTo(575, 1060, 850, 1060, 865, 905); c.fill(); c.fillStyle = "#4a3b36"; c.beginPath(); c.ellipse(712, 905, 153, 30, 0, 0, TAU); c.fill(); c.fillStyle = "#6d7f42"; c.beginPath(); c.ellipse(712, 908, 125, 20, 0, 0, TAU); c.fill();
+        const gr = Math.sin(t * 3.2); c.strokeStyle = "#5a4a43"; c.lineWidth = 44; c.lineCap = "round"; c.beginPath(); c.moveTo(712 + gr * 42, 915); c.lineTo(810 + gr * 22, 700); c.stroke(); c.restore();
+        smoke(c, t, { x: 420, y: 1130, h: 1000, n: 36, a: 0.15, spread: 330, size: 190, seed: 21, rgb: "215,190,175", rate: 0.09, drift: 380 });
+        smoke(c, t, { x: 1500, y: 1130, h: 900, n: 30, a: 0.12, spread: 300, size: 180, seed: 24, rgb: "200,180,190", rate: 0.08, drift: -260 });
+      };
+
+      // ---------- shot C: three traditions braid into one ----------
+      const altarBg = layer(W, H, (c) => { const g = c.createRadialGradient(960, 520, 40, 960, 560, 1100); g.addColorStop(0, "#43274a"); g.addColorStop(0.5, "#1c1630"); g.addColorStop(1, "#080812"); c.fillStyle = g; c.fillRect(0, 0, W, H); brush(c, W, H, 91, 700, 0.03, 120); });
+      const ST = [{ x: 420, rgb: "70,205,150", at: 20.6 }, { x: 960, rgb: "255,200,100", at: 21.5 }, { x: 1500, rgb: "255,105,70", at: 23.4 }];
+      const icon = (c, k, x, y, t, a) => {
+        c.save(); c.globalAlpha *= a; c.translate(x, y); c.lineCap = "round"; c.lineJoin = "round";
+        glow(c, 0, -60, 260, ST[k].rgb, 0.4);
+        if (k === 0) { c.strokeStyle = "#1f5a45"; c.lineWidth = 12; c.beginPath(); c.moveTo(0, 70); c.lineTo(0, -120); c.stroke(); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) leaf(c, 0, 50 - i * 52, 150 - i * 22, s > 0 ? -0.55 + Math.sin(t + i) * 0.05 : Math.PI + 0.55 - Math.sin(t + i) * 0.05, ["#3fa77b", "#5cc293", "#83dcae"][i], "rgba(10,60,44,.5)"); c.fillStyle = "#e8c65b"; for (let i = 0; i < 7; i++) for (let j = -1; j <= 1; j++) { c.beginPath(); c.ellipse(j * 15, -205 + i * 17 + Math.abs(j) * 6, 9, 9, 0, 0, TAU); c.fill(); } }
+        if (k === 1) { candle(c, -78, 70, 34, 96, "white", t, 31); candle(c, 78, 70, 34, 80, "white", t, 33); c.strokeStyle = "#f0c56b"; c.lineWidth = 19; c.beginPath(); c.moveTo(0, 70); c.lineTo(0, -205); c.moveTo(-68, -122); c.lineTo(68, -122); c.stroke(); }
+        if (k === 2) { const hit = Math.exp(-Art.frac(t * 0.9) * 6); c.fillStyle = "#7d3a22"; c.beginPath(); c.moveTo(-92, -140); c.bezierCurveTo(-86, -30, -48, 0, -56, 75); c.lineTo(56, 75); c.bezierCurveTo(48, 0, 86, -30, 92, -140); c.fill(); c.strokeStyle = "#f0c98a"; c.lineWidth = 5; c.beginPath(); for (let i = 0; i < 7; i++) { c.lineTo(-84 + i * 28, i % 2 ? -52 : -126); } c.stroke(); c.fillStyle = "#ecd2a2"; c.beginPath(); c.ellipse(0, -140, 94, 24 - hit * 5, 0, 0, TAU); c.fill(); c.strokeStyle = "#a8452a"; c.lineWidth = 9; c.stroke(); c.strokeStyle = "rgba(255,190,130," + 0.6 * hit + ")"; c.lineWidth = 4; c.beginPath(); c.ellipse(0, -150, 100 + (1 - hit) * 80, 28 + (1 - hit) * 26, 0, 0, TAU); c.stroke(); }
+        c.restore();
+      };
+      const braid = (c, t) => {
+        c.drawImage(altarBg, 0, 0); stars(c, t, 80, 12, 700, 0.5);
+        const join = seg(t, 25.5, 29.5), bloom = seg(t, 28.3, 30.5);
+        c.save(); c.globalCompositeOperation = "lighter";
+        ST.forEach((s, k) => {
+          const on = seg(t, s.at, s.at + 2.2);
+          for (let i = 0; i < 90; i++) {
+            const p = i / 90; if (p > on) break;
+            const y = 800 - p * 690, conv = Math.pow(p, 0.8) * (0.55 + 0.45 * join);
+            const x = lerp(s.x, 960, Math.min(1, conv * 1.25)) + Math.sin(p * 9 - t * 0.9 + k * TAU / 3) * lerp(24, 92, join) * Math.min(1, p * 2.5);
+            const r = lerp(30, 74, p); soft(c, x, y, r, r, s.rgb, 0.17 * (0.7 + 0.3 * Math.sin(p * 14 - t * 2 + k)));
+          }
+        });
+        c.restore();
+        ST.forEach((s, k) => icon(c, k, s.x, 880, t, seg(t, s.at - 0.4, s.at + 0.8)));
+        // the living practice: open hands of light above the braid
+        glow(c, 960, 210, 420 * (0.6 + 0.4 * bloom), "255,225,170", 0.55 * bloom);
+        c.save(); c.translate(960, 215); c.globalAlpha *= bloom; for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU + t * 0.06, l = (i % 2 ? 90 : 135) * (0.5 + 0.5 * bloom); c.strokeStyle = ["#7fe0b4", "#ffd98a", "#ff9270"][i % 3]; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(Math.cos(a) * 58, Math.sin(a) * 58); c.lineTo(Math.cos(a) * l, Math.sin(a) * l); c.stroke(); } c.fillStyle = "#fff0c4"; c.beginPath(); c.arc(0, 0, 40, 0, TAU); c.fill(); c.restore();
+        embers(c, t, { x: 960, y: 950, w: 1500, h: 900, n: 46, seed: 17 });
+      };
+      scene("olmec", 33.5, [{ from: 0, to: 10.9, draw: head }, { from: 9.6, to: 20.9, draw: apothecary }, { from: 19.7, to: 33.5, draw: braid }], { fadeIn: 0.9, fadeOut: 0.8 });
+    })();
+  </script>
+</template>

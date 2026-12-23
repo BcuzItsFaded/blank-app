@@ -1,0 +1,143 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #lake-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #lake-title { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #lake-title-in { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font-family: "EB Garamond", serif; font-weight: 500; font-size: 104px; line-height: 1.05; color: #fff1d8; text-shadow: 0 3px 34px rgba(24, 16, 52, 0.85); }
+  </style>
+  <div id="root" data-composition-id="lake" data-width="1920" data-height="1080">
+    <canvas id="lake-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+    <div id="lake-title" class="clip" data-start="1.3" data-duration="6" data-track-index="1"><div id="lake-title-in" data-var-text="title">The Sorcerers of Lake Catemaco</div></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, seg, hash, rng, noise, fbm, layer, vgrad, poly, brush, soft, glow, mist, smoke, embers, flicker, flame, candle, bonfire, ridge, canopy, palm, leaf, frond, person, herbs, stars, cam, scene } = Art;
+
+      // ---------- shot A: gliding over the lake at twilight ----------
+      const LW = 2500, HZ = 470; // layers are wider than frame for parallax
+      const sky = layer(W, H, (c) => {
+        c.fillStyle = vgrad(c, 0, 560, [[0, "#1b2350"], [0.4, "#5a4a7c"], [0.72, "#c97f72"], [1, "#f3c58a"]]); c.fillRect(0, 0, W, H);
+        const r = rng(5);
+        for (let i = 0; i < 70; i++) soft(c, r(0, W), r(60, 400), r(150, 420), r(8, 26), r() > 0.5 ? "255,190,150" : "70,60,120", r(0.08, 0.3));
+      });
+      const far = layer(LW, H, (c) => { ridge(c, LW, 620, { base: 470, amp: 40, freq: 0.004, seed: 3, top: "#6d6188", bottom: "#a98a93", peaks: [[1540, 250, 620], [620, 140, 480]] }); brush(c, LW, H, 4, 500, 0.06, 90); });
+      const mid = layer(LW, H, (c) => { ridge(c, LW, 620, { base: 480, amp: 60, freq: 0.005, seed: 9, top: "#3d4a62", bottom: "#5d6b78", trees: 13, peaks: [[300, 130, 420], [2150, 170, 480]] }); brush(c, LW, H, 6, 500, 0.06, 60); });
+      const isle = (w, h, s) => layer(w, h, (c) => { const r = rng(s); for (let i = 0; i < 16; i++) { const p = r(), x = w * (0.12 + 0.76 * p), k = Math.sin(Math.PI * p); canopy(c, x, h * 0.93 - k * h * 0.28 * r(0.4, 1), w * 0.12, h * 0.26 * (0.5 + k), s * 10 + i + 1, ["#101f2b", "#17303a", "#23454a", "#3a6258", "#7d8a66"], 90, w * 0.013); } for (let i = 0; i < 4; i++) palm(c, w * r(0.25, 0.75), h * 0.7, h * r(0.45, 0.6), r(-20, 20), "#14262e"); c.clearRect(0, h * 0.95, w, h); });
+      const isles = [isle(620, 300, 21), isle(460, 240, 33)];
+      const jungle = layer(2700, 760, (c) => {
+        const r = rng(8), cols = ["#070f16", "#0c1c22", "#143029", "#1f4636", "#3d6844", "#86864e"];
+        for (let row = 0; row < 5; row++) for (let i = 0; i < 17; i++) { const x = i * 168 + r(-60, 60), y = 190 + row * 130 + r(-45, 45) - Math.abs(x - 1350) * 0.05; canopy(c, x, y, r(110, 165), r(75, 115), 100 + row * 20 + i, cols, 210, 17); }
+        for (let i = 0; i < 9; i++) palm(c, 120 + i * 300 + r(-60, 60), r(260, 380), r(210, 300), r(-50, 50), i % 2 ? "#0c1b20" : "#16312c");
+      });
+      const aerial = (c, t) => {
+        const g = seg(t, -6, 18), fly = t / 12.5;
+        cam(c, 1 + 0.04 * g, 0, 0, () => c.drawImage(sky, 0, 0), W / 2, HZ);
+        glow(c, 1180, 452, 560, "255,180,110", 0.5);
+        cam(c, 1 + 0.07 * fly, -290 - 16 * fly, 0, () => c.drawImage(far, 0, 0), W / 2, HZ);
+        mist(c, t, { y: 455, h: 90, n: 12, rgb: "240,205,190", a: 0.3, v: 10, seed: 2 });
+        cam(c, 1 + 0.13 * fly, -290 - 30 * fly, 0, () => c.drawImage(mid, 0, 0), W / 2, HZ);
+        // water
+        c.fillStyle = vgrad(c, HZ + 20, H, [[0, "#e0a684"], [0.12, "#a87c86"], [0.4, "#55567f"], [1, "#1a2a48"]]); c.fillRect(0, HZ + 22, W, H);
+        c.save(); c.globalAlpha = 0.34; c.beginPath(); c.rect(0, HZ + 22, W, 190); c.clip(); c.translate(-290 - 30 * fly, (HZ + 22) * 1.62); c.scale(1, -0.62); c.drawImage(mid, 0, 0); c.restore();
+        // perspective ripples race toward the camera
+        for (let i = 0; i < 150; i++) {
+          const z = Art.frac(hash(i) + t * 0.045), p = Math.pow(z, 2.4), y = HZ + 26 + p * 620, x = W / 2 + (hash(i + 0.3) - 0.5) * W * (1.1 + p * 2.6), near = Math.abs(x - 1180) < 260 * (1 + p);
+          c.globalAlpha = Math.min(1, z * 6) * (near ? 0.5 : 0.2) * (0.6 + 0.4 * Math.sin(t * 3 + i)); c.fillStyle = near ? "#ffd9a0" : "#c9c4dc";
+          c.beginPath(); c.ellipse(x, y, 22 + p * 170, 0.9 + p * 4, 0, 0, TAU); c.fill();
+        }
+        c.globalAlpha = 1;
+        [[isles[0], 560, 0.55, 0.05], [isles[1], 1330, 0.8, 0.02]].forEach(([im, x, s, y0]) => {
+          const z = s * (0.8 + 0.42 * fly), y = HZ + 40 + (y0 + 0.08 * fly * s) * 700, px = W / 2 + (x - W / 2) * (0.92 + 0.28 * fly), w = im.width * z, h = im.height * z;
+          c.save(); c.globalAlpha = 0.4; c.translate(px - w / 2, y + h * 0.6); c.scale(1, -0.6); c.drawImage(im, 0, 0, w, h); c.restore();
+          c.drawImage(im, px - w / 2, y - h * 0.95, w, h);
+          soft(c, px, y + 4, w * 0.75, 26, "235,215,215", 0.6);
+        });
+        mist(c, t, { y: 590, h: 170, n: 16, rgb: "228,208,214", a: 0.27, v: 26, seed: 5, w: 520 });
+        // herons
+        for (let i = 0; i < 6; i++) {
+          const x = -150 + (t + 1) * 104 + i * 62 - (i % 2) * 30, y = 330 + i * 24 * (i % 2 ? 1 : -0.6) - t * 5, f = Math.sin(t * 5.2 + i * 1.1) * 15;
+          c.strokeStyle = "#2c2a48"; c.lineWidth = 4; c.lineCap = "round"; c.beginPath(); c.moveTo(x - 27, y - f); c.quadraticCurveTo(x - 9, y - 8 - f * 0.3, x, y); c.quadraticCurveTo(x + 9, y - 8 - f * 0.3, x + 27, y - f); c.moveTo(x - 9, y + 2); c.lineTo(x + 16, y); c.stroke();
+        }
+        mist(c, t, { y: 760, h: 200, n: 12, rgb: "205,196,218", a: 0.22, v: 44, seed: 7, w: 620 });
+        cam(c, 1.02 + 0.3 * fly, -390, 660 + 175 * fly, () => c.drawImage(jungle, 0, 0), W / 2 + 390, 0);
+        mist(c, t, { y: 960, h: 180, n: 7, rgb: "170,175,200", a: 0.16, v: 70, seed: 9, w: 700 });
+      };
+
+      // ---------- shot B: roadside altar ----------
+      const dusk = layer(W, H, (c) => {
+        c.fillStyle = vgrad(c, 0, 800, [[0, "#111736"], [0.5, "#33315f"], [0.85, "#8c5668"], [1, "#c98263"]]); c.fillRect(0, 0, W, H);
+        ridge(c, W, 860, { base: 700, amp: 40, freq: 0.005, seed: 13, top: "#2b2b4d", bottom: "#4a3c58", peaks: [[420, 180, 460]], trees: 12 });
+        ridge(c, W, 900, { base: 790, amp: 40, freq: 0.006, seed: 14, top: "#171d33", bottom: "#1c2236", trees: 34 });
+        c.fillStyle = vgrad(c, 800, H, [[0, "#2a2436"], [1, "#0e0d18"]]); c.fillRect(0, 830, W, 260);
+        c.fillStyle = "#4b3b45"; poly(c, [[-50, 905], [560, 838], [680, 838], [900, H], [-50, H]]); c.fill();
+        brush(c, W, H, 15, 900, 0.05, 60);
+      });
+      const AX = 1330, AY = 940;
+      const altar = layer(W, H, (c) => {
+        // whitewashed niche with an arched recess
+        c.fillStyle = vgrad(c, 330, AY, [[0, "#6f6684"], [1, "#4a4059"]]); c.beginPath(); c.moveTo(AX - 330, AY); c.lineTo(AX - 330, 470); c.quadraticCurveTo(AX - 180, 430, AX, 300); c.quadraticCurveTo(AX + 180, 430, AX + 330, 470); c.lineTo(AX + 330, AY); c.fill();
+        c.strokeStyle = "#2c7f86"; c.lineWidth = 16; c.beginPath(); c.moveTo(AX - 330, 470); c.quadraticCurveTo(AX - 180, 430, AX, 300); c.quadraticCurveTo(AX + 180, 430, AX + 330, 470); c.stroke();
+        const g = c.createRadialGradient(AX, 720, 40, AX, 680, 330); g.addColorStop(0, "#d3752f"); g.addColorStop(0.55, "#7a2f2a"); g.addColorStop(1, "#2b1423"); c.fillStyle = g;
+        c.beginPath(); c.moveTo(AX - 225, 830); c.lineTo(AX - 225, 610); c.arc(AX, 610, 225, Math.PI, 0); c.lineTo(AX + 225, 830); c.fill();
+        c.strokeStyle = "#c08a3e"; c.lineWidth = 9; c.stroke();
+        brush(c, W, H, 17, 1400, 0.07, 26);
+        c.strokeStyle = "#e6b65c"; c.lineCap = "round"; c.lineWidth = 15; c.beginPath(); c.moveTo(AX, 465); c.lineTo(AX, 700); c.moveTo(AX - 62, 535); c.lineTo(AX + 62, 535); c.stroke();
+        // shelves
+        for (const [y, w, k] of [[718, 200, "#5b2b24"], [830, 270, "#6d3427"]]) { c.fillStyle = k; c.fillRect(AX - w, y, w * 2, 20); c.fillStyle = "#e0a455"; c.fillRect(AX - w, y, w * 2, 4); }
+        // marigold garland + heaps
+        const r = rng(19), flower = (x, y, s) => { for (let k = 0; k < 9; k++) { c.fillStyle = ["#f59a1c", "#ffc23e", "#d9680f"][k % 3]; c.beginPath(); c.arc(x + r(-s, s) * 0.6, y + r(-s, s) * 0.6, s * 0.5, 0, TAU); c.fill(); } };
+        for (let i = 0; i <= 34; i++) { const a = Math.PI + (i / 34) * Math.PI; flower(AX + Math.cos(a) * 247, 610 + Math.sin(a) * 247, 17); }
+        for (let i = 0; i < 44; i++) flower(AX + r(-300, 300), 925 - r(0, 34), 17);
+      });
+      const picado = (c, t) => { // paper banners on a string
+        const cols = ["#d8437a", "#38a7a0", "#f0a62f", "#7f58b5", "#d9502f"];
+        c.strokeStyle = "#d9c7a0"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(640, 250); c.quadraticCurveTo(1300, 400, 1990, 190); c.stroke();
+        for (let i = 0; i < 12; i++) {
+          const p = 0.05 + i * 0.08, x = (1 - p) ** 2 * 640 + 2 * p * (1 - p) * 1300 + p * p * 1990, y = (1 - p) ** 2 * 250 + 2 * p * (1 - p) * 400 + p * p * 190;
+          c.save(); c.translate(x, y); c.rotate(0.05); c.transform(1, 0, Math.sin(t * 1.8 + i * 0.7) * 0.16, 1, 0, 0); c.fillStyle = cols[i % 5]; c.globalAlpha *= 0.78;
+          c.beginPath(); c.moveTo(-40, 0); c.lineTo(40, 0); c.lineTo(40, 66); for (let k = 0; k < 4; k++) { c.lineTo(30 - k * 20, 80); c.lineTo(20 - k * 20, 66); } c.closePath();
+          for (const [dx, dy, s] of [[0, 34, 11], [-22, 20, 6], [22, 20, 6], [-22, 50, 6], [22, 50, 6]]) { c.moveTo(dx, dy - s); c.lineTo(dx - s, dy); c.lineTo(dx, dy + s); c.lineTo(dx + s, dy); c.closePath(); }
+          c.fill("evenodd"); c.restore();
+        }
+      };
+      const roadside = (c, t) => {
+        const u = t - 10.8, z = 1.0 + 0.075 * (u / 13), who = seg(t, 20.2, 21.6);
+        cam(c, 1 + 0.02 * (u / 13), 0, 0, () => c.drawImage(dusk, 0, 0));
+        stars(c, t, 60, 3, 380, 0.6);
+        cam(c, z, -40 * (u / 13), 0, () => {
+          palm(c, 180, 900, 560, 60, "#0d1122", t, 1); palm(c, 60, 930, 440, -50, "#0b0e1c", t, 3);
+          // politicians, farmers, celebrities, desperate strangers: pilgrims on the road
+          [[0, 235, { hat: "#1a1626", col: "#1d1a2e" }], [150, 250, { col: "#15172b", hair: "#0b0b16" }], [290, 232, { skirt: 1, col: "#2a1830", hair: "#100c18" }], [430, 240, { skirt: 1, col: "#1a1a30", shawl: "#33203a" }]].forEach(([d, h, o], i) => {
+            const x = 640 - d + u * 26 - 40, y = 892 + (640 - x) * 0.05, ph = u * 3.4 + i * 1.7, s = Math.sin(ph) * 0.35;
+            person(c, x, y, h, { ...o, walk: ph, arms: [s, -s], t, seed: i });
+            soft(c, x + 26, y - h * 0.5, 22, h * 0.5, "255,150,80", 0.12);
+          });
+          smoke(c, t, { x: AX + 330, y: 850, h: 620, n: 30, a: 0.15, spread: 120, size: 90, seed: 4, rgb: "190,170,190", drift: -240 });
+          // the brujo emerges from the copal smoke
+          c.save(); c.globalAlpha *= who; const hx = 860, hy = 1010;
+          const hands = person(c, hx, hy, 560, { col: "#cbbba8", pants: "#8f8377", hat: "#a88652", skin: "#5a3423", dir: -1, arms: [1.05 + Math.sin(t) * 0.05, -0.15], bend: 0.7, tilt: 0.06, t });
+          c.save(); c.translate(hands[0][0], hands[0][1]); c.rotate(Math.PI - 0.3); herbs(c, 0, -34, 170, Math.sin(t * 1.4) * 0.06, ["#4d7b45", "#76994f", "#35603d"], 6); c.restore();
+          c.fillStyle = "rgba(40,18,20,.55)"; c.beginPath(); c.ellipse(hx, hy - 532, 37, 15, 0, 0, TAU); c.fill();
+          c.restore();
+          c.drawImage(altar, 0, 0);
+          [[-150, 718, 26, 70, "white"], [-95, 718, 22, 48, "red"], [105, 718, 22, 60, "white"], [155, 718, 26, 42, "red"], [-215, 830, 30, 66, "red"], [-150, 830, 26, 42, "white"], [-62, 830, 30, 80, "white"], [30, 830, 26, 52, "red"], [100, 830, 30, 74, "white"], [195, 830, 30, 50, "red"]].forEach(([x, y, w, h, k], i) => candle(c, AX + x, y, w, h, k, t, i + 1));
+          // clay copal burner
+          c.fillStyle = "#7a4630"; poly(c, [[AX + 285, 850], [AX + 375, 850], [AX + 352, 900], [AX + 368, 940], [AX + 292, 940], [AX + 308, 900]]); c.fill(); glow(c, AX + 330, 846, 60, "255,110,40", 0.75 * flicker(t, 44));
+          glow(c, AX, 700, 640 * flicker(t, 9), "255,120,50", 0.24);
+          smoke(c, t, { x: AX + 330, y: 845, h: 700, n: 30, a: 0.17, spread: 150, size: 80, seed: 8, rgb: "225,205,200", drift: -420 });
+          smoke(c, t, { x: 880, y: 1050, h: 640, n: 24, a: 0.3 * who * (1 - 0.6 * seg(t, 21.4, 23.4)), spread: 260, size: 170, seed: 11, rgb: "205,190,205" });
+          picado(c, t);
+        });
+        embers(c, t, { x: 1330, y: 800, w: 600, h: 560, n: 22, seed: 5 });
+        frond(c, -30, 1100, 430, -0.9, "#060912", t, 2); frond(c, 1980, 1130, 270, -2.3, "#060912", t, 6);
+      };
+      scene("lake", 24, [{ from: 0, to: 12.2, draw: aerial }, { from: 10.8, to: 24, draw: roadside }], {
+        fadeIn: 1.4, fadeOut: 0.8,
+        extra: (tl) => {
+          tl.fromTo("#lake-title-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.4, ease: "power2.out" }, 1.4);
+          tl.to("#lake-title-in", { opacity: 0, duration: 0.9, ease: "power2.in" }, 6.3);
+        },
+      });
+    })();
+  </script>
+</template>

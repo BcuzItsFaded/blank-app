@@ -1,0 +1,85 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #night-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  </style>
+  <div id="root" data-composition-id="night" data-width="1920" data-height="1080">
+    <canvas id="night-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, seg, hash, rng, noise, fbm, layer, vgrad, poly, brush, soft, glow, mist, smoke, embers, flicker, flame, candle, bonfire, ridge, canopy, palm, leaf, frond, person, herbs, stars, cam, scene } = Art;
+
+      // ---------- shot A: candlelit cave ----------
+      const CW = 2700;
+      const rock = (w, h, s, cols, spikes) => layer(w, h, (c) => {
+        const r = rng(s), g = vgrad(c, 0, h, cols); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(w, 0); c.lineTo(w, 300);
+        for (let x = w; x >= 0; x -= 14) { const sp = spikes.reduce((m, [px, d, k]) => Math.max(m, d * Math.pow(Math.max(0, 1 - Math.abs(x - px) / k), 1.8)), 0); c.lineTo(x, 175 + fbm(x * 0.006, s) * 90 + sp); }
+        c.closePath(); c.fill(); c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w; x += 14) c.lineTo(x, h - 215 + fbm(x * 0.005, s + 4) * 60); c.lineTo(w, h); c.fill(); brush(c, w, h, s + 7, 1700, 0.05, 50);
+        c.save(); c.globalCompositeOperation = "source-atop"; for (let i = 0; i < 80; i++) { c.strokeStyle = `rgba(8,3,8,${r(0.15, 0.4)})`; c.lineWidth = r(2, 7); const x = r(0, w), y = r(0, h); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + r(-50, 50), y + 60, x + r(-60, 60), y + r(80, 190)); c.stroke(); } c.restore();
+      });
+      const wall = layer(CW, H, (c) => { c.fillStyle = vgrad(c, 0, H, [[0, "#170d18"], [0.5, "#5a2c26"], [0.8, "#7c3d28"], [1, "#2a1414"]]); c.fillRect(0, 0, CW, H); const r = rng(103); for (let i = 0; i < 190; i++) { const x = r(0, CW), y = r(0, H); c.fillStyle = r() > 0.5 ? "rgba(255,170,100,.06)" : "rgba(14,5,12,.16)"; poly(c, [[x, y], [x + r(60, 200), y + r(-40, 40)], [x + r(40, 160), y + r(60, 190)], [x + r(-60, 30), y + r(50, 160)]]); c.fill(); } brush(c, CW, H, 104, 1600, 0.05, 70); });
+      const spk = (s, n, d) => { const r = rng(s); return Array.from({ length: n }, () => [r(0, CW), r(d * 0.4, d), r(28, 74)]); };
+      const back = rock(CW, H, 111, [[0, "#1d1019"], [0.4, "#3f1f22"], [1, "#33191b"]], spk(112, 24, 260));
+      const front = rock(3000, H, 121, [[0, "#0a060d"], [1, "#0c070c"]], spk(122, 14, 330));
+      const wax = (() => { const r = rng(131), a = []; [[668, 26, 0.5], [735, 32, 0.68], [815, 36, 0.86], [905, 34, 1.08]].forEach(([y, n, s]) => { for (let i = 0; i < n; i++) a.push({ x: 180 + (i + r(-0.3, 0.3)) * (2300 / n), y: y + r(-16, 16), w: 30 * s * r(0.8, 1.15), h: r(42, 118) * s, k: r() > 0.45 ? "white" : "red", s: r(1, 400) }); }); return a; })();
+      const cave = (c, t) => {
+        const p = t / 17, x0 = -60 - 560 * p;
+        c.save(); c.translate(x0 * 0.72, 0); c.drawImage(wall, 0, 0);
+        [[620, 640], [1300, 700], [1960, 640]].forEach(([x, y], i) => glow(c, x, y, 560 * flicker(t, i + 60), "255,115,45", 0.36)); c.restore();
+        c.save(); c.translate(x0, 0); c.drawImage(back, 0, 0);
+        // stone ledges for the candles
+        [[690, "#3a1c1c"], [760, "#44211e"], [840, "#4c2620"], [930, "#331817"]].forEach(([y, k], i) => { c.fillStyle = k; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= CW; x += 30) c.lineTo(x, y - 16 + fbm(x * 0.008, i + 140) * 26); c.lineTo(CW, H); c.fill(); });
+        // moving wall shadows, then the healers
+        c.save(); c.globalAlpha *= 0.34; [[930, 760], [1560, 700], [1760, 640]].forEach(([x, h], i) => person(c, x + 90 + noise(t * 1.5, i) * 12, 860, h * 1.05, { col: "#14060a", hat: i === 1 ? "#14060a" : null, skirt: i !== 1, arms: i === 1 ? [2.3 + Math.sin(t * 0.7) * 0.1, -2.3 - Math.sin(t * 0.7) * 0.1] : [0.6, -0.4], t, seed: i })); c.restore();
+        const list = wax.slice(), pip = [{ y: 752, f: () => person(c, 940, 758, 330, { col: "#3c2230", skirt: 1, skin: "#6e3f2a", shawl: "#7c2f35", arms: [0.9, -0.5], bend: 0.9, tilt: 0.12, t }) }, { y: 800, f: () => { const lift = 2.2 + Math.sin(t * 0.7) * 0.12, hd = person(c, 1520, 808, 390, { col: "#b9a58d", pants: "#6e6054", hat: "#8c6a3e", skin: "#5d3523", arms: [lift, -lift], bend: 0.25, t }); hd.forEach(([hx, hy], i) => { c.save(); c.translate(hx, hy); c.rotate(Math.PI); herbs(c, 0, -26, 120, Math.sin(t * 1.5 + i) * 0.08, ["#4b6e3b", "#7b9450", "#355432"], 9 + i); c.restore(); }); } }, { y: 764, f: () => person(c, 1790, 770, 320, { col: "#2c2538", skirt: 1, skin: "#6e3f2a", hair: "#150c12", dir: -1, arms: [0.8, -0.3], bend: 1.0, tilt: 0.15, t, seed: 3 }) }];
+        [...list.map((q) => ({ y: q.y, f: () => candle(c, q.x, q.y, q.w, q.h, q.k, t, q.s) })), ...pip].sort((a, b) => a.y - b.y).forEach((q) => q.f());
+        c.restore();
+        smoke(c, t, { x: 1560 + x0 + 400, y: 860, h: 780, n: 30, a: 0.12, spread: 240, size: 130, seed: 31, rgb: "225,180,160", rate: 0.09 });
+        embers(c, t, { x: 960, y: 960, w: 1900, h: 760, n: 34, seed: 41 });
+        c.save(); c.translate(x0 * 1.55 + 60, 0); c.drawImage(front, 0, 0); c.restore();
+      };
+
+      // ---------- shot B: bonfires on the shore ----------
+      const nsky = layer(W, H, (c) => { c.fillStyle = vgrad(c, 0, 600, [[0, "#060a20"], [0.6, "#14214a"], [1, "#2f3f68"]]); c.fillRect(0, 0, W, H); const r = rng(150); for (let i = 0; i < 40; i++) soft(c, r(0, W), r(250, 520), r(200, 460), r(10, 30), "90,110,165", r(0.05, 0.16)); });
+      const hills = layer(2200, 700, (c) => { ridge(c, 2200, 620, { base: 520, amp: 40, freq: 0.004, seed: 153, top: "#131c3c", bottom: "#1c2850", peaks: [[700, 190, 520], [1750, 120, 420]] }); ridge(c, 2200, 620, { base: 560, amp: 40, freq: 0.006, seed: 155, top: "#0b1229", bottom: "#111a38", trees: 14 }); brush(c, 2200, 700, 156, 400, 0.03, 60); });
+      const shore = layer(2200, 420, (c) => { c.fillStyle = vgrad(c, 30, 420, [[0, "#3a2630"], [0.25, "#241a26"], [1, "#0b0911"]]); c.beginPath(); c.moveTo(0, 420); for (let x = 0; x <= 2200; x += 20) c.lineTo(x, 62 + fbm(x * 0.003, 160) * 42 - 14 * Math.sin(x * 0.0016)); c.lineTo(2200, 420); c.fill(); brush(c, 2200, 420, 161, 900, 0.06, 40); });
+      const FIRES = [[330, 768, 78, 1], [1620, 760, 70, 2], [930, 905, 200, 3]];
+      const shoreShot = (c, t) => {
+        const u = t - 15.2, p = seg(t, 12, 36), z = 1.02 + 0.13 * p, heal = seg(t, 22.5, 24.5);
+        cam(c, 1 + 0.03 * p, 0, 0, () => c.drawImage(nsky, 0, 0)); stars(c, t, 190, 22, 520);
+        glow(c, 1480, 190, 330, "190,205,255", 0.4); c.fillStyle = "#eef0e2"; c.beginPath(); c.arc(1480, 190, 56, 0, TAU); c.fill(); c.fillStyle = "rgba(150,160,185,.35)"; for (const [x, y, r] of [[1463, 176, 13], [1496, 208, 9], [1499, 170, 7]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+        cam(c, 1 + 0.05 * p, -140, 0, () => c.drawImage(hills, 0, 0));
+        c.fillStyle = vgrad(c, 588, 830, [[0, "#2b3a66"], [1, "#0c1330"]]); c.fillRect(0, 590, W, 300);
+        for (let i = 0; i < 90; i++) { const q = hash(i), y = 598 + q * q * 200, moon = i < 34, x = moon ? 1480 + (hash(i + 0.4) - 0.5) * (70 + q * 150) : hash(i + 0.4) * W; c.globalAlpha = (moon ? 0.5 : 0.16) * (0.55 + 0.45 * Math.sin(t * 2.4 + i * 1.7)); c.fillStyle = moon ? "#e9edf8" : "#8fa0cc"; c.beginPath(); c.ellipse(x + Math.sin(t + i) * 6, y, 14 + q * 46, 1 + q * 2, 0, 0, TAU); c.fill(); } c.globalAlpha = 1;
+        mist(c, t, { y: 610, h: 80, n: 10, rgb: "120,140,190", a: 0.26, v: 14, seed: 33 });
+        // fire reflections on the water
+        FIRES.slice(0, 2).forEach(([x, , s, k]) => { for (let i = 0; i < 12; i++) soft(c, x + Math.sin(t * 2 + i * 2) * 14, 640 + i * 9, 60 - i * 2, 6, "255,130,50", 0.4 * flicker(t + i * 0.1, k)); });
+        cam(c, z, 0, 0, () => {
+          c.drawImage(shore, -140, 690);
+          FIRES.forEach(([x, y, s, k]) => soft(c, x, y + 8, s * 3.2, s * 0.5, "255,125,50", 0.5 * flicker(t, k)));
+          // far circles
+          [[200, 780, 150, 1], [262, 768, 142, 1], [410, 770, 146, -1], [470, 784, 152, -1], [1500, 772, 140, 1], [1722, 770, 144, -1], [1780, 782, 150, -1]].forEach(([x, y, h, d], i) => person(c, x, y, h, { col: ["#120e1c", "#1a1220", "#0f1220"][i % 3], skirt: i % 2, hat: i % 3 === 0 ? "#120e1c" : null, dir: d, arms: [0.5 + 0.12 * Math.sin(t * 1.1 + i), -0.2], bend: 0.7, t, seed: i }));
+          bonfire(c, 330, 768, 78, t, 1); bonfire(c, 1620, 760, 70, t, 2);
+          // near circle, back row
+          [[640, 860, 270, 1, { skirt: 1, col: "#3a1f2a", shawl: "#5d2730", skin: "#8a4e30" }], [1235, 858, 280, -1, { col: "#2b2336", hat: "#4a3426", skin: "#8a4e30" }]].forEach(([x, y, h, d, o], i) => person(c, x, y, h, { ...o, dir: d, arms: [0.6 + 0.08 * Math.sin(t + i), -0.2], bend: 0.8, t, seed: i + 9 }));
+          bonfire(c, 930, 905, 170, t, 3);
+          // curandera sweeps herbs over a seated visitor
+          const sx = 1470, sy = 985; c.fillStyle = "#2a1713"; c.fillRect(sx - 55, sy - 100, 110, 100);
+          c.fillStyle = "#4d4668"; c.beginPath(); c.moveTo(sx - 62, sy - 90); c.quadraticCurveTo(sx - 74, sy - 235, sx, sy - 248); c.quadraticCurveTo(sx + 74, sy - 235, sx + 62, sy - 90); c.fill(); c.strokeStyle = "#332e4a"; c.lineWidth = 42; c.lineCap = "round"; c.beginPath(); c.moveTo(sx - 20, sy - 105); c.lineTo(sx - 100, sy - 100); c.lineTo(sx - 104, sy - 12); c.stroke();
+          c.save(); c.translate(sx - 4, sy - 250); c.rotate(-0.16 - 0.08 * heal); c.fillStyle = "#96583a"; c.beginPath(); c.ellipse(0, -36, 34, 43, 0, 0, TAU); c.fill(); c.fillStyle = "#170d14"; c.beginPath(); c.ellipse(6, -48, 38, 39, 0, Math.PI * 0.95, TAU + 0.55); c.fill(); c.strokeStyle = "#3a1c14"; c.lineWidth = 3; c.beginPath(); c.arc(-20, -34, 6, 0.2, Math.PI - 0.2); c.stroke(); c.restore();
+          const sweep = Math.sin(t * 1.5), hd = person(c, 1665, 1010, 470, { dir: -1, skirt: 1, col: "#c9b7a4", skin: "#8a4e30", hair: "#5a5058", arms: [lerp(0.5, 1.55, heal) + sweep * 0.24 * heal, 0.7 + 0.1 * sweep], bend: 0.28, tilt: 0.12, t });
+          c.fillStyle = "#8e2f3c"; poly(c, [[1614, 640], [1665, 700], [1716, 640], [1722, 672], [1668, 742], [1608, 672]]); c.fill();
+          c.save(); c.translate(hd[0][0], hd[0][1]); c.rotate(0.75 + sweep * 0.3); herbs(c, 0, -36, 190, 0, ["#4f7a40", "#83a554", "#35603a"], 15); c.restore();
+          glow(c, 1500, 760, 210, "170,235,150", 0.2 * heal);
+          for (let i = 0; i < 8; i++) { const q = Art.frac(t * 0.35 + i / 8); leaf(c, 1530 - q * 90 + Math.sin(q * 9 + i) * 26, 730 + q * 250, 17, t * 2 + i, `rgba(120,165,85,${heal * (1 - q)})`); }
+          soft(c, 1380, 850, 260, 260, "255,120,50", 0.13 * flicker(t, 3));
+        });
+        glow(c, 930, 800, 1000 * flicker(t, 3), "255,95,30", 0.16);
+        smoke(c, t, { x: 930, y: 640, h: 620, n: 26, a: 0.08, spread: 170, size: 130, seed: 44, rgb: "180,150,160", drift: 160 });
+        frond(c, -40, 1120, 480, -0.85, "#05060f", t, 3); frond(c, 1990, 1140, 230, -2.2, "#05060f", t, 9);
+      };
+      scene("night", 32.5, [{ from: 0, to: 16.7, draw: cave }, { from: 15.2, to: 32.5, draw: shoreShot }], { fadeIn: 1.0, fadeOut: 1.0 });
+    })();
+  </script>
+</template>
