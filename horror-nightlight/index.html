@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
+<link rel="icon" href="data:," />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>*{margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:absolute;inset:0}#c{position:absolute;left:0;top:0}</style>
 </head>
@@ -13,13 +14,16 @@
 </div>
 <script>
 const cv=document.getElementById("c"), main=cv.getContext("2d");
-const dk=document.createElement("canvas"); dk.width=1080; dk.height=1920; const dx=dk.getContext("2d");
+const dk=document.createElement("canvas"); dk.width=2280; dk.height=3120; const dx=dk.getContext("2d");
 let ctx=main, T=0, FR=0, tc=0;
 const hs=n=>{n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),0x45d9f3b);n^=n>>>16;return(n>>>0)/4294967296;};
 const jit=(i,k=0)=>hs(FR*7919+i*104729+k*31+17)-0.5;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const sm=(a,b,v)=>{const u=clamp((v-a)/(b-a),0,1);return u*u*(3-2*u);};
 const mix=(a,b,u)=>a+(b-a)*u;
+const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){if(t<=k[i][0]){const u=sm(k[i-1][0],k[i][0],t),a=k[i-1][1],b=k[i][1];return a.map((v,j)=>mix(v,b[j],u));}}return k[k.length-1][1];};
+const blink=(o)=>((tc+o)%3.7)<.13;
+const NX=776,NY=958;
 const INK="#050606", SKIN="#c2a08a", BONE="#bfbba6";
 const grains=[];
 for(let g=0;g<6;g++){const c=document.createElement("canvas");c.width=270;c.height=480;const x=c.getContext("2d"),d=x.createImageData(270,480);
@@ -40,19 +44,25 @@ function creature(x,fy,s,o={}){
  if(!o.noLegs) for(const d of[-1,1]) limb([m(d*.09,-1.45),m(d*.28,-.72),m(d*.17,-.03),m(d*.3,0)],.055*s,BONE,10+d);
  poly([m(-.21,-2.87),m(.21,-2.87),m(.11,-2.15),m(.085,-1.45),m(-.085,-1.45),m(-.11,-2.15)],BONE,30,lw);
  for(let i=0;i<8;i++){const y=-2.73+i*.13,w=.15-i*.008;path([m(-w,y),m(0,y+.04),m(w,y)],Math.max(2,.01*s),"rgba(10,10,8,.7)",400+i);}
- for(const d of[-1,1]){
-  const ex=d*(.34+.3*sp), ey=-1.85-.55*sp, wx=d*(.24+.5*sp), wy=-.6-1.4*sp;
-  limb([m(d*.2,-2.83),m(ex,ey),m(wx,wy)],.04*s,BONE,40+d);
-  for(let i=0;i<5;i++){
-   const ph=hs(i*31+d*7+5)*6.28,f=1.5+hs(i*17+3+d)*4.5,A=.4+.6*hs(i*13+9+d);
-   const k=Math.floor(tc*5), tw=hs(k+i*101+d*13)<.12?(hs(k*3+i)-.5)*2:0;
-   let a=(i-2)*(.2+.25*sp)+A*Math.sin(f*tc+ph)+tw, px=wx+(i-2)*.03, py=wy; const pts=[m(px,py)];
+ let front=null;
+ const hand=(d,wx,wy,bias,curl)=>{for(let i=0;i<5;i++){
+   const ph=hs(i*31+d*7+5)*6.28,f=1.5+hs(i*17+3+d)*4.5,A=(.4+.6*hs(i*13+9+d))*(1-.6*curl);
+   const k=Math.floor(tc*5), tw=hs(k+i*101+d*13)<.12?(hs(k*3+i)-.5)*(2-1.5*curl):0;
+   let a=(i-2)*(.2+.25*sp)+A*Math.sin(f*tc+ph)+tw+bias, px=wx+(i-2)*.03, py=wy; const pts=[m(px,py)];
    [.2,.17,.15].forEach((L,j)=>{a+=.5*A*Math.sin(f*1.3*tc+ph+j)+sp*.4;px+=Math.sin(a)*L;py+=Math.cos(a)*L;pts.push(m(px,py));});
    limb(pts,.026*s,BONE,100+i*7+(d>0?60:0));
-  }
+  }};
+ for(const d of[-1,1]){
+  let ex=d*(.34+.3*sp), ey=-1.85-.55*sp, wx=d*(.24+.5*sp), wy=-.6-1.4*sp;
+  const r=o.reach, g=r&&d===1?r.g:0;
+  if(g>0){ex=mix(ex,(r.elbow[0]-x)/s,g);ey=mix(ey,(r.elbow[1]-fy)/s,g);wx=mix(wx,(r.wrist[0]-x)/s,g);wy=mix(wy,(r.wrist[1]-fy)/s,g);
+   limb([m(d*.2,-2.83),m(ex,ey)],.04*s,BONE,40+d);
+   front=()=>{limb([m(ex,ey),m(wx,wy)],.04*s,BONE,42);hand(d,wx,wy,-.35*g,g);};}
+  else{limb([m(d*.2,-2.83),m(ex,ey),m(wx,wy)],.04*s,BONE,40+d);hand(d,wx,wy,0,0);}
  }
  limb([m(0,-2.85),m(.015,-2.6),m(0,-2.4)],.06*s,BONE,60);
  face(...m(0,-2.25),s*(o.head??1),th,o.roll??0,jaw);
+ return front;
 }
 function face(cx,cy,s,th,roll,jaw){
  ctx.save();ctx.translate(cx,cy);ctx.rotate(roll);
@@ -70,10 +80,11 @@ function face(cx,cy,s,th,roll,jaw){
 function father(x,fy,s,o={}){
  const bob=Math.sin(tc*1.6)*.006, m=(a,b)=>[x+a*s,fy+(b+bob)*s];
  const crouch=o.crouch||0, up=crouch*.45;
- for(const d of[-1,1]) limb([m(d*.1,-.9+up),m(d*(.11+.2*crouch),-.45+up*.4),m(d*.12,-.03),m(d*.19,0)],.09*s,"#2c323d",600+d);
+ const wk=o.walk||0;
+ for(const d of[-1,1]){const lift=Math.max(0,Math.sin((o.phase||0)+(d>0?Math.PI:0)))*.1*wk; limb([m(d*.1,-.9+up),m(d*(.11+.2*crouch),-.45+up*.4-lift*.5),m(d*.12,-.03-lift),m(d*.19,-lift)],.09*s,"#2c323d",600+d);}
  poly([m(-.25,-1.47+up),m(.25,-1.47+up),m(.2,-.82+up),m(-.2,-.82+up)],"#6b5a46",620);
- const hl=o.handL||[-.3,-.78], hr=o.handR||[.3,-.78];
- for(const [d,h] of[[-1,hl],[1,hr]]){limb([m(d*.24,-1.42+up),m((d*.24+h[0])/2+d*.06,(-1.42+h[1])/2+up),m(h[0],h[1]+up)],.075*s,"#6b5a46",640+d);oval(...m(h[0],h[1]+up+.03),.05*s,.05*s,SKIN,4);}
+ const hl=o.handL||[-.3,-.78+up], hr=o.handR||[.3,-.78+up];
+ for(const [d,h] of[[-1,hl],[1,hr]]){limb([m(d*.24,-1.42+up),m((d*.24+h[0])/2+d*.06,(-1.42+up+h[1])/2),m(h[0],h[1])],.075*s,"#6b5a46",640+d);oval(...m(h[0],h[1]+.03),.05*s,.05*s,SKIN,4);}
  limb([m(0,-1.5+up),m(0,-1.58+up)],.08*s,SKIN,660);
  const [hx,hy]=m(o.tilt||0,-1.7+up), r=.125*s;
  if(o.back){oval(hx,hy,r,r*1.15,"#2a1e17",5);return;}
@@ -81,14 +92,14 @@ function father(x,fy,s,o={}){
  ctx.beginPath();ctx.ellipse(hx,hy-r*.55,r*1.03,r*.65,0,Math.PI,0);ctx.fillStyle="#2a1e17";ctx.fill();
  const g=(o.gaze||0)*r*.14, wide=o.wide||0;
  for(const d of[-1,1]){const ex=hx+d*r*.42,ey=hy-r*.02;
-  if(wide>.2){oval(ex,ey,r*.19,r*(.14+.08*wide),"#e8e4da",3);oval(ex+g,ey,r*.07,r*.07,INK,0);}else oval(ex+g,ey,r*.09,r*.11,INK,0);
+  if(!wide&&blink(1.3)) path([[ex-r*.1,ey],[ex+r*.1,ey]],4,INK,665+d,1); else if(wide>.2){oval(ex,ey,r*.19,r*(.14+.08*wide),"#e8e4da",3);oval(ex+g,ey,r*.07,r*.07,INK,0);}else oval(ex+g,ey,r*.09,r*.11,INK,0);
   path([[ex-r*.2,ey-r*(.25+.12*wide)],[ex+r*.2,ey-r*(.29+.12*wide)+d*(o.frown||0)*r*.1]],4,INK,670+d,1);}
  if(wide>.5) oval(hx,hy+r*.55,r*.14,r*.2*wide,"#160b09",3); else path([[hx-r*.25,hy+r*.52],[hx+r*.25,hy+r*.52]],4,"#1a0e0c",690,1);
 }
 
 // ---------- bedroom ----------
 function room(o){
- box(-20,-20,1120,1340,"#4b5a78",1,0);box(-20,1300,1120,640,"#3b302c",2,6);
+ box(-600,-600,2280,1900,"#4b5a78",1,0);box(-600,1300,2280,1220,"#3b302c",2,6);
  for(let i=1;i<9;i++)path([[540+(i-4.5)*135,1300],[540+(i-4.5)*330,1920]],3,"rgba(0,0,0,.4)",700+i);
  hatch(0,0,1080,1250,110,800);
  // window + moon
@@ -105,7 +116,7 @@ function room(o){
  box(810,420,240*(1-dr*.88),890,"#715b4c",31,7);
  if(dr<.5)oval(1015,880,14,14,"#c8b374",4);
  // night light
- box(748,1190,50,66,"#cfc9ba",40,4);oval(773,1186,26,30,o.lamp?"#ffe9a8":"#8d8a80",4);
+ box(NX-28,NY,56,62,"#cfc9ba",40,4);if(o.lamp){const g=ctx.createRadialGradient(NX,NY-6,4,NX,NY-6,110);g.addColorStop(0,"rgba(255,225,140,.85)");g.addColorStop(1,"rgba(255,225,140,0)");ctx.fillStyle=g;ctx.fillRect(NX-110,NY-116,220,220);}oval(NX,NY-6,31,37,o.lamp?"#ffe9a8":"#8d8a80",5);
 }
 function bed(o={}){
  box(50,900,70,460,"#4a3128",50);box(720,1080,55,280,"#4a3128",51);
@@ -118,17 +129,17 @@ function bed(o={}){
  const hx=262,hy=1038;oval(hx,hy,72,68,"#3a2418",5);oval(hx+10,hy+10,56,58,SKIN,5);
  ctx.beginPath();ctx.ellipse(hx+2,hy-28,62,34,-.15,Math.PI,0);ctx.fillStyle="#3a2418";ctx.fill();
  for(const d of[-1,1]){const ex=hx+12+d*22,ey=hy+10;
-  if(o.open){oval(ex,ey,8,10,INK,0);}else path([[ex-11,ey],[ex,ey+6],[ex+11,ey]],4,INK,80+d,1);}
+  if(o.open&&!blink(0)){oval(ex,ey,8,10,INK,0);}else path([[ex-11,ey],[ex,ey+6],[ex+11,ey]],4,INK,80+d,1);}
  if(o.mouth) oval(hx+12,hy+40,9,3+o.mouth*11,"#200d0c",3); else path([[hx+2,hy+38],[hx+12,hy+(o.smile?45:40)],[hx+22,hy+38]],4,INK,85,1);
- if(o.point>0){const u=o.point;const a=[360,1130],e=[mix(430,500,u),mix(1170,1020,u)],h=[mix(500,690,u),mix(1180,940,u)];
+ if(o.point>0){const u=o.point;const a=[318,1112],e=[mix(345,480,u),mix(1150,1040,u)],h=[mix(370,665,u),mix(1150,955,u)];
   limb([a,e,h],30,"#d9a9b4",90);oval(h[0],h[1],19,17,SKIN,4);limb([h,[h[0]+50*u+12,h[1]-22*u]],9,SKIN,95);}
 }
 // darkness with light holes
 function darkness(a,lights){
- dx.globalCompositeOperation="source-over";dx.clearRect(0,0,1080,1920);dx.fillStyle=`rgba(2,3,8,${a})`;dx.fillRect(0,0,1080,1920);
- dx.globalCompositeOperation="destination-out";
- for(const [x,y,r,s] of lights){if(s<=0)continue;const g=dx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(0,0,0,${s})`);g.addColorStop(.55,`rgba(0,0,0,${s*.7})`);g.addColorStop(1,"rgba(0,0,0,0)");dx.fillStyle=g;dx.fillRect(x-r,y-r,r*2,r*2);}
- ctx.drawImage(dk,0,0);
+ dx.setTransform(1,0,0,1,0,0);dx.globalCompositeOperation="source-over";dx.clearRect(0,0,2280,3120);dx.fillStyle=`rgba(2,3,8,${a})`;dx.fillRect(0,0,2280,3120);
+ dx.globalCompositeOperation="destination-out";dx.setTransform(1,0,0,1,600,600);
+ for(const [x,y,r,s] of lights){if(s<=0)continue;const g=dx.createRadialGradient(x,y,0,x,y,r*1.15);g.addColorStop(0,`rgba(0,0,0,${s})`);g.addColorStop(.4,`rgba(0,0,0,${s*.8})`);g.addColorStop(.7,`rgba(0,0,0,${s*.38})`);g.addColorStop(1,"rgba(0,0,0,0)");dx.fillStyle=g;dx.fillRect(x-r*1.15,y-r*1.15,r*2.3,r*2.3);}
+ ctx.drawImage(dk,-600,-600);
  ctx.globalCompositeOperation="lighter";
  for(const [x,y,r,s,warm] of lights){if(!warm||s<=0)continue;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,185,90,${.22*s})`);g.addColorStop(1,"rgba(255,185,90,0)");ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
  ctx.globalCompositeOperation="source-over";
@@ -138,15 +149,19 @@ function cam(cx,cy,z){ctx.translate(540,960);ctx.scale(z,z);ctx.translate(-cx,-c
 const between=(a,b)=>T>=a&&T<b?1:0;
 
 // ---------- scenes ----------
-function s1(){ // plug in the light, lamp off, motion test
- const lampOn=T<4.6, nl=between(2.9,3.6)*0+between(5.2,7.2)+between(8.1,9);
- cam(mix(600,520,sm(0,9,T)),mix(1000,930,sm(0,9,T)),mix(1.12,1.04,sm(0,9,T)));
- room({lamp:nl,moon:.3});bed({open:true,smile:T>5.4});
- const kneel=1-sm(3.4,4.2,tc);
- const wave=T>5&&T<7.2?Math.sin(tc*11)*.2:0;
- const reach=sm(1,2.2,tc)*(1-sm(3.2,3.6,tc));
- father(890,1560,430,{crouch:kneel,handL:T<3.6?[mix(-.3,-.32,reach),mix(-.78,-1.05,reach)]:(T<4.9?[mix(-.3,-.5,sm(4,4.5,tc)),mix(-.78,-1.2,sm(4,4.5,tc))]:(T<7.3?[-.55+wave,-1.55]:[-.3,-.78])),gaze:-1});
- darkness(lampOn?.18:.84,[[773,1186,760,flick(nl,T<8?5.2:8.1),1],[200,540,330,.5,0]]);
+function s1(){
+ const lampOn=T<4.6, nl=between(5.2,7.3)+between(8.1,9);
+ cam(mix(600,540,sm(0,9,T)),mix(980,920,sm(0,9,T)),mix(1.14,1.05,sm(0,9,T)));
+ room({lamp:nl,moon:.3});
+ box(752,830,48,64,"#cfc9ba",45,4);oval(776,T<4.6?848:876,8,11,"#555",3);
+ bed({open:true,smile:T>5.4});
+ const crouch=.55*(1-sm(3.4,4.1,tc));
+ const rest=[-.38,-.8], plug=[-.265,-1.32], sw=[-.265,-1.63], up=[-.55,-1.55], down=[-.3,-.78];
+ let h=kf(tc,[[0,rest],[.8,rest],[1.8,plug],[2.9,plug],[3.6,down],[4.0,down],[4.55,sw],[4.7,sw],[5.0,up],[7.2,up],[7.6,down],[7.8,down],[8.1,up],[9,up]]);
+ const amp=sm(4.9,5.2,tc)*(1-sm(7.0,7.3,tc))+sm(7.9,8.1,tc);
+ h=[h[0]+Math.sin(tc*11)*.17*amp,h[1]+Math.cos(tc*11)*.04*amp];
+ father(890,1560,430,{crouch,handL:h,gaze:T<4?-1:-.8});
+ darkness(lampOn?.18:.82,[[NX,NY,760,flick(nl,T<8?5.2:8.1),1],[200,540,330,.5,0]]);
 }
 function s2(){ // a week of sleep
  const u=(T-9)/7*7, night=Math.floor(u);
@@ -158,37 +173,42 @@ function s2(){ // a week of sleep
 function clockFace(x,y){oval(x,y,95,95,"#d8d3c4",9);for(let i=0;i<12;i++){const a=i*Math.PI/6;path([[x+Math.sin(a)*72,y-Math.cos(a)*72],[x+Math.sin(a)*84,y-Math.cos(a)*84]],4,INK,i,1);}
  const h=(2+14/60)/12*6.283,m=14/60*6.283;path([[x,y],[x+Math.sin(h)*46,y-Math.cos(h)*46]],11,INK,20,1);path([[x,y],[x+Math.sin(m)*70,y-Math.cos(m)*70]],7,INK,21,1);
  const s=Math.floor(T)/60*6.283;path([[x,y],[x+Math.sin(s)*74,y-Math.cos(s)*74]],3,"#9c2b22",22,1);}
-function s3(){ // 2:14, glow under the door
- cam(540,mix(960,1090,sm(16,24,T)),mix(1,1.25,sm(19,24,T)));
- box(-20,-20,1120,1450,"#3f5248",1,0);box(-20,1420,1120,520,"#2c2826",2,6);hatch(0,0,1080,1380,120,1200);
+function s3(){
+ cam(540,mix(940,1060,sm(16,24,T)),mix(1,1.22,sm(19,24,T)));
+ box(-600,-600,2280,2030,"#3f5248",1,0);box(-600,1420,2280,1100,"#2c2826",2,6);hatch(0,0,1080,1380,120,1200);
  clockFace(190,480);
- box(330,400,460,1025,"#4a3a31",30,10);box(365,440,390,985,"#6c5445",31,7);box(410,500,300,330,"#5f4a3d",32,4);box(410,920,300,400,"#5f4a3d",33,4);oval(710,940,24,24,"#c8b374",5);
+ box(330,400,460,1025,"#4a3a31",30,10);box(365,440,390,985,"#6c5445",31,7);box(410,500,300,330,"#5f4a3d",32,4);box(410,920,300,400,"#5f4a3d",33,4);oval(710,1010,24,24,"#c8b374",5);
+ const open=sm(23.4,24,T);
+ if(open>0){ctx.fillStyle=`rgba(255,205,120,${.95*open})`;ctx.fillRect(365,444,6+30*open,978);}
  const g=sm(17.2,17.6,T)*(.85+.15*Math.sin(T*9))*flick(1,17.2);
- const walk=sm(19,22,tc), r=sm(22.2,23.4,tc);
- father(mix(1200,800,walk),1800,520,{back:true,handL:[mix(-.3,-.17,r),mix(-.78,-1.02,r)]});
- darkness(.8,[[190,480,200,.8,0],[560,1425,560,g*.95,1],[880,1200,420,.35*walk,0]]);
+ const walk=sm(18.8,22,tc), r=sm(22.2,23.2,tc);
+ father(mix(1500,800,walk),1600,520,{back:true,walk:sm(18.8,19.3,tc)*(1-sm(21.5,22,tc)),phase:tc*7,handL:[mix(-.3,-.173,r),mix(-.78,-1.13,r)]});
+ darkness(.8,[[190,480,200,.8,0],[560,1425,560,g*.95,1],[760,1000,430,.45*walk,0],[370,900,420,open*.8,1]]);
  ctx.globalCompositeOperation="lighter";ctx.fillStyle=`rgba(255,200,110,${.85*g})`;ctx.fillRect(370,1416,380,12);ctx.globalCompositeOperation="source-over";
+ if(T>17.8&&T<21){const u=(T-17.8)/3.2;for(const o of[0,46]){ctx.fillStyle="rgba(12,6,2,.85)";ctx.beginPath();ctx.ellipse(mix(720,390,u)+o+Math.sin(tc*5+o)*14,1422,24,9,0,0,7);ctx.fill();}}
 }
+function doorway(o){ctx.save();ctx.beginPath();ctx.rect(810,420,240,890);ctx.clip();box(810,420,240,890,"#1d2622",35,0);father(932,1300,430,Object.assign({handL:[-.24,-.78],handR:[.24,-.78]},o));ctx.restore();}
 function s4(){ // she is perfectly still, click
- const nl=T<29.5?1:0, z=sm(26,29,T);
- cam(mix(540,300,z),mix(960,1050,z),mix(1.02,2.1,z)-0.9*sm(30,31.5,T));
- room({lamp:nl,moon:.8,door:sm(24.3,25.8,T),doorIn:()=>{box(810,420,240,890,"#1d2622",35,0);father(945,1300,470,{gaze:-1,handR:[.3,-.8]});}});
+ const nl=T<29.5?1:0, z=sm(25.8,27.6,T), back=sm(28.2,29.3,T);
+ cam(mix(mix(540,300,z),560,back),mix(mix(960,1050,z),940,back),mix(mix(1.02,2.1,z),1.06,back));
+ const door=sm(24.3,25.8,T)*(1-sm(31.6,32.9,T));
+ room({lamp:nl,moon:.8,door,doorIn:()=>doorway({gaze:T<29.6?-1:mix(-1,-.2,sm(29.6,30.2,tc)),wide:T>29.6&&T<31.4?.35:0,tilt:.03*sm(30,30.8,tc)})});
  bed({still:true});
- darkness(.88,[[773,1186,780,nl,1],[930,820,330,.55,0],[200,540,300,.35,0],[270,1030,220,.25,0]]);
+ darkness(.88,[[NX,NY,780,nl,1],[930,820,330,.55,0],[200,540,300,.35,0],[270,1030,220,.25,0]]);
 }
 function s5(){ // next night: something crosses the room
  const lit=T>=34.2?1:0;
  cam(540,940,mix(1.0,1.1,sm(33,45,T)));
- room({lamp:lit,moon:.95,door:1,doorIn:()=>{box(810,420,240,890,"#1b231f",35,0);father(940,1310,470,{gaze:-1,wide:sm(38,39,T),handR:[.3,-.8]});}});
+ room({lamp:lit,moon:.95,door:1,doorIn:()=>doorway({gaze:T<37.6?-.3:-1,wide:sm(38,39,T)})});
  // corner: hand, closet: face, foot of bed: all of it
- if(T<37.6){creature(190,1500,360,{th:-.5,jaw:.05,spread:.15});}
+ if(T<37.6){creature(mix(180,260,sm(34.2,37.6,tc)),1500,360,{th:mix(-1.1,0,sm(35,36.6,tc)),jaw:.05,spread:.15});}
  else if(T<41){creature(560,1330,300,{th:mix(1.3,0,sm(38.6,40.6,tc)),noLegs:true});}
  bed({});
  if(T>=41){creature(mix(560,640,sm(41,45,tc)),1620,mix(360,400,sm(41,45,tc)),{th:mix(.2,1.25,sm(43,44.5,tc)),roll:.3*sm(42,44,tc),spread:.1});}
  const pos=T<37.6?[200,820]:T<41?[600,700]:[640,930];
  const at=T<37.6?34.2:T<41?37.6:41;
  const on=lit*flick(1,at);
- darkness(.96,[[773,1186,300,on,1],[pos[0],pos[1],T>=41?660:420,on,1],[940,700,230,.45*lit,0],[240,1040,220,.35,0]]);
+ darkness(.96,[[NX,NY,300,on,1],[pos[0],pos[1],T>=41?660:420,on,1],[940,700,230,.45*lit,0],[240,1040,220,.35,0]]);
 }
 function s6(){ // she points; he does not understand
  if(T<50){
@@ -196,28 +216,27 @@ function s6(){ // she points; he does not understand
   room({lamp:1,moon:.95});
   const mo=T>46&&T<47.6?Math.abs(Math.sin(tc*13)):0;
   bed({mouth:mo,point:sm(47.8,49.2,tc)});
-  darkness(.78,[[773,1186,620,.8,1],[290,1040,300,.85,0],[620,980,260,.7,0]]);
+  darkness(.78,[[NX,NY,620,.8,1],[290,1040,300,.85,0],[620,980,260,.7,0]]);
  } else {
   cam(540,mix(760,700,sm(50,52,T)),mix(1,1.15,sm(50,52,T)));
-  box(-200,-400,1480,2600,"#161e1b",1,0);box(200,100,680,1850,"#0b0f0e",2,12);
+  box(-600,-600,2280,3120,"#161e1b",1,0);box(200,100,680,1850,"#0b0f0e",2,12);
   father(540,2150,950,{gaze:Math.sin(tc*2.5),frown:1,tilt:.015*sm(50.5,51.5,tc)});
   darkness(.55,[[540,600,560,.9,0],[120,1700,700,.6,1]]);
  }
 }
-function s7(){ // behind him
- const on=T>=53.4?flick(1,53.4):0, lu=clamp((T-57.6)/1.7,0,1), e=Math.pow(lu,2.2);
+function s7(){
+ const on=T>=53.4?flick(1,53.4):0, lu=clamp((T-57.65)/1.6,0,1), e=Math.pow(lu,2.2);
  const sh=4+26*e;ctx.translate(jit(7)*sh,jit(8)*sh);
  cam(540,mix(880,800,sm(52,57,T)),mix(1.0,1.18,sm(52,57.6,T)));
- box(-20,-20,1120,1960,"#232b33",1,0);
+ box(-600,-600,2280,3120,"#232b33",1,0);
  box(150,60,780,1880,"#3f5248",2,16);hatch(160,80,760,1700,80,1500);
  path([[150,60],[360,520],[360,1350],[150,1940]],6,INK,3);path([[930,60],[720,520],[720,1350],[930,1940]],6,INK,4);path([[360,520],[720,520]],5,INK,5);path([[360,1350],[720,1350]],5,INK,6);
  box(880,1500,46,60,"#cfc9ba",40,4);oval(903,1496,24,28,on?"#ffe9a8":"#8d8a80",4);
- const thing=()=>creature(mix(mix(650,540,sm(54,56,tc)),540,e),mix(1780,900+2.25*mix(540,620,sm(54,57,tc))*2.8,e),mix(540,620,sm(54,57,tc))*(1+1.8*e),{th:mix(1.5,0,sm(54.6,56.4,tc)),roll:.35*sm(55.5,57,tc)*(1-e),jaw:mix(.05,.35,sm(56,57.4,tc))+.65*sm(0,.5,lu),spread:.9*e,head:1+.35*e});
- const dad=()=>father(mix(470,230,e),1900,720,{gaze:sm(55.6,56.6,tc),wide:sm(56,57,tc),handR:[.3,-.8]});
- if(e<.25){thing();
-  // fingers over his shoulder
-  dad();const g=sm(55,56.6,tc);if(g>0){limb([[690,560],[mix(900,760,g),760],[mix(840,640,g),800]],30,BONE,1690);for(let i=0;i<4;i++){const x=545+i*38,w=Math.sin(tc*(4+i)+i*2)*12;limb([[mix(840,640,g),800],[x+10,815+i*6],[x+w*.4,880+i*8],[x-12+w,940+i*10+ (i%2)*20]],17,BONE,1700+i*9);}}}
- else {dad();thing();}
+ const k=mix(540,620,sm(54,57,tc));
+ const thing=()=>T<53.4?null:creature(mix(mix(650,540,sm(54,56,tc)),540,e),mix(1780,900+2.25*k*2.8,e),k*(1+1.8*e),{th:mix(1.5,0,sm(54.6,56.4,tc)),roll:.35*sm(55.5,57,tc)*(1-e),jaw:mix(.05,.35,sm(56,57.4,tc))+.65*sm(0,.5,lu),spread:.9*e,head:1+.35*e,reach:{g:sm(54.6,56.2,tc)*(1-sm(0,.35,lu)),elbow:[850,520],wrist:[712,742]}});
+ const dad=()=>father(mix(470,230,e),1900,720,{gaze:sm(55.6,56.6,tc),wide:sm(56,57,tc)});
+ if(T<57.65){const hand=thing();dad();if(hand)hand();}
+ else{dad();const hand=thing();if(hand)hand();}
  darkness(mix(.9,.55,on),[[903,1496,900,on,1],[620,650,720,on*.9,0],[470,720,420,.55,0]]);
 }
 const SCENES=[[0,s1],[9,s2],[16,s3],[24,s4],[33,s5],[45,s6],[52,s7]];
@@ -227,10 +246,10 @@ function render(t){
  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";ctx.fillStyle="#000";ctx.fillRect(0,0,1080,1920);
  ctx.save();SCENES[i][1]();ctx.restore();
  const v=ctx.createRadialGradient(540,960,350,540,960,1250);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.7)");ctx.fillStyle=v;ctx.fillRect(0,0,1080,1920);
- ctx.globalAlpha=.16;ctx.globalCompositeOperation="overlay";ctx.drawImage(grains[FR%6],0,0,1080,1920);ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+ ctx.globalAlpha=.11;ctx.globalCompositeOperation="overlay";ctx.drawImage(grains[FR%6],0,0,1080,1920);ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
  // dips between scenes
  let f=0;for(const [a] of SCENES.slice(1)){if(a<52)f=Math.max(f,1-Math.abs(T-a)/.35);}
- if(T>=59.35)f=1;
+ if(T>=59.35||(T>=57.56&&T<57.72))f=1;
  if(f>0){ctx.fillStyle=`rgba(0,0,0,${Math.min(1,f)})`;ctx.fillRect(0,0,1080,1920);}
 }
 const tl=gsap.timeline({paused:true}),st={t:0};
