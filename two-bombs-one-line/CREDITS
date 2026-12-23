@@ -1,0 +1,8 @@
+The Man Who Survived Two Atomic Bombs (WAIT RG… WHAT?! FACTS)
+Script and sources: supplied by the channel owner (Nagasaki University testimony; Smithsonian Magazine; Associated Press, 2009).
+Picture: drawn by code in this folder. Line, paper and pen-shadow renderer adapted from the "One-line Drawing" demo of the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar; see its LICENSE).
+Fonts (SIL Open Font License 1.1, texts in fonts/): Caveat (Impallari Type), Sacramento (Astigmatic), both from github.com/google/fonts.
+Voice: Kokoro TTS (Apache-2.0), voice am_michael. A synthetic voice.
+Music: original score (music/score.py), rendered with sampled instruments:
+Samples (CC0): VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)
+Sound effects: synthesised in mix.py.
