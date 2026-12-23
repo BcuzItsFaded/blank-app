@@ -423,7 +423,7 @@ BGd=BG*(10**(gs/20))[:,None]
 out=BGd+VOXr+VOXgw*.6
 out=hp(out[:,0],25,1)[:,None]*np.array([[1,0]])+hp(out[:,1],25,1)[:,None]*np.array([[0,1]])
 out=np.tanh(out/.8)*.8                      # only the loud stingers touch the limiter
-i0=int((k+2.75)*SR); out[i0:]=0
+i0=int((j+3.7)*SR); out[i0:]=0
 out*=.9/np.abs(out).max()
 rv=lambda B,a,b: dbf(np.sqrt((B[int(a*SR):int(b*SR)]**2).mean()))
 lo=[(k,round(rv(VOXr,Ls[k],Ls[k]+Ds[k])-rv(BGd,Ls[k],Ls[k]+Ds[k]),1)) for k in Ls]
