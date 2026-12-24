@@ -1,0 +1,3 @@
+// fast event scan (event times are absolute, so a coarse step finds them all): FILM=<dir> node events_v.js <t0> <t1> <out.json>
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const [,,a,b,out]=process.argv;const br=await chromium.launch({args:['--allow-file-access-from-files']});const p=await br.newPage();await p.goto('file://'+process.env.FILM+'/index.html');await p.waitForFunction('window.READY');
+fs.writeFileSync(out,JSON.stringify(await p.evaluate(([a,b])=>{COLLECT=true;EVSET.clear();for(const g of SEGS)for(const k of [0.03,0.3,0.6,0.9]){const t=g.a+(g.b-g.a)*k;if(t>=a&&t<b)frame(t);}COLLECT=false;return [...EVSET].map(s=>{const [k,v]=s.split('|');return {type:k,t:+v};});},[+a,+b])));await br.close();})();
