@@ -1,0 +1,200 @@
+[
+ {
+  "who": "scientist",
+  "start": 2.2,
+  "end": 7.29,
+  "text": "You've spent eighty thousand dollars, to visit April seventeenth, twenty twenty six?"
+ },
+ {
+  "who": "scientist",
+  "start": 7.84,
+  "end": 9.19,
+  "text": "What happened that day?"
+ },
+ {
+  "who": "maya",
+  "start": 9.54,
+  "end": 10.62,
+  "text": "Nothing special."
+ },
+ {
+  "who": "scientist",
+  "start": 10.97,
+  "end": 13.55,
+  "text": "You understand you only get one trip?"
+ },
+ {
+  "who": "maya",
+  "start": 13.85,
+  "end": 14.53,
+  "text": "I know."
+ },
+ {
+  "who": "lucy",
+  "start": 19.0,
+  "end": 21.33,
+  "text": "Please, sweetheart. Mommy's trying."
+ },
+ {
+  "who": "lucy",
+  "start": 23.6,
+  "end": 25.4,
+  "text": "Who are you? How did you get in here?"
+ },
+ {
+  "who": "maya",
+  "start": 27.0,
+  "end": 29.14,
+  "text": "Please don't scream. I'm here to help."
+ },
+ {
+  "who": "maya",
+  "start": 31.7,
+  "end": 34.33,
+  "text": "Her stomach hurts. She needs to be held upright."
+ },
+ {
+  "who": "maya",
+  "start": 35.9,
+  "end": 38.2,
+  "text": "Try rubbing her back, in little circles."
+ },
+ {
+  "who": "lucy",
+  "start": 42.6,
+  "end": 44.28,
+  "text": "I haven't slept in three days."
+ },
+ {
+  "who": "maya",
+  "start": 45.0,
+  "end": 45.82,
+  "text": "I know."
+ },
+ {
+  "who": "lucy",
+  "start": 47.6,
+  "end": 49.78,
+  "text": "Her father left before she was born."
+ },
+ {
+  "who": "lucy",
+  "start": 50.9,
+  "end": 54.21,
+  "text": "I can't afford this apartment. I don't know what I'm doing."
+ },
+ {
+  "who": "lucy",
+  "start": 55.5,
+  "end": 57.16,
+  "text": "What if she grows up hating me?"
+ },
+ {
+  "who": "maya",
+  "start": 57.8,
+  "end": 58.52,
+  "text": "She won't."
+ },
+ {
+  "who": "lucy",
+  "start": 59.2,
+  "end": 60.8,
+  "text": "How could you possibly know that?"
+ },
+ {
+  "who": "lucy",
+  "start": 67.1,
+  "end": 68.69,
+  "text": "My grandmother gave me that."
+ },
+ {
+  "who": "maya",
+  "start": 69.5,
+  "end": 72.19,
+  "text": "You'll give it to your daughter, on her eighteenth birthday."
+ },
+ {
+  "who": "maya",
+  "start": 73.6,
+  "end": 75.68,
+  "text": "The night before she leaves for college."
+ },
+ {
+  "who": "lucy",
+  "start": 76.5,
+  "end": 77.31,
+  "text": "Maya?"
+ },
+ {
+  "who": "maya",
+  "start": 78.0,
+  "end": 79.08,
+  "text": "Hi, Mom."
+ },
+ {
+  "who": "lucy",
+  "start": 81.0,
+  "end": 82.11,
+  "text": "You're beautiful."
+ },
+ {
+  "who": "lucy",
+  "start": 84.6,
+  "end": 85.88,
+  "text": "Did I do okay?"
+ },
+ {
+  "who": "maya",
+  "start": 86.3,
+  "end": 90.32,
+  "text": "You worked two jobs. You never missed a birthday. You taught me how to drive."
+ },
+ {
+  "who": "maya",
+  "start": 91.6,
+  "end": 94.21,
+  "text": "You even learned how to braid my hair, from YouTube."
+ },
+ {
+  "who": "lucy",
+  "start": 94.8,
+  "end": 95.71,
+  "text": "Are you happy?"
+ },
+ {
+  "who": "maya",
+  "start": 96.2,
+  "end": 97.36,
+  "text": "Because of you."
+ },
+ {
+  "who": "lucy",
+  "start": 98.5,
+  "end": 100.15,
+  "text": "Why did you come back to this day?"
+ },
+ {
+  "who": "maya",
+  "start": 100.9,
+  "end": 102.35,
+  "text": "I found your old diary."
+ },
+ {
+  "who": "maya",
+  "start": 103.6,
+  "end": 106.63,
+  "text": "You wrote that today was the loneliest day of your life."
+ },
+ {
+  "who": "maya",
+  "start": 107.8,
+  "end": 109.8,
+  "text": "I just wanted you to know how it turned out."
+ },
+ {
+  "who": "scientist",
+  "start": 112.6,
+  "end": 114.3,
+  "text": "Did you get to say goodbye?"
+ }
+]
