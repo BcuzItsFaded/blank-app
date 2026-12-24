@@ -1,5 +1,5 @@
 1
-00:00:08,000 --> 00:00:13,872
+00:00:08,000 --> 00:00:13,650
 Peripheral test, Elena. Eyes locked straight ahead on the orange dot.
 
 2
@@ -7,7 +7,7 @@ Peripheral test, Elena. Eyes locked straight ahead on the orange dot.
 Every time you see a flash of light at the edges, click.
 
 3
-00:00:34,600 --> 00:00:38,266
+00:00:34,600 --> 00:00:38,150
 Good. You’re doing great. Keep your chin down.
 
 4
@@ -35,7 +35,7 @@ Elena. If you stop responding, we have to repeat the test.
 All done. Sorry about the glare—that machine gets people jittery.
 
 10
-00:02:25,000 --> 00:02:28,484
+00:02:25,000 --> 00:02:28,350
 God, I... I thought something was in here with me.
 
 11
