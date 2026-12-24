@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .cap { position: absolute; left: 130px; width: 820px; top: 1075px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; font: 400 70px/80px Bangers; letter-spacing: .02em; }
+    .cap span { display: inline-block; -webkit-text-stroke: 16px #140d1c; paint-order: stroke fill; }
+    .tag { position: absolute; left: 340px; width: 400px; top: 1400px; height: 50px; text-align: center; font: 400 42px/50px Bangers; letter-spacing: .04em; color: #fff; opacity: .8; -webkit-text-stroke: 9px #140d1c; paint-order: stroke fill; }
+    .host { color: #c9f06a; } .al { color: #ffd45a; } .ghost { color: #ff6a5a;  }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-h1" class="clip cap host" data-start="1.60" data-duration="3.60"><span id="cap-h1-t">Kh-kh-kh-SSSS-AAAAHHH!</span></div>
+    <div id="cap-h2" class="clip cap host" data-start="6.00" data-duration="2.26"><span id="cap-h2-t">Welcome back,<br>night owls!</span></div>
+    <div id="cap-h3" class="clip cap host" data-start="8.30" data-duration="2.34"><span id="cap-h3-t">Ever check into a motel</span></div>
+    <div id="cap-h3b" class="clip cap host" data-start="10.64" data-duration="2.02"><span id="cap-h3b-t">and feel like someone’s<br>still in the room?</span></div>
+    <div id="cap-h4" class="clip cap host" data-start="12.80" data-duration="1.32"><span id="cap-h4-t">Relax...</span></div>
+    <div id="cap-h5" class="clip cap host" data-start="14.20" data-duration="2.46"><span id="cap-h5-t">they just never<br>checked out.</span></div>
+    <div id="cap-v1" class="clip cap ghost" data-start="74.00" data-duration="2.71"><span id="cap-v1-t">You took my<br>rent money, Nora.</span></div>
+    <div id="cap-h6" class="clip cap host" data-start="111.30" data-duration="2.90"><span id="cap-h6-t">EEEEE-AAAAHHH-kh-kh!</span></div>
+    <div id="cap-h7" class="clip cap host" data-start="115.20" data-duration="3.24"><span id="cap-h7-t">Guess Nora finally got<br>a room with a view—</span></div>
+    <div id="cap-h8" class="clip cap host" data-start="118.45" data-duration="1.90"><span id="cap-h8-t">straight from<br>the floorboards!</span></div>
+    <div id="cap-h9" class="clip cap host" data-start="120.50" data-duration="1.74"><span id="cap-h9-t">Don’t forget to<br>leave the light on</span></div>
+    <div id="cap-h9b" class="clip cap host" data-start="122.24" data-duration="1.56"><span id="cap-h9b-t">kiddies...</span></div>
+    <div id="page-tag" class="clip tag" data-start="0" data-duration="126.4">No Sleeps Here</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-h1-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},1.60);
+    tl.fromTo("#cap-h2-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},6.00);
+    tl.fromTo("#cap-h3-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},8.30);
+    tl.fromTo("#cap-h3b-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},10.64);
+    tl.fromTo("#cap-h4-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},12.80);
+    tl.fromTo("#cap-h5-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},14.20);
+    tl.fromTo("#cap-v1-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},74.00);
+    tl.fromTo("#cap-h6-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},111.30);
+    tl.fromTo("#cap-h7-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},115.20);
+    tl.fromTo("#cap-h8-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},118.45);
+    tl.fromTo("#cap-h9-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},120.50);
+    tl.fromTo("#cap-h9b-t",{scale:.7,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},122.24);
+    tl.set({}, {}, 129.6);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

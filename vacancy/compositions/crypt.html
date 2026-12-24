@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #140d1c; }
+    #crypt-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    
+  </style>
+  <div id="root" data-composition-id="crypt" data-width="1080" data-height="1920">
+    <canvas id="crypt-cv" width="1080" height="1920"></canvas>
+    
+  </div>
+  <script>
+(function () {
+  const O = window.OT, S = O.sets, W = O.motel, { K, clamp, noise, hash } = O;
+  const cues = [['h1', 1.6], ['h2', 6.0], ['h3', 8.3], ['h4', 12.8], ['h5', 14.2]], OUT = 16.7;
+  O.mount('crypt', 'crypt-cv', 19.4, (t, c) => {
+    c.fillStyle = '#030107'; c.fillRect(0, 0, 1080, 1920);
+    const sh = t > 1.6 && t < 4.6, jag = sh ? noise(t * 24) : 0, op = Math.max(O.talk(t, cues) * (sh ? 1.25 : 1), sh ? 0.45 : 0), b = W.bolt(t, [0.25, 8.2]);
+    if (t < OUT) {
+      const up = K(t, [1.2, 1], [1.55, 0, 'back']), lit = K(t, [0, 0.12], [1.2, 0.2], [1.5, 1, 'out'], [16.3, 1], [OUT, 0.05]) * (0.93 + 0.09 * noise(t * 9)), z = K(t, [0, 1.5], [1.2, 1.55], [1.6, 2.0, 'back'], [4.6, 2.1, 'lin'], [5.8, 1.5], [6.0, 1.15, 'back'], [8.0, 1.2, 'lin'], [8.4, 1.4, 'io'], [12.4, 1.5, 'lin'], [12.8, 1.75, 'back'], [16.6, 2.0, 'lin']), cy = K(t, [0, 780], [1.6, 640], [5.8, 700], [6.0, 750], [8.4, 700], [12.8, 650]);
+      O.cam(540 + jag * 6, cy, z, noise(t * 0.4) * 0.012 + jag * 0.01, () => {
+        S.crypt(t, b); S.fog(t, 1080, 0.3); O.glow(150, 1000, 620, '#ffa040', 0.6); O.rim('rgba(255,180,90,.6)');
+        O.host({ t, x: 520, y: 640 + up * 330, s: 1.13, open: op, hx: noise(t * 0.7, 3) * 8 + jag * 10, hy: jag * 12 + noise(t * 0.9, 5) * 5 - op * 9 + up * 60, r: K(t, [0, 0.4], [1.2, 0.35], [1.55, -0.08, 'back'], [4.4, -0.12], [5.8, 0], [6.1, 0.08, 'back'], [8.2, 0.02], [8.5, -0.07, 'back'], [10.3, 0.06], [12.6, 0], [12.9, 0.1, 'back'], [14.2, 0.05], [16, -0.06]) + jag * 0.03, turn: K(t, [8.2, 0], [9, -0.4], [10.3, 0.4], [12.6, 0]), ex: K(t, [9, 0], [9.4, -0.8], [10.4, -0.8], [10.8, 0.9], [12.2, 0.9], [12.6, 0]), lid: K(t, [4.8, 0], [5.8, 0.15], [12.4, 0.15], [12.9, 0.42], [14.2, 0.35], [15.4, 0.1]), wink: 0.38, brow: K(t, [1.5, 24], [5.6, 14], [6.0, 20, 'back'], [8.4, 8], [12.8, 4], [15, 14]) + op * 5 });
+        const o2 = K(t, [0, [250, 980]], [1.4, [220, 720], 'back'], [5.6, [250, 780]], [6.0, [190, 700], 'back'], [7.9, [220, 760]], [8.5, [250, 760], 'back'], [12.4, [260, 800]], [12.9, [270, 880], 'back'], [14.2, [270, 880]], [14.6, [240, 760], 'back']); O.arm(310, 1110, o2[0] - 14, o2[1] + 22, -34, 74, '#46285f'); O.hand(o2[0], o2[1], jag * 0.1, 'claw', '#ece0bb', 1.35, { bone: 1 });
+        const o1 = K(t, [0, [830, 980]], [1.4, [850, 740], 'back'], [5.6, [820, 800]], [6.0, [880, 700], 'back'], [7.9, [860, 760]], [8.5, [840, 820]], [12.8, [830, 860]], [14.6, [860, 760], 'back']); O.arm(740, 1110, o1[0] - 4, o1[1] + 20, 40, 74, '#46285f'); O.hand(o1[0], o1[1], 0.1, 'claw', '#ece0bb', 1.35, { bone: 1, flip: -1 });
+        O.rim(null); S.coffin(); S.candle(120, 1184, 140, t, 1); if (sh) for (let i = 0; i < 16; i++) { const u = (t * 1.1 + hash(i)) % 1; c.fillStyle = `rgba(230,210,170,${0.6 * (1 - u)})`; c.beginPath(); c.arc(60 + hash(i + 3) * 960, 1178 - u * 90 * hash(i + 5), 5 + u * 9, 0, 7); c.fill(); }
+      });
+      O.vignette(520, 780, 300 + 260 * lit, 700 + 640 * lit, '#050209', 1); O.full('#030107', 1 - clamp(lit * 1.05));
+    } else {
+      O.boil(null); const on = t < 17.0 ? 0 : t < 17.1 ? 1 : t < 17.25 ? 0.1 : t < 17.35 ? 1 : t < 17.5 ? 0.15 : 1, k = 1 + (t - 17) * 0.02; W.rain(t, 60, 0.25);
+      O.at(540, 700, -0.03, k, () => { for (const q of [-230, 230]) O.ln([[q, 160], [q, 1300]], 34, '#262a38', 0); O.paint(O.rect(-450, -170, 900, 330, 3), '#1c2434', { sh: 20, lw: 12 }); O.text('VACANCY', 0, 6, 226, O.mixc('#3a141c', '#ff4040', on), { font: 'Creepster', lw: 26, ink: '#2a060c' }); if (on > 0.3) { O.text('VACANCY', 0, 6, 226, '#ff8a78', { font: 'Creepster', lw: 0 }); O.glow(0, 0, 820, '#ff2030', 0.6 * on * (noise(t * 13, 4) > 0.72 ? 0.5 : 1)); } });
+      W.rain(t + 3, 40, 0.4); O.full('#030107', K(t, [19.1, 0], [19.35, 1]));
+    }
+  });
+})();
+
+  </script>
+</template>
