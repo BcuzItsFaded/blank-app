@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #reunion-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sub p { position: absolute; left: 50px; right: 50px; bottom: 690px; text-align: center; font-family: "EB Garamond", serif; font-weight: 600; font-size: 80px; line-height: 1.08; color: #fff4dc; text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.9), 0 3px 4px rgba(0, 0, 0, 0.9); }
+    .sub p.loud { font-size: 150px; }
+    .sub p.dead { font-size: 104px; font-style: italic; color: #c9efff; }
+  </style>
+  <div id="root" data-composition-id="reunion" data-width="1080" data-height="1920">
+    <canvas id="reunion-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="reunion-sub0" class="clip sub" data-start="1" data-duration="1.7" data-track-index="1"><p id="reunion-line0">I thought you left me.</p></div>
+    <div id="reunion-sub1" class="clip sub" data-start="3" data-duration="2.1" data-track-index="2"><p id="reunion-line1">I would never leave you.</p></div>
+    <div id="reunion-sub2" class="clip sub" data-start="6.6" data-duration="1.8" data-track-index="3"><p id="reunion-line2">Why are you so cold?</p></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, seg, frac, hash, rng, noise, layer, vgrad, poly, soft, glow, mist, flicker, bonfire, cam, scene, P, limb, palm, man, snow, gloom, NARA, MUM, FATHER, ELDER, FOLK, DROWNED, at, toy, stormSky, streaks, veil, land, bank, lake, step, topIce, topIceFront, face, crack, section, swimmer, bones, shards, hut, dog, camp } = Art;
+      const talk = (t, a, d) => (t > a + 0.04 && t < a + d ? 0.16 + 0.55 * Math.abs(Math.sin(t * 10.5)) : 0);
+      const subs = (tl) => {
+        tl.fromTo("#reunion-line0", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 1);
+        tl.fromTo("#reunion-line1", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 3);
+        tl.fromTo("#reunion-line2", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 6.6);
+      };
+
+      const hug = (c, t) => {
+        const u = t - 14, go = seg(u, 0.05, 0.6); land(c, t, 200, { wild: 0.6, up: 60 }); lake(c, 1250); bank(c, 1520, "#c4d3ea", "#4a618c", 8); veil(c, t, 0.2); cam(c, 1.02 + u * 0.022, 0, -190, () => {
+          const mx = 700, nx = lerp(250, 445, go); man(c, mx, 1690, 3.3, { ...MUM, t, dir: -1, hip: [0, -58], feet: [[-44, 0], [34, 0]], lean: 10, tilt: 12, smile: 1, closed: t < 17, look: [0.8, 0.5], breath: 0.5, mouth: talk(t, 17.0, 1.7), hands: [[lerp(70, 88, go), -96], [40, -90]] });
+          man(c, nx, 1700, 3.2, { ...NARA, t, gait: 1 - go, phase: t * 9, lean: 6, tilt: -14, tears: 1, closed: t > 16.7, look: [1, -0.6], mouth: talk(t, 15.0, 1.4), hands: [[84, -160], [70, -138]] });
+          limb(c, mx - 75, 1250, nx - 70, 1440, 200, 180, 1, 56, 44, MUM.skin); }, 560, 1100); snow(c, t, 110, 3, { wind: -160, fall: 130 });
+      };
+      const sleeve = (c, x0, y0, x1, y1, w, col, trim) => { c.save(); c.translate(x1, y1); c.rotate(Math.atan2(y1 - y0, x1 - x0)); const L = Math.hypot(x1 - x0, y1 - y0); for (const [k, off, ww] of [[trim, 26, w * 1.12], [col, -34, w]]) { c.fillStyle = k; c.beginPath(); c.moveTo(-L, -ww / 2); for (let i = 0; i <= 14; i++) c.lineTo(off + (i % 2 ? 26 : -12), -ww / 2 + (ww * i) / 14); c.lineTo(-L, ww / 2); c.fill(); } c.restore(); };
+      const hold = (c, t) => { // a small warm hand, a large cold one
+        const u = t - 19.3, cl = seg(u, 0.1, 0.8), fr = seg(u, 1.0, 3.0); land(c, t, 220, { wild: 0.6, up: 120 }); lake(c, 1240); soft(c, 540, 900, 700, 700, "120,165,215", 0.35); cam(c, 1.02 + u * 0.03, 0, 0, () => {
+          const X = 540, Y = 860, gx = lerp(150, 0, cl); limb(c, 1250, 300, X + 130 + gx, Y - 40, 460, 420, 1, 250, 150, MUM.skin); limb(c, -160, 1560, X - 100, Y + 70, 480, 420, -1, 170, 104, NARA.skin); sleeve(c, -80, 1340, 190, 1085, 210, NARA.fur[1], NARA.collar); sleeve(c, 1180, 60, 800, 560, 300, MUM.fur[1], MUM.collar);
+          c.lineCap = "round"; c.strokeStyle = c.fillStyle = NARA.skin; c.beginPath(); c.ellipse(X - 46, Y + 34, 96, 74, -0.5, 0, TAU); c.fill(); c.lineWidth = 42; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(X - 20 + i * 5, Y + 60 - i * 30); c.lineTo(X + 72 + i * 4, Y + 30 - i * 32); c.stroke(); }
+          c.strokeStyle = c.fillStyle = MUM.skin; c.beginPath(); c.ellipse(X + 118 + gx, Y - 26, 118, 96, 0.5, 0, TAU); c.fill(); c.lineWidth = 56; for (let i = 0; i < 4; i++) { const bx = X + 96 + gx - i * 8, by = Y - 92 + i * 48; c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(X - 10 + gx - i * 5, by - 14, X - 74 + gx * 0.7 + i * 7, by + 38); c.stroke(); } c.strokeStyle = "rgba(90,70,80,.35)"; c.lineWidth = 6; for (let i = 0; i < 3; i++) { const by = Y - 66 + i * 48; c.beginPath(); c.moveTo(X + 90 + gx, by); c.quadraticCurveTo(X - 6 + gx, by - 12, X - 66 + gx, by + 38); c.stroke(); }
+          c.fillStyle = "#5e7fa0"; for (let i = 0; i < 4; i++) { c.beginPath(); c.ellipse(X - 78 + gx * 0.7 + i * 7, Y - 50 + i * 48, 15, 19, 0.4, 0, TAU); c.fill(); }
+          c.strokeStyle = "#eaf6ff"; const r = rng(12); for (let i = 0; i < 46; i++) { const a = r(0, TAU), q = r(0.15, 1), px = X + 20 + Math.cos(a) * 190 * q, py = Y + 10 + Math.sin(a) * 130 * q, k = clamp(fr * 1.6 - q) * r(16, 34); if (k > 0) for (let j = 0; j < 3; j++) { c.globalAlpha = 0.85; c.lineWidth = 3.5; c.beginPath(); c.moveTo(px - Math.cos(j * 1.05 + i) * k, py - Math.sin(j * 1.05 + i) * k); c.lineTo(px + Math.cos(j * 1.05 + i) * k, py + Math.sin(j * 1.05 + i) * k); c.stroke(); } } c.globalAlpha = 1; }, 540, 900); snow(c, t, 90, 4, { wind: -150, fall: 130 });
+      };
+      const pair = (c, t, x, y, s, o = {}) => { const g = o.g == null ? 0.7 : o.g, nx = x - 0.72 * s * 78, mx = x + s * 62, hy = y - s * 112, ph = t * 3.6; man(c, mx, y, s, { ...MUM, t, gait: g, stride: 34, phase: ph + 1.3, look: [1, 0], smile: 0, lean: 1, hands: [[34, -98], at(mx, s, y, x, hy)], ...o.m }); man(c, nx, y + 4, s * 0.98, { ...NARA, t, gait: g, stride: 40, phase: ph * 1.25, look: [0.7, -0.8], hands: [at(nx, s * 0.98, y, x, hy, 1, 1), [-26, -92]], heldB: (k) => toy(k, 0.9), ...o.n }); };
+      const cross = (c, t) => { const u = t - 22.7, p = u * 92; land(c, t, 260 + p * 0.4, { wild: 0.25 }); lake(c, 1130, p); soft(c, 540, 1300, 800, 170, "225,238,250", 0.5); for (let i = 0; i < 16; i++) { const wx = 380 - i * 62 - (p % 62); step(c, wx, 1402 + (i % 2) * 24, 1.3, i % 2 ? 1 : -1, clamp((400 - wx) / 60)); } pair(c, t, 560, 1410, 1.95); snow(c, t, 90, 4, { wind: -130, fall: 110 }); };
+      const alone = (c, t) => { // from behind: two walk, one leaves prints
+        const u = t - 26, z = 1 + u * 0.05; c.drawImage(stormSky, 0, 0); land(c, t, 420, { wild: 0.1, up: -420, trees: 1 }); c.fillStyle = vgrad(c, 690, H, [[0, "#8fb0cc"], [0.3, "#c2d4e8"], [1, "#7f9cc2"]]); c.fillRect(0, 690, W, H); for (let i = 0; i < 26; i++) { const q = hash(i + 2); soft(c, hash(i + 0.6) * W, 720 + q * 1100, 90 + q * 260, 8 + q * 34, i % 2 ? "236,244,252" : "108,140,184", 0.5); }
+        cam(c, z, 0, 0, () => { for (let i = 0; i < 17; i++) { const q = Math.pow((i + frac(u * 1.6)) / 17, 1.9), y = 905 + q * 950, x = 450 - q * 150; step(c, x, y, 0.55 + q * 3.1, (i - Math.floor(u * 1.6)) % 2 ? 1 : -1, clamp(q * 14)); }
+          const wob = Math.sin(t * 5) * 4; man(c, 590, 905 + Math.abs(wob) * 0.6, 1.25, { ...MUM, t, back: 1, noShadow: 0, tilt: wob * 0.4, hands: [[36, -96], [-58, -116]], neck: 0 }); man(c, 448, 905 + Math.abs(wob), 1.2, { ...NARA, t, back: 1, tilt: wob, hands: [[80, -138], [-26, -92]] }); }, 520, 880); snow(c, t, 100, 6, { wind: -110, fall: 110 });
+      };
+      // shots are timed in film seconds; this scene begins at 14
+      scene("reunion", 15, [[14, 19.3, hug], [19.3, 22.7, hold], [22.7, 26, cross], [26, 29, alone]].map(([from, to, draw]) => ({ from: from - 14, to: to - 14 + (to === 29 ? 0.1 : 0), draw: (c, t) => draw(c, t + 14) })), { fadeIn: 0.12, fadeOut: 0, extra: subs });
+    })();
+  </script>
+</template>

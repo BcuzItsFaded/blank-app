@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #storm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sub p { position: absolute; left: 50px; right: 50px; bottom: 690px; text-align: center; font-family: "EB Garamond", serif; font-weight: 600; font-size: 80px; line-height: 1.08; color: #fff4dc; text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.9), 0 3px 4px rgba(0, 0, 0, 0.9); }
+    .sub p.loud { font-size: 150px; }
+    .sub p.dead { font-size: 104px; font-style: italic; color: #c9efff; }
+    #storm-title { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #storm-title-in { position: absolute; left: 90px; right: 90px; top: 220px; text-align: center; font-family: "EB Garamond", serif; color: #fff8ea; text-shadow: 0 2px 30px rgba(6, 12, 32, 0.95); }
+    #storm-title-in span { display: block; font-size: 58px; font-weight: 500; }
+    #storm-title-in strong { display: block; font-size: 142px; font-weight: 500; line-height: 0.98; margin-top: 12px; }
+  </style>
+  <div id="root" data-composition-id="storm" data-width="1080" data-height="1920">
+    <canvas id="storm-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="storm-sub0" class="clip sub" data-start="5.9" data-duration="1.3" data-track-index="1"><p id="storm-line0">Mother!</p></div>
+    <div id="storm-sub1" class="clip sub" data-start="12.0" data-duration="1.7" data-track-index="2"><p id="storm-line1">Little one.</p></div>
+    <div id="storm-title" class="clip" data-start="0" data-duration="4" data-track-index="9"><div id="storm-title-in"><span data-var-text="kicker">25,000 years ago</span><strong data-var-text="title">The Woman<br>in the Snow</strong></div></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, seg, frac, hash, rng, noise, layer, vgrad, poly, soft, glow, mist, flicker, bonfire, cam, scene, P, limb, palm, man, snow, gloom, NARA, MUM, FATHER, ELDER, FOLK, DROWNED, at, toy, stormSky, streaks, veil, land, bank, lake, step, topIce, topIceFront, face, crack, section, swimmer, bones, shards, hut, dog, camp } = Art;
+      const talk = (t, a, d) => (t > a + 0.04 && t < a + d ? 0.16 + 0.55 * Math.abs(Math.sin(t * 10.5)) : 0);
+      const subs = (tl) => {
+        tl.fromTo("#storm-line0", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 5.9);
+        tl.fromTo("#storm-line1", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 12.0);
+      };
+
+      const front = (c, y, seed) => { bank(c, y, "#d3e0f2", "#4f6793", seed); };
+      const wade = (c, t) => {
+        land(c, t, t * 16, { wild: 1 }); soft(c, 540, 1010, 520, 260, "190,214,242", 0.4); bank(c, 1185, "#b3c5e0", "#5a719b", 3); veil(c, t, 0.35);
+        const x = 470 + t * 26, ph = t * 3.1, dip = Math.sin(ph) * 9; cam(c, 1.04 + t * 0.03, 0, 0, () => {
+          c.fillStyle = "rgba(70,96,140,.55)"; c.beginPath(); c.moveTo(-60, 1360); c.quadraticCurveTo(220, 1318, x - 40, 1330); c.lineTo(x - 30, 1366); c.quadraticCurveTo(200, 1376, -60, 1430); c.fill();
+          man(c, x, 1452 + dip, 3.05, { ...NARA, t, gait: 0.7, stride: 34, phase: ph, lean: 20 + 4 * Math.sin(t * 2.3), hands: [[40, -132 - 6 * Math.sin(ph)], [16, -128]], held: (k) => toy(k, 1.1), look: [1, 0.1], fear: 0.7, mouth: 0.25 + 0.15 * Math.sin(t * 7), tilt: 6 });
+          front(c, 1268, 21); for (let i = 0; i < 9; i++) { const q = frac(t * 0.9 + i / 9); soft(c, x + 70 + q * 40 - 90 * q * q, 1268 - Math.sin(q * 3) * 60, 34, 22, "240,247,255", 0.8 * (1 - q)); } }, 540, 1200);
+        streaks(c, t, 110, 1); snow(c, t, 120, 3, { wind: -760, fall: 260 }); veil(c, t + 4, 0.22);
+      };
+      const call = (c, t) => {
+        const u = t - 5.2, lk = Math.sin(u * 2.4); land(c, t, 90, { wild: 1, up: 40 }); veil(c, t, 0.5); cam(c, 1.02 + u * 0.03, 0, 0, () => { man(c, 520 + Math.sin(t * 41) * 2.5, 2010, 6.3, { ...NARA, t, lean: 5, look: [lk, -0.1], turn: lk < -0.3 ? 1 : 0, fear: 0.9, tears: 1, mouth: talk(t, 5.9, 0.85) || 0.18 + 0.08 * Math.sin(t * 38), hands: [[42, -110], [-26, -96]], held: (k) => { k.save(); k.translate(0, -8); toy(k, 1.15); k.restore(); } }); front(c, 1650, 5); }, 540, 1000);
+        for (let i = 0; i < 4; i++) { const q = frac(t * 0.7 + i / 4); soft(c, 650 - q * 260, 1010 - q * 30, 40 + q * 90, 30 + q * 50, "230,240,252", 0.45 * (1 - q)); } streaks(c, t, 90, 4, { v: 1700 }); snow(c, t, 90, 5, { wind: -820, fall: 280 });
+      };
+      const fall = (c, t) => {
+        const u = t - 8.6, kn = seg(u, 0.5, 1.0), dn = seg(u, 1.3, 1.9); land(c, t, 160, { wild: 1 }); cam(c, 1.03 + u * 0.03, 0, 0, () => { lake(c, 1185); bank(c, 1330, "#c4d3ea", "#4a618c", 8); veil(c, t, 0.3); man(c, 500, 1500, 2.9, { ...NARA, t, hip: [lerp(0, -10, kn), lerp(-104, -52, kn)], feet: [[lerp(-20, -58, kn), 0], [lerp(22, 14, kn), 0]], lean: lerp(8, 24, kn) + 46 * dn, tilt: 10 + 14 * dn, closed: u > 1.7, fear: 0.6, tears: 1, hands: [[lerp(44, 104, dn), lerp(-100, -12, dn)], [lerp(-10, 60, dn), lerp(-90, -10, dn)]], heldB: (k) => toy(k, 1) }); }, 540, 1250); streaks(c, t, 100, 6); snow(c, t, 110, 7, { wind: -760, fall: 260 });
+      };
+      const feet = (c, t) => {
+        const u = t - 11.1, step1 = seg(u, 0.05, 0.4), up = seg(u, 0.85, 1.75), look = seg(u, 0.6, 1.2), z = lerp(1.95, 1.12, up); land(c, t, 180, { wild: 1, up: lerp(-560, 40, up) }); veil(c, t, 0.4 * (1 - 0.6 * up)); cam(c, z, lerp(-20, -40, up), lerp(-560, 40, up), () => {
+          bank(c, 1330, "#c4d3ea", "#4a618c", 8); soft(c, 760, 700, 520, 800, "150,190,235", 0.3); man(c, 770, 1500, 4.1, { ...MUM, t, dir: -1, smile: 1, look: [0.8, 0.8], tilt: 8, breath: 0.6, mouth: talk(t, 12.0, 1.2), feet: [[-20, 0], [lerp(-62, 24, step1), -34 * Math.sin(step1 * 3.14)]], hands: [[34, -100], [-30, -100]] });
+          man(c, 285, 1530, 3.1, { ...NARA, t, hip: [-14, -40], feet: [[-66, 0], [-40, 0]], lean: 58 - 30 * look, tilt: 26 - 48 * look, look: [1, lerp(0.4, -1, look)], fear: 0.6 * look, mouth: 0.3 * look, hands: [[78, -10], [50, -8]] }); }, lerp(620, 600, up), lerp(1430, 800, up)); streaks(c, t, 60 - 40 * up | 0, 8, { a: 0.35 }); snow(c, t, 100, 9, { wind: -420, fall: 200 });
+      };
+      // shots are timed in film seconds; this scene begins at 0
+      scene("storm", 14, [[0, 5.2, wade], [5.2, 8.6, call], [8.6, 11.1, fall], [11.1, 14, feet]].map(([from, to, draw]) => ({ from: from - 0, to: to - 0 + (to === 14 ? 0.1 : 0), draw: (c, t) => draw(c, t + 0) })), { fadeIn: 0, fadeOut: 0.12, extra: (tl) => { subs(tl); tl.fromTo("#storm-title-in", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power2.in" }, 3.2); } });
+    })();
+  </script>
+</template>

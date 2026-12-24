@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #hungry-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sub p { position: absolute; left: 50px; right: 50px; bottom: 690px; text-align: center; font-family: "EB Garamond", serif; font-weight: 600; font-size: 80px; line-height: 1.08; color: #fff4dc; text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.9), 0 3px 4px rgba(0, 0, 0, 0.9); }
+    .sub p.loud { font-size: 150px; }
+    .sub p.dead { font-size: 104px; font-style: italic; color: #c9efff; }
+  </style>
+  <div id="root" data-composition-id="hungry" data-width="1080" data-height="1920">
+    <canvas id="hungry-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="hungry-sub0" class="clip sub" data-start="0.6" data-duration="2.8" data-track-index="1"><p id="hungry-line0" class="dead">Warm…</p></div>
+    <div id="hungry-sub1" class="clip sub" data-start="4" data-duration="1.5" data-track-index="2"><p id="hungry-line1">What do they want?</p></div>
+    <div id="hungry-sub2" class="clip sub" data-start="5.7" data-duration="1.7" data-track-index="3"><p id="hungry-line2">What they lost.</p></div>
+    <div id="hungry-sub3" class="clip sub" data-start="12.1" data-duration="1.2" data-track-index="4"><p id="hungry-line3" class="loud">RUN!</p></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, seg, frac, hash, rng, noise, layer, vgrad, poly, soft, glow, mist, flicker, bonfire, cam, scene, P, limb, palm, man, snow, gloom, NARA, MUM, FATHER, ELDER, FOLK, DROWNED, at, toy, stormSky, streaks, veil, land, bank, lake, step, topIce, topIceFront, face, crack, section, swimmer, bones, shards, hut, dog, camp } = Art;
+      const talk = (t, a, d) => (t > a + 0.04 && t < a + d ? 0.16 + 0.55 * Math.abs(Math.sin(t * 10.5)) : 0);
+      const subs = (tl) => {
+        tl.fromTo("#hungry-line0", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.6);
+        tl.fromTo("#hungry-line1", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 4);
+        tl.fromTo("#hungry-line2", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 5.7);
+        tl.fromTo("#hungry-line3", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 12.1);
+      };
+      const pair = (c, t, x, y, s, o = {}) => { const g = o.g == null ? 0.7 : o.g, nx = x - 0.72 * s * 78, mx = x + s * 62, hy = y - s * 112, ph = t * 3.6; man(c, mx, y, s, { ...MUM, t, gait: g, stride: 34, phase: ph + 1.3, look: [1, 0], smile: 0, lean: 1, hands: [[34, -98], at(mx, s, y, x, hy)], ...o.m }); man(c, nx, y + 4, s * 0.98, { ...NARA, t, gait: g, stride: 40, phase: ph * 1.25, look: [0.7, -0.8], hands: [at(nx, s * 0.98, y, x, hy, 1, 1), [-26, -92]], heldB: (k) => toy(k, 0.9), ...o.n }); };
+
+
+      const DEEP = (() => { const r = rng(57), a = []; for (let i = 0; i < 24; i++) { const k = i < 8 ? 0 : i < 16 ? 1 : 2; a.push([((i % 8) + 0.5) * 150 - 60 + r(-34, 34), [1215, 1480, 1740][k] + r(-26, 26), [1.18, 1.0, 0.85][k], i]); } return a.reverse(); })();
+      const follow = (c, t) => { const u = t - 45, p = u * 110, Y = 700; cam(c, 1.02 + 0.02 * u, 0, 0, () => { section(c, t, Y, p, () => { DEEP.forEach(([x, y, s, i]) => { c.globalAlpha = [1, 0.75, 0.45][y < 1300 ? 0 : y < 1600 ? 1 : 2]; swimmer(c, x + Math.sin(t * 0.9 + i) * 16, y + Math.sin(t * 1.3 + i * 2) * 14 - 24 * seg(u, 0, 2), s, i, t); }); c.globalAlpha = 1; }); pair(c, t * 1.5, 540, Y - 4, 1.45, { g: 0.9, n: { fear: 1, tears: 1, look: [0.2, 1], t }, m: { fear: 0.4, look: [1, 0], t } }); }, 540, 760); };
+      const ask = (c, t) => { const u = t - 48.7, k = seg(t, 50.4, 50.7); land(c, t, 460, { wild: 0.6, up: 60 }); lake(c, 1330); cam(c, 1.03 + u * 0.02, lerp(40, -60, k), -240, () => { man(c, 735, 2030, 4.4, { ...MUM, t, dir: k > 0.5 && t < 52.2 ? -1 : 1, lean: 2, tilt: k * 8, look: [0.8, k ? 0.6 : 0], fear: 0.55, breath: 0.5, mouth: talk(t, 50.7, 1.5), hands: [[40, -92], [-46, -110]] }); man(c, 330, 2050, 4.2, { ...NARA, t, look: [0.9, -0.9], fear: 1, tears: 1, tilt: -12, mouth: talk(t, 49, 1.1) || 0.25, hands: [[78, -140], [-26, -90]], heldB: (q) => toy(q, 1) }); }, 540, 1050); snow(c, t, 90, 4, { wind: -200, fall: 130 }); };
+      const ice = (c, z, fn, a = 1) => cam(c, z, 0, 0, () => { c.drawImage(topIce, -310, -390); fn(); c.globalAlpha = a; c.drawImage(topIceFront, -310, -390); c.globalAlpha = 1; }, 540, 800);
+      const split = (c, t) => { const u = t - 52.5, sh = (1 - seg(u, 0.9, 1.3)) * Math.sin(t * 70) * 6; c.save(); c.translate(sh, -sh); ice(c, 1.05, () => { [[250, 560, 1.7, 2], [800, 700, 1.9, 5], [470, 1130, 1.8, 7]].forEach(([x, y, s, k]) => face(c, x, y, s * (1 + 0.04 * u), { t, seed: k, eyes: 1, mouth: 0.6 + 0.4 * Math.sin(t * 6 + k), rot: (k - 5) * 0.08, hands: 1 })); }, 0.6); crack(c, 560, 860, (u - 0.1) / 0.35, 5, 900, 9); crack(c, 240, 1250, (u - 0.65) / 0.3, 8, 700, 7); c.restore(); gloom(c, 540, 860, 1200, 0.65, "2,10,18"); };
+      const grab = (c, t) => {
+        const u = t - 54, br = seg(u, 0.35, 0.5), grip = seg(u, 0.75, 0.95), pull = seg(u, 1.0, 1.4), tear = seg(u, 2.05, 2.3), sh = br * (1 - seg(u, 0.5, 0.9)) * Math.sin(t * 80) * 10, tug = Math.sin(t * 26) * 5 * pull * (1 - tear);
+        c.save(); c.translate(sh, sh * 0.6); land(c, t, 500, { wild: 0.6, up: -260 }); lake(c, 830); cam(c, 1.42 + 0.04 * u, 40, -120, () => { crack(c, 415, 1262, br, 13, 460, 9); c.fillStyle = "#04121a"; c.globalAlpha = br; poly(c, [[310, 1262], [360, 1226], [440, 1218], [510, 1240], [545, 1270], [490, 1304], [400, 1316], [330, 1296]]); c.fill(); c.globalAlpha = 1;
+          man(c, 640 + tug - 24 * pull * (1 - tear) + 60 * tear, 1262, 6.6, { ...NARA, t, still: 1, lean: 4, hands: [[40, -120], [-28, -120]], feet: [[-20, 0], [26, 0]] });
+          const hx = 437 + tug + tear * -60, hy = 1262 - 6 + 260 * (1 - br) + 320 * Math.pow(tear, 2); if (br > 0) { c.save(); c.beginPath(); c.rect(-400, -400, 2000, 1690); c.clip(); bones(c, hx, hy, 1.9, grip * (1 - 0.7 * tear), t); c.restore(); }
+          if (u > 1.7) { const k = seg(u, 1.7, 2.0); limb(c, 1180, 420, lerp(900, 500 - 40 * tear, k), lerp(700, 1130 + 90 * tear, k), 560, 520, 1, 130, 88, MUM.skin); c.fillStyle = MUM.skin; c.save(); c.translate(lerp(900, 480 - 40 * tear, k), lerp(700, 1140 + 90 * tear, k)); c.beginPath(); c.ellipse(0, 0, 66, 54, 0.5, 0, TAU); c.fill(); c.strokeStyle = MUM.skin; c.lineWidth = 30; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-10, -34 + i * 24); c.lineTo(-62, -14 + i * 24); c.stroke(); } c.restore(); }
+          shards(c, 420, 1260, (u - 0.35) / 0.9, 3); shards(c, 420, 1260, (u - 2.05) / 0.8, 9, 0.8); }, 500, 1150); c.restore(); snow(c, t, 70, 4, { wind: -260, fall: 150 });
+      };
+      const shout = (c, t) => { const u = t - 56.9; land(c, t, 520, { wild: 0.8, up: 90 }); veil(c, t, 0.3); cam(c, 1.03 + 0.1 * seg(u, 0, 0.5), 0, -230, () => man(c, 500 + Math.sin(t * 50) * 4, 2330, 5.6, { ...MUM, t, lean: 8, fear: 0.9, look: [1, 0.1], mouth: u > 0.15 && u < 1.0 ? 1.35 : 0.4, hands: [[96, -150], [-60, -110]], open: 1.1 }), 540, 950); streaks(c, t, 70, 3); };
+      const flee = (c, t) => { const u = t - 58.1, p = u * 620; land(c, t, 560 + p * 0.5, { wild: 1 }); lake(c, 1130, p); for (let i = 0; i < 7; i++) { const hx = 470 - i * 190 + 120 - u * 40 - (i > 1 ? 0 : 0), on = seg(u, 0.05 + 0.18 * (6 - i) * 0.2 + 0.12 * i * 0.4, 0.3 + 0.1 * i); if (i < 1) continue; crack(c, hx, 1420 + (i % 2) * 60, on, 20 + i, 210, 7); c.save(); c.beginPath(); c.rect(-400, 0, 2000, 1426 + (i % 2) * 60); c.clip(); bones(c, hx, 1426 + (i % 2) * 60 + 260 * (1 - on), 1.25, 0.25 + 0.25 * Math.sin(t * 7 + i), t); c.restore(); shards(c, hx, 1420 + (i % 2) * 60, (u - 0.1 * i) / 0.8, i, 0.5); }
+        man(c, 640, 1430, 2.3, { ...NARA, t, gait: 1, stride: 62, phase: t * 13, lean: 14, look: [1, 0], fear: 1, tears: 1, mouth: 0.6, hands: [[70, -150 + Math.sin(t * 13) * 14], [-40, -120]], heldB: (k) => toy(k, 0.9) }); streaks(c, t, 100, 5, { v: 1900 }); snow(c, t, 110, 7, { wind: -900, fall: 240 }); };
+      // shots are timed in film seconds; this scene begins at 45
+      scene("hungry", 15, [[45, 48.7, follow], [48.7, 52.5, ask], [52.5, 54, split], [54, 56.9, grab], [56.9, 58.1, shout], [58.1, 60, flee]].map(([from, to, draw]) => ({ from: from - 45, to: to - 45 + (to === 60 ? 0.1 : 0), draw: (c, t) => draw(c, t + 45) })), { fadeIn: 0, fadeOut: 0, extra: subs });
+    })();
+  </script>
+</template>

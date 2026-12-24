@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #followed-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sub p { position: absolute; left: 50px; right: 50px; bottom: 690px; text-align: center; font-family: "EB Garamond", serif; font-weight: 600; font-size: 80px; line-height: 1.08; color: #fff4dc; text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.9), 0 3px 4px rgba(0, 0, 0, 0.9); }
+    .sub p.loud { font-size: 150px; }
+    .sub p.dead { font-size: 104px; font-style: italic; color: #c9efff; }
+  </style>
+  <div id="root" data-composition-id="followed" data-width="1080" data-height="1920">
+    <canvas id="followed-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="followed-sub0" class="clip sub" data-start="7" data-duration="1.2" data-track-index="1"><p id="followed-line0" class="loud">RUN!</p></div>
+    <div id="followed-sub1" class="clip sub" data-start="8.95" data-duration="2.1" data-track-index="2"><p id="followed-line1" class="dead">Warm…</p></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, seg, frac, hash, rng, noise, layer, vgrad, poly, soft, glow, mist, flicker, bonfire, cam, scene, P, limb, palm, man, snow, gloom, NARA, MUM, FATHER, ELDER, FOLK, DROWNED, at, toy, stormSky, streaks, veil, land, bank, lake, step, topIce, topIceFront, face, crack, section, swimmer, bones, shards, hut, dog, camp } = Art;
+      const talk = (t, a, d) => (t > a + 0.04 && t < a + d ? 0.16 + 0.55 * Math.abs(Math.sin(t * 10.5)) : 0);
+      const subs = (tl) => {
+        tl.fromTo("#followed-line0", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 7);
+        tl.fromTo("#followed-line1", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 8.95);
+      };
+
+      const fire = (c, t, x, y, s, k = 1) => { if (k <= 0.02) return; soft(c, x, y + 10, s * 3.4, s * 0.8, "255,150,70", 0.55 * k); c.fillStyle = "#231a1c"; c.beginPath(); c.ellipse(x, y - 4, s * 0.72, s * 0.17, 0, 0, TAU); c.fill(); bonfire(c, x, y, s * k, t, 3); for (const [dx, h, n] of [[-0.22, 0.8, 1], [0.24, 0.9, 2], [0, 1.3, 3]]) Art.flame(c, x + dx * s * k, y - 4, h * s * k, t, n); };
+      const warm = (c, t, a = 0.2) => glow(c, 540, 1750, 1000, "255,130,55", a * flicker(t, 6));
+      const spread = P("M-250 -420C-140 -500 140 -500 250 -420C330 -200 320 300 270 620C120 690 -120 690 -270 620C-320 300 -330 -200 -250 -420Z");
+      const laid = (c, t, x, y, s, open) => { // her body on furs, seen from above; open pulls the hide back
+        c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = "rgba(0,0,0,.35)"; c.save(); c.translate(14, 18); c.fill(spread); c.restore(); c.fillStyle = "#5b4636"; c.fill(spread); c.save(); c.scale(0.88, 0.93); c.fillStyle = "#7a6049"; c.fill(spread); c.restore();
+        man(c, -36, 440, 2.5, { ...MUM, neck: 0, t, still: 1, closed: 1, noShadow: 1, skin: "#a9bfca", skin2: "#7690a0", frost: 1, hands: [[14, -110], [-12, -106]] });
+        const e = lerp(-400, 62, open); c.fillStyle = "#4a3a30"; c.beginPath(); c.moveTo(-212, e); for (let i = 0; i <= 16; i++) c.lineTo(-212 + i * 26.5, e + (i % 2 ? 16 : -10) + 14 * Math.sin(i)); c.lineTo(230, 590); c.quadraticCurveTo(0, 650, -230, 590); c.closePath(); c.fill(); c.strokeStyle = "#8d7a62"; c.lineWidth = 9; for (let i = 0; i < 4; i++) { const yy = lerp(e, 590, (i + 0.8) / 4.4); c.beginPath(); c.moveTo(-216, yy); c.quadraticCurveTo(0, yy + 26, 216, yy); c.stroke(); } c.fillStyle = "#efe6cf"; for (let i = -5; i <= 5; i++) { c.beginPath(); c.ellipse(i * 15, e + 128 - i * i * 2.3, 5.5, 14, i * -0.13, 0, TAU); c.fill(); } c.fillStyle = "#c4452f"; c.beginPath(); c.arc(0, e + 158, 17, 0, TAU); c.fill(); c.fillStyle = "#efe6cf"; c.beginPath(); c.arc(0, e + 158, 6, 0, TAU); c.fill(); c.restore(); return y + e * s; };
+      const calm = 107.25, air = (t) => Math.min(t, calm);
+      const dogs = (c, t) => { const u = t - 107; camp(c, air(t), { wild: 0.8, y: 1200 }); cam(c, 1.03 + 0.03 * u, 0, 0, () => { fire(c, t, 540, 1290, 120); dog(c, 300, 1430, 2.1, t, 0, 1); dog(c, 830, 1400, 1.8, t, 1, -1); dog(c, 620, 1560, 2.4, t, 2, -1); }, 540, 1300); snow(c, air(t), 110, 5, { wind: -240, fall: 130 }); c.fillStyle = `rgba(4,8,22,${0.35 * seg(u, 0.2, 1.2)})`; c.fillRect(0, 0, W, H); };
+      const HORDE = (() => { const r = rng(83), a = []; [[1150, 0.78, 15], [1215, 1.05, 12], [1310, 1.42, 9]].forEach(([y, s, n], k) => { for (let i = 0; i < n; i++) a.push({ x: 540 + ((i + 0.5) / n - 0.5) * 1300 + r(-20, 20), y: y + r(-12, 12), s: s * r(0.93, 1.07), i: Math.floor(r(0, 6)), k, w: r(0, 6) }); }); return a; })();
+      const dark = (c, t) => { land(c, air(t), 760, { wild: 0.7, trees: 1 }); bank(c, 1130, "#7f97c0", "#2b3d63", 14); };
+      const horde = (c, t, k0, adv, eyesOnly) => HORDE.forEach((h, n) => { const on = seg(t, k0 + (2 - (2 - h.k)) * 0.45 + h.w * 0.12, k0 + h.k * 0.45 + h.w * 0.12 + 0.7); if (on <= 0) return; const sw = Math.sin(t * 1.6 + h.w) * 5, s = h.s * (1 + adv * 0.16), y = h.y + adv * 60 * (h.k + 1) * 0.6, d = h.x < 540 ? 1 : -1; if (eyesOnly) { for (const e of [10, 33]) { const ex = h.x + d * s * e, ey = y - s * 240; glow(c, ex, ey, 22 * s, "170,225,255", 0.8 * eyesOnly); c.fillStyle = `rgba(230,248,255,${eyesOnly})`; c.beginPath(); c.arc(ex, ey, 4.4 * s, 0, TAU); c.fill(); } return; } c.globalAlpha = on; man(c, h.x, y, s, { ...DROWNED[h.i], t: t + h.w, dir: d, tilt: sw, lean: 6 + sw * 0.6, mouth: 0.5, hands: [[78, -150 + sw * 2], [58, -132 - sw * 2]], open: 0.8, openB: 0.9, frost: 1 }); c.globalAlpha = 1; });
+      const come = (c, t) => { const u = t - 109.2; dark(c, t); cam(c, 1.02 + 0.02 * u, 0, 0, () => { horde(c, t, 109.3, seg(u, 1, 4)); mist(c, t, { y: 1360, h: 150, n: 9, rgb: "150,185,215", a: 0.18, v: 14, seed: 8 }); }, 540, 1150); gloom(c, 540, 1500, 1500, 0.75); fire(c, t, 230, 1700, 160); fire(c, t, 860, 1740, 180); snow(c, calm, 110, 5, { wind: -240, fall: 130 }); };
+      const hold = (c, t) => { const u = t - 112.9, strain = Math.sin(t * 34) * 5; dark(c, t); cam(c, 1.03 + 0.07 * u, 0, -110, () => { horde(c, t, 100, 1 + 0.3 * u); [[130, 1690, 2.6, 0, 1], [960, 1690, 2.6, 3, -1], [300, 1650, 2.4, 4, 1], [800, 1650, 2.4, 1, -1]].forEach(([x, y, s, i, d]) => man(c, x + strain * 0.6, y, s, { ...DROWNED[i], t, dir: d, lean: 14, tilt: 6, mouth: 0.7, hands: [[100, -168 + strain], [86, -140]], open: 0.9, openB: 1.0, frost: 1 }));
+          man(c, 545 + strain, 1830, 3.7, { ...MUM, t, lean: -3 + strain * 0.4, fear: 1, tears: 1, look: [0, 0.3], drip: 1, frost: 1, skin: "#a3b6c0", skin2: "#758b99", boots: "#a3b6c0", mouth: t > 114.0 && t < 115.1 ? 1.5 : 0.4, hands: [[104, -196 + strain], [-102, -192 - strain]], open: 0.9, openB: -0.9 }); }, 540, 1050); gloom(c, 540, 1050, 1300, 0.55); warm(c, t, 0.18); snow(c, calm, 90, 5, { wind: -240, fall: 130 }); };
+      const out = (c, t) => { const u = t - 115.4, die = 1 - seg(u, 0.25, 0.95), blk = seg(u, 0.45, 1.05); dark(c, t); cam(c, 1.02 + 0.04 * u, 0, 0, () => { horde(c, t, 100, 1.4); if (blk > 0) { c.fillStyle = `rgba(1,2,6,${0.97 * blk})`; c.fillRect(-300, -300, 1700, 2600); horde(c, t, 100, 1.4 + 0.5 * seg(u, 1, 2.6), blk * (t % 1.3 > 1.24 ? 0.2 : 1)); } }, 540, 1050); fire(c, t, 540, 1640, 260, die); if (u > 0.4) Art.smoke(c, t, { x: 540, y: 1600, h: 900, n: 26, a: 0.12 * seg(u, 0.4, 1), seed: 5 }); };
+      // shots are timed in film seconds; this scene begins at 107
+      scene("followed", 13, [[107, 109.2, dogs], [109.2, 112.9, come], [112.9, 115.4, hold], [115.4, 120.1, out]].map(([from, to, draw]) => ({ from: from - 107, to: to - 107 + (to === 120 ? 0.1 : 0), draw: (c, t) => draw(c, t + 107) })), { fadeIn: 0.2, fadeOut: 0.05, outAt: 11.1, extra: subs });
+    })();
+  </script>
+</template>
