@@ -50,7 +50,8 @@ def write_srt(cues: list, srt_path: str):
 async def synthesize_edge_tts(text: str, voice: str, rate: str, out_mp3: str):
     import edge_tts
 
-    communicate = edge_tts.Communicate(text, voice=voice, rate=rate, boundary="WordBoundary")
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
+    communicate = edge_tts.Communicate(text, voice=voice, rate=rate, boundary="WordBoundary", proxy=proxy)
     words = []
     sentences = []
     with open(out_mp3, "wb") as audio_f:
