@@ -114,19 +114,26 @@ function palm(px, base, h, T, col, seed = 0){
 }
 function canopy(px, py, r, col, seed){ for (let i = 0; i < 9; i++) oval(px + (hs(seed + i) - .5) * r * 2, py + (hs(seed + i + 1) - .5) * r * .9, r * (.45 + hs(seed + i + 2) * .4), r * (.4 + hs(seed + i + 3) * .35), col); }
 
+// a simple face for people seen in daylight
+function face(o, T, seed){
+  if (o.robe){ x.fillStyle = o.hair; x.beginPath(); x.moveTo(-30, -312); x.quadraticCurveTo(-46, -262, -34, -232); x.lineTo(30, -236); x.quadraticCurveTo(40, -270, 30, -312); x.fill(); }
+  fill(o.skin, -9, -272, 18, 20); oval(4, -295, 25, 30, o.skin); const e = fr(T * .31 + seed * .37) < .035 ? .6 : 3.6;
+  [-5, 15].forEach(a => { oval(a, -299, 3, e, '#1c1214'); line([[a - 5, -308], [a + 4, -309]], o.hair, 2.5); }); line([[6, -297], [9, -288], [5, -287]], 'rgba(60,20,10,.45)', 2);
+  x.strokeStyle = 'rgba(110,30,30,.85)'; x.lineWidth = 2.6; x.beginPath(); x.arc(5, -284, 8, .35, 2.8); x.stroke();
+}
 // articulated silhouette; feet at (px, base), about 330*s tall
 function person(px, base, s, T, seed, o = {}){
-  const col = o.col || '#0a0708', step = o.walk ? Math.sin(T * 6 + seed) : 0;
+  const col = o.col || '#0a0708', pace = o.pace || 6, step = o.walk ? Math.sin(T * pace + seed) * (o.stride || 1) : 0;
   x.save(); x.translate(px, base); x.scale(s * (o.dir || 1), s); x.rotate((o.lean || 0) + (o.walk ? 0 : Math.sin(T * 1.1 + seed) * (o.sway === undefined ? .025 : o.sway)));
   if (o.sit){ x.translate(0, 70); oval(0, -90, 92, 32, col); }
   else if (!o.robe) [-1, 1].forEach(d => line([[d * 16, -150], [d * 16 + d * step * 26, -76], [d * 16 + d * step * 46, -6 - Math.max(0, d * step) * 10]], col, 24));
-  const hem = o.robe ? 0 : o.sit ? -92 : -140, bob = o.walk ? -Math.abs(Math.cos(T * 6 + seed)) * 7 : 0;
+  const hem = o.robe ? 0 : o.sit ? -92 : -140, bob = o.walk ? -Math.abs(Math.cos(T * pace + seed)) * 7 * (o.stride || 1) : 0;
   x.translate(0, bob);
   x.fillStyle = col; x.beginPath(); x.moveTo(-(o.robe ? 72 : 42), hem); x.quadraticCurveTo(-48, -215, -36, -258); x.quadraticCurveTo(0, -280, 36, -258); x.quadraticCurveTo(48, -215, o.robe ? 72 : 42, hem); x.closePath(); x.fill();
   if (o.rim){ x.save(); x.clip(); x.strokeStyle = o.rim; x.lineWidth = 5; x.stroke(); x.restore(); }
   const hands = o.hands || [[-44 - step * 20, -142], [44 + step * 20, -142]];
-  hands.forEach(([hx, hy], n) => { const d = n ? 1 : -1; line([[d * 32, -250], [(d * 32 + hx) / 2 + d * 16, (-250 + hy) / 2 + 14], [hx, hy]], col, 20); oval(hx, hy, 11, 11, col); });
-  oval(0, -300, 31, 38, col); if (o.rim && !o.hat){ x.strokeStyle = o.rim; x.lineWidth = 2; x.beginPath(); x.ellipse(0, -300, 30, 37, 0, -.9, .7); x.stroke(); }
+  hands.forEach(([hx, hy], n) => { const d = n ? 1 : -1; line([[d * 32, -250], [(d * 32 + hx) / 2 + d * 16, (-250 + hy) / 2 + 14], [hx, hy]], col, 20); oval(hx, hy, 11, 11, o.skin || col); });
+  oval(0, -300, 31, 38, o.hair || col); if (o.skin) face(o, T, seed); if (o.rim && !o.hat){ x.strokeStyle = o.rim; x.lineWidth = 2; x.beginPath(); x.ellipse(0, -300, 30, 37, 0, -.9, .7); x.stroke(); }
   const hat = o.hat;
   if (hat === 'sombrero'){ oval(0, -326, 78, 15, col); oval(0, -346, 30, 26, col); }
   if (hat === 'hood'){ x.fillStyle = col; x.beginPath(); x.moveTo(-50, -246); x.quadraticCurveTo(-58, -356, 0, -364); x.quadraticCurveTo(58, -356, 50, -246); x.fill(); }
