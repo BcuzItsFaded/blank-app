@@ -1,0 +1,7 @@
+The Watchers of the Riverbank
+
+Script: supplied by the producer.
+Picture: drawn entirely in code (HTML canvas); no photographs, footage or archive scans.
+Narrator: Kokoro TTS, voice bm_george (Apache-2.0).
+Music and sound: synthesized foley; VSCO 2 CE strings (CC0) and the FreePats Spanish classical guitar (CC0), mixed in code.
+Tools: the lemo-opuscar library's voice and sound helpers, Playwright, ffmpeg.
