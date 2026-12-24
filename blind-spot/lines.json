@@ -1,0 +1,16 @@
+[
+{"id":"v1","voice":"am_michael","speed":0.86,"text":"Peripheral test, Elena. Eyes locked straight ahead, on the orange dot."},
+{"id":"v2","voice":"am_michael","speed":0.86,"text":"Every time you see a flash of light at the edges, click."},
+{"id":"v3","voice":"am_michael","speed":0.86,"text":"Good. You're doing great. Keep your chin down."},
+{"id":"v4","voice":"am_michael","speed":0.82,"text":"Don't look up, or down."},
+{"id":"v5","voice":"am_michael","speed":0.92,"text":"Center, Elena. Let me know when you see something."},
+{"id":"v6","voice":"am_michael","speed":0.8,"text":"There wasn't a light up there, Elena."},
+{"id":"v7","voice":"am_michael","speed":0.8,"text":"Tell me. What did you see?"},
+{"id":"v8","voice":"am_michael","speed":0.78,"text":"Elena. If you stop responding, we have to repeat the test."},
+{"id":"v9","voice":"am_michael","speed":0.94,"text":"All done. Sorry about the glare. That machine gets people jittery."},
+{"id":"e1","voice":"af_heart","speed":0.9,"text":"God, I... I thought something was in here with me."},
+{"id":"v10","voice":"am_michael","speed":0.92,"text":"Perfectly normal. You'd be surprised how badly the brain fills in dark spaces when you're tired."},
+{"id":"v11","voice":"am_michael","speed":0.9,"text":"No blind spots. You're completely clear. Watch your step going out."},
+{"id":"v12","voice":"am_michael","speed":0.78,"text":"She stopped clicking. She knows you're there."},
+{"id":"v13","voice":"am_michael","speed":0.82,"text":"Go ahead, and follow her home. I'll book her a six month checkup."}
+]

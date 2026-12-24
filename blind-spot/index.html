@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="out" width="1080" height="1920"></canvas>
+<script src="art.js"></script>
+<script src="story.js"></script>
+<script>
+// Playback: a videotape on a CRT (chroma bleed, scanlines, grille, phosphor glow, dark corners, faint noise, tracking tears, power on/off).
+'use strict';
+const col = document.createElement('canvas'); col.width = W; col.height = H; const g = col.getContext('2d');
+const emi = document.createElement('canvas'); emi.width = 270; emi.height = 480; const e = emi.getContext('2d');
+const blur = document.createElement('canvas'); blur.width = 270; blur.height = 480; const b = blur.getContext('2d');
+const gl = document.getElementById('out').getContext('webgl2', { preserveDrawingBuffer: true, antialias: false });
+const VS = `#version 300 es
+in vec2 p; out vec2 uv; void main(){ uv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }`;
+const FS = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o;
+uniform sampler2D uC, uG; uniform float uT, uGlitch, uFlash, uInv, uBars, uBlack, uPower;
+float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
+vec3 yiq(vec3 c){ return vec3(dot(c,vec3(.299,.587,.114)), dot(c,vec3(.596,-.274,-.322)), dot(c,vec3(.211,-.523,.312))); }
+vec3 rgb(vec3 c){ return vec3(c.x+.956*c.y+.621*c.z, c.x-.272*c.y-.647*c.z, c.x-1.106*c.y+1.703*c.z); }
+void main(){
+  vec2 p = uv; float px = 1./1080.;
+  float line = floor(uv.y*1920./6.);
+  p.x += (h(vec2(line, floor(uT*24.))) - .5) * .0016;
+  if (uGlitch > 0.) { float band = step(.62, h(vec2(floor(uv.y*26.), floor(uT*24.)))); p.x += band*uGlitch*(h(vec2(line,uT))-.5)*.16; p.y = fract(p.y + uGlitch*.03*sin(uT*40.)); }
+  vec3 c = yiq(texture(uC, p).rgb);
+  vec2 ch = vec2(0.);
+  for (int i=-3;i<=3;i++) ch += yiq(texture(uC, p + vec2((float(i)*2.4 + 2.5)*px, 0.)).rgb).yz;
+  c.yz = ch/7.;
+  vec3 v = rgb(c);
+  vec3 gw = texture(uG, p).rgb;
+  vec3 wide = vec3(0.); for (int i=0;i<8;i++){ float a=float(i)*.785398; wide += texture(uG, p + vec2(cos(a)*.035, sin(a)*.02)).rgb; }
+  wide /= 8.;
+  v += gw*.62 + wide*vec3(.55,.3,.32);
+  if (uInv > .5) v = vec3(step(dot(v, vec3(.33)), .3));
+  v = mix(v, vec3(1.,.98,.94), clamp(uFlash,0.,1.));
+  float Y = dot(v, vec3(.299,.587,.114));
+  float ph = .5 + .5*cos(uv.y*1920.*6.28318/4.);
+  v *= 1. - .2*ph*(1. - .6*clamp(Y,0.,1.));
+  float m = mod(floor(gl_FragCoord.x), 3.);
+  v *= vec3(1.) + (vec3(float(m==0.), float(m==1.), float(m==2.)) - .333)*.09;
+  vec2 q = uv - .5; v *= 1. - .34*(8.*q.x*q.x*q.y*q.y*4. + .7*(q.x*q.x + q.y*q.y));
+  v += (h(uv*vec2(1080.,1920.) + floor(uT*24.)) - .5)*.045;
+  float roll = fract(uT*.11); v *= 1. + .05*smoothstep(.04,0.,abs(uv.y-roll));
+  if (uv.y*1920. < uBars || (1.-uv.y)*1920. < uBars) v = vec3(.004);
+  if (uPower < 1.) { float w = smoothstep(0.,.35,uPower), hh = smoothstep(.3,1.,uPower); float inside = step(abs(q.x), .5*w) * step(abs(q.y), .0025 + .5*hh); v = mix(vec3(0.), mix(vec3(1.2), v, hh), inside); }
+  v *= 1. - uBlack;
+  o = vec4(v, 1.);
+}`;
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(prog, n);
+const tex = [0, 1].map(i => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; });
+gl.uniform1i(U('uC'), 0); gl.uniform1i(U('uG'), 1);
+
+window.DUR = DUR; window.EV = EV;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none';
+  e.setTransform(1, 0, 0, 1, 0, 0); e.fillStyle = '#000'; e.fillRect(0, 0, 270, 480); e.setTransform(.25, 0, 0, .25, 0, 0);
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  const fx = shot(g, e, t);
+  subtitles(g, t);
+  b.filter = 'none'; b.fillStyle = '#000'; b.fillRect(0, 0, 270, 480); b.filter = 'blur(7px)'; b.drawImage(emi, 0, 0);
+  const tape = [33.4, 128.45, 192.6].reduce((a, x) => Math.max(a, t >= x - .08 && t < x + .28 ? 1 - Math.abs(t - x) / .28 : 0), 0);
+  const glitch = Math.max(tape, t >= 80.4 && t < 80.9 ? .35 : 0, t >= 108.2 && t < 108.8 ? .5 : 0, t >= 186 && t < 186.3 ? .4 : 0);
+  [col, blur].forEach((c, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); });
+  gl.uniform1f(U('uT'), t); gl.uniform1f(U('uGlitch'), glitch); gl.uniform1f(U('uFlash'), fx.flash); gl.uniform1f(U('uInv'), fx.invert); gl.uniform1f(U('uBars'), fx.bars);
+  gl.uniform1f(U('uBlack'), Math.max(fx.black, seg(t, 195.0, 196.0)));
+  gl.uniform1f(U('uPower'), seg(t, .12, .75));
+  gl.viewport(0, 0, W, H); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
+};
+Promise.all(['italic 900 270px Kanit', '400 62px "Dela Gothic One"', '600 58px "Barlow SC"', '700 36px "Barlow SC"', '500 26px "Barlow SC"'].map(f => document.fonts.load(f, 'ABCブ')))
+  .then(() => document.fonts.ready).then(() => { window.READY = true; });
+</script></body></html>
