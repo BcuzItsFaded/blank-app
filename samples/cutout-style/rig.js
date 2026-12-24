@@ -5,9 +5,11 @@ const CAST={
   bea:{skin:'#8b5a3a',coat:'#e8b32a',trim:'#c23b2e',leg:'#3d4f86',shoe:'#2a2430',hair:'#251a1c'},
   walt:{skin:'#d9a273',coat:'#7a3b66',trim:'#f6efd9',leg:'#5d5140',shoe:'#2a2430',hair:'#1f1c26'},
   gus:{skin:'#f3cfae',coat:'#3f9c95',trim:'#f6efd9',leg:'#7b4f33',shoe:'#2a2430',hair:'#b9793a'}};
-const st=(w=LW,c=INK)=>`stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+// per-project look: line weight, shadow size, eye and mouth size
+const STYLE={line:1,shadow:1,eye:1,mouth:1};
+const st=(w=LW,c=INK)=>`stroke="${c}" stroke-width="${c===INK?w*STYLE.line:w}" stroke-linejoin="round" stroke-linecap="round"`;
 const g=(tr,s)=>`<g transform="${tr}">${s}</g>`;
-const paper=(s,d=4)=>`<g style="filter:drop-shadow(${d}px ${d}px 0 rgba(20,12,20,.25))">${s}</g>`; // hard paper edge, no blur
+const paper=(s,d=4)=>!STYLE.shadow?s:(d*=STYLE.shadow,0)||`<g style="filter:drop-shadow(${d}px ${d}px 0 rgba(20,12,20,.25))">${s}</g>`; // hard paper edge, no blur
 let uid=0;
 const scallop=(n,rx,ry,r)=>{let d='';for(let i=0;i<=n;i++){const a=i*2*Math.PI/n,p=`${(Math.sin(a)*rx).toFixed(1)} ${(-Math.cos(a)*ry).toFixed(1)}`;d+=i?`A${r} ${r} 0 0 1 ${p}`:`M${p}`}return d+'Z'};
 
@@ -19,7 +21,7 @@ function mouthShape(m,gap){
     ee:`<rect x="-28" y="-10" width="56" height="20" rx="8" fill="#fff" ${st(4)}/><path d="M-27 0H27" ${st(3)}/>`}[m]||''}
 // o: mouth, brow [raise, angle], lid 0..1, lidA angle, eye scale, pupil [x,y], look -1..1, blink
 function head(who,o){
-  const c=CAST[who], fx=(o.look||0)*40, [bh,ba]=o.brow||[0,0], [px,py]=o.pupil||[0,0], k=o.eye||1; let s='';
+  const c=CAST[who], fx=(o.look||0)*40, [bh,ba]=o.brow||[0,0], [px,py]=o.pupil||[0,0], k=(o.eye||1)*STYLE.eye; let s='';
   if(who==='bea') s+=[-1,1].map(d=>g(`translate(${d*112} -112)`,`<path d="${scallop(9,50,46,19)}" fill="${c.hair}" ${st()}/>`)).join('');
   if(who==='gus') s+=g('translate(0 -52)',`<path d="${scallop(15,150,104,34)}" fill="${c.hair}" ${st()}/>`);
   if(c.back) s+=c.back(fx);
@@ -37,7 +39,7 @@ function head(who,o){
       <ellipse rx="${rx}" ry="${ry}" transform="rotate(${rot})" fill="none" ${st(3.5)}/></g>`}).join('');
   if(who==='walt') s+=[-1,1].map(d=>`<rect x="${fx+(d<0?-86:4)}" y="-62" width="82" height="102" rx="20" fill="none" ${st(8,'#2b4a7c')}/>`).join('')+`<path d="M${fx-86} -14L-146 -22M${fx+86} -14L146 -22" ${st(7,'#2b4a7c')}/>`;
   if((o.brow&&who!=='walt')||who==='gus') s+=[-1,1].map(d=>`<path d="M-23 0H23" ${st(7,who==='gus'?'#8a5423':INK)} transform="translate(${d*42+fx} ${-68-bh}) rotate(${-d*ba})"/>`).join('');
-  return s+g(`translate(${fx} 78)`,mouthShape(o.mouth||'rest',who==='gus'));
+  return s+g(`translate(${fx} 78)${STYLE.mouth===1?'':` scale(${STYLE.mouth})`}`,mouthShape(o.mouth||'rest',who==='gus'));
 }
 const PROPS={
   can:`<rect x="-24" y="-38" width="48" height="70" fill="${P.red}" ${st(4)}/><rect x="-24" y="-18" width="48" height="28" fill="${P.cream}"/><text y="3" text-anchor="middle" font-family="Lilita" font-size="18" fill="${INK}">SOUP</text>`,

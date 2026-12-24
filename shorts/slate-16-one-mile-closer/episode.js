@@ -1,5 +1,14 @@
 // "One Mile Closer": scenes. Bea, Walt and Gus are the same puppets as in samples/cutout-style.
 let TL=null, SH={}, SP={}, NOW=0;
+Object.assign(STYLE,{line:.62,shadow:0,eye:1.07,mouth:1.14});
+// TV-cutout acting: the talker's head jerks on every syllable and an arm flaps; everyone else turns to look.
+const SPOT={u:0,w:1,b:2}, OPEN={open:-9,wide:-14,oh:-10,ee:-7,small:-3};
+const talker=()=>['b','w','u'].find(k=>Object.keys(TL.lines).some(n=>TL.lines[n][0]===k&&NOW>=SP[n][0]-.05&&NOW<SP[n][1]+.05));
+function act(k,o,f,order){ const T=talker(), beat=Math.floor(f/3);
+  if(T===k){ o.headY=(o.headY||0)+(OPEN[o.mouth]||0); o.headTilt=(o.headTilt||0)+[-5,2,5,-1,4,-4][beat%6]; if(!o.hop&&beat%4===0)o.hop=5; if(!o.pin)o.brow=o.brow||[[4,-6],[12,-8],[6,4]][Math.floor(f/7)%3];
+    if(k==='u'&&o.front)o.front=[1,[84,112,92,120][beat%4],'sock']; else if(k!=='w'||!o.sit)o.armL=Math.max(o.armL||8,[14,62,30,78][beat%4]) }
+  else if(T&&!o.pin&&!o.hold){ const d=Math.sign(order[T]-order[k]); o.look=d*.6; o.pupil=[d*.55,0] }
+  return o }
 const helmet=(col,c2)=>fx=>`<path d="M-152 -40C-160 -190 160 -190 152 -40Q0 -92 -152 -40Z" fill="${col}" ${st()}/><path d="M-84 -76Q-72 -132 -44 -148M0 -88V-152M84 -76Q72 -132 44 -148" fill="none" ${st(13,c2)}/>`;
 Object.assign(CAST,{
   man:{skin:'#e3edf2',coat:'#a9c3d2',leg:'#a9c3d2',shoe:'#a9c3d2',hair:'#8fa9b9',
@@ -46,7 +55,7 @@ const EY=1376, KS=.68, KX={gus:165,walt:350}, BX=655;
 const can2=s=>g(`translate(0 -58)`,`<g transform="scale(1.15)">${PROPS.can}</g>`+[-1,1].map(d=>`<circle cx="${d*30}" cy="4" r="17" fill="${CAST.walt.skin}" ${st()}/>`).join(''));
 // bike + wagon. o: rot, bob, b/w/u face options, pass (show the fourth rider)
 function convoy(x,y,o){
-  const bob=o.bob||0, sag=o.sag||0, kid=(who,kx,a)=>g(`translate(${kx} ${-108+bob+sag})`,puppet(who,{x:0,y:0,s:KS,sit:1,...a})+(who==='walt'?g(`rotate(${a.tilt||0}) scale(${KS})`,can2()):''));
+  const bob=o.bob||0, sag=o.sag||0, kid=(who,kx,a)=>g(`translate(${kx} ${-108+sag+(Math.floor(NOW*12)+(who==='walt'?3:0))%6*-1.6}) rotate(${(Math.floor(NOW*4)+(who==='walt'?1:0))%2?2:-2})`,puppet(who,{x:0,y:0,s:KS,sit:1,...a})+(who==='walt'?g(`rotate(${a.tilt||0}) scale(${KS})`,can2()):''));
   const wh=X=>g(`translate(${X} -30)`,`<circle r="30" fill="#2a2430" ${st()}/><circle r="15" fill="${P.cream}" ${st(4)}/>`+g(`rotate(${o.rot})`,`<path d="M-14 0H14M0 -14V14" ${st(4)}/>`));
   let s=`<path d="M440 -62L545 -72" ${st(15)}/><path d="M440 -62L545 -72" ${st(6,'#cfc9bb')}/>`;
   if(o.pass) s+=hole(g(`translate(-28 ${-112+bob+sag}) rotate(-3)`,puppet('pass',{x:0,y:0,s:KS*1.08,sit:1,front:[1,64]})));
@@ -60,11 +69,12 @@ const F=()=>({b:{mouth:M('b')},w:{mouth:M('w')},u:{mouth:M('u')}});
 // a riding shot. o: mile, sc, man[x,y,s], manO, sign[x], white, ride
 function ride(f,o){
   const [bg,mul]=town(o.sc,o.mile), face=F(), r=o.ride||{}; ['b','w','u'].forEach(k=>Object.assign(face[k],r[k]||{}));
-  for(const k of 'bwu'){ if(['open','wide','oh','ee'].includes(face[k].mouth)){face[k].headY=-7;face[k].headTilt=(face[k].headTilt||0)+((f>>1)%2?2:-2)} if((f+{b:0,w:17,u:31}[k])%47<2&&!face[k].pin)face[k].blink=1 }
+  if(face.u.front===undefined)face.u.front=[1,84,'sock']; face.w.sit=1;
+  for(const k of 'bwu'){ act(k,face[k],f,SPOT); if((f+{b:0,w:17,u:31}[k])%47<2&&!face[k].pin)face[k].blink=1 }
   let s=bg+(o.sign!=null?sign(o.sign,1290,o.mile):'')+tint(mul)+(o.white?ghost(g(`translate(${o.white} 1306) scale(.8) rotate(-6)`,bikeFrame(20,{white:1}))):'');
   if(o.man) s+=man(o.man[0],o.man[1],o.man[2],{hop:f%12<6?0:6,...o.manO});
   return s+convoy(0,EY,{rot:o.sc*1.1,bob:f%6<3?0:-4,...r,...face})+(o.over||'')}
-const WIDE=[540,1010,1.0], BOYS=[262,1125,2.0], BEA=[625,1110,1.95], GUS=[178,1130,2.4];
+const WIDE=[500,1075,1.12], BOYS=[262,1125,2.0], BEA=[625,1110,1.95], GUS=[178,1130,2.4];
 
 function interior(o={}){ // window left, door right
   let s=`<rect x="-900" y="-900" width="3200" height="3800" fill="#a9c3a4"/>`;
@@ -78,7 +88,7 @@ function interior(o={}){ // window left, door right
 const winMan=(o={})=>man(140,1142,.9,{look:.4,pupil:[.4,0],front:[1,96,'thumbR'],...o});
 // the three kids in a row. order left to right: Walt, Gus, Bea
 const row=(f,b,w,u,s=.86)=>{ const d={b:{mouth:M('b'),...b},w:{mouth:M('w'),lid:.36,armL:12,holdL:'can',...w},u:{mouth:M('u'),armR:14,holdR:'sock',...u}};
-  for(const k of 'bwu'){ if(['open','wide','oh','ee'].includes(d[k].mouth)&&!d[k].pin){d[k].headY=-7;d[k].headTilt=(f>>1)%2?2:-2} if((f+{b:5,w:20,u:33}[k])%43<2&&!d[k].pin)d[k].blink=1 }
+  for(const k of 'bwu'){ act(k,d[k],f,{w:0,u:1,b:2}); if((f+{b:5,w:20,u:33}[k])%43<2&&!d[k].pin)d[k].blink=1 }
   return puppet('walt',{x:235,y:1330,s,...d.w})+puppet('gus',{x:500,y:1330,s,...d.u})+puppet('bea',{x:765,y:1330,s,...d.b})};
 function houseExt(open){
   let [s,mul]=town(520,0); const y=1215;
@@ -118,11 +128,11 @@ const SCENES={
  locks(f,t){ const d=SH.locks[1]-SH.locks[0]; let s=`<rect width="1080" height="1920" fill="#a8553f"/><path d="M700 0V1920" ${st(16)}/><rect x="708" width="372" height="1920" fill="#a9c3a4"/><path d="M180 0V1920M440 0V1920" ${st(5,'#8f4634')}/>`;
    [.15,.4,.65].forEach((q,i)=>{const o=t>d*q,y=560+i*330;s+=paper(`<rect x="430" y="${y-70}" width="230" height="140" rx="12" fill="#cfc9bb" ${st(8)}/><rect x="744" y="${y-56}" width="110" height="112" rx="10" fill="#cfc9bb" ${st(8)}/><rect x="${o?500:400}" y="${y-24}" width="320" height="48" rx="12" fill="#8f8b82" ${st(8)}/><rect x="${o?560:460}" y="${y-66}" width="36" height="60" rx="10" fill="#e3c455" ${st(7)}/>`,10)}); return {raw:s}},
  window(f,t){ const seen=t>.45, h=seen&&t<.7?26:0, e={look:-.6,pupil:[-.6,0],eye:1.08,hop:h}, y=NOW>SP.b5[0]-.15;
-   return {art:interior({man:seen?winMan():''})+tint('#f3e6ec')+g('translate(240 0)',row(f,{...e,brow:y?[-4,14]:[12,-14],armL:y?80:10,mouth:y||on('b5')?M('b'):seen?'wobble':'smile'},{...e,eye:1,lid:.25,mouth:seen?'small':'rest'},{...e,brow:[16,-14],armL:on('u10')?92:10,mouth:on('u10')?M('u'):seen?'gasp':'smile'},.8)),cam:[560,1030,.87]}},
+   return {art:interior({man:seen?winMan():''})+tint('#f3e6ec')+g('translate(240 0)',row(f,{...e,brow:y?[-4,14]:[12,-14],armL:y?80:10,mouth:y||on('b5')?M('b'):seen?'wobble':'smile'},{...e,eye:1,lid:.25,mouth:seen?'small':'rest'},{...e,brow:[16,-14],armL:on('u10')?92:10,mouth:on('u10')?M('u'):seen?'gasp':'smile'},.8)),cam:on('u10')?[740,1130,2]:y?[985,1130,2]:[560,1030,.87]}},
  thumb(f,t){ const z=NOW>SP.k6[0]-.15; return {art:interior({man:winMan({pupil:[.5,0],brow:[14,-20],front:[1,z?((f>>2)%3===0?90:97):96,'thumbR']})})+tint('#f3e6ec'),cam:z?[312,1022,3.9]:t<1.5?[219,925,1.8]:[205,950,2.1]}},
  count(f,t){ const four=NOW>SP.p1[0]-.05, q=n=>on(n)?{armR:0}:{}, C={look:0,pupil:[0,0]};
    const up=(n,k)=>on(n)?{hop:since(n)<.17?22:0}:{}; const fr=four&&since('p1')>.3?{...SCARED,pupil:[0,0]}:{};
-   return {art:interior({man:winMan()})+tint(four?'#c9b4cf':'#f3e6ec')+row(f,{...C,brow:[4,-4],...up('b7'),mouth:after('b7')?'smile':M('b'),...fr},{...C,...up('w7'),...fr,...(fr.pin?{mouth:'small'}:{})},{...C,...up('u11'),mouth:after('u11')?'smile':M('u'),...fr}),cam:four?[500,1100,1.16]:[500,1070,1.05]}},
+   return {art:interior({man:winMan()})+tint(four?'#c9b4cf':'#f3e6ec')+row(f,{...C,brow:[4,-4],...up('b7'),mouth:after('b7')?'smile':M('b'),...fr},{...C,...up('w7'),...fr,...(fr.pin?{mouth:'small'}:{})},{...C,...up('u11'),mouth:after('u11')?'smile':M('u'),...fr}),cam:four?[500,1100,1.16]:t<SP.b6[1]-SH.count[0]+.15?[765,1130,1.9]:t<SP.w7[1]-SH.count[0]+.15?[235,1130,2.1]:t<SP.u11[1]-SH.count[0]+.15?[500,1130,2.1]:t<SP.b7[1]-SH.count[0]+.25?[765,1130,2.1]:[500,1100,1.16]}},
  realize(f,t){ const q=[5,4,3][Math.floor(t/.5)]; if(t<1.5) return {art:ride(f,{mile:q,sc:q*900+t*60,man:[[0,0,0,930,960,990][q],1300,[0,0,0,1.16,1.08,1.0][q]],sign:760,ride:{pass:1,sag:9,b:{lid:q===5?.4:0},u:{mouth:q===4?'smile':'rest'}}}),cam:[[400,1040,.98],[260,1080,1.25],[90,1120,1.75]][5-q]};
    const p=t<2.1?0:t<2.7?.45:.95; return {art:interior({man:winMan()})+tint('#c9b4cf')+row(f,{...SCARED,pupil:[p,0],headTilt:t>2.6&&f%2?1:0},{...SCARED,eye:1.05,pupil:[p,0],mouth:'small'},{...SCARED,pupil:[p,0],headTilt:t>2.6&&f%2?-1:0}),cam:[500,1100,1.16]}},
  behind(f,t){ const v=t>.55; return {art:interior({man:winMan()})+tint(v?'#8d78ac':'#c9b4cf')+(v?hole(puppet('pass',{x:1035,y:1332,s:.92,headTilt:-6,armL:10,armR:10})):'')+row(f,{...SCARED,pupil:[.95,0],headTilt:f%2?1:-1},{...SCARED,eye:1.05,pupil:[.95,0],mouth:'small'},{...SCARED,pupil:[.95,0],headTilt:f%2?-1:1}),cam:v?[755,1090,1.18]:[640,1090,1.16]}},
@@ -144,7 +154,7 @@ const outline=(x,y,z,fill,s,sw=17)=>`<text x="${x}" y="${y}" text-anchor="middle
 function setup(T){TL=T;SH=Object.fromEntries(T.shots.map(([n,a,b])=>[n,[a,b]]));SP=T.spans}
 function frame(f){ uid=0; const t=NOW=f/12+1e-6, sh=TL.shots.find(([n,a,b])=>t>=a&&t<b)||TL.shots.at(-1), r=SCENES[sh[0]](f,t-sh[1]);
   let s=r.raw||g(`translate(540 960) scale(${r.cam[2]}) translate(${-r.cam[0]} ${-r.cam[1]})`,r.art); s+=r.over||'';
-  if(r.text) wrap(r.text,17).forEach((l,i)=>s+=outline(540,560+i*92,86,'#ff5a48',l,22));
+  if(r.text) wrap(r.text,17).forEach((l,i)=>s+=outline(540,440+i*92,86,'#ff5a48',l,22));
   const c=Object.entries(SP).find(([n,[a,b]])=>t>=a-.05&&t<Math.min(b+(n[0]==='p'?1.1:.3),sh[2])&&a>=sh[1]-.1);
   if(c){const [w,x]=TL.lines[c[0]], L=wrap(x.replace(/'/g,'’')), next=Object.values(SP).some(([a])=>a>c[1][0]&&t>=a-.05); if(!next||1) L.forEach((l,i)=>s+=outline(540,1410-(L.length-1-i)*66,60,{w:'#fff',b:'#fff',u:'#fff',k:'#ffe39a',g:'#bfe6f7',p:'#ff6a5a'}[w],l))}
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">${DEFS}${s}</svg>`}
