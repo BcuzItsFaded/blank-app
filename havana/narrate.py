@@ -46,7 +46,9 @@ with ThreadPoolExecutor(3) as ex:
 clips = [[flat.pop(0) for _ in sec] for sec in SECTIONS]
 speech = sum(len(c) for sec in clips for c in sec) / SR
 FIRST, TAIL = 1.6, 6.0
-gap = lambda s: 0.12 if s.startswith("so deeply") else 0.4      # that line finishes the previous sentence
+def gap(s):
+    if s.startswith("so deeply"): return 0.12                  # finishes the previous sentence
+    return 1.7 if s.startswith("Between colonial") else 0.4    # room for the mirror scare
 inner = sum(gap(s) for sec in SECTIONS for s in sec[1:])
 between = min(2.0, (DUR - FIRST - TAIL - speech - inner) / 3)
 print(f"speech {speech:.1f}s, gap between sections {between:.2f}s")

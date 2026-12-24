@@ -499,15 +499,26 @@ FILM.capitolio = (T, k, t) => {
   const a = clamp((t - .3) / .5), cx = 190, cy = 330; x.save(); x.globalAlpha = a; glow(cx, cy, 200, '255,225,160', .3); oval(cx, cy, 92, 92, '#c9a24a'); oval(cx, cy, 80, 80, '#f0e6cc'); for (let i = 0; i < 12; i++) line([[cx + Math.sin(i * TAU / 12) * 62, cy - Math.cos(i * TAU / 12) * 62], [cx + Math.sin(i * TAU / 12) * 73, cy - Math.cos(i * TAU / 12) * 73]], '#2a1c12', 5); const m = lerp(-.5, .22, clamp(t / 5)); line([[cx, cy], [cx + Math.sin(m) * 62, cy - Math.cos(m) * 62]], '#2a1c12', 6); line([[cx, cy], [cx + Math.sin(m / 12) * 40, cy - Math.cos(m / 12) * 40]], '#2a1c12', 9); oval(cx, cy, 7, 7, '#2a1c12'); x.restore();
 };
 
-// ---------- 20. the mirror remembers ----------
+// ---------- 20. the reflection moves a second late, then strikes the glass ----------
+function palmPrint(cx, cy, s, d, a){ x.save(); x.translate(cx, cy); x.scale(s * d, s); x.globalAlpha = a; const c = '#dfe6f6', e = '#8b97b8'; [[-44, -40, -.34, 92], [-16, -62, -.12, 112], [16, -62, .06, 106], [46, -44, .26, 84]].forEach(([u, v, r, l]) => { x.save(); x.translate(u, v); x.rotate(r); x.fillStyle = c; x.beginPath(); x.roundRect(-15, -l, 30, l + 34, 15); x.fill(); line([[-9, -l * .48], [9, -l * .48]], e, 2.5); oval(0, -l + 17, 12, 14, '#f6f8ff'); x.restore(); }); x.save(); x.translate(-58, 26); x.rotate(-.95); x.fillStyle = c; x.beginPath(); x.roundRect(-16, -78, 32, 96, 16); x.fill(); x.restore(); oval(0, 20, 64, 66, c); x.strokeStyle = e; x.lineWidth = 3; x.beginPath(); x.arc(-34, 34, 46, -1.1, .5); x.stroke(); x.beginPath(); x.arc(8, -36, 48, .35, 2.4); x.stroke(); x.restore(); }
 FILM.mirror = (T, k, t) => {
-  fill('#1b1216'); for (let i = 0; i < 9; i++) for (let j = 0; j < 13; j++){ const a = i * 135 + (j % 2) * 67, b = j * 140; x.strokeStyle = 'rgba(190,140,80,.1)'; x.lineWidth = 5; x.beginPath(); x.ellipse(a, b, 34, 54, 0, 0, TAU); x.stroke(); leaf(a, b + 40, 62, -Math.PI / 2, 'rgba(190,140,80,.08)'); }
-  glow(540, 780, 800, '255,170,90', .24); x.save(); cam(1.0 + k * .2, 540, 780);
-  mirrorFrame(540, 780, 330, 480, T, () => {
-    fill(grad(280, 1280, [[0, '#26364e'], [1, '#0e1526']])); glow(540, 700, 420, '170,200,250', .4); for (let i = 0; i < 3; i++){ arch(330 + i * 210, 1080, 130, 460, '#40536f'); arch(330 + i * 210, 1080, 104, 444, '#0a1020'); } fill('#1a263c', 200, 1080, 700, 220);
-    [[430, .4, (a, s) => gent(a, 1230, s, T, 2, { col: '#b6c8ee' })], [660, 1.1, (a, s) => caballero(a, 1230, s, T, { dir: -1, c: { skin: '#cfdcff', hair: '#8fa0d0', cloth: '#5c6ca0', cape: '#7484b8', edge: '#dbe6ff' } })], [540, 1.9, (a, s) => dama(a, 1250, s * 1.12, T)]].forEach(([a, at, fn], i) => group(clamp((t - at) / .8) * (.72 + .12 * Math.sin(T * 2 + i)), () => fn(a, 1.55), i === 2 ? 0 : 2)); mist(1220, T, .4, 60, 180, '180,200,240');
-  }, .35 + .65 * ease(clamp((t - .2) / .9)));
-  x.restore(); [[80, 1500, 330, 0], [190, 1510, 220, 0], [900, 1510, 250, 0], [1010, 1500, 350, 0]].forEach(([a, b, h], i) => candle(a, b, h, 54, false, T, i * 3)); fill('#3a2418', 0, 1496, W, 40); fill('#120a0a', 0, 1536, W, 400); motes(T, 70, 44, '240,210,170');
+  const S = CUES[9].end + .55 - (T - t);                       // the blow lands just after "...stay quiet."
+  const step = (a, d = .55) => ease(clamp((t - a) / d)), me = step(1.2) * (1 - step(S - 2)), it = step(2.3), rush = step(S - .3, .3), after = t - S, shake = after > 0 ? Math.exp(-after * 4) * 22 : 0;
+  fill('#17101a'); for (let i = 0; i < 9; i++) for (let j = 0; j < 14; j++) leaf(i * 135 + (j % 2) * 67, j * 140 + 40, 66, -Math.PI / 2, 'rgba(190,140,80,.07)'); glow(540, 760, 900, '255,170,90', .2);
+  x.save(); x.translate(Math.sin(t * 90) * shake, Math.cos(t * 77) * shake); cam(1 + t * .012, 540, 760);
+  mirrorFrame(540, 760, 380, 560, t, () => {
+    fill(grad(180, 1340, [[0, '#2b3c56'], [1, '#0d1424']])); glow(540, 660, 480, '170,200,250', .4); for (let i = 0; i < 3; i++) arch(300 + i * 240, 1160, 130, 560, '#141f36');
+    // the other two gather behind her
+    const g = clamp((t - S + 1.5) / 1.3) * .62; group(g, () => gent(325, 1290, 1.75, t, 2, { col: '#b6c8ee' }), 2); group(g, () => caballero(765, 1290, 1.75, t, { dir: -1, c: { skin: '#cfdcff', hair: '#8fa0d0', cloth: '#5c6ca0', cape: '#7484b8', edge: '#dbe6ff' } }), 2);
+    const s = lerp(2.0, 3.2, rush), y = lerp(1360, 1690, rush); dama(540, y, s, t, { hands: [[lerp(-16, -66, rush), lerp(-178, -281, rush)], [lerp(18, lerp(74, 66, rush), it), lerp(-176, lerp(-318, -281, rush), it)]] });
+    if (rush > .5) { [-1, 1].forEach(d => { const ex = 540 + s * (2 + d * 10), ey = y - s * 315; oval(ex, ey, 8.5 * s, 8 * s, '#05030a'); line([[ex, ey], [ex + d * 3, ey + s * 34 * clamp(after)]], '#0a0610', 3 * s); oval(ex, ey, 1.6 * s, 1.6 * s, '#e8f0ff'); }); oval(540 + 2 * s, y - s * 291, 8 * s, 5 * s + 7 * s * clamp(after / .3), '#0a0408'); }
+    if (after > -.05){ const a = clamp((after + .05) / .06); palmPrint(330, 700, 1.25, 1, a); palmPrint(752, 690, 1.25, -1, a); [330, 752].forEach(q => glow(q, 700, 190, '225,235,255', .35 * Math.exp(-Math.max(0, after) * 1.2))); }
+  }, clamp(after / .45) * 1.25);
+  x.restore();
+  const viewer = col => { dama(540, 2080, 2.75, t, { hands: [[-16, -178], [lerp(18, 104, me), lerp(-176, -318, me)]] }); x.globalCompositeOperation = 'source-in'; fill(col); };
+  group(.55, () => { x.translate(-5, -4); viewer('#ffb469'); }, 5); group(1, () => viewer('#09070e'));
+  [[70, 1700, 330], [1010, 1700, 360]].forEach(([a, b, h], i) => candle(a, b, h, 56, false, t, i * 3));
+  if (after > 0) fill(`rgba(225,235,255,${.3 * Math.exp(-after * 7)})`);
 };
 
 // ---------- 21. sea fog on the Malecón ----------
@@ -534,7 +545,7 @@ FILM.streets = (T, k, t) => {
 
 // ---------- 23. pulling back from an empty balcony ----------
 FILM.balcony = (T, k, t) => {
-  const e = ease(clamp(t / 5.2)); fill(grad(0, 1000, [[0, '#050a20'], [1, '#4a5c90']])); stars(T, 120, 760, 101);
+  const e = ease(clamp(t / 4)); fill(grad(0, 1000, [[0, '#050a20'], [1, '#4a5c90']])); stars(T, 120, 760, 101);
   x.save(); cam(1.6 - .6 * e, 540, 820); moon(620, 470, 92, .5); mist(640, T, .24, 30, 220, '165,185,235'); skyline(900, T, 90, '#1c274c', .4); capitolio(300, 912, .4, T, { stone: '#3e4e80', warm: .8 }); skyline(945, T, 420, '#121a38', .5); sea(960, T, '#3a5080', '#0c1630', 6, .42);
   for (let i = 0; i < 26; i++){ const p = i / 26; x.fillStyle = `rgba(225,235,255,${.4 * (1 - p)})`; x.fillRect(620 - (30 + p * 90) * (.5 + .5 * hs(i)) + Math.sin(T * 1.5 + i) * 9, 966 + p * 300, (60 + p * 180) * (.5 + .5 * hs(i)), 4); }
   splash(180, 1080, 260, fr(t / 3)); splash(860, 1100, 280, fr(t / 2.7 + .5)); x.restore();

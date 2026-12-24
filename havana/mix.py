@@ -134,9 +134,8 @@ a, b = span["statue"]; hit(a + .3, echo(note(196, 4.5, .8, BELL), .4), .07, .3)
 a, b = span["capitolio"]                                  # midnight
 for i in range(4): hit(a + .5 + i * 1.45, echo(note(147, 4.0, .9, BELL), .4), .075, -.4)
 add(noise(300, 1000) * (.5 + .5 * np.sin(TAU * .4 * t)) * env(a, b, 2), .013)
-a, _ = span["mirror"]                                     # glass cracking
-for _ in range(34): x = rng.exponential(.28); hit(a + .22 + x, note(rng.uniform(2400, 6800), .18, 26, ((1, 1), (1.53, .6))), rng.uniform(.01, .045), rng.uniform(-.6, .6))
-hit(a + .2, burst(.1, 2000, 10000), .16)
+a, _ = span["mirror"]
+hit(a + 2.5, note(1480, 1.8, 2.2, ((1, 1), (1.03, .8))), .03)              # she moves a second late
 for i, f in enumerate([A3, C4, E4]): hit(a + .5 + i * .75, note(f, 3.2, 1.0, ((1, 1), (2.01, .3))), .045, -.4 + i * .4)
 
 # ---- the sea takes over, one last minor chord ----
@@ -152,6 +151,13 @@ mix *= np.clip((119.8 - t) / 2.6, 0, 1)[:, None]
 talk = (np.abs(voice) > .02).astype(float)                # duck the bed while the narrator speaks
 win = int(SR * .5); talk = np.minimum(1, np.convolve(talk, np.ones(win) / win, "same") * 3)
 mix *= (1 - .45 * talk)[:, None]
+q = tm["cues"][9]["end"]; blow = q + .55                                   # hush, then hands on the glass
+mix *= (1 - .92 * np.clip((t - q) / .15, 0, 1) * np.clip((blow + .5 - t) / .5, 0, 1))[:, None]
+rng = np.random.default_rng(11)
+hit(blow - .28, burst(.3, 300, 3000), .12); hit(blow, band(rng.standard_normal(SR), 35, 420) * np.exp(-np.arange(SR) / SR * 7), 1.25)
+hit(blow, burst(.2, 1800, 10000), .5)
+for f in (466, 494, 523, 740, 784): hit(blow, note(f, 1.8, 2.0), .10, rng.uniform(-.5, .5))
+for _ in range(34): hit(blow + .04 + rng.exponential(.28), note(rng.uniform(2400, 6800), .2, 24, ((1, 1), (1.53, .6))), rng.uniform(.015, .05), rng.uniform(-.6, .6))
 mix += (voice * .85 / np.abs(voice).max())[:, None]
 peak = np.abs(mix).max()
 if peak > .97: mix *= .97 / peak

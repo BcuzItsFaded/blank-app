@@ -62,7 +62,7 @@ function render(T){
     lines.forEach((l, n) => { const y = 1600 + (n - (lines.length - 1) / 2) * 68 + (1 - rise) * 20; x.strokeStyle = 'rgba(0,0,0,.85)'; x.lineWidth = 12; x.strokeText(l, 540, y); x.fillStyle = '#fbf3df'; x.fillText(l, 540, y); });
     x.restore();
   }
-  const black = Math.max(clamp(1 - T / 1), clamp((T - CUES[CUES.length - 1].end - 3.9) / 2.8));
+  const black = Math.max(clamp(1 - T / 1), clamp((T - CUES[CUES.length - 1].end - 2.6) / 2.8));
   if (black > 0) fill(`rgba(0,0,0,${black})`);
 }
 function frame(T){ render(T); return cv.toDataURL('image/jpeg', .9); }
