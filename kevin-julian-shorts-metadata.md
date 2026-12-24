@@ -988,3 +988,53 @@ Did Hook know what he was building? Tell me in the comments 👇
 **Facebook caption:** Captain Hook thought he made it home. Then he noticed every clock in London was stuck at midnight. Part 2 of The Curse of Neverland 🌙🏴‍☠️
 
 **Pinned comment:** Who do you think is worse now, Peter or Hook? 👀 Part 3 is coming.
+
+---
+
+# Peter Pan: The Dark Secret of Neverland (Final Chapter, full film, horizontal)
+
+Video: `dark-secret-of-neverland.mp4` (1920×1080, 5:31) · Thumbnail: `thumbnails/dark-secret-of-neverland.jpg`
+
+**YouTube title:** Peter Pan Was Never the Hero: The Dark Secret of Neverland | Full Animated Horror Film
+
+**Backup titles**
+- Captain Hook Was the Only Lost Boy Who Remembered | Full Animated Horror Film
+- Neverland Was a Prison | Peter Pan Horror Story (Full Movie)
+
+**Description**
+
+We were always told that Peter Pan was the hero and Captain Hook was the villain. But what if the story was told by the wrong person?
+
+Neverland was never a paradise. It was a prison, where children forgot their families, their names, and who they were. Captain Hook is the only Lost Boy who remembers, and tonight he is taking everyone home.
+
+This is the complete film and the final chapter, with the true ending.
+
+Chapters
+0:00 The Boy Who Never Grew Up
+0:26 The Missing Children
+0:48 Peter's Perfect World
+1:15 The Crocodile's Secret
+1:43 The False Escape
+2:10 Wendy Knows the Truth
+2:40 The Captain Returns
+3:04 The Forgotten Past
+3:38 Inside the Clock Tower
+4:03 Peter's True Fear
+4:30 The Last Adventure
+5:02 Goodbye, Neverland
+
+Was Peter the villain, or another prisoner of Neverland? Tell me in the comments.
+
+Subscribe for more dark fairy tales.
+
+An original animated horror retelling inspired by the characters of J. M. Barrie.
+
+#PeterPan #CaptainHook #DarkFairyTale #AnimatedHorror #Neverland
+
+**Tags:** peter pan horror, captain hook, neverland, dark peter pan, peter pan villain, the dark secret of neverland, neverland was a prison, lost boys, animated horror film, animated horror story, dark fairy tale, scary animation, horror animation full movie, peter pan theory, captain hook backstory, wendy darling, scary stories animated, twisted fairy tales, psychological horror animation
+
+**TikTok caption:** Captain Hook was never the villain. He was the only Lost Boy who remembered. 🕰️ The final chapter. #peterpan #captainhook #darkfairytale #horrortok #animation #scarystories
+
+**Facebook caption:** What if Peter Pan was never the hero? 🌑 Captain Hook is the only Lost Boy who still remembers his real name, and tonight he is taking everyone home. Watch the full animated film, then tell us: was Peter the villain, or just another prisoner?
+
+**Pinned comment:** Be honest: would you have taken Peter's hand at the end? 🪶 Comment HOOK or PETER.

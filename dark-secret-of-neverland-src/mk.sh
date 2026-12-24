@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; cat s_0.js s_a.js lib.js s_x.js s_l.js s_n.js s_1.js s_2.js s_3.js s_d.js s_z.js > s.js; for f in s_l s_n s_1 s_2 s_3; do node -e "try{new Function(require('fs').readFileSync('$f.js','utf8'))}catch(e){console.log('$f',e.message)}"; done; python3 build.py && timeout 110 node e.js
