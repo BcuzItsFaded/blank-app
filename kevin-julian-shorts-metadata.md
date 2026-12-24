@@ -947,3 +947,44 @@ Would you open the window? Tell me in the comments 👇
 **Shorts title:** Captain Hook Was Right About Peter Pan 😳 #shorts
 
 **Shorts description:** Hook wasn't the villain. He was the only one who remembered the way home. Watch the shadow on the ship 👀 #animatedhorror #peterpan #scarystories
+
+---
+
+# Peter Pan: The Curse of Neverland, Part 2 (2:01)
+
+**Horizontal:** `curse-of-neverland-part-2.mp4` · **Vertical:** `curse-of-neverland-part-2-vertical.mp4` · **Thumbnails:** `thumbnails/curse-of-neverland-part-2-thumb.jpg`, `thumbnails/curse-of-neverland-part-2-thumb-vertical.jpg`
+
+**Title:** Peter Pan: The Curse of Neverland | Part 2
+
+**Shorts title:** Captain Hook Helped Build Neverland 😳 Part 2 #shorts
+
+**Description:**
+James thought he escaped Neverland. Then he walked outside, and every clock in London said midnight.
+
+The streets are empty. The woman by the lamp has no face. And a girl named Wendy has been the same age in every photograph since 1904.
+
+Now Captain Hook has to go back for the Lost Boys. But Peter Pan has one memory left to show him 👀
+
+A dark retelling of J. M. Barrie's classic story. No blood, no gore.
+
+⏱️ Chapters
+0:00 The Open Window
+0:15 The Empty London
+0:33 Wendy's Warning
+0:49 The Forgotten Shadow
+1:04 The Return of Captain Hook
+1:19 Peter's Nightmare
+1:34 The Clock Tower
+1:45 Hook's Dark Secret
+
+Did Hook know what he was building? Tell me in the comments 👇
+
+**Hashtags:** #animatedhorror #peterpan #scarystories
+
+**Tags:** peter pan horror, captain hook, curse of neverland, peter pan part 2, wendy darling horror, evil peter pan, dark neverland, neverland horror, lost boys, peter pan shadow, hooks dark secret, peter pan dark theory, animated horror, animated horror short film, scary animated story, dark fairy tales, creepy fairy tale, horror animation, scary stories animated, faceless woman
+
+**TikTok caption:** Hook escaped Neverland… or did he? 😳🕛 Wait for what Peter shows him. Part 2 #peterpan #captainhook #animatedhorror #horrortok #darkfairytales #fyp
+
+**Facebook caption:** Captain Hook thought he made it home. Then he noticed every clock in London was stuck at midnight. Part 2 of The Curse of Neverland 🌙🏴‍☠️
+
+**Pinned comment:** Who do you think is worse now, Peter or Hook? 👀 Part 3 is coming.
