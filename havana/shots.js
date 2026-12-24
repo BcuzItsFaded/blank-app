@@ -143,7 +143,7 @@ function dama(px, base, s, T, o = {}){ // La Dama de Blanco, ~370 tall
   if (o.rose){ const [a, b] = hd[1]; line([[a, b], [a + 4, b - 26]], '#3f6a3a', 3); oval(a + 4, b - 30, 9, 9, '#b01828'); oval(a + 2, b - 32, 4, 4, '#d8384a'); }
   oval(0, -318, 40, 48, '#1a1420'); x.fillStyle = '#1a1420'; x.beginPath(); x.moveTo(-38, -322); x.quadraticCurveTo(-56 + w(4, 5), -260, -40 + w(5, 7), -214); x.lineTo(-18, -262); x.lineTo(18, -262); x.lineTo(38 + w(5, 5), -218); x.quadraticCurveTo(50, -270, 38, -322); x.fill();
   fill('#e6d8d6', -9, -284, 18, 26); oval(2, -312, 25, 33, '#efe3e2');
-  [-1, 1].forEach(d => { oval(2 + d * 10, -316, 5.5, 4, '#2a2030'); oval(2 + d * 10, -306, 8, 5, 'rgba(120,100,140,.35)'); }); line([[-3, -293], [2, -294], [7, -293]], '#a05a64', 3); line([[2, -314], [1, -302], [4, -301]], 'rgba(150,120,130,.6)', 1.8);
+  [-1, 1].forEach(d => { oval(2 + d * 10, -316, 5.5, 4, '#2a2030'); if (!o.plain) oval(2 + d * 10, -306, 8, 5, 'rgba(120,100,140,.35)'); }); line([[-3, -293], [2, -294], [7, -293]], '#a05a64', 3); line([[2, -314], [1, -302], [4, -301]], 'rgba(150,120,130,.6)', 1.8);
   x.fillStyle = 'rgba(245,247,255,.26)'; x.beginPath(); x.moveTo(-42, -330); x.quadraticCurveTo(0, -386, 42, -330); x.quadraticCurveTo(50, -280, 46 + w(6, 6), -236); x.quadraticCurveTo(0, -262, -46 + w(7, 6), -236); x.quadraticCurveTo(-50, -280, -42, -330); x.fill();
   for (let i = -4; i <= 4; i++) oval(i * 9, -352 + i * i * .9, 4.5, 4.5, '#fff');
   x.restore();

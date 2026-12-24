@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../havana/engine.js"></script>
+<script src="../havana/shots.js"></script>
+<script src="styles.js"></script>
+<script src="moves.js"></script>
+<script>
+const LABEL = { puppet: 'STYLE 1  ·  Shadow puppet', silent: 'STYLE 2  ·  Old silent film', poster: 'STYLE 3  ·  Vintage Cuban poster', ink: 'STYLE 4  ·  Ink and paper', comic: 'STYLE 5  ·  Comic book', paper: 'STYLE 6  ·  Paper cut-out',
+  scare: 'ANIMATION 1  ·  Late reflection', shatter: 'ANIMATION 2  ·  Shattering mirror', depth: 'ANIMATION 3  ·  3D depth', alive: 'ANIMATION 4  ·  Living faces', caption: 'ANIMATION 5  ·  Acting captions', map: 'ANIMATION 6  ·  Haunted map', jump: 'ANIMATION 7  ·  Jumpscare' };
+let TM;
+function setTiming(tm){ TM = tm; }
+function frame(T){
+  const [name, a, d] = TM.segs.find(([, a, d]) => T < a + d - 1e-6) || TM.segs[TM.segs.length - 1], t = T - a;
+  x = main; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.filter = 'none'; x.globalCompositeOperation = 'source-over'; x.shadowBlur = 0; fill('#000');
+  x.save(); SAMPLE[name](t, t / d); x.restore();
+  if (name !== 'jump' || t < 2.7){
+    x.save(); x.textAlign = 'center'; x.font = 'bold 40px "DejaVu Sans", sans-serif'; const w = x.measureText(LABEL[name]).width + 72; x.fillStyle = 'rgba(8,8,14,.82)'; x.beginPath(); x.roundRect(540 - w / 2, 1766, w, 80, 40); x.fill(); x.fillStyle = '#fff'; x.fillText(LABEL[name], 540, 1820); x.restore();
+  }
+  const b = Math.max(1 - t / .15, 1 - (d - t) / .15, 0); if (b > 0) fill(`rgba(0,0,0,${b})`);
+  return cv.toDataURL('image/jpeg', .92);
+}
+</script></body></html>
