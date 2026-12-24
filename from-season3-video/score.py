@@ -188,6 +188,15 @@ strg((50,51,57),S(31),yw,.10); put(boom(),yw,1.2); lullaby(yw,hit-.5,.1,.5,.6); 
 put(whoosh(.35),hit-.25,1.2); put(boom(),hit,1.9); x=tt(.8); put(filt(noise(.8),1500)*np.exp(-x*11)*3,hit,1.3)
 put(scream(1.7),hit+.75,.42,-.1); put(filt(scream(1.4),1900),S(32)+.25,.2,-.2)
 put(boom(),dl,1.3); strg((38,45,50,51,57),dl,sf,.2); hbeat(dl+.5,sf,1.2,.6); put(boom(.9),sf,1.7); x=tt(.5); put(filt(noise(.5),1600)*np.exp(-x*14)*3,sf,1.3)
+# v2: sounds for the added shots
+hd=at(4,'she discovers')
+for i in range(4): x=tt(.16); put((np.sin(2*np.pi*170*x)+filt(noise(.16),900))*np.exp(-x*34),hd+.12+i*.16,.75,.2)
+x=tt(.6); put(filt(2*((np.cumsum(170+90*np.sin(np.pi*x/.6)+6*np.sin(2*np.pi*31*x))/SR)%1)-1,[300,1600],'band')*np.sin(np.pi*x/.6),hd+.75,.10,.2)
+x=tt(.7); put(filt(noise(.7),500)*np.exp(-x*9)*3+np.sin(2*np.pi*58*x)*np.exp(-x*8),S(9)+.42,1.5); chains(S(9)+.5,S(9)+.9,.2)
+def caw(tm,g,p=.4): x=tt(.34); s=2*((np.cumsum(560-190*x/.34)/SR)%1)-1; put(filt(s*(.6+.4*np.sign(np.sin(2*np.pi*74*x))),[700,2600],'band')*np.sin(np.pi*x/.34),tm,g,p)
+for tm,p in ((1.2,-.6),(at(7,'begins')+.2,.6),(at(7,'begins')+.75,.3),(S(31)+.3,-.5),(S(31)+.8,.4),(S(32)+.6,.5),(dl+.3,-.5),(dl+.8,.5)): caw(tm,.16,p)
+for i in range(3): x=tt(.2); put((np.sin(2*np.pi*95*x)+filt(noise(.2),500))*np.exp(-x*24),at(15,'hidden')+.2+i*.32,.8)
+pm(bell(76,3),at(27,'remember')+.6,.2)
 for tm,d in [(im+.95,.8),(S(2),1.2),(ac,1.5),(lr,1.2),(tx,1.7),(nb,1.2),(ti,1.7),(df,1.2),(rb,2.0),(sa,1.4),(xl+.85,.8),(fj,1.2),(hit,1.8),(sf,2.0)]: put(riser(d),tm-d,.65)
 evs=json.load(open('ev.json')); last={}
 for e in evs:

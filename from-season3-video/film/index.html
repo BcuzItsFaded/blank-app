@@ -10,5 +10,5 @@ window.seekBlur=(t,n,span)=>{ const main=cv.getContext('2d'); main.setTransform(
   for(let k=0;k<n;k++){ ctx=sctx; frame(t+span*k/n); main.globalAlpha=1/(k+1); main.drawImage(sub,0,0);} main.globalAlpha=1; ctx=main; };
 window.grab=q=>cv.toDataURL('image/jpeg',q);
 window.collect=()=>{COLLECT=true;EVSET.clear(); ctx=sctx; for(let t=0;t<END;t+=1/30) frame(t); COLLECT=false; return [...EVSET].map(s=>{const [k,v]=s.split('|');return {type:k,t:+v};}).sort((a,b)=>a.t-b.t);};
-document.fonts.load('800 40px Montserrat').then(()=>{ build(); window.EV=null; window.READY=true; });
+document.fonts.load('800 40px Montserrat').then(()=>{ build(); segs(); window.EV=null; window.READY=true; });
 </script></body></html>
