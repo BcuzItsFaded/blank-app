@@ -1,31 +1,34 @@
 """Single source for dialogue, voices and shot timing."""
-# name: (speaker, text)   w=Wren  k=Keeper  g=the man with his thumb out  p=the passenger
+# name: (speaker, text)   b=Bea  w=Walt  u=Gus  k=Keeper  g=the man with his thumb out  p=the passenger
 LINES = {
- 'w1':('w',"That's the third time I've passed him."),
- 'k1':('k',"Wren Abbott rides home at midnight, and she never stops for anyone."),
- 'k2':('k',"Five miles from home, she saw a man with his thumb out."), 'w2':('w',"Nope. Not tonight."),
- 'k3':('k',"At four miles, she saw him again."), 'w3':('w',"How did he get ahead of me?"),
- 'w4':('w',"Why is this bike so heavy?"), 'w5':('w',"I didn't touch that."),
- 'k3b':('k',"Every mile, he was waiting. Every mile, he was closer to her door."),
- 'w6':('w',"Stop following me!"), 'k4':('k',"She pedaled harder. The bike only got heavier."),
- 'w7':('w',"Move! Move!"), 'g1':('g',"Not me."),
- 'w8':('w',"Locked. I'm safe."), 'w9':('w',"What do you want from me?"),
+ 'u1':('u',"That guy again!"), 'w1':('w',"That's the third time."),
+ 'k1':('k',"Bea never stops for anyone. No matter who asks."), 'u2':('u',"Can we stop? I have to pee."), 'b1':('b',"Nope."),
+ 'k2':('k',"Five miles from home, they saw a man with his thumb out."), 'b2':('b',"Nope. No room."),
+ 'w2':('w',"He looks sad."), 'u3':('u',"He looks see-through."),
+ 'u4':('u',"Hey, same guy!"), 'w3':('w',"How did he get ahead of us?"), 'u5':('u',"Maybe he's twins."),
+ 'b3':('b',"Why is this wagon so heavy?"), 'u6':('u',"I had two lunches."),
+ 'u7':('u',"Walt, stop touching my shoulder."), 'w4':('w',"I'm holding soup. With both hands."), 'u8':('u',"Huh."),
+ 'w5':('w',"Is he counting us?"), 'b4':('b',"Move!"), 'g1':('g',"One. Two. Three. Four."),
+ 'u9':('u',"But there's only three of us."), 'w6':('w',"He's bad at math."),
+ 'u10':('u',"He followed us home!"), 'b5':('b',"What do you want from us?"),
  'k5':('k',"He was never asking for a ride."), 'k6':('k',"He was pointing."),
- 'p1':('p',"Thank you for the ride."),
- 'k7':('k',"She was so sure what he wanted from her,"), 'k8':('k',"she never asked what he was trying to tell her."),
- 'k9':('k',"I'm the Keeper. Mind the edges."),
+ 'b6':('b',"Okay. Is everybody in?"), 'w7':('w',"One."), 'u11':('u',"Two."), 'b7':('b',"Three."), 'p1':('p',"Four."),
+ 'p2':('p',"Thank you for the ride."),
+ 'k7':('k',"Bea was so sure what he wanted, she never asked him."), 'k9':('k',"I'm the Keeper. Mind the edges."),
+ 'u12':('u',"I still have to pee."),
 }
-VOICE = {'w':('af_heart',1.10,.86),'k':('bm_george',.90,.98),'g':('am_adam',.92,.66),'p':('af_nova',1.28,.58)}  # voice, pitch, speed
+VOICE = {'b':('af_nova',1.20,.78),'w':('am_adam',1.30,.72),'u':('am_puck',1.25,.68),'k':('bm_george',.90,.98),'g':('am_adam',.92,.66),'p':('af_bella',1.30,.56)}  # voice, pitch, speed
 # shot: ([(line, pause before it)], tail)
 SHOTS = [
- ('hook',[('w1',1.0)],.7), ('title',[],2.2),
- ('ride',[('k1',.8)],.8), ('mile5',[('k2',.5),('w2',.6)],1.6),
- ('mile4',[('k3',.8)],1.6), ('ahead',[('w3',.5)],.9),
- ('mile3',[('w4',2.2)],1.0), ('bell',[('w5',1.7)],.9), ('waiting',[('k3b',.5)],.8),
- ('mile2',[('w6',1.9)],1.5), ('hand',[('k4',.6)],2.6),
- ('mile1',[('w7',1.0)],.5), ('through',[('g1',.9)],1.3),
- ('house',[],3.6), ('locks',[],2.0), ('safe',[('w8',.7)],1.3), ('window',[('w9',1.6)],1.0),
- ('thumb',[('k5',.8),('k6',.7)],1.0), ('realize',[],3.2), ('behind',[('p1',1.5)],.5), ('eyes',[],1.5), ('black',[],1.2),
- ('keeper',[('k7',.8),('k8',.25),('k9',.8)],.9), ('loop',[],4.2),
+ ('hook',[('u1',.7),('w1',.3)],.7), ('title',[],2.0),
+ ('ride',[('k1',.6),('u2',.5),('b1',.3)],.7), ('mile5',[('k2',.4),('b2',.6)],.9), ('boys1',[('w2',.4),('u3',.4)],.8),
+ ('mile4',[('u4',1.2)],.7), ('boys2',[('w3',.3),('u5',.4)],.8),
+ ('mile3',[('b3',1.5)],.4), ('lunch',[('u6',.3)],1.0),
+ ('hand',[('u7',1.9),('w4',.5),('u8',.9)],1.6),
+ ('mile2',[('w5',1.7)],1.4), ('mile1',[('b4',1.1)],.4), ('through',[('g1',.8)],.8), ('math',[('u9',.5),('w6',.4)],.9),
+ ('house',[],4.0), ('locks',[],1.8), ('window',[('u10',.8),('b5',.5)],.9),
+ ('thumb',[('k5',.7),('k6',.7)],1.0),
+ ('count',[('b6',.8),('w7',.5),('u11',.4),('b7',.4),('p1',1.6)],1.1), ('realize',[],3.2), ('behind',[('p2',1.2)],.5), ('eyes',[],1.4), ('black',[],1.1),
+ ('keeper',[('k7',.8),('k9',.8)],.9), ('loop',[('u12',2.6)],2.4),
 ]
 TOTAL = 120.0
