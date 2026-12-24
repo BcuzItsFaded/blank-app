@@ -1,0 +1,553 @@
+[
+ {
+  "id": "a1",
+  "text": "Did you know there's a town in Pennsylvania where a fire has been burning beneath the ground for more than sixty years?",
+  "cut": [
+   "Did you know there’s a town",
+   "in Pennsylvania where a fire",
+   "has been burning beneath the ground",
+   "for more than 60 years?"
+  ],
+  "n": [
+   6,
+   5,
+   6,
+   5
+  ],
+  "caption": "Did you know there’s a town in Pennsylvania where a fire has been burning beneath the ground for more than 60 years?",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "a2",
+  "text": "Roads cracked open, dangerous gases escaped from underground, and hundreds of families were forced to abandon their homes.",
+  "cut": [
+   "Roads cracked open, dangerous gases",
+   "escaped from underground, and",
+   "hundreds of families were forced",
+   "to abandon their homes."
+  ],
+  "n": [
+   5,
+   4,
+   5,
+   4
+  ],
+  "caption": "Roads cracked open, dangerous gases escaped from underground, and hundreds of families were forced to abandon their homes.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "a3",
+  "text": "But the strangest part is how this disaster may have started.",
+  "cut": [
+   "But the strangest part is how",
+   "this disaster may have started."
+  ],
+  "n": [
+   6,
+   5
+  ],
+  "caption": "But the strangest part is how this disaster may have started.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "a4",
+  "text": "With burning garbage.",
+  "cut": [
+   "With burning garbage."
+  ],
+  "n": [
+   3
+  ],
+  "caption": "With burning garbage.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "b1",
+  "text": "Before nineteen sixty-two, Centralia was a small coal-mining community with approximately eleven hundred residents.",
+  "cut": [
+   "Before 1962, Centralia was",
+   "a small coal-mining community",
+   "with approximately 1,100 residents."
+  ],
+  "n": [
+   6,
+   5,
+   5
+  ],
+  "caption": "Before 1962, Centralia was a small coal-mining community with approximately 1,100 residents.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "b2",
+  "text": "Families lived ordinary lives, children attended school, and local businesses operated throughout the town.",
+  "cut": [
+   "Families lived ordinary lives,",
+   "children attended school,",
+   "and local businesses operated",
+   "throughout the town."
+  ],
+  "n": [
+   4,
+   3,
+   4,
+   3
+  ],
+  "caption": "Families lived ordinary lives, children attended school, and local businesses operated throughout the town.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "b3",
+  "text": "However, beneath their homes was a network of abandoned coal mines.",
+  "cut": [
+   "However, beneath their homes was",
+   "a network of abandoned coal mines."
+  ],
+  "n": [
+   5,
+   6
+  ],
+  "caption": "However, beneath their homes was a network of abandoned coal mines.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "b4",
+  "text": "Those mines would eventually become the source of a disaster that would destroy their community.",
+  "cut": [
+   "Those mines would eventually become",
+   "the source of a disaster that",
+   "would destroy their community."
+  ],
+  "n": [
+   5,
+   6,
+   4
+  ],
+  "caption": "Those mines would eventually become the source of a disaster that would destroy their community.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "c1",
+  "text": "In May nineteen sixty-two, a fire was discovered at a local garbage dump located inside an abandoned mining pit.",
+  "cut": [
+   "In May 1962, a fire was discovered",
+   "at a local garbage dump located",
+   "inside an abandoned mining pit."
+  ],
+  "n": [
+   9,
+   6,
+   5
+  ],
+  "caption": "In May 1962, a fire was discovered at a local garbage dump located inside an abandoned mining pit.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "c2",
+  "text": "The most widely accepted explanation is that workers deliberately burned garbage to clean up the area before Memorial Day.",
+  "cut": [
+   "The most widely accepted explanation",
+   "is that workers deliberately burned",
+   "garbage to clean up the area",
+   "before Memorial Day."
+  ],
+  "n": [
+   5,
+   5,
+   6,
+   3
+  ],
+  "caption": "The most widely accepted explanation is that workers deliberately burned garbage to clean up the area before Memorial Day.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "c3",
+  "text": "Unfortunately, the fire spread into underground coal deposits.",
+  "cut": [
+   "Unfortunately, the fire spread",
+   "into underground coal deposits."
+  ],
+  "n": [
+   4,
+   4
+  ],
+  "caption": "Unfortunately, the fire spread into underground coal deposits.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "c4",
+  "text": "Firefighters attempted to extinguish it, but the burning coal continued spreading beneath the surface.",
+  "cut": [
+   "Firefighters attempted to extinguish it,",
+   "but the burning coal continued",
+   "spreading beneath the surface."
+  ],
+  "n": [
+   5,
+   5,
+   4
+  ],
+  "caption": "Firefighters attempted to extinguish it, but the burning coal continued spreading beneath the surface.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "c5",
+  "text": "The exact circumstances that started the original fire remain disputed.",
+  "cut": [
+   "The exact circumstances that started",
+   "the original fire remain disputed."
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "caption": "The exact circumstances that started the original fire remain disputed.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "d1",
+  "text": "Unlike an ordinary house fire, an underground coal fire has access to enormous quantities of natural fuel.",
+  "cut": [
+   "Unlike an ordinary house fire,",
+   "an underground coal fire has access",
+   "to enormous quantities of natural fuel."
+  ],
+  "n": [
+   5,
+   6,
+   6
+  ],
+  "caption": "Unlike an ordinary house fire, an underground coal fire has access to enormous quantities of natural fuel.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "d2",
+  "text": "Cracks in the surrounding rock allow oxygen to reach the burning coal, keeping the fire alive.",
+  "cut": [
+   "Cracks in the surrounding rock",
+   "allow oxygen to reach the burning coal,",
+   "keeping the fire alive."
+  ],
+  "n": [
+   5,
+   7,
+   4
+  ],
+  "caption": "Cracks in the surrounding rock allow oxygen to reach the burning coal, keeping the fire alive.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "d3",
+  "text": "Authorities attempted several methods to contain it, spending millions of dollars.",
+  "cut": [
+   "Authorities attempted several methods",
+   "to contain it, spending",
+   "millions of dollars."
+  ],
+  "n": [
+   4,
+   4,
+   3
+  ],
+  "caption": "Authorities attempted several methods to contain it, spending millions of dollars.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "d4",
+  "text": "But the fire continued spreading.",
+  "cut": [
+   "But the fire continued spreading."
+  ],
+  "n": [
+   5
+  ],
+  "caption": "But the fire continued spreading.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "d5",
+  "text": "And eventually, the ground above became increasingly dangerous.",
+  "cut": [
+   "And eventually, the ground above",
+   "became increasingly dangerous."
+  ],
+  "n": [
+   5,
+   3
+  ],
+  "caption": "And eventually, the ground above became increasingly dangerous.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "e1",
+  "text": "Dangerous gases, including carbon monoxide, threatened residents.",
+  "cut": [
+   "Dangerous gases, including",
+   "carbon monoxide, threatened residents."
+  ],
+  "n": [
+   3,
+   4
+  ],
+  "caption": "Dangerous gases, including carbon monoxide, threatened residents.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "e2",
+  "text": "The ground became unstable, and sections of roads suffered severe damage.",
+  "cut": [
+   "The ground became unstable,",
+   "and sections of roads",
+   "suffered severe damage."
+  ],
+  "n": [
+   4,
+   4,
+   3
+  ],
+  "caption": "The ground became unstable, and sections of roads suffered severe damage.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "e3",
+  "text": "In nineteen eighty-three, a government study estimated that extinguishing the fire could cost approximately six hundred sixty-three million dollars.",
+  "cut": [
+   "In 1983, a government study estimated",
+   "that extinguishing the fire could cost",
+   "approximately 663 million dollars."
+  ],
+  "n": [
+   8,
+   6,
+   7
+  ],
+  "caption": "In 1983, a government study estimated that extinguishing the fire could cost approximately 663 million dollars.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "e4",
+  "text": "Instead of attempting such an expensive operation, the government decided to help residents relocate.",
+  "cut": [
+   "Instead of attempting such",
+   "an expensive operation,",
+   "the government decided",
+   "to help residents relocate."
+  ],
+  "n": [
+   4,
+   3,
+   3,
+   4
+  ],
+  "caption": "Instead of attempting such an expensive operation, the government decided to help residents relocate.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "f1",
+  "text": "In nineteen eighty-four, Congress approved forty-two million dollars to help relocate affected residents and businesses.",
+  "cut": [
+   "In 1984, Congress approved",
+   "42 million dollars to help relocate",
+   "affected residents and businesses."
+  ],
+  "n": [
+   6,
+   7,
+   4
+  ],
+  "caption": "In 1984, Congress approved 42 million dollars to help relocate affected residents and businesses.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "f2",
+  "text": "Over the following years, hundreds of properties were acquired, families moved away, and abandoned buildings were demolished.",
+  "cut": [
+   "Over the following years, hundreds",
+   "of properties were acquired,",
+   "families moved away, and abandoned",
+   "buildings were demolished."
+  ],
+  "n": [
+   5,
+   4,
+   5,
+   3
+  ],
+  "caption": "Over the following years, hundreds of properties were acquired, families moved away, and abandoned buildings were demolished.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "f3",
+  "text": "By two thousand three, Centralia had even lost its zip code.",
+  "cut": [
+   "By 2003, Centralia had even",
+   "lost its ZIP code."
+  ],
+  "n": [
+   7,
+   4
+  ],
+  "caption": "By 2003, Centralia had even lost its ZIP code.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "f4",
+  "text": "What was once a functioning American community had become an almost deserted town.",
+  "cut": [
+   "What was once a functioning",
+   "American community had become",
+   "an almost deserted town."
+  ],
+  "n": [
+   5,
+   4,
+   4
+  ],
+  "caption": "What was once a functioning American community had become an almost deserted town.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "g1",
+  "text": "Centralia's underground fire remains one of America's most extraordinary environmental disasters.",
+  "cut": [
+   "Centralia’s underground fire remains",
+   "one of America’s most extraordinary",
+   "environmental disasters."
+  ],
+  "n": [
+   4,
+   5,
+   2
+  ],
+  "caption": "Centralia’s underground fire remains one of America’s most extraordinary environmental disasters.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "g2",
+  "text": "Scientists understand why the coal continues burning, but nobody can predict exactly when the fire will finally stop.",
+  "cut": [
+   "Scientists understand why",
+   "the coal continues burning,",
+   "but nobody can predict exactly",
+   "when the fire will finally stop."
+  ],
+  "n": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "caption": "Scientists understand why the coal continues burning, but nobody can predict exactly when the fire will finally stop.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "g3",
+  "text": "What may have started as an ordinary garbage cleanup turned into a disaster that displaced an entire community.",
+  "cut": [
+   "What may have started as",
+   "an ordinary garbage cleanup",
+   "turned into a disaster that",
+   "displaced an entire community."
+  ],
+  "n": [
+   5,
+   4,
+   5,
+   4
+  ],
+  "caption": "What may have started as an ordinary garbage cleanup turned into a disaster that displaced an entire community.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "g4",
+  "text": "Imagine losing your hometown because of a fire you couldn't even see.",
+  "cut": [
+   "Imagine losing your hometown",
+   "because of a fire",
+   "you couldn’t even see."
+  ],
+  "n": [
+   4,
+   4,
+   4
+  ],
+  "caption": "Imagine losing your hometown because of a fire you couldn’t even see.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "g5",
+  "text": "This isn't an urban legend or a fictional horror movie.",
+  "cut": [
+   "This isn’t an urban legend",
+   "or a fictional horror movie."
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "caption": "This isn’t an urban legend or a fictional horror movie.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "g6",
+  "text": "It's a real place with a terrifying history.",
+  "cut": [
+   "It’s a real place",
+   "with a terrifying history."
+  ],
+  "n": [
+   4,
+   4
+  ],
+  "caption": "It’s a real place with a terrifying history.",
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "g7",
+  "text": "Follow Wait, R G, What? Facts, for more true stories that sound impossible.",
+  "cut": [
+   "Follow WAIT RG… WHAT?! FACTS",
+   "for more true stories",
+   "that sound impossible."
+  ],
+  "n": [
+   6,
+   4,
+   3
+  ],
+  "caption": "Follow WAIT RG… WHAT?! FACTS for more true stories that sound impossible.",
+  "voice": "am_michael",
+  "speed": 1.2
+ }
+]

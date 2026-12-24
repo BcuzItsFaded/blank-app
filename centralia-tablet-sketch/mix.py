@@ -1,0 +1,35 @@
+"""Pencil on paper driven by every mark on the page + narration + score → out/mix.wav. The coal crackles wherever it is on screen; after "a fire you couldn't even see" that is all there is."""
+import os, sys, json, numpy as np, soundfile as sf
+from scipy.signal import resample_poly
+LIB = os.environ.get('LIB') or os.path.expanduser('~/lemo-opuscar'); sys.path.insert(0, LIB)
+from core.audio.sfx import SR, add, bp, lp, hp, compress, limit
+HERE = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(HERE, 'out'); E = json.load(open(os.path.join(O, 'events.json'))); ev = E['ev']; N = int(E['dur'] * SR); rng = np.random.default_rng(3); get = lambda k: [e for e in ev if e['type'] == k]
+def smooth(x, ms):
+    n = max(1, int(SR * ms / 1000)); c = np.cumsum(np.concatenate([np.zeros(1), x])); i = np.arange(len(x)); a, b = np.maximum(0, i - n // 2), np.minimum(len(x), i + n // 2 + 1); return (c[b] - c[a]) / (b - a)
+def track(kind, lo, hi, tooth, rate, gain):      # noise through paper tooth, with the slow rhythm of a hand, on while such a mark is being made
+    a, pan = np.zeros(N), np.zeros(N)
+    for e in get('mark'):
+        if e['kind'] != kind: continue
+        i0, i1 = max(0, int(e['t'] * SR)), min(N, int((e['t'] + max(e['dur'], .03)) * SR)); a[i0:i1] = 1; pan[i0:i1] = np.clip((e['x'] - .5) * 1.1, -.7, .7)
+    a, pan = smooth(a, 12), smooth(pan, 40); g = lp(np.abs(rng.standard_normal(N)), tooth, 1); g = np.clip(g / np.percentile(g, 95), 0, 2.2); ph = np.cumsum(rate * (1 + .5 * smooth(rng.standard_normal(N), 300) * 40) / SR) * 2 * np.pi
+    x = bp(rng.standard_normal(N), lo, hi) * (.15 + .85 * g) * (.4 + .6 * np.abs(np.sin(ph))) * a * gain; th = (pan + 1) * np.pi / 4; return np.stack([x * np.cos(th), x * np.sin(th)], 1)
+sfx = track('pencil', 700, 4200, 380, 5, .30) + track('light', 1400, 5200, 500, 7, .13) + track('write', 900, 4800, 450, 10, .30) + track('color', 320, 2600, 220, 6.5, .26)
+last = -1
+for e in get('mark'):                             # the lead touching down after a lift
+    if e['kind'] in ('pencil', 'write') and e['t'] - last > .16 and e['t'] >= 0: n = int(.02 * SR); add(sfx, hp(rng.standard_normal(n), 1800) * np.exp(-np.arange(n) / SR / .003) * .05, e['t']); last = e['t']
+for e in get('cam'):                              # the sheet sliding under two fingers
+    n = int(min(1.4, e['dur']) * SR); add(sfx, lp(hp(rng.standard_normal(n), 150), 1300) * np.sin(np.pi * np.linspace(0, 1, n) ** .6) ** 1.5 * .035, max(0, e['t']))
+V = {e['id']: (e['t'], e['t'] + e['dur']) for e in get('vo')}; fire = np.zeros((N, 2))
+for a, b, g in ((.8, V['a2'][0], .8), (V['a4'][0], V['b1'][0], 1), (V['c1'][1] - 1.6, V['c3'][1] + .2, .7), (V['c4'][0] + 2.6, V['d1'][0], .7), (V['d1'][0] + 2.2, V['d3'][0], .8), (V['d4'][0], V['e1'][0], .8), (V['f4'][1], V['g2'][0], .8), (V['g4'][1] - .6, V['g5'][0], .55), (V['g7'][1], E['dur'], .5)):   # burning coal: small dry ticks over a very low breath
+    t = a
+    while t < b - .05: n = int(rng.uniform(.004, .02) * SR); f = rng.uniform(900, 3200); add(fire, bp(rng.standard_normal(n + 400), f, f * 2.2)[:n] * np.exp(-np.arange(n) / n * 5) * g * .16 * rng.random() ** 2.2, t, 1, rng.uniform(-.6, .6)); t += rng.exponential(.07)
+    i0, i1 = int(a * SR), min(N, int(b * SR)); w = np.minimum(1, np.minimum(np.arange(i1 - i0), np.arange(i1 - i0)[::-1]) / (.4 * SR)); fire[i0:i1] += (lp(rng.standard_normal(i1 - i0), 160) * w * g * .02)[:, None]
+vo, duck = np.zeros((N, 2)), np.zeros(N)
+for e in get('vo'):
+    y, sr = sf.read(os.path.join(HERE, 'voice', e['id'] + '.wav')); y = resample_poly(y, SR // 1000, sr // 1000); y = hp(y, 80); y = y / np.sqrt(np.mean(y ** 2)) * .11; y = compress(y, thr=.2, ratio=3, att=.004, rel=.1); i = int(e['t'] * SR); add(vo, y, e['t']); duck[max(0, i - int(.2 * SR)):i + len(y) + int(.25 * SR)] = 1
+D = smooth(duck, 250); m, _ = sf.read(os.path.join(O, 'score.wav')); m = m[:N]; mid = np.stack([bp(m[:, c], 300, 4000) for c in (0, 1)], 1); m = m * (1 - .3 * D)[:, None] - mid * (.3 * D)[:, None]; sfx *= (1 - .8 * D)[:, None]; fire *= (1 - .5 * D)[:, None]
+db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9); mv = D > .9; m *= 10 ** ((db(vo[mv]) - 13 - db(m[mv])) / 20); room = lp(rng.standard_normal((N, 2)).T, 500).T * .0016
+mix = m + vo + sfx + fire + room; f = int(.5 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None]
+for c in (0, 1): mix[:, c] = limit(mix[:, c], .9)
+sf.write(os.path.join(O, 'mix.wav'), mix.astype(np.float32), SR); q = D < .05; print('under voice: vo %.1f music %.1f pencil %.1f | between: music %.1f pencil %.1f' % (db(vo[mv]), db(m[mv]), db(sfx[mv]), db(m[q]), db(sfx[q])))
+a, b = V['g4'][1] + .3, V['g5'][0] - .1; print('silence %.1f–%.1f: %.1f dB' % (a, b, db(mix[int(a * SR):int(b * SR)])))
