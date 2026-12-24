@@ -902,7 +902,7 @@ Which Sarah would you have picked in the mirror? Tell me in the comments 👇
 
 # Captain Hook's Warning (2:00, horizontal)
 
-**File:** `captain-hooks-warning.mp4` · **Thumbnail:** `thumbnails/captain-hooks-warning-thumb.jpg`
+**File:** `captain-hooks-warning.mp4` · **Thumbnail:** `thumbnails/captain-hooks-warning-thumb.jpg` · **Vertical thumbnail:** `thumbnails/captain-hooks-warning-thumb-vertical.jpg`
 
 **Title:** Peter Pan Was Never the Hero | Animated Horror Short Film
 
