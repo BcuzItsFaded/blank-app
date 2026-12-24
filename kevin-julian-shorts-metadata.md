@@ -1038,3 +1038,21 @@ An original animated horror retelling inspired by the characters of J. M. Barrie
 **Facebook caption:** What if Peter Pan was never the hero? 🌑 Captain Hook is the only Lost Boy who still remembers his real name, and tonight he is taking everyone home. Watch the full animated film, then tell us: was Peter the villain, or just another prisoner?
 
 **Pinned comment:** Be honest: would you have taken Peter's hand at the end? 🪶 Comment HOOK or PETER.
+
+---
+
+# The Last Lantern (vertical, original story)
+
+Video: `the-last-lantern.mp4` (1080×1920, 2:04) · Thumbnails: `thumbnails/the-last-lantern-vertical.jpg`, `thumbnails/the-last-lantern.jpg`
+
+**Title:** The Last Lantern: They Forgot One of Their Own | Animated Horror Short
+
+**Description:** Five went down. Four came up. Thirty years later, a bell starts ringing from the bottom of the sea, and the Lanternkeepers find a fifth name none of them remember. He wasn't calling for a rescue. He was warning them. An original animated horror short. How many did YOU count at the end? #horror #animation #scarystories #shorts #oceanhorror
+
+**Tags:** the last lantern, animated horror short, horror animation, scary stories animated, ocean horror, deep sea horror, forgotten crew member, creepy story, plot twist horror, lighthouse horror, diver horror, original horror story, horror shorts, supernatural mystery
+
+**TikTok caption:** Five went down. Four came up. So who's been ringing the bell? 🔔 Count them at the end. #horrortok #animation #scarystories #oceanhorror #plottwist
+
+**Facebook caption:** A bell sank thirty years ago. Tonight it started ringing. 🌊 The crew thinks someone needs rescuing, but he was trying to warn them. Watch to the end and count the crew. How many do you see?
+
+**Pinned comment:** There are five of them. So why did Tick count six? 👁️ Want a part 2?
