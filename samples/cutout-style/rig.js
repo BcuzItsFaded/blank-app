@@ -22,7 +22,8 @@ function head(who,o){
   const c=CAST[who], fx=(o.look||0)*40, [bh,ba]=o.brow||[0,0], [px,py]=o.pupil||[0,0], k=o.eye||1; let s='';
   if(who==='bea') s+=[-1,1].map(d=>g(`translate(${d*112} -112)`,`<path d="${scallop(9,50,46,19)}" fill="${c.hair}" ${st()}/>`)).join('');
   if(who==='gus') s+=g('translate(0 -52)',`<path d="${scallop(15,150,104,34)}" fill="${c.hair}" ${st()}/>`);
-  s+=`<ellipse rx="150" ry="130" fill="${c.skin}" ${st()}/>`;
+  if(c.back) s+=c.back(fx);
+  s+=`<ellipse rx="150" ry="130" fill="${c.skin}" ${st()}/>`; if(c.front) s+=c.front(fx);
   if(who==='bea') s+=`<path d="M-146 -30C-140 -168 140 -168 146 -30C112 -84 60 -98 0 -98S-112 -84 -146 -30Z" fill="${c.hair}" ${st()}/>`+[-1,1].map(d=>`<rect x="-24" y="-9" width="48" height="18" rx="7" fill="${c.trim}" ${st(4)} transform="translate(${d*90} -94) rotate(${d*42})"/>`).join('');
   if(who==='walt') s+=`<path d="M-154 14C-168 -176 168 -176 154 14L124 14L120 -56H-120L-124 14Z" fill="${c.hair}" ${st()}/>`;
   if(who==='gus') s+=`<path d="M-140 -46A30 30 0 0 1 -98 -92A34 34 0 0 1 -40 -112A34 34 0 0 1 22 -116A34 34 0 0 1 84 -100A32 32 0 0 1 140 -46C120 -150 -120 -150 -140 -46Z" fill="${c.hair}"/><path d="M-140 -46A30 30 0 0 1 -98 -92A34 34 0 0 1 -40 -112A34 34 0 0 1 22 -116A34 34 0 0 1 84 -100A32 32 0 0 1 140 -46" fill="none" ${st()}/>`+g(`translate(${92+fx*.6} 56) rotate(-28)`,`<rect x="-24" y="-9" width="48" height="18" rx="8" fill="#e2a878" ${st(3)}/><rect x="-8" y="-9" width="16" height="18" fill="#f0c49c"/>`);
@@ -46,12 +47,13 @@ function arm(who,side,ang,hold){const c=CAST[who];
   return g(`translate(${side*70} -102) rotate(${-side*ang})`,`<path d="M-17 0Q-17 -14 0 -14T17 0L19 58H-19Z" fill="${c.coat}" ${st()}/>${who==='gus'?`<path d="M-17 24H17" ${st(9,c.trim)}/>`:''}<circle cy="66" r="17" fill="${c.skin}" ${st()}/>${hold?g(`translate(0 78) rotate(${side*ang})`,PROPS[hold]):''}`)}
 // a: x,y feet, s, tilt, hop, headY, headTilt, armL/armR deg from hanging, holdL/holdR, front (arm over head) + face
 function puppet(who,a){
-  const c=CAST[who], id='b'+uid++, shape='M-62 -118Q-92 -60 -94 -24Q0 -12 94 -24Q92 -60 62 -118Z';
-  let s=`<path d="M-70 0Q-72 -22 -42 -22H-3V0ZM70 0Q72 -22 42 -22H3V0Z" fill="${c.shoe}" ${st()}/><rect x="-60" y="-36" width="120" height="20" fill="${c.leg}" ${st()}/><path d="M0 -30V-17" ${st(4)}/>`;
+  const c=CAST[who], id='b'+uid++, shape=a.ghost?'M-62 -118Q-92 -60 -96 0L-64 -20L-32 4L0 -18L32 4L64 -20L96 0Q92 -60 62 -118Z':'M-62 -118Q-92 -60 -94 -24Q0 -12 94 -24Q92 -60 62 -118Z';
+  let s=a.sit||a.ghost?'':`<path d="M-70 0Q-72 -22 -42 -22H-3V0ZM70 0Q72 -22 42 -22H3V0Z" fill="${c.shoe}" ${st()}/><rect x="-60" y="-36" width="120" height="20" fill="${c.leg}" ${st()}/><path d="M0 -30V-17" ${st(4)}/>`;
   s+=`<clipPath id="${id}"><path d="${shape}"/></clipPath><path d="${shape}" fill="${c.coat}"/><g clip-path="url(#${id})">`;
   if(who==='bea') s+=`<path d="M0 -118V0" ${st(4)}/><circle cx="14" cy="-66" r="6" fill="${c.trim}"/><circle cx="14" cy="-42" r="6" fill="${c.trim}"/>`;
   if(who==='walt') s+=`<path d="M-34 -120L0 -56L34 -120Z" fill="${c.trim}" ${st(4)}/><path d="M-94 -32Q0 -20 94 -32" fill="none" ${st(4)}/>`;
   if(who==='gus') s+=[-80,-56,-32].map(y=>`<path d="M-100 ${y}Q0 ${y+12} 100 ${y}" fill="none" ${st(11,c.trim)}/>`).join('');
+  if(c.deco) s+=c.deco;
   s+=`</g><path d="${shape}" fill="none" ${st()}/>`;
   const fs=a.front?a.front[0]:0; if(fs!==-1)s+=arm(who,-1,a.armL||6,a.holdL); if(fs!==1)s+=arm(who,1,a.armR||6,a.holdR);
   s=paper(s)+paper(g(`translate(0 ${-212+(a.headY||0)}) rotate(${a.headTilt||0})`,head(who,a)));
