@@ -1056,3 +1056,21 @@ Video: `the-last-lantern.mp4` (1080×1920, 2:04) · Thumbnails: `thumbnails/the-
 **Facebook caption:** A bell sank thirty years ago. Tonight it started ringing. 🌊 The crew thinks someone needs rescuing, but he was trying to warn them. Watch to the end and count the crew. How many do you see?
 
 **Pinned comment:** There are five of them. So why did Tick count six? 👁️ Want a part 2?
+
+---
+
+# The Last Snow Globe (vertical, original story)
+
+Video: `the-last-snow-globe.mp4` (1080×1920, 3:04) · Thumbnails: `thumbnails/the-last-snow-globe-vertical.jpg`, `thumbnails/the-last-snow-globe.jpg`
+
+**Title:** The Last Snow Globe: She Forgot Everyone | Animated Christmas Horror Short Film
+
+**Description:** On Christmas Eve, a lonely snow-globe maker sees herself inside one of her own globes, with someone standing behind her. It is everyone she ever forgot. When the last snowflake falls, no one will remember her name. An original animated Christmas ghost story. Did Greta really escape? #christmashorror #animation #ghoststory #scarystories #horror
+
+**Tags:** the last snow globe, christmas horror, animated horror short film, christmas ghost story, scary christmas story, horror animation, snow globe horror, creepy christmas, animated ghost story, supernatural horror, plot twist ending, original horror story, holiday horror, scary stories animated
+
+**TikTok caption:** She looked inside the snow globe and saw someone standing behind her. ❄️ Watch the ending twice. #christmashorror #horrortok #ghoststory #animation #plottwist
+
+**Facebook caption:** On Christmas Eve, a visitor came for the woman who forgot everyone. 🎄 One person still remembers her kindness. Is that enough to save her? Watch to the very end.
+
+**Pinned comment:** Did Greta escape, or is she still inside the globe? ❄️ Tell me what you think.
