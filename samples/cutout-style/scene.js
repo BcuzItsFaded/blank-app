@@ -1,63 +1,39 @@
-let TL=null; const F=f=>f*12;
-const seg=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
-const talking=(who,f)=>TL.mouth[who][f]||'rest';
-const blinkAt=(f,list)=>list.some(b=>f===b||f===b+1);
-const PORTRAIT=()=>backdrop()+machine({text:'SMILE!'})+puppet('bea',{x:262,y:1330,mouth:'smile',eye:1.05,brow:[6,0],armL:12,armR:12})+puppet('walt',{x:818,y:1330,lid:.35,mouth:'rest',armL:12,armR:60,holdR:'can'});
-// All poses are held or stepped at 12 fps, never eased: that is where the stiff puppet feel comes from.
+let TL=null;
+const X={bea:178,walt:540,gus:898}, Y=1330, LINES=[['b1','Guys! The machine knows my name.'],['w1','So? It gave me soup.'],['g1','It gave me a sock! I love this machine.'],['b2a','It’s a photo.'],['b2b','Of us.'],['b2c','Right now.'],['w2','Then who’s taking it?']];
+const kids=(b,w,u)=>puppet('gus',{x:X.gus,y:Y,...u})+puppet('walt',{x:X.walt,y:Y,lid:.36,...w})+puppet('bea',{x:X.bea,y:Y,...b});
+const PORTRAIT=()=>backdrop()+machine({text:'SMILE!'})+kids({mouth:'smile'},{armL:55,holdL:'can'},{mouth:'smile',front:[1,96,'sock']});
+// Poses pop between holds at 12 fps with no easing. Feet never walk: the whole cutout rocks and hops.
 function frame(f){
-  const t=f/12, sp=TL.spans, inS=n=>t>=sp[n][0]&&t<=sp[n][1];
-  const bea={x:262,y:1330,look:.55,pupil:[.5,0],armL:8,armR:8}, walt={x:818,y:1330,look:-.4,pupil:[-.4,0],lid:.4,armL:55,holdL:'can',armR:8};
-  let cam=[540,960,1], m={text:t<1.9?'SNAK-O':'HI, BEA'}, cap='', flash=0;
-  // walk-in: waddle hops
-  if(t<2.17){const k=Math.min(1,t/2.0), n=Math.floor(t*6); bea.x=-190+452*k; bea.tilt=n%2?6:-6; bea.hop=n%2?16:0; bea.stepSide=n%2?1:-1; bea.armL=n%2?35:5; bea.armR=n%2?5:35; bea.mouth='smile'; walt.look=.4; walt.pupil=[.5,.3]}
-  else {bea.mouth=talking('bea',f)}
-  walt.mouth=talking('walt',f);
-  if(t>=2.1&&t<4.75){bea.brow=[10,-14];bea.eye=1.08; if(inS('b1')){bea.armR=t>3.1?96:8;bea.headTilt=(f>>1)%2?3:-2} if(t>4.4)bea.mouth='wobble';
-    if(t>3){bea.look=.7} walt.look=t>2.9?-.5:.4; walt.pupil=[-.5,0]}
-  if(t>=4.75&&t<6.95){bea.brow=[4,8];bea.look=.6;bea.lid=t>6.35?.45:0;bea.mouth=t>6.35?'frown':'rest';walt.brow=[8,0];
-    if(inS('w1')){walt.armL=t>5.3?112:55;walt.headTilt=(f>>1)%2?-3:1}}
-  if(t>=6.95&&t<8.85){ // machine wakes up, insert on the slot
-    m.text=(f>>1)%2?'* * *':'SMILE!'; if(t<7.45){m.shake=f%2?1.2:-1.2;bea.eye=1.2;bea.mouth='oh';bea.pupil=[.7,0];walt.lid=0;walt.eye=1.1;walt.hop=t<7.15?22:0;bea.hop=t<7.15?30:0}
-    else {cam=[540,1118,3.7]; m.text='SMILE!'; m.photo=Math.floor(seg(t,7.5,8.25)*7)/7; m.photoArt=PORTRAIT(); bea.x=-900; walt.x=2000}}
-  if(t>=8.85&&t<13.15){ // close-up on Bea
-    const p=t<10.4?0:t<11.5?1:2; cam=[292,1010,[1.75,1.95,2.2][p]]; m.text='SMILE!';
-    Object.assign(bea,{look:.12,frontSide:1,frontAng:p?108:100,holdFront:'photo',pupil:[.55,.75],eye:[1,1.1,1.24][p],brow:[[4,-3],[12,-8],[20,-16]][p],armR:8});
-    if(p===2){bea.pin=1; if(t>12.55){bea.pupil=[.9,0];bea.mouth='wobble'}} if(p===1&&!inS('b2b'))bea.mouth='frown';
-    if(p===0&&t<9)bea.mouth='small'; bea.headTilt=[0,-3,0][p]+(p===2&&f%2?1.2:0)}
-  if(t>=13.15){ // two-shot, then the slow turn to camera
-    m.text='SMILE!'; Object.assign(bea,{frontSide:1,frontAng:96,holdFront:'photo',eye:1.15,brow:[14,-14],look:.55,pupil:[.8,0],mouth:'wobble',armR:8});
-    walt.lid=.1;walt.brow=[14,-6];walt.look=-.5; if(inS('w2'))walt.headTilt=(f>>1)%2?-2:2;
-    if(t>15.1){walt.look=t<15.25?-.2:0;walt.pupil=[0,0];walt.eye=1.25;walt.lid=0;walt.pin=1;walt.mouth='small'}
-    if(t>15.35){bea.look=t<15.5?.25:0;bea.pupil=[0,0];bea.eye=1.28;bea.pin=1;bea.mouth='gasp';bea.brow=[24,-16]}
-    if(t>15.75){bea.blink=f<191;walt.blink=f<191}}
-  if(t<15) {bea.blink=blinkAt(f,[30,62,78,102,118,151,168]);walt.blink=blinkAt(f,[20,50,75,166,176])}
-  if(bea.mouth&&!['rest','smile','frown','wobble'].includes(bea.mouth)&&t<13) bea.headY=-5;
-  if(['open','wide','oh'].includes(walt.mouth)) walt.headY=-5;
-  let art=(tt)=>backdrop()+machine(m)+puppet('bea',bea)+puppet('walt',walt);
-  let s;
-  if(t<16.08) s=g(`translate(540 960) scale(${cam[2]}) translate(${-cam[0]} ${-cam[1]})`,art());
-  else { // the shot they are standing in becomes the photo
-    bea.blink=walt.blink=0; const k=Math.min(3,Math.floor((t-16.08)*8));
-    s=`<rect width="1080" height="1920" fill="${P.coral}"/>`+g(`translate(540 ${[930,960,945,950][k]}) rotate(${[0,-9,-5,-6][k]}) scale(${[1.02,.74,.8,.78][k]})`,print(art()));
-    flash=t<16.2?1:t<16.3?.5:0;
-  }
-  for(const [n,a,b,x] of [['b1',2.5,4.7,'Walt? The machine knows my name.'],['w1',4.8,6.8,'So? It gave me soup.'],['b2a',9,10.4,'It’s a photo.'],['b2b',10.4,11.5,'Of us.'],['b2c',11.5,12.9,'Right now.'],['w2',13.2,15.2,'Then who’s taking it?']])
-    if(t>=a&&t<b) cap=x;
-  if(cap) s+=`<text x="540" y="1432" text-anchor="middle" font-family="Lilita" font-size="${cap.length>24?58:74}" fill="#fff" stroke="${INK}" stroke-width="20" stroke-linejoin="round" paint-order="stroke">${cap}</text>`;
-  if(flash) s+=`<rect width="1080" height="1920" fill="#fff" opacity="${flash}"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${s}</svg>`;
-}
-// Character lineup sheet
+  uid=0; const t=f/12, c=TL.cue, sp=TL.spans, on=n=>t>=sp[n][0]&&t<sp[n][1], after=n=>t>=sp[n][1], M=w=>TL.mouth[w][f]||'rest';
+  const b={look:.35,pupil:[.3,0],mouth:M('bea')}, w={look:0,mouth:M('walt'),armL:12,holdL:'can'}, u={look:-.3,pupil:[-.3,0],mouth:M('gus'),armR:14,holdR:'sock'};
+  let cam=[540,960,1], m={text:t<sp.b1[0]-.3?'SNAK-O':'HI, BEA'}, flash=0;
+  if(t<2.1){ const k=Math.min(1,t/2), n=Math.floor(t*8); b.x=-210+(X.bea+210)*k; b.tilt=n%2?7:-7; b.hop=n%2?12:0; b.mouth='rest'; b.armL=n%2?22:6; b.armR=n%2?6:22; w.look=t>1?-.5:.4; w.pupil=[t>1?-.5:.5,0]; u.look=t>1.4?-.6:-.3}
+  else if(t<c.walt){ b.brow=[6,-14]; w.look=-.5;w.pupil=[-.5,0];u.look=-.6;u.pupil=[-.6,0]; if(on('b1')){const up=t>sp.b1[0]+.75;b.armR=up?120:40;b.armL=up?6:40;if(t<sp.b1[0]+.25)b.hop=14} }
+  else if(t<c.gus){ cam=[540,1130,1.75]; w.look=-.3;w.pupil=[-.4,0]; if(t>sp.w1[0]+.5&&!after('w1')){w.armL=100} }
+  else if(t<c.shake){ cam=[880,1130,1.75]; u.brow=[8,-8]; u.look=-.25; const k=t-sp.g1[0]; if(k>.3)u.front=[1,(f>>1)%2?112:98,'sock']; if(k>1.2){u.armL=(f>>1)%2?70:50;u.hop=(f>>1)%2?12:0;u.brow=[14,-4];u.eye=1.05} if(after('g1'))u.mouth='smile'; w.look=.5;w.pupil=[.6,0] }
+  else if(t<c.slot){ m={text:(f>>1)%2?'* * *':'SMILE!',shake:f%2?1.3:-1.3}; const h=t-c.shake<.25?26:0; Object.assign(b,{hop:h,eye:1.12,mouth:'oh',brow:[12,-10],armL:50,armR:50}); Object.assign(w,{hop:h*.6,lid:.1,look:-.5,mouth:'small'}); Object.assign(u,{hop:h,eye:1.12,look:-.6,mouth:'oh',brow:[14,-10]}) }
+  else if(t<c.bea){ cam=[MX,1122,3.7]; m={text:'SMILE!',photo:Math.min(7,Math.floor((t-c.slot-.08)*9))/7,photoArt:PORTRAIT()}; b.x=w.x=u.x=-3000 }
+  else if(t<c.group){ m.text='SMILE!'; const p=t<sp.b2b[0]-.1?0:t<sp.b2c[0]-.1?1:2; cam=[[225,1140,1.75],[215,1130,2.1],[205,1120,2.5]][p];
+    Object.assign(b,{look:.15,pupil:[.5,.55],front:[1,94,'photo'],eye:[1,1.05,1.16][p],brow:[[2,-4],[8,-12],[16,-18]][p],headTilt:[0,-4,0][p]});
+    if(p===2)b.pin=1; if(p===1&&after('b2b'))b.mouth='frown'; if(after('b2c')){b.mouth='wobble';b.pupil=[.9,0]} w.look=-.5;w.pupil=[-.6,0] }
+  else { m.text='SMILE!'; Object.assign(b,{front:[1,94,'photo'],look:.5,pupil:[.6,0],brow:[10,-16],mouth:'wobble'}); w.look=-.4;w.pupil=[-.3,0];w.lid=.2; u.look=-.5;u.pupil=[-.6,0];u.brow=[8,-14];
+    const k=t-c.turn, st=(o,m)=>Object.assign(o,{look:0,pupil:[0,0],pin:1,eye:1.14,lid:0,brow:[16,-16],mouth:m});
+    if(k>.1)st(w,'small'); if(k>.4)st(b,'gasp'); if(k>.7){st(u,'oh');u.armR=6} }
+  // talking: the head jerks up with the mouth
+  for(const o of [b,w,u]) if(['open','wide','oh','ee'].includes(o.mouth)&&t<c.turn){o.headY=-7;o.headTilt=(o.headTilt||0)+((f>>1)%2?2:-2)}
+  if(t<c.turn){ if([19,40,61,88,110,205].some(q=>f===q||f===q+1))b.blink=1; if([30,52,97,150,196].some(q=>f===q||f===q+1))w.blink=1; if([12,46,70,133,189].some(q=>f===q||f===q+1))u.blink=1 }
+  const art=backdrop()+machine(m)+kids(b,w,u); let s, cap='';
+  if(t<c.flash+.08) s=g(`translate(540 960) scale(${cam[2]}) translate(${-cam[0]} ${-cam[1]})`,art);
+  else { const k=Math.min(3,Math.floor((t-c.flash-.08)*8)); s=`<rect width="1080" height="1920" fill="${P.red}"/>`+g(`translate(540 ${[930,955,945,948][k]}) rotate(${[0,-8,-4,-5][k]}) scale(${[1.02,.76,.82,.8][k]})`,paper(print(art),16)); flash=t<c.flash+.18?1:0 }
+  LINES.forEach(([n,x],i)=>{const e=Math.min(sp[n][1]+.35,{b1:c.walt,w1:c.gus,g1:c.shake}[n]||99,LINES[i+1]?sp[LINES[i+1][0]][0]-.12:99); if(t>=sp[n][0]-.05&&t<e)cap=x});
+  if(cap) s+=`<text x="540" y="1432" text-anchor="middle" font-family="Lilita" font-size="${cap.length>34?50:cap.length>24?58:72}" fill="#fff" stroke="${INK}" stroke-width="16" stroke-linejoin="round" paint-order="stroke">${cap}</text>`;
+  if(flash) s+=`<rect width="1080" height="1920" fill="#fff"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">${s}</svg>`}
 function lineup(){
-  const lab=(x,y,t,z=34)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Lilita" font-size="${z}" fill="${INK}">${t}</text>`;
-  let s=`<rect width="1920" height="1500" fill="#f7e3b5"/>`;
-  [['bea','BEA',250,0],['walt','WALT',250,750]].forEach(([w,n,x,y])=>{
-    s+=`<rect x="30" y="${y+30}" width="1860" height="690" rx="26" fill="${w==='bea'?'#bfe6df':'#fbc9b4'}" ${st(8)}/>`;
-    s+=puppet(w,{x:270,y:y+600,s:.8,ground:w==='bea'?'#8fc9bf':'#e39c84',mouth:w==='bea'?'smile':'rest',lid:w==='walt'?.35:0})+puppet(w,{x:680,y:y+600,s:.8,ground:w==='bea'?'#8fc9bf':'#e39c84',look:w==='bea'?.6:-.6,mouth:'rest',lid:w==='walt'?.35:0,pupil:[w==='bea'?.5:-.5,0]});
-    s+=lab(270,y+680,n,52)+lab(680,y+680,'TURNED',32);
-    [['SHOCK',{eye:1.25,pin:1,brow:[20,-16],mouth:'gasp'}],['ANGRY',{brow:[-8,24],mouth:'frown',lid:.15}],['SMUG',{lid:.45,brow:[6,-8],mouth:'smile',pupil:[.6,0]}],['WORRY',{brow:[10,-20],mouth:'wobble',pupil:[-.4,.4]}]].forEach(([l,o],i)=>{const X=1015+i*236;s+=g(`translate(${X} ${y+215}) scale(.47)`,head(w,o))+lab(X,y+362,l)});
-    ['rest','small','open','wide','oh','ee'].forEach((m,i)=>{const X=985+i*158;s+=g(`translate(${X} ${y+495}) scale(.32)`,head(w,{mouth:m}))+lab(X,y+610,['M / REST','UH','EH','AH','OH','EE'][i],26)});
-    s+=lab(1375,y+672,'MOUTH FLAPS',32);
-  });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1500">${s}</svg>`;
-}
+  const lab=(x,y,t,z=30)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Lilita" font-size="${z}" fill="${INK}">${t}</text>`;
+  let s=`<rect width="1920" height="1500" fill="#e9dcc0"/>`;
+  ['bea','walt','gus'].forEach((w,r)=>{const y=r*490+20, L=w==='walt'?{lid:.36}:{};
+    s+=`<rect x="24" y="${y}" width="1872" height="466" fill="${['#a9cfc4','#dcb9a0','#b5c5dc'][r]}" ${st()}/>`+puppet(w,{x:210,y:y+392,s:.92,mouth:w==='walt'?'rest':'smile',...L})+puppet(w,{x:560,y:y+392,s:.92,look:.7,pupil:[.5,0],...L})+lab(210,y+444,w.toUpperCase(),44)+lab(560,y+444,'TURNED');
+    [['SHOCK',{eye:1.15,pin:1,brow:[16,-16],mouth:'gasp'}],['ANGRY',{lid:.28,lidA:20,brow:[-8,22],mouth:'frown'}],['BORED',{lid:.5,mouth:'rest'}],['WORRY',{brow:[8,-20],mouth:'wobble',pupil:[-.3,.3]}],['BLINK',{blink:1}]].forEach(([l,o],i)=>{const x=855+i*225;s+=g(`translate(${x} ${y+130}) scale(.56)`,head(w,o))+lab(x,y+238,l,26)});
+    ['rest','small','open','wide','oh','ee'].forEach((q,i)=>{const x=845+i*188;s+=g(`translate(${x} ${y+335}) scale(.46)`,head(w,{mouth:q,...L}))+lab(x,y+436,['M / REST','UH','EH','AH','OH','EE'][i],24)})});
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1500">${s}</svg>`}
