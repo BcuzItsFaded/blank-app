@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #140d1c; }
+    #taken-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    
+  </style>
+  <div id="root" data-composition-id="taken" data-width="1080" data-height="1920">
+    <canvas id="taken-cv" width="1080" height="1920"></canvas>
+    
+  </div>
+  <script>
+(function () {
+  const O = window.OT, W = O.dead, { K, clamp, lerp, noise, hash, TAU, INK, E } = O, BL = '#9ad4ff', GR = '#9ae08a';
+  const scr = (t, o = {}) => ({ t, y: 1320, ph: 0, pale: 0.9, sweat: 2, hair: 0.3, eyes: { lid: 0, size: 1.2, pr: 7 }, brow: { y: 24, a: 12 }, mouth: { open: 26, cv: -13, w: 40 }, ...o });
+  const N = [[0, '14,200'], [2.5, '14,200'], [2.9, '8,000'], [3.5, '412'], [4.1, '3'], [4.7, '1']];
+  const cans = (x, y, r, t) => O.at(x, y, r, 1, () => { O.cap([[-70, 0], [-80, -70], [0, -120], [80, -70], [70, 0]], 18, '#30303e', 6); for (const q of [-1, 1]) { O.paint(O.ell(q * 74, 10, 30, 42), '#b8e04a', { sh: 8, dot: 0, lw: 7 }); for (let i = 0; i < 3; i++) { const u = (t * 2 + i / 3) % 1; c0().strokeStyle = `rgba(255,120,90,${0.8 * (1 - u)})`; c0().lineWidth = 6; c0().beginPath(); c0().arc(q * 74, 10, 50 + u * 90, q > 0 ? -0.8 : Math.PI - 0.8, q > 0 ? 0.8 : Math.PI + 0.8); c0().stroke(); } } }), c0 = () => O.ctx();
+  /* from the floor, looking at the pantry: s = how far he has gone (0..1), door 0..1 open */
+  const low = (t, s, door, froz) => { const c = c0(); c.fillStyle = '#2a3438'; c.fillRect(0, 0, 1080, 1920); O.boil(null); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = (i + j) % 2 ? '#46565a' : '#3e4c50'; c.fillRect(100 + i * 116, -60 + j * 116, 108, 108); } O.paint(O.rect(330, 160, 420, 730, 1), '#5e4836', { sh: 14, lw: 10 }); c.fillStyle = '#030206'; c.fillRect(366, 196, 348, 700); c.save(); if (s < 1) { /* he is still outside */ }
+    c.restore(); O.paint(O.rect(-100, 890, 1300, 1200, 0), '#6a5040', { sh: 0, lw: 10 }); for (let i = -9; i <= 9; i++) O.ln([[540 + i * 60, 892], [540 + i * 330, 1900]], 9, '#3a2a20', 0); O.boil(t);
+    if (s < 1) { const y = lerp(1240, 880, s), z = lerp(2.0, 0.62, s), kx = noise(t * 12) * 14 * (1 - s); c.save(); if (s > 0.72) { c.beginPath(); c.rect(366, 196, 348, 760); c.clip(); } O.at(540 + kx, y, 0, z, () => { const wv = Math.sin(t * 11) * 10; O.paint(O.poly([[-62, -190], [-74, -256], [-44, -244], [-26, -290], [0, -254], [30, -292], [46, -246], [76, -256], [62, -190]], true, 1), '#2a9a98', { sh: 8, lw: 6 }); for (const q of [-1, 1]) { O.cap([[q * 84, -176], [q * 150, -160], [q * 176, -100 + wv * q]], 42, '#d8622e'); O.hand(q * 182, -78 + wv * q, Math.PI - q * 0.3, 'open', '#c4ccc4', 0.95, { flip: q }); W.claw(q * 44, -212, q * 2.9, 0.5, q, 90); } O.paint(O.curve([[-100, -140], [-60, -210], [60, -210], [100, -140], [70, -60], [-70, -60]]), '#d8622e', { sh: 12, lw: 6 }); for (const q of [-1, 1]) { const f = Math.sin(t * 13 + q) * 12 * (1 - s); O.cap([[q * 40, -110], [q * 62, -20 + f], [q * 72, 40 + f]], 54, '#3a4058'); O.paint(O.curve([[q * 74 - 32, 76 + f], [q * 74 - 36, 0 + f], [q * 74, -28 + f], [q * 74 + 36, 0 + f], [q * 74 + 32, 76 + f], [q * 74, 88 + f]]), '#e8e4da', { sh: 8, lw: 6 }); for (let i = 0; i < 3; i++) O.ln([[q * 74 - 20, 8 + i * 22 + f], [q * 74 + 20, 8 + i * 22 + f]], 4, '#a8a498', 0); } }); if (s > 0.4) { c.fillStyle = `rgba(3,2,6,${(s - 0.4) * 1.5})`; c.fillRect(366, 196, 348, 760); } c.restore(); for (const q of [-1, 1]) O.ln([[540 + q * 70 * z, y + 20 * z], [540 + q * 160, 1500], [540 + q * 190, 1900]], 10, '#c8a888', 0.5); } else for (const q of [-1, 1]) O.ln([[540 + q * 50, 900], [540 + q * 130, 1500], [540 + q * 190, 1900]], 10, '#c8a888', 0);
+    if (door < 1) { const w = lerp(348, 0, door); O.paint(O.poly([[714 - w, 196], [714, 196], [714, 896], [714 - w, 896 + door * 60]], true, 0.4), '#84664a', { sh: 12, lw: 9 }); if (w > 150) { O.paint(O.rect(714 - w * 0.86, 250, w * 0.72, 260, 1), '#74583e', { sh: 6, lw: 6 }); O.paint(O.rect(714 - w * 0.86, 560, w * 0.72, 280, 1), '#74583e', { sh: 6, lw: 6 }); O.paint(O.ell(714 - w + 26, 548, 13), '#c8a050', { sh: 3, dot: 0, lw: 5 }); } }
+    O.full('#7aa890', 0.75, 'multiply'); O.glow(540, 900, 700, '#3a6a4a', 0.4); };
+  O.mount('taken', 'taken-cv', 25, (t, c) => {
+    const b = W.bolt(t, [0.1, 9.4]);
+    if (t < 2.1) { // rips them off
+      const u = clamp((t - 0.3) / 0.6), y = t < 0.3 ? 952 : lerp(780, 1290, u * u), sw = t > 0.9 ? Math.sin(t * 9) * 0.5 * Math.exp(-(t - 0.9)) : u * 2, y2 = t > 0.9 ? 1290 - Math.abs(Math.sin((t - 0.9) * 7)) * 90 * Math.exp(-(t - 0.9) * 3) : y;
+      W.shot(t, 1560, K(t, [0, 830], [0.9, 940]), 1.3, { bolt: b, lights: () => O.glow(1560, 950, 700, '#a8c0c8', 1) }, () => { W.caleb(scr(t, { x: 1500, ph: t < 0.3 ? 'neck' : 0, lean: -0.08, eyes: { x: 0.6, y: t > 0.6 ? 0.8 : 0, lid: 0, size: 1.2, pr: 7 }, mouth: { open: 40, cv: -12, w: 42 }, L: { x: -130, y: -400, pose: 'open', a: -0.4 }, R: { x: t < 0.5 ? 170 : 130, y: t < 0.5 ? -480 : -390, pose: t < 0.4 ? 'grip' : 'open', a: 0.4 } })); if (t >= 0.3) { O.ln([[1590, 1010], [1650, (1010 + y2) / 2 + 60], [1700, y2 - 100]], 9, '#30303e', 0.4); cans(1700, y2, sw, t); } });
+      W.pop(t, 0.95, 1.1, 'SKREEEEE', 560, 190, 150, '#ff7a5a', noise(t * 30) * 0.04);
+    } else if (t < 5.7) { // everyone leaves
+      let n = 0; N.forEach(([a], i) => { if (t >= a) n = i; }); const p = t - N[n][0], z = K(t, [2.1, 1.04], [5.7, 1.14, 'lin']);
+      W.phone(t, { z, n: N[n][1], noise: 1, chat: [[0, 'mothgirl', 'has left'], [0, 'nightowl', 'has left'], [2.9, 'graveyardgus', 'has left'], [3.3, 'boo_radlee', 'has left'], [3.8, 'spookfan22', 'has left'], [4.8, 'holloway_4', 'is watching', '#ff8a7a']], view: () => { O.cam(60, 780, 1.15, 0, () => { W.wall(); W.rain(t); O.boil(t); W.chair(120, 1250, 0.9); }); O.full('#24345c', 0.82, 'multiply'); }, over: () => { O.text(N[n][1], 540, 560, (N[n][1].length > 4 ? 230 : 330) * (1 + 0.25 * Math.exp(-p * 9)), n === 5 ? '#ff4a3a' : '#fff', { lw: 26 }); } });
+    } else if (t < 7.7) { // against the counter; the light turns
+      const g = K(t, [6.5, 0], [7.1, 1]), col = O.mixc('#ff9a88', GR, g), x = K(t, [5.7, 1500], [6.4, 1600, 'out']);
+      W.shot(t, 1630, 820, K(t, [5.7, 1.25], [7.7, 1.45, 'lin']), { rim: g > 0.5 ? 'rgba(130,255,120,.6)' : 'rgba(255,110,90,.6)', lights: () => { O.glow(1560, 880, 760, col, 1); } }, () => { W.caleb(scr(t, { x, turn: K(t, [6.5, -0.6], [7.3, 0.7]), lean: 0.05, eyes: { x: K(t, [6.8, -0.8], [7.3, 0.95]), lid: 0, size: 1.2, pr: 7 }, L: { x: -140, y: -300, pose: 'open', a: -1 }, R: { x: 150, y: -300, pose: 'open', a: 1 } })); });
+      O.full(O.mixc('#ff3a20', '#3aff4a', g), 0.1, 'screen');
+    } else if (t < 10.5) { // the pantry opens
+      const k = K(t, [7.9, 0], [8.5, 0.1, 'io'], [9.3, 0.12], [10.0, 1, 'io']);
+      W.shot(t, 1980, 830, K(t, [7.7, 1.05], [10.5, 1.3, 'lin']), { door: k, bolt: b, rim: 'rgba(130,255,120,.5)', lights: () => O.glow(1960, 860, 760, GR, 1) }, () => { W.caleb(scr(t, { x: 1745, turn: 0.9, lean: -0.07 * clamp(k * 2), eyes: { x: 0.95, lid: 0, size: 1.24, pr: 6 }, L: { x: -130, y: -290, pose: 'open', a: -1 }, R: { x: 130, y: -400, pose: 'open', a: 0.5 } })); });
+      W.pop(t, 7.9, 1.1, 'creeeak', 720, 330, 110, '#d8c8a8', 0.05);
+    } else if (t < 12.9) { // no shelves. no floor
+      const z = K(t, [10.5, 1], [12.9, 1.35, 'lin']);
+      O.cam(540, 760, z, 0, () => { c.fillStyle = '#4a3a2c'; c.fillRect(-500, -500, 2100, 3000); O.boil(null); O.paint(O.rect(120, 60, 840, 1700, 2), '#6a5240', { sh: 24, lw: 14 }); c.fillStyle = '#020103'; c.fillRect(180, 120, 720, 1700); for (let i = 0; i < 7; i++) { const k = i / 7, a = 1 - k; O.ctx().globalAlpha = a * 0.75; const w = lerp(360, 90, k), h = lerp(200, 30, k), y = lerp(1500, 1040, k); O.paint(O.curve([[540 - w, y], [540 - w * 0.6, y - h], [540, y - h * 1.2], [540 + w * 0.6, y - h], [540 + w, y], [540 + w * 0.6, y + h * 0.6], [540, y + h * 0.8], [540 - w * 0.6, y + h * 0.6]]), O.mixc('#4a3222', '#0a0604', k), { sh: 0, lw: 6 }); O.ctx().globalAlpha = 1; } c.fillStyle = '#020103'; c.fill(O.ell(540, 1030, 84, 34)); for (let i = 0; i < 5; i++) O.ln([[200 + i * 9 + (i % 2) * 640, 130 + i * 40], [240 + (i % 2) * 610, 240 + i * 70], [214 + (i % 2) * 650, 380 + i * 80]], 7, '#5a4028', 0.5); O.boil(t); for (let i = 0; i < 12; i++) { const u = (t * 0.55 + hash(i)) % 1; O.paint(O.ell(220 + hash(i + 4) * 640, 140 + u * u * 1200, 8 + hash(i) * 8, 7 + hash(i + 1) * 7), '#5a3e28', { sh: 0, lw: 4 }); } for (let i = 0; i < 5; i++) { const u = (t * 0.25 + i / 5) % 1; O.ln([[300 + i * 120, 1300 - u * 500], [330 + i * 120 + Math.sin(t * 2 + i) * 24, 1220 - u * 500], [300 + i * 120, 1140 - u * 500]], 7, `rgba(140,170,110,${0.5 * Math.sin(u * Math.PI)})`, 0); } });
+      O.full('#8ac87a', 0.3, 'multiply'); 
+    } else if (t < 15.2) { // hands
+      const g = K(t, [13.1, 0], [13.35, 1, 'in']), got = t > 13.35, sh = O.shake(t, 13.35, 0.5, 30), j = got ? noise(t * 30) * 7 : 0, dr = K(t, [14.4, 0], [15.2, 1, 'in']);
+      W.shot(t, 1840 + sh[0] + dr * 60, 790 + sh[1], K(t, [12.9, 1.5], [13.35, 1.5], [13.5, 1.8, 'back'], [15.2, 1.7]), { door: 1, rim: 'rgba(130,255,120,.55)', lights: () => O.glow(1840, 850, 760, GR, 1) }, () => { const X = 1790 + j + dr * 330, HY = 1320 - 556 + 112; c.save(); W.caleb(scr(t, { x: X, rot: dr * 0.35, hair: got ? 1 : 0.4, turn: got ? 0 : 0.8, head: { r: j * 0.01 }, eyes: { x: got ? 0.2 : 0.95, y: got ? -0.3 : 0, lid: 0, size: 1.32, pr: 5 }, brow: { y: 30, a: 14 }, mouth: { open: got ? 10 : 34, cv: -12, w: 38 }, L: { x: -150 + j * 4, y: -420, pose: 'open', a: -0.5 }, R: { x: got ? 60 : 130, y: got ? -330 : -400, pose: 'open', a: 0.5, back: got ? 1 : 0 } })); c.restore();
+        const hx = lerp(2120, X + 14, g) + dr * 40, hy = HY + dr * 40; W.claw(hx + 34, hy - 6, -1.35 + 0.05 * j * 0.1, 1.18, 1, 640); W.claw(hx + 18, hy + 56, -1.75, 1.18, -1, 640); });
+      W.pop(t, 13.35, 0.8, 'GRAB!', 380, 300, 170, '#a8f090', -0.08);
+    } else if (t < 16.5) { // the phone goes over
+      const u = clamp((t - 15.4) / 0.62), hit = t > 16.02, sh = O.shake(t, 16.02, 0.3, 22), r = lerp(0, 1.57, u * u), y = lerp(740, 1318, u * u);
+      W.shot(t, 640 + sh[0], 980 + sh[1], 1.3, { lights: () => { O.glow(620, y, 560, GR, 1); O.glow(620, 1000, 500, '#7898a8', 0.7); } }, () => { W.tripod(600, 1330, t, { phone: 0 }); O.at(lerp(600, 740, u), y, r, 1, () => { O.paint(O.rect(-56, -96, 112, 190, 2), '#1a1c26', { sh: 0, lw: 8 }); c.fillStyle = GR; c.fillRect(-45, -82, 90, 162); if (hit) { c.strokeStyle = '#fff'; c.lineWidth = 4; for (const q of [[[10, -20], [-40, -80]], [[10, -20], [44, 40]], [[10, -20], [-30, 60]], [[10, -20], [44, -60]]]) c.stroke(O.poly(q, false, 0)); } }); O.glow(lerp(600, 740, u), y, 260, '#6ae06a', 0.6); });
+      W.pop(t, 16.02, 0.45, 'CRACK!', 560, 420, 150, '#e8f4ff', 0.06);
+    } else { // through the broken lens
+      const s = K(t, [16.7, 0.02], [18.9, 1, 'in']), d = K(t, [19.2, 1], [19.8, 0, 'in']), m = t > 21.7;
+      W.phone(t, { z: K(t, [16.5, 1.06], [20.4, 1.12, 'lin'], [21.7, 1.12], [25, 1.2, 'lin']), n: '1', live: '#4aa04a', crack: 1, frozen: 1, noise: t < 19.9, view: () => low(t, s, d), over: () => { if (m) { const k = E.back(clamp((t - 21.7) / 0.2)); O.at(540, 900, 0, k, () => { c.fillStyle = 'rgba(6,10,8,.92)'; const P = new Path2D(); P.roundRect(-350, -124, 700, 248, 34); c.fill(P); c.strokeStyle = '#8af07a'; c.lineWidth = 6; c.stroke(P); O.text('THE HOLLOWAYS', -316, -74, 44, '#8af07a', { lw: 0, align: 'left' }); const n = Math.floor(clamp((t - 22.0) / 1.0) * 41), a = 'GREAT STREAM.', bb = 'THANKS FOR STOPPING BY.'; O.text(a.slice(0, n), -316, 2, 72, '#fff', { lw: 0, align: 'left' }); O.text(bb.slice(0, Math.max(0, n - 13)), -316, 76, 66, '#fff', { lw: 0, align: 'left' }); }); } } });
+      W.pop(t, 19.8, 0.7, 'click.', 540, 640, 110, '#e8f4ff', 0);
+    }
+    O.vignette(540, 720, 420, 1350, '#060a18', 0.6); O.full('#000000', K(t, [24.7, 0], [24.95, 1]));
+  });
+})();
+
+  </script>
+</template>

@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #140d1c; }
+    #outro-cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <canvas id="outro-cv" width="1080" height="1920"></canvas>
+    
+  </div>
+  <script>
+(function () {
+  const O = window.OT, S = O.sets, { K, clamp, lerp, noise, hash, TAU, E } = O;
+  const cues = [['h5', 1.5], ['h6', 5.4], ['h7', 7.65], ['h8', 10.6]], CUT = 14.0;
+  O.mount('outro', 'outro-cv', 14.3, (t, c) => {
+    c.fillStyle = '#000'; c.fillRect(0, 0, 1080, 1920); if (t >= CUT) return;
+    const sh = t > 1.5 && t < 4.0, jag = sh ? noise(t * 24) : 0, op = Math.max(O.talk(t, cues) * (sh ? 1.25 : 1), sh ? 0.45 : 0), fb = t > 12.8 ? noise(t * 45) : 0;
+    const z = K(t, [0, 1.35], [1.3, 1.4], [1.6, 1.6, 'back'], [4, 1.72, 'lin'], [5.1, 1.6], [5.4, 1.12, 'io'], [7.5, 1.16], [7.7, 1.4, 'back'], [10.3, 1.48], [10.6, 1.7, 'out'], [12.8, 1.85, 'lin'], [13.9, 2.5, 'in']), cy = K(t, [0, 760], [1.6, 700], [5.1, 690], [5.4, 780], [7.5, 770], [7.7, 700], [10.6, 670]);
+    O.cam(540 + jag * 6 + fb * 10, cy + fb * 6, z, noise(t * 0.4) * 0.012 + jag * 0.01 + fb * 0.012, () => {
+      S.crypt(t, 0); S.fog(t, 1080, 0.35); O.rim('rgba(255,170,80,.55)');
+      const tap = Math.max(0, ...[0.4, 0.85].map((a) => (Math.abs(t - a) < 0.13 ? 1 - Math.abs(t - a) / 0.13 : 0)));
+      O.host({ t, x: 520, y: 635, s: 1.13, open: op, hx: noise(t * 0.7, 3) * 8 + jag * 10, hy: jag * 12 + noise(t * 0.9, 5) * 5 - op * 9, r: K(t, [0, 0.08], [1.4, 0.05], [3.4, -0.11], [5.2, 0], [5.5, 0.07, 'back'], [7.5, 0.02], [7.8, -0.07, 'back'], [10.5, 0.05], [12.8, 0]) + jag * 0.03, turn: K(t, [0, 0.4], [1.4, 0.1], [5.4, 0], [7, 0.3], [7.7, 0]), ex: K(t, [0, 0.7], [1.3, 0.7], [1.5, 0, 'out']), ey: K(t, [0, 0.7], [1.3, 0.7], [1.5, 0, 'out']), lid: K(t, [0, 0.3], [1.4, 0.2], [1.6, 0, 'out'], [5.2, 0], [5.5, 0.35], [7.6, 0.3], [7.8, 0, 'out'], [10.5, 0.42], [12.7, 0.4], [12.85, 0, 'out']), wink: K(t, [6.9, 0], [7.0, 1], [7.3, 1], [7.4, 0]), brow: K(t, [0, 6], [1.5, 24, 'back'], [5.2, 14], [5.5, 6], [7.8, 20, 'back'], [10.6, 6], [12.8, 24, 'out']) + op * 5 });
+      O.rim(null); S.coffin(); S.candle(110, 1184, 130, t, 1);
+      // battered mic
+      const mx = 745, my = 930 + tap * 6; O.cap([[mx + 40, 1184], [mx + 36, 1060], [mx, my + 60]], 17, '#59606c', 5); O.paint(O.ell(mx + 40, 1186, 66, 15), '#59606c', { sh: 5, lw: 7 }); O.at(mx, my, -0.32 + tap * 0.05, 1, () => { O.paint(O.rect(-26, 20, 52, 84, 3), '#3c404c', { sh: 7, lw: 7 }); O.paint(O.ell(0, -28, 52, 62), '#9aa4b0', { sh: 14, lw: 8 }); for (let i = -2; i <= 2; i++) { O.ln([[-42, -28 + i * 20], [42, -28 + i * 20]], 4, '#59606c', 0); O.ln([[i * 17, -80], [i * 17, 24]], 4, '#59606c', 0); } O.paint(O.ell(20, -48, 15, 11), '#59606c', { sh: 0, lw: 4 }); O.ctx().fillStyle = 'rgba(120,60,30,.5)'; O.ctx().fill(O.ell(-24, -4, 15, 11)); });
+      for (let i = 0; i < 3; i++) { const u = t - 0.4 - i * 0.05; for (const a of [0.4, 0.85]) { const w = t - a; if (w > 0 && w < 0.4) { c.strokeStyle = `rgba(255,240,200,${0.8 * (1 - w / 0.4)})`; c.lineWidth = 6; c.beginPath(); c.arc(mx, my - 30, 80 + w * 260 + i * 26, 0, TAU); c.stroke(); } } }
+      O.rim('rgba(255,170,80,.55)'); const o1 = K(t, [0, [880, 850]], [1.3, [880, 850]], [1.7, [860, 700], 'back'], [5.1, [860, 740]], [5.5, [880, 740], 'back'], [7.5, [880, 780]], [7.8, [880, 700], 'back'], [10.4, [890, 760]], [11, [880, 820]]), tx = t < 1.3 ? -tap * 46 : 0; O.arm(800, 1115, o1[0] + 14 + tx, o1[1] + 30, 40, 74, '#46285f'); O.hand(o1[0] + tx, o1[1], t < 1.3 ? -0.9 : 0.1, t < 1.3 ? 'grip' : 'claw', '#ece0bb', 1.35, { bone: 1, flip: -1 }); if (t < 1.3) O.cap([[o1[0] + tx - 30, o1[1] + 4], [o1[0] + tx - 66, o1[1] + 14], [o1[0] + tx - 96, o1[1] + 34]], 16, '#ece0bb', 6);
+      const up = t > 5.4 && t < 6.6, o2 = K(t, [0, [240, 900]], [1.4, [240, 900]], [1.7, [210, 720], 'back'], [5.1, [230, 770]], [5.5, [250, 740], 'back'], [7.5, [250, 780]], [7.8, [240, 720], 'back'], [10.4, [250, 780]], [10.8, [240, 740], 'back']); O.arm(310, 1110, o2[0] - 14, o2[1] + 22, -34, 74, '#46285f'); if (up) { O.hand(o2[0], o2[1], 0, 'grip', '#ece0bb', 1.45, { bone: 1 }); O.cap([[o2[0] + 26, o2[1] - 16], [o2[0] + 34, o2[1] - 60], [o2[0] + 28, o2[1] - 104]], 18, '#ece0bb', 6); } else O.hand(o2[0], o2[1], jag * 0.1, t > 6.6 && t < 7.6 ? 'point' : 'claw', '#ece0bb', 1.35, { bone: 1 });
+      O.rim(null); S.fog(t + 80, 1290, 0.25);
+    });
+    O.vignette(560, 720, 420, 1250, '#0a0416', 0.95);
+    for (const [a, x, r] of [[0.4, 330, -0.1], [0.85, 420, 0.06]]) if (t > a && t < a + 0.4) O.text('THUMP', x, 400, 130 * E.back(clamp((t - a) / 0.12)), '#ffd23a', { rot: r });
+    if (t > 12.8) { for (let i = 0; i < 40; i++) { const q = i + Math.floor(t * 24) * 57; c.fillStyle = `rgba(230,240,255,${0.35 * hash(q)})`; c.fillRect(0, hash(q + 2) * 1920, 1080, 3 + hash(q) * 12); } O.text('SKREEEEE', 540, 320, 170 * E.back(clamp((t - 12.8) / 0.15)), '#ff7a5a', { rot: noise(t * 30) * 0.05 }); }
+  });
+})();
+
+  </script>
+</template>
