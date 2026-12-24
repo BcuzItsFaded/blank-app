@@ -1,0 +1,146 @@
+[
+ {
+  "who": "tyler",
+  "start": 8.9,
+  "end": 9.43,
+  "text": "Hey!"
+ },
+ {
+  "who": "tyler",
+  "start": 30.2,
+  "end": 30.95,
+  "text": "Mister Hayes!"
+ },
+ {
+  "who": "hayes",
+  "start": 32.0,
+  "end": 32.89,
+  "text": "What's wrong?"
+ },
+ {
+  "who": "tyler",
+  "start": 33.4,
+  "end": 34.66,
+  "text": "There's a kid underneath the pool!"
+ },
+ {
+  "who": "hayes",
+  "start": 35.6,
+  "end": 36.41,
+  "text": "Underneath?"
+ },
+ {
+  "who": "hayes",
+  "start": 41.5,
+  "end": 42.81,
+  "text": "Get out of the water."
+ },
+ {
+  "who": "hayes",
+  "start": 45.5,
+  "end": 49.14,
+  "text": "There used to be another swimming pool here. Back in nineteen seventy eight."
+ },
+ {
+  "who": "tyler",
+  "start": 49.44,
+  "end": 50.3,
+  "text": "What happened to it?"
+ },
+ {
+  "who": "hayes",
+  "start": 51.3,
+  "end": 54.3,
+  "text": "The ground collapsed, during a children's swimming lesson."
+ },
+ {
+  "who": "tyler",
+  "start": 56.3,
+  "end": 57.74,
+  "text": "They built another pool over it?"
+ },
+ {
+  "who": "hayes",
+  "start": 58.6,
+  "end": 59.76,
+  "text": "Right on top."
+ },
+ {
+  "who": "girl",
+  "start": 66.7,
+  "end": 68.68,
+  "text": "Please... it's cold."
+ },
+ {
+  "who": "hayes",
+  "start": 70.2,
+  "end": 71.44,
+  "text": "Don't go down there."
+ },
+ {
+  "who": "tyler",
+  "start": 71.75,
+  "end": 72.73,
+  "text": "What if someone's alive?"
+ },
+ {
+  "who": "hayes",
+  "start": 73.4,
+  "end": 75.6,
+  "text": "That's what the last lifeguard said."
+ },
+ {
+  "who": "tyler",
+  "start": 86.4,
+  "end": 87.64,
+  "text": "I'm going to get you out of here."
+ },
+ {
+  "who": "girl",
+  "start": 89.2,
+  "end": 91.07,
+  "text": "We don't want to get out."
+ },
+ {
+  "who": "tyler",
+  "start": 94.0,
+  "end": 95.2,
+  "text": "Then why did you bring me here?"
+ },
+ {
+  "who": "girl",
+  "start": 96.7,
+  "end": 98.88,
+  "text": "Because we're scared to go swimming."
+ },
+ {
+  "who": "tyler",
+  "start": 99.4,
+  "end": 100.18,
+  "text": "Scared of what?"
+ },
+ {
+  "who": "girl",
+  "start": 105.6,
+  "end": 107.19,
+  "text": "Our instructor."
+ },
+ {
+  "who": "tyler",
+  "start": 110.8,
+  "end": 111.8,
+  "text": "Is that what killed you?"
+ },
+ {
+  "who": "girl",
+  "start": 112.95,
+  "end": 113.87,
+  "text": "No."
+ },
+ {
+  "who": "girl",
+  "start": 114.0,
+  "end": 117.21,
+  "text": "That's what happened to the last person who tried to save us."
+ }
+]
