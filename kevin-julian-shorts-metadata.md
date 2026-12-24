@@ -1061,7 +1061,7 @@ Video: `the-last-lantern.mp4` (1080×1920, 2:04) · Thumbnails: `thumbnails/the-
 
 # The Last Snow Globe (vertical, original story)
 
-Video: `the-last-snow-globe.mp4` (1080×1920, 3:04) · Thumbnails: `thumbnails/the-last-snow-globe-vertical.jpg`, `thumbnails/the-last-snow-globe.jpg`
+Video: `the-last-snow-globe-shorts.mp4` (2:59, use for YouTube Shorts) or `the-last-snow-globe.mp4` (full 3:04) · Thumbnails: `thumbnails/the-last-snow-globe-vertical.jpg`, `thumbnails/the-last-snow-globe.jpg`
 
 **Title:** The Last Snow Globe: She Forgot Everyone | Animated Christmas Horror Short Film
 
