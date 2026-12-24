@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #handprints-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sub p { position: absolute; left: 110px; right: 110px; top: 1134px; text-align: center; font-family: "EB Garamond", serif; font-weight: 600; font-size: 80px; line-height: 1.1; color: #fff4dc; text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.9), 0 3px 4px rgba(0, 0, 0, 0.9); }
+  </style>
+  <div id="root" data-composition-id="handprints" data-width="1080" data-height="1920">
+    <canvas id="handprints-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="handprints-sub0" class="clip sub" data-start="11.3" data-duration="1.1" data-track-index="1"><p id="handprints-line0">Tar?</p></div>
+    <div id="handprints-sub1" class="clip sub" data-start="13.1" data-duration="1.7" data-track-index="2"><p id="handprints-line1">Brother.</p></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, smooth, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, soft, glow, mist, smoke, embers, flicker, flame, bonfire, stars, cam, scene, P, limb, palm, axe, torch, man, KOR, TAR, MOTHER, TRIBE, ghost, deer, mammoth, duskSky, peaks, snowGround, snow, deadTrees, caveWall, caveFrame, caveFloor, gloom, curve, sketch, hunter, bearS, deerS, print, dust, coal, COAL, OCHRE, RED, PAINT } = Art;
+      const subs = (tl) => {
+          tl.fromTo("#handprints-line0", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 11.3);
+          tl.fromTo("#handprints-line1", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 13.1);
+      };
+
+      const wall = caveWall(1500, H, 5);
+      // back wall, whatever is painted on it, then the dark
+      const back = (c, t, { px = -210, z = 1, art, lights = [[540, 1420, 1250, 0.93]], cx = 540, cy = 800 }) => { cam(c, z, 0, 0, () => { c.drawImage(wall, px, 0); if (art) art(); }, cx, cy); lights.forEach(([x, y, r, a], i) => gloom(c, x, y, r * (0.93 + 0.09 * flicker(t, 40 + i)), a)); };
+      const frameRock = (c, z = 1, px = 0) => cam(c, z, px - 100, 0, () => c.drawImage(caveFrame, 0, 0));
+
+      const marks = (c, n) => { for (let i = 0; i < 60; i++) { if (i / 60 > n) break; const x = 300 + hash(i + 3) * 540, y = 400 + hash(i + 3.4) * 680, l = 90 + 150 * hash(i), a = -0.5 + (hash(i + 0.9) - 0.5) * 0.9; c.strokeStyle = i % 2 ? "rgba(176,152,120,.92)" : "rgba(125,106,85,.95)"; c.lineCap = "round"; c.lineWidth = 20 + 22 * hash(i + 0.2); c.beginPath(); c.moveTo(x - Math.cos(a) * l, y - Math.sin(a) * l); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); } };
+      const scratch = (c, t) => {
+        const k = Math.sin(t * 15), n = clamp(t / 3.1), sh = Math.sin(t * 60) * 3;
+        cam(c, 1.03, sh, sh * 0.6, () => { back(c, t, { art: () => { PAINT.two.draw(c, 560, 980, 1.25, 1); marks(c, n); }, lights: [[480, 950, 1080, 0.93]] }); caveFloor(c, 1450, "#322b2b"); const hx = 100 + k * 34, hy = -212 - k * 34 + 26 * Math.sin(t * 3.1); man(c, 330 + 60 * Math.sin(t * 1.7), 1600, 2.25, { ...KOR, t, lean: 8 + k * 4, look: [1, -0.7], anger: 0.7, fear: 0.5, mouth: 0.5, hands: [[hx, hy], [60, -190]], openB: 0.5, held: (q) => { q.fillStyle = "#8b9297"; q.fill(P("M-14 -20L16 -26L30 -4L14 18L-16 12Z")); } }); }, 540, 960);
+        dust(c, t, 640, 900, 14, 3); frameRock(c, 1.15);
+      };
+      const PR = [[250, 470, 0, 4.25, 1], [760, 380, 0.25, 5.15, -1], [500, 620, -0.3, 5.75, 1], [860, 700, 0.4, 6.15, 1], [330, 800, -0.15, 6.4, -1], [640, 540, 0.1, 6.6, 1], [690, 880, -0.45, 6.75, -1], [190, 650, 0.35, 6.88, 1], [880, 520, -0.1, 6.98, 1], [430, 420, 0.3, 7.06, 1]];
+      const prints = (c, t, n = 99) => PR.forEach(([x, y, r, at, f], i) => { if (i < n) print(c, x, y, 2.9 * (1 + 0.3 * (1 - seg(t, at, at + 0.12))), r, { a: seg(t, at, at + 0.08), drip: seg(t, at + 0.1, at + 2.4), flip: f }); });
+      const appear = (c, t) => {
+        const tn = seg(t, 4.55, 4.75); cam(c, 1 + 0.05 * (t - 3.3), 0, 0, () => { back(c, t, { art: () => { c.globalAlpha *= 0.2; PAINT.two.draw(c, 560, 980, 1.25, 1); c.globalAlpha = 1; marks(c, 1); prints(c, t); }, lights: [[540, 1250, 1250, 0.88]] }); caveFloor(c, 1450, "#3a302c");
+          man(c, 540, 1600, 2.1, { ...KOR, t, turn: t < 3.8 ? 0 : t < 4.5 ? 0 : tn, dir: 1, lean: 4 - 9 * seg(t, 4.6, 5.2), fear: seg(t, 4.5, 4.8), look: [1, -0.9], tilt: -8 * tn, hands: [[lerp(50, 78, tn), lerp(-90, -176, tn)], [lerp(-30, -76, tn), lerp(-90, -150, tn)]], open: 0.5, openB: -0.5, mouth: 0.3 * tn }); }, 540, 900); glow(c, 540, 1820, 760, "255,120,45", 0.4 * flicker(t, 3)); frameRock(c, 1.05);
+      };
+      const missing = (c, t) => { const u = t - 7.3; cam(c, 1 + u * 0.07, 0, 0, () => { back(c, t, { z: 1.6, lights: [[540, 760, 820, 0.93]] }); print(c, 540, 860, 11.5, 0.04, { drip: 0.5 + u * 0.5 }); const r = 74 + 5 * Math.sin(t * 5); c.save(); c.globalAlpha = 0; c.restore(); glow(c, 668, 610, 150, "255,170,110", 0.28 * seg(t, 7.9, 8.4)); }, 600, 700); };
+      const sunny = layer(W, H, (c) => { c.fillStyle = vgrad(c, 0, 1300, [[0, "#d99a55"], [1, "#ffe2a4"]]); c.fillRect(0, 0, W, H); c.fillStyle = "#c98a4a"; c.fill(P("M-10 1090L240 860L420 1020L700 800L1090 1080V1300H-10Z")); c.fillStyle = "#a86c38"; c.fillRect(0, 1130, W, 900); for (let i = 0; i < 160; i++) { c.strokeStyle = ["#8a5428", "#c78a48", "#b87a3c"][i % 3]; c.lineWidth = 6; c.lineCap = "round"; const x = hash(i) * W, y = 1160 + hash(i + 0.4) * 700; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 14, y - 46); c.stroke(); } });
+      const memory = (c, t) => {
+        const u = t - 9; cam(c, 1.04 + u * 0.05, 0, 0, () => { c.drawImage(sunny, 0, 0); soft(c, 780, 420, 460, 460, "255,250,215", 0.95);
+          man(c, 700, 1560, 3.0, { ...TAR, kid: 1, beard: null, t, dir: -1, fear: 0.7, tears: 1, mouth: 0.5, hands: [[62, -190], [28, -120]], open: 0.1, tilt: 8, look: [0.8, -0.4] }); c.fillStyle = "#a3171a"; for (let i = 0; i < 4; i++) { const q = frac(t * 1.1 + i / 4); c.beginPath(); c.ellipse(592, 1130 + q * 330, 6, 10, 0, 0, TAU); c.globalAlpha = 1 - q; c.fill(); } c.globalAlpha = 1;
+          man(c, 330, 1570, 3.15, { ...KOR, kid: 1, beard: null, paint: null, t, fear: 0.5, hands: [[80, -128], [-24, -90]], look: [1, -0.2] }); }, 540, 1000);
+        c.fillStyle = "rgba(255,226,170,.16)"; c.fillRect(0, 0, W, H); const e = Math.max(1 - seg(t, 9, 9.18), seg(t, 10.65, 10.85)); c.fillStyle = `rgba(255,244,214,${e})`; c.fillRect(0, 0, W, H);
+      };
+      const face = (c, t) => {
+        const near = seg(t, 12.3, 13.6), sh = Math.sin(t * 47) * 3.2 + Math.sin(t * 31) * 2, wd = seg(t, 13.2, 13.4);
+        cam(c, 1.02 + 0.05 * (t - 10.85) / 4, 0, 0, () => { back(c, t, { z: 1.5, art: () => prints(c, 99), lights: [[540, 1000, 900, 0.97]] });
+          c.save(); c.globalAlpha = near; man(c, lerp(900, 800, near), 2110, 4.6, { ...ghost(TAR), t, dir: -1, tilt: 8, lean: 4, look: [1, 0], mouth: t > 13.1 && t < 14.5 ? 0.25 + 0.25 * Math.sin(t * 8) : 0.05, noShadow: 1, eyes: seg(t, 12.7, 13.2) }); c.restore(); c.fillStyle = `rgba(5,8,18,${0.5 * (1 - 0.6 * near)})`; c.fillRect(-300, -300, 1900, 2600);
+          man(c, 390 + sh, 2210 + sh * 0.6, 5.0, { ...KOR, t, look: [lerp(0.1, 1, wd), -0.1], fear: 0.8 + 0.2 * wd, mouth: t > 11.35 && t < 12 ? 0.6 : 0.2 + 0.15 * wd, noShadow: 1, tilt: 2 }); }, 540, 1000); glow(c, 120, 1500, 800, "255,120,45", 0.26 * flicker(t, 3)); glow(c, 960, 900, 560, "120,190,230", 0.2 * near);
+      };
+      scene("handprints", 15, [{ from: 0, to: 3.3, draw: scratch }, { from: 3.3, to: 7.3, draw: appear }, { from: 7.3, to: 9, draw: missing }, { from: 9, to: 10.85, draw: memory }, { from: 10.85, to: 15.1, draw: face }], { fadeIn: 0, fadeOut: 0.12, extra: subs });
+    })();
+  </script>
+</template>

@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #scraping-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sub p { position: absolute; left: 110px; right: 110px; top: 1134px; text-align: center; font-family: "EB Garamond", serif; font-weight: 600; font-size: 80px; line-height: 1.1; color: #fff4dc; text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.9), 0 3px 4px rgba(0, 0, 0, 0.9); }
+  </style>
+  <div id="root" data-composition-id="scraping" data-width="1080" data-height="1920">
+    <canvas id="scraping-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="scraping-sub0" class="clip sub" data-start="10.4" data-duration="0.9" data-track-index="1"><p id="scraping-line0">Who?</p></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, smooth, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, soft, glow, mist, smoke, embers, flicker, flame, bonfire, stars, cam, scene, P, limb, palm, axe, torch, man, KOR, TAR, MOTHER, TRIBE, ghost, deer, mammoth, duskSky, peaks, snowGround, snow, deadTrees, caveWall, caveFrame, caveFloor, gloom, curve, sketch, hunter, bearS, deerS, print, dust, coal, COAL, OCHRE, RED, PAINT } = Art;
+      const subs = (tl) => {
+          tl.fromTo("#scraping-line0", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 10.4);
+      };
+
+      const wall = caveWall(1500, H, 5);
+      // back wall, whatever is painted on it, then the dark
+      const back = (c, t, { px = -210, z = 1, art, lights = [[540, 1420, 1250, 0.93]], cx = 540, cy = 800 }) => { cam(c, z, 0, 0, () => { c.drawImage(wall, px, 0); if (art) art(); }, cx, cy); lights.forEach(([x, y, r, a], i) => gloom(c, x, y, r * (0.93 + 0.09 * flicker(t, 40 + i)), a)); };
+      const frameRock = (c, z = 1, px = 0) => cam(c, z, px - 100, 0, () => c.drawImage(caveFrame, 0, 0));
+
+      const lie = (c, x, y, s, o, t) => man(c, x, y, s, { t, breath: 1.1, closed: 1, rot: -1.5, feet: [[-14, 0], [16, -8]], hands: [[36, -110], [4, -120]], ...o });
+      const wake = (c, t) => {
+        const op = seg(t, 1.3, 1.5), z = 1 + 0.05 * t; cam(c, z, 0, 0, () => { back(c, t, { lights: [[200, 1500, 1250, 0.96]] }); caveFloor(c, 1180, "#2a2a33"); lie(c, 830, 1190, 1.15, TRIBE[1], t); lie(c, 620, 1290, 1.2, TRIBE[0], t + 1);
+          lie(c, 900, 1560, 2.5, { ...KOR, closed: op < 0.5, fear: 0.7 * seg(t, 1.5, 2), look: [lerp(0, 0.9, seg(t, 1.8, 2.1)), lerp(0, -0.6, seg(t, 1.8, 2.1))], tilt: -14 * seg(t, 2, 2.6) }, t); }, 420, 1420);
+        glow(c, 80, 1760, 700, "255,90,40", 0.42 * flicker(t, 5)); embers(c, t, { x: 120, y: 1700, w: 260, h: 700, n: 16, seed: 4 }); frameRock(c, 1.1);
+      };
+      const follow = (c, t) => {
+        const u = t - 2.9, x = 190 + Math.min(u, 3.2) * 78, g = 1 - seg(t, 5.9, 6.5), lx = x + 150;
+        cam(c, 1 + 0.03 * u, -u * 12, 0, () => { back(c, t, { art: () => PAINT.two.draw(c, 690, 860, 0.9, 0.35 + 0.28 * clamp(u / 4)), lights: [[lx, 1090, 830, 0.965]] }); caveFloor(c, 1370, "#322b2b"); lie(c, 1010, 1420, 1.05, TRIBE[3], t);
+          man(c, x, 1430, 1.7, { ...KOR, t, gait: g * 0.8, stride: 34, phase: u * 3.6, lean: 7, look: [1, -0.6], fear: 0.7, hands: [[88, -178], [-26, -92]], held: (k) => torch(k, t, 6, 0.85) }); }, 540, 1000);
+        const sx = 690 + Math.sin(t * 13) * 26, sy = 640 + Math.sin(t * 5) * 20; dust(c, t, sx, sy, 7, 12); frameRock(c, 1.05);
+      };
+      const reveal = (c, t) => {
+        const p = lerp(0.8, 1, clamp((t - 7) / 2.1)), st = seg(t, 9.5, 10.1), kx = 330 - 120 * st, ws = lerp(1.32, 1.04, seg(t, 8.9, 10)); let tip;
+        back(c, t, { z: ws, art: () => { tip = PAINT.two.draw(c, 560, 1000, 1.3, p); }, lights: [[lerp(560, 440, st), 860, 1080, 0.95]] }); if (p < 1) { const X = 540 + (tip[0] - 540) * ws, Y = 800 + (tip[1] - 800) * ws; coal(c, X, Y, 0.35 + Math.sin(t * 30) * 0.1, 0.85); dust(c, t, X, Y, 9, 5); }
+        if (t > 9.2) { caveFloor(c, 1450, "#322b2b"); man(c, kx, 1580 + 500 * (1 - seg(t, 9.2, 9.6)), 2.15, { ...KOR, t, lean: -16 * st, tilt: -10, look: [1, -0.9], fear: 1, mouth: t > 10.5 && t < 11.1 ? 0.8 : 0.35, hands: [[86, -170], [-60, -120]], open: 0.6, heldB: (k) => torch(k, t, 6, 0.7), gait: 0.6 * st * (1 - seg(t, 10, 10.3)), phase: t * 9 }); }
+      };
+      const nobody = (() => { const o = curve([[-150, 40], [-160, -120], [-250, -210], [-215, -262], [-130, -190], [-118, -400], [-72, -404], [-60, -230], [-36, -450], [14, -450], [18, -232], [56, -428], [102, -420], [86, -220], [120, -262], [156, -244], [140, -60], [96, 60], [-40, 86], [-150, 40]]); return sketch([{ pts: o, w: 17 }], 5); })();
+      const float = (c, t) => {
+        const u = t - 11.3, p = clamp(u / 2.35), stop = seg(t, 13.75, 13.8), face = seg(t, 14.05, 14.5); let tip;
+        cam(c, 1.0 + u * 0.03, 0, 0, () => { back(c, t, { z: 1.5, lights: [[540, 760, 900, 0.95]] }); tip = nobody.draw(c, 560, 980, 1.35, p); const j = (1 - stop) * Math.sin(t * 34) * 5; coal(c, tip[0] + j - 70 * face, tip[1] + 60 * face * Math.sin(t * 2) * 0.2 - 20 * face, lerp(0.55 + Math.sin(t * 9) * 0.12 * (1 - stop), -1.57, face), lerp(2.3, 2.9, face)); if (stop < 1) dust(c, t, tip[0], tip[1], 12, 8); }, 540, 800); };
+      scene("scraping", 15, [{ from: 0, to: 2.9, draw: wake }, { from: 2.9, to: 7, draw: follow }, { from: 7, to: 11.3, draw: reveal }, { from: 11.3, to: 15.1, draw: float }], { fadeIn: 0.4, fadeOut: 0, extra: subs });
+    })();
+  </script>
+</template>

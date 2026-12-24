@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #prophecy-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sub p { position: absolute; left: 110px; right: 110px; top: 1134px; text-align: center; font-family: "EB Garamond", serif; font-weight: 600; font-size: 80px; line-height: 1.1; color: #fff4dc; text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.9), 0 3px 4px rgba(0, 0, 0, 0.9); }
+  </style>
+  <div id="root" data-composition-id="prophecy" data-width="1080" data-height="1920">
+    <canvas id="prophecy-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="prophecy-sub0" class="clip sub" data-start="4.9" data-duration="2.1" data-track-index="1"><p id="prophecy-line0">He comes for you.</p></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, smooth, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, soft, glow, mist, smoke, embers, flicker, flame, bonfire, stars, cam, scene, P, limb, palm, axe, torch, man, KOR, TAR, MOTHER, TRIBE, ghost, deer, mammoth, duskSky, peaks, snowGround, snow, deadTrees, caveWall, caveFrame, caveFloor, gloom, curve, sketch, hunter, bearS, deerS, print, dust, coal, COAL, OCHRE, RED, PAINT } = Art;
+      const subs = (tl) => {
+          tl.fromTo("#prophecy-line0", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 4.9);
+      };
+
+      const wall = caveWall(1500, H, 5);
+      // back wall, whatever is painted on it, then the dark
+      const back = (c, t, { px = -210, z = 1, art, lights = [[540, 1420, 1250, 0.93]], cx = 540, cy = 800 }) => { cam(c, z, 0, 0, () => { c.drawImage(wall, px, 0); if (art) art(); }, cx, cy); lights.forEach(([x, y, r, a], i) => gloom(c, x, y, r * (0.93 + 0.09 * flicker(t, 40 + i)), a)); };
+      const frameRock = (c, z = 1, px = 0) => cam(c, z, px - 100, 0, () => c.drawImage(caveFrame, 0, 0));
+
+      const HX = 540 + 0.92 * 250, HY = 860 - 0.92 * 545; // where the figure's head sits
+      const headShape = (c, x, y, s, k, lit) => { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = COAL; const r = rng(9); for (let i = 0; i < 150; i++) { const a = r(0, TAU), d = Math.sqrt(r()), ex = Math.cos(a) * d * lerp(34, 40, k), ey = Math.sin(a) * d * 52; c.globalAlpha = 0.9; c.beginPath(); c.ellipse(ex, ey, 9, 7, a, 0, TAU); c.fill(); } for (let i = 0; i < 26; i++) { const q = i / 26; c.beginPath(); c.ellipse(lerp(-26, -4, k) - q * 13 * (1 - k), 28 + q * 12 * (1 - k), 9, 7, 0, 0, TAU); c.fill(); } c.globalAlpha = 1;
+        const e1 = lerp(-26, -16, k), e2 = lerp(-26, 17, k); for (const [ex, on] of [[e1, 1], [e2, seg(k, 0.35, 0.7)]]) { c.fillStyle = "#a08a6c"; c.globalAlpha = on * lerp(0.5, 1, k); c.beginPath(); c.ellipse(ex, -8, 8 * lerp(0.6, 1, k), 10, 0, 0, TAU); c.fill(); c.globalAlpha = 1; if (lit) { glow(c, ex, -8, 40, "170,220,255", 0.4 * lit * on); c.fillStyle = `rgba(235,250,255,${lit * on})`; c.beginPath(); c.ellipse(ex, -8, 6, 8, 0, 0, TAU); c.fill(); } } if (k > 0.6) { c.strokeStyle = "#a08a6c"; c.globalAlpha = seg(k, 0.6, 1); c.lineWidth = 5; c.lineCap = "round"; c.beginPath(); c.moveTo(-16, 26); c.lineTo(-6, 22); c.lineTo(4, 28); c.lineTo(16, 23); c.stroke(); } c.restore(); };
+      const forms = (c, t) => {
+        const p = lerp(0.36, 1, clamp(t / 2.7)), z = seg(t, 2.8, 3.9), x = 540 + 0.92 * 356, y = 860 - 0.92 * 628; let tip;
+        cam(c, 1 + 2.3 * z, (540 - x) * z, (700 - y) * z, () => { c.drawImage(wall, -210, 0); tip = PAINT.future.draw(c, 540, 860, 0.92, p); if (p > 0.72) headShape(c, HX, HY, 0.92, 0, 0); if (p < 1) dust(c, t, tip[0], tip[1], 12, 3); }, x, y); gloom(c, 540, 740, 1050, 0.86); glow(c, 540, 700, 420, "255,150,80", 0.14 * z);
+      };
+      const mother = (c, t) => { cam(c, 1 + 0.03 * (t - 4.5), 0, 0, () => { back(c, t, { z: 1.2, art: () => { PAINT.future.draw(c, 330, 860, 0.92, 1); headShape(c, HX - 210, HY, 0.92, 0, 0); }, lights: [[600, 900, 1100, 0.86]] }); caveFloor(c, 1800); man(c, 560, 2000, 4.0, { ...MOTHER, t, dir: -1, look: [0.9, -0.1], fear: 0.9, tears: 1, lean: 5, mouth: t > 4.95 && t < 6.6 ? 0.15 + 0.5 * Math.abs(Math.sin(t * 7)) : 0.1, hands: [[70, -150], [-20, -90]], openB: 0 }); }, 540, 1000); glow(c, 900, 1600, 800, "255,130,60", 0.2 * flicker(t, 2)); };
+      const flee = (c, t) => {
+        const u = t - 7.2, grab = seg(t, 7.6, 7.9), run = seg(t, 8.05, 8.3), x = lerp(640, 270, clamp((t - 8.1) / 1.6)), s = lerp(1.9, 1.15, clamp((t - 8.1) / 1.6));
+        back(c, t, { px: -60, art: () => { c.fillStyle = vgrad(c, 560, 1360, [[0, "#26406e"], [1, "#8fa9c8"]]); const m = P("M70 1400C40 1100 60 760 190 640C320 560 430 700 452 900C470 1100 462 1260 476 1400Z"); c.fill(m); c.save(); c.clip(m); c.fillStyle = "#c3d0e6"; c.fillRect(0, 1240, 520, 200); snow(c, t, 120, 9); c.restore(); c.strokeStyle = "#2b2222"; c.lineWidth = 26; c.stroke(m); }, lights: [[620, 1300, 1300, 0.82]] }); caveFloor(c, 1370);
+        [[900, 1470, 1.55, 0], [1010, 1430, 1.45, 1], [790, 1420, 1.4, 3]].forEach(([mx, y, k, i]) => man(c, mx, y, k, { ...TRIBE[i], t, dir: -1, look: [1, 0], fear: 0.6 })); man(c, 690, 1450, 1.5, { ...MOTHER, t, dir: -1, look: [1, 0], fear: 0.8, tears: 1, hands: [[40, -150], [24, -140]] });
+        if (t > 9.75) c.globalAlpha = 1 - seg(t, 9.75, 9.95); man(c, x, lerp(1530, 1350, clamp((t - 8.1) / 1.6)), s, { ...KOR, t, dir: -1, turn: run < 0.5 ? 1 - grab * 0 : 0, gait: run, stride: 58, phase: t * 11, lean: 12 * run + 16 * (grab - run), fear: 1, look: [0.8, 0], mouth: 0.5, hands: run > 0.4 ? [[80, -190], [-50, -110]] : [[lerp(60, 74, grab), lerp(-90, -50, grab)], [-40, -100]], held: grab > 0.9 ? (k) => torch(k, t, 6, 0.9) : null }); c.globalAlpha = 1;
+        bonfire(c, 560, 1650, 150, t, 3); frameRock(c);
+      };
+      const turns = (c, t) => { const z = 1.5 + 1.5 * seg(t, 10.2, 14.4), k = seg(t, 11.9, 13.4), lit = seg(t, 13.4, 13.7) * (t % 0.9 > 0.84 ? 0.4 : 1); cam(c, z, 540 - HX, 760 - HY, () => { c.drawImage(wall, -210, -320, 1500, H + 640); PAINT.future.draw(c, 540, 860, 0.92, 1); headShape(c, HX, HY, 0.92, k, lit); if (k > 0 && k < 1) dust(c, t, HX, HY + 40, 8, 6); }, HX, HY); gloom(c, 540, 760, 1000, 0.93); };
+      scene("prophecy", 15, [{ from: 0, to: 4.5, draw: forms }, { from: 4.5, to: 7.2, draw: mother }, { from: 7.2, to: 10.2, draw: flee }, { from: 10.2, to: 15.1, draw: turns }], { fadeIn: 0, fadeOut: 0, extra: subs });
+    })();
+  </script>
+</template>

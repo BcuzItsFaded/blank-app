@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #confession-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sub p { position: absolute; left: 110px; right: 110px; top: 1134px; text-align: center; font-family: "EB Garamond", serif; font-weight: 600; font-size: 80px; line-height: 1.1; color: #fff4dc; text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.9), 0 3px 4px rgba(0, 0, 0, 0.9); }
+  </style>
+  <div id="root" data-composition-id="confession" data-width="1080" data-height="1920">
+    <canvas id="confession-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="confession-sub0" class="clip sub" data-start="9.9" data-duration="1.9" data-track-index="1"><p id="confession-line0">You killed him.</p></div>
+    <div id="confession-sub1" class="clip sub" data-start="12.2" data-duration="1.3" data-track-index="2"><p id="confession-line1">No! Bear!</p></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, smooth, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, soft, glow, mist, smoke, embers, flicker, flame, bonfire, stars, cam, scene, P, limb, palm, axe, torch, man, KOR, TAR, MOTHER, TRIBE, ghost, deer, mammoth, duskSky, peaks, snowGround, snow, deadTrees, caveWall, caveFrame, caveFloor, gloom, curve, sketch, hunter, bearS, deerS, print, dust, coal, COAL, OCHRE, RED, PAINT } = Art;
+      const subs = (tl) => {
+          tl.fromTo("#confession-line0", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 9.9);
+          tl.fromTo("#confession-line1", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 12.2);
+      };
+
+      const wall = caveWall(1500, H, 5);
+      // back wall, whatever is painted on it, then the dark
+      const back = (c, t, { px = -210, z = 1, art, lights = [[540, 1420, 1250, 0.93]], cx = 540, cy = 800 }) => { cam(c, z, 0, 0, () => { c.drawImage(wall, px, 0); if (art) art(); }, cx, cy); lights.forEach(([x, y, r, a], i) => gloom(c, x, y, r * (0.93 + 0.09 * flicker(t, 40 + i)), a)); };
+      const frameRock = (c, z = 1, px = 0) => cam(c, z, px - 100, 0, () => c.drawImage(caveFrame, 0, 0));
+
+      const day = (c, a = 1) => { c.save(); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 4; i++) { c.fillStyle = vgrad(c, 0, 1500, [[0, `rgba(170,205,240,${0.2 * a})`], [1, "rgba(170,205,240,0)"]]); poly(c, [[80 + i * 90, -40], [190 + i * 90, -40], [620 + i * 200, 1600], [330 + i * 170, 1600]]); c.fill(); } c.restore(); };
+      const people = (c, t, y, look = [0, 1]) => [[150, 0, 1.95, 1], [930, 1, 1.95, -1], [330, 2, 1.8, 1], [760, 3, 1.75, -1]].reverse().forEach(([x, k, s, d]) => man(c, x, y + (s > 1.9 ? 40 : 0), s, { ...TRIBE[k], t, dir: d, look, tilt: 12, anger: 0.5, hands: [[34, -92], [-30, -90]] }));
+      const ringed = (c, t) => {
+        cam(c, 1.02 + t * 0.03, 0, 0, () => { back(c, t, { art: () => { M[0].draw(c, 320, 690, 0.62, 1); M[1].draw(c, 770, 690, 0.66, 1); print(c, 545, 470, 2, 0.1, { drip: 1 }); }, lights: [[540, 700, 1300, 0.72]] }); caveFloor(c, 1330, "#5a5048", "#1b191d"); people(c, t, 1390); man(c, 545, 1380, 1.75, { ...MOTHER, t, turn: 1, look: [0.8, -0.8], lean: 4, hands: [[30, -92], [-26, -90]], fear: 0.8 });
+          man(c, 860, 1640, 2.0, { ...KOR, t, rot: -1.5 + 0.35 * seg(t, 1.2, 1.7), closed: t < 0.7, look: [0.3, 0.6], fear: seg(t, 0.8, 1.2), feet: [[-14, 0], [16, -8]], hands: [[46, -112], [-30, -150]], mouth: 0.4 * seg(t, 1, 1.3) }); day(c); }, 540, 1150); frameRock(c, 1.05);
+      };
+      // one tall mural: the argument, the axe, the blood, the crevice
+      const tall = caveWall(1080, 4400, 15);
+      const M = [sketch([...deerS(0, 30, 1.0), ...hunter(-210, 40, 1.55, { lean: 14, hands: [[96, -190], [80, -120]] }), ...hunter(230, 40, 1.5, { lean: -14, hands: [[-92, -196], [-76, -120]] }), { pts: [[-60, -300], [-20, -330]], w: 9, col: OCHRE }, { pts: [[-50, -262], [0, -270]], w: 9, col: OCHRE }, { pts: [[70, -310], [36, -334]], w: 9, col: OCHRE }], 21),
+        sketch([...hunter(-120, 0, 1.75, { lean: 12, feet: [[-50, 0], [44, 0]], hands: [[78, -248], [66, -214]], item: "axe" }), ...hunter(190, 0, 1.6, { lean: 12, hands: [[62, -100], [40, -92]] })], 22),
+        sketch([{ pts: curve([[-20, 10], [60, 0], [160, 6]]), w: 44 }, { pts: curve([[-20, 10], [-90, -20], [-170, 20]]), w: 20 }, { pts: curve([[-16, 16], [-90, 40], [-176, 52]]), w: 19 }, { pts: curve([[190, 4], [214, -8], [232, 8], [210, 24], [192, 8]]), w: 34 }, { pts: curve([[120, 0], [160, -60], [230, -84]]), w: 14 }, ...Array.from({ length: 11 }, (_, i) => ({ pts: curve([[212, 20], [170 + i * 22, 70 + hash(i) * 30], [110 + i * 34, 130 + hash(i + 0.5) * 90]]), w: 15, col: RED }))], 23),
+        sketch([{ pts: [[-420, -190], [-190, -200], [-120, -120], [-150, 10], [-60, 130], [-80, 260]], w: 22 }, { pts: [[420, -200], [170, -190], [110, -90], [140, 30], [60, 140], [70, 262]], w: 22 }, { pts: curve([[-40, 200], [-10, 130], [10, 60]]), w: 38 }, { pts: curve([[14, 30], [30, 8], [6, 0], [2, 26]]), w: 28 }, { pts: curve([[4, 90], [54, 40], [44, -36]]), w: 12 }, { pts: [[44, -36], [34, -62]], w: 6 }, { pts: [[44, -36], [46, -68]], w: 6 }, { pts: [[44, -36], [60, -62]], w: 6 }, { pts: curve([[-36, 200], [20, 226], [-20, 256]]), w: 18 }, ...[-300, -240, 240, 320].map((x) => ({ pts: [[x, -230], [x + 24, -214], [x + 50, -232]], w: 8, col: OCHRE }))], 24)];
+      const mural = (c, t) => {
+        const u = t - 2.7, k = seg(u, 1.3, 1.75) + seg(u, 2.95, 3.35) + seg(u, 4.4, 4.85), y = k * 800; c.save(); c.translate(0, -y); c.drawImage(tall, 0, 0); M.forEach((m, i) => m.draw(c, 540, [900, 1690, 2350, 3130][i], 1.2, 1)); print(c, 880, 1240, 3, 0.2, { drip: 1 }); print(c, 190, 2200, 3, -0.3, { drip: 1, flip: -1 }); c.restore(); gloom(c, 540, 760, 1180, 0.8); day(c, 0.5);
+      };
+      const accuse = (c, t) => {
+        const tn = 1 - seg(t, 9.35, 9.65); cam(c, 1 + 0.03 * (t - 9.2), 0, 0, () => { back(c, t, { z: 1.3, art: () => M[1].draw(c, 620, 880, 1.25, 1), lights: [[540, 850, 1150, 0.8]] }); caveFloor(c, 1800, "#4a413b", "#1b191d"); man(c, 500, 1990, 4.0, { ...MOTHER, t, dir: -1, turn: tn, look: [1, 0.3], fear: 0.25, anger: 0.55 * (1 - tn), tears: 1, lean: 4, mouth: t > 9.95 && t < 11.5 ? 0.15 + 0.6 * Math.abs(Math.sin(t * 8)) : 0.05, hands: [[60, -96], [-20, -90]] }); day(c, 0.6); }, 540, 1000); };
+      const deny = (c, t) => {
+        const u = t - 11.9, sk = Math.sin(u * 13) * (1 - seg(t, 13.8, 14.4)), p = clamp((t - 13.2) / 2.8) * 0.36; let tip;
+        cam(c, 1 + 0.02 * u, 0, 0, () => { back(c, t, { art: () => { tip = PAINT.future.draw(c, 540, 860, 0.92, p); }, lights: [[540, 760, 1200, 0.78]] }); if (p > 0) dust(c, t, tip[0], tip[1], 9, 3); caveFloor(c, 1400, "#5a5048", "#1b191d"); man(c, 130, 1500, 1.8, { ...TRIBE[0], t, look: [1, 0], anger: 0.9 }); man(c, 960, 1500, 1.8, { ...TRIBE[1], t, dir: -1, look: [t > 14 ? -0.4 : 1, t > 14 ? -1 : 0], anger: t > 14 ? 0 : 0.9, fear: seg(t, 14, 14.3) });
+          man(c, 540, 1690, 2.35, { ...KOR, t, turn: 0.5 + 0.5 * Math.sign(sk) * Math.min(1, Math.abs(sk) * 3) * 0.98 - (Math.abs(sk) < 0.05 ? 0.5 : 0), look: [0.5, 0], fear: 1, mouth: t > 12.2 && t < 13.2 ? 0.9 : 0.3, hands: [[84, -150 + sk * 10], [-84, -150 - sk * 10]], open: 0.6, openB: -0.6, lean: sk * 3 }); day(c, 0.7); }, 540, 1000); frameRock(c, 1.05);
+      };
+      scene("confession", 16, [{ from: 0, to: 2.7, draw: ringed }, { from: 2.7, to: 9.2, draw: mural }, { from: 9.2, to: 11.9, draw: accuse }, { from: 11.9, to: 16.1, draw: deny }], { fadeIn: 0.3, fadeOut: 0, extra: subs });
+    })();
+  </script>
+</template>

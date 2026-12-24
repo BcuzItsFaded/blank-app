@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #lie-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sub p { position: absolute; left: 110px; right: 110px; top: 1134px; text-align: center; font-family: "EB Garamond", serif; font-weight: 600; font-size: 80px; line-height: 1.1; color: #fff4dc; text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.9), 0 3px 4px rgba(0, 0, 0, 0.9); }
+  </style>
+  <div id="root" data-composition-id="lie" data-width="1080" data-height="1920">
+    <canvas id="lie-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="lie-sub0" class="clip sub" data-start="2.4" data-duration="1.8" data-track-index="1"><p id="lie-line0">Where is Tar?</p></div>
+    <div id="lie-sub1" class="clip sub" data-start="5.2" data-duration="1.3" data-track-index="2"><p id="lie-line1">Bear.</p></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, smooth, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, soft, glow, mist, smoke, embers, flicker, flame, bonfire, stars, cam, scene, P, limb, palm, axe, torch, man, KOR, TAR, MOTHER, TRIBE, ghost, deer, mammoth, duskSky, peaks, snowGround, snow, deadTrees, caveWall, caveFrame, caveFloor, gloom, curve, sketch, hunter, bearS, deerS, print, dust, coal, COAL, OCHRE, RED, PAINT } = Art;
+      const subs = (tl) => {
+          tl.fromTo("#lie-line0", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 2.4);
+          tl.fromTo("#lie-line1", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 5.2);
+      };
+
+      const wall = caveWall(1500, H, 5);
+      // back wall, whatever is painted on it, then the dark
+      const back = (c, t, { px = -210, z = 1, art, lights = [[540, 1420, 1250, 0.93]], cx = 540, cy = 800 }) => { cam(c, z, 0, 0, () => { c.drawImage(wall, px, 0); if (art) art(); }, cx, cy); lights.forEach(([x, y, r, a], i) => gloom(c, x, y, r * (0.93 + 0.09 * flicker(t, 40 + i)), a)); };
+      const frameRock = (c, z = 1, px = 0) => cam(c, z, px - 100, 0, () => c.drawImage(caveFrame, 0, 0));
+
+      const enter = (c, t) => {
+        const x = lerp(240, 470, seg(t, 0, 1.7)), g = 1 - seg(t, 1.3, 1.8), mx = lerp(1010, 800, seg(t, 0.8, 2)), mg = seg(t, 0.8, 1) * (1 - seg(t, 1.8, 2.1));
+        back(c, t, { px: -60, art: () => { c.fillStyle = vgrad(c, 560, 1360, [[0, "#1b2f5a"], [1, "#6f8fb6"]]); const m = P("M70 1400C40 1100 60 760 190 640C320 560 430 700 452 900C470 1100 462 1260 476 1400Z"); c.fill(m); c.save(); c.clip(m); c.fillStyle = "#c3d0e6"; c.fillRect(0, 1240, 520, 200); snow(c, t, 120, 9); c.restore(); c.strokeStyle = "#2b2222"; c.lineWidth = 26; c.stroke(m); }, lights: [[640, 1420, 1300, 0.85]] });
+        caveFloor(c, 1370); TRIBE.slice(0, 4).forEach((o, i) => man(c, [640, 930, 1010, 585][i], [1330, 1350, 1330, 1326][i], [0.98, 1.1, 1.0, 0.95][i], { ...o, t, dir: i === 1 || i === 2 ? -1 : 1, turn: i === 0 || i === 3 ? 1 : 0, look: [1, 0], hip: [0, -52], feet: [[-34, 0], [40, 0]], hands: [[44, -62], [-34, -60]] }));
+        man(c, x, 1430, 1.72, { ...KOR, t, gait: g, phase: t * 5.5, lean: 8, hands: [[40, -176], [-20, -170]], look: [0.6, 0.5], load: (k, sx, sy) => deer(k, sx - 6, sy - 6, 0.82, -1), fear: 0.3 });
+        man(c, mx, 1440, 1.6, { ...MOTHER, t, dir: -1, gait: mg * 0.7, phase: t * 5, lean: 12, look: [1, -0.3], hands: [[60, -132 - 8 * seg(t, 2.3, 2.7)], [20, -96]], mouth: t > 2.5 && t < 3.9 ? 0.2 + 0.6 * Math.abs(Math.sin(t * 9)) : 0, fear: 0.4 * seg(t, 2.3, 3) });
+        bonfire(c, 560, 1640, 150, t, 3); frameRock(c);
+      };
+      const bear = (c, t) => {
+        const dn = seg(t, 4.7, 5.2);
+        back(c, t, { z: 1.4, lights: [[540, 1500, 1350, 0.88]] }); caveFloor(c, 1590); cam(c, 1 + 0.02 * (t - 4.3), 0, 0, () => {
+          man(c, 330, 1690, 2.75, { ...KOR, t, lean: 3 + 4 * dn, tilt: 20 * dn, look: [-0.5, 1], fear: 0.2, hands: [[48, -84], [-30, -86]], mouth: t > 5.3 && t < 5.95 ? 0.75 : 0.05 });
+          man(c, 820, 1700, 2.5, { ...MOTHER, t, dir: -1, lean: 10, look: [1, -0.2], fear: 0.4 + 0.6 * seg(t, 5.7, 6.1), hands: [[lerp(66, 46, seg(t, 5.8, 6.2)), lerp(-124, -196, seg(t, 5.8, 6.2))], [26, -90]], mouth: 0.4 * seg(t, 5.7, 6) }); }, 540, 1000);
+        glow(c, 540, 1750, 900, "255,130,50", 0.35 * flicker(t, 3)); frameRock(c, 1.2, 0);
+      };
+      const draws = (c, t) => {
+        const p = clamp((t - 6.7) / 3.3); let tip; const jig = Math.sin(t * 26) * 5;
+        back(c, t, { z: 1.12, art: () => { tip = PAINT.bear.draw(c, 545, 960, 1.18, p); }, lights: [[620, 1000, 1150, 0.88]] });
+        const X = 540 + (tip[0] - 540) * 1.12 + jig, Y = 800 + (tip[1] - 800) * 1.12; c.save(); coal(c, X, Y, 0.75, 1.3); limb(c, 1060, 2160, X + 96, Y - 40, 860, 800, 1, 170, 78, KOR.skin); c.fillStyle = KOR.skin; c.beginPath(); c.ellipse(X + 88, Y - 58, 58, 50, 0.5, 0, TAU); c.fill(); c.strokeStyle = "#8a5a40"; c.lineWidth = 7; c.lineCap = "round"; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(X + 40, Y - 72 + i * 20); c.lineTo(X + 84, Y - 84 + i * 20); c.stroke(); } c.restore();
+        glow(c, 540, 1700, 1000, "255,130,50", 0.3 * flicker(t, 4)); dust(c, t, X, Y, 8, 3);
+      };
+      const mourn = (c, t) => {
+        const z = 1 + 0.95 * seg(t, 11.4, 14), hp = seg(t, 11.6, 13.4), cx = 850, cy = 690;
+        cam(c, z, 0, 0, () => {
+          back(c, t, { art: () => { PAINT.bear.draw(c, 470, 860, 0.92, 1); print(c, 880, 640, 3.4, 0.12, { a: hp, drip: seg(t, 12.6, 14.4) }); }, lights: [[540, 1380, 1250, 0.8]] }); caveFloor(c, 1370);
+          const bow = (i) => 14 + 5 * Math.sin(t * 1.3 + i); [[210, 1400, 1.35, 1, 0], [360, 1370, 1.2, 1, 1], [900, 1400, 1.35, -1, 2], [760, 1370, 1.2, -1, 3]].forEach(([x, y, s, d, k]) => man(c, x, y, s, { ...TRIBE[k], t, dir: d, hip: [0, -52], lean: bow(k), tilt: 18, closed: 1, feet: [[-34, 0], [40, 0]], hands: [[44, -70], [30, -62]] }));
+          man(c, 560, 1392, 1.45, { ...MOTHER, t, hip: [0, -52], lean: 12 + 4 * Math.sin(t * 2.6), tilt: 22, closed: 1, tears: 1, mouth: 0.4, feet: [[-34, 0], [40, 0]], hands: [[38, -160], [24, -156]] }); bonfire(c, 540, 1620, 150, t, 3); frameRock(c);
+        }, cx, cy); if (hp > 0) { c.fillStyle = `rgba(4,6,16,${0.25 * hp})`; c.fillRect(0, 0, W, H); }
+      };
+      scene("lie", 14, [{ from: 0, to: 4.3, draw: enter }, { from: 4.3, to: 6.7, draw: bear }, { from: 6.7, to: 10.2, draw: draws }, { from: 10.2, to: 14.1, draw: mourn }], { fadeIn: 0.2, fadeOut: 0.25, extra: subs });
+    })();
+  </script>
+</template>

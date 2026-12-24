@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #twist-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sub p { position: absolute; left: 110px; right: 110px; top: 1134px; text-align: center; font-family: "EB Garamond", serif; font-weight: 600; font-size: 80px; line-height: 1.1; color: #fff4dc; text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.9), 0 3px 4px rgba(0, 0, 0, 0.9); }
+  </style>
+  <div id="root" data-composition-id="twist" data-width="1080" data-height="1920">
+    <canvas id="twist-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="twist-sub0" class="clip sub" data-start="3.85" data-duration="2.7" data-track-index="1"><p id="twist-line0">You thought we forgot?</p></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, smooth, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, soft, glow, mist, smoke, embers, flicker, flame, bonfire, stars, cam, scene, P, limb, palm, axe, torch, man, KOR, TAR, MOTHER, TRIBE, ghost, deer, mammoth, duskSky, peaks, snowGround, snow, deadTrees, caveWall, caveFrame, caveFloor, gloom, curve, sketch, hunter, bearS, deerS, print, dust, coal, COAL, OCHRE, RED, PAINT } = Art;
+      const subs = (tl) => {
+          tl.fromTo("#twist-line0", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 3.85);
+      };
+
+      const sky = duskSky(1), rowA = deadTrees(2600, { seed: 31, step: 150, tw: [16, 28], base: 1180, col: "#34506e" }), rowB = deadTrees(2600, { seed: 37, step: 250, tw: [28, 46], base: 1260, col: "#1a2c46", cap: "#9db2cf" }), rowC = deadTrees(3400, { seed: 43, step: 620, tw: [60, 84], base: 1500, col: "#0a1220", cap: "#c3d2e6" }), near = deadTrees(1300, { seed: 52, xs: [40, 1130], tw: [74, 84], base: 1500, col: "#0a1220", cap: "#c3d2e6" });
+      const woods = (c, t, s, front) => { c.drawImage(sky, 0, 0); soft(c, 540, 1080, 700, 300, "170,200,225", 0.5); c.drawImage(rowA, -100 - s * 0.25, 0); mist(c, t, { y: 1090, h: 160, n: 9, rgb: "170,195,220", a: 0.16, v: 18, seed: 4 }); c.drawImage(rowB, -160 - s * 0.55, 0); mist(c, t, { y: 1200, h: 120, n: 8, rgb: "180,205,228", a: 0.15, v: 26, seed: 8 }); snowGround(c, 1240, "#a9bdd8", "#3c5078"); if (front) c.drawImage(rowC, -300 - s, 0); };
+      const DEAD = [KOR, TAR, ...TRIBE.slice(0, 4)].map((o, i) => ({ ...ghost(o), beard: i % 2 ? "#34454f" : o.beard && "#34454f", missing: 0, neck: i % 3 === 0, long: i === 3 }));
+
+      const wall = caveWall(1500, H, 5);
+      // back wall, whatever is painted on it, then the dark
+      const back = (c, t, { px = -210, z = 1, art, lights = [[540, 1420, 1250, 0.93]], cx = 540, cy = 800 }) => { cam(c, z, 0, 0, () => { c.drawImage(wall, px, 0); if (art) art(); }, cx, cy); lights.forEach(([x, y, r, a], i) => gloom(c, x, y, r * (0.93 + 0.09 * flicker(t, 40 + i)), a)); };
+      const frameRock = (c, z = 1, px = 0) => cam(c, z, px - 100, 0, () => c.drawImage(caveFrame, 0, 0));
+
+      const wounds = (c, t) => { const s = 900 + t * 40; woods(c, t, s, 0); cam(c, 1.04, 0, 0, () => { DEAD.concat(DEAD).forEach((o, i) => { const x = 330 + i * 560 - t * 640 * (1 - 0.25 * seg(t, 2.4, 3.4)); if (x > -500 && x < 1600) man(c, x, 1900 + (i % 2) * 60, 3.7, { ...o, t, seed: i, still: 1, tilt: i % 2 ? 6 : -5, dir: i % 3 === 1 ? -1 : 1, hands: [[34, -84], [-30, -84]] }); }); }, 540, 1000); snow(c, t, 90, 7, { wind: 40, fall: 80 }); gloom(c, 540, 880, 1150, 0.72, "6,12,30"); };
+      const knows = (c, t) => { woods(c, t, 700, 0); cam(c, 1.03 + 0.05 * (t - 2.6), 0, 0, () => { c.globalAlpha = 0.85; [[120, 1500, 1.7, 2], [960, 1500, 1.7, 4]].forEach(([x, y, s, k]) => man(c, x, y, s, { ...DEAD[k], t, still: 1, dir: x < 540 ? 1 : -1 })); c.globalAlpha = 1; man(c, 520 + Math.sin(t * 50) * 3, 2150, 4.6, { ...KOR, t, look: [Math.sin(t * 6), -0.2], fear: 1, tears: 1, mouth: 0.45 }); }, 540, 950); snow(c, t, 80, 7, { wind: 40, fall: 80 }); gloom(c, 540, 900, 1100, 0.7, "6,12,30"); };
+      const forgot = (c, t) => { const u = t - 3.7; woods(c, t, 420, 0); cam(c, 1.02 + u * 0.05, 0, 0, () => { man(c, 520, 2180, 4.9, { ...ghost(TAR), t, still: 1, dir: -1, tilt: -3 + 5 * Math.sin(t * 0.9), look: [1, 0], mouth: u > 0.15 && u < 2.3 ? 0.2 + 0.35 * Math.abs(Math.sin(t * 6)) : 0.05 }); }, 540, 950); glow(c, 540, 900, 700, "120,190,235", 0.16); snow(c, t, 80, 7, { wind: 40, fall: 80 }); gloom(c, 540, 860, 1050, 0.8, "6,12,30"); };
+      const last = (c, t) => { const p = clamp((t - 6.7) / 2.5); let tip; cam(c, 1 + 0.04 * (t - 6.7), 0, 0, () => { back(c, t, { art: () => { tip = PAINT.ring.draw(c, 540, 950, 0.9, p); }, lights: [[540, 1000, 1200, 0.86]] }); if (p < 1) dust(c, t, tip[0], tip[1], 12, 3); caveFloor(c, 1470, "#322b2b"); man(c, 250, 1640, 2.0, { ...MOTHER, t, look: [0.9, -1], tilt: -12, fear: 1, tears: 1, mouth: 0.3, hands: [[46, -176], [30, -168]] }); }, 540, 900); glow(c, 900, 1850, 760, "255,120,45", 0.3 * flicker(t, 3)); frameRock(c); };
+      const kor = (c, t) => { const u = t - 9.5, z = 1.75 + u * 0.12, on = seg(t, 10.25, 10.31); cam(c, z, 0, 60, () => { c.drawImage(wall, -210, 0); PAINT.ring.draw(c, 540, 950, 0.9, 1); print(c, 545, 700, 5.0 * (1 + 0.25 * (1 - on)), -0.05, { missing: 0, a: on, drip: seg(t, 10.35, 12.2) }); }, 540, 640); gloom(c, 540, 760, 1000, 0.88); const sh = 1 - seg(t, 10.28, 10.5); if (on > 0 && sh > 0) { c.fillStyle = `rgba(163,23,26,${0.25 * sh})`; c.fillRect(0, 0, W, H); } };
+      scene("twist", 14, [{ from: 0, to: 2.6, draw: wounds }, { from: 2.6, to: 3.7, draw: knows }, { from: 3.7, to: 6.7, draw: forgot }, { from: 6.7, to: 9.5, draw: last }, { from: 9.5, to: 14.1, draw: kor }], { fadeIn: 0, fadeOut: 0.05, outAt: 12.0, extra: subs });
+    })();
+  </script>
+</template>

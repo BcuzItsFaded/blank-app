@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #return-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .sub { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sub p { position: absolute; left: 110px; right: 110px; top: 1134px; text-align: center; font-family: "EB Garamond", serif; font-weight: 600; font-size: 80px; line-height: 1.1; color: #fff4dc; text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.9), 0 3px 4px rgba(0, 0, 0, 0.9); }
+  </style>
+  <div id="root" data-composition-id="return" data-width="1080" data-height="1920">
+    <canvas id="return-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="return-sub0" class="clip sub" data-start="9.8" data-duration="1.4" data-track-index="1"><p id="return-line0">Forgive me.</p></div>
+  </div>
+  <script>
+    (() => {
+      const { W, H, TAU, clamp, lerp, smooth, seg, frac, hash, rng, noise, fbm, layer, vgrad, poly, soft, glow, mist, smoke, embers, flicker, flame, bonfire, stars, cam, scene, P, limb, palm, axe, torch, man, KOR, TAR, MOTHER, TRIBE, ghost, deer, mammoth, duskSky, peaks, snowGround, snow, deadTrees, caveWall, caveFrame, caveFloor, gloom, curve, sketch, hunter, bearS, deerS, print, dust, coal, COAL, OCHRE, RED, PAINT } = Art;
+      const subs = (tl) => {
+          tl.fromTo("#return-line0", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, 9.8);
+      };
+
+      const sky = duskSky(1), rowA = deadTrees(2600, { seed: 31, step: 150, tw: [16, 28], base: 1180, col: "#34506e" }), rowB = deadTrees(2600, { seed: 37, step: 250, tw: [28, 46], base: 1260, col: "#1a2c46", cap: "#9db2cf" }), rowC = deadTrees(3400, { seed: 43, step: 620, tw: [60, 84], base: 1500, col: "#0a1220", cap: "#c3d2e6" }), near = deadTrees(1300, { seed: 52, xs: [40, 1130], tw: [74, 84], base: 1500, col: "#0a1220", cap: "#c3d2e6" });
+      const woods = (c, t, s, front) => { c.drawImage(sky, 0, 0); soft(c, 540, 1080, 700, 300, "170,200,225", 0.5); c.drawImage(rowA, -100 - s * 0.25, 0); mist(c, t, { y: 1090, h: 160, n: 9, rgb: "170,195,220", a: 0.16, v: 18, seed: 4 }); c.drawImage(rowB, -160 - s * 0.55, 0); mist(c, t, { y: 1200, h: 120, n: 8, rgb: "180,205,228", a: 0.15, v: 26, seed: 8 }); snowGround(c, 1240, "#a9bdd8", "#3c5078"); if (front) c.drawImage(rowC, -300 - s, 0); };
+      const DEAD = [KOR, TAR, ...TRIBE.slice(0, 4)].map((o, i) => ({ ...ghost(o), beard: i % 2 ? "#34454f" : o.beard && "#34454f", missing: 0, neck: i % 3 === 0, long: i === 3 }));
+
+      const run = (c, t) => {
+        const s = t * 330, bk = seg(t, 1.7, 1.9) * (1 - seg(t, 2.8, 3)), ph = t * 9.5; woods(c, t, s, 0); cam(c, 1.03, 0, Math.sin(t * 19) * 5, () => { for (let i = 0; i < 12; i++) { const q = frac(i / 12 + s / 1700); c.fillStyle = "rgba(60,84,126,.55)"; c.beginPath(); c.ellipse(1300 - q * 1600, 1470 + (i % 2) * 22, 26, 8, 0, 0, TAU); c.fill(); }
+          man(c, 520 + Math.sin(t * 1.3) * 30, 1470, 1.9, { ...KOR, t, gait: 1, stride: 66, phase: ph, lean: 14, turn: bk, look: [0.9, 0], fear: 1, mouth: 0.5, hands: [[86, -190 + Math.sin(ph) * 10], [-54, -112 - Math.sin(ph) * 26]], held: (k) => torch(k, t, 6, 1) }); }, 540, 1100);
+        c.drawImage(rowC, 200 - s * 1.5, 60); snow(c, t, 190, 6, { wind: -520, fall: 170 }); gloom(c, 640, 1000, 1200, 0.72, "6,12,30");
+      };
+      const empty = (c, t) => {
+        const u = t - 4.0, dr = seg(t, 5.9, 6.1); cam(c, 1.02 + u * 0.04, 0, 0, () => { c.fillStyle = vgrad(c, 0, H, [[0, "#7d93b8"], [1, "#a9bdd8"]]); c.fillRect(-100, -100, 1300, 2200); for (let i = 0; i < 40; i++) soft(c, hash(i) * W, hash(i + 0.4) * H, 160, 60, i % 2 ? "225,235,248" : "90,112,156", 0.35);
+          c.fillStyle = "#0a1126"; c.fill(P("M210 250L420 190L600 260L760 210L900 330L850 560L910 780L800 1010L620 1080L430 1040L240 1100L170 860L230 640L150 440Z")); c.fillStyle = "#1b2a4c"; c.fill(P("M290 330L450 290L600 340L730 300L810 400L770 580L820 760L730 930L600 980L440 940L300 980L260 820L310 640L240 470Z"));
+          // only the shape he left in the ice
+          c.save(); c.translate(545, 660); c.rotate(-0.5); c.lineCap = "round"; for (const [col, g] of [["#6f8fc0", 9], ["#080e20", 0]]) { c.fillStyle = c.strokeStyle = col; c.beginPath(); c.ellipse(0, 0, 90 + g, 176 + g, 0, 0, TAU); c.fill(); c.beginPath(); c.arc(0, -224, 60 + g, 0, TAU); c.fill(); c.lineWidth = 46 + g * 2; for (const [a, b, d, e] of [[-60, -90, -150, 20], [60, -90, 150, -10], [-30, 140, -60, 300], [36, 140, 70, 290]]) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); } } c.fillStyle = "rgba(120,20,24,.85)"; c.beginPath(); c.ellipse(10, -262, 54, 30, 0.2, 0, TAU); c.fill(); c.restore();
+          for (let i = 0; i < 6; i++) { c.fillStyle = "rgba(20,32,66,.8)"; c.save(); c.translate(700 + i * 58, 960 + i * 74 + (i % 2) * 40); c.rotate(-0.7); c.beginPath(); c.ellipse(0, 0, 20, 42, 0, 0, TAU); c.fill(); c.restore(); } }, 540, 900);
+        man(c, 260, 1990, 2.9, { ...KOR, t, lean: 10, turn: dr, look: [0.7, dr ? -0.2 : -0.9], fear: 1, mouth: 0.4, hands: [[92, -170], [-30, -90]], held: (k) => torch(k, t, 6, 0.9) }); gloom(c, 560, 900, 1250, 0.7, "6,12,30"); snow(c, t, 90, 4, { wind: 60 });
+      };
+      const emerge = (c, t) => {
+        const w = clamp((t - 6.9) / 2.2), x = lerp(1010, 790, w), kn = seg(t, 9.0, 9.4), up = seg(t, 11.0, 11.7), pt = seg(t, 12.0, 12.25), ph = t * 2.6; woods(c, t, 420, 0); cam(c, 1.02 + 0.06 * seg(t, 7, 13), 0, 0, () => {
+          c.strokeStyle = "rgba(50,72,116,.7)"; c.lineWidth = 11; c.lineCap = "round"; c.beginPath(); c.moveTo(1200, 1500); c.lineTo(x + 130, 1486); c.stroke();
+          man(c, x, 1480, 2.2, { ...ghost(TAR), t, dir: -1, gait: 0.55 * (1 - seg(t, 8.9, 9.2)), stride: 26, phase: ph, lean: 6 + 3 * Math.sin(ph), tilt: 12 - 12 * up, hands: [[lerp(46, lerp(74, 104, pt), up), lerp(-84, lerp(-212, -166, pt), up)], [-56, -58]], open: up > 0.02 && pt < 0.5 ? 0.1 : null, point: pt >= 0.5 ? 1.6 : null, heldB: (k) => axe(k, -2.15, 1.05, 1), eyes: seg(t, 7.6, 8.3) });
+          for (let i = 0; i < 5; i++) { const q = frac(t * 2 + i / 5); if (w < 1) soft(c, x + 120 + q * 40, 1480 - q * 30, 14, 10, "235,242,255", 0.8 * (1 - q)); }
+          man(c, 270, 1500, 1.85, { ...KOR, t, hip: [0, lerp(-104, -56, kn)], feet: [[lerp(-20, -52, kn), 0], [lerp(22, 30, kn), 0]], lean: lerp(-4, 7, kn), tilt: -10 * kn, look: [1, -0.6], fear: 1, tears: kn > 0.5, mouth: t > 9.95 && t < 11 ? 0.6 : 0.3, hands: kn > 0.5 ? [[62, -122], [50, -116]] : [[70, -150], [-40, -120]], held: kn < 0.2 ? (k) => torch(k, t, 6, 0.9) : null, turn: seg(t, 12.55, 12.75) });
+          if (kn >= 0.2) { c.save(); c.translate(150, 1530); c.rotate(-1.35); c.scale(1.6, 1.6); torch(c, t, 6, 0.45); c.restore(); } }, 540, 1100); glow(c, 800, 1010, 520, "120,190,235", 0.2 * seg(t, 7.6, 9)); c.drawImage(near, -100, 40); snow(c, t, 110, 7, { wind: 50, fall: 90 }); gloom(c, 520, 1080, 1200, 0.66, "6,12,30");
+      };
+      const crowd = (() => { const r = rng(61), a = []; [[1235, 0.62, 13], [1300, 0.86, 9], [1390, 1.2, 6]].forEach(([y, s, n], k) => { for (let i = 0; i < n; i++) a.push({ x: 540 + ((i + 0.5) / n - 0.5) * 1180 + r(-26, 26), y: y + r(-14, 14), s: s * r(0.92, 1.08), k: Math.floor(r(0, 6)), at: 13.3 + k * 0.45 + r(0, 0.7), d: r() > 0.5 ? 1 : -1 }); }); return a; })();
+      const dozens = (c, t) => { woods(c, t, 700, 0); cam(c, 1.1 - 0.08 * seg(t, 12.9, 16), 0, 0, () => { crowd.forEach((h, i) => { const on = seg(t, h.at - 0.25, h.at + 0.5); if (on > 0) { c.globalAlpha = on; man(c, h.x, h.y, h.s, { ...DEAD[h.k], t, dir: h.x < 540 ? 1 : -1, still: 1, tilt: 6 * Math.sin(i * 3), hands: [[36, -88], [-32, -88]], eyes: seg(t, h.at + 0.3, h.at + 0.5) }); c.globalAlpha = 1; } }); mist(c, t, { y: 1330, h: 120, n: 8, rgb: "170,200,228", a: 0.16, v: 20, seed: 12 }); man(c, 540, 1800, 2.3, { ...KOR, t, hip: [0, -70], dir: 1, turn: 0, look: [0.4, -0.8], fear: 1, mouth: 0.6, lean: -4, hands: [[80, -150], [-76, -146]], open: 0.6, openB: -0.6 }); }, 540, 1200); snow(c, t, 100, 7, { wind: 40, fall: 80 }); gloom(c, 540, 1180, 1200, 0.72, "6,12,30"); };
+      scene("return", 16, [{ from: 0, to: 4.0, draw: run }, { from: 4.0, to: 6.8, draw: empty }, { from: 6.8, to: 12.9, draw: emerge }, { from: 12.9, to: 16.1, draw: dozens }], { fadeIn: 0.15, fadeOut: 0, extra: subs });
+    })();
+  </script>
+</template>
