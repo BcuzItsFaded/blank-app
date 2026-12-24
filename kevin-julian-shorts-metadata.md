@@ -941,3 +941,9 @@ Would you open the window? Tell me in the comments 👇
 **Facebook caption:** Captain Hook wasn't chasing Peter Pan. He was running from him. What if the villain was the only one telling the truth? 🌙🏴‍☠️
 
 **Pinned comment:** Hook remembered his real name. The Lost Boy couldn't remember his own mother. So who was the real villain? 🏴‍☠️👇
+
+**Vertical version (2:00, 1080×1920):** `captain-hooks-warning-vertical.mp4` · **Thumbnail:** `thumbnails/captain-hooks-warning-thumb-vertical.jpg`
+
+**Shorts title:** Captain Hook Was Right About Peter Pan 😳 #shorts
+
+**Shorts description:** Hook wasn't the villain. He was the only one who remembered the way home. Watch the shadow on the ship 👀 #animatedhorror #peterpan #scarystories
