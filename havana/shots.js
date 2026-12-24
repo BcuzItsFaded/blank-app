@@ -227,7 +227,7 @@ FILM.street = (T, k, t) => {
 FILM.storm = (T, k, t) => {
   const b = clamp((k - .34) / .1), c = clamp((k - .6) / .1), flash = Math.max(0, 1 - Math.abs(t - .55) / .12, 1 - Math.abs(t - 1.0) / .1) * (1 - b);
   fill(grad(0, 1200, [[0, mixc(mixc('#0c1424', '#1c0f1a', b), '#260a0c', c)], [1, mixc(mixc('#40566c', '#a4562c', b), '#d0401c', c)]]));
-  for (let i = 0; i < 12; i++){ const px = fr(hs(i) + T * .12) * 1700 - 300; x.save(); x.translate(px, 180 + hs(i + 1) * 420); x.scale(1, .32); glow(0, 0, 420, c > .5 ? '90,20,14' : '18,24,38', .6); x.restore(); }
+  for (let i = 0; i < 12; i++){ const px = fr(hs(i) + T * .12) * 1700 - 300; x.save(); x.translate(px, 180 + hs(i + 1) * 420); x.scale(1, .32); glow(0, 0, 420, [[18, 90], [24, 20], [38, 14]].map(([p, q]) => Math.round(lerp(p, q, c))).join(), .6); x.restore(); }
   if (flash > 0){ fill(`rgba(210,225,255,${flash * .5})`); bolt(t < .8 ? 250 : 800, 0, 900, t < .8 ? 3 : 14, flash); }
   x.save(); cam(1.02 + k * .1, 540, 1100); palace(540, 1290, 1.02, T, { stone: mixc(mixc('#8393a0', '#b08a66', b), '#b8694a', c), lit: .2, fade: c, glow: c }); x.restore();
   fill(grad(1285, H, [[0, mixc('#2a3440', '#3a1812', c)], [1, '#07070b']]), 0, 1285, W, 700);
@@ -266,8 +266,8 @@ function pot(px, base, s, T, col, green){ x.save(); x.translate(px, base); x.sca
 FILM.courtyard = (T, k, t) => {
   x.save(); cam(1.18 - k * .14, 540, 900); patio(T, k, true);
   x.save(); x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 6; i++){ const sw = Math.sin(T * .3 + i) * 26; poly([[780 + i * 60, -100], [850 + i * 60, -100], [150 + i * 190 + sw, 1700], [-10 + i * 190 + sw, 1700]], 'rgba(255,226,150,.055)'); } x.restore();
-  [[150, 1330, .8, 1], [930, 1335, .8, -1]].forEach(([px, b, s, d], i) => person(px + d * t * 34, b, s, T, i * 2, { walk: true, pace: 3.4, stride: .45, skin: i ? '#c08a64' : '#8a5a3e', hair: '#2a1a14', dir: d, col: i ? '#7a3a34' : '#2f5570', hat: i ? 'sombrero' : undefined }));
-  person(800 - t * 14, 1380, .92, T, 8, { walk: true, pace: 3.4, stride: .45, skin: '#d3a07a', hair: '#3a2018', dir: -1, robe: true, col: '#c0524a' });
+  [[70, 1330, .8, 1], [985, 1335, .8, -1]].forEach(([px, b, s, d], i) => person(px + d * t * 34, b, s, T, i * 2, { walk: true, pace: 3.4, stride: .45, skin: i ? '#c08a64' : '#8a5a3e', hair: '#2a1a14', dir: d, col: i ? '#7a3a34' : '#2f5570', hat: i ? 'sombrero' : undefined }));
+  person(765 - t * 14, 1380, .92, T, 8, { walk: true, pace: 3.4, stride: .45, skin: '#d3a07a', hair: '#3a2018', dir: -1, robe: true, col: '#c0524a' });
   fountain(T, true); pot(130, 1480, 1.3, T, '#b5603a', '#4f8a3e'); pot(950, 1480, 1.35, T, '#b5603a', '#4f8a3e'); pot(320, 1330, .6, T, '#b5603a', '#5f9a44'); pot(760, 1330, .6, T, '#b5603a', '#5f9a44');
   person(330, 1470, 1.15, T, 4, { col: '#40465e', skin: '#c79270', hair: '#2c1c16', hands: [[-26, -286], [34, -286]] }); x.save(); x.translate(330, 1470); x.scale(1.15, 1.15); x.rotate(Math.sin(T * 1.1 + 4) * .025); fill('#1d1f28', -28, -318, 64, 40); fill('#1d1f28', -8, -326, 24, 10); oval(4, -297, 15, 15, '#0c0d12'); oval(4, -297, 9, 9, '#5a7a9a'); x.restore(); const fl = fr(t / 1.5); if (fl < .12 && t > .4 && t < 4) glow(336, 1128, 260, '255,255,255', .85 * clamp(fl / .02) * (1 - fl / .12));
   x.restore();
@@ -456,7 +456,7 @@ FILM.wedding = (T, k, t) => {
   const sw = Math.sin(t * 2.2) * 28 * (1 - dead); dama(470 + sw, 1430, 1.45, T, { bend: dead, hands: [[lerp(-10, -8, dead), lerp(-190, -258, dead)], [lerp(74, 10, dead), lerp(-226, -260, dead)]] });
   group(1 - dead, () => { person(655 + sw, 1430, 1.5, T, 3, { dir: -1, col: '#17131c', rim: 'rgba(255,215,160,.8)', hands: [[-36, -150], [72, -214]] }); x.save(); x.translate(655 + sw, 1430); x.scale(-1.5, 1.5); oval(8, -300, 24, 31, '#c2936f'); oval(0, -324, 32, 17, '#241812'); oval(14, -302, 3, 3, '#1a1010'); poly([[2, -258], [18, -258], [10, -204]], '#f2ece0'); oval(-16, -238, 7, 7, '#d8384a'); x.restore(); });
   if (dead > 0) for (let i = 0; i < 90; i++){ const p = clamp((t - 1.75 - hs(i) * .4) / 2.2); if (p <= 0) continue; const a = 655 + (hs(i + 1) - .5) * 150 + Math.sin(p * 7 + i) * 60 * p, b = 1430 - hs(i + 2) * 480 + p * p * 560 - p * 130; if (b < 1500) leaf(a, b, 26, T * 3 + i, `rgba(${170 + hs(i) * 60},24,44,${1 - p * .5})`); }
-  const r = clamp((t - 2.3) / .7); if (r > 0){ const y = 1180 + Math.min(1, r * r * 1.0) * 260 - Math.abs(Math.sin(clamp((t - 3) / .8) * Math.PI)) * 60; x.strokeStyle = '#f4cf62'; x.lineWidth = 9; x.beginPath(); x.ellipse(650 + (t - 2.3) * 34, y, 24, 24 * Math.abs(Math.cos(T * 7)) + 3, 0, 0, TAU); x.stroke(); glow(650 + (t - 2.3) * 34, y, 80, '255,220,120', .6); }
+  const r = clamp((t - 2.3) / .7); if (r > 0){ x.save(); x.globalAlpha = clamp((t - 2.3) / .25); const y = 1180 + Math.min(1, r * r * 1.0) * 260 - Math.abs(Math.sin(clamp((t - 3) / .8) * Math.PI)) * 60; x.strokeStyle = '#f4cf62'; x.lineWidth = 9; x.beginPath(); x.ellipse(650 + (t - 2.3) * 34, y, 24, 24 * Math.abs(Math.cos(T * 7)) + 3, 0, 0, TAU); x.stroke(); glow(650 + (t - 2.3) * 34, y, 80, '255,220,120', .6); x.restore(); }
   x.restore(); falling(T, 14 * (1 - dead) | 0, '#f4e8ea', 24, 84, 1); sepia(.35 * (1 - dead));
 };
 
