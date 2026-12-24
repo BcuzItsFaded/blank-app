@@ -1,0 +1,593 @@
+[
+ {
+  "id": "a1",
+  "text": "Floyd Collins was trapped about sixty feet underground.",
+  "cut": [
+   "Floyd Collins was trapped",
+   "about sixty feet underground."
+  ],
+  "n": [
+   4,
+   4
+  ],
+  "caption": "Floyd Collins was trapped about sixty feet underground.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "a2",
+  "text": "A reporter could crawl close enough to speak to him.",
+  "cut": [
+   "A reporter could crawl",
+   "close enough to speak to him."
+  ],
+  "n": [
+   4,
+   6
+  ],
+  "caption": "A reporter could crawl close enough to speak to him.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "a3",
+  "text": "His brothers could bring him food and water.",
+  "cut": [
+   "His brothers could bring him",
+   "food and water."
+  ],
+  "n": [
+   5,
+   3
+  ],
+  "caption": "His brothers could bring him food and water.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "a4",
+  "text": "And still, nobody could get him out.",
+  "cut": [
+   "And still, nobody",
+   "could get him out."
+  ],
+  "n": [
+   3,
+   4
+  ],
+  "caption": "And still, nobody could get him out.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "a5",
+  "text": "Then the cave collapsed between Collins and the people trying to save him.",
+  "cut": [
+   "Then the cave collapsed",
+   "between Collins and the people",
+   "trying to save him."
+  ],
+  "n": [
+   4,
+   5,
+   4
+  ],
+  "caption": "Then the cave collapsed between Collins and the people trying to save him.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "b1",
+  "text": "It was January thirtieth, nineteen twenty-five, in Kentucky.",
+  "cut": [
+   "It was January thirtieth,",
+   "nineteen twenty-five, in Kentucky."
+  ],
+  "n": [
+   4,
+   5
+  ],
+  "caption": "It was January thirtieth, nineteen twenty-five, in Kentucky.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "b2",
+  "text": "Collins already had a cave his family could show to tourists, but it was off the main road and drew few visitors.",
+  "cut": [
+   "Collins already had a cave",
+   "his family could show to tourists,",
+   "but it was off the main road",
+   "and drew few visitors."
+  ],
+  "n": [
+   5,
+   6,
+   7,
+   4
+  ],
+  "caption": "Collins already had a cave his family could show to tourists, but it was off the main road and drew few visitors.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "b3",
+  "text": "Sand Cave was easier for travelers to reach.",
+  "cut": [
+   "Sand Cave was easier",
+   "for travelers to reach."
+  ],
+  "n": [
+   4,
+   4
+  ],
+  "caption": "Sand Cave was easier for travelers to reach.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "b4",
+  "text": "He went inside to see whether it was worth opening to the public.",
+  "cut": [
+   "He went inside to see whether it was",
+   "worth opening to the public."
+  ],
+  "n": [
+   8,
+   5
+  ],
+  "caption": "He went inside to see whether it was worth opening to the public.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "c1",
+  "text": "On his way back through a passage so narrow he had to crawl on his stomach,",
+  "cut": [
+   "On his way back through a passage",
+   "so narrow he had to crawl",
+   "on his stomach,"
+  ],
+  "n": [
+   7,
+   6,
+   3
+  ],
+  "caption": "On his way back through a passage so narrow he had to crawl on his stomach,",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "c2",
+  "text": "Collins dislodged a rock that pinned his ankle.",
+  "cut": [
+   "Collins dislodged a rock",
+   "that pinned his ankle."
+  ],
+  "n": [
+   4,
+   4
+  ],
+  "caption": "Collins dislodged a rock that pinned his ankle.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "c3",
+  "text": "The next day, neighbors found his coat near the entrance.",
+  "cut": [
+   "The next day, neighbors found",
+   "his coat near the entrance."
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "caption": "The next day, neighbors found his coat near the entrance.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "c4",
+  "text": "A seventeen-year-old named Jewell Estes squeezed far enough into the cave to speak to him.",
+  "cut": [
+   "A seventeen-year-old named Jewell Estes",
+   "squeezed far enough into the cave",
+   "to speak to him."
+  ],
+  "n": [
+   7,
+   6,
+   4
+  ],
+  "caption": "A seventeen-year-old named Jewell Estes squeezed far enough into the cave to speak to him.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "c5",
+  "text": "Collins was alive.",
+  "cut": [
+   "Collins was alive."
+  ],
+  "n": [
+   3
+  ],
+  "caption": "Collins was alive.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "c6",
+  "text": "Getting a person through the passage was hard enough.",
+  "cut": [
+   "Getting a person through",
+   "the passage was hard enough."
+  ],
+  "n": [
+   4,
+   5
+  ],
+  "caption": "Getting a person through the passage was hard enough.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "c7",
+  "text": "Getting someone past him to reach his foot was another problem.",
+  "cut": [
+   "Getting someone past him",
+   "to reach his foot",
+   "was another problem."
+  ],
+  "n": [
+   4,
+   4,
+   3
+  ],
+  "caption": "Getting someone past him to reach his foot was another problem.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "d1",
+  "text": "A Louisville reporter named William Skeets Miller crawled in to interview him and ended up helping the rescue.",
+  "cut": [
+   "A Louisville reporter named",
+   "William “Skeets” Miller",
+   "crawled in to interview him",
+   "and ended up helping the rescue."
+  ],
+  "n": [
+   4,
+   3,
+   5,
+   6
+  ],
+  "caption": "A Louisville reporter named William “Skeets” Miller crawled in to interview him and ended up helping the rescue.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "d2",
+  "text": "Rescuers tried pulling Collins with a harness.",
+  "cut": [
+   "Rescuers tried pulling Collins",
+   "with a harness."
+  ],
+  "n": [
+   4,
+   3
+  ],
+  "caption": "Rescuers tried pulling Collins with a harness.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "d3",
+  "text": "Miller tried using a jack to lift the rock, but the setup kept slipping.",
+  "cut": [
+   "Miller tried using a jack",
+   "to lift the rock,",
+   "but the setup kept slipping."
+  ],
+  "n": [
+   5,
+   4,
+   5
+  ],
+  "caption": "Miller tried using a jack to lift the rock, but the setup kept slipping.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "d4",
+  "text": "On February fourth, part of the passage gave way.",
+  "cut": [
+   "On February fourth,",
+   "part of the passage gave way."
+  ],
+  "n": [
+   3,
+   6
+  ],
+  "caption": "On February fourth, part of the passage gave way.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "d5",
+  "text": "The route that had let people reach Collins was now blocked.",
+  "cut": [
+   "The route that had let people",
+   "reach Collins was now blocked."
+  ],
+  "n": [
+   6,
+   5
+  ],
+  "caption": "The route that had let people reach Collins was now blocked.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "e1",
+  "text": "The next day, crews started digging a shaft from above.",
+  "cut": [
+   "The next day, crews started",
+   "digging a shaft from above."
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "caption": "The next day, crews started digging a shaft from above.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "e2",
+  "text": "They worked in shifts, using picks and shovels because they feared heavier equipment could set off another collapse.",
+  "cut": [
+   "They worked in shifts,",
+   "using picks and shovels",
+   "because they feared heavier equipment",
+   "could set off another collapse."
+  ],
+  "n": [
+   4,
+   4,
+   5,
+   5
+  ],
+  "caption": "They worked in shifts, using picks and shovels because they feared heavier equipment could set off another collapse.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "e3",
+  "text": "Mud, rock and rain slowed the digging.",
+  "cut": [
+   "Mud, rock and rain",
+   "slowed the digging."
+  ],
+  "n": [
+   4,
+   3
+  ],
+  "caption": "Mud, rock and rain slowed the digging.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "e4",
+  "text": "Up on the surface, crowds came to watch.",
+  "cut": [
+   "Up on the surface,",
+   "crowds came to watch."
+  ],
+  "n": [
+   4,
+   4
+  ],
+  "caption": "Up on the surface, crowds came to watch.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "e5",
+  "text": "Vendors set up near the site, and newspapers carried updates far beyond Kentucky.",
+  "cut": [
+   "Vendors set up near the site,",
+   "and newspapers carried updates",
+   "far beyond Kentucky."
+  ],
+  "n": [
+   6,
+   4,
+   3
+  ],
+  "caption": "Vendors set up near the site, and newspapers carried updates far beyond Kentucky.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "f1",
+  "text": "Some people even claimed the whole thing was a publicity stunt.",
+  "cut": [
+   "Some people even claimed",
+   "the whole thing was",
+   "a publicity stunt."
+  ],
+  "n": [
+   4,
+   4,
+   3
+  ],
+  "caption": "Some people even claimed the whole thing was a publicity stunt.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "f2",
+  "text": "That rumor spread while the rescue was still underway.",
+  "cut": [
+   "That rumor spread while the rescue",
+   "was still underway."
+  ],
+  "n": [
+   6,
+   3
+  ],
+  "caption": "That rumor spread while the rescue was still underway.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "f3",
+  "text": "Miller had already spoken to Collins underground.",
+  "cut": [
+   "Miller had already spoken",
+   "to Collins underground."
+  ],
+  "n": [
+   4,
+   3
+  ],
+  "caption": "Miller had already spoken to Collins underground.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "f4",
+  "text": "And while people argued above ground, the crews digging toward him still had solid rock between them and the man they came to save.",
+  "cut": [
+   "And while people argued above ground,",
+   "the crews digging toward him",
+   "still had solid rock between them",
+   "and the man they came to save."
+  ],
+  "n": [
+   6,
+   5,
+   6,
+   7
+  ],
+  "caption": "And while people argued above ground, the crews digging toward him still had solid rock between them and the man they came to save.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "g1",
+  "text": "On February sixteenth, the crew finally broke through.",
+  "cut": [
+   "On February sixteenth,",
+   "the crew finally broke through."
+  ],
+  "n": [
+   3,
+   5
+  ],
+  "caption": "On February sixteenth, the crew finally broke through.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "g2",
+  "text": "They'd dug fifty-five feet down, then tunneled sideways.",
+  "cut": [
+   "They’d dug fifty-five feet down,",
+   "then tunneled sideways."
+  ],
+  "n": [
+   6,
+   3
+  ],
+  "caption": "They’d dug fifty-five feet down, then tunneled sideways.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "g3",
+  "text": "They found Collins dead, his leg still pinned.",
+  "cut": [
+   "They found Collins dead,",
+   "his leg still pinned."
+  ],
+  "n": [
+   4,
+   4
+  ],
+  "caption": "They found Collins dead, his leg still pinned.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "g4",
+  "text": "The exact date of his death is uncertain.",
+  "cut": [
+   "The exact date of his death",
+   "is uncertain."
+  ],
+  "n": [
+   6,
+   2
+  ],
+  "caption": "The exact date of his death is uncertain.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "g5",
+  "text": "The following year, Miller won the Pulitzer Prize for his reporting on the case.",
+  "cut": [
+   "The following year, Miller won",
+   "the Pulitzer Prize for his",
+   "reporting on the case."
+  ],
+  "n": [
+   5,
+   5,
+   4
+  ],
+  "caption": "The following year, Miller won the Pulitzer Prize for his reporting on the case.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "g6",
+  "text": "His work preserved an account of Collins from inside the cave, while there was still someone there to answer.",
+  "cut": [
+   "His work preserved an account",
+   "of Collins from inside the cave,",
+   "while there was still someone",
+   "there to answer."
+  ],
+  "n": [
+   5,
+   6,
+   5,
+   3
+  ],
+  "caption": "His work preserved an account of Collins from inside the cave, while there was still someone there to answer.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "g7",
+  "text": "Follow Wait, R G, What? Facts, for more true stories that sound impossible.",
+  "cut": [
+   "Follow WAIT RG… WHAT?! FACTS",
+   "for more true stories",
+   "that sound impossible."
+  ],
+  "n": [
+   6,
+   4,
+   3
+  ],
+  "caption": "Follow WAIT RG… WHAT?! FACTS for more true stories that sound impossible.",
+  "voice": "am_michael",
+  "speed": 1.02
+ }
+]
