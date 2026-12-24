@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="out" width="1080" height="1920"></canvas>
+<script src="art.js"></script>
+<script src="story.js"></script>
+<script>
+// Playback: a videotape on a CRT (chroma bleed, scanlines, grille, phosphor glow, dark corners, faint noise, tracking tears, power on/off).
+'use strict';
+const col = document.createElement('canvas'); col.width = W; col.height = H; const g = col.getContext('2d');
+const emi = document.createElement('canvas'); emi.width = 270; emi.height = 480; const e = emi.getContext('2d');
+const chr = document.createElement('canvas'); chr.width = 270; chr.height = 960; const ch2 = chr.getContext('2d'); ch2.imageSmoothingQuality = 'medium';
+const wid = document.createElement('canvas'); wid.width = 135; wid.height = 240; const wd = wid.getContext('2d');
+const blur = document.createElement('canvas'); blur.width = 270; blur.height = 480; const b = blur.getContext('2d');
+const gl = document.getElementById('out').getContext('webgl2', { preserveDrawingBuffer: true, antialias: false });
+const VS = `#version 300 es
+in vec2 p; out vec2 uv; void main(){ uv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }`;
+const FS = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o;
+uniform sampler2D uC, uG, uH, uW; uniform float uT, uGlitch, uFlash, uInv, uBars, uBlack, uPower;
+float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
+vec3 yiq(vec3 c){ return vec3(dot(c,vec3(.299,.587,.114)), dot(c,vec3(.596,-.274,-.322)), dot(c,vec3(.211,-.523,.312))); }
+vec3 rgb(vec3 c){ return vec3(c.x+.956*c.y+.621*c.z, c.x-.272*c.y-.647*c.z, c.x-1.106*c.y+1.703*c.z); }
+void main(){
+  vec2 p = uv; float px = 1./1080.;
+  float line = floor(uv.y*1920./6.);
+  p.x += (h(vec2(line, floor(uT*24.))) - .5) * .0016;
+  if (uGlitch > 0.) { float band = step(.62, h(vec2(floor(uv.y*26.), floor(uT*24.)))); p.x += band*uGlitch*(h(vec2(line,uT))-.5)*.16; p.y = fract(p.y + uGlitch*.03*sin(uT*40.)); }
+  vec3 c = yiq(texture(uC, p).rgb);
+  c.yz = yiq(texture(uH, p + vec2(2.5*px, 0.)).rgb).yz;
+  vec3 v = rgb(c);
+  vec3 gw = texture(uG, p).rgb;
+  vec3 wide = texture(uW, p).rgb;
+  v += gw*.62 + wide*vec3(.5,.36,.34);
+  if (uInv > .5) v = vec3(step(dot(v, vec3(.33)), .3));
+  v = mix(v, vec3(1.,.98,.94), clamp(uFlash,0.,1.));
+  float Y = dot(v, vec3(.299,.587,.114));
+  float ph = .5 + .5*cos(uv.y*1920.*6.28318/4.);
+  v *= 1. - .2*ph*(1. - .6*clamp(Y,0.,1.));
+  float m = mod(floor(gl_FragCoord.x), 3.);
+  v *= vec3(1.) + (vec3(float(m==0.), float(m==1.), float(m==2.)) - .333)*.09;
+  vec2 q = uv - .5; v *= 1. - .34*(8.*q.x*q.x*q.y*q.y*4. + .7*(q.x*q.x + q.y*q.y));
+  v += (h(uv*vec2(1080.,1920.) + floor(uT*24.)) - .5)*.045;
+  float roll = fract(uT*.11); v *= 1. + .05*smoothstep(.04,0.,abs(uv.y-roll));
+  if (uv.y*1920. < uBars || (1.-uv.y)*1920. < uBars) v = vec3(.004);
+  if (uPower < 1.) { float w = smoothstep(0.,.35,uPower), hh = smoothstep(.3,1.,uPower); float inside = step(abs(q.x), .5*w) * step(abs(q.y), .0025 + .5*hh); v = mix(vec3(0.), mix(vec3(1.2), v, hh), inside); }
+  v *= 1. - uBlack;
+  o = vec4(v, 1.);
+}`;
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(prog, n);
+const tex = [0, 1, 2, 3].map(i => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; });
+gl.uniform1i(U('uC'), 0); gl.uniform1i(U('uG'), 1); gl.uniform1i(U('uH'), 2); gl.uniform1i(U('uW'), 3);
+
+window.DUR = DUR; window.EV = EV;
+let lastQ = -1, fx = null;
+const GL = [[4.4, 1], [65.6, .6], [83.5, .25], [125.6, .5], [126.3, .7], [126.9, .8], [135.0, .8], [181.4, .9]];      // tape tears
+window.render = t => {
+  const q = Math.floor(t * 12 + 1e-4) / 12;
+  if (q !== lastQ) {                                 // a new drawing: on twos
+    lastQ = q; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.globalCompositeOperation = 'source-over'; e.setTransform(1, 0, 0, 1, 0, 0); e.globalAlpha = 1; e.fillStyle = '#000'; e.fillRect(0, 0, 270, 480); e.setTransform(.25, 0, 0, .25, 0, 0);
+    g.fillStyle = '#000'; g.fillRect(0, 0, W, H); fx = shot(g, e, q + 1e-4); subtitles(g, q + 1e-4);
+    b.filter = 'none'; b.fillStyle = '#000'; b.fillRect(0, 0, 270, 480); b.filter = 'blur(7px)'; b.drawImage(emi, 0, 0);
+    wd.filter = 'none'; wd.fillStyle = '#000'; wd.fillRect(0, 0, 135, 240); wd.filter = 'blur(6px)'; wd.drawImage(emi, 0, 0, 135, 240); ch2.drawImage(col, 0, 0, 270, 960);
+    [col, blur, chr, wid].forEach((c, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); });
+  }
+  const glitch = GL.reduce((a, [x, k]) => Math.max(a, t >= x - .06 && t < x + .26 ? k * (1 - Math.abs(t - x) / .27) : 0), 0);
+  gl.uniform1f(U('uT'), t); gl.uniform1f(U('uGlitch'), glitch); gl.uniform1f(U('uFlash'), fx.flash); gl.uniform1f(U('uInv'), fx.invert); gl.uniform1f(U('uBars'), 0);
+  gl.uniform1f(U('uBlack'), Math.max(fx.black, seg(t, 184.2, 185))); gl.uniform1f(U('uPower'), seg(t, .12, .75));
+  gl.viewport(0, 0, W, H); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
+};
+Promise.all(['italic 900 300px Kanit', '400 62px "Dela Gothic One"', '600 58px "Barlow SC"', '700 36px "Barlow SC"', '500 26px "Barlow SC"'].map(f => document.fonts.load(f, 'ABCオバロド')))
+  .then(() => document.fonts.ready).then(() => { window.READY = true; });
+</script></body></html>

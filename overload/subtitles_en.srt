@@ -1,0 +1,51 @@
+1
+00:00:50,000 --> 00:00:51,666
+Sensor’s busted...
+
+2
+00:01:10,900 --> 00:01:13,150
+Service Desk. What’s your car?
+
+3
+00:01:13,200 --> 00:01:15,850
+Freight B! It just froze—it’s reading overload!
+
+4
+00:01:15,900 --> 00:01:21,750
+Yeah, I see the alert. Ask the other passengers to step off so the brake can clear.
+
+5
+00:01:21,800 --> 00:01:23,704
+There’s nobody in here with me!
+
+6
+00:01:37,400 --> 00:01:39,076
+Marcus...
+
+7
+00:01:39,200 --> 00:01:40,848
+...stop yelling.
+
+8
+00:01:41,000 --> 00:01:43,286
+Don’t drop anything else.
+
+9
+00:01:44,200 --> 00:01:46,489
+Don’t look up at the hatch.
+
+10
+00:02:03,100 --> 00:02:05,047
+It’s on top of the car...
+
+11
+00:02:31,000 --> 00:02:33,616
+Whoa, hey—easy, kid! You alright?
+
+12
+00:02:33,900 --> 00:02:35,950
+Call someone... the elevator... it stopped—
+
+13
+00:02:36,000 --> 00:02:37,888
+—something dropped—it’s gone—

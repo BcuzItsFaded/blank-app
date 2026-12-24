@@ -1,0 +1,15 @@
+[
+{"id":"m1","voice":"am_puck","speed":0.92,"text":"Sensor's busted."},
+{"id":"d1","voice":"af_sarah","speed":0.88,"text":"Service desk. What's your car?"},
+{"id":"m2","voice":"am_puck","speed":1.12,"text":"Freight B! It just froze! It's reading overload!"},
+{"id":"d2","voice":"af_sarah","speed":0.9,"text":"Yeah, I see the alert. Ask the other passengers to step off, so the brake can clear."},
+{"id":"m3","voice":"am_puck","speed":1.08,"text":"There's nobody in here with me!"},
+{"id":"d3a","voice":"af_sarah","speed":0.76,"text":"Marcus."},
+{"id":"d3b","voice":"af_sarah","speed":0.84,"text":"Stop yelling."},
+{"id":"d3c","voice":"af_sarah","speed":0.84,"text":"Don't drop anything else."},
+{"id":"d3d","voice":"af_sarah","speed":0.78,"text":"Don't look up at the hatch."},
+{"id":"m4","voice":"am_puck","speed":0.82,"text":"It's on top of the car."},
+{"id":"g1","voice":"am_onyx","speed":1.0,"text":"Whoa, hey! Easy, kid! You alright?"},
+{"id":"m5a","voice":"am_puck","speed":1.05,"text":"Call someone! The elevator! It stopped!"},
+{"id":"m5b","voice":"am_puck","speed":1.05,"text":"Something dropped! It's gone!"}
+]

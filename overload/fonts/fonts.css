@@ -1,0 +1,6 @@
+/* SIL OFL 1.1 fonts, from the @fontsource npm packages */
+@font-face { font-family: 'Dela Gothic One'; src: url(dela-jp.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: 'Kanit'; font-style: italic; font-weight: 900; src: url(kanit.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: 'Barlow SC'; font-weight: 500; src: url(barlow-500.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: 'Barlow SC'; font-weight: 600; src: url(barlow-600.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: 'Barlow SC'; font-weight: 700; src: url(barlow-700.woff2) format('woff2'); font-display: block; }
