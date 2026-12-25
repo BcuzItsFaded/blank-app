@@ -1,4 +1,6 @@
-build/
-audio/mix.wav
 __pycache__/
+audio/mix.wav
+build/
+hobbit/audio/mix.wav
+hobbit/build/
 out/

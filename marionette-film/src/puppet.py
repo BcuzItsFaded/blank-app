@@ -340,22 +340,22 @@ class Puppet:
             R = r + .009
             s.part("lid" + t, "head", e, lid_sdf(r), (-R, -R, -.004), (R, R, R), .0019, skin, lambda p, n: (np.tile(np.array(lidcol, np.float32), (len(p), 1)), np.full(len(p), cov)), gouge=.0003, cell=.01)
     def limbs(s, L, dims, arm_mat, sleeve_col, fore_col, leg_col, boot_col, hands, bare_ball=True):
-        S = s.S; ur0, ur1, fr0, fr1, tr0, tr1, sr0, sr1, bk = dims; vx = .0026 if s.kind == "alder" else .0019
+        S = s.S; ur0, ur1, fr0, fr1, tr0, tr1, sr0, sr1, bk = dims; vx = S.get("vx", .0026 if s.kind == "alder" else .0019); m = S.get("lim", 1.0)
         full = lambda col, z=None, cv=.95: (lambda p, n: (np.tile(np.array(col, np.float32), (len(p), 1)), np.where(p[:, 2] > (z if z is not None else -9), cv, 0.)))
         for sd, t in ((R_, "R"), (L_, "L")):
             sh = (S["sh"][0] * sd, S["sh"][1], S["sh"][2])
-            s.part("ua" + t, "torso", sh, sleeve(S["ua"], ur0, ur1, 0), (-.08, -.08, -S["ua"] - .05), (.08, .08, .07), vx, arm_mat, full(sleeve_col, -S["ua"] * .72 - ur1 * .66))
-            s.part("fa" + t, "ua" + t, (0, 0, -S["ua"]), forearm(S["fa"], fr0, fr1), (-.06, -.06, -S["fa"] - .01), (.06, .06, .05), vx, arm_mat, full(fore_col[0], -9, .62) if fore_col else None, cell=.013)
+            s.part("ua" + t, "torso", sh, sleeve(S["ua"], ur0, ur1, 0), (-.08 * m, -.08 * m, -S["ua"] - .05 * m), (.08 * m, .08 * m, .07 * m), vx, arm_mat, full(sleeve_col, -S["ua"] * .72 - ur1 * .66))
+            s.part("fa" + t, "ua" + t, (0, 0, -S["ua"]), forearm(S["fa"], fr0, fr1), (-.06 * m, -.06 * m, -S["fa"] - .01), (.06 * m, .06 * m, .05 * m), vx, arm_mat, full(fore_col[0], -9, .62) if fore_col else None, cell=.013)
             s.pin("pinE" + t, "ua" + t, (0, 0, -S["ua"]), ur1 * .20, ur1 * .84)
             hd = s.empty("ha" + t, "fa" + t, (0, 0, -S["fa"]))
             for hn, curl in (("relax", RELAX), ("grip", GRIP), ("point", POINT), ("open", OPEN)):
                 if hn not in hands[t]: continue
-                s.part(f"ha{t}_{hn}", "ha" + t, (0, 0, 0), hand_sdf(sd, curl, S["k"]), [x * S["k"] for x in (-.10, -.08, -.18)], [x * S["k"] for x in (.10, .06, .03)], .0021 if s.kind == "alder" else .0016, arm_mat, full(fore_col[0], -9, .62) if fore_col else None, gouge=.0008, cell=.010)
+                s.part(f"ha{t}_{hn}", "ha" + t, (0, 0, 0), hand_sdf(sd, curl, S["k"]), [x * S["k"] for x in (-.10, -.08, -.18)], [x * S["k"] for x in (.10, .06, .03)], S.get("vx", .0026 if s.kind == "alder" else .0020) * .81, arm_mat, full(fore_col[0], -9, .62) if fore_col else None, gouge=.0008, cell=.010)
             hp = (S["hip"][0] * sd, *S["hip"][1:])
-            s.part("th" + t, "pelvis", hp, thigh(S["thigh"], tr0, tr1), (-.09, -.09, -S["thigh"] - .06), (.09, .09, .08), vx * 1.15, arm_mat, full(leg_col))
-            s.part("sn" + t, "th" + t, (0, 0, -S["thigh"]), shin(S["shin"], sr0, sr1), (-.07, -.07, -S["shin"] - .02), (.07, .07, .06), vx * 1.1, arm_mat, full(leg_col, -S["shin"] * .84 - sr1 * .3))
+            s.part("th" + t, "pelvis", hp, thigh(S["thigh"], tr0, tr1), (-.09 * m, -.09 * m, -S["thigh"] - .06 * m), (.09 * m, .09 * m, .08 * m), vx * 1.15, arm_mat, full(leg_col))
+            s.part("sn" + t, "th" + t, (0, 0, -S["thigh"]), shin(S["shin"], sr0, sr1), (-.07 * m, -.07 * m, -S["shin"] - .02), (.07 * m, .07 * m, .06 * m), vx * 1.1, arm_mat, full(leg_col, -S["shin"] * .84 - sr1 * .3))
             s.pin("pinK" + t, "th" + t, (0, 0, -S["thigh"]), tr1 * .20, tr1 * .95)
-            s.part("ft" + t, "sn" + t, (0, 0, -S["shin"]), boot(bk, S["foot"]), (-.07 * bk, -.16 * bk, -S["foot"] - .004), (.07 * bk, .08 * bk, .035), vx, arm_mat, full(boot_col))
+            s.part("ft" + t, "sn" + t, (0, 0, -S["shin"]), boot(bk, S["foot"]), (-.07 * bk, -.16 * bk, -S["foot"] - .004), (.07 * bk, .08 * bk, .035 * max(1, bk * .8)), vx, arm_mat, full(boot_col))
     # -- characters --------------------------------------------------------------
     def build_alder(s, L):
         S = s.S; flat = lambda col, a=.95: (lambda p, n: (np.tile(np.array(col, np.float32), (len(p), 1)), np.full(len(p), a)))
