@@ -80,17 +80,12 @@
   "mouth": "XXOAABABOBXXXXXXXXXXXXX"
  },
  "09b_walter": {
-  "file": "demo/censored/09b_walter.wav",
-  "bleeps": [
-   [
-    0.451,
-    0.805
-   ]
-  ],
+  "file": "demo/vo/09b_walter.mp3",
+  "bleeps": [],
   "start": 0.167,
-  "end": 1.25,
-  "gain": 1.69,
-  "mouth": "XXOABAXAAXXAABBXXXXXXXXXXX"
+  "end": 1.333,
+  "gain": 1.491,
+  "mouth": "XXAEAOBEOOMMBAAOXXXXXXXXXXXX"
  },
  "10_dez": {
   "file": "demo/vo/10_dez.mp3",

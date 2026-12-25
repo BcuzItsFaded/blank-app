@@ -204,11 +204,11 @@ const endCard = ({ t, T, tall }: Ctx) => {
 };
 
 const gusHome = (c: Ctx) => {
-  const { b, t, T } = c, id = b.id, glue = id === "glue" ? 1 + [0.7, 1.25, 1.8].filter((x) => t >= x).length : 5, down = id === "slide" ? (t < 1.6 ? ramp(t, 0.5, 1.6) * 70 : 228) : id === "ohShirt" ? 228 : 0;
+  const { b, t, T } = c, id = b.id, glue = id === "glue" ? 1 + [0.7, 1.25, 1.8].filter((x) => t >= x).length : 5, down = id === "slide" ? (t < 1.6 ? ramp(t, 0.5, 1.6) * 70 : 228) : id === "niceBeard" ? 228 : 0;
   const pat = id === "glue" && [0.7, 1.25, 1.8].some((x) => t >= x - 0.1 && t < x + 0.2);
   return <Room wall="#5f8a6b" stripe="#598264" weather="snow" t={T} inWindow={<Pigeon x={1110} y={526} scale={1.25} dir={-1} t={T} toupee />}>
     <Cut d={rect(560, 190, 220, 170)} fill="#c98f63" lift={7} /><Cut d={rect(576, 206, 188, 138)} fill="#bfe0ea" lift={0} /><clipPath id="portrait"><path d={rect(576, 206, 188, 138)} /></clipPath><g clipPath="url(#portrait)"><g transform="translate(670 322) scale(.48)"><Character s={GUS} time={9.3} p={{ x: 0, y: 330, seated: true, mood: "deadpan" }} /></g></g>
-    <Character s={GUS_GLUE} time={T} p={{ x: 800, y: 950, mood: id === "slide" ? pick(t, [[0, "proud"], [0.6, "neutral"], [0.9, "shock"]]) : id === "ohShirt" ? "deadpan" : id === "gorgeous" ? "smug" : "happy", ...say(c, "gus"), look: id === "slide" && t > 0.6 ? [0, -0.95] : [0, 0], armL: id === "gorgeous" ? arm(120, 110) : arm(30, -80), armR: pat ? arm(150, 30) : arm(40, 60), flags: { glue, slide: down } }} />
+    <Character s={GUS_GLUE} time={T} p={{ x: 800, y: 950, mood: id === "slide" ? pick(t, [[0, "proud"], [0.6, "neutral"], [0.9, "shock"]]) : id === "niceBeard" ? (t < 1.5 ? "deadpan" : "proud") : id === "gorgeous" ? "smug" : "happy", ...say(c, "gus"), look: id === "slide" && t > 0.6 ? [0, -0.95] : [0, 0], armL: id === "gorgeous" ? arm(120, 110) : arm(30, -80), armR: pat ? arm(150, 30) : arm(40, 60), flags: { glue, slide: down } }} />
     <Cut d={rect(540, 800, 520, 28, 6)} fill="#c98f63" lift={7} /><Cut d={rect(560, 828, 480, 120)} fill="#a9714c" lift={5} />
     <g transform="translate(980 800)"><Cut d="M-34,0 L-34,-70 L-12,-92 L-8,-124 H8 L12,-92 L34,-70 V0z" fill="#fbf6e9" lift={5} /><Cut d={rect(-34, -56, 68, 40)} fill="#d8402f" lift={0} /><Letters x={0} y={-26} size={28} fill="#fbf6e9" lift={0}>GLUE</Letters></g>
     <g transform="translate(620 792) scale(.7)"><Tuft /></g>

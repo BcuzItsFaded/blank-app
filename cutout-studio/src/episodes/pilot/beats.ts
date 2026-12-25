@@ -82,7 +82,7 @@ export const beats: Beat[] = [
   { id: "glue", scene: "gusHome", dur: 2.7, shot: { ...cam(860, 580, 1150, 640, 880, 580), push: 1.06 }, sfx: [{ name: "squelch", at: 0.7, vol: 0.9 }, { name: "squelch", at: 1.25, vol: 0.9 }, { name: "squelch", at: 1.8, vol: 0.9 }] },
   { id: "gorgeous", scene: "gusHome", line: "g01", lead: 0.4, tail: 0.5, shot: { ...cam(800, 570, 780, 420), push: 1.05 } },
   { id: "slide", scene: "gusHome", dur: 2.6, shot: cam(800, 570, 780, 420), sfx: [{ name: "squelch", at: 0.5, vol: 0.6 }, { name: "plop", at: 1.7, vol: 1 }, { name: "crickets", at: 1.9, vol: 0.4 }] },
-  { id: "ohShirt", scene: "gusHome", line: "g02", lead: 0.2, tail: 0.5, shot: cam(800, 570, 700, 400), sfx: [{ name: "laugh_big", at: 1.1, vol: 0.45 }] },
+  { id: "niceBeard", scene: "gusHome", line: "g02", lead: 0.2, tail: 1.0, shot: cam(800, 570, 700, 400), sfx: [{ name: "laugh_big", at: 2.3, vol: 0.45 }] },
   { id: "black", scene: "black", dur: 1.2, shot: cam(0, 0, 100, 100) },
 ];
 export const music: Music[] = [
