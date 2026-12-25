@@ -2,35 +2,35 @@
 
 **Logline:** Five kids sneak around a mall after closing and learn the mannequins take turns being people. Then they check their own receipts.
 
-Runtime 2:00, 9:16 animated. 174 spoken words. Slate 34.
+Runtime 2:00, 9:16 animated. 191 spoken words. Slate 34.
 
 ## Timed script
 
 | Time | Visual | Dialogue | SFX |
 |---|---|---|---|
-| 0:00.0-0:05.0 | Shop window, four mannequins. The kids stand in front. Behind them, one blinks. ON-SCREEN: THEY TAKE TURNS. | **GUS:** That dummy just blinked.<br>**WALT:** Dummies don't blink. | Toy-box notes, click |
-| 0:05.0-0:06.8 | Cut-paper title: EPISODE 2, FINAL SALE |  | Thud, theme |
-| 0:06.8-0:11.5 | The kids march through the mall. Roz strolls past a PLEASE READ sign. | **KEEPER (V.O.):** Roz never reads the fine print. Or any print. | Walk-in tune, steps |
-| 0:11.5-0:15.9 | Close on Otis, then Roz. | **OTIS:** Wait. Didn't we die last week?<br>**ROZ:** That was last week! | Tune |
-| 0:15.9-0:27.1 | The kids look up at the loudspeaker. The lights drop in three steps. | **LOUDSPEAKER:** Attention, shoppers. The mall is now closed.<br>**ROZ:** Free mall!<br>**BEA:** Five minutes. Then we go home.<br>**GUS:** Can I pee first?<br>**BEA:** Nope. | Chime, clunks |
-| 0:27.1-0:35.0 | Dark clothes shop. Walt reads a tag. The mannequins have turned to look. | **WALT:** This one has a tag. It says, returned.<br>**OTIS:** Guys, they moved.<br>**GUS:** You say that every week. | Hum, clicks |
-| 0:35.0-0:39.6 | Close on the mannequin in the red beret. Her head tips. Her eyes find us. | **THE MANNEQUIN:** Excuse me. Is it my turn yet? | Creaks, strings |
-| 0:39.6-0:41.1 | All five kids scream, arms in the air. |  | Sting |
-| 0:41.1-0:50.9 | The mannequin explains, politely. Bea asks. | **THE MANNEQUIN:** Everyone gets one turn as a person. Then you come back.<br>**BEA:** How do you know when it's over?<br>**THE MANNEQUIN:** It's on your receipt. | Low piano |
-| 0:50.9-0:58.7 | Walt, Gus and Otis each hold up a receipt: SOUP INCLUDED, SLIGHTLY DENTED, RETURN BY 9:00 TONIGHT. | **WALT:** One boy. Soup included.<br>**GUS:** One boy. Slightly dented.<br>**OTIS:** Return by nine o'clock. Tonight! | Paper |
-| 0:58.7-1:00.6 | Clock: 8:59. |  | Ticks |
-| 1:00.6-1:03.0 | They sprint past the shops. | **BEA:** Run! | Fast steps, heartbeat |
-| 1:03.0-1:05.6 | They hit the exit. The shutter is down. | **BEA:** It's locked! | Metal crash |
-| 1:05.6-1:07.9 | The mannequins are nearer each time the picture jumps. |  | Four clicks |
-| 1:07.9-1:14.0 | The kids eat their receipts. | **ROZ:** No receipt, no return. Eat it!<br>**GUS:** Mine's chewy. | Ticks, chewing |
-| 1:14.0-1:18.3 | 9:00. Eyes shut. Nothing happens. They cheer. | **ROZ:** Ha! We beat it! | Bell, bright notes |
-| 1:18.3-1:21.3 | The shutter lifts. They step up to the door. Red lights. |  | Tune cut off by beeps |
-| 1:21.3-1:30.0 | Red flashes. Bea turns to Roz. | **LOUDSPEAKER:** Unpaid items must go back on the shelf.<br>**BEA:** Roz. What did the receipt say?<br>**ROZ:** I don't know. I ate it. | Beeps |
-| 1:30.0-1:35.4 | One by one the kids go stiff and plastic, smiling. Only their eyes move. |  | Creaks, five clicks |
-| 1:35.4-1:41.2 | The mannequins, now in full color, walk out into the night. The kids' eyes follow. | **THE MANNEQUIN:** Thank you. It's our turn. | Tune, slowed down |
-| 1:41.2-1:42.0 | Black. |  | Silence |
-| 1:42.0-1:51.0 | The Keeper, in silhouette on the moon, snips one doll from a paper chain. | **KEEPER (V.O.):** Roz never read the fine print. But it had read Roz.<br>**KEEPER (V.O.):** I'm the Keeper. Mind the edges. | Theme, scissors |
-| 1:51.0-2:00.0 | Morning. The kids are in the shop window under NEW ARRIVALS. A new kid walks up and looks. ON-SCREEN: KEEP YOUR RECEIPT. | **OTIS:** I told you they moved.<br>**ROZ:** Still worth it.<br>**GUS:** I still have to pee. | Tune, steps, whoosh into the opening shot |
+| 0:00.0-0:04.9 | Shop window, four mannequins. The kids stand in front. Behind them, one blinks. ON-SCREEN: THEY TAKE TURNS. | **GUS:** That dummy just blinked.<br>**WALT:** Takes one to know one. | Toy-box notes, click |
+| 0:04.9-0:06.6 | Cut-paper title: EPISODE 2, FINAL SALE |  | Thud, theme |
+| 0:06.6-0:11.2 | The kids march through the mall. Roz strolls past a PLEASE READ sign. | **NARRATOR:** Roz never reads the fine print. Or any print. | Walk-in tune, steps |
+| 0:11.2-0:15.3 | Close on Otis, then Roz. | **OTIS:** Wait. Didn't we die last week?<br>**ROZ:** New week, new us! | Tune |
+| 0:15.3-0:27.3 | The kids look up at the loudspeaker. The lights drop in three steps. | **LOUDSPEAKER:** Attention, shoppers. The mall is now closed. Go be sad at home.<br>**ROZ:** Free mall!<br>**BEA:** Five minutes. Then we go home.<br>**GUS:** Can I pee first?<br>**BEA:** Nope. | Chime, clunks |
+| 0:27.3-0:32.8 | Channel 6 News. Headline: MALL CLOSED. | **CHIP DUNKLEY:** Breaking news. The mall is closed. Families are being forced to talk to each other. | News jingle |
+| 0:32.8-0:41.6 | Dark clothes shop. Walt reads a tag. The mannequins have turned to look. | **WALT:** This one says, returned. Like my stepdad.<br>**OTIS:** Guys, they moved.<br>**GUS:** So did my dentist. Nobody cares. | Hum, clicks |
+| 0:41.6-0:46.1 | Close on the mannequin in the red beret. Her head tips. Her eyes find us. | **THE MANNEQUIN:** Excuse me. Is it my turn yet? | Creaks, strings |
+| 0:46.1-0:47.5 | All five kids scream, arms in the air. |  | Sting |
+| 0:47.5-0:57.1 | The mannequin explains, politely. Bea asks. | **THE MANNEQUIN:** Everyone gets one turn as a person. Then you come back.<br>**BEA:** How do you know when it's over?<br>**THE MANNEQUIN:** It's on your receipt. | Low piano |
+| 0:57.1-1:04.7 | Walt, Gus and Otis each hold up a receipt: SOUP INCLUDED, SLIGHTLY DENTED, RETURN BY 9:00 TONIGHT. | **WALT:** One boy. Soup included.<br>**GUS:** One boy. Slightly dented.<br>**OTIS:** Return by nine o'clock. Tonight! | Paper |
+| 1:04.7-1:06.4 | Clock: 8:59. |  | Ticks |
+| 1:06.4-1:08.7 | They sprint past the shops. | **BEA:** Run! | Fast steps, heartbeat |
+| 1:08.7-1:13.5 | They hit the exit. The shutter is down. Walt has a legal concern. | **BEA:** It's locked!<br>**WALT:** That's a fire code violation. | Metal crash |
+| 1:13.5-1:15.6 | The mannequins are nearer each time the picture jumps. |  | Four clicks |
+| 1:15.6-1:21.8 | The kids eat their receipts. | **ROZ:** No receipt, no return. Eat it!<br>**GUS:** Mine needs ketchup. | Ticks, chewing |
+| 1:21.8-1:26.4 | 9:00. Eyes shut. Nothing happens. They cheer. | **ROZ:** Ha! We beat capitalism! | Bell, bright notes |
+| 1:26.4-1:29.2 | The shutter lifts. They step up to the door. Red lights. |  | Tune cut off by beeps |
+| 1:29.2-1:37.6 | Red flashes. Bea turns to Roz. | **LOUDSPEAKER:** Unpaid items must go back on the shelf.<br>**BEA:** Roz. What did the receipt say?<br>**ROZ:** I don't know. I ate it. | Beeps |
+| 1:37.6-1:42.5 | One by one the kids go stiff and plastic, smiling. Only their eyes move. |  | Creaks, five clicks |
+| 1:42.5-1:50.0 | The mannequins, now in full color, walk out into the night. The kids' eyes follow. | **THE MANNEQUIN:** Finally. Our turn to have jobs and back pain. | Tune, slowed down |
+| 1:50.0-1:50.8 | Black. |  | Silence |
+| 1:50.8-2:00.0 | Morning. The kids are in the shop window under NEW ARRIVALS. A new kid walks up and looks. ON-SCREEN: KEEP YOUR RECEIPT. | **OTIS:** I told you they moved.<br>**ROZ:** Still worth it.<br>**GUS:** Plastic or not, I have to pee. | Tune, steps, whoosh into the opening shot |
 
 ## Director's breakdown
 
