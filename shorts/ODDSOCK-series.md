@@ -16,16 +16,19 @@ A cutout comedy for kids. Five friends live in a snowy town where something ridi
 
 ## The grown-ups
 
-Never mean, never helpful. **Principal Plum** has an answer for everything. **Mr. Dibble** runs Pizza Dungeon and is having a day. **Chip Dunkley** of Channel 6 reports the wrong part of the story. **Dot** owns the comic store and does not want you to touch anything. **Mrs. Lin** runs Golden Noodle and is impossible to surprise. Her daughter **Mei**, nine, writes the fortune cookies. **Stan** runs the supermarket and believes every disguise. **Inspector Crumb** has a law for everything. **Gus's mom** believes everything. The **pizza mascot** cries in the background and nobody asks why.
+Never mean, never helpful. **Principal Plum** has an answer for everything. **Mr. Dibble** runs Pizza Dungeon and is having a day. **Chip Dunkley** of Channel 6 reports the wrong part of the story. **Dot** owns the comic store and does not want you to touch anything. **Mrs. Lin** runs Golden Noodle and is impossible to surprise. Her daughter **Mei**, nine, writes the fortune cookies. **Stan** runs the cheese stand and badly needs a friend. **Gus's mom** believes everything. The **pizza mascot** cries in the background and nobody asks why.
 
 ## Every episode
 
-1. Cold open: the ridiculous thing, already happening. Everyone but Otis is fine with it.
-2. Opening intro: one bar per kid, then the town sign.
-3. It gets sillier three times. A grown-up makes it worse.
-4. Chip cuts in once.
-5. Otis finally proves he is right. It does not help.
-6. Last joke belongs to Gus and a bathroom.
+1. No intro, no theme song, no background music. Start in the middle of the scene.
+2. One situation. Somebody wants something small and goes much too far to get it.
+3. Each scene happens because of the last one: "so then", never "and then".
+4. Everyone takes it completely seriously. Nobody knows they are in a comedy.
+5. Real conversations, with awkward silences. If a line would work in any other scene, cut it.
+6. Use only the characters the story needs. No catchphrases or cameos for their own sake.
+7. Whatever the kid wanted turns out not to be worth it, or she becomes the thing she was fighting.
+
+Episode 5 is the first one made this way. Episodes 1 to 4 still use the old format, with an intro, music and more one-liners.
 
 ## Kid rules
 
@@ -43,7 +46,7 @@ Never mean, never helpful. **Principal Plum** has an answer for everything. **Mr
 | 2 | **Do Not Touch** (made) | The comic book store. Nobody may read the most valuable comic. |
 | 3 | **The Cookie Knows** (made) | Golden Noodle restaurant. The fortune cookies know too much. |
 | 4 | **Substitute Goose** (made) | School. The new teacher is a goose. |
-| 5 | **Free Sample** (made) | The supermarket. Roz eats one of every sample and is legally a restaurant. |
+| 5 | **Free Sample** (made) | The supermarket. A fake mustache gets Roz more cheese, a job and a best friend. |
 | 6 | Mayor Soup | Walt's can of soup runs for mayor and is ahead in the polls. |
 | 7 | The Snow Day | Bea organises a snow day so well that it becomes school. |
 | 8 | The Lost and Found | Gus looks for his other sock and finds the mayor, a canoe and Tuesday. |

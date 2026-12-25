@@ -1,34 +1,29 @@
 # Episode 5: Free Sample
 
-**Logline:** Roz eats one of every sample in the supermarket and legally becomes a restaurant.
+**Logline:** Roz wears a fake mustache to get more free cheese, and the lonely man at the stand decides she is his best friend.
 
-Runtime 2:00, 9:16 animated. 216 spoken words. For kids.
+Runtime 2:00, 9:16 animated. 257 spoken words. No intro, no theme, no music. For kids.
 
 ## Timed script
 
 | Time | Visual | Dialogue | SFX |
 |---|---|---|---|
-| 0:00.0-0:08.6 | The supermarket sample stand: FREE SAMPLES, 1 PER CUSTOMER. Roz comes back in a mustache. | **STAN:** One sample per customer!<br>**ROZ:** I'm a different customer.<br>**OTIS:** That's Roz in a mustache.<br>**STAN:** Welcome, sir! | Shop music, munching, boing |
-| 0:08.6-0:15.0 | Show intro, one kid per bar, then the ODDSOCK town sign. | **GUS:** Welcome to Oddsock! | Theme |
-| 0:15.0-0:16.7 | Title card with a giant cheese cube. |  | Thud |
-| 0:16.7-0:28.8 | Aisle 1: BEGINNINGS. Bea has a list. Gus needs directions. | **BEA:** I made a list. Milk. Bread. Order.<br>**OTIS:** Order isn't food.<br>**BEA:** It is at my house.<br>**GUS:** Where's the bathroom?<br>**STAN:** Past aisle nine. Left at the cheese. Then ask again. | Scanner beeps |
-| 0:28.8-0:32.7 | Aisle 7. A mountain of soup cans in golden light. Walt weeps with joy. | **WALT:** Go on without me. | Choir |
-| 0:32.7-0:44.2 | Roz returns as a grandma, a businessman and a lamp. Stan believes all three. The plate gets emptier. | **ROZ:** One for Grandma, please.<br>**STAN:** Of course, ma'am!<br>**ROZ:** One for my business.<br>**STAN:** Right away, boss!<br>**ROZ:** I'm a lamp.<br>**STAN:** Lamps eat free! | Whooshes, scanner beeps |
-| 0:44.2-0:50.1 | Aisle 212: SAND. Gus is lost. Mister Honk rolls by in a shopping cart. | **GUS:** Is this still the store?<br>**MISTER HONK:** Honk.<br>**GUS:** He says, four more days. | Wind, squeaky wheel |
-| 0:50.1-0:55.4 | Every shelf in the store is empty. Four mops are left behind Roz. | **OTIS:** Roz! You ate one of everything!<br>**ROZ:** Not the mops. I'm saving those. | Dun dun dun |
-| 0:55.4-1:10.7 | Inspector Crumb arrives and hangs an OPEN sign on Roz. | **INSPECTOR CRUMB:** Nobody move! Food inspector!<br>**BEA:** Finally. A professional.<br>**INSPECTOR CRUMB:** This child contains nine hundred snacks. By law, she is a restaurant.<br>**ROZ:** I'd like to thank my mouth.<br>**WALT:** Do you have soup?<br>**ROZ:** Somewhere. | Stamp, win jingle |
-| 1:10.7-1:18.0 | Headline: NEW RESTAURANT. | **CHIP DUNKLEY:** Breaking news. A new restaurant is open. It is eight years old.<br>**CHIP DUNKLEY:** I waited two hours. It waved at me. | News jingle |
-| 1:18.0-1:27.6 | CHEZ ROZ, with an awning. Bea runs the door. There is a queue. | **BEA:** Name?<br>**MISTER HONK:** Honk.<br>**BEA:** Honk, party of one.<br>**MR. DIBBLE:** What's good here?<br>**ROZ:** Nothing. I ate it.<br>**MR. DIBBLE:** I'll have that! | Shop music, bell |
-| 1:27.6-1:38.8 | Principal Plum and Mr. Dibble review the restaurant. Roz gives a high five. Five stars appear. | **OTIS:** There's no food! She ate it all!<br>**PRINCIPAL PLUM:** It's very exclusive.<br>**ROZ:** Does anybody want a high five?<br>**PRINCIPAL PLUM:** Five stars.<br>**MR. DIBBLE:** Can I get one to go? | Slap, five notes |
-| 1:38.8-1:43.7 | Roz's stomach rumbles. The sign flips to CLOSED. | **ROZ:** I'm hungry.<br>**INSPECTOR CRUMB:** A hungry restaurant? You're closed! | Rumble, stamp |
-| 1:43.7-1:48.1 | Back at the sample stand, in the mustache, with the CLOSED sign still on. | **ROZ:** One sample, please.<br>**STAN:** Welcome back, sir! | Shop music |
-| 1:48.1-1:60.0 | Gus finally finds the bathroom. A stand in front of it: BATHROOM, 1 PER CUSTOMER. Gus tries the mustache. ON-SCREEN: TO BE CONTINUED, WHILE SUPPLIES LAST. | **GUS:** The bathroom! I made it!<br>**STAN:** One per customer. The goose just went.<br>**MISTER HONK:** Honk.<br>**GUS:** I'm a different customer.<br>**STAN:** Nice try, Gus. | Sad trombone |
+| 0:00.0-0:16.2 | Close on Roz, chewing. She has never been so happy. The sample stand: FREE CHEESE, 1 PER CUSTOMER. | **ROZ:** That is the best cheese I've ever had in my life.<br>**OTIS:** You're eight.<br>**ROZ:** It's been a long eight years, Otis.<br>**ROZ:** Can I have another one?<br>**STAN:** Sorry, kid. One per customer.<br>**ROZ:** What if I cry?<br>**STAN:** People cry here all the time. | Chewing |
+| 0:16.2-0:32.3 | Roz walks up in a fake mustache. Stan stares. The mustache slips. The other kids watch from the next aisle. | **ROZ:** Hello. I am a man.<br>**STAN:** What do you do for work?<br>**ROZ:** Taxes.<br>**STAN:** What kind?<br>**ROZ:** The big ones.<br>**STAN:** Rough year for the big ones.<br>**ROZ:** Tell me about it.<br>**OTIS:** There is no way. | Footsteps |
+| 0:32.3-0:39.4 | She needs a name. She looks up. The sign says GARLIC BREAD. | **STAN:** You got a name, buddy?<br>**ROZ:** Gary.<br>**STAN:** Gary what?<br>**ROZ:** Gary Bread. | Store hum |
+| 0:39.4-0:52.1 | Stan opens up and starts to cry. Roz is only looking at the cheese. | **STAN:** You look like a guy with a boat.<br>**ROZ:** I have so many boats.<br>**STAN:** Gary, do you ever feel like you gave your whole life to cheese?<br>**ROZ:** I would love that.<br>**STAN:** You want a job? | Chewing |
+| 0:52.1-0:53.3 | Black screen. ON-SCREEN: THREE HOURS LATER. |  | Thud |
+| 0:53.3-1:06.4 | Roz is behind the stand in a tie and a GARY name tag. Otis, Bea and Walt have come to get her. | **BEA:** Roz, we have to go home.<br>**ROZ:** I can't. I'm closing tonight.<br>**OTIS:** You're eight!<br>**ROZ:** I have a mortgage, Otis!<br>**OTIS:** What's a mortgage?<br>**ROZ:** I don't know! A man made me sign it!<br>**WALT:** Let him go. He's got a family now. | Store hum |
+| 1:06.4-1:19.7 | Otis asks for cheese. Slow push in on Roz as she hears herself. | **OTIS:** Fine. Can I at least have some cheese?<br>**ROZ:** One per customer.<br>**OTIS:** I'm your best friend!<br>**ROZ:** If I do it for you, I have to do it for everybody.<br>**ROZ:** Oh no. I'm Gary. | Silence |
+| 1:19.7-1:35.9 | Stan runs in, thrilled. Roz peels the mustache off. Nobody speaks for a long time. | **STAN:** Gary! My wife is so excited to see the boats!<br>**ROZ:** Stan. I'm not a man. I'm a little girl.<br>**STAN:** So, there's no boats.<br>**ROZ:** There's no boats.<br>**STAN:** I told everybody about the boats. | Mustache rip, ticking |
+| 1:35.9-1:49.0 | One long, still shot. Roz and Stan sit on milk crates and eat the cheese. | **STAN:** I gave you the good parking spot.<br>**ROZ:** I know. I can't drive.<br>**ROZ:** This cheese isn't even that good.<br>**STAN:** No. It's really not. | Chewing |
+| 1:49.0-2:00.0 | Gus walks up in the same mustache. Stan's face slowly lights up. | **GUS:** Hello. I am also a man.<br>**STAN:** Do you like boats?<br>**GUS:** I need the bathroom.<br>**STAN:** I hear you, brother. | Footsteps |
 
 ## Metadata
 
-- **Title:** She Ate So Many Free Samples She Became a Restaurant
-- **Caption:** Lamps eat free. #cartoon #funny #shorts
-- **Pinned comment:** What disguise would you use?
+- **Title:** She Wore a Fake Mustache for Free Cheese and Got a Job
+- **Caption:** His name is Gary Bread. #cartoon #funny #shorts
+- **Pinned comment:** Do you like boats?
 
 ## Rebuild
 
