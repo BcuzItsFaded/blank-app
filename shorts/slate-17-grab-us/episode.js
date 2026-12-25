@@ -1,28 +1,8 @@
 // "Grab Us": Episode 3. Loaded after Episodes 1 and 2.
 {
-for(const k of Object.keys(SCENES)) if(!['keeper','black'].includes(k)) delete SCENES[k];
+for(const k of Object.keys(SCENES)) if(!['black','news'].includes(k)) delete SCENES[k];
 Object.assign(SPOT,{c:2.4,m:9,v:2.5});
 const HEADPHONES=CAST.otis.hat, tx=(x,y,z,s,c=INK,r=0)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Lilita" font-size="${z}" fill="${c}" ${r?`transform="rotate(${r} ${x} ${y})"`:''}>${s}</text>`;
-const cap=(c,c2,pom)=>()=>`<path d="M-140 -72Q-128 -186 0 -186T140 -72Z" fill="${c}" ${st()}/><path d="M-148 -56Q0 -104 148 -56L146 -90Q0 -132 -146 -90Z" fill="${c2}" ${st()}/>${pom?`<path d="${scallop(8,28,28,13)}" transform="translate(0 -196)" fill="${pom}" ${st()}/>`:''}`;
-const bald=(c)=>()=>`<path d="M-149 10Q-166 -40 -138 -62Q-124 -30 -128 20ZM149 10Q166 -40 138 -62Q124 -30 128 20Z" fill="${c}" ${st()}/>`;
-const base={leg:'#4a4a58',shoe:'#2a2430',hair:'#3a2a20'};
-Object.assign(CAST,{
-  // Mr. Dibble: comb-over, mustache, paper pizza hat, has given up
-  dibble:{...base,skin:'#eab893',coat:'#c23b2e',mitt:'#eab893',front:fx=>bald('#8a6a4a')()+`<path d="M-120 -78Q0 -150 118 -74M-112 -92Q10 -164 122 -88" fill="none" ${st(6,'#8a6a4a')}/>`,
-    hat:fx=>`<path d="M-62 -122L0 -236L62 -122Z" fill="#f3c86a" ${st()}/><path d="M-72 -128Q0 -152 72 -128V-108Q0 -132 -72 -108Z" fill="#b8793a" ${st()}/><circle cx="-8" cy="-164" r="11" fill="#c23b2e" ${st(4)}/><circle cx="16" cy="-150" r="9" fill="#c23b2e" ${st(4)}/><path d="M${fx-70} 62Q${fx-40} 24 ${fx} 42Q${fx+40} 24 ${fx+70} 62Q${fx+30} 70 ${fx} 58Q${fx-30} 70 ${fx-70} 62Z" fill="#6b4a30" ${st()}/>`,
-    deco:`<path d="M-34 -120L0 -84L34 -120Z" fill="#f6efd9" ${st(4)}/><rect x="16" y="-72" width="52" height="24" fill="#f6efd9" ${st(3)}/><path d="M22 -60h38" ${st(4)}/><path d="M-40 -50q12 -14 22 0t-10 16z" fill="#8f2a22"/>`},
-  // the pizza-slice mascot, always crying
-  slice:{...base,skin:'#f0c8a4',coat:'#f3c86a',mitt:'#f6efd9',back:()=>`<path d="M-236 -176Q0 -250 236 -176L30 330H-30Z" fill="#f3c86a" ${st()}/><path d="M-250 -164Q0 -262 250 -164L240 -226Q0 -320 -240 -226Z" fill="#b8793a" ${st()}/>${[[-150,-120],[156,-110],[-120,120],[118,130],[0,210]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="30" fill="#c23b2e" ${st()}/>`).join('')}`,front:()=>''},
-  e1:{...base,skin:'#f3cfae',coat:'#7a3b66',mitt:'#e8b32a',front:cap('#e8b32a','#c98a1a','#f6efd9')},
-  e2:{...base,skin:'#7d4e33',coat:'#c2553b',mitt:'#2d8f8a',front:cap('#2d8f8a','#1f6b67')},
-  e3:{...base,skin:'#e0ac80',coat:'#4a6fb0',mitt:'#5d9a4a',back:()=>`<path d="${scallop(13,176,160,46)}" fill="#c2553b" ${st()}/>`,front:()=>`<path d="M-146 -30C-150 -170 150 -170 146 -30Q0 -130 -146 -30Z" fill="#c2553b" ${st()}/>`},
-  mom:{...base,skin:'#d9a273',coat:'#5a8f7a',mitt:'#d9a273',back:()=>`<path d="M-160 60C-200 -260 200 -260 160 60Z" fill="#5a2f28" ${st()}/>`,front:()=>`<path d="M-147 -20C-150 -172 150 -172 147 -20Q40 -60 0 -120Q-40 -60 -147 -20Z" fill="#5a2f28" ${st()}/>`,hat:fx=>[-1,1].map(d=>`<circle cx="${d*150}" cy="66" r="13" fill="#e8b32a" ${st(4)}/>`).join('')}
-});
-Object.assign(PROPS,{
-  ham:`<path d="M40 26Q74 40 80 26Q92 40 78 46Q80 58 66 54Q52 52 30 42Z" fill="#fffaf0" ${st(4)}/><path d="M-64 0Q-60 -50 -4 -46Q50 -36 48 14Q40 56 -14 50Q-66 44 -64 0Z" fill="#d9736a" ${st(5)}/><ellipse cx="-30" cy="0" rx="26" ry="36" fill="#f3b0a4" ${st(4)}/><circle cx="-30" r="8" fill="#fffaf0" ${st(3)}/>`,
-  teeth:[-1,1].map(d=>`<path d="M-44 ${d*22}Q0 ${d*44} 44 ${d*22}L40 ${d*8}H-40Z" fill="#e2808a" ${st(4)}/>${[-28,-10,8,26].map(x=>`<rect x="${x-8}" y="${d>0?2:-16}" width="17" height="15" fill="#fff" ${st(3)}/>`).join('')}`).join(''),
-  pizza:`<path d="M-30 -20Q0 -34 30 -20L2 40Z" fill="#f3c86a" ${st(4)}/><circle r="7" cy="-6" fill="#c23b2e"/>`, mop:`<path d="M0 -190V70" ${st(12)}/><path d="M0 -190V70" ${st(6,'#b07a45')}/><path d="M-36 70H36L46 130L28 116L14 134L0 118L-14 134L-28 116L-46 130Z" fill="#f6efd9" ${st(4)}/>`});
-const adult=(who,a)=>g(`translate(${a.x} ${a.y-(a.hop||0)}) rotate(${a.tilt||0}) scale(${a.s})`,`<path d="M-76 0Q-78 -24 -44 -24H-3V0ZM76 0Q78 -24 44 -24H3V0Z" fill="${CAST[who].shoe}" ${st()}/><path d="M-60 -20V-136H60V-20H4V-90H-4V-20Z" fill="${CAST[who].leg}" ${st()}/>`+puppet(who,{...a,x:0,y:-112,s:1.08,sit:1,hop:0,tilt:0}));
 const dib=(f,a)=>{const on1=M('m'), T=on1!=='rest'; return adult('dibble',{lid:.42,lidA:-6,mouth:on1,headTilt:T?[-4,3,5,-3][Math.floor(f/3)%4]:0,headY:T?-6:0,armL:T?[14,50,26,70][Math.floor(f/3)%4]:8,blink:f%50<2,...a})};
 
 // ---- the claw machine. claw at cx -130..130, cy 0..1; the prize flap is its mouth
@@ -74,6 +54,7 @@ function play(f,t,win,line,kid,o={}){ const a=SP[line][0], z=t/(a-SH[win][0]-.3)
   return arcade(f,{crowd:0})+grab(735,1262,1.08,{cx,cy,open:ph<.6,hold:ph>=.62&&!won?item(win,.72):'',stick:ph<.4?(f%6<3?1:-1):0,out:won&&!o.keepIn?item(win,.9):'',lit:won})+puppet('gus',(()=>{const d={mouth:M('u'),armL:14,holdL:won&&!o.keepIn?win:0,holdR:'sock',front:undefined};act('u',d,f,{u:0,w:-1,o:-1});if(won){d.armL=f%4<2?120:100;d.armR=f%4<2?100:120;d.hop=f%4<2?22:0;d.brow=[14,-6];if(M('u')==='rest')d.mouth='smile'}else Object.assign(d,{look:.7,pupil:[.5,-.4],armR:f%6<3?72:84,mouth:f%14<7?'ee':'small',brow:[4,14],holdR:0,holdL:'sock'});return{x:265,y:1330,s:1.05,...d}})())}
 const snatch=(f,line,k,hold)=>{const a=SP[line][0]-.4, d=NOW-a, y=d<-.28?-200:d<0?1000-(-d/.28)*900:1000-d*1700; return d>-.3&&y>-300?ceil(RX[k],y,.8,d>0?hold:'',d<0):''};
 
+Object.assign(NEWS,{head:'BOY WINS HAM',tick:'HAM NOW "AT LARGE"  *  MAYOR HIDES UNDER DESK  *  TEETH ALSO WON  *  ',pic:f=>g(`rotate(${f%8<4?-6:6}) scale(2.4)`,PROPS.ham)});
 Object.assign(SCENES,{
  hook(f,t){ const z=NOW>SP.u1[0]-.14, zz=NOW>SP.w1[0]-.14; return {art:arcade(f)+grab(540,1190,.98,{cx:Math.sin(f/8)*90,shake:on('c1')?(f%2?1.2:-1.2):0,lit:t>.5})+(z?'':'')+gang5(f,{y:1372,s:.62,u:z&&!zz?{...FEAR,mouth:M('u'),armL:f%4<2?96:70}:{look:0,pupil:[0,-.7]}}),
    cam:zz?[RX.w+30,1190,2.3]:z?[RX.u,1190,2.3]:[540,900,1],over:z?'':outline(540,350,92,'#ff5a48','IT KNOWS YOU.',22)}},

@@ -10,13 +10,15 @@ const shout=()=>Object.keys(TL.lines).some(n=>TL.lines[n][1].includes('!')&&NOW>
 function act(k,o,f,order){ const T=talker(), beat=Math.floor(f/3);
   if(!o.pin){ if(o.eye===undefined||o.eye<=1.02) for(const q in REST[k]||{}) if(o[q]===undefined&&!(q!=='brow'&&o.brow))o[q]=REST[k][q]; if(k==='r'&&(!o.mouth||o.mouth==='rest'))o.mouth='smile' }
   if(T===k&&shout()&&!o.pin){ const a=[98,118,86,108][f%4]; o.hop=[0,16,22,10][f%4]; o.eye=1.12; o.brow=[16,-6]; o.lid=0; if(k!=='w')o.armL=a; if(k==='u'&&o.front)o.front=[1,a,'sock']; else if(k!=='w'&&!o.front)o.armR=a }
-  if(T===k){ o.headY=(o.headY||0)+(OPEN[o.mouth]||0); o.headTilt=(o.headTilt||0)+[-5,2,5,-1,4,-4][beat%6]; if(!o.hop&&beat%4===0)o.hop=5; if(!o.pin&&!shout())o.brow=[[4,-6],[12,-8],[6,4]][Math.floor(f/7)%3];
+  if(T===k){ o.tilt=(o.tilt||0)+[-3,0,3,0][beat%4]; o.headY=(o.headY||0)+(OPEN[o.mouth]||0); o.headTilt=(o.headTilt||0)+[-5,2,5,-1,4,-4][beat%6]; if(!o.hop&&beat%4===0)o.hop=5; if(!o.pin&&!shout())o.brow=[[4,-6],[12,-8],[6,4]][Math.floor(f/7)%3];
     if(k==='u'&&o.front&&shout()); else if(k==='u'&&o.front)o.front=[1,[84,112,92,120][beat%4],'sock']; else if((k!=='w'||!o.sit)&&!shout())o.armL=Math.max(o.armL||8,[14,62,30,78][beat%4]) }
-  else if(T&&!o.pin&&!o.hold){ const d=Math.sign(order[T]-order[k]); o.look=d*(beat%9<7?.6:.15); o.pupil=[d*.55,0]; o.headTilt=(o.headTilt||0)+d*(Math.floor(f/8)%2?3:0) }
+  else if(T&&!o.pin&&!o.hold){ const d=Math.sign(order[T]-order[k]); o.look=d*(beat%9<7?.6:.15); o.pupil=[d*.55,0]; o.headTilt=(o.headTilt||0)+d*(Math.floor(f/8)%2?3:0); if(shout()){o.eye=1.12;o.lid=0;o.headY=(o.headY||0)+8;o.pupil=[d*.7,0]} }
+  else if(!T&&!o.pin&&!o.hold&&Object.keys(TL.lines).some(n=>'bwuor'.includes(TL.lines[n][0])&&NOW>SP[n][1]+.05&&NOW<SP[n][1]+.95)){ o.look=0; o.pupil=[0,0]; o.lid=Math.max(o.lid||0,.22); o.lidA=0; o.mouth='rest'; o.hop=0; if(NOW*12%12<1.5)o.blink=1 }
   return o }
 const helmet=(col,c2)=>fx=>`<path d="M-152 -40C-160 -190 160 -190 152 -40Q0 -92 -152 -40Z" fill="${col}" ${st()}/><path d="M-84 -76Q-72 -132 -44 -148M0 -88V-152M84 -76Q72 -132 44 -148" fill="none" ${st(13,c2)}/>`;
 Object.assign(CAST.bea,{mitt:'#c23b2e'}); Object.assign(CAST.walt,{mitt:'#3f5f9c'});
-Object.assign(CAST.gus,{mitt:'#d9783a',hat:()=>`<path d="M-112 -92Q-104 -176 0 -178Q104 -176 112 -92Z" fill="#3a4f7a" ${st()}/><path d="M-160 -74Q-130 -112 0 -112T160 -74Q80 -90 0 -90T-160 -74Z" fill="#4c659a" ${st()}/><path d="M-108 -112Q0 -138 108 -112" fill="none" ${st(9,'#e8b32a')}/>`});
+// propeller beanie: two-tone panels, curls showing underneath, blade flips as he moves
+Object.assign(CAST.gus,{mitt:'#d9783a',hat:()=>{const w=[62,40,12,40][Math.floor(NOW*12)%4]; return `<path d="M-92 -112Q-88 -196 0 -198Q88 -196 92 -112Q0 -138 -92 -112Z" fill="#7a4fa3" ${st()}/><path d="M-34 -124Q-36 -186 0 -198Q36 -186 34 -124Q0 -130 -34 -124Z" fill="#f2c230" ${st()}/><path d="M0 -196V-218" ${st(9)}/><path d="M0 -218Q${-w*.6} -238 ${-w} -220Q${-w*.6} -206 0 -218Q${w*.6} -238 ${w} -220Q${w*.6} -206 0 -218Z" fill="#e2543f" ${st()}/><circle cy="-218" r="7" fill="#f2c230" ${st(4)}/>`}});
 Object.assign(CAST,{
   roz:{skin:'#eebd96',coat:'#4f9fd0',leg:'#5b4a86',shoe:'#2a2430',hair:'#e3b24a',mitt:'#e0709a',
     back:()=>`<path d="M-150 -40C-178 40 -170 96 -152 132H152C170 96 178 40 150 -40Z" fill="#e3b24a" ${st()}/>`,
@@ -89,6 +91,7 @@ function ride(f,o){
   if(face.u.front===undefined)face.u.front=[1,84,'sock']; face.w.sit=1;
   for(const k of 'bwuor'){ act(k,face[k],f,SPOT); if((f+{b:0,w:17,u:31,o:9,r:23}[k])%47<2&&!face[k].pin)face[k].blink=1 }
   let s=bg+(o.sign!=null?sign(o.sign,1290,o.mile):'')+tint(mul)+(o.white?ghost(g(`translate(${o.white} 1306) scale(.8) rotate(-6)`,bikeFrame(20,{white:1}))):'');
+  if(o.mile>=4) s+=[['mom',420,{armR:120,mouth:f%10<5?'open':'small'}],['slice',1330,{mouth:'frown',brow:[10,-18],s:.5}],['e2',1900,{armL:f%8<4?60:80,holdL:'pizza'}]].map(([w,x,a])=>{const X=((x-o.sc)%2700+2700)%2700-800, q={x:X,y:1262,s:.6,look:-.3,blink:(f+x)%40<2,...a}; return w==='mom'?adult(w,q):puppet(w,q)}).join('');
   if(o.man) s+=man(o.man[0],o.man[1],o.man[2],{hop:f%12<6?0:6,...o.manO});
   return s+convoy(0,EY,{rot:o.sc*1.1,bob:f%6<3?0:-4,...r,...face})+(o.over||'')}
 const WIDE=[400,1085,.94], BOYS=[165,1125,1.55], BEA=[590,1050,1.7], GUS=[-7,1130,2.4];
@@ -152,26 +155,50 @@ const SCENES={
    return {art:interior({man:winMan()})+tint(four?'#c9b4cf':'#f3e6ec')+row(f,{...C,brow:[4,-4],...up('b7'),mouth:after('b7')?'smile':M('b'),...fr},{...C,...up('w7'),...fr,...(fr.pin?{mouth:'small'}:{})},{...C,...up('u11'),mouth:after('u11')?'smile':M('u'),...fr}),cam:four?[540,1090,1]:t<SP.b6[1]-SH.count[0]+.15?[920,1150,2.1]:t<SP.w7[1]-SH.count[0]+.32?[140,1150,2.4]:t<SP.o3[1]-SH.count[0]+.32?[335,1150,2.4]:t<SP.u11[1]-SH.count[0]+.32?[530,1150,2.4]:t<SP.r3[1]-SH.count[0]+.32?[725,1150,2.4]:t<SP.b7[1]-SH.count[0]+.25?[920,1150,2.4]:[540,1090,1]}},
  realize(f,t){ const q=[5,4,3][Math.floor(t/.5)]; if(t<1.5) return {art:ride(f,{mile:q,sc:q*900+t*60,man:[[0,0,0,930,960,990][q],1300,[0,0,0,1.16,1.08,1.0][q]],sign:760,ride:{pass:1,sag:9,b:{lid:q===5?.4:0},u:{mouth:q===4?'smile':'rest'}}}),cam:[[250,1040,.8],[60,1080,1.15],[-100,1120,1.75]][5-q]};
    const p=t<2.1?0:t<2.7?.45:.95; return {art:interior({man:winMan()})+tint('#c9b4cf')+row(f,{...SCARED,pupil:[p,0],headTilt:t>2.6&&f%2?1:0},{...SCARED,eye:1.05,pupil:[p,0],mouth:'small'},{...SCARED,pupil:[p,0],headTilt:t>2.6&&f%2?-1:0}),cam:[540,1090,1]}},
- behind(f,t){ const v=t>.55; return {art:interior({man:winMan()})+tint(v?'#8d78ac':'#c9b4cf')+(v?hole(puppet('pass',{x:1140,y:1332,s:.78,headTilt:-6,armL:10,armR:10})):'')+row(f,{...SCARED,pupil:[.95,0],headTilt:f%2?1:-1},{...SCARED,eye:1.05,pupil:[.95,0],mouth:'small'},{...SCARED,pupil:[.95,0],headTilt:f%2?-1:1}),cam:v?[800,1090,1.02]:[660,1090,1.02]}},
+ behind(f,t){ const v=t>.55, gm=on('u14')?M('u'):null; return {art:interior({man:winMan()})+tint(v?'#8d78ac':'#c9b4cf')+(v?hole(puppet('pass',{x:1140,y:1332,s:.78,headTilt:-6,armL:10,armR:10})):'')+row(f,{...SCARED,pupil:[.95,0],headTilt:f%2?1:-1},{...SCARED,eye:1.05,pupil:[.95,0],mouth:'small'},{...SCARED,pupil:[.95,0],headTilt:f%2?-1:1,...(gm?{mouth:gm}:{})}),cam:NOW>SP.u14[0]-.12?[530,1150,2.4]:v?[800,1090,1.02]:[660,1090,1.02]}},
  eyes(f,t){ const o=t>.3, sh=o&&t<.9?(f%2?10:-10):0; return {raw:`<rect width="1080" height="1920" fill="#3a4070"/>`+hole(g(`translate(${540+sh} 860) scale(2.75)`,head('pass',{mouth:'rest',blink:1})))+(o?holeEyes(540+sh,850,2.6)+g(`translate(${540+sh} 1075)`,`<path d="M-215 -40Q0 120 215 -40Q0 78 -215 -40Z" fill="#fff"/>`):'')}},
  black(){return {raw:'<rect width="1080" height="1920" fill="#050409"/>'}},
- keeper(f,t){ const cut=t>SP.k7[1]-SH.keeper[0]+.1, sn=cut&&t<SP.k7[1]-SH.keeper[0]+.45, bl=f%40<2;
-   const doll=(x,h)=>g(`translate(${x} 1010) scale(.42)`,`<path d="M0 -150a62 58 0 1 1 .1 0M-30 -150L-150 -110V-70L-60 -90L-84 40H-20V-10H20V40H84L60 -90L150 -70V-110L30 -150Z" fill="${h?'#050409':P.cream}" ${st(9)}/>`);
-   let s=`<rect width="1080" height="1920" fill="#1b2048"/><circle cx="540" cy="800" r="430" fill="#f0e2b6" ${st(8)}/><path d="M0 1290Q540 1200 1080 1290V1920H0Z" fill="#11152f" ${st(8)}/>`;
-   s+=`<path d="M330 1330Q350 900 460 850Q400 800 408 690Q300 690 268 652Q400 640 420 624Q430 500 540 496Q650 500 660 624Q680 640 812 652Q780 690 672 690Q680 800 620 850Q730 900 750 1330Z" fill="#0b0a14"/>`+(bl?'':`<ellipse cx="505" cy="720" rx="17" ry="20" fill="#fff"/><ellipse cx="577" cy="720" rx="17" ry="20" fill="#fff"/><circle cx="511" cy="722" r="4"/><circle cx="571" cy="722" r="4"/>`);
-   s+=[330,456,582,708].map((x,i)=>i===2&&cut?'':doll(x+18,0)).join('')+(cut?g(`translate(0 ${Math.min(6,Math.floor((t-(SP.k7[1]-SH.keeper[0]+.1))*8))*45}) rotate(0)`,doll(600,0)):'');
-   s+=g(`translate(690 1130) rotate(-38)`,[-1,1].map(d=>g(`rotate(${d*(sn?3:16)})`,`<path d="M-9 0L0 -170L9 0Z" fill="#cfd6dc" ${st(5)}/><ellipse cy="38" cx="${d*14}" rx="21" ry="32" fill="none" ${st(13,'#c23b2e')}/>`)).join('')+'<circle r="8" fill="#cfd6dc"/>'); return {raw:s}},
  loop(f,t){ const [bg,mul]=town(300,5), go=NOW-SP.u12[1]-.15, bx=-300+Math.max(0,go)*560, K=(w,x,o)=>g('',`<g filter="url(#pale)">${puppet(w,{x,y:1300,s:.5,ghost:1,look:-.4,pupil:[-.4,.1],brow:[10,-16],front:[-1,86,'thumbL'],hop:(f+x)%12<6?0:5,...o})}</g>`);
    let s=bg+sign(270,1290,5)+tint(mul)+man(425,1300,.68,{})+K('otis',925,{mouth:on('o4')?M('o'):'frown'})+K('roz',685,{mouth:on('r4')?M('r'):'smile'})+K('bea',565,{mouth:'frown'})+K('walt',805,{lid:.36,mouth:'rest',armR:14,holdR:'can'})+K('gus',1045,{mouth:on('u12')?M('u'):'wobble',armR:14,holdR:'sock',...(NOW>SP.u12[0]-.3&&go<.1?{hop:f%4<2?9:0}:{})});
    if(go>0) s+=rideBike(bx,1420,.95,{who:'rider2',rot:bx*1.1,pass:1,face:{look:.6,mouth:bx>250?'small':'rest',brow:[6,-10]}});
    return {art:s,cam:NOW<SP.o4[0]-.35||go>-.02?[620,1010,.98]:[NOW<SP.r4[0]-.2?900:NOW<SP.u12[0]-.2?690:960,1160,2.1],text:go>0||t<SP.o4[0]-SH.loop[0]-.35?'THEY’RE NOT HITCHHIKING.':''}},
 };
+const cap=(c,c2,pom)=>()=>`<path d="M-140 -72Q-128 -186 0 -186T140 -72Z" fill="${c}" ${st()}/><path d="M-148 -56Q0 -104 148 -56L146 -90Q0 -132 -146 -90Z" fill="${c2}" ${st()}/>${pom?`<path d="${scallop(8,28,28,13)}" transform="translate(0 -196)" fill="${pom}" ${st()}/>`:''}`;
+const bald=(c)=>()=>`<path d="M-149 10Q-166 -40 -138 -62Q-124 -30 -128 20ZM149 10Q166 -40 138 -62Q124 -30 128 20Z" fill="${c}" ${st()}/>`;
+const base={leg:'#4a4a58',shoe:'#2a2430',hair:'#3a2a20'};
+Object.assign(CAST,{
+  // Mr. Dibble: comb-over, mustache, paper pizza hat, has given up
+  dibble:{...base,skin:'#eab893',coat:'#c23b2e',mitt:'#eab893',front:fx=>bald('#8a6a4a')()+`<path d="M-120 -78Q0 -150 118 -74M-112 -92Q10 -164 122 -88" fill="none" ${st(6,'#8a6a4a')}/>`,
+    hat:fx=>`<path d="M-62 -122L0 -236L62 -122Z" fill="#f3c86a" ${st()}/><path d="M-72 -128Q0 -152 72 -128V-108Q0 -132 -72 -108Z" fill="#b8793a" ${st()}/><circle cx="-8" cy="-164" r="11" fill="#c23b2e" ${st(4)}/><circle cx="16" cy="-150" r="9" fill="#c23b2e" ${st(4)}/><path d="M${fx-70} 62Q${fx-40} 24 ${fx} 42Q${fx+40} 24 ${fx+70} 62Q${fx+30} 70 ${fx} 58Q${fx-30} 70 ${fx-70} 62Z" fill="#6b4a30" ${st()}/>`,
+    deco:`<path d="M-34 -120L0 -84L34 -120Z" fill="#f6efd9" ${st(4)}/><rect x="16" y="-72" width="52" height="24" fill="#f6efd9" ${st(3)}/><path d="M22 -60h38" ${st(4)}/><path d="M-40 -50q12 -14 22 0t-10 16z" fill="#8f2a22"/>`},
+  // the pizza-slice mascot, always crying
+  slice:{...base,skin:'#f0c8a4',coat:'#f3c86a',mitt:'#f6efd9',back:()=>`<path d="M-236 -176Q0 -250 236 -176L30 330H-30Z" fill="#f3c86a" ${st()}/><path d="M-250 -164Q0 -262 250 -164L240 -226Q0 -320 -240 -226Z" fill="#b8793a" ${st()}/>${[[-150,-120],[156,-110],[-120,120],[118,130],[0,210]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="30" fill="#c23b2e" ${st()}/>`).join('')}`,front:()=>''},
+  e1:{...base,skin:'#f3cfae',coat:'#7a3b66',mitt:'#e8b32a',front:cap('#e8b32a','#c98a1a','#f6efd9')},
+  e2:{...base,skin:'#7d4e33',coat:'#c2553b',mitt:'#2d8f8a',front:cap('#2d8f8a','#1f6b67')},
+  e3:{...base,skin:'#e0ac80',coat:'#4a6fb0',mitt:'#5d9a4a',back:()=>`<path d="${scallop(13,176,160,46)}" fill="#c2553b" ${st()}/>`,front:()=>`<path d="M-146 -30C-150 -170 150 -170 146 -30Q0 -130 -146 -30Z" fill="#c2553b" ${st()}/>`},
+  mom:{...base,skin:'#d9a273',coat:'#5a8f7a',mitt:'#d9a273',back:()=>`<path d="M-160 60C-200 -260 200 -260 160 60Z" fill="#5a2f28" ${st()}/>`,front:()=>`<path d="M-147 -20C-150 -172 150 -172 147 -20Q40 -60 0 -120Q-40 -60 -147 -20Z" fill="#5a2f28" ${st()}/>`,hat:fx=>[-1,1].map(d=>`<circle cx="${d*150}" cy="66" r="13" fill="#e8b32a" ${st(4)}/>`).join('')}
+});
+Object.assign(PROPS,{
+  ham:`<path d="M40 26Q74 40 80 26Q92 40 78 46Q80 58 66 54Q52 52 30 42Z" fill="#fffaf0" ${st(4)}/><path d="M-64 0Q-60 -50 -4 -46Q50 -36 48 14Q40 56 -14 50Q-66 44 -64 0Z" fill="#d9736a" ${st(5)}/><ellipse cx="-30" cy="0" rx="26" ry="36" fill="#f3b0a4" ${st(4)}/><circle cx="-30" r="8" fill="#fffaf0" ${st(3)}/>`,
+  teeth:[-1,1].map(d=>`<path d="M-44 ${d*22}Q0 ${d*44} 44 ${d*22}L40 ${d*8}H-40Z" fill="#e2808a" ${st(4)}/>${[-28,-10,8,26].map(x=>`<rect x="${x-8}" y="${d>0?2:-16}" width="17" height="15" fill="#fff" ${st(3)}/>`).join('')}`).join(''),
+  pizza:`<path d="M-30 -20Q0 -34 30 -20L2 40Z" fill="#f3c86a" ${st(4)}/><circle r="7" cy="-6" fill="#c23b2e"/>`, mop:`<path d="M0 -190V70" ${st(12)}/><path d="M0 -190V70" ${st(6,'#b07a45')}/><path d="M-36 70H36L46 130L28 116L14 134L0 118L-14 134L-28 116L-46 130Z" fill="#f6efd9" ${st(4)}/>`});
+const adult=(who,a)=>g(`translate(${a.x} ${a.y-(a.hop||0)}) rotate(${a.tilt||0}) scale(${a.s})`,`<path d="M-76 0Q-78 -24 -44 -24H-3V0ZM76 0Q78 -24 44 -24H3V0Z" fill="${CAST[who].shoe}" ${st()}/><path d="M-60 -20V-136H60V-20H4V-90H-4V-20Z" fill="${CAST[who].leg}" ${st()}/>`+puppet(who,{...a,x:0,y:-112,s:1.08,sit:1,hop:0,tilt:0}));
+
+// ---- Chip Dunkley, Channel 6. Always live, never useful.
+CAST.chip={...base,skin:'#eab07e',coat:'#3d4f86',mitt:'#eab07e',front:()=>`<path d="M-150 -14C-186 -130 -120 -214 -20 -196C80 -226 178 -150 150 -14C130 -64 96 -92 30 -84C-40 -76 -110 -100 -150 -14Z" fill="#e8e2d2" ${st()}/><path d="M-110 -120Q-30 -180 70 -150M-90 -92Q0 -140 110 -110" fill="none" ${st(5,'#b9b29c')}/>`,deco:`<path d="M-40 -122L0 -60L40 -122Z" fill="#fff" ${st(4)}/><path d="M-10 -108H10L16 -40L0 -20L-16 -40Z" fill="#c23b2e" ${st(4)}/>`};
+const NEWS={head:'MAN STANDS',tick:'MAN STILL STANDING  *  SOUP PRICES UP  *  LOCAL DOG "FINE"  *  ',pic:()=>puppet('man',{x:0,y:150,s:.72,front:[-1,86,'thumbL'],mouth:'frown'})};
+SCENES.news=(f,t)=>{ const T=M('n')!=='rest', b=Math.floor(f/3), tx=-(f*13%1500);
+  let s=`<rect width="1080" height="1920" fill="#27406e"/>`+[...Array(7)].map((_,i)=>`<rect x="${i*170-((f*3)%170)}" y="0" width="70" height="1920" fill="#2e4b80"/>`).join('')+`<rect x="560" y="420" width="440" height="400" fill="#8fc4e4" ${st(9)}/><clipPath id="npic"><rect x="560" y="420" width="440" height="400"/></clipPath><g clip-path="url(#npic)"><rect x="560" y="690" width="440" height="140" fill="#8a9a4a" ${st()}/>${g('translate(780 620)',NEWS.pic(f))}</g><rect x="560" y="420" width="440" height="400" fill="none" ${st(18,'#e8b32a')}/>`;
+  s+=puppet('chip',{x:330,y:1180,s:1.35,mouth:T?M('n'):'ee',brow:[[4,-4],[14,0],[2,8]][Math.floor(f/6)%3],headTilt:T?[-5,3,5,-3][b%4]:0,headY:T?-6:0,tilt:T?[-2,0,2,0][b%4]:0,armL:T?[20,58,34,76][b%4]:14,armR:14,blink:f%45<2});
+  s+=`<path d="M-20 1080H1100V1330H-20Z" fill="#8d3a32" ${st(8)}/><rect x="-20" y="1060" width="1120" height="40" fill="#c98f5a" ${st(8)}/><circle cx="880" cy="1160" r="54" fill="#e8b32a" ${st(6)}/><text x="880" y="1186" text-anchor="middle" font-family="Lilita" font-size="76" fill="${INK}">6</text><rect x="40" y="1130" width="690" height="92" fill="#f6efd9" ${st()}/><text x="385" y="1198" text-anchor="middle" font-family="Lilita" font-size="64" fill="${P.red}">${NEWS.head}</text><rect x="-20" y="1252" width="1120" height="62" fill="#e8b32a" ${st()}/><text x="${tx}" y="1298" font-family="Lilita" font-size="44" fill="${INK}" xml:space="preserve">${(NEWS.tick).repeat(5)}</text>`;
+  return {raw:s}};
 const wrap=(s,n=26)=>{const w=s.split(' '),k=Math.ceil(s.length/n);let best=null;for(let m=Math.ceil(s.length/k)-2;m<60;m++){const o=[''];for(const x of w){const l=(o.at(-1)+' '+x).trim();l.length>m&&o.at(-1)?o.push(x):o[o.length-1]=l}if(o.length<=k){best=o;break}}return best||[s]};
 const outline=(x,y,z,fill,s,sw=17)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Lilita" font-size="${z}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke">${s}</text>`;
 function setup(T){TL=T;SH=Object.fromEntries(T.shots.map(([n,a,b])=>[n,[a,b]]));SP=T.spans}
 function frame(f){ uid=0; const t=NOW=f/12+1e-6, sh=TL.shots.find(([n,a,b])=>t>=a&&t<b)||TL.shots.at(-1), r=SCENES[sh[0]](f,t-sh[1]);
+  if(r.cam&&shout()) r.cam=[r.cam[0]+(f%2?7:-7),r.cam[1]+(f%4<2?5:-5),r.cam[2]*1.03];
   let s=r.raw||g(`translate(540 960) scale(${r.cam[2]}) translate(${-r.cam[0]} ${-r.cam[1]})`,r.art); s+=r.over||'';
   if(r.text) wrap(r.text,17).forEach((l,i)=>s+=outline(540,440+i*92,86,'#ff5a48',l,22));
   const c=Object.entries(SP).find(([n,[a,b]])=>t>=a-.05&&t<Math.min(b+(n[0]==='p'?1.1:.3),sh[2])&&a>=sh[1]-.1);
-  if(c){const [w,x]=TL.lines[c[0]], L=wrap(x.replace(/'/g,'’')), next=Object.values(SP).some(([a])=>a>c[1][0]&&t>=a-.05); if(!next||1) L.forEach((l,i)=>s+=outline(540,1410-(L.length-1-i)*66,60,{w:'#fff',b:'#fff',u:'#fff',o:'#fff',r:'#fff',k:'#ffe39a',g:'#bfe6f7',p:'#ff6a5a',a:'#9be8e0',d:'#ffc9a8',c:'#8df0a0',m:'#ffd27a',v:'#fff'}[w],l))}
+  if(c){const [w,x]=TL.lines[c[0]], L=wrap(x.replace(/'/g,'’')), next=Object.values(SP).some(([a])=>a>c[1][0]&&t>=a-.05); if(!next||1) L.forEach((l,i)=>s+=outline(540,1410-(L.length-1-i)*66,60,{w:'#fff',b:'#fff',u:'#fff',o:'#fff',r:'#fff',k:'#ffe39a',g:'#bfe6f7',p:'#ff6a5a',n:'#fff',a:'#9be8e0',d:'#ffc9a8',c:'#8df0a0',m:'#ffd27a',v:'#fff'}[w],l))}
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">${DEFS}${s}</svg>`}

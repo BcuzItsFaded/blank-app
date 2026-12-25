@@ -12,7 +12,7 @@ for name,L,tail in SHOTS:
     t+=tail*k; shots.append([name,t0,t])
 S={n:(a,b) for n,a,b in shots}; N=int(TOTAL*FPS); mix=np.zeros(int(TOTAL*SR)+SR)
 def put(a,t,g=1.): i=int(t*SR); a=a[:len(mix)-i]; mix[i:i+len(a)]+=a*g
-mouth={w:['rest']*N for w in 'bwuorcmv'}
+mouth={w:['rest']*N for w in 'bwuorcmvn'}
 for n,a in V.items():
     w=LINES[n][0]; t0=spans[n][0]; put(a,t0,1.0)
     if w not in mouth: continue
@@ -83,8 +83,8 @@ a,b=S['both']; drone(a,b,(49,51.9,73.4),.07); clunk(spans['c3'][1]+.15,.8)
 a,b=S['take']; motor(a,b,.07); swell(a,b,(233,247,262,349),.16); snatch(a+.5); heart(a+.6,b,.4,.45)
 a,b=S['quiet']; ticks(a,b,.12); [pluck(m,spans['v3'][1]+.3+i*.25,.15) for i,m in enumerate((56,55))]; drone(spans['v3'][0],b,(41,43.6),.10)
 a,b=S['home']; noise(a,b,.10,90); bounce(a+.1,int((b-a)/.4),.045,.4); [step(q,.13) for q in np.arange(a,b,.25)]
-a,b=S['keeper']; drone(a,b,(55,82.4,98),.07); theme(a+.2,.10,.45); q=spans['k7'][1]+.15; x=T(.16); put(rng.normal(size=len(x))*np.sin(np.pi*x/.16)*.5+sin(3200,x)*np.exp(-30*x)*.4,q,.2)
 a,b=S['loop']; blips(a,b,.014); drone(a,b,(55,58.3),.06); [clunk(a+.5+i*.3,.3) for i in range(3)]; boing(spans['m3'][1]+.15,.2); whoosh(b-.8,.4)
+if 'news' in S: a=S['news'][0]; [pluck(m,a+.05+i*.1,.16) for i,m in enumerate((60,60,67,65,72))]; put(tone(98,.8,4),a+.05,.4)
 mix=np.tanh(mix[:int(TOTAL*SR)]*1.05); sf.write(f'{out}/mix.wav',mix*.9/abs(mix).max(),SR)
 json.dump({'fps':FPS,'pause':k0,'dur':TOTAL,'mouth':mouth,'spans':spans,'shots':shots,'lines':{n:list(v) for n,v in LINES.items()}},open(f'{out}/timeline.json','w'))
 print('\n'.join(f'{n:9s}{a:7.2f} - {b:6.2f}  ({b-a:.1f}s)' for n,a,b in shots))

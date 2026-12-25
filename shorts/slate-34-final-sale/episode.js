@@ -1,5 +1,5 @@
-// "Final Sale": Episode 2. Loaded after Episode 1's episode.js, which holds the cast, acting, captions and the Keeper.
-for(const k of Object.keys(SCENES)) if(!['keeper','black'].includes(k)) delete SCENES[k];
+// "Final Sale": Episode 2. Loaded after Episode 1's episode.js, which holds the cast, acting and captions.
+for(const k of Object.keys(SCENES)) if(!['black','news'].includes(k)) delete SCENES[k];
 SPOT.d=9;
 // Mannequins: ordinary people who, between turns, go stiff and plastic (the "plas" filter). The kids get the same filter later.
 const cheeks=fx=>[-1,1].map(d=>`<circle cx="${d*98+fx*.8}" cy="48" r="19" fill="#e58f86"/>`).join('');
@@ -56,13 +56,14 @@ const FEAR={eye:1.12,lid:0,brow:[16,-18],pin:1,mouth:'wobble'};
 // four mannequins in a line; o.x, o.gap, per-mannequin extras in o[i]
 const gang=(x,gap,y,s,o={})=>[4,3,2,1].map(i=>dummy(i,x+(i-1)*gap,y,s,{...o.all,...o[i]},o.live)).join('');
 
+Object.assign(NEWS,{head:'MALL CLOSED',tick:'DAD TRIES CONVERSATION  *  TEEN SEES SUN  *  PRETZELS FEARED LOST  *  ',pic:f=>`<rect x="-150" y="-90" width="300" height="240" fill="#d9783a" ${st()}/><text y="-30" text-anchor="middle" font-family="Lilita" font-size="70" fill="#f6efd9">MALL</text><rect x="-40" y="40" width="80" height="110" fill="#3a3040" ${st()}/>`+(f%8<5?`<path d="M-130 -110L130 150M130 -110L-130 150" ${st(26,'#c23b2e')}/>`:'')});
 Object.assign(SCENES,{
  hook(f,t){ const bl=NOW>SP.w1[1]+.2, X={w:120+Math.min(1,t/.8)*60-60,o:315,u:530,r:745,b:945}, p=t<.6?0:-.1;
    return {art:display(gang(180,240,1062,.8,{all:{pupil:[p,.6]},2:bl?{pupil:[0,.6],blink:f%12>5&&f%12<9,headTilt:12}:{},3:bl?{headTilt:-12,pupil:[-.3,.7]}:{}}))+kids(f,{y:1366,s:.66,u:{brow:[14,-10],...(bl?FEAR:{})},r:{mouth:M('r')}}),
      cam:NOW>SP.w1[1]+.12?[540,890,1.45]:[540,890,1],over:bl?'':outline(540,372,92,'#ff5a48','THEY TAKE TURNS.',22)}},
  title(f,t){ const n=Math.min(3,Math.floor(t*4)+1), sh=(x,y,r,w,z,col,tc)=>g(`translate(540 ${y}) rotate(${r})`,`<rect x="${-w/2}" y="-84" width="${w}" height="124" fill="${col}" ${st()}/><text text-anchor="middle" y="${z*.18}" font-family="Lilita" font-size="${z}" fill="${tc}">${x}</text>`);
    return {raw:`<rect width="1080" height="1920" fill="#7a3b66"/><circle cx="540" cy="880" r="420" fill="#f3c86a" ${st()}/><path d="M0 1240H1080V1920H0Z" fill="#c98f5a" ${st()}/>`+sh('EPISODE 2',640,2,330,58,P.red,P.cream)+sh('FINAL',800,-4,480,120,P.cream,P.red)+(n>1?sh('SALE',960,3,420,120,P.red,P.cream):'')}},
- walk(f,t){ const x=1500-t*430; return {art:hall(f*30)+g(`translate(${x} 1260)`,`<path d="M-60 0L0 -200L60 0" fill="none" ${st(12)}/><rect x="-120" y="-420" width="240" height="250" fill="${P.cream}" ${st(7)}/><text y="-350" text-anchor="middle" font-family="Lilita" font-size="50" fill="${P.red}">PLEASE</text><text y="-292" text-anchor="middle" font-family="Lilita" font-size="66" fill="${P.red}">READ</text><path d="M-86 -262H86M-86 -238H86M-86 -214H40" ${st(5,'#8f8b82')}/>`)+kids(f,{walk:15,all:{look:.6,pupil:[.3,0]},r:{armL:70,armR:80,mouth:'smile'}}),cam:[540,1050,1]}},
+ walk(f,t){ const x=1500-t*430; return {art:hall(f*30)+adult('mom',{x:1900-t*380,y:1262,s:.62,look:-.5,armR:120,mouth:f%10<5?'open':'small',tilt:f%4<2?3:-3})+puppet('slice',{x:620-t*380,y:1250,s:.52,mouth:'frown',brow:[10,-18],pupil:[0,.5]})+puppet('e3',{x:1200-t*380,y:1256,s:.55,armL:70,holdL:'pizza',mouth:f%8<4?'open':'rest',tilt:f%4<2?-4:4})+g(`translate(${x} 1260)`,`<path d="M-60 0L0 -200L60 0" fill="none" ${st(12)}/><rect x="-120" y="-420" width="240" height="250" fill="${P.cream}" ${st(7)}/><text y="-350" text-anchor="middle" font-family="Lilita" font-size="50" fill="${P.red}">PLEASE</text><text y="-292" text-anchor="middle" font-family="Lilita" font-size="66" fill="${P.red}">READ</text><path d="M-86 -262H86M-86 -238H86M-86 -214H40" ${st(5,'#8f8b82')}/>`)+kids(f,{walk:15,all:{look:.6,pupil:[.3,0]},r:{armL:70,armR:80,mouth:'smile'}}),cam:[540,1050,1]}},
  died(f,t){ return {art:hall(f*30)+kids(f,{walk:12,all:{look:.5}}),cam:who([['r1','r']],at('o'))}},
  close(f,t){ const dark=NOW>SP.a1[1]+.1, x=dark?Math.min(3,Math.floor((NOW-SP.a1[1]-.1)/.16)+1):0;
    return {art:hall(5200)+tint(['#fff','#e6dff0','#c8c2e2',NIGHT][x])+kids(f,{all:dark?{}:{look:.1,pupil:[0,-.7],brow:[10,0]},u:NOW>SP.u2[0]-.2?{hop:f%4<2?8:0,brow:[12,-18]}:{},b:on('b2')?{lid:.42}:{}})
@@ -79,7 +80,7 @@ Object.assign(SCENES,{
    return {art:shop()+tint(NIGHT)+puppet(NAME[k],{x:540,y:1105,s:1.75,...o,hop:(o.hop||0)*.6})+g(`translate(540 ${up?1330:1130}) rotate(${[-3,3,-2][i]})`,receipt(L)+[-1,1].map(d=>`<circle cx="${d*250}" cy="0" r="38" fill="${CAST[NAME[k]].mitt}" ${st()}/>`).join('')),cam:[540,960,1]}},
  clock(f,t){ const d=SH.clock[1]-SH.clock[0], s=Math.min(1,t/d); return {raw:clockArt(269.5,354+(Math.floor(t*2)%2?.6:0))+outline(540,1400,92,'#ff5a48','8:59',20)}},
  run(f,t){ return {art:hall(f*78)+tint(NIGHT)+kids(f,{walk:26,all:{...FEAR,look:.8,mouth:'gasp',armL:f%4<2?96:40,armR:f%4<2?40:96},w:{...FEAR,mouth:'small',lid:.15,look:.8,armR:70},b:{...FEAR,look:.8,mouth:on('b4')?M('b'):'ee',armL:f%4<2?96:40,armR:f%4<2?40:96}}),cam:[540+(f%2?6:-6),1080,on('b4')&&t<.7?1.25:1.02]}},
- gate(f,t){ const h=t<.45; return {art:exit(1)+tint(NIGHT)+kids(f,{all:{...FEAR,mouth:'wobble',hop:h?(f%2?14:0):0},b:{...FEAR,mouth:on('b5')?M('b'):'wobble',armL:f%4<2?100:70,armR:f%4<2?70:100}}),cam:t<.6?[540+(h&&f%2?9:0),1000,1]:at('b',2.1)}},
+ gate(f,t){ const h=t<.45; return {art:exit(1)+tint(NIGHT)+kids(f,{all:{...FEAR,mouth:'wobble',hop:h?(f%2?14:0):0},w:NOW>SP.w4[0]-.14?{lid:.4,mouth:M('w')}:{...FEAR,hop:h?(f%2?14:0):0},b:{...FEAR,mouth:on('b5')?M('b'):'wobble',armL:f%4<2?100:70,armR:f%4<2?70:100}}),cam:t<.6?[540+(h&&f%2?9:0),1000,1]:NOW>SP.w4[0]-.14?at('w',2.3):at('b',2.1)}},
  near(f,t){ const d=SH.near[1]-SH.near[0], q=Math.min(3,Math.floor(t/d*4)); return {art:hall(5200)+tint(NIGHT)+tint('#c9b4e0')+[3,4,2,1].map((i,j)=>dummy(i,540+[330,-330,-150,150][j]*(1+q*.12),1250+q*34+(j>1?30:0),[.55,.72,.95,1.2][q]*(j>1?1.1:.95),{pupil:[0,0],armL:[90,20,60,100][(i+q)%4],armR:[20,90,100,60][(i+q)%4],headTilt:[-12,10,-6,14][(i+q)%4],tilt:[-3,3,2,-4][(i+q)%4]})).join(''),cam:[540,1010,1]}},
  eat(f,t){ const E=NOW>SP.r3[1]+.12, n=Math.floor(f/2), len=Math.max(0,1-(NOW-SP.r3[1]-.3)/3.1), ch=i=>['ee','small','rest','ee'][(n+i)%4];
    const a=i=>E?{mouth:ch(i),brow:[6,10],headTilt:(n+i)%2?4:-4,hop:(n+i)%2?5:0,armL:44,pupil:[0,.3]}:{pin:1,eye:1.1,mouth:'wobble',brow:[14,-16]};
