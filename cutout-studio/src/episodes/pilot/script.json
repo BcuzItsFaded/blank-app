@@ -1,0 +1,269 @@
+{
+ "title": "Shear Luck",
+ "lines": [
+  {
+   "id": "n01",
+   "speaker": "narrator",
+   "text": "This is Shear Luck. The second best barbershop on this street.",
+   "voice": "en-GB-OliverNeural",
+   "rate": "-4%",
+   "pitch": "-14Hz"
+  },
+  {
+   "id": "n02",
+   "speaker": "narrator",
+   "text": "There are only two.",
+   "voice": "en-GB-OliverNeural",
+   "rate": "-4%",
+   "pitch": "-14Hz"
+  },
+  {
+   "id": "v01",
+   "speaker": "vince",
+   "text": "Vince's. Haircuts that aren't a crime.",
+   "voice": "en-US-SteffanNeural",
+   "rate": "-4%",
+   "pitch": "-6Hz"
+  },
+  {
+   "id": "n03",
+   "speaker": "narrator",
+   "text": "Dez trained at the finest barber school in the state.",
+   "voice": "en-GB-OliverNeural",
+   "rate": "-4%",
+   "pitch": "-14Hz"
+  },
+  {
+   "id": "n04",
+   "speaker": "narrator",
+   "text": "He did not finish.",
+   "voice": "en-GB-OliverNeural",
+   "rate": "-4%",
+   "pitch": "-14Hz"
+  },
+  {
+   "id": "n05",
+   "speaker": "narrator",
+   "text": "The next morning, Walter wore it to work.",
+   "voice": "en-GB-OliverNeural",
+   "rate": "-4%",
+   "pitch": "-14Hz"
+  },
+  {
+   "id": "b01",
+   "speaker": "boss",
+   "text": "Walter. Lose the hat.",
+   "voice": "en-US-MichelleNeural",
+   "rate": "-4%",
+   "pitch": "-12Hz"
+  },
+  {
+   "id": "b02",
+   "speaker": "boss",
+   "text": "Put it back.",
+   "voice": "en-US-MichelleNeural",
+   "rate": "-16%",
+   "pitch": "-16Hz"
+  },
+  {
+   "id": "n06",
+   "speaker": "narrator",
+   "text": "That night, Walter could not sleep.",
+   "voice": "en-GB-OliverNeural",
+   "rate": "-4%",
+   "pitch": "-14Hz"
+  },
+  {
+   "id": "w01",
+   "speaker": "walter",
+   "text": "Stupid [forking] propeller.",
+   "voice": "en-US-RogerNeural",
+   "rate": "-8%",
+   "pitch": "+2Hz"
+  },
+  {
+   "id": "n07",
+   "speaker": "narrator",
+   "text": "One week later, it snowed.",
+   "voice": "en-GB-OliverNeural",
+   "rate": "-4%",
+   "pitch": "-14Hz"
+  },
+  {
+   "id": "d01",
+   "speaker": "dez",
+   "text": "Told you! Winter's coming!",
+   "voice": "en-US-BrianNeural",
+   "rate": "+4%",
+   "pitch": "+24Hz"
+  },
+  {
+   "id": "n08",
+   "speaker": "narrator",
+   "text": "It is still July.",
+   "voice": "en-GB-OliverNeural",
+   "rate": "-4%",
+   "pitch": "-14Hz"
+  },
+  {
+   "id": "d02",
+   "speaker": "dez",
+   "text": "Who said that?",
+   "voice": "en-US-BrianNeural",
+   "rate": "+4%",
+   "pitch": "+24Hz"
+  },
+  {
+   "id": "m01",
+   "speaker": "mom",
+   "text": "My son has picture day tomorrow. No mistakes.",
+   "voice": "en-US-AriaNeural",
+   "rate": "+4%",
+   "pitch": "+0Hz"
+  },
+  {
+   "id": "k01",
+   "speaker": "kid",
+   "text": "My mom says you're cheap.",
+   "voice": "en-US-AnaNeural",
+   "rate": "+0%",
+   "pitch": "+10Hz"
+  },
+  {
+   "id": "d03",
+   "speaker": "dez",
+   "text": "Kid, I'm a professional.",
+   "voice": "en-US-BrianNeural",
+   "rate": "+4%",
+   "pitch": "+24Hz"
+  },
+  {
+   "id": "d04",
+   "speaker": "dez",
+   "text": "Nooooo!",
+   "voice": "en-US-BrianNeural",
+   "rate": "-50%",
+   "pitch": "-30Hz"
+  },
+  {
+   "id": "k02",
+   "speaker": "kid",
+   "text": "Again! Again!",
+   "voice": "en-US-AnaNeural",
+   "rate": "+0%",
+   "pitch": "+10Hz"
+  },
+  {
+   "id": "m02",
+   "speaker": "mom",
+   "text": "You [forking] [shirt] for brains! My son looks like a [forking] cinnamon roll! You can take those clippers, and [shove] them right up your [forking] [bucket], you [ducking] [forking] [shirt] [forking] [forker]! Have a nice day.",
+   "voice": "en-US-AriaNeural",
+   "rate": "+16%",
+   "pitch": "+14Hz"
+  },
+  {
+   "id": "d05",
+   "speaker": "dez",
+   "text": "So, same time next week?",
+   "voice": "en-US-BrianNeural",
+   "rate": "+4%",
+   "pitch": "+24Hz"
+  },
+  {
+   "id": "i01",
+   "speaker": "inspector",
+   "text": "Health inspector. We got an anonymous tip.",
+   "voice": "en-US-EricNeural",
+   "rate": "+0%",
+   "pitch": "-4Hz"
+  },
+  {
+   "id": "i02",
+   "speaker": "inspector",
+   "text": "Is that a pigeon?",
+   "voice": "en-US-EricNeural",
+   "rate": "+0%",
+   "pitch": "-4Hz"
+  },
+  {
+   "id": "d06",
+   "speaker": "dez",
+   "text": "That's my two o'clock.",
+   "voice": "en-US-BrianNeural",
+   "rate": "+4%",
+   "pitch": "+24Hz"
+  },
+  {
+   "id": "i03",
+   "speaker": "inspector",
+   "text": "This shop is finished!",
+   "voice": "en-US-EricNeural",
+   "rate": "+0%",
+   "pitch": "-4Hz"
+  },
+  {
+   "id": "i04",
+   "speaker": "inspector",
+   "text": "My hair!",
+   "voice": "en-US-EricNeural",
+   "rate": "+10%",
+   "pitch": "+40Hz"
+  },
+  {
+   "id": "i05",
+   "speaker": "inspector",
+   "text": "Stolen hair? A pigeon? Shut it down!",
+   "voice": "en-US-EricNeural",
+   "rate": "+0%",
+   "pitch": "-4Hz"
+  },
+  {
+   "id": "v02",
+   "speaker": "vince",
+   "text": "Oh, [fork].",
+   "voice": "en-US-SteffanNeural",
+   "rate": "-4%",
+   "pitch": "-6Hz"
+  },
+  {
+   "id": "n09",
+   "speaker": "narrator",
+   "text": "And that is how Shear Luck became the best barbershop on this street.",
+   "voice": "en-GB-OliverNeural",
+   "rate": "-4%",
+   "pitch": "-14Hz"
+  },
+  {
+   "id": "d07",
+   "speaker": "dez",
+   "text": "Seriously, who is that?",
+   "voice": "en-US-BrianNeural",
+   "rate": "+4%",
+   "pitch": "+24Hz"
+  },
+  {
+   "id": "n10",
+   "speaker": "narrator",
+   "text": "I went to drama school for this.",
+   "voice": "en-GB-OliverNeural",
+   "rate": "-10%",
+   "pitch": "-20Hz"
+  },
+  {
+   "id": "g01",
+   "speaker": "gus",
+   "text": "Gorgeous.",
+   "voice": "en-US-ChristopherNeural",
+   "rate": "-6%",
+   "pitch": "-24Hz"
+  },
+  {
+   "id": "g02",
+   "speaker": "gus",
+   "text": "Oh, [shirt].",
+   "voice": "en-US-ChristopherNeural",
+   "rate": "-6%",
+   "pitch": "-24Hz"
+  }
+ ]
+}

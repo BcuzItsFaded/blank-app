@@ -1,4 +1,5 @@
-export const FPS = 24;
+/** Frames actually drawn. The export repeats each one to make a standard 24 fps file. */
+export const FPS = 12;
 /** Puppets are posed on twos: 12 distinct poses a second, whatever the video frame rate. */
 export const POSE = 12;
 

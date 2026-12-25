@@ -1,11 +1,13 @@
 import React from "react";
 import { rnd } from "../engine/motion";
 import { Cut, Letters, oval, rect } from "../rig/Paper";
+import { Pigeon } from "../rig/Pigeon";
+import { Precip, Weather } from "./Weather";
 
 export const FLOOR = 930;
 
 /** Everything passing the shop window. Slow traffic, one determined pigeon. */
-const Street: React.FC<{ t: number }> = ({ t }) => {
+const Street: React.FC<{ t: number; bird: boolean; weather?: Weather }> = ({ t, bird: showBird, weather }) => {
   const car = ((t * 210 + 260) % 1500) - 400, bird = 330 + Math.floor(t * 1.5) * 14 % 300;
   return (
     <g>
@@ -18,9 +20,11 @@ const Street: React.FC<{ t: number }> = ({ t }) => {
         <Cut d="M-26,-56 H28 L42,-34 H-42z" fill="#dff2f5" lift={0} />
         <Cut d={oval(-48, 0, 18)} fill="#2e2a30" lift={0} /><Cut d={oval(50, 0, 18)} fill="#2e2a30" lift={0} />
       </g>
-      <g transform={`translate(${bird} ${552 - (Math.floor(t * 3) % 2) * 5})`}>
+      {weather === "snow" && <path d="M250,450h440v26h-440z M250,556h440v14h-440z M250,360h70v8h-70z M320,310h90v8h-90z M470,290h100v8h-100z" fill="#fbf8ee" />}
+      {showBird && <g transform={`translate(${bird} ${552 - (Math.floor(t * 3) % 2) * 5})`}>
         <Cut d="M-22,0 Q-24,-22 0,-24 Q8,-40 20,-34 L30,-28 L19,-24 Q18,0 -4,2z" fill="#8a8fa8" lift={3} /><circle cx={16} cy={-30} r={2.6} fill="#17111a" />
-      </g>
+      </g>}
+      {weather && <Precip kind={weather} t={t} x={250} y={230} w={440} h={340} n={46} />}
     </g>
   );
 };
@@ -50,7 +54,8 @@ const Style: React.FC<{ x: number; name: string; hair: string; skin: string; fil
   </g>
 );
 
-export const Barbershop: React.FC<{ t: number; doorOpen?: number; children?: React.ReactNode }> = ({ t, doorOpen = 0, children }) => {
+export type ShopProps = { t: number; doorOpen?: number; weather?: Weather; bird?: "street" | "sill" | "none"; atWindow?: React.ReactNode; children?: React.ReactNode };
+export const Barbershop: React.FC<ShopProps> = ({ t, doorOpen = 0, weather, bird = "street", atWindow, children }) => {
   const fan = [1, 0.62, 0.1, -0.5, -0.92, -0.5, 0.1, 0.62][Math.floor(t * 12) % 8];
   return (
     <g>
@@ -77,7 +82,7 @@ export const Barbershop: React.FC<{ t: number; doorOpen?: number; children?: Rea
       {/* window */}
       <Cut d={rect(226, 206, 488, 388)} fill="#f4ead2" lift={8} />
       <clipPath id="pane"><path d={rect(250, 230, 440, 340)} /></clipPath>
-      <g clipPath="url(#pane)"><Street t={t} /></g>
+      <g clipPath="url(#pane)"><Street t={t} bird={bird === "street"} weather={weather} />{bird === "sill" && <Pigeon x={575} y={574} scale={1.45} dir={1} t={t} />}{atWindow}</g>
       <Cut d={rect(462, 226, 16, 348)} fill="#f4ead2" lift={3} />
       <g transform="translate(470 292) scale(-1 1)"><Letters x={0} y={0} size={42} fill="#d8402f" rot={2}>SHEAR LUCK</Letters></g>
       {/* clock */}
@@ -119,7 +124,7 @@ export const BarberChair: React.FC<{ x: number }> = ({ x }) => (
 );
 
 /** Establishing shot. Same shop, same colours, seen from across the road. */
-export const Exterior: React.FC<{ t: number; children?: React.ReactNode }> = ({ t, children }) => (
+export const Exterior: React.FC<{ t: number; snow?: boolean; car?: boolean; children?: React.ReactNode }> = ({ t, snow, car = true, children }) => (
   <g>
     <Cut d={rect(-900, -1200, 3800, 2100)} fill="#8fd0e8" lift={0} />
     {[[260, 90, 1], [1540, -30, 1.25], [820, -330, 1.5], [1180, 60, 0.7]].map(([x, y, s], i) => <Cut key={i} d="M-120,30 Q-150,-14 -96,-26 Q-80,-76 -26,-58 Q10,-96 56,-58 Q112,-62 106,-20 Q150,-4 118,30z" fill="#fbf8ee" lift={8} transform={`translate(${x + Math.floor(t * 12) * 1.4} ${y}) scale(${s})`} />)}
@@ -137,11 +142,13 @@ export const Exterior: React.FC<{ t: number; children?: React.ReactNode }> = ({ 
     <Cut d={rect(-900, 852, 3800, 120)} fill="#d6cfc0" lift={0} />{[...Array(24)].map((_, i) => <path key={i} d={`M${-860 + i * 160},852 l-14,120`} stroke="#b8b0a2" strokeWidth={5} />)}
     <Cut d={rect(-900, 962, 3800, 22)} fill="#efe9db" lift={5} /><Cut d={rect(-900, 984, 3800, 1100)} fill="#66626f" lift={0} />
     {[...Array(15)].map((_, i) => <Cut key={i} d={rect(-880 + i * 260, 1130, 150, 20)} fill="#f2d873" lift={0} />)}
+    {snow && <g><Cut d="M-900,856 Q-700,838 -500,852 T-100,850 T300,852 T700,848 T1100,852 T1500,848 T1900,852 T2300,848 T2900,852 V978 H-900z" fill="#fbf8ee" lift={0} /><Cut d="M370,134 Q500,104 700,118 T1100,112 T1550,134 L1540,146 H380z" fill="#fbf8ee" lift={4} /><Cut d="M536,398 Q700,374 860,384 T1104,398 L1100,408 H540z" fill="#fbf8ee" lift={4} /></g>}
     {children}
-    <g transform={`translate(${-260 + t * 620} ${1090 + (Math.floor(t * 8) % 2) * 4}) scale(1.9)`}>
+    {car && <g transform={`translate(${-260 + t * 620} ${1090 + (Math.floor(t * 8) % 2) * 4}) scale(1.9)`}>
       <Cut d="M-120,0 V-42 Q-116,-56 -84,-58 L-52,-100 H50 L84,-56 Q122,-52 122,-26 V0z" fill="#4d8fd6" lift={7} /><Cut d="M-44,-92 H-2 V-58 H-70z M8,-92 H44 L70,-58 H8z" fill="#dff2f5" lift={0} />
       <Cut d={oval(-68, 0, 25)} fill="#2e2a30" lift={0} /><Cut d={oval(-68, 0, 10)} fill="#c9ced6" lift={0} /><Cut d={oval(72, 0, 25)} fill="#2e2a30" lift={0} /><Cut d={oval(72, 0, 10)} fill="#c9ced6" lift={0} />
       <Cut d={oval(114, -30, 9)} fill="#fbe9a8" lift={0} />
-    </g>
+    </g>}
+    {snow && <Precip kind="snow" t={t} x={-300} y={-600} w={3100} h={2000} n={230} />}
   </g>
 );

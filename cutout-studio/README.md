@@ -2,7 +2,8 @@
 
 A paper-cutout sitcom engine: Remotion, React, TypeScript and SVG puppets. All characters, sets and sound effects are original.
 
-The included episode, `src/episodes/demo`, is a short sample called "Little Off The Top".
+- `src/episodes/pilot`: "Shear Luck", a full episode of about 3 minutes 15 seconds.
+- `src/episodes/demo`: "Little Off The Top", the original haircut sketch, which the pilot reuses.
 
 ## Run it
 
@@ -10,7 +11,8 @@ The included episode, `src/episodes/demo`, is a short sample called "Little Off 
 npm install
 npm run studio      # preview and scrub in the browser
 npm run render      # both MP4s into out/ (needs ffmpeg)
-SCALE=0.4 node tools/render.mjs Wide      # fast draft
+npm run extras      # thumbnails and short clips, after rendering
+SCALE=0.4 node tools/render.mjs PilotWide      # fast draft
 ```
 
 ## Where things live
@@ -21,9 +23,13 @@ SCALE=0.4 node tools/render.mjs Wide      # fast draft
 | `src/rig/Paper.tsx` | One piece of cut paper: colour, grain, edge, shadow |
 | `src/sets/` | Backgrounds and their moving parts |
 | `src/engine/timeline.ts` | Lays out shots; dialogue shots take their length from the audio |
-| `src/episodes/demo/script.json` | Dialogue |
-| `src/episodes/demo/beats.ts` | Shot list, with separate 16:9 and 9:16 framing, and sound cues |
-| `src/episodes/demo/direction.ts` | Acting, shot by shot |
+| `src/engine/Soundtrack.tsx` | Voices, sound cues and music |
+| `src/episodes/*/script.json` | Dialogue |
+| `src/episodes/*/beats.ts` | Shot list, with separate 16:9 and 9:16 framing, and sound cues |
+| `src/episodes/pilot/scenes.tsx`, `src/episodes/demo/direction.ts` | Acting, shot by shot |
+| `src/episodes/*/cast.tsx` | Character designs |
+| `tools/render.mjs` | Rendering, plus the deep-color grade (`GRADE`) |
+| `tools/make_music.py`, `tools/make_crowd.py` | Music, sound effects and laugh track |
 
 ## Bleep a word
 
@@ -32,6 +38,6 @@ Put it in brackets in `script.json`: `"Give me the [forking] mirror."` The word 
 ## Use real voiceovers
 
 1. Put each recording in `public/demo/vo/`, named after its line id (for example `01_walter.wav`), and delete the temporary `.mp3` for that line.
-2. Run `python3 tools/analyze_audio.py demo` (needs numpy and ffmpeg).
+2. Run `python3 tools/analyze_audio.py demo` (needs numpy and ffmpeg). For the pilot's own lines, use `public/pilot/vo/` and `pilot` instead.
 
 That rebuilds the mouth movement, evens out the volume and re-times the shots. The temporary voices come from `tools/make_voices.py`, which uses Microsoft Edge text-to-speech; replace them before publishing.

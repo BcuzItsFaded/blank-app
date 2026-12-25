@@ -9,6 +9,8 @@ export type Shot = {
   /** when to snap in, and how far: the "sudden realisation" zoom */
   snap?: { at: number; to: number };
   shake?: { at: number; for: number; amount: number };
+  /** steady camera drift, world units per second */
+  pan?: [number, number];
 };
 export type Sfx = { name: string; at: number; vol?: number };
 export type Beat = {
@@ -18,6 +20,10 @@ export type Beat = {
   /** length of a silent beat, seconds */
   dur?: number;
   shot: Shot; sfx?: Sfx[];
+  /** changes of camera inside the beat, so one line can play over several shots */
+  cuts?: { at: number; shot: Shot }[];
+  /** which set to draw */
+  scene?: string;
 };
 export type Voices = Record<string, { file: string; start: number; end: number; gain: number; mouth: string; bleeps: number[][] }>;
 export type Line = { id: string; speaker: string; text: string };

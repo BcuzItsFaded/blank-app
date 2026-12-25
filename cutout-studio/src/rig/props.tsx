@@ -29,8 +29,8 @@ export const Newspaper: React.FC = () => (
     <path d="M24,26h104M24,42h104M24,58h104M24,74h62" stroke="#8d8679" strokeWidth={6} />
   </g>
 );
-export const Tuft: React.FC<{ s?: number }> = ({ s = 1 }) => (
-  <g transform={`scale(${s})`}><Cut d="M-52,22 C-72,0 -50,-20 -40,-14 C-40,-44 -8,-48 2,-26 C16,-52 50,-36 44,-10 C66,-8 62,20 48,24 L30,14 L16,28 L0,14 L-16,28 L-32,14z" fill="#e0752d" lift={5} /></g>
+export const Tuft: React.FC<{ s?: number; fill?: string }> = ({ s = 1, fill = "#e0752d" }) => (
+  <g transform={`scale(${s})`}><Cut d="M-52,22 C-72,0 -50,-20 -40,-14 C-40,-44 -8,-48 2,-26 C16,-52 50,-36 44,-10 C66,-8 62,20 48,24 L30,14 L16,28 L0,14 L-16,28 L-32,14z" fill={fill} lift={5} /></g>
 );
 export const Beanie: React.FC<{ t: number }> = ({ t }) => (
   <g>

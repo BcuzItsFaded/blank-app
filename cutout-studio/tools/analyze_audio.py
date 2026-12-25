@@ -64,7 +64,10 @@ for f in sorted(vo.iterdir()):
     body = x[loud[0] * win:(loud[-1] + 1) * win]
     active = np.sqrt((body[np.abs(body) > 0.004] ** 2).mean())
     gain = round(float(min(0.14 / active, 0.98 / np.abs(body).max() * 1.4, 4)), 3)  # every speaker equally loud
-    spans = bleeps.get(f.stem, [])
+    spans = []
+    for s, e in sorted(bleeps.get(f.stem, [])):  # back-to-back swears become one long bleep
+        if spans and s - spans[-1][1] < 0.08: spans[-1][1] = e
+        else: spans.append([s, e])
     result[f.stem] = {"file": censor(f, f.stem, spans, gain) if spans else f"{ep}/vo/{f.name}", "bleeps": spans, "start": round(float(loud[0] / FPS), 3), "end": round(float((loud[-1] + 1) / FPS), 3), "gain": gain, "mouth": "".join(keys)}
     print(f"{f.stem:12} {result[f.stem]['start']:.2f}-{result[f.stem]['end']:.2f}s  {result[f.stem]['mouth']}")
 (root / "src/episodes" / ep / "voices.json").write_text(json.dumps(result, indent=1) + "\n")
