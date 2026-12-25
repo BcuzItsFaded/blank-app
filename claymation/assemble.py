@@ -32,10 +32,10 @@ if missing:
 with tempfile.TemporaryDirectory() as tmp:
     for k, p in enumerate(files):
         os.symlink(p, os.path.join(tmp, f"{k:05d}.png"))
-    vf = (f"scale={w}:{h}:flags=lanczos,unsharp=5:5:0.45:3:3:0,"
-          "eq=contrast=1.03:saturation=1.04,vignette=PI/5.5,noise=alls=5:allf=t,"
+    vf = (f"scale={w}:{h}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv444p,unsharp=5:5:0.45:3:3:0,"
+          "eq=contrast=1.03:saturation=1.04,vignette=PI/11,noise=alls=5:allf=t,"
           f"fps=30,fade=t=in:st=0:d=0.5,fade=t=out:st={total - 0.8}:d=0.8,format=yuv420p")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", f"12/{a.step}", "-i", os.path.join(tmp, "%05d.png"), "-i", a.audio,
-                    "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-r", "30", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                    "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-profile:v", "high", "-r", "30", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                     "-c:a", "aac", "-b:a", "256k", "-t", str(total), "-movflags", "+faststart", a.out], check=True)
 print("wrote", a.out, "exposures", len(files), "length", total)
