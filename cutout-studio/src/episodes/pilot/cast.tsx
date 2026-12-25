@@ -39,7 +39,7 @@ export const VINCE: Spec = {
     <path d="M-34,-232 Q0,-150 34,-232" fill="none" stroke="#e8bf3a" strokeWidth={9} strokeLinecap="round" /><Cut d={oval(0, -182, 13)} fill="#e8bf3a" lift={3} /></g>,
 };
 export const MOM: Spec = {
-  id: "mom", seed: 41, skin: "#cf9570", lid: "#8f5fa8", ear: "#c08560",
+  id: "mom", seed: 41, skin: "#cf9570", lid: "#8f5fa8", lowLid: "#b97c58", ear: "#c08560",
   head: "M-104,-40 Q-100,-112 0,-112 Q100,-112 104,-40 Q112,60 60,100 Q0,124 -60,100 Q-112,60 -104,-40z",
   brow: { fill: "#3c1f33", w: 56, h: 11 }, iris: "#7a4a24", eyeGap: 42, eye: [34, 39], eyeY: -8, mouthY: 70, nose: nose("#b97c58", 0.7),
   body: "M-72,-226 Q0,-248 72,-226 L112,-56 Q0,-40 -112,-56z", bodyFill: "#d99a2b", shoulder: [76, -198], sleeve: "#d99a2b", cuff: "#8c2f4a", pants: "#3a3550", shoes: "#8c2f4a",

@@ -1,4 +1,4 @@
-import { Music } from "../../engine/Soundtrack";
+import { cueList, Music } from "../../engine/cues";
 import { Beat, Line, place, Sfx, Voices } from "../../engine/timeline";
 import { beats as cutBeats, voices as cutVoices } from "../demo/beats";
 import cutScript from "../demo/script.json";
@@ -97,3 +97,4 @@ export const placed = place(beats, lines, voices);
 export const totalFrames = placed.reduce((n, b) => n + b.frames, 0);
 /** Stand-alone moments for posting: [name, first beat, last beat] */
 export const clips = [["the-haircut", "topPlease", "nowBroken"], ["lose-the-hat", "office", "putBack"], ["cinnamon-roll", "picture", "sameTime"], ["two-oclock-pigeon", "inspect", "closed"]] as const;
+export const cues = cueList(placed, voices, music);

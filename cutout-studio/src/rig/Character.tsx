@@ -34,7 +34,7 @@ export type Pose = {
   flags?: Record<string, number | boolean | undefined>;
 };
 export type Spec = {
-  id: string; seed: number; skin: string; lid: string; ear: string;
+  id: string; seed: number; skin: string; lid: string; /** bottom lid, when the top one wears makeup */ lowLid?: string; ear: string;
   head: string; earY?: number; brow: { fill: string; w: number; h: number };
   iris: string; eyeGap: number; eye: [number, number]; eyeY: number; mouthY: number; mouthScale?: number;
   nose: { d: string; fill: string };
@@ -76,7 +76,7 @@ const Mouth: React.FC<{ k: string; rest: MoodDef["rest"]; id: string }> = ({ k, 
 
 /** The TV blur, done in paper: a grid of squares reshuffled on every pose. */
 const Mosaic: React.FC<{ s: Spec; time: number }> = ({ s, time }) => {
-  const n = Math.round(time * 12), c = [s.skin, s.lid, s.ear, DARK, "#fbf6e9", s.skin, s.lid, "#c9717a"], z = 21;
+  const n = Math.round(time * 12), under = s.lowLid ?? s.lid, c = [s.skin, under, s.ear, DARK, "#fbf6e9", s.skin, under, "#c9717a"], z = 21;
   return <g>{[...Array(24)].map((_, i) => <Cut key={i} d={rect((i % 6) * z - 3 * z, Math.floor(i / 6) * z - 2 * z, z + 0.5, z + 0.5)} fill={c[Math.floor(rnd(n * 31 + i * 7 + s.seed) * c.length)]} lift={i > 17 ? 4 : 0} />)}</g>;
 };
 
@@ -93,7 +93,7 @@ const Eye: React.FC<{ s: Spec; m: MoodDef; side: number; turn: number; look: [nu
         <circle cx={px} cy={py} r={16 * Math.max(m.pupil, 0.5)} fill={s.iris} />
         <circle cx={px} cy={py} r={9.5 * m.pupil} fill="#17111a" />
         <rect x={-80} y={-ry - 60} width={160} height={60 + 2 * ry * lid} fill={s.lid} transform={`rotate(${tilt})`} />
-        {m.low > 0 && !shut && <rect x={-80} y={ry - 2 * ry * m.low} width={160} height={80} fill={s.lid} />}
+        {m.low > 0 && !shut && <rect x={-80} y={ry - 2 * ry * m.low} width={160} height={80} fill={s.lowLid ?? s.lid} />}
       </g>
       {lid >= 1 && <path d={`M${-rx * 0.86},${ry * 0.35} Q0,${ry * 1.05} ${rx * 0.86},${ry * 0.35}`} fill="none" stroke="#17111a" strokeWidth={5} strokeLinecap="round" />}
     </g>

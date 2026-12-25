@@ -1,3 +1,4 @@
+import { cueList } from "../../engine/cues";
 import { Beat, place, Voices } from "../../engine/timeline";
 import script from "./script.json";
 import voicesJson from "./voices.json";
@@ -35,3 +36,4 @@ export const beats: Beat[] = [
 ];
 export const placed = place(beats, script.lines, voices);
 export const totalFrames = placed.reduce((n, b) => n + b.frames, 0);
+export const cues = cueList(placed, voices);
