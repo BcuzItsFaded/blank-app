@@ -3,6 +3,7 @@
 A paper-cutout sitcom engine: Remotion, React, TypeScript and SVG puppets. All characters, sets and sound effects are original.
 
 - `src/episodes/pilot`: "Shear Luck", a full episode of about 3 minutes 15 seconds.
+- `src/episodes/ep2`: "The New Guy", episode 2, about 2 minutes 10 seconds. Render with `node tools/render.mjs Ep2Wide` and `Ep2Tall`, then `node tools/extras.mjs ep2`.
 - `src/episodes/demo`: "Little Off The Top", the original haircut sketch, which the pilot reuses.
 
 ## Run it

@@ -14,10 +14,10 @@ import { voices } from "./beats";
 import { BOSS, DEZ_SHIRT, GUS_GLUE, INSPECTOR, KID, MOM, VINCE, WALTER_WORK } from "./cast";
 
 export type Ctx = { b: Placed; t: number; T: number; all: Placed[]; tall: boolean };
-const arm = (shoulder: number, elbow: number, prop?: React.ReactNode, propAngle = 0): Arm => ({ shoulder, elbow, prop, propAngle });
-const REST = { armL: arm(12, 8), armR: arm(12, 8) }, HIPS = { armL: arm(46, -92), armR: arm(46, -92) };
-const swing = (t: number, k = 9) => ({ armL: arm(24 + Math.sin(t * k) * 30, 40), armR: arm(24 - Math.sin(t * k) * 30, 40) });
-const flail = (t: number) => ({ armL: arm(140 + Math.sin(t * 22) * 22, 20), armR: arm(140 - Math.sin(t * 22) * 22, 20) });
+export const arm = (shoulder: number, elbow: number, prop?: React.ReactNode, propAngle = 0): Arm => ({ shoulder, elbow, prop, propAngle });
+export const REST = { armL: arm(12, 8), armR: arm(12, 8) }, HIPS = { armL: arm(46, -92), armR: arm(46, -92) };
+export const swing = (t: number, k = 9) => ({ armL: arm(24 + Math.sin(t * k) * 30, 40), armR: arm(24 - Math.sin(t * k) * 30, 40) });
+export const flail = (t: number) => ({ armL: arm(140 + Math.sin(t * 22) * 22, 20), armR: arm(140 - Math.sin(t * 22) * 22, 20) });
 /** Speech for one character: mouth, bleep cover, and a nod while talking. */
 const say = ({ b, t }: Ctx, who: string): Partial<Pose> => ({ mouth: mouthAt(b, who, t, voices), censored: bleepAt(b, who, t, voices), tilt: b.speaker === who ? Math.sin(t * 7) * 2.5 : 0 });
 const done = (b: Placed, all: Placed[], id: string) => b.from > all.find((x) => x.id === id)!.from;

@@ -25,7 +25,7 @@ export const Pilot: React.FC = () => (
   </AbsoluteFill>
 );
 
-const Shout: React.FC<{ x: number; y: number; size: number; fill: string; rot: number; children: string }> = ({ x, y, size, fill, rot, children }) => (
+export const Shout: React.FC<{ x: number; y: number; size: number; fill: string; rot: number; children: string }> = ({ x, y, size, fill, rot, children }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot})`} fontFamily="Cutout" fontSize={size} textAnchor="middle"><text x={9} y={13} fill="#1a1020" opacity={0.45} stroke="#1a1020" strokeWidth={size * 0.16} strokeLinejoin="round">{children}</text><text fill={fill} stroke="#1a1020" strokeWidth={size * 0.16} strokeLinejoin="round" paintOrder="stroke">{children}</text></g>
 );
 export const Thumbnail: React.FC = () => {
