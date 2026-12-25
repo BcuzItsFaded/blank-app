@@ -37,7 +37,19 @@ class Stage:
     def __init__(s): s.set = None
     def open(s, which):
         if s.set == which: return
-        bpy.ops.wm.open_mainfile(filepath=f"{ROOT}/build/set/{which}.blend"); import addon_utils; addon_utils.enable("cycles"); s.set = which; s.o = bpy.data.objects; s.cast = {}; s.cam = Cam(); s.dp = dust(None); s.setobj = {o.name: o.hide_render for o in s.o}; s.nclone = 0; s.mats = {}; s.base = {o.name: (tuple(o.location), tuple(o.scale), tuple(o.rotation_euler)) for o in s.o}
+        bpy.ops.wm.open_mainfile(filepath=f"{ROOT}/build/set/{which}.blend"); import addon_utils; addon_utils.enable("cycles"); s.set = which; s.o = bpy.data.objects; s.tallsky(); s.firecol(); s.cast = {}; s.cam = Cam(); s.dp = dust(None); s.setobj = {o.name: o.hide_render for o in s.o}; s.nclone = 0; s.mats = {}; s.base = {o.name: (tuple(o.location), tuple(o.scale), tuple(o.rotation_euler)) for o in s.o}
+    def firecol(s):
+        for n, c, e in (("FireA", (1, .42, .015), 2.6), ("FireB", (1, .19, .004), 1.9)):
+            m = bpy.data.materials.get(n)
+            if m:
+                for k in m.node_tree.nodes:
+                    if k.type == 'EMISSION': k.inputs["Color"].default_value = (*c, 1); k.inputs["Strength"].default_value = e
+    def tallsky(s, k=2.3):
+        s.skyk = k; o = s.o.get("sky")
+        if o:
+            z0 = min(v.co.z for v in o.data.vertices)
+            for v in o.data.vertices: v.co.z = z0 + (v.co.z - z0) * k; v.co.x *= 1.35
+            o.data.update()
     def need(s, names):
         for src in names:
             if src in s.cast: continue
@@ -61,12 +73,16 @@ class Stage:
     # ---- start of a shot
     def begin(s):
         for p in s.cast.values(): s.vis(p, False)
+        for p in s.cast.values():
+            for o in p.j.values():
+                if o.type == 'MESH' and o.material_slots and o.material_slots[0].link == 'OBJECT': o.material_slots[0].link = 'DATA'
         for o in list(s.o):
             if o.name.startswith("LX") or o.name.startswith("TMP"): bpy.data.objects.remove(o)
         for n, h in s.setobj.items():
             if n in s.o: s.o[n].hide_render = h; s.o[n].location, s.o[n].scale = s.base[n][0], s.base[n][1]; s.o[n].rotation_euler = s.base[n][2]
         for o in s.o:
             if o.type == 'LIGHT': o.data.energy = 0
+        if "dust" in s.o: s.o["dust"].hide_render = True
         s.on = []; s.dustk = 1.0; s.stz = 7.0
     def vis(s, p, v):
         for k, o in p.j.items(): o.hide_render = (not v) or bool(o.get("off"))
@@ -105,27 +121,27 @@ class Stage:
     def sky(s, lo, mid, hi, st=1.0, m=.45):
         t = bpy.data.materials["Sky2"].node_tree; r = t.nodes["ramp"].color_ramp
         for e, c in zip(r.elements, (lo, mid, hi)): e.color = (*c, 1)
-        r.elements[1].position = m; set_glow(bpy.data.materials["Sky2"], st)
+        r.elements[1].position = m / s.skyk; r.elements[2].position = 1 / s.skyk; set_glow(bpy.data.materials["Sky2"], st)
     def world(s, c, k): world(c, k)
     def lamp(s, name, loc, k=1.0, f=1.0, on=True):
         s.tree(name, on); s.o[name].location = loc; l = s.o[name + ".light"]; l.data.energy = 30 * k * f
     def fires(s, name, t, k=1.0):
         e = s.o[name]
         for i, c in enumerate(e.children): z = .72 + .38 * abs(sway(t + i * .37, i, 1.6)); c.scale = (k, k, k * z); c.rotation_euler = (.16 * sway(t, i, 1.4), .16 * sway(t, i + 3, 1.3), i * 1.3 + t * .5)
-    def dust(s, t, c=(0, 0, 1), k=1.0): s.o["dust"].location = c; s.o["dust"].scale = (k,) * 3; update_dust(s.o["dust"], t, s.dp)
+    def dust(s, t, c=(0, 0, 1), k=1.0): s.o["dust"].hide_render = False; s.o["dust"].location = c; s.o["dust"].scale = (k,) * 3; update_dust(s.o["dust"], t, s.dp)
     def flow(s, mat, x, y, z=0): m = bpy.data.materials[mat]; m.node_tree.nodes[m["_map"]].inputs["Location"].default_value = (x, y, z)
     def mat(s, k, fn):
         if k not in s.mats: s.mats[k] = fn()
         return s.mats[k]
     def flames(s, n=70, seed=1):
         """dragon fire: silk tongues thrown along a direction"""
-        A = [s.mat("fA", lambda: ghost("BrA", (1, .62, .16), .55, 13)), s.mat("fB", lambda: ghost("BrB", (1, .30, .04), .45, 8)), s.mat("fC", lambda: ghost("BrC", (.85, .09, .015), .32, 4))]; r = np.random.default_rng(seed); v, f = lathe([(0, -.5), (.16, -.30), (.24, 0), (.17, .30), (0, .62)], 10); O = []
+        A = [s.mat("fA", lambda: ghost("BrA", (1, .50, .02), .85, 3.6)), s.mat("fB", lambda: ghost("BrB", (1, .27, .005), .80, 2.4)), s.mat("fC", lambda: ghost("BrC", (.85, .10, .003), .62, 1.3))]; r = np.random.default_rng(seed); v, f = lathe([(0, -.5), (.16, -.30), (.24, 0), (.17, .30), (0, .62)], 10); O = []
         for i in range(n): o = make_mesh("TMPfl", v, f, A[min(2, i * 3 // n)]); o.visible_shadow = False; O.append(o)
         P = r.uniform(0, 1, n); J = r.normal(0, 1, (n, 3)); S_ = r.uniform(.7, 1.3, n)
         def upd_(t, org, d, L_=5.0, k=1.0, on=1.0, spread=.30, sp=1.9, drop=0.0):
             org, d = Vector(org), Vector(d).normalized(); q = Vector((0, 0, 1)).rotation_difference(d)
             for i, o in enumerate(O):
-                band = min(2, i * 3 // n); a = (P[i] + t * sp * S_[i]) % 1; a = a * (.62, .85, 1.0)[band]; o.location = org + d * a * L_ + Vector(J[i]) * spread * a * L_ * .42 + Vector((0, 0, -drop * a * a * L_)); z = (.10 + a * 1.5) * k * on * (1 - .55 * a) * S_[i]; o.scale = (z, z, z * 1.7); o.rotation_quaternion = q; o.rotation_mode = 'QUATERNION'; o.hide_render = on < .03
+                band = min(2, i * 3 // n); a = (P[i] + t * sp * S_[i]) % 1; a = a * (.62, .85, 1.0)[band]; o.location = org + d * a * L_ + Vector(J[i]) * spread * a * L_ * .42 + Vector((0, 0, -drop * a * a * L_)); z = (.09 + a * 1.12) * k * on * (1 - .55 * a) * S_[i]; o.scale = (z, z, z * 1.7); o.rotation_quaternion = q; o.rotation_mode = 'QUATERNION'; o.hide_render = on < .03
         return upd_
     # ---- poses
     def stand(s, p, q, x, y, z, rz, sd=1, lean=3, tw=0, head=(0, 0, 0), alive=1.0):
