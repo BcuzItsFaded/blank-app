@@ -1,17 +1,125 @@
 {
   "title": "Little Off The Top",
   "lines": [
-    { "id": "01_walter", "speaker": "walter", "text": "Just a little off the top, Dez.", "voice": "en-US-RogerNeural", "rate": "+0%", "pitch": "+8Hz" },
-    { "id": "02_dez", "speaker": "dez", "text": "Little off the top. You got it, Walter!", "voice": "en-US-BrianNeural", "rate": "+8%", "pitch": "+22Hz" },
-    { "id": "03_dez", "speaker": "dez", "text": "Okay... So... How do you feel about hats?", "voice": "en-US-BrianNeural", "rate": "-4%", "pitch": "+26Hz" },
-    { "id": "04_walter", "speaker": "walter", "text": "Why would I need a hat?", "voice": "en-US-RogerNeural", "rate": "+0%", "pitch": "+10Hz" },
-    { "id": "05_dez", "speaker": "dez", "text": "No reason! Winter's coming.", "voice": "en-US-BrianNeural", "rate": "+14%", "pitch": "+34Hz" },
-    { "id": "06_walter", "speaker": "walter", "text": "It's July.", "voice": "en-US-RogerNeural", "rate": "-12%", "pitch": "+0Hz" },
-    { "id": "07_walter", "speaker": "walter", "text": "Dez. Give me the mirror.", "voice": "en-US-RogerNeural", "rate": "-10%", "pitch": "-4Hz" },
-    { "id": "08_dez", "speaker": "dez", "text": "Mirror's broken.", "voice": "en-US-BrianNeural", "rate": "+6%", "pitch": "+28Hz" },
-    { "id": "09_walter", "speaker": "walter", "text": "You're holding it.", "voice": "en-US-RogerNeural", "rate": "-4%", "pitch": "+2Hz" },
-    { "id": "10_dez", "speaker": "dez", "text": "Now it's broken.", "voice": "en-US-BrianNeural", "rate": "-4%", "pitch": "+18Hz" },
-    { "id": "11_gus", "speaker": "gus", "text": "You know what? I'm gonna grow mine out.", "voice": "en-US-ChristopherNeural", "rate": "-2%", "pitch": "-24Hz" },
-    { "id": "12_walter", "speaker": "walter", "text": "What kind of hats?", "voice": "en-US-RogerNeural", "rate": "-14%", "pitch": "+4Hz" }
+    {
+      "id": "01_walter",
+      "speaker": "walter",
+      "text": "Just a little off the top, Dez.",
+      "voice": "en-US-RogerNeural",
+      "rate": "+0%",
+      "pitch": "+8Hz"
+    },
+    {
+      "id": "02_dez",
+      "speaker": "dez",
+      "text": "Little off the top. You got it, Walter!",
+      "voice": "en-US-BrianNeural",
+      "rate": "+8%",
+      "pitch": "+22Hz"
+    },
+    {
+      "id": "02b_dez",
+      "speaker": "dez",
+      "text": "Oh, [shirt].",
+      "voice": "en-US-BrianNeural",
+      "rate": "-12%",
+      "pitch": "+16Hz"
+    },
+    {
+      "id": "03_dez",
+      "speaker": "dez",
+      "text": "Okay... So... How do you feel about hats?",
+      "voice": "en-US-BrianNeural",
+      "rate": "-4%",
+      "pitch": "+26Hz"
+    },
+    {
+      "id": "04_walter",
+      "speaker": "walter",
+      "text": "Why would I need a hat?",
+      "voice": "en-US-RogerNeural",
+      "rate": "+0%",
+      "pitch": "+10Hz"
+    },
+    {
+      "id": "05_dez",
+      "speaker": "dez",
+      "text": "No reason! Winter's coming.",
+      "voice": "en-US-BrianNeural",
+      "rate": "+14%",
+      "pitch": "+34Hz"
+    },
+    {
+      "id": "06_walter",
+      "speaker": "walter",
+      "text": "It's July.",
+      "voice": "en-US-RogerNeural",
+      "rate": "-12%",
+      "pitch": "+0Hz"
+    },
+    {
+      "id": "07_walter",
+      "speaker": "walter",
+      "text": "Dez. Give me the [forking] mirror.",
+      "voice": "en-US-RogerNeural",
+      "rate": "-10%",
+      "pitch": "-4Hz"
+    },
+    {
+      "id": "08_dez",
+      "speaker": "dez",
+      "text": "Mirror's broken.",
+      "voice": "en-US-BrianNeural",
+      "rate": "+6%",
+      "pitch": "+28Hz"
+    },
+    {
+      "id": "09_walter",
+      "speaker": "walter",
+      "text": "You're holding it.",
+      "voice": "en-US-RogerNeural",
+      "rate": "-4%",
+      "pitch": "+2Hz"
+    },
+    {
+      "id": "09b_walter",
+      "speaker": "walter",
+      "text": "What the [fork], Dez?!",
+      "voice": "en-US-RogerNeural",
+      "rate": "+6%",
+      "pitch": "+22Hz"
+    },
+    {
+      "id": "10_dez",
+      "speaker": "dez",
+      "text": "Now it's broken.",
+      "voice": "en-US-BrianNeural",
+      "rate": "-4%",
+      "pitch": "+18Hz"
+    },
+    {
+      "id": "11_gus",
+      "speaker": "gus",
+      "text": "[Fork] that. I'm gonna grow mine out.",
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-2%",
+      "pitch": "-24Hz"
+    },
+    {
+      "id": "12_walter",
+      "speaker": "walter",
+      "text": "What kind of hats?",
+      "voice": "en-US-RogerNeural",
+      "rate": "-14%",
+      "pitch": "+4Hz"
+    },
+    {
+      "id": "13_walter",
+      "speaker": "walter",
+      "text": "I [forking] love it.",
+      "voice": "en-US-RogerNeural",
+      "rate": "-10%",
+      "pitch": "-2Hz"
+    }
   ]
 }

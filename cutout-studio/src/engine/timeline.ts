@@ -19,7 +19,7 @@ export type Beat = {
   dur?: number;
   shot: Shot; sfx?: Sfx[];
 };
-export type Voices = Record<string, { file: string; start: number; end: number; gain: number; mouth: string }>;
+export type Voices = Record<string, { file: string; start: number; end: number; gain: number; mouth: string; bleeps: number[][] }>;
 export type Line = { id: string; speaker: string; text: string };
 export type Placed = Beat & { from: number; frames: number; lead: number; speaker?: string };
 
@@ -44,4 +44,10 @@ export const mouthAt = (b: Placed, who: string, t: number, voices: Voices): stri
   if (!b.line || b.speaker !== who) return "X";
   const v = voices[b.line];
   return v.mouth[Math.floor((t - b.lead + v.start) * POSE + 1e-6)] ?? "X";
+};
+/** True while a character's word is being bleeped, so the picture can cover the mouth. */
+export const bleepAt = (b: Placed, who: string, t: number, voices: Voices): boolean => {
+  if (!b.line || b.speaker !== who) return false;
+  const v = voices[b.line], at = t - b.lead + v.start;
+  return v.bleeps.some(([s, e]) => at >= s - 0.07 && at < e + 0.03);
 };

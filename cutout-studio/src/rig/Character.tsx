@@ -25,6 +25,8 @@ export type Pose = {
   /** -1 faces screen left, 1 faces screen right */
   turn?: number; look?: [number, number];
   mood?: Mood; mouth?: string; armL?: Arm; armR?: Arm;
+  /** covers the mouth while a word is bleeped */
+  censored?: boolean;
   /** steps taken so far; undefined = standing */
   walk?: number;
   lean?: number; tilt?: number; headY?: number; squash?: number; seated?: boolean;
@@ -70,6 +72,12 @@ const Mouth: React.FC<{ k: string; rest: MoodDef["rest"]; id: string }> = ({ k, 
     case "grit": return <g><path d={rect(-40, -13, 80, 27, 11)} fill={DARK} /><path d={rect(-35, -8, 70, 17, 6)} fill="#fbf6e9" /><path d="M-22,-8v17M-8,-8v17M7,-8v17M21,-8v17M-35,0h70" stroke={DARK} strokeWidth={2.4} /></g>;
     default: return line("M-24,2 L24,2");
   }
+};
+
+/** The TV blur, done in paper: a grid of squares reshuffled on every pose. */
+const Mosaic: React.FC<{ s: Spec; time: number }> = ({ s, time }) => {
+  const n = Math.round(time * 12), c = [s.skin, s.lid, s.ear, DARK, "#fbf6e9", s.skin, s.lid, "#c9717a"], z = 21;
+  return <g>{[...Array(24)].map((_, i) => <Cut key={i} d={rect((i % 6) * z - 3 * z, Math.floor(i / 6) * z - 2 * z, z + 0.5, z + 0.5)} fill={c[Math.floor(rnd(n * 31 + i * 7 + s.seed) * c.length)]} lift={i > 17 ? 4 : 0} />)}</g>;
 };
 
 const Eye: React.FC<{ s: Spec; m: MoodDef; side: number; turn: number; look: [number, number]; shut: boolean }> = ({ s, m, side, turn, look, shut }) => {
@@ -150,6 +158,7 @@ export const Character: React.FC<{ s: Spec; p: Pose; time: number }> = ({ s, p, 
             ))}
             <g transform={`translate(${turn * 6} ${s.mouthY}) scale(${(s.mouthScale ?? 1) * (1 - Math.abs(turn) * 0.1)} ${s.mouthScale ?? 1})`}><Mouth k={p.mouth ?? "X"} rest={m.rest} id={s.id} /></g>
             {s.face?.(p)}
+            {p.censored && <g transform={`translate(${turn * 6} ${s.mouthY + 2})`}><Mosaic s={s} time={time} /></g>}
             <Cut d={s.nose.d} fill={s.nose.fill} lift={3} transform={`translate(${turn * 14} 0) scale(${turn < -0.3 ? -1 : 1} 1)`} />
           </g>
         </g>

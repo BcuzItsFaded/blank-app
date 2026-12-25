@@ -2,7 +2,7 @@
 
 A paper-cutout sitcom engine: Remotion, React, TypeScript and SVG puppets. All characters, sets and sound effects are original.
 
-The included episode, `src/episodes/demo`, is a 49-second sample called "Little Off The Top".
+The included episode, `src/episodes/demo`, is a short sample called "Little Off The Top".
 
 ## Run it
 
@@ -24,6 +24,10 @@ SCALE=0.4 node tools/render.mjs Wide      # fast draft
 | `src/episodes/demo/script.json` | Dialogue |
 | `src/episodes/demo/beats.ts` | Shot list, with separate 16:9 and 9:16 framing, and sound cues |
 | `src/episodes/demo/direction.ts` | Acting, shot by shot |
+
+## Bleep a word
+
+Put it in brackets in `script.json`: `"Give me the [forking] mirror."` The word is replaced by a tone and the mouth is covered with paper squares. For a real recording, add the start and end times in seconds to `bleeps.json`, for example `"07_walter": [[1.2, 1.6]]`.
 
 ## Use real voiceovers
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { clamp, lerp, pick, pop, ramp } from "../../engine/motion";
-import { mouthAt, Placed } from "../../engine/timeline";
+import { bleepAt, mouthAt, Placed } from "../../engine/timeline";
 import { Pose } from "../../rig/Character";
 import { Clippers, HandMirror } from "../../rig/props";
 import { voices } from "./beats";
@@ -24,6 +24,7 @@ export const direct = (b: Placed, t: number, T: number, all: Placed[]): Stage =>
   // Listeners carry the mood of the scene: Dez knows, and Walter works it out line by line.
   if (after(all, b, "theCut")) dez.mood = "nervous";
   if (after(all, b, "whyHat")) walter.mood = "suspicious", walter.turn = 0.6;
+  dez.censored = bleepAt(b, "dez", t, voices); walter.censored = bleepAt(b, "walter", t, voices); gus.censored = bleepAt(b, "gus", t, voices);
   switch (b.id) {
     case "topPlease":
       dez.armR = { shoulder: 40, elbow: 105, prop: clippers(), propAngle: 10 };
@@ -43,7 +44,7 @@ export const direct = (b: Placed, t: number, T: number, all: Placed[]): Stage =>
       s.hairFly = t - 1.0; dez.x = 4000; break;
     }
     case "dezShock":
-      dez.mood = "shock"; dez.turn = pick(t, [[0, -0.7], [1.15, 0]]); dez.look = pick<[number, number]>(t, [[0, [-0.7, -0.1]], [1.15, [0, 0]]]);
+      dez.mood = "shock"; dez.turn = pick(t, [[0, -0.7], [1, 0]]); dez.look = pick<[number, number]>(t, [[0, [-0.7, -0.1]], [1, [0, 0]]]);
       dez.armR = { shoulder: 40, elbow: 105, prop: clippers(), propAngle: 10 }; dez.squash = t < 0.25 ? 1.05 : 1; break;
     case "gusSees": {
       const down = pop(t, 1.25, 0.25) - ramp(t, 2.75, 2.95);
@@ -83,12 +84,13 @@ export const direct = (b: Placed, t: number, T: number, all: Placed[]): Stage =>
       dez.armR = gone ? { shoulder: 105, elbow: 18 } : { shoulder: 68 - ramp(t, 0.75, 1) * 34, elbow: 84, prop: mirror };
       if (gone) s.mirrorFly = t - 1.08; break;
     }
+    case "whatThe": walter.mood = "angry"; walter.turn = 0.5; walter.look = [0.7, 0]; walter.squash = t < 0.17 ? 1.06 : 1; break;
     case "nowBroken":
-      dez.mood = "proud"; dez.turn = pick(t, [[0, -0.6], [1.05, 0]]); dez.armL = { shoulder: 46, elbow: -92 }; dez.armR = { shoulder: 46, elbow: -92 }; walter.mood = "shock"; break;
+      dez.mood = "proud"; dez.turn = pick(t, [[0, -0.6], [1.05, 0]]); dez.armL = { shoulder: 46, elbow: -92 }; dez.armR = { shoulder: 46, elbow: -92 }; walter.mood = "angry"; break;
     case "growOut":
-      gus.mood = pick(t, [[0, "deadpan"], [1.6, "neutral"], [1.9, "suspicious"]]); gus.turn = pick(t, [[0, 0.7], [1.6, 0]]);
+      gus.mood = pick(t, [[0, "deadpan"], [1.2, "neutral"], [1.7, "suspicious"]]); gus.turn = pick(t, [[0, 0.7], [1.2, 0]]);
       s.paper = undefined; gus.armL = { shoulder: 14, elbow: 6 };
-      gus.armR = t > 1.6 ? { shoulder: 56, elbow: 118 } : { shoulder: 30, elbow: 60 }; gus.y = 922 - pop(t, 0.1) * 8; gus.seated = false; break;
+      gus.armR = t > 1.2 ? { shoulder: 56, elbow: 118 } : { shoulder: 30, elbow: 60 }; gus.y = 922 - pop(t, 0.1) * 8; gus.seated = false; break;
     case "gusLeaves": {
       const d = clamp(t / 2); s.paper = undefined; s.door = t > 1.3 && t < 2.16 ? 1 : 0;
       gus.seated = false; gus.x = lerp(430, 64, d); gus.y = lerp(944, 880, ramp(t, 1.3, 2)); gus.turn = -0.85; gus.mood = "deadpan"; gus.walk = t * 3; gus.scale = lerp(1, 0.93, ramp(t, 1.3, 2));
@@ -101,7 +103,7 @@ export const direct = (b: Placed, t: number, T: number, all: Placed[]): Stage =>
     case "whatKind": walter.mood = "sad"; walter.turn = 0.5; walter.look = [0.7, 0.1]; walter.tilt = 5; break;
     case "beanie": {
       const land = 0.42, d = ramp(t, 0.1, land);
-      walter.mood = t < land ? "sad" : t < 1.5 ? "deadpan" : "proud"; walter.turn = 0; walter.look = [0, t < land ? -0.8 : 0];
+      walter.mood = t < land ? "sad" : t < b.frames / 24 - 0.95 ? "deadpan" : "proud"; walter.turn = 0; walter.look = [0, t < land ? -0.8 : 0];
       walter.squash = t >= land && t < land + 0.17 ? 0.9 : 1; walter.flags = { mowed: true, hat: lerp(-520, 0, d), hatT: t };
       dez.mood = "proud"; dez.turn = -0.5; dez.armL = { shoulder: 12, elbow: 10 }; dez.armR = { shoulder: 50, elbow: t > 0.8 ? 112 : 30 }; break;
     }

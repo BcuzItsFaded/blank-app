@@ -3,13 +3,32 @@ Usage: python tools/analyze_audio.py demo      (needs numpy and ffmpeg)
 
 12 mouth poses a second, picked from loudness + spectrum:
  X closed, M barely open, B small open, A wide open, E wide teeth, O round, F teeth on lip"""
-import json, pathlib, subprocess, sys
+import json, pathlib, subprocess, sys, wave
 import numpy as np
 
 SR, FPS = 16000, 12
 root = pathlib.Path(__file__).resolve().parent.parent
 ep = sys.argv[1] if len(sys.argv) > 1 else "demo"
 vo = root / "public" / ep / "vo"
+bf = root / "src/episodes" / ep / "bleeps.json"
+bleeps = json.loads(bf.read_text()) if bf.exists() else {}
+(root / "public" / ep / "censored").mkdir(exist_ok=True)
+
+def censor(src, name, spans, gain):
+    """Copy the line with each span silenced and replaced by a 1 kHz tone. The original file is left alone."""
+    sr = 44100
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32).copy()
+    for s, e in spans:
+        i, j = max(0, int((s - 0.03) * sr)), min(len(a), int((e + 0.03) * sr))
+        tone = np.sin(2 * np.pi * 1000 * np.arange(j - i) / sr) * 0.13 / gain
+        tone[:130] *= np.linspace(0, 1, 130); tone[-130:] *= np.linspace(1, 0, 130)
+        a[i:j] = tone
+    out = f"{ep}/censored/{name}.wav"
+    with wave.open(str(root / "public" / out), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(a, -1, 1) * 32767).astype("<i2").tobytes())
+    return out
+
 result = {}
 for f in sorted(vo.iterdir()):
     if f.suffix not in (".mp3", ".wav", ".m4a"):
@@ -45,6 +64,7 @@ for f in sorted(vo.iterdir()):
     body = x[loud[0] * win:(loud[-1] + 1) * win]
     active = np.sqrt((body[np.abs(body) > 0.004] ** 2).mean())
     gain = round(float(min(0.14 / active, 0.98 / np.abs(body).max() * 1.4, 4)), 3)  # every speaker equally loud
-    result[f.stem] = {"file": f"{ep}/vo/{f.name}", "start": round(float(loud[0] / FPS), 3), "end": round(float((loud[-1] + 1) / FPS), 3), "gain": gain, "mouth": "".join(keys)}
+    spans = bleeps.get(f.stem, [])
+    result[f.stem] = {"file": censor(f, f.stem, spans, gain) if spans else f"{ep}/vo/{f.name}", "bleeps": spans, "start": round(float(loud[0] / FPS), 3), "end": round(float((loud[-1] + 1) / FPS), 3), "gain": gain, "mouth": "".join(keys)}
     print(f"{f.stem:12} {result[f.stem]['start']:.2f}-{result[f.stem]['end']:.2f}s  {result[f.stem]['mouth']}")
 (root / "src/episodes" / ep / "voices.json").write_text(json.dumps(result, indent=1) + "\n")

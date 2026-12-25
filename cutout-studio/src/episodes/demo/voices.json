@@ -1,6 +1,7 @@
 {
  "01_walter": {
   "file": "demo/vo/01_walter.mp3",
+  "bleeps": [],
   "start": 0.167,
   "end": 1.75,
   "gain": 1.639,
@@ -8,13 +9,28 @@
  },
  "02_dez": {
   "file": "demo/vo/02_dez.mp3",
+  "bleeps": [],
   "start": 0.167,
   "end": 2.25,
   "gain": 0.972,
   "mouth": "XXMAABABOBBXXXXXMOBABMOABBMXXXX"
  },
+ "02b_dez": {
+  "file": "demo/censored/02b_dez.wav",
+  "bleeps": [
+   [
+    0.484,
+    0.881
+   ]
+  ],
+  "start": 0.25,
+  "end": 0.917,
+  "gain": 0.771,
+  "mouth": "XXXAABBFAEMXXXXXXXXXXXX"
+ },
  "03_dez": {
   "file": "demo/vo/03_dez.mp3",
+  "bleeps": [],
   "start": 0.25,
   "end": 3.583,
   "gain": 0.878,
@@ -22,6 +38,7 @@
  },
  "04_walter": {
   "file": "demo/vo/04_walter.mp3",
+  "bleeps": [],
   "start": 0.167,
   "end": 1.167,
   "gain": 1.276,
@@ -29,6 +46,7 @@
  },
  "05_dez": {
   "file": "demo/vo/05_dez.mp3",
+  "bleeps": [],
   "start": 0.167,
   "end": 1.75,
   "gain": 0.941,
@@ -36,20 +54,28 @@
  },
  "06_walter": {
   "file": "demo/vo/06_walter.mp3",
+  "bleeps": [],
   "start": 0.167,
   "end": 1.083,
   "gain": 1.734,
   "mouth": "XXEEMXBOAABBMXXXXXXXXXXXX"
  },
  "07_walter": {
-  "file": "demo/vo/07_walter.mp3",
+  "file": "demo/censored/07_walter.wav",
+  "bleeps": [
+   [
+    2.003,
+    2.544
+   ]
+  ],
   "start": 0.167,
-  "end": 2.417,
-  "gain": 1.932,
-  "mouth": "XXEEAABFXXXXXXXXXXXEEOOMOEBBMXXXXXXXXXXXX"
+  "end": 3.0,
+  "gain": 1.887,
+  "mouth": "XXEEAABFXXXXXXXXXXXEAOEOMXOAXOOMEBBMXXXXXXXXXXXXX"
  },
  "08_dez": {
   "file": "demo/vo/08_dez.mp3",
+  "bleeps": [],
   "start": 0.25,
   "end": 0.917,
   "gain": 0.941,
@@ -57,30 +83,65 @@
  },
  "09_walter": {
   "file": "demo/vo/09_walter.mp3",
+  "bleeps": [],
   "start": 0.167,
   "end": 0.833,
   "gain": 1.837,
   "mouth": "XXOAABABOBXXXXXXXXXXXXX"
  },
+ "09b_walter": {
+  "file": "demo/censored/09b_walter.wav",
+  "bleeps": [
+   [
+    0.451,
+    0.805
+   ]
+  ],
+  "start": 0.167,
+  "end": 1.25,
+  "gain": 1.69,
+  "mouth": "XXOABAXAAXXAABBXXXXXXXXXXX"
+ },
  "10_dez": {
   "file": "demo/vo/10_dez.mp3",
+  "bleeps": [],
   "start": 0.25,
   "end": 1.0,
   "gain": 0.882,
   "mouth": "XXXOAAEAAMBMXXXXXXXXXXX"
  },
  "11_gus": {
-  "file": "demo/vo/11_gus.mp3",
-  "start": 0.167,
-  "end": 2.917,
-  "gain": 1.027,
-  "mouth": "XXOOMOOAMXXXXXXXXXXXXMAOOMMOOMAOBAMXXXXXXXXXXXX"
+  "file": "demo/censored/11_gus.wav",
+  "bleeps": [
+   [
+    0.101,
+    0.471
+   ]
+  ],
+  "start": 0.25,
+  "end": 3.0,
+  "gain": 1.033,
+  "mouth": "XXXOOMEABXXXXXXXXXXXXXAOOMOOMOAOOBBMXXXXXXXXXXXX"
  },
  "12_walter": {
   "file": "demo/vo/12_walter.mp3",
+  "bleeps": [],
   "start": 0.167,
   "end": 1.25,
   "gain": 1.485,
   "mouth": "XXOABMMAEBOOAAMXXXXXXXXXXXXXXXX"
+ },
+ "13_walter": {
+  "file": "demo/censored/13_walter.wav",
+  "bleeps": [
+   [
+    0.369,
+    0.925
+   ]
+  ],
+  "start": 0.167,
+  "end": 1.417,
+  "gain": 1.48,
+  "mouth": "XXMAAXBABMOOBAOOMXXXXXXXXXXXX"
  }
 }
