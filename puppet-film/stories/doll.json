@@ -1,0 +1,107 @@
+{
+  "title": "Under the Bed",
+  "timing": "src/doll/voice.json",
+  "voices": {
+    "narrator": "bm_george",
+    "owen": "bf_alice",
+    "doll": "bf_isabella",
+    "it": "bm_lewis"
+  },
+  "lines": [
+    {
+      "id": "d-n1",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "Every night, Owen's new doll moved a little closer."
+    },
+    {
+      "id": "d-n2",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "First, the shelf."
+    },
+    {
+      "id": "d-n3",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "Then, the chair."
+    },
+    {
+      "id": "d-n4",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "Then, the end of his bed."
+    },
+    {
+      "id": "d-stop",
+      "speaker": "owen",
+      "speed": 0.86,
+      "pitch": 1.12,
+      "text": "Stop looking at me!"
+    },
+    {
+      "id": "d-n5",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "So on the fourth night, Owen locked the doll in the toy box."
+    },
+    {
+      "id": "d-night",
+      "speaker": "owen",
+      "speed": 0.86,
+      "pitch": 1.12,
+      "text": "Goodnight."
+    },
+    {
+      "id": "d-out",
+      "speaker": "doll",
+      "speed": 0.74,
+      "pitch": 1.2,
+      "whisper": 0.18,
+      "muffle": 2300,
+      "text": "Owen. Let me out."
+    },
+    {
+      "id": "d-no",
+      "speaker": "owen",
+      "speed": 0.86,
+      "pitch": 1.12,
+      "text": "No! You're trying to get me!"
+    },
+    {
+      "id": "d-never",
+      "speaker": "doll",
+      "speed": 0.74,
+      "pitch": 1.2,
+      "whisper": 0.18,
+      "muffle": 2300,
+      "text": "I was never looking at you."
+    },
+    {
+      "id": "d-under",
+      "speaker": "doll",
+      "speed": 0.68,
+      "pitch": 1.2,
+      "whisper": 0.18,
+      "muffle": 2300,
+      "text": "I was looking under the bed."
+    },
+    {
+      "id": "d-thanks",
+      "speaker": "it",
+      "speed": 0.74,
+      "pitch": 0.68,
+      "whisper": 0.4,
+      "text": "Thank you, Owen."
+    },
+    {
+      "id": "d-last",
+      "speaker": "doll",
+      "speed": 0.66,
+      "pitch": 1.2,
+      "whisper": 0.18,
+      "muffle": 2300,
+      "text": "Owen?"
+    }
+  ]
+}

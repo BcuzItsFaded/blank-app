@@ -1,26 +1,17 @@
 import voice from "./voice.json";
 import type { Mouth } from "../puppet/Face";
-import type { Cam } from "../puppet/Stage";
 import { SLOT } from "./Set";
-import { track } from "../lib/motion";
+import { jawOf, makeCamera, makeLips, Shot } from "../lib/film";
 
 export type LineId = keyof typeof voice;
 export const LINES: Record<LineId, number> = { "a-n1": 1.0, "a-one": 10.1, "a-two": 11.6, "a-three": 13.1, "a-four": 14.55, "a-n2": 16.0, "a-space": 20.9, "a-hello": 28.0, "a-still": 35.0, "a-n3": 41.4, "a-five": 50.2 };
 export const SNIPS = [24.2, 25.3], OUT = [30.5, 30.8] as const, CUT = 38.3, CLOSE = 38.78, BACK = 40.6, WAKE = 50.0, END = 52.45, DURATION = 53.6;
 
-const find = (t: number, who: string) => {
-  for (const id of Object.keys(LINES) as LineId[]) {
-    const l = voice[id], u = t - LINES[id] + 0.05;
-    if (l.speaker === who && u >= l.visemes[0].s && u <= l.visemes[l.visemes.length - 1].s) return (l.visemes.find((v) => u >= v.s && u < v.e)?.v ?? "rest") as Mouth;
-  }
-  return null;
-};
-export const mouthAt = (t: number, who: string, idle: Mouth) => find(t, who) ?? idle;
-/** How far a torn grin opens for each sound. */
-export const jawAt = (t: number) => ({ A: 1, E: 0.55, O: 0.85, U: 0.5, L: 0.45, S: 0.2, F: 0.15, M: 0, rest: 0 } as Record<string, number>)[find(t, "cutter") ?? "rest"] ?? 0;
+const lips = makeLips(voice, LINES);
+export const mouthAt = (t: number, who: string, idle: Mouth) => lips(t, who) ?? idle;
+export const jawAt = (t: number) => jawOf(lips(t, "cutter"));
 
-type K = [t: number, x: number, y: number, zoom: number];
-type Shot = { at: number; v: K[]; h: K[]; focus: number; hand?: number };
+type K = Shot["v"][number];
 const count = (y: number, z: number): K[] => [[10.0, SLOT[0].x - 45, y, z], [11.35, SLOT[0].x - 40, y, z], [12.05, SLOT[1].x - 45, y, z], [12.85, SLOT[1].x - 40, y, z], [13.55, SLOT[2].x - 45, y, z], [14.3, SLOT[2].x - 40, y, z], [15.0, SLOT[3].x - 45, y, z], [16.0, SLOT[3].x - 40, y, z + 0.06]];
 export const SHOTS: Shot[] = [
   { at: 0, focus: 0, v: [[0, 560, 560, 1.12], [3.0, 60, 1080, 1.08], [5.9, 80, 1090, 1.1], [8.0, 400, 1120, 1.2]], h: [[0, 640, 620, 1.05], [3.0, 60, 1170, 1.08], [5.9, 80, 1170, 1.12], [8.0, 400, 1180, 1.2]] },
@@ -34,7 +25,4 @@ export const SHOTS: Shot[] = [
   { at: 37.7, focus: 4, hand: 1.4, v: [[37.7, 1150, 1150, 2.35], [38.8, 1150, 1158, 2.75]], h: [[37.7, 1150, 1150, 2.1], [38.8, 1150, 1158, 2.4]] },
   { at: BACK, focus: 5, v: [[40.6, SLOT[0].x - 20, 1000, 2.3], [47.4, SLOT[4].x - 14, 992, 2.3], [48.4, SLOT[4].x - 14, 992, 2.3], [52.5, SLOT[4].x - 62, 955, 3.0]], h: [[40.6, SLOT[0].x + 60, 1000, 2.2], [47.4, SLOT[4].x - 60, 992, 2.2], [48.4, SLOT[4].x - 60, 992, 2.2], [52.5, SLOT[4].x - 60, 968, 2.6]] },
 ];
-export const cameraAt = (t: number, wide: boolean): { cam: Cam; shot: Shot } => {
-  const shot = SHOTS.reduce((a, s) => (t + 1e-6 >= s.at ? s : a)), k = wide ? shot.h : shot.v, c = (i: 1 | 2 | 3) => track(t, k.map((q) => [q[0], q[i]]));
-  return { cam: [c(1), c(2), c(3)], shot };
-};
+export const cameraAt = makeCamera(SHOTS);
