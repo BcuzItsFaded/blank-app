@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Easing, interpolate, Sequence, staticFile, useCurr
 import { Finch } from "../characters/Finch";
 import { Walter } from "../characters/Walter";
 import { FPS, nudge, poseIndex, poseTime } from "../lib/motion";
-import { Joint, PaperDefs, texUrl, useTextures } from "../puppet/Paper";
+import { Joint, PaperDefs, SoftShadows, texUrl, useTextures } from "../puppet/Paper";
 import { Puppet } from "../puppet/Puppet";
 import { Parcel } from "../sets/Parcel";
 import * as S from "../sets/Street";
@@ -74,12 +74,14 @@ const Picture: React.FC = () => {
       <svg width={width} height={height} style={{ position: "absolute" }}><S.Snow t={t} n={70} size={4} speed={70} seed={41} w={width} h={height} ox={cam[0] * 0.5} oy={cam[1] * 0.5} /></svg>
       {L(1, f * 0.45, <><S.StreetBack /><S.Facade t={t} /></>)}
       <Layer p={1} cam={cam}>
-        {open > 0 && <><S.Hallway /><Puppet design={Finch} pose={fi} index={pose} seed={2} farArm={reaching ? "hide" : undefined} /></>}
-        <S.DoorLeaf open={open} shake={doorShake(t)} /><S.DoorFrame />
+        {open > 0 && <><S.Hallway /><SoftShadows.Provider value><Puppet design={Finch} pose={fi} index={pose} seed={2} farArm={reaching ? "hide" : undefined} /></SoftShadows.Provider></>}
+        <SoftShadows.Provider value><S.DoorLeaf open={open} shake={doorShake(t)} /></SoftShadows.Provider><S.DoorFrame />
         <S.Ground /><S.Doorstep /><S.LampPost />
         <S.Footprints xs={STEPS.filter((s) => s.t <= t).map((s) => s.x)} />
+        <SoftShadows.Provider value>
         <Puppet design={Walter} pose={w} index={pose} seed={1} held={<Joint x={box.x} y={box.y} r={box.r}><Parcel {...box} /></Joint>} />
         {reaching && <Puppet design={Finch} pose={fi} index={pose} seed={2} farArm="only" />}
+        </SoftShadows.Provider>
       </Layer>
 
       {/* gels: a cold wash over the table, warm practicals cut through it */}

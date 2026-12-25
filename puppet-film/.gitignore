@@ -1,3 +1,5 @@
 node_modules/
 out/
 .cache/
+# the repository root ignores lib/ for Python builds
+!src/lib/

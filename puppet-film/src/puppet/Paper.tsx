@@ -62,15 +62,21 @@ export const Joint: React.FC<{ x?: number; y?: number; r?: number; sx?: number; 
   return <Lin.Provider value={out}><g transform={`translate(${x} ${y}) rotate(${r}) scale(${sx} ${sy})`}>{children}</g></Lin.Provider>;
 };
 
+/** Blurred shadows are for what the lens looks at: puppets, parcel, door. Scenery stacks a few faint copies instead,
+ *  which is much cheaper across a whole street. */
+export const SoftShadows = createContext(false);
+
 /** One piece of card: soft contact shadow, a visible corrugated cut edge, the printed face and a raw paper rim. */
 export const Piece: React.FC<{ d: string; tex: Tex; t?: number; lift?: number; noShadow?: boolean; rim?: number }> = ({ d, tex, t = 4, lift = 1, noShadow, rim = 0.32 }) => {
   const [a, b, c, e] = useContext(Lin);
+  const soft = useContext(SoftShadows);
   const det = a * e - b * c || 1;
   const off = (wx: number, wy: number) => `translate(${((e * wx - c * wy) / det).toFixed(2)} ${((-b * wx + a * wy) / det).toFixed(2)})`;
   const s = (t * 0.9 + 3) * lift;
   return (
     <g>
-      {!noShadow && <path d={d} transform={off(s * 0.75, s * 1.25)} fill="#090a1c" opacity={0.46} filter={t < 2.5 ? "url(#shs)" : t > 11 ? "url(#shl)" : "url(#sh)"} />}
+      {!noShadow && !soft && [0.6, 1, 1.4, 1.8].map((m) => <path key={m} d={d} transform={off(s * 0.75 * m, s * 1.25 * m)} fill="#090a1c" opacity={0.15} />)}
+      {!noShadow && soft && <path d={d} transform={off(s * 0.75, s * 1.25)} fill="#090a1c" opacity={0.46} filter={t < 2.5 ? "url(#shs)" : t > 11 ? "url(#shl)" : "url(#sh)"} />}
       {t >= 2.5 && <>
         <path d={d} transform={off(t * 0.45, t)} fill="#94703f" />
         <path d={d} transform={off(t * 0.32, t * 0.7)} fill="#3f2b18" stroke="#b18a58" strokeWidth={t * 0.3} strokeDasharray="2.2 4.2" />

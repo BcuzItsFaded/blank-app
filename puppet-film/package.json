@@ -7,8 +7,8 @@
     "textures": "python3 scripts/make_textures.py",
     "voice": "python3 scripts/make_voice.py",
     "typecheck": "tsc --noEmit",
-    "render:vertical": "scripts/render.sh Sample-Vertical",
-    "render:horizontal": "scripts/render.sh Sample-Horizontal"
+    "render:vertical": "node scripts/render.mjs Sample-Vertical",
+    "render:horizontal": "node scripts/render.mjs Sample-Horizontal"
   },
   "dependencies": {
     "@remotion/cli": "4.0.551",
