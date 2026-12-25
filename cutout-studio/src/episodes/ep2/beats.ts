@@ -13,7 +13,7 @@ const crowd = cam(640, 600, 1500, 980, 760, 560), street = cam(960, 560, 1860, 1
 
 export const beats: Beat[] = [
   // cold open
-  { id: "fall", scene: "boxStreet", line: "n01", lead: 0.5, tail: 0.3, shot: { ...cam(2210, 540, 1500, 1040, 2230, 480), push: 1.08 }, sfx: [{ name: "coo", at: 0.3, vol: 0.2 }] },
+  { id: "fall", scene: "boxStreet", line: "n01", lead: 0.5, tail: 0.3, shot: { ...cam(2115, 540, 1500, 1040, 2230, 480), push: 1.08 }, sfx: [{ name: "coo", at: 0.3, vol: 0.2 }] },
   { id: "ownsBox", scene: "boxStreet", line: "n02", lead: 0.3, tail: 0.3, shot: { ...cam(2430, 640, 900, 460, 2480, 640), push: 1.05 }, sfx: [{ name: "laugh_small", at: 1.7, vol: 0.3 }] },
   { id: "niceBox", scene: "boxStreet", line: "v01", lead: 0.3, tail: 1.9, shot: cam(2430, 640, 900, 460, 2480, 640), cuts: [{ at: 2.0, shot: cam(2370, 700, 1040, 520, 2480, 680) }], sfx: [{ name: "crash", at: 1.95, vol: 0.7 }, { name: "coo", at: 2.6, vol: 0.5 }, { name: "laugh_big", at: 2.2, vol: 0.38 }] },
   { id: "title", scene: "title", dur: 5.6, shot: cam(0, 0, 1920, 1080), sfx: [{ name: "slam", at: 4.6, vol: 0.6 }] },
