@@ -54,7 +54,7 @@ const Picture: React.FC = () => {
         <S.Floor /><S.Rug /><S.Shelf /><S.Chair /><S.Table lit={lamp} />
         <SoftShadows.Provider value>
           {doll && t < 11.3 && dolly}
-          <S.BoxBack open={box.open} />{doll && t >= 18.8 && t >= 20.4 && dolly}{stands && boy}{doll && t >= 18.8 && t < 20.4 && dolly}
+          <S.BoxBack open={box.open} /><clipPath id="inbox"><rect x={-500} y={0} width={2000} height={S.FLOOR - 12} /></clipPath>{doll && t >= 20.4 && t < 24 && <g clipPath="url(#inbox)">{dolly}</g>}{stands && boy}{doll && t >= 18.8 && t < 20.4 && dolly}
           <S.BoxFront open={box.open} hop={hop} lock={morning || t > 22.1 ? box.lock : 0} />
         </SoftShadows.Provider>
         <Joint y={-heave} r={heave * 0.03}>
