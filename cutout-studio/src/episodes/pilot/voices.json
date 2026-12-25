@@ -160,30 +160,14 @@
   "file": "pilot/censored/m02.wav",
   "bleeps": [
    [
-    0.287,
-    0.89
-   ],
-   [
-    3.254,
-    3.621
-   ],
-   [
-    6.573,
-    6.8
-   ],
-   [
-    7.403,
-    8.082
-   ],
-   [
-    8.351,
-    10.097
+    8.394,
+    8.825
    ]
   ],
   "start": 0.167,
-  "end": 11.75,
-  "gain": 1.199,
-  "mouth": "XXOOAABAEAAMABAEOMXXXXXXXXXXOABFAEOBXAEBAAOOMEOOBAAMXXXXXXXXXMOOMBAMAFMABEMXXXEBAABOAABBEMAOOMABEXXOBAEBOBABAFEEXAMOMABEBXXXXXXXXXXEAAEAXBABMXXXXXXXXXX"
+  "end": 10.5,
+  "gain": 1.219,
+  "mouth": "XXOAEOAABMOBMXXXXXXXXXOEBFAEOBXAEFAABOAABXXXXXXXXXXABOOFAABAAOBBMXXXXXXXXXOOMOOEBAEBAEBXXXEOEABOAABEABABBXXXXXXXXXXXEAABBXAABMXXXXXXXXX"
  },
  "n01": {
   "file": "pilot/vo/n01.mp3",
@@ -274,29 +258,19 @@
   "mouth": "XXOAOFOFEXXXXXXXXXEAMAOFAABAOMAABMXXXXXXXXXXX"
  },
  "v02": {
-  "file": "pilot/censored/v02.wav",
-  "bleeps": [
-   [
-    0.428,
-    0.909
-   ]
-  ],
+  "file": "pilot/vo/v02.mp3",
+  "bleeps": [],
   "start": 0.167,
-  "end": 0.75,
-  "gain": 0.863,
-  "mouth": "XXAAOOXAAXXXXXXXXXXXXXX"
+  "end": 0.833,
+  "gain": 0.94,
+  "mouth": "XXAAOOMABBXXXXXXXXXXXXX"
  },
  "w01": {
-  "file": "pilot/censored/w01.wav",
-  "bleeps": [
-   [
-    0.689,
-    1.123
-   ]
-  ],
-  "start": 0.25,
-  "end": 1.75,
-  "gain": 2.124,
-  "mouth": "XXXFEOOEOXAAMOMBMAABMXXXXXXXXXXXX"
+  "file": "pilot/vo/w01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.333,
+  "gain": 2.592,
+  "mouth": "XXEFEEOAMBMAABBMXXXXXXXXXXX"
  }
 }

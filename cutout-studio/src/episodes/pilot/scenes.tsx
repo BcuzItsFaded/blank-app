@@ -122,9 +122,9 @@ const shop2 = (c: Ctx) => {
     case "roll": kid.turn = 0; kid.tilt = t < 0.6 ? Math.sin(t * 20) * 10 : 0; kid.look = t < 0.6 ? [Math.sin(t * 24), Math.cos(t * 24)] : [0, 0]; kid.mood = t < 0.6 ? "neutral" : "proud"; mom.mood = "shock"; dez.mood = "nervous"; break;
     case "again": kid.turn = 0; kid.headY = Math.floor(t * 6) % 2 * -14; kid.y = 846 - Math.floor(t * 6) % 2 * 12; mom.mood = "angry"; dez.mood = "nervous"; break;
     case "rant": {
-      const sweet = t > 10.75; mom.mood = sweet ? "happy" : "angry"; mom.turn = sweet ? 0.3 : 0.7; mom.headY = sweet ? 0 : Math.floor(t * 7) % 2 * 6;
+      const sweet = t > 9.5; mom.mood = sweet ? "happy" : "angry"; mom.turn = sweet ? 0.3 : 0.7; mom.headY = sweet ? 0 : Math.floor(t * 7) % 2 * 6;
       const k = Math.floor(t * 3.2); mom.armL = sweet ? arm(46, -92) : arm(40 + rnd(k) * 90, 40 + rnd(k + 5) * 60); mom.armR = sweet ? arm(50, 110) : arm(50 + rnd(k + 9) * 70, 30 + rnd(k + 3) * 60);
-      dez.mood = t > 5.6 && t < 7 ? "nervous" : "neutral"; dez.headY = Math.floor(t * 4) % 2 * 12; dez.armL = arm(30, -100); dez.armR = arm(30, -100); kid.turn = 0; kid.look = [Math.sin(t * 5) > 0 ? -0.8 : 0.8, 0]; kid.tilt = Math.sin(t * 5) * 9; break;
+      dez.mood = t > 5.5 && t < 6.3 ? "nervous" : "neutral"; dez.headY = Math.floor(t * 4) % 2 * 12; dez.armL = arm(30, -100); dez.armR = arm(30, -100); kid.turn = 0; kid.look = [Math.sin(t * 5) > 0 ? -0.8 : 0.8, 0]; kid.tilt = Math.sin(t * 5) * 9; break;
     }
     case "sameTime": dez.turn = t < 0.8 ? -0.8 : 0; dez.mood = t < 0.8 ? "nervous" : "proud"; dez.armR = arm(t > 0.8 ? 60 : 12, t > 0.8 ? 100 : 8); break;
     case "inspect": insp.turn = t < 0.4 ? 0.6 : 0; insp.armR = arm(50, 90); vince = ramp(t, 1.4, 1.65); bird = sit; break;

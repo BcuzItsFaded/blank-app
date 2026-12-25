@@ -76,7 +76,7 @@
   {
    "id": "w01",
    "speaker": "walter",
-   "text": "Stupid [forking] propeller.",
+   "text": "Stupid propeller.",
    "voice": "en-US-RogerNeural",
    "rate": "-8%",
    "pitch": "+2Hz"
@@ -156,7 +156,7 @@
   {
    "id": "m02",
    "speaker": "mom",
-   "text": "You [forking] [shirt] for brains! My son looks like a [forking] cinnamon roll! You can take those clippers, and [shove] them right up your [forking] [bucket], you [ducking] [forking] [shirt] [forking] [forker]! Have a nice day.",
+   "text": "What is wrong with you?! My son looks like a cinnamon roll! I can smell the icing! You can take those clippers, and shove them right up your [bucket]! Have a nice day.",
    "voice": "en-US-AriaNeural",
    "rate": "+16%",
    "pitch": "+14Hz"
@@ -220,7 +220,7 @@
   {
    "id": "v02",
    "speaker": "vince",
-   "text": "Oh, [fork].",
+   "text": "Oh, no.",
    "voice": "en-US-SteffanNeural",
    "rate": "-4%",
    "pitch": "-6Hz"

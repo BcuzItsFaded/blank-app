@@ -56,7 +56,8 @@ export const beats: Beat[] = [
   { id: "roll", scene: "shop2", dur: 1.9, shot: { ...shop.kid, snap: { at: 0.6, to: 1.12 } }, sfx: [{ name: "slam", at: 0.05, vol: 0.6 }, { name: "ding", at: 0.6, vol: 0.8 }, { name: "laugh_big", at: 0.7, vol: 0.45 }] },
   { id: "again", scene: "shop2", line: "k02", lead: 0.1, tail: 0.3, shot: shop.kid },
   { id: "rant", scene: "shop2", line: "m02", lead: 0.3, tail: 0.5, shot: { ...shop.mom, push: 1.12 }, cuts: [
-    { at: 2.0, shot: shop.dez }, { at: 3.5, shot: { ...cam(800, 580, 700, 390), push: 1.1 } }, { at: 5.7, shot: shop.dez }, { at: 7.0, shot: { ...cam(800, 570, 600, 360), push: 1.15, shake: { at: 0, for: 3.6, amount: 4 } } }, { at: 9.0, shot: shop.kid }, { at: 10.0, shot: { ...cam(800, 570, 600, 360) } }, { at: 10.75, shot: shop.mom }] },
+    { at: 1.25, shot: shop.dez }, { at: 1.92, shot: { ...cam(800, 580, 700, 390), push: 1.1 } }, { at: 2.9, shot: shop.kid }, { at: 4.25, shot: { ...cam(800, 570, 600, 360) } }, { at: 5.58, shot: shop.dez },
+    { at: 6.25, shot: { ...cam(800, 570, 600, 360), push: 1.15, shake: { at: 0, for: 2.6, amount: 4 } } }, { at: 9.5, shot: shop.mom }] },
   { id: "sameTime", scene: "shop2", line: "d05", lead: 1.0, tail: 1.2, shot: shop.dez, sfx: [{ name: "bell", at: 0.2, vol: 0.5 }, { name: "slam", at: 0.45, vol: 0.7 }, { name: "laugh_big", at: 2.2, vol: 0.45 }] },
   // the inspector
   { id: "inspect", scene: "shop2", line: "i01", lead: 0.35, tail: 0.5, shot: shop.insp, sfx: [{ name: "bell", at: 0, vol: 0.5 }, { name: "laugh_small", at: 2.6, vol: 0.25 }] },

@@ -20,7 +20,7 @@
     {
       "id": "02b_dez",
       "speaker": "dez",
-      "text": "Oh, [shirt].",
+      "text": "Uh oh.",
       "voice": "en-US-BrianNeural",
       "rate": "-12%",
       "pitch": "+16Hz"
@@ -60,7 +60,7 @@
     {
       "id": "07_walter",
       "speaker": "walter",
-      "text": "Dez. Give me the [forking] mirror.",
+      "text": "Dez. Give me the mirror.",
       "voice": "en-US-RogerNeural",
       "rate": "-10%",
       "pitch": "-4Hz"
@@ -100,7 +100,7 @@
     {
       "id": "11_gus",
       "speaker": "gus",
-      "text": "[Fork] that. I'm gonna grow mine out.",
+      "text": "Nope. I'm gonna grow mine out.",
       "voice": "en-US-ChristopherNeural",
       "rate": "-2%",
       "pitch": "-24Hz"
@@ -116,7 +116,7 @@
     {
       "id": "13_walter",
       "speaker": "walter",
-      "text": "I [forking] love it.",
+      "text": "I love it.",
       "voice": "en-US-RogerNeural",
       "rate": "-10%",
       "pitch": "-2Hz"

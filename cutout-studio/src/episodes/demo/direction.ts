@@ -103,7 +103,7 @@ export const direct = (b: Placed, t: number, T: number, all: Placed[]): Stage =>
     case "whatKind": walter.mood = "sad"; walter.turn = 0.5; walter.look = [0.7, 0.1]; walter.tilt = 5; break;
     case "beanie": {
       const land = 0.42, d = ramp(t, 0.1, land);
-      walter.mood = t < land ? "sad" : t < b.frames / 24 - 0.95 ? "deadpan" : "proud"; walter.turn = 0; walter.look = [0, t < land ? -0.8 : 0];
+      walter.mood = t < land ? "sad" : t < b.frames / 12 - 0.95 ? "deadpan" : "proud"; walter.turn = 0; walter.look = [0, t < land ? -0.8 : 0];
       walter.squash = t >= land && t < land + 0.17 ? 0.9 : 1; walter.flags = { mowed: true, hat: lerp(-520, 0, d), hatT: t };
       dez.mood = "proud"; dez.turn = -0.5; dez.armL = { shoulder: 12, elbow: 10 }; dez.armR = { shoulder: 50, elbow: t > 0.8 ? 112 : 30 }; break;
     }
