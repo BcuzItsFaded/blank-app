@@ -3,7 +3,7 @@ let TL=null, SH={}, SP={}, NOW=0;
 Object.assign(STYLE,{line:.62,shadow:0,eye:1.07,mouth:1.14});
 // TV-cutout acting: the talker's head jerks on every syllable and an arm flaps; everyone else turns to look.
 const SPOT={u:0,w:1,o:2,r:3,b:4}, OPEN={open:-9,wide:-14,oh:-10,ee:-7,small:-3};
-const talker=()=>['b','w','u','o','r'].find(k=>Object.keys(TL.lines).some(n=>TL.lines[n][0]===k&&NOW>=SP[n][0]-.05&&NOW<SP[n][1]+.05));
+const talker=()=>['b','w','u','o','r','d'].find(k=>Object.keys(TL.lines).some(n=>TL.lines[n][0]===k&&NOW>=SP[n][0]-.05&&NOW<SP[n][1]+.05));
 // everyone has a resting face, so nobody ever stands there blank
 const REST={b:{lid:.2,lidA:9},o:{brow:[10,-16]},u:{brow:[7,0]},r:{brow:[8,-4]}};
 const shout=()=>Object.keys(TL.lines).some(n=>TL.lines[n][1].includes('!')&&NOW>=SP[n][0]-.05&&NOW<SP[n][1]+.05);
@@ -173,5 +173,5 @@ function frame(f){ uid=0; const t=NOW=f/12+1e-6, sh=TL.shots.find(([n,a,b])=>t>=
   let s=r.raw||g(`translate(540 960) scale(${r.cam[2]}) translate(${-r.cam[0]} ${-r.cam[1]})`,r.art); s+=r.over||'';
   if(r.text) wrap(r.text,17).forEach((l,i)=>s+=outline(540,440+i*92,86,'#ff5a48',l,22));
   const c=Object.entries(SP).find(([n,[a,b]])=>t>=a-.05&&t<Math.min(b+(n[0]==='p'?1.1:.3),sh[2])&&a>=sh[1]-.1);
-  if(c){const [w,x]=TL.lines[c[0]], L=wrap(x.replace(/'/g,'’')), next=Object.values(SP).some(([a])=>a>c[1][0]&&t>=a-.05); if(!next||1) L.forEach((l,i)=>s+=outline(540,1410-(L.length-1-i)*66,60,{w:'#fff',b:'#fff',u:'#fff',o:'#fff',r:'#fff',k:'#ffe39a',g:'#bfe6f7',p:'#ff6a5a'}[w],l))}
+  if(c){const [w,x]=TL.lines[c[0]], L=wrap(x.replace(/'/g,'’')), next=Object.values(SP).some(([a])=>a>c[1][0]&&t>=a-.05); if(!next||1) L.forEach((l,i)=>s+=outline(540,1410-(L.length-1-i)*66,60,{w:'#fff',b:'#fff',u:'#fff',o:'#fff',r:'#fff',k:'#ffe39a',g:'#bfe6f7',p:'#ff6a5a',a:'#9be8e0',d:'#ffc9a8'}[w],l))}
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">${DEFS}${s}</svg>`}
