@@ -37,7 +37,7 @@ c=A('chase'); walk(c+.2,c+2.0,.6,9); [clunk(c+q,.6) for q in (1.45,1.65,1.85)]; 
 walk(c+3.0,c+8.2,.45,12); [clunk(q,.55) for q in np.arange(c+3.1,c+8.1,.67)]; roar(c+3.6,.9,.28); roar(c+6.3,1.0,.3); munch(c+5.2,c+6.3,.13,.3); [paperfl(c+q,.2) for q in (4.3,4.6,6.3,6.6)]
 squeak(c+8.2,.22,.4,900); squeak(c+9.1,.08,.3,400); clunk(c+9.6,.5); whoosh(c+10.8,.4); clunk(c+11.6,.7); munch(c+11.62,c+11.85,.2,.1); x=T(.3); put(np.sin(2*np.pi*(240-420*x)*x)*np.exp(-6*x),c+11.95,.6); x=T(1.0); put(np.sin(2*np.pi*(190-60*x)*x)*np.sin(np.pi*x)*(1+.3*sin(6,x)),c+13.0,.3); clunk(c+14.3,1.1); rumble(c+14.3,c+14.7,.5)
 [snore(q) for q in np.arange(c+14.8,s1('s3')+1.0,2.1)]; w=s1('s3'); raspberry(w+1.2,w+2.95,.16); pop(w+3.0,.4); clunk(w+3.05,.4)
-m=A('mess'); noise(m,S['mess'][1],.10,18); walk(m+1.5,m+2.7,.45); splash(m+3.1,.4); noise(m+3.1,m+4.1,.3,10); p=s1('p1'); whoosh(p+.2,.25); [(whoosh(p+q-.1,.22),pop(p+q+.15,.25)) for q in (.95,1.12,1.3,1.55)]; creak(p+2.0,p+2.3,.06); clunk(p+2.3,.6); splash(s1('g3')+.9,.3)
+m=A('mess'); noise(m,S['mess'][1],.05,18); walk(m+1.5,m+2.7,.45); splash(m+3.1,.4); noise(m+3.1,m+4.1,.3,10); p=s1('p1'); whoosh(p+.2,.25); [(whoosh(p+q-.1,.22),pop(p+q+.15,.25)) for q in (.95,1.12,1.3,1.55)]; creak(p+2.0,p+2.3,.06); clunk(p+2.3,.6); splash(s1('g3')+.9,.3)
 o=A('morning'); birds(*S['morning'],.03); walk(o+.2,o+1.7,.3); gurgle(o+1.9,o+2.3,.12); gurgle(o+2.6,o+2.9,.12); zipper(o+3.8); creak(o+4.4,o+4.6,.03); pop(o+5.2,.2); gurgle(o+5.3,o+5.8,.1); gurgle(s0('v8')-.35,s0('v8'),.15)
 flush(A('black')+.12,.4)
 finish()

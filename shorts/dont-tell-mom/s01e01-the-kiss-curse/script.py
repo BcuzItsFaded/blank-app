@@ -8,8 +8,9 @@ LINES = {
  'x3':('x',"Finally! I've been hungry since 1892!"), 'i6':('i',"Wait. You wanted food?"), 'x4':('x',"No. But this is better."),
  'z1':('z',"What about our second date?"), 'i7':('i',"AAAAAAH!"), 'g3':('g',"Aw. They're adorable."),
 }
-SAY = {'x1':"Kiss... me.", 'i4':"I'm too young for responsibilities!", 'i5':"Ask my parents first!", 'x3':"Finally! I've been hungry since eighteen ninety-two!", 'i7':"Aaaaaaah!"}   # what the voice is given when spelling matters
-SPEED = {'b1':1.08,'i1':.92,'g1':.8,'s1':.82,'i2':1.0,'i3':.82,'x1':.55,'b2':.88,'i4':1.05,'x2':.8,'i5':1.05,'s2':.88,'g2':.85,'b3':.9,'x3':.9,'i6':.88,'x4':.8,'z1':.78,'i7':.8,'g3':.78}
+SAY = {'x1':"Kiss me.", 'i4':"I'm too young for responsibilities!", 'i5':"Ask my parents first!", 'x3':"Finally! I've been hungry since eighteen ninety-two!", 'i7':"Aaaaaaah!"}   # what the voice is given when spelling matters
+SPEED = {'b1':1.08,'i1':.92,'g1':.8,'s1':.82,'i2':1.0,'i3':.82,'x1':.674,'b2':.88,'i4':1.05,'x2':.8,'i5':1.05,'s2':.88,'g2':.85,'b3':.9,'x3':.9,'i6':.88,'x4':.8,'z1':.78,'i7':.8,'g3':.78}
+CUT = {'x1':[(0,.16)],'b2':[(0,.08)],'g1':[(0,.12)],'g2':[(1.12,1.40)],'g3':[(0,.10)]}   # seconds to silence: the voice sometimes hums before a word
 SHOTS = [
  ('title',[],2.2), ('play',[('b1',5.2),('i1',1.5),('g1',2.8)],3.2),
  ('house',[('s1',7.2),('i2',.7)],2.6), ('gnome',[('i3',12.5)],3.0),

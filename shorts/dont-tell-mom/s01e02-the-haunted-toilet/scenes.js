@@ -10,7 +10,7 @@ const mMouth=m=>{ const h={small:26,ee:20,oh:62,open:70,wide:104,roar:150,yawn:1
   if(!h) return `<path d="M-86 -2Q-40 14 0 0T86 -4" fill="none" ${st(8)}/><path d="M-52 6l10 -30l20 26zM30 2l14 -34l16 30z" fill="#efe6c4" ${st(4)}/>`;
   return `<path d="M${-w} -14Q0 -34 ${w} -14Q${w*.8} ${h} 0 ${h}T${-w} -14Z" fill="#2a1030" ${st(6)}/><path d="M${-w*.6} ${h*.72}Q0 ${h*.4} ${w*.6} ${h*.72}Q0 ${h*1.12} ${-w*.6} ${h*.72}Z" fill="#c9577a"/><path d="M${-w*.74} -20l12 ${h*.34}l16 ${-h*.36}zM${-w*.1} -25l10 ${h*.26}l14 ${-h*.26}zM${w*.46} -22l12 ${h*.36}l16 ${-h*.34}z" fill="#efe6c4" ${st(4)}/><path d="M${-w*.42} ${h*.9}l14 ${-h*.36}l16 ${h*.42}zM${w*.2} ${h*.94}l12 ${-h*.3}l16 ${h*.24}z" fill="#efe6c4" ${st(4)}/>`};
 const mArm=(d,a,hold='')=>g(`translate(${d*112} -70) rotate(${-d*a})`,`<path d="M-28 0Q-30 -26 0 -26T28 0L24 120Q56 126 48 150L22 146L20 172L-2 150L-20 170L-24 144L-48 146Q-52 126 -24 118Z" fill="${PUR}" ${st()}/>${hold?g(`translate(0 150) rotate(${d*a})`,hold):''}`);
-const beast=(x,y,s,f,o={})=>{ const m=o.mouth||(V()!=='rest'?V():'rest'), lid=o.lid??.28, [px,py]=o.pupil||[0,0], k=o.eye||1, b=(f>>2)%2?3:0;
+const beast=(x,y,s,f,o={})=>{ const m=o.mouth||V(), lid=o.lid??.28, [px,py]=o.pupil||[0,0], k=o.eye||1, b=(f>>2)%2?3:0;
   const eye=d=>`<g transform="translate(${d*46} -206)">`+(o.blink||lid>=1?`<ellipse rx="${46*k}" ry="${50*k}" fill="${PUR2}" ${st(4)}/>`+ln(`M${-44*k} 8Q0 30 ${44*k} 8`,5):`<ellipse rx="${46*k}" ry="${50*k}" fill="#ffd92e" ${st(4)}/><circle cx="${-d*12+px*22}" cy="${6+py*24}" r="${o.pin?6:9}" fill="${INK}"/><clipPath id="lid${uid}"><ellipse rx="${46*k}" ry="${50*k}"/></clipPath><g clip-path="url(#lid${uid++})"><rect x="-60" y="-70" width="120" height="${70+(-50+100*lid)*k}" fill="${PUR2}" ${st(5)}/></g><ellipse rx="${46*k}" ry="${50*k}" fill="none" ${st(4)}/>`)+'</g>';
   return g(`translate(${x} ${y-b*(o.still?0:1)}) scale(${s}) rotate(${o.tilt||0})`,cutp(7,paper((o.arms?mArm(-1,o.arms[0]):'')+`<path d="M-124 60C-160 -60 -150 -236 -74 -290Q-40 -326 -6 -300Q40 -336 74 -290C152 -236 160 -60 124 60Q98 86 66 62Q34 90 0 64Q-36 90 -68 62Q-98 86 -124 60Z" fill="${PUR}" ${st()}/><path d="M-96 40Q-110 -30 -60 -34T60 -34T96 40Z" fill="#8a6bb0"/><circle cx="-108" cy="-130" r="12" fill="${PUR2}"/><circle cx="112" cy="-150" r="15" fill="${PUR2}"/><circle cx="98" cy="-110" r="8" fill="${PUR2}"/><path d="M-20 -300q-30 -44 10 -62t44 30t30 -8" fill="none" ${st(22)}/><path d="M-20 -300q-30 -44 10 -62t44 30t30 -8" fill="none" ${st(14,'#f1ead6')}/>`+(o.arms?mArm(1,o.arms[1],o.hold):'')))+eye(-1)+eye(1)
    +(o.brow?[-1,1].map(d=>`<path d="M-34 0H34" ${st(13,PUR2)} transform="translate(${d*50} ${-272-o.brow[0]}) rotate(${-d*o.brow[1]})"/>`).join(''):'')+(o.specs?[-1,1].map(d=>`<path d="M${d*46-40} -196h80q0 48 -40 48t-40 -48z" fill="#fff" fill-opacity=".25" ${st(8,'#a63d33')}/>`).join('')+ln('M-8 -190H8',8,'#a63d33'):'')+g('translate(0 -112)',mMouth(m)))};
@@ -68,15 +68,15 @@ SCENES.hall=(f,t)=>{ const e=E0('s1'), z=NOW-e, op=t>1.0, bg=o=>hallway(0,16,{ga
   return {art:bg()+(t<1&&t>.6?g(`translate(${jit(f,5)} 0)`,door(false)):'')+ppl,cam:LOW}};
 
 // ===== scene 2 =====
-const EN={benny:[95,1330,1.0],gusto:[300,1420,1.08],milo:[505,1330,1.04],sofia:[730,1430,1.08]};
+const EN={benny:[165,1215,1.0],gusto:[290,1470,1.08],milo:[500,1230,1.0],sofia:[680,1470,1.08]};
 const eyesIn=(x,y,s,b)=>b?'':[-1,1].map(d=>`<ellipse cx="${x+d*24*s}" cy="${y}" rx="${17*s}" ry="${11*s}" fill="#ffd92e"/><circle cx="${x+d*21*s}" cy="${y}" r="${4*s}" fill="${INK}"/>`).join('');
 SCENES.enter=(f,t)=>{ const S0=SH.enter[0], z=NOW-E0('v1'), flush=t>3.0&&t<4.5, po=pot(925,1096,.84,0,'',{handle:t>3.2&&t<4.1?40:0,crack:isT('v1')&&z<.3&&V()!=='rest'});
   if(isT('g2')) return single(f,'gusto',bath(),{front:[1,-62],lid:NOW>E0('g2')?.7:.4,...(NOW>E0('g2')?{pin:1,mouth:'smile',pupil:[.4,.2]}:{})},[430,900]);
   const w=k=>waddle(EN[k][0]-1000,EN[k][0],S0+.1,S0+2.5), O={}, A={};
   for(const k in EN){ const q=w(k); A[k]=[q.x,EN[k][1],EN[k][2]]; O[k]={...q.o,look:.45,pin:1,pupil:[.8,0],mouth:k==='benny'?'wobble':'rest',lid:k==='benny'?0:t>4.5?.05:.26} }
   O.sofia={...O.sofia,front:[1,96,'plunger']}; O.gusto={...O.gusto,holdR:'corndog',mouth:t<3?chew(f,4):'rest'};
-  if(t>5.3&&bef('v1')){ const q=waddle(95,-40,S0+5.3,S0+6.1); A.benny=[q.x,1330,1.0]; O.benny={...q.o,pin:1,look:-.6,pupil:[-.8,0],lid:.2,mouth:'rest'} }
-  if(z>.15){ A.benny=[520,1330-330,.98]; O.benny={brow:[18,-16],lid:0,eye:1.14,armL:150,armR:150,noShadow:1,hop:(f>>1)%2*6}; O.milo={pin:1,mouth:'rest',lid:.55,pupil:[0,-.8]}; O.sofia={...O.sofia,lid:0,look:.3} }
+  if(t>5.3&&bef('v1')){ const q=waddle(165,-200,S0+5.3,S0+6.3); A.benny=[q.x,1215,1.0]; O.benny={...q.o,pin:1,look:-.6,pupil:[-.8,0],lid:.2,mouth:'rest'} }
+  if(z>.15){ A.benny=[512,1230-318,.98]; O.benny={brow:[18,-16],lid:0,eye:1.14,armL:150,armR:150,noShadow:1,hop:(f>>1)%2*6}; O.milo={pin:1,mouth:'rest',lid:.55,pupil:[0,-.8]}; O.sofia={...O.sofia,lid:0,look:.3} }
   const order=z>.15?{benny:A.benny,milo:A.milo,gusto:A.gusto,sofia:A.sofia}:A;
   const near=(NOW>=S0+3.0&&NOW<S0+4.5)||(isT('v1')&&z<.12);
   return {art:bath()+po+(near?'':stage(f,put(order,O))),cam:cams(LOW,[S0+3.0,[925,880,2.3]],[S0+4.5,LOW],['v1',[925,880,2.3]],[E0('v1')+.12,LOW])}};
@@ -85,7 +85,7 @@ SCENES.enter=(f,t)=>{ const S0=SH.enter[0], z=NOW-E0('v1'), flush=t>3.0&&t<4.5, 
 const TX=540,TY=1370,TS=1.75, HY=TY-226*TS;
 const inPot=(f,k,up,o={},x=TX,y=TY,s=TS,ms=1.28)=>pot(x,y,s,k,up>0?g('',beast(x,y-226*s+ (1-up)*430*ms/1.28*1,ms,f,o)):'',o);
 const clipPot=(f,up,o)=>{ const id='k'+uid++; return `<clipPath id="${id}"><path d="M-400 -900H1500V${HY}H${TX+96*TS}A${96*TS} ${27*TS} 0 0 1 ${TX-96*TS} ${HY}H-400Z"/></clipPath>`+pot(TX,TY,TS,1,`<g clip-path="url(#${id})">${up>0?beast(TX,HY+10+(1-up)*440,1.28,f,o):''}</g>`)};
-const GB={benny:[165,1200,1.0],sofia:[915,1200,1.0],milo:[385,1390,1.18],gusto:[715,1390,1.18]};
+const GB={benny:[185,1150,1.0],sofia:[895,1150,1.0],milo:[350,1410,1.12],gusto:[730,1410,1.12]};
 SCENES.lid=(f,t)=>{ const e=E0('v3'), z=NOW-e;
   if(isT('i2')&&bef('v3')) return single(f,'milo',sinks(),{lid:.36},[300,820]);
   if(z>.25) return {art:sinks()+stage(f,put(GB,{},{pin:1,mouth:'rest',lid:.4,pupil:[0,0],headY:(f>>2)%3===0?0:9})),cam:LOW};
@@ -102,13 +102,13 @@ SCENES.nugget=(f,t)=>{ const S0=SH.nugget[0], e=E0('v5'), z=NOW-e, stuck=(s,x,y)
     if(look){ O.milo={...O.milo,look:.5,pupil:[.8,0]};O.gusto={...O.gusto,look:-.5,pupil:[-.8,0]};O.benny={...O.benny,look:.5,pupil:[.8,0]};O.sofia={...O.sofia,look:-.5,pupil:[-.8,0]} }
     if(take) O.gusto={...O.gusto,mouth:eat?'open':'smile',lid:.25,front:z<2.6?[-1,96]:[-1,eat?-104:-50,'nugget'],pupil:[-.2,.5],brow:undefined};
     if(z>3.2){ for(const k of ['milo','benny','sofia']) O[k]={...O[k],mouth:'rest',lid:.45,brow:undefined,look:k==='sofia'?-.4:.5,pupil:[k==='sofia'?-.8:.8,0]}; if(z>3.6) O.gusto={...O.gusto,mouth:'rest',pupil:[-.7,0]} }
-    return {art:sinks()+stage(f,put(GB,O))+(z<2.6?stuck(1.0,398,1052):''),cam:[540,900,1.08]} }
+    return {art:sinks()+stage(f,put(GB,O))+(z<2.6?stuck(1.0,362,1086):''),cam:[540,900,1.08]} }
   const inn=u2(t,2.5,3.2), ch=t>3.25&&t<4.6, froze=t>=4.6&&t<5.45, spit=t>=5.45&&t<5.75, y0=HY-140;
   const o={mouth:t<3.25?'wide':ch?((f>>1)%2?'chew':'rest'):froze?'rest':spit?'oh':undefined,lid:froze?0:ch?.4:isT('s2')?.3:.1,eye:froze?1.14:1,pin:froze,pupil:t<3.2?[mix(-.8,0,inn),mix(-.6,.6,inn)]:[0,0],brow:isT('v4')&&bef('s2')?[10,-14]:isT('v5')?[14,8]:undefined}; if(isT('v5')) o.lid=0;
   return {art:stall()+clipPot(f,1,o)+(t<3.2?twist(mix(-60,540,inn),mix(980,HY-150,inn)-Math.sin(inn*Math.PI)*380,inn*500,g('scale(1.6)',PROPS.nugget)):spit?twist(mix(540,1200,u2(t,5.45,5.75)),mix(HY-150,500,u2(t,5.45,5.75)),t*900,g('scale(2.2)',PROPS.nugget)):''),cam:isT('v5')?[540,860,1.5]:isT('v4')||t>3.25&&t<5.4?[540,860,1.35]:[540,900,1.1]}};
 
 // ===== scene 5 =====
-const FE={sofia:[130,1280,1.0],benny:[375,1240,1.0],milo:[245,1500,1.14],gusto:[560,1510,1.14]}, FX=820, FY=1240, FS=1.2, FH=FY-226*FS;
+const FE={sofia:[165,1200,.98],benny:[440,1200,.98],milo:[265,1500,1.1],gusto:[600,1510,1.1]}, FX=820, FY=1240, FS=1.2, FH=FY-226*FS;
 const rain=(f,n,a)=>[...Array(n)].map((_,i)=>{ const q=((f>>1)/14+i*.37)%1, x=(i*211)%1000+40; return sheet(x+Math.sin(q*9+i)*40,-80+q*2050,Math.sin(q*8+i*2)*40+i*30,a,['math','spelling','history','science','essay'][i%5])}).join('');
 SCENES.feast=(f,t)=>{ const e3=E0('b3'), q=NOW-e3, v=B0('v6'), z=NOW-E0('v6'), S0=SH.feast[0];
   if(isT('i3')&&bef('b3')) return (r=>({...r,art:r.art.replace(/$/,'')+rain(f,5,1.3)}))(single(f,'milo',sinks(),{brow:[14,6]},[300,820]));
@@ -118,12 +118,12 @@ SCENES.feast=(f,t)=>{ const e3=E0('b3'), q=NOW-e3, v=B0('v6'), z=NOW-E0('v6'), S
   const m=(f>>2)%2, toss={pin:1,mouth:'smile',lid:.1,look:.45,pupil:[.8,-.1]}, O={}; let kk=0;
   for(const k in FE){ kk++; O[k]=q<.9?{...toss,armL:(m+kk)%2?120:40,armR:(m+kk)%2?60:130}:q<2.4?{pin:1,mouth:q<1.4?'smile':'rest',lid:0,pupil:q<1.6?[0,-.8]:[.2,-.6],look:.2}:{pin:1,mouth:k==='gusto'?'small':'gasp',lid:0,eye:1.12,look:.45,pupil:[.8,-.8],brow:[16,-14]} }
   if(t>2.9&&t<4.2) O.gusto={...toss,front:[1,130],mouth:'smile'};
-  const mb=beast(FX-(gr-1)*130,FH+20+(big?150:0),gr*.95,f,{mouth:q<.9?((f>>1)%2?'wide':'chew'):V()!=='rest'?V()==='small'?'open':'roar':q<2.4?'rest':'smile',lid:q>2.4?.12:.2,pupil:q<1?[-.5,.3]:[-.6,.7],arms:big?[isT('v6')?120+jit(f,8):40,isT('v6')?120-jit(f,8):40]:undefined,brow:big?[10,-16]:undefined});
+  const mb=beast(FX-(gr-1)*30,FH+20+(big?150:0),gr*.95,f,{mouth:q<.9?((f>>1)%2?'wide':'chew'):isT('v6')&&z<-.12?(['rest','small','ee'].includes(V())?'wide':'roar'):q<2.4?'rest':'smile',lid:q>2.4?.12:.2,pupil:q<1?[-.5,.3]:[-.6,.7],arms:big?[isT('v6')?120+jit(f,8):40,isT('v6')?120-jit(f,8):40]:undefined,brow:big?[10,-16]:undefined});
   const id='q'+uid++, clip=`<clipPath id="${id}"><path d="M-400 -900H1500V${FH}H${FX+96*FS}A${96*FS} ${27*FS} 0 0 1 ${FX-96*FS} ${FH}H-400Z"/></clipPath>`;
   const cracks=q>1.4?ln('M700 -100L660 120L720 240L640 420M200 -100L250 80L190 220M960 60L900 200L980 330',7)+[0,1,2].map(i=>{const u=((q-1.4)*1.3+i*.33)%1; return twist(180+i*330,mix(-60,1300,u),u*300,box(-34,-34,68,66,'#9fb09a',4))}).join(''):'';
   const run=z>.5; const kids=run?Object.entries(FE).map(([k,[x,y,s]],i)=>panic(f,k,x-u2(z,.5+i*.12,1.2+i*.12)*1100,y,s,-1)).join(''):stage(f,put(FE,O));
   const art=g(`translate(${j} ${j/2})`,bath()+cracks)+(big?pot(FX,FY,FS,1)+mb:clip+pot(FX,FY,FS,1,`<g clip-path="url(#${id})">${mb}</g>`))+(q>.9?'':'')+sheets+(t>1.5&&t<2.8?'':kids)+(throwing||q>0?g('translate(0 60)',pile(q>0?7:Math.floor(t*1.6))):'');
-  return {art,cam:t>1.5&&t<2.8?[FX-40,820,1.75]:cams(LOW,[v-.1,[FX-190,760,1.3]],[E0('v6')+.3,LOW])}};
+  return {art,cam:t>1.5&&t<2.8?[FX-40,820,1.75]:cams(LOW,[v-.1,[FX-160,760,1.22]],[E0('v6')+.3,LOW])}};
 
 // ===== scene 6 =====
 const bookG=(x,y,s,r)=>g(`translate(${x} ${y}) rotate(${r}) scale(${s})`,cutp(4,paper(poly('-150 -190L140 -200L160 -180V200L-130 206L-150 190','#efe6cc')+ln('M146 -186V196',4)+poly('-150 -190L140 -200V186L-150 192','#a63d33')+poly('-150 -190L-112 -192V190L-150 192','#7a2a26')+hand(-92,-70,82,'MATH','#f1ead6',-2)+hand(-90,0,46,'(all of it)','#f1ead6',-1)+hand(-84,120,60,'2x + 9 = ?','#f0c25a',-3))));
@@ -133,9 +133,8 @@ SCENES.chase=(f,t)=>{ const S0=SH.chase[0], b=B0('s3'), z=NOW-E0('s3'), kids=['s
     const L=kids.map((k,i)=>{ const u=u2(t,.15+i*.24,1.15+i*.24), [x,y]=[mix(890,-260,u),mix(1100,1330+(i%2)*90,Math.min(1,u*2.2))]; return u>0&&u<1?(k==='gusto'?actor(f,'gusto',x,y,1.12,{pin:1,look:-.5,lid:.3,mouth:chew(f,3),front:[1,-100,'burrito'],tilt:(f>>1)%2?5:-5}):panic(f,k,x,y,1.12,-1)):''}).join('');
     return {art:g(`translate(${j} 0)`,hallway(0,16,{gap:gapD})+door(t<1.9,burst))+(burst?beast(880,1190,mix(1.1,1.75,u2(t,2.0,2.35)),f,{mouth:'roar',arms:[128+jit(f,7),128-jit(f,7)],lid:.1,brow:[10,-16],pupil:[-.7,.5]}):'')+L,cam:LOW} }
   if(t<8.2){ const u=t-3.0, sc=-Math.floor(u*6)/6*620-200, lunge=(f>>2)%3===0?40:0; // everybody runs left, the hallway goes by
-    const base={sofia:[210,1310,1.06],milo:[400,1440,1.16],benny:[575,1300,1.04],gusto:[690,1500,1.12]};
-    const by=(who,at,i)=>{ const x=-300+((u-at)*620); if(x<-300||x>1400) return ''; const got=x>430; return actor(f,who,x,1180,.92,{pin:1,mouth:got?'small':'rest',lid:got?0:.3,pupil:got?[.8,0]:[0,.4],armR:got?70:40})+(got?(x<900?sheet(mix(x+60,900,(x-430)/470),mix(1070,900,(x-430)/470),x,.9,'essay'):''):sheet(x+66,1130,8,.8,'essay'))};
-    return {art:hallway(sc,18)+by('stuA',.5)+by('stuB',2.5)+beast(1010-lunge-u2(t,3,4)*60,1330,1.75,f,{mouth:(f>>2)%2?'roar':'wide',arms:[104+jit(f,10),96-jit(f,10)],lid:.12,brow:[10,-16],pupil:[-.9,.4],tilt:-7})
+    const base={sofia:[175,1200,1.0],milo:[300,1460,1.12],benny:[500,1210,1.0],gusto:[660,1500,1.12]};
+    return {art:hallway(sc,18)+beast(1010-lunge-u2(t,3,4)*60,1330,1.75,f,{mouth:(f>>2)%2?'roar':'wide',arms:[104+jit(f,10),96-jit(f,10)],lid:.12,brow:[10,-16],pupil:[-.9,.4],tilt:-7})
       +['sofia','benny','milo'].map(k=>panic(f,k,base[k][0]+jit(f,4),...base[k].slice(1),-1)).join('')+actor(f,'gusto',base.gusto[0],base.gusto[1]-((f>>1)%2?8:0),base.gusto[2],{pin:1,look:-.4,lid:.3,mouth:chew(f,3),front:[1,Math.floor(f/8)%2?-108:-60,'burrito'],tilt:(f>>1)%2?4:-4,pupil:[-.4,0]}),cam:u>2.2&&u<3.4?[690,1290,1.75]:LOW} }
   const cart=poly('90 1240L70 960H420L400 1240','#8d5a3a')+poly('70 1090H414V1112H74','#6e432a',4)+[[96,'#4d7f56'],[136,'#c69a2f'],[176,'#4a6fb0'],[222,'#7d3f63'],[330,'#4d7f56'],[368,'#a8714a']].map(([x,c],i)=>poly(`${x} 1088L${x+3} ${984+(i*13)%26}H${x+34}L${x+36} 1088`,c,4)).join('')+hand(130,1190,46,'LIBRARY','#f1ead6',-2)+[130,360].map(x=>`<circle cx="${x}" cy="1262" r="24" fill="#3a3640" ${st()}/>`).join('');
   if(t<10.9){ const lift=t>9.6, grab=t>9.0; const m=(f>>1)%2;
@@ -144,29 +143,29 @@ SCENES.chase=(f,t)=>{ const S0=SH.chase[0], b=B0('s3'), z=NOW-E0('s3'), kids=['s
     return {art:g(`translate(${dn&&t<14.7?jit(f,12):0} ${dn&&t<14.7?jit(f,8):0})`,hallway(-200,16))+beast(560+fall*30,1420+(dn?20:0),dn?1.9:1.95,f,{still:t>12.2,lid:eat?sl:.1,mouth:!eat?'roar':t<11.9?'chew':t<13.0?'rest':t<13.9?'yawn':'rest',arms:!eat?[120+jit(f,8),120-jit(f,8)]:[20,20],pupil:eat?[0,.2]:[-.5,.6],brow:eat?undefined:[10,-16],tilt:fall*9})+(eat?'':bookG(mix(-160,560,u),mix(1300,1160,u)-Math.sin(u*Math.PI)*320,mix(1.3,.7,u),u*560))+(eat&&t<12.1?[-1,0,1].map(d=>hand(540+d*260,610,110,'gulp','#f1ead6',d*14,d===0?1:0)).join(''):'')+(dn?zz(760,760,f):''),cam:[540,960,1]} }
   if(z<.35) return (r=>({...r,art:g(`translate(540 900) scale(1.5) translate(-540 -900)`,hallway(0,16))+g('translate(860 1330)',beast(0,0,1.15,f,{lid:1,mouth:'rest',still:1,arms:[14,14],tilt:7}))+zz(900,860,f)+r.art,cam:FULL}))({art:actor(f,'sofia',430,1440,1.7,{lid:.45,...(NOW>E0('s3')?{pin:1,mouth:'smile'}:{})})});
   // she lets the air out
-  const whiz=z>1.7&&z<3.0, w=u2(z,1.7,2.9), sm=z<1.2?1.35:mix(1.35,.4,u2(z,1.2,1.7)), wx=540+Math.sin(w*13)*430, wy=760+Math.cos(w*17)*260-w*w*1100, look=whiz?[Math.sign(wx-540)*.9,-.8]:z>=3.0?[.8,.2]:z>1.2?[0,-.2]:[0,0];
+  const whiz=z>1.7&&z<3.0, w=u2(z,1.7,2.9), sm=z<1.2?1.35:mix(1.35,.6,u2(z,1.2,1.7)), wx=540+Math.sin(w*13)*400, wy=640+Math.cos(w*17)*220-w*w*1100, look=whiz?[Math.sign(wx-540)*.9,-.8]:z>=3.0?[.8,.2]:z>1.2?[0,-.2]:[0,0];
   const O={pin:1,mouth:z<1.2?'smile':z<3?'small':'rest',lid:z<1.2?.3:z<3?.0:.35,pupil:look};
-  return {art:hallway(-200,16)+(z<1.7?beast(540,1130+(z>1.2?jit(f,6):0),sm,f,{lid:1,still:1,mouth:z>1.2?'oh':'rest',arms:[14,14],tilt:z>1.2?jit(f,6):5}):whiz?twist(wx,wy,w*1400,g('scale(.4) translate(0 130)',beast(0,0,1,f,{lid:1,mouth:'oh',still:1}))):'')+(z<1.2?zz(690,700,f):'')+stage(f,put({benny:[150,1330,1.05],gusto:[930,1330,1.05],milo:[390,1440,1.12],sofia:[690,1440,1.12]},{gusto:{...O,holdR:'burrito'}},O))+pack(870,1560,.62,{open:1,tilt:z>3.0&&z<3.3?jit(f,7):0})+'',cam:LOW}};
+  return {art:hallway(-200,16)+(z<1.7?beast(540,1130+(z>1.2?jit(f,6):0),sm,f,{lid:1,still:1,mouth:z>1.2?'oh':'rest',arms:[14,14],tilt:z>1.2?jit(f,6):5}):whiz?twist(wx,wy,w*1400,g('scale(.6) translate(0 130)',beast(0,0,1,f,{lid:1,mouth:'oh',still:1}))):'')+(z<1.2?zz(690,700,f):'')+stage(f,put({benny:[180,1210,1.0],gusto:[900,1210,1.0],milo:[355,1460,1.1],sofia:[690,1460,1.1]},{gusto:{...O,holdR:'burrito'}},O))+pack(870,1560,.62,{open:1,tilt:z>3.0&&z<3.3?jit(f,7):0})+'',cam:LOW}};
 
 // ===== scene 7 =====
 const jet=(x,y,h,f)=>{ const W=(d,w)=>`<path d="${d}" fill="none" ${st(w+8)}/>`, C=(d,w)=>`<path d="${d}" fill="none" ${st(w,'#a9c8d2')}/>`, q=jit(f,6);
   const L=[[`M${x} ${y}Q${x+q} ${y-h*.6} ${x} ${y-h}`,30],...[-1,1].flatMap(d=>[[`M${x} ${y-h}Q${x+d*50} ${y-h-70+q} ${x+d*(92+q)} ${y-h+110}`,20],[`M${x} ${y-h}Q${x+d*24} ${y-h-90-q} ${x+d*48} ${y-h+40}`,15]])];
   return L.map(l=>W(...l)).join('')+L.map(l=>C(...l)).join('')+[-1,1].map(d=>[0,1,2].map(i=>{const u=((f>>1)/6+i*.33)%1; return `<circle cx="${x+d*(96+u*70)}" cy="${y-h+120+u*u*h*.8}" r="${12-i*2}" fill="#a9c8d2" ${st(3)}/>`}).join('')).join('')};
-const MS={benny:[95,1280,.96],milo:[240,1450,1.08],gusto:[490,1490,1.14],sofia:[725,1460,1.04]};
+const MS={milo:[180,1470,1.04],benny:[350,1215,.96],gusto:[490,1510,1.1],sofia:[800,1480,1.0]};
 const ring=(x,y,s)=>g(`translate(${x} ${y-104*s}) scale(${s})`,cutp(5,`<path d="M-132 0A132 40 0 0 0 132 0L104 -4A104 22 0 0 1 -104 -4Z" fill="#efebe0" ${st()}/>`));
 SCENES.mess=(f,t)=>{ const S0=SH.mess[0], p=E0('p1'), q=NOW-p, g3=B0('g3'), z=NOW-E0('g3');
-  const bg=bath({wreck:1})+pile(9)+jet(925,1120,420,f), eyes=(q>.9&&q<1.6)||(z>.8&&z<1.9);
+  const bg=bath({wreck:1})+pile(9)+(t<3.1?jet(800,1100,420,f):''), eyes=(q>.9&&q<1.6)||(z>.8&&z<1.9);
   if(isT('p1')&&q<.12) return single(f,'princ',bath({wreck:1}),{lid:.3},[480,820],1530,1.42);
   // a pointing hand per culprit, then a pipe
   const pointer=(y,d,c,sk,at,len=300,r=0)=>{ const u=u2(q,at,at+.18); return u?g(`translate(${540-d*(960-u*(960-len))} ${y}) scale(${d} 1) rotate(${r})`,cutp(2,paper(`<path d="M-560 -54L-60 -40V44L-560 66Z" fill="${c}" ${st()}/><path d="M-66 -36Q-30 -52 6 -34L92 -26Q108 -14 92 -2L20 0Q34 14 18 24Q26 40 4 44Q-30 56 -66 40Z" fill="${sk}" ${st()}/>`+ln('M-8 2H20M-6 24H16',4)))):''};
   const hands=()=>pointer(860,1,'#c5412f','#e2ab7c',.95,412,4)+pointer(1060,1,'#e58a2f','#7d4c32',1.3,412,-5)+pointer(840,-1,'#2b8f86','#c78b60',1.12,412,6)+pointer(1050,-1,'#7a4a68','#b98a66',1.55,412,-3)+(q>2.1?g(`translate(540 ${mix(-200,560,u2(q,2.1,2.3))}) rotate(${q<2.6?jit(f,4):0})`,cutp(3,poly('-30 -900H30V40L0 100L-30 40','#8d9298')+box(-42,-20,84,34,'#77808a'))):'');
-  if(q>.8&&z<.12) return (r=>({...r,art:r.art+ring(540,1420,1.75)+hands()}))(single(f,'gusto',bath({wreck:1}),{lid:0,brow:[14,-14],...(NOW<g3-.1?{pin:1,mouth:'rest',...(q>2.1?{look:0,pupil:[0,-.9]}:q>1.7?{look:.4,pupil:[.9,0]}:q>1.1?{look:-.4,pupil:[-.9,0]}:{pupil:[0,0]})}:{})},[430,820]));
-  const w=waddle(1300,925,S0+1.5,S0+2.7), wet=t>3.1&&t<4.1, pt=q>.2;
+  if(q>.8&&z<.12) return (r=>({...r,art:r.art+ring(540,1420,1.75)+hands()}))(single(f,'gusto',bath({wreck:1}),{lid:0,holdR:'burrito',brow:[14,-14],...(NOW<g3-.1?{pin:1,mouth:'rest',...(q>2.1?{look:0,pupil:[0,-.9]}:q>1.7?{look:.4,pupil:[.9,0]}:q>1.1?{look:-.4,pupil:[-.9,0]}:{pupil:[0,0]})}:{})},[430,820]));
+  const w=waddle(1300,850,S0+1.5,S0+2.7), wet=t>3.1&&t<4.1, pt=q>.2;
   const all={pin:1,mouth:'rest',pupil:t>1.6&&q<0?[.8,-.2]:[0,0],lid:t>1.6?0:.3}, O={benny:{...all,mouth:'wobble'},milo:{...all},sofia:{...all},gusto:{...all,mouth:t<1.5?chew(f,4):'rest',holdR:'burrito'}};
   if(pt){ O.benny={pin:1,look:.5,pupil:[.8,0],mouth:'rest',lid:.2};O.milo={pin:1,look:.5,pupil:[.8,0],mouth:'rest',lid:.25};O.sofia={pin:1,look:-.5,pupil:[-.8,0],mouth:'rest',lid:.4}; O.gusto={...O.gusto,pupil:q>.9?[-.8,0]:[0,0],lid:0} }
   if(z>.1){ O.gusto={pin:1,mouth:z>.9?'frown':'rest',lid:z>.9?.6:.2,holdR:'burrito'} }
-  const pr=actor(f,'princ',t<4?w.x:925,1330,1.02,{...(t<4?w.o:{}),pin:1,look:-.4,pupil:pt?[-.8,.5]:[-.6,.3],mouth:'rest',lid:wet?1:.46,blink:wet?1:0,armL:8});
-  return {art:bg+pr+(wet?jet(865,1120,520,f)+[0,1,2,3].map(i=>`<circle cx="${850+i*46}" cy="${880+((f*17+i*60)%190)}" r="12" fill="#a9c8d2" ${st(3)}/>`).join(''):'')+stage(f,put(MS,O))+ring(MS.gusto[0],MS.gusto[1],MS.gusto[2])+pack(120,1590,.66,{open:1,mid:eyes&&f%30>3?eyesIn(120,1590-240*.66,1.1):''})+(z>.9?jet(490,1120,110,f)+[0,1,2,3,4].map(i=>`<path d="M${415+i*38} ${1150+((f*19+i*50)%170)}q-9 18 0 24q9 -6 0 -24z" fill="#a9c8d2" ${st(3)}/>`).join(''):''),cam:LOW}};
+  const pr=actor(f,'princ',t<4?w.x:850,1290,1.02,{...(t<4?w.o:{}),pin:1,look:-.4,pupil:pt?[-.8,.5]:[-.6,.3],mouth:'rest',lid:wet?1:.46,blink:wet?1:0,armL:8});
+  return {art:bg+pr+(wet?jet(800,1100,520,f)+[0,1,2,3].map(i=>`<circle cx="${780+i*46}" cy="${850+((f*17+i*60)%190)}" r="12" fill="#a9c8d2" ${st(3)}/>`).join(''):'')+stage(f,put(MS,O))+ring(MS.gusto[0],MS.gusto[1],MS.gusto[2])+pack(960,1640,.66,{open:1,mid:eyes&&f%30>3?eyesIn(960,1640-240*.66,1.1):''})+(z>.9?jet(490,1150,110,f)+[0,1,2,3,4].map(i=>`<path d="M${415+i*38} ${1150+((f*19+i*50)%170)}q-9 18 0 24q9 -6 0 -24z" fill="#a9c8d2" ${st(3)}/>`).join(''):''),cam:LOW}};
 
 // ===== scene 8 =====
 SCENES.morning=(f,t)=>{ const S0=SH.morning[0], b=B0('v7'), i4=B0('i4'), v8=B0('v8'), i5=B0('i5'), W=waddle(-200,300,S0+.2,S0+1.7), bed=lit=>room({day:1})+sett(8,poly('330 1700L320 1130Q640 1060 966 1130L980 1700','#a63d33')+[[430,1240],[600,1330],[800,1220],[880,1420],[480,1450],[690,1520]].map(([a,c])=>`<path d="M${a} ${c-26}l8 17l19 2l-14 13l4 19l-17 -9l-17 9l4 -19l-14 -13l19 -2z" fill="#f2c230" ${st(3)}/>`).join(''));

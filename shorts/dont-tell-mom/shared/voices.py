@@ -3,7 +3,13 @@ import os, sys, numpy as np, soundfile as sf
 from scipy.signal import resample, butter, sosfilt
 from kokoro_onnx import Kokoro
 sys.path.insert(0,os.getcwd())
-from script import LINES, SAY, SPEED
+import script; from script import LINES, SAY, SPEED
+CUT=getattr(script,'CUT',{})
+def hush(a,n):   # silence the stray hums, keep the length so lip-sync stays put
+    m=int(.012*SR)
+    for x,y in CUT.get(n,[]): i,j=int(x*SR),int(y*SR); j=min(j,len(a)); a[i:j]=0; q=a[j:j+m]; q*=np.linspace(0,1,m)[:len(q)]
+        if i>m: a[i-m:i]*=np.linspace(1,0,m)
+    return a
 VOICE={'i':('am_puck',1.36,.76),'b':('am_echo',1.46,.72),'s':('af_bella',1.20,.82),'g':('am_onyx',1.50,.66),'x':('bf_isabella',.97,.92),'z':('bm_george',.80,1.12),'v':('am_fenrir',.80,1.12),'p':('bf_emma',.94,.96)}   # voice, pitch, speed
 md,out=sys.argv[1:3]; k=Kokoro(md+'/kokoro-v1.0.onnx',md+'/voices-v1.0.bin'); SR=24000
 def ghost(a):   # wobble plus a hollow echo
@@ -23,4 +29,4 @@ for n,(w,t) in LINES.items():
     if w=='x': a=ghost(a)
     if w=='z': a=stone(a)
     if w=='v': a=drain(a)
-    a=a/abs(a).max()*.8; sf.write(f'{out}/{n}.wav',a,sr); print(n,round(len(a)/sr,2),flush=True)
+    a=hush(a/abs(a).max()*.8,n); sf.write(f'{out}/{n}.wav',a,sr); print(n,round(len(a)/sr,2),flush=True)

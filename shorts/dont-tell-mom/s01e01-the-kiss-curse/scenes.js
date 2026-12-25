@@ -22,7 +22,7 @@ SCENES.play=(f,t)=>{ const lead=B0('b1')-SH.play[0], A={...PL};
   let milo; if(down){ milo=['milo',...PL.milo,{}] } else milo=['milo',mx,my,.82,k?{sit:1,tilt:-14,pin:1,noShadow:1,mouth:stuck?'rest':'wide',lid:stuck?.4:0,armL:stuck?20:150,armR:stuck?20:150,pupil:[0,stuck?.3:0]}:{pin:1,noShadow:1,mouth:'smile',lid:.22,armL:40,armR:40,look:-.2}];
   // Benny runs in, overshoots, comes back
   const a=SH.play[0]+2.2,b=a+1.35, w1=waddle(1250,-220,a,b), w2=waddle(-220,PL.benny[0],b+.35,SH.play[0]+lead-.25), first=NOW<b+.2, w=first?w1:w2;
-  const benny=['benny',w.x,first?1400:PL.benny[1],PL.benny[2],w.go?{...w.o,pin:1,mouth:'wobble',lid:0,look:first?-.7:.7,armL:(f>>1)%2?150:110,armR:(f>>1)%2?110:150,brow:[14,-16]}:{}];
+  const benny=['benny',w.x,first?1580:mix(1580,PL.benny[1],Math.min(1,Math.max(0,(w.x-650)/220))),PL.benny[2],w.go?{...w.o,pin:1,mouth:'wobble',lid:0,look:first?-.7:.7,armL:(f>>1)%2?150:110,armR:(f>>1)%2?110:150,brow:[14,-16]}:{}];
   const g1=B0('g1'), e=E0('g1'), T=NOW-e, kiss=T>1.35&&T<2.35;
   const gus=bef('b1')?{front:[1,Math.floor(f/14)%2?-108:-60,'burger'],mouth:Math.floor(f/14)%2?'small':chew(f)}:bef('g1')&&aft('i1',.4)?{pin:1,front:[1,-50,'burger'],lid:.3,pupil:NOW<g1-1.1?[0,0]:[.1,.7],mouth:'rest'}:T>0?{pin:1,front:[1,kiss?-112:-60,'burger'],lid:kiss?1:.3,blink:kiss,mouth:kiss?'kiss':T>2.35?'smile':'rest',headTilt:kiss?7:0,pupil:T<.5?[0,0]:T<.95?[-.8,0]:T<1.35?[.8,0]:[.1,.6]}:{front:[1,-50,'burger']};
   const stare=(aft('i1',.4)&&bef('g1'))||T>0, all=stare?{pin:1,look:-.6,pupil:[-.8,0],mouth:'rest'}:{};
@@ -35,7 +35,7 @@ const wreck=(t,shut=1)=>poly('190 960L214 440L560 424L586 960','#7f7a82')+poly('
   +(shut?box(520,506,36,118,'#5b7a72'):'')+box(396,508,32,118,'#5b7a72')+poly('330 960L338 740H440L446 960','#4a2f28')+ln('M340 800l100 40M342 880l96 -44',17,'#8a6a4a')+hand(352,722,30,'go away','#d8cba4',-2)+poly('300 960L292 1010H480L468 960','#8d8478')+[[250,660],[620,700],[790,780],[240,860],[520,880]].map(([x,y])=>ln(`M${x} ${y}h70M${x+16} ${y+16}h54`,3,'#5f5964')).join('');
 const yard=(shut,fall)=>sett(2,rc(-300,1300,'#e0a878')+rc(620,500,'#d08a70',0)+`<circle cx="900" cy="420" r="84" fill="#f2d28a"/>`+treeT(70,960,1.7,'#7a5a3a')+treeT(1030,960,1.3,'#8a6238')+wreck(0,shut)+(fall||'')+rc(950,1400,'#87874c')+poly('330 1000L470 1000L720 1960H140','#a8936a',4)+weeds(560,1050,14)+weeds(60,1080,12)+weeds(820,1120,16)+weeds(880,1010,9));
 const street=()=>sett(3,rc(-300,1300,'#c98f86')+house(-120,860,400,330,'#9a8468','#5b4a52',[1])+house(420,850,360,300,'#7f8f86','#6e4a40')+house(880,860,420,350,'#a8785a','#4f4654',[0])+rc(850,260,'#8f8d4c')+rc(930,60,'#7a7672')+rc(985,1400,'#87874c')+[...Array(13)].map((_,i)=>{const x=-140+i*106,b=i===4; return b?'':poly(`${x} 1140L${x+4} ${850+(i*13)%22}L${x+34} ${818+(i*17)%20}L${x+66} ${852+(i*7)%20}L${x+62} 1140`,'#d8cfb8')}).join('')+poly('-300 910H1400V938L-300 932','#c9bfa6',4)+poly('-300 1060L1400 1052V1082L-300 1088','#c9bfa6',4)+weeds(-20,1160,11)+weeds(560,1170,13));
-const HB={benny:[170,1130,.98],gusto:[905,1130,.98],milo:[390,1310,1.2],sofia:[715,1310,1.2]};
+const HB={benny:[170,1050,.98],gusto:[912,1035,.98],milo:[390,1310,1.2],sofia:[715,1310,1.2]};
 const behind=t=>nape('benny',170,1690,.95)+nape('milo',410,1760,1.05,t>1.3&&t<1.9?-4:0)+nape('sofia',690,1750,1.02)+nape('gusto',940,1700,.98,0);
 SCENES.house=(f,t)=>{ const E=E0('i2'), z=NOW-E, k=u2(t,1.2,1.6);
   if(t<4) return {art:dim(yard(t<1.2,t>=1.2?g(`translate(${540+k*30} ${560+k*430}) rotate(${k*82})`,box(-18,-59,36,118,'#5b7a72')):'')+gnome(770,1130,.62,{})+(t<2.4?behind(t):''),DUSK),cam:t<2.4?FULL:[770,1060,2.6]};
@@ -76,7 +76,7 @@ const glowP=x=>`<path d="M${x+66} 452H${x+128}L${x+330} 1230H${x-150}Z" fill="#f
 const night=sc=>sett(5,rc(-300,1400,'#55688f')+`<circle cx="850" cy="360" r="74" fill="#fff6d0"/><circle cx="826" cy="342" r="12" fill="#e4d9ac"/><circle cx="872" cy="384" r="17" fill="#e4d9ac"/>`+[[120,260],[330,380],[560,240],[1010,220],[220,480],[690,460]].map(([x,y])=>`<path d="M${x} ${y-9}L${x+3} ${y-2}L${x+10} ${y}L${x+3} ${y+3}L${x} ${y+10}L${x-3} ${y+3}L${x-10} ${y}L${x-3} ${y-2}Z" fill="#fff6d0"/>`).join('')
   +g(`translate(${-sc*.6} 0)`,house(-200,980,360,330,'#9a8468','#5b4a52',[1])+house(260,980,300,400,'#7f8f86','#6e4a40')+house(660,980,420,310,'#a8785a','#4f4654',[0,2])+house(1180,980,330,370,'#8a7a9a','#5b4a52',[2])+house(1600,980,400,320,'#9a8468','#4f4654')+house(2080,980,340,380,'#7f8f86','#5b4a52',[1])));
 const hedge=sc=>sett(6,g(`translate(${-sc} 0)`,`<path d="M-400 1190V960${[...Array(26)].map((_,i)=>`q${50+(i*7)%14} -${34+(i*13)%22} ${110} ${(i%3)*4-4}`).join('')}V1190Z" fill="#5f7a42" ${st()}/>`+[...Array(22)].map((_,i)=>ln(`M${-280+i*121} ${1010+(i*37)%90}q12 -14 24 0`,4,'#4a6236')).join('')+[90,1050,2000].map(lampP).join(''))+rc(1130,120,'#a39d92')+g(`translate(${-sc} 0)`,[...Array(16)].map((_,i)=>ln(`M${-260+i*190} 1134L${-290+i*190} 1248`,3,'#837d74')).join(''))+rc(1250,900,'#6d6b70')+rc(1240,22,'#b9b3a6',4));
-const WK={gusto:[165,1230,.98],benny:[925,1230,.98],sofia:[395,1330,1.12],milo:[675,1330,1.12]};
+const WK={gusto:[165,1150,.98],benny:[925,1160,.98],sofia:[395,1330,1.12],milo:[675,1330,1.12]};
 SCENES.walk=(f,t)=>{ const b=B0('x1'), e=E0('x1'), sw=SH.walk[0], u=Math.min(NOW,b+.25)-sw, sc=Math.floor(u*6)/6*150, go=NOW<b+.25, m=k=>Math.floor(NOW*6+k)%2, z=NOW-e, q=NOW-E0('i4');
   const wk=k=>go?{tilt:m(k)?5:-5,hop:m(k)?9:0}:{}, drum=Math.floor(f/9)%2;
   const O={gusto:go?{...wk(0),front:[1,drum?-112:-66,'drum'],mouth:chew(f,4),look:.3}:{holdR:'drum'},sofia:{...wk(1),...(go?{look:.35,lid:.3}:{})},milo:{...wk(0),...(go?{look:.35,mouth:(f>>4)%2?'smile':'kiss',lid:.3}:{})},benny:{...wk(1),...(go?{look:(f>>3)%2?.6:-.6,mouth:'wobble',brow:[12,-18]}:{})}};
@@ -91,7 +91,7 @@ SCENES.walk=(f,t)=>{ const b=B0('x1'), e=E0('x1'), sw=SH.walk[0], u=Math.min(NOW
   const lipsUp=lp?g(`translate(${gx} ${NOW>b-.1?1180-lp*420:1110-lp*290})`,NOW>b-.1?phantom(0,0,.8,f,{lid:.35}):lips('rest',.9)):'';
   const bg=dim(night(sc),NIGHT)+dim(lipsUp,[.78,.82,.98])+(q>-1.4||(NOW>B0('b2')-.2)?dim(gnome(535,965,.56,{}),NIGHT):'')+dim(hedge(sc),NIGHT);
   const L=put(A,O); return {art:bg+dim(stage(f,q>1.35?[L[0],L[1],L[2],L[3]]:L),[.72,.76,.94])+g(`translate(${-sc} 0)`,[90,1050,2000].map(glowP).join('')),
-   cam:cams(LOW,[e+1.9,[165+100,1080,1.9]],[e+2.9,LOW],['b2',[800,1100,1.6]],['i4',[675,1130,1.75]],[E0('i4')+.1,LOW])}};
+   cam:cams(LOW,[e+1.9,[165+100,1030,1.9]],[e+2.9,LOW],['b2',[800,1100,1.6]],['i4',[675,1130,1.75]],[E0('i4')+.1,LOW])}};
 
 // ===== scene 4: bedroom =====
 const lump=(x,h,sh)=>sett(8,poly(`330 1700L320 1120Q340 1080 ${x-230} 1086Q${x-190} ${1086-h} ${x+sh} ${1080-h}Q${x+190} ${1086-h} ${x+230} 1086Q940 1080 966 1120L980 1700`,'#a63d33')+[[430,1210],[600,1300],[800,1190],[880,1400],[480,1440],[690,1500],[570,1130]].map(([a,b],i)=>`<path d="M${a} ${b-26}l8 17l19 2l-14 13l4 19l-17 -9l-17 9l4 -19l-14 -13l19 -2z" fill="#f2c230" ${st(3)}/>`).join('')+ln('M330 1180Q640 1140 970 1184',5,'#7a2822'));
@@ -121,6 +121,9 @@ SCENES.garage=(f,t)=>{ const z=NOW-E0('b3'), bt=Math.floor(f/11)%2;
   let O={sofia:t<1.6?{pin:1,look:.5,pupil:[.7,-.4],mouth:'rest',armR:(f>>1)%2?128:116,lid:.2}:{lid:.2},gusto:{front:[1,bt&&!isT('g2')?-112:-62,'slice'],mouth:M('g')!=='rest'?M('g'):chew(f,4)},milo:{lid:0,brow:[10,-14]},benny:{}};
   if(z>0){ const gl={pin:1,look:.6,pupil:[.85,-.1],mouth:'rest',lid:z>2.4?0:.34,brow:z>2.4?[14,-6]:undefined}; O.sofia={...gl};O.milo={...gl};O.benny={...gl,look:.55};
     const hid=z>4.0; O.gusto={pin:1,mouth:z<1.2?chew(f,3):'rest',lid:z>1.2&&z<2.4?0:.2,pupil:z<1.2?[-.4,0]:T0(z,[0,0],[1.6,[-.9,0]],[2.0,[.9,0]],[2.4,[0,0]],[3.7,[-.7,0]]),...(hid?{armR:-24,brow:[12,-14],headTilt:-5}:{front:[1,z<1.2?-108:-70,'slice']})} }
+  const gbg=garage()+dim(gnome(830,556,.46,{pupil:[-.5,.2]}),[.45,.5,.75])+board(1);
+  if(isT('s2')&&bef('g2')) return single(f,'sofia',gbg,O.sofia,[300,790]);
+  if(isT('g2')&&bef('b3')) return single(f,'gusto',gbg,O.gusto,[800,790]);
   return {art:garage()+dim(gnome(830,556,.46,{pupil:[-.5,.2]}),[.45,.5,.75])+board(1)+`<circle cx="540" cy="318" r="34" fill="#fff0b4"/><path d="M500 320L-200 1500H1280L580 320Z" fill="#ffe9a0" opacity=".10"/>`+stage(f,put({sofia:GR.sofia,gusto:GR.gusto},O))+crate(395,1432,1.05,'#8d5a3a')+crate(705,1432,1.05,'#7f6a48')+stage(f,put({milo:GR.milo,benny:GR.benny},Object.fromEntries(Object.entries(O).map(([k,v])=>[k,{sit:1,noShadow:1,...v}])))),
    cam:t<1.6?FULL:cams([555,640,2.2],['s2',[300,900,1.72]],['g2',[830,900,1.72]],['b3',[705,1250,1.6]],[E0('b3')+.1,FULL],[E0('b3')+1.2,[810,1000,1.8]],[E0('b3')+2.4,[420,1130,1.35]],[E0('b3')+3.6,[800,1000,1.6]],[E0('b3')+4.6,FULL])}};
 
@@ -142,9 +145,9 @@ SCENES.pizza=(f,t)=>{ const b=B0('x3'), z=NOW-E0('x4'), L=s=>dim(s,moonK), m=Mat
   const px=770,py=1480, n=t<3.5?5:NOW<b-1.6?4:z>.7?0:3, bite=t>9.7, u=u2(t,6.7,8.4);
   let gst=''; if(gh){ const x=mix(1300,760,u), y=mix(560,980,u), eat=NOW>=b-1.6&&NOW<b-1.0, smile=NOW>=b-.75&&NOW<b;
     gst=phantom(x,y,1.1,f,{pupil:u<1||NOW<b-1.6?[-.2,.9]:isT('i6')||(aft('x3')&&bef('x4'))?[-.9,.3]:[0,.1],lid:NOW>b-1.6?.2:.4,mouth:smile?'smile':eat?((f>>1)%2?'open':'kiss'):NOW>=b-1.0&&NOW<b?'rest':z>0?(z<.7?'open':z<1.3?((f>>1)%2?'small':'rest'):'smile'):t>8.5&&t<9.2?'kiss':undefined,hand:NOW>b-1.7&&z<.7?1:undefined,hold:NOW>b-1.7?PROPS[NOW>b-1.2?'bitten':'slice']:0,tilt:t>8.5&&t<9.2?6:0}) }
-  const kid=t<3.5?{pin:1,look:.5,pupil:[.8,0],mouth:'rest',lid:.1}:t<6.6?glare:wow, talk=isT('i6'), kidsArt=talk?stage(f,put({sofia:BK.sofia,benny:BK.benny,milo:[312,1310,1.05]},{sofia:wow,benny:wow,milo:{look:.4,pupil:[.6,-.2],lid:.1}}))+hideB():kids(kid);
+  const kid=t<3.5?{pin:1,look:.5,pupil:[.8,0],mouth:'rest',lid:.1}:t<6.6?glare:wow, talk=isT('i6')&&bef('x4'), kidsArt=talk?stage(f,put({sofia:BK.sofia,benny:BK.benny,milo:[312,1310,1.05]},{sofia:wow,benny:wow,milo:{look:.4,pupil:[.6,-.2],lid:.1}}))+hideB():kids(kid);
   const gp=t>=6.6?actor(f,'gusto',talk?585:395,1490,.95,{pin:1,look:.4,pupil:[.8,0],mouth:'frown',lid:.3})+bush(talk?590:400,1590,1.15,'#6f8a45'):'';
-  return {art:dim(back(),NIGHT)+gst+L(gus)+L(kidsArt)+L(gp)+(box?L(pie(px,py,.92,n)):''),
+  return {art:dim(back(),NIGHT)+gst+L(gus)+L(kidsArt)+(talk?'':L(gp))+(box?L(pie(px,py,.92,n)):'')+(talk?L(gp):''),
    cam:t>4.0&&t<5.0?[312,1130,1.6]:t<1.5?FULL:t<5.6?[700,1220,1.45]:cams(t<8.5?FULL:[770,1040,1.4],['x3',[770,1010,1.5]],['i6',[320,1120,1.6]],['x4',[770,1010,1.5]])}};
 const TW={sofia:[180,1230,1.0],gusto:[905,1230,1.0],benny:[430,1210,.95],milo:[640,1340,1.2]};
 SCENES.twist=(f,t)=>{ const b=B0('z1'), e=E0('z1'), s=B0('i7'), z=NOW-E0('g3'), L=x=>dim(x,moonK), bg=dim(back(),NIGHT), yd=[540,1080,1.12];
