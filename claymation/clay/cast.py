@@ -110,9 +110,9 @@ def _eye(pre, M, c, R, look, lid, lower, tilt, mats, boil, pupil=0.46, iris=None
     f = 0.90 if iris else 0.86
     T.show(pre + "pup", lambda: [ellipsoid((0, -R * f, 0), (R * pupil, R * 0.19, R * pupil))], mats["black"],
            G @ scale(1, 1, 1), key=f"{pre}pup{R}{pupil}", res=R / 15, lump=0)
-    T.show(pre + "glint", lambda: [ellipsoid((-R * 0.17, -R * (f + 0.17), R * 0.19), (R * 0.12, R * 0.06, R * 0.12))],
+    T.show(pre + "glint", lambda: [ellipsoid((-R * 0.17, -R * (f + 0.15), R * 0.19), (R * 0.12, R * 0.06, R * 0.12))],
            mats["glint"], G, key=f"{pre}glint{R}{f}", res=R / 30, lump=0)
-    if lid > 0.5:
+    if lid > 0.36:
         T.hide(pre + "glint")
 
     def shell(k):
