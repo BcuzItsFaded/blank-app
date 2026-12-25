@@ -12,7 +12,7 @@ for name,L,tail in SHOTS:
     t+=tail*k; shots.append([name,t0,t])
 S={n:(a,b) for n,a,b in shots}; N=int(TOTAL*FPS); mix=np.zeros(int(TOTAL*SR)+SR)
 def put(a,t,g=1.): i=int(t*SR); a=a[:len(mix)-i]; mix[i:i+len(a)]+=a*g
-mouth={w:['rest']*N for w in 'bwugp'}
+mouth={w:['rest']*N for w in 'bwuogp'}
 for n,a in V.items():
     w=LINES[n][0]; t0=spans[n][0]; put(a,t0,1.0)
     if w not in mouth: continue
@@ -70,7 +70,7 @@ a,b=S['window'][0],S['count'][1]; drone(a,b,(49,51.9,73.4),.05)
 for q in np.arange(a,S['behind'][1],1.0): put(rng.normal(size=300)*np.exp(-T(.0125)*300),q,.10)                             # clock
 a=S['window'][0]; put(tone(233,1.4,2),a+.3,.12); put(tone(247,1.4,2),a+.3,.12)
 [pluck(m,spans['k6'][1]+.15+i*.2,.15) for i,m in enumerate((56,55))]
-for i,n in enumerate(('w7','u11','b7')): pluck((67,69,71)[i],spans[n][0],.07)
+for i,n in enumerate(('w7','o3','u11','b7')): pluck((67,69,71,72)[i],spans[n][0],.07)
 put(tone(46,1.6,2),spans['p1'][0]-.05,.5); swell(spans['b7'][1],spans['p1'][0],(311,330),.06)
 a,b=S['realize']; [put(tone(60,.4,8),a+i*.5,.6) for i in range(3)]; heart(a+1.5,b,.9,.55); swell(a,b,(233,247,262,349),.15); bell(a+(b-a)*.6,.12)
 a,b=S['behind']; swell(a,b,(311,330,349,370),.17); drone(a,b,(36.7,38.9),.14)

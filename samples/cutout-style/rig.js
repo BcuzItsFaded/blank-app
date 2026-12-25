@@ -29,6 +29,7 @@ function head(who,o){
   if(who==='bea') s+=`<path d="M-146 -30C-140 -168 140 -168 146 -30C112 -84 60 -98 0 -98S-112 -84 -146 -30Z" fill="${c.hair}" ${st()}/>`+[-1,1].map(d=>`<rect x="-24" y="-9" width="48" height="18" rx="7" fill="${c.trim}" ${st(4)} transform="translate(${d*90} -94) rotate(${d*42})"/>`).join('');
   if(who==='walt') s+=`<path d="M-154 14C-168 -176 168 -176 154 14L124 14L120 -56H-120L-124 14Z" fill="${c.hair}" ${st()}/>`;
   if(who==='gus') s+=`<path d="M-140 -46A30 30 0 0 1 -98 -92A34 34 0 0 1 -40 -112A34 34 0 0 1 22 -116A34 34 0 0 1 84 -100A32 32 0 0 1 140 -46C120 -150 -120 -150 -140 -46Z" fill="${c.hair}"/><path d="M-140 -46A30 30 0 0 1 -98 -92A34 34 0 0 1 -40 -112A34 34 0 0 1 22 -116A34 34 0 0 1 84 -100A32 32 0 0 1 140 -46" fill="none" ${st()}/>`+g(`translate(${92+fx*.6} 56) rotate(-28)`,`<rect x="-24" y="-9" width="48" height="18" rx="8" fill="#e2a878" ${st(3)}/><rect x="-8" y="-9" width="16" height="18" fill="#f0c49c"/>`);
+  if(c.hat) s+=c.hat(fx);
   // eyes: big flat ovals that touch, dot pupils
   const rx=39*k, ry=46*k, ey=-10;
   s+=[-1,1].map(d=>{const x=d*(rx-1)+fx, id='e'+uid++, rot=d*9;
@@ -46,7 +47,7 @@ const PROPS={
   sock:`<path d="M-16 -52H18V0Q20 10 36 14Q52 20 46 36Q42 44 26 42Q-16 40 -16 6Z" fill="${P.cream}" ${st(4)}/><path d="M-16 -36H18M-16 -22H18" ${st(7,P.red)}/><path d="M-16 -52H18V0" fill="none" ${st(4)}/>`,
   photo:`<rect x="-44" y="-52" width="88" height="104" fill="${P.cream}" ${st(4)}/><path d="M-22 -10H22M-22 8H8" ${st(5,'#cbbf9f')}/>`};
 function arm(who,side,ang,hold){const c=CAST[who];
-  return g(`translate(${side*70} -102) rotate(${-side*ang})`,`<path d="M-17 0Q-17 -14 0 -14T17 0L19 58H-19Z" fill="${c.coat}" ${st()}/>${who==='gus'?`<path d="M-17 24H17" ${st(9,c.trim)}/>`:''}<circle cy="66" r="17" fill="${c.skin}" ${st()}/>${hold?g(`translate(0 78) rotate(${side*ang})`,PROPS[hold]):''}`)}
+  return g(`translate(${side*70} -102) rotate(${-side*ang})`,`<path d="M-17 0Q-17 -14 0 -14T17 0L19 58H-19Z" fill="${c.coat}" ${st()}/>${who==='gus'?`<path d="M-17 24H17" ${st(9,c.trim)}/>`:''}<circle cy="66" r="17" fill="${c.mitt||c.skin}" ${st()}/>${hold?g(`translate(0 78) rotate(${side*ang})`,PROPS[hold]):''}`)}
 // a: x,y feet, s, tilt, hop, headY, headTilt, armL/armR deg from hanging, holdL/holdR, front (arm over head) + face
 function puppet(who,a){
   const c=CAST[who], id='b'+uid++, shape=a.ghost?'M-62 -118Q-92 -60 -96 0L-64 -20L-32 4L0 -18L32 4L64 -20L96 0Q92 -60 62 -118Z':'M-62 -118Q-92 -60 -94 -24Q0 -12 94 -24Q92 -60 62 -118Z';
