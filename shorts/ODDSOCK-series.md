@@ -16,7 +16,7 @@ A cutout comedy for kids. Five friends live in a snowy town where something ridi
 
 ## The grown-ups
 
-Never mean, never helpful. **Principal Plum** has an answer for everything. **Mr. Dibble** runs Pizza Dungeon and is having a day. **Chip Dunkley** of Channel 6 reports the wrong part of the story. **Dot** owns the comic store and does not want you to touch anything. **Mrs. Lin** runs Golden Noodle and is impossible to surprise. Her daughter **Mei**, nine, writes the fortune cookies. **Gus's mom** believes everything. The **pizza mascot** cries in the background and nobody asks why.
+Never mean, never helpful. **Principal Plum** has an answer for everything. **Mr. Dibble** runs Pizza Dungeon and is having a day. **Chip Dunkley** of Channel 6 reports the wrong part of the story. **Dot** owns the comic store and does not want you to touch anything. **Mrs. Lin** runs Golden Noodle and is impossible to surprise. Her daughter **Mei**, nine, writes the fortune cookies. **Stan** runs the supermarket and believes every disguise. **Inspector Crumb** has a law for everything. **Gus's mom** believes everything. The **pizza mascot** cries in the background and nobody asks why.
 
 ## Every episode
 
@@ -43,13 +43,13 @@ Never mean, never helpful. **Principal Plum** has an answer for everything. **Mr
 | 2 | **Do Not Touch** (made) | The comic book store. Nobody may read the most valuable comic. |
 | 3 | **The Cookie Knows** (made) | Golden Noodle restaurant. The fortune cookies know too much. |
 | 4 | **Substitute Goose** (made) | School. The new teacher is a goose. |
-| 5 | The Snow Day | Bea organises a snow day so well that it becomes school. |
+| 5 | **Free Sample** (made) | The supermarket. Roz eats one of every sample and is legally a restaurant. |
 | 6 | Mayor Soup | Walt's can of soup runs for mayor and is ahead in the polls. |
-| 7 | The Lost and Found | Gus looks for his other sock and finds the mayor, a canoe and Tuesday. |
-| 8 | Bring Your Parent to School Day | The parents get detention. |
-| 9 | Free Sample | Roz eats one of every sample in town and is legally a restaurant. |
+| 7 | The Snow Day | Bea organises a snow day so well that it becomes school. |
+| 8 | The Lost and Found | Gus looks for his other sock and finds the mayor, a canoe and Tuesday. |
+| 9 | Bring Your Parent to School Day | The parents get detention. |
 | 10 | Quiet Please | The librarian is so quiet nobody can prove she exists. |
 
-A new place every week: home, the street, the comic store, the restaurant, school. Next up could be the pool, the dentist, the supermarket, the bus or a sleepover.
+A new place every week: home, the street, the comic store, the restaurant, school, the supermarket. Next up could be the pool, the dentist, the bus or a sleepover.
 
 The three older videos (One Mile Closer, Final Sale, Grab Us) came before these rules. They are spooky and are not part of the kids' series.

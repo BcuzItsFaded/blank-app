@@ -13,7 +13,7 @@ for name,L,tail in SHOTS:
     t+=tail*k; shots.append([name,t0,t])
 S={n:(a,b) for n,a,b in shots}; N=int(TOTAL*FPS); mix=np.zeros(int(TOTAL*SR)+SR)
 def put(a,t,g=1.): i=int(t*SR); a=a[:len(mix)-i]; mix[i:i+len(a)]+=a*g
-mouth={w:['rest']*N for w in 'bwuorhqmndley'}
+mouth={w:['rest']*N for w in 'bwuorhqmndleysi'}
 for n,a in V.items():
     w=LINES[n][0]; t0=spans[n][0]; put(a,t0,1.0)
     if w not in mouth: continue
