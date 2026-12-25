@@ -13,7 +13,7 @@ def look(im, f):
     l = x.mean(-1, keepdims=True); x = x + (1 - l) ** 3 * np.array([.012, .004, -.004], np.float32) + l * (1 - l) * np.array([-.035, .0, .035], np.float32)      # BGR split-tone
     x = l + (x - l) * 1.06; x = x * 1.06; q = np.random.default_rng(f // 2); M = np.float32([[1.004, 0, -.002 * W + q.normal(0, .35)], [0, 1.004, -.002 * H + q.normal(0, .35)]])
     return cv2.warpAffine(x, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) * vig
-ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", f"{ROOT}/audio/mix.wav", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-t", str(DUR), "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", f"{ROOT}/audio/mix.wav", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-af", "volume=-1.5dB", "-c:a", "aac", "-b:a", "192k", "-t", str(DUR), "-movflags", "+faststart", out], stdin=subprocess.PIPE)
 last = None; base = None
 for f in range(int(DUR * FPS)):
     t = f / FPS; p = int(t * POSE); p -= p % every

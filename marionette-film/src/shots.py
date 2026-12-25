@@ -129,7 +129,7 @@ def s03(s, t, u):
             b = Batch(i); b.add(rbox((r.uniform(.005, .010), .0015, r.uniform(.008, .018)), .0006, 1), edge=0); o = b.build(f"chip{i}", bpy.data.materials["FreshBirch"]); s.extra["chips"].append((o, r.uniform((-.9, -1.2, .5), (.7, .0, 1.7)), r.uniform(-9, 9, 3)))
     for i, (o, v, w) in enumerate(s.extra["chips"]):
         a = t - TAPS[i % 3]; o.hide_render = not (0 < a < .8); o.location = Vector((.135, -.17, 1.05)) + Vector(v * a * .55) + Vector((0, 0, -2.4 * a * a)); o.rotation_euler = w * a
-    s.cam.shoot(lerp((-.10, -2.15, 1.30), (-.08, -1.98, 1.28), e), lerp((-.19, -.05, 1.24), (-.18, -.08, 1.24), e), (.03, -.16, 1.15), lens=38, fstop=1.6)
+    s.cam.shoot(lerp((-.10, -2.15, 1.30), (-.08, -1.98, 1.28), e), lerp((-.145, -.05, 1.21), (-.135, -.08, 1.21), e), (.03, -.16, 1.15), lens=33, fstop=1.6)
 def hide_chips(s): [setattr(o, "hide_render", True) for o, _, _ in s.extra.get("chips", [])]
 def rest_hands(s, ph="relax"): tools(s, False); show_hand(s.A, "R", "relax"); show_hand(s.A, "L", "relax"); show_hand(s.P, "L", "relax"); show_hand(s.P, "R", ph); hide_chips(s)
 def s04(s, t, u):
