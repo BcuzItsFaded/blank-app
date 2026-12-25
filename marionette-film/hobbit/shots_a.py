@@ -112,13 +112,13 @@ def s13_goblins(s, T):
 def s14_tunnel(s, T):
     b = s.show("bilbo"); D_ = [s.show(n) for n in ("thorin", "balin", "dori", "bofur", "gloin")]; G = [s.show(n, hands=("grip", "open")) for n in ["goblin", "goblin1"] + s.more("goblin2", 1)]; caveair(s, .9); g = s.lit('POINT', (0, 0, 1), None, 60, WARM, .1); s.lit('AREA', (0, 6.5, 2.4), (0, 2, .6), 150, (1, .40, .10), .9); s.lit('AREA', (-1.1, -2.8, 2.2), (0, 0, .5), 26, (.42, .62, 1), .6); s.lit('AREA', (.1, -.7, 1.5), (.2, .2, .2), 9, (.62, .76, 1), .4); t1 = at("ring0", "Bilbo becomes") - at("ring0")
     def fr(q, u):
-        for i, p in enumerate(D_): d = 1.35 * q; y = -.3 + i * .32 - d; x = (-.30, .34, -.12, .42, -.42)[i]; s.walk(p, q, x, y, s.gz(x, max(y, -3.9)), 0, d, i, 1, 7, .8); p.look(brow=.8, worry=.5)
+        for i, p in enumerate(D_): d = 1.35 * q; y = -.3 + i * .32 - d; x = (-.30, .34, -.12, .42, -.42)[i] + .62 * ez(-y, .9, 2.5); s.walk(p, q, x, y, s.gz(x, max(y, -3.9)), 0, d, i, 1, 7, .8); p.look(brow=.8, worry=.5)
         fall = snap(q, t1 - .55, .5, .1); d = 1.15 * min(q, t1 - .4); y = 2.95 - d - .25 * fall; x = .10 + .10 * fall; z = s.gz(x, y)
         if fall <= .02: s.walk(b, q, x, y, z, 0, d * 1.15, 1, 1, 7, 1); b.look(brow=.9, worry=.8, jaw=.4)
         else:
             up = ez(q, t1 + .5, t1 + 1.3); s.walk(b, q, x, y, z, 0, d * 1.15, 1, 1 - min(1, fall), 7, 1 - min(1, fall)); b.gz = None; b.place(x, y, z + .42 - .28 * fall + .03 * up, 0, rx=74 * fall - 28 * up); [b.set("th" + k, rx=6 - 20 * up, ry=-sd * 8) for sd, k in ((-1, "R"), (1, "L"))]; [b.set("sn" + k, rx=30 + 30 * up) for k in "RL"]; [b.set("ua" + k, rx=-140 + 40 * up, ry=-sd * 20) for sd, k in ((-1, "R"), (1, "L"))]; [b.set("fa" + k, rx=-20) for k in "RL"]; b.set("head", rx=-20 - 30 * up, rz=18 * math.sin(q * 3) * up); b.look(brow=.9, worry=1, blink=blink(q, t1 - .1, t1 + .7))
         for i, p in enumerate(G): d = 1.0 * q; y = 5.0 + i * .5 - d; x = (-.5, .4, 0)[i]; s.walk(p, q, x, y, s.gz(x, y), 0, d, i, 1, 6, .7); p.look(jaw=.7, furrow=.6); p.set("uaR", rx=-120, ry=18); p.set("faR", rx=-50)
-        l = D_[0].j["root"].location; s.lamp("lamp", (l.x - .28, l.y - .1, max(l.z - .02, .2)), .0, 0); g.location = (0, l.y - .2, .75); s.E(g, flick(q) * (1 - ez(q, 2.0, 3.2))); s.dust(q, (0, 0, -.7), 1); s.finish(); e = ez(q, .3, t1 + .5); s.cam.shoot(lerp((-.35, -3.55, .95), (-.46, -1.45, .62), e), lerp((0, 1.0, .72), (.46, .3, .26), e), lerp((0, -.2, .7), (.20, .15, .25), e), lens=30, fstop=1.5)
+        l = D_[0].j["root"].location; s.lamp("lamp", (l.x - .28, l.y - .1, max(l.z - .02, .2)), .0, 0); g.location = (0, l.y - .2, .75); s.E(g, flick(q) * (1 - ez(q, 2.0, 3.2))); s.dust(q, (0, 0, -.7), 1); s.finish(); e = ez(q, .3, t1 + .5); s.cam.shoot(lerp((-.62, -3.55, .95), (-.46, -1.45, .62), e), lerp((0, 1.0, .72), (.46, .3, .26), e), lerp((0, -.2, .7), (.20, .15, .25), e), lens=30, fstop=1.5)
     return fr
 def s15_ring(s, T):
     b = s.show("bilbo", hands=("point", "open")); s.hide("lake", "lrock", "lstal", "shore", "lpeb"); s.tree("boat", False); s.lamp("lamp", (0, 0, -9), 0, on=False); s.world((.10, .16, .28), .14); r = s.o["ring"]; r.hide_render = False; X, Y = .02, -1.5; z = s.gz(X, Y); s.lit('AREA', (-.9, -2.2, 1.6), (0, -1.3, z + .5), 20, (.45, .62, 1), .5); s.lit('AREA', (.9, -.2, 1.5), (0, -1.2, z + .5), 30, (.40, .58, 1), .5); g = s.lit('POINT', (0, 0, 0), None, 1.5, (1, .62, .20), .03); s.lit('AREA', (.5, -2.4, .9), (0, -1.2, z + .45), 5, (1, .7, .4), .4)
@@ -132,7 +132,7 @@ def boatgollum(s, p, q, y, x=0, head=(0, 0, 0), kn=20):
     for sd, k in ((-1, "R"), (1, "L")): a = q * 3.0 + (0 if sd > 0 else pi); p.set("th" + k, rx=-100, ry=-sd * 22); p.set("sn" + k, rx=128); p.set("ft" + k, rx=-10); p.set("ua" + k, rx=-38 - 24 * math.sin(a), ry=-sd * 34); p.set("fa" + k, rx=-34 - 16 * math.cos(a))
 def ripple(s, q, sp=.10): s.flow("Lake", 0, q * sp, q * .12)
 def s16_gollum(s, T):
-    p = s.show("gollum"); b = s.show("bilbo"); lakeair(s, .85); s.lamp("lamp", (0, 0, -9), 0, on=False); e1 = s.lit('POINT', (OX, 0, 0), None, 14, (.70, .85, .45), .10)
+    p = s.show("gollum"); b = s.show("bilbo"); lakeair(s, 2.6); s.lamp("lamp", (0, 0, -9), 0, on=False); e1 = s.lit('POINT', (OX, 0, 0), None, 20, (.70, .85, .45), .10)
     def fr(q, u):
         y = 3.3 - 2.3 * ez(u, -.15, 1.05); boatgollum(s, p, q, y, .15, (-24, 8 * sway(q, 2, .5), 0), 26); p.look(brow=.3, furrow=.3, pitch=4, blink=blink(q, 1.5), jaw=.12); s.stand(b, q, OX - .42, -1.35, s.gz(OX - .42, -1.35, "shore"), 186, 1, -2, 0, (-2, 0, -10)); ripple(s, q); s.finish(); h = p.j["head"].matrix_world.translation; e1.location = h + Vector((0, -.35, .15)); s.dust(q, (OX, 0, -.5), 1.2); s.cam.shoot(lerp((OX + .55, -3.0, .98), (OX + .42, -2.6, .92), u), lerp((OX + .05, 3, .72), (OX + .10, 2, .60), u), h, lens=41, fstop=1.3)
     return fr
