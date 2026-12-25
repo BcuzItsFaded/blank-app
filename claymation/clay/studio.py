@@ -127,8 +127,8 @@ def clay(name, color, rough=0.62, prints=1.0, dents=1.0, vary=0.10, grain=0.0, g
     if scale != 1.0:
         pos = N.vmath("MULTIPLY", pos, (scale,) * 3)
 
-    dent = N.noise(pos, 7.0, 2.0)
-    fine = N.noise(pos, 70.0, 3.0, 0.6)
+    dent = N.noise(pos, 7.0, 1.0)
+    fine = N.noise(pos, 70.0, 1.0, 0.6)
     height = N.math("MULTIPLY", dent, 0.030 * dents)
     height = N.math("ADD", height, N.math("MULTIPLY", fine, 0.0022))
 
@@ -166,7 +166,7 @@ def clay(name, color, rough=0.62, prints=1.0, dents=1.0, vary=0.10, grain=0.0, g
     nt.links.new(bump.outputs[0], bsdf.inputs["Normal"])
 
     # Unevenly kneaded colour, and a slight shift from piece to piece.
-    mott = N.noise(pos, 3.1, 3.0, 0.6)
+    mott = N.noise(pos, 3.1, 1.0, 0.6)
     v = N.math("ADD", N.math("MULTIPLY", N.math("SUBTRACT", mott, 0.5), 3.2 * vary), 1.0)
     v = N.math("ADD", v, N.math("MULTIPLY", N.math("SUBTRACT", info.outputs["Random"], 0.5), 1.1 * vary))
     if grain:
