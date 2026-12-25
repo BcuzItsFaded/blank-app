@@ -7,8 +7,8 @@
     "textures": "python3 scripts/make_textures.py",
     "voice": "python3 scripts/make_voice.py",
     "typecheck": "tsc --noEmit",
-    "render:vertical": "remotion render src/index.ts Sample-Vertical out/sample-vertical.mp4",
-    "render:horizontal": "remotion render src/index.ts Sample-Horizontal out/sample-horizontal.mp4"
+    "render:vertical": "scripts/render.sh Sample-Vertical",
+    "render:horizontal": "scripts/render.sh Sample-Horizontal"
   },
   "dependencies": {
     "@remotion/cli": "4.0.551",

@@ -24,6 +24,8 @@ npm run render:horizontal   # 1920 x 1080
 node scripts/stills.mjs Sample-Vertical out 3.5 12.9   # spot-check frames
 ```
 
+Films render in short segments (`scripts/render.sh`, needs ffmpeg) because one long browser session runs out of memory.
+
 Changing a line changes its length, so adjust `LINES` and the shots after it in `timeline.ts`.
 `python3 scripts/make_voice.py --audition` writes a comparison of seven narrators to `out/`.
 
