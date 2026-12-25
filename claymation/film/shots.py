@@ -386,7 +386,7 @@ def s09(t, i):
     if t > 3.6:
         mouth = "grit"
     otto(i, x=x + fear, y=y, yaw=yaw, lean=K(t, (0.8, -3), (2.1, 0), (2.9, 14)), squash=1 - 0.05 * gulp, hl=tuple(rl * (1 - grab) + np.asarray(gl) * grab), hr=tuple(rr * (1 - grab) + np.asarray(gr) * grab), curl_l=0.35, curl_r=0.35, mouth=mouth, smile=K(t, (0.9, 0), (1.2, 0.2), (3.4, 0.2), (3.7, 0.6)),
-         hyaw=K(turn, (0, 0), (1, 26)) + K(t, (1.0, 0), (1.2, 0)), hpitch=K(t, (0.6, -10), (1.0, 0), (1.35, 7), (1.6, 0), (2.9, -4)), look=K(t, (0.8, (10, -14)), (1.0, (0, 0)), (1.65, (0, 0)), (1.8, (30, -14)), (2.1, (30, -14)), (2.25, (0, 14)), (3.0, (0, 6))), lid=max(0.0, blink(t, 0.95, 1.45, 3.45)), brow=K(t, (0, 1.5), (2.2, 1.8), (3.2, 1.2)), brow_tilt=K(t, (0, -1.0), (3.2, -0.9)), stache=e + 0.4 * abs(fear) * 100, hat=2 * np.sin(i * 2.6))
+         hyaw=K(turn, (0, 0), (1, 26)) + K(t, (1.0, 0), (1.2, 0)), hpitch=K(t, (0.6, -10), (1.0, 0), (1.35, 7), (1.6, 0), (2.9, -4)), look=K(t, (0.8, (10, -14)), (1.0, (0, 0)), (1.65, (0, 0)), (1.8, (30, -14)), (2.1, (30, -14)), (2.25, (0, 14)), (3.0, (0, 6))), lid=max(0.0, blink(t, 0.95, 1.45, 3.45)), brow=K(t, (0.4, 0.25), (0.8, 1.5), (2.2, 1.8), (3.2, 1.2)), brow_tilt=K(t, (0.4, -0.3), (0.8, -1.0), (3.2, -0.9)), stache=e + 0.4 * abs(fear) * 100, hat=2 * np.sin(i * 2.6))
     sets.lantern("lan", move(-0.92, 0.56, 1.29), 24 * flick(i))
     sets.plate("plate", move(*pl) @ rot("z", 14 * slide), gone=(HELD,), boil=boil(i, "plate"))
     p = K(t, (0, 0), (4.2, 1))
