@@ -1,0 +1,106 @@
+{
+  "title": "Don't Wave Back",
+  "timing": "src/crow/voice.json",
+  "voices": {
+    "narrator": "bm_george",
+    "ivy": "bf_emma",
+    "chair": "bm_daniel",
+    "grandpa": "bm_daniel"
+  },
+  "lines": [
+    {
+      "id": "s-n1",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "Every evening, Ivy waved to Grandpa's scarecrow."
+    },
+    {
+      "id": "s-n2",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "One evening, it waved back."
+    },
+    {
+      "id": "s-waved",
+      "speaker": "ivy",
+      "speed": 0.9,
+      "pitch": 1.12,
+      "text": "Grandpa! The scarecrow waved at me!"
+    },
+    {
+      "id": "s-wind",
+      "speaker": "grandpa",
+      "speed": 0.85,
+      "pitch": 0.95,
+      "text": "Just the wind, Ivy."
+    },
+    {
+      "id": "s-n3",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "But there was no wind."
+    },
+    {
+      "id": "s-gone",
+      "speaker": "ivy",
+      "speed": 0.9,
+      "pitch": 1.12,
+      "text": "Grandpa? It's gone!"
+    },
+    {
+      "id": "s-come",
+      "speaker": "chair",
+      "speed": 0.76,
+      "pitch": 0.84,
+      "whisper": 0.16,
+      "drive": 2,
+      "text": "Come away from the window."
+    },
+    {
+      "id": "s-lock",
+      "speaker": "grandpa",
+      "speed": 0.95,
+      "pitch": 0.95,
+      "muffle": 2600,
+      "drive": 4,
+      "text": "Ivy! Lock the door!"
+    },
+    {
+      "id": "s-did",
+      "speaker": "ivy",
+      "speed": 0.9,
+      "pitch": 1.12,
+      "text": "I locked it, Grandpa!"
+    },
+    {
+      "id": "s-who",
+      "speaker": "ivy",
+      "speed": 0.78,
+      "pitch": 1.12,
+      "whisper": 0.35,
+      "drive": 3,
+      "text": "Then who's in the chair?"
+    },
+    {
+      "id": "s-good",
+      "speaker": "chair",
+      "speed": 0.62,
+      "pitch": 0.7,
+      "whisper": 0.4,
+      "drive": 5,
+      "text": "Good girl."
+    },
+    {
+      "id": "s-n4",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "The scarecrow is back on its post now."
+    },
+    {
+      "id": "s-n5",
+      "speaker": "narrator",
+      "speed": 0.78,
+      "text": "If it waves, don't wave back."
+    }
+  ]
+}

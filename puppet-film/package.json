@@ -5,14 +5,16 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "textures": "python3 scripts/make_textures.py",
-    "voice": "python3 scripts/make_voice.py stories/parcel.json && python3 scripts/make_voice.py stories/attic.json && python3 scripts/make_voice.py stories/doll.json",
+    "voice": "python3 scripts/make_voice.py stories/parcel.json && python3 scripts/make_voice.py stories/attic.json && python3 scripts/make_voice.py stories/doll.json && python3 scripts/make_voice.py stories/scarecrow.json",
     "typecheck": "tsc --noEmit",
     "render:vertical": "node scripts/render.mjs Sample-Vertical",
     "render:horizontal": "node scripts/render.mjs Sample-Horizontal",
     "render:attic": "node scripts/render.mjs Attic-Vertical",
     "render:attic-horizontal": "node scripts/render.mjs Attic-Horizontal",
     "render:doll": "node scripts/render.mjs Doll-Vertical",
-    "render:doll-horizontal": "node scripts/render.mjs Doll-Horizontal"
+    "render:doll-horizontal": "node scripts/render.mjs Doll-Horizontal",
+    "render:scarecrow": "node scripts/render.mjs Scarecrow-Vertical",
+    "render:scarecrow-horizontal": "node scripts/render.mjs Scarecrow-Horizontal"
   },
   "dependencies": {
     "@remotion/cli": "4.0.551",
