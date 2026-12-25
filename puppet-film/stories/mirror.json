@@ -1,0 +1,108 @@
+{
+  "title": "A Little Slow",
+  "timing": "src/mirror/voice.json",
+  "voices": {
+    "narrator": "bm_george",
+    "eli": "bf_isabella",
+    "other": "bf_isabella",
+    "mum": "bf_emma"
+  },
+  "lines": [
+    {
+      "id": "m-n1",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "The mirror came with the house."
+    },
+    {
+      "id": "m-n2",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "And it was always a little slow."
+    },
+    {
+      "id": "m-late",
+      "speaker": "eli",
+      "speed": 0.92,
+      "pitch": 1.12,
+      "text": "Ha! You're late!"
+    },
+    {
+      "id": "m-n3",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "Every night, it got a little slower."
+    },
+    {
+      "id": "m-n4",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "Until the night it didn't move at all."
+    },
+    {
+      "id": "m-copy",
+      "speaker": "eli",
+      "speed": 0.92,
+      "pitch": 1.12,
+      "text": "Hey! You're supposed to copy me."
+    },
+    {
+      "id": "m-no",
+      "speaker": "other",
+      "speed": 0.76,
+      "pitch": 0.9,
+      "whisper": 0.2,
+      "drive": 2.5,
+      "preecho": 0.5,
+      "text": "No, Eli. You copy me."
+    },
+    {
+      "id": "m-stop",
+      "speaker": "eli",
+      "speed": 1,
+      "pitch": 1.12,
+      "text": "Stop it! Stop!"
+    },
+    {
+      "id": "m-closer",
+      "speaker": "other",
+      "speed": 0.66,
+      "pitch": 0.9,
+      "whisper": 0.2,
+      "drive": 2.5,
+      "preecho": 0.5,
+      "text": "Closer."
+    },
+    {
+      "id": "m-n5",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "The mirror isn't slow any more."
+    },
+    {
+      "id": "m-mum",
+      "speaker": "mum",
+      "speed": 0.92,
+      "muffle": 2600,
+      "drive": 2,
+      "text": "Eli! Breakfast!"
+    },
+    {
+      "id": "m-coming",
+      "speaker": "other",
+      "speed": 0.92,
+      "pitch": 1.12,
+      "preecho": 0.22,
+      "text": "Coming, Mum!"
+    },
+    {
+      "id": "m-help",
+      "speaker": "eli",
+      "speed": 1,
+      "pitch": 1.12,
+      "muffle": 900,
+      "drive": 4,
+      "text": "Mum! That's not me!"
+    }
+  ]
+}

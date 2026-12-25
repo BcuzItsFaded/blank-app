@@ -1,12 +1,13 @@
 # Cardboard puppet film
 
 A handmade stop-motion look in Remotion, voiced by Kokoro (runs locally, no key or credits).
-Four original shorts, each in vertical and horizontal:
+Five original shorts, each in vertical and horizontal:
 
 - **The Last Parcel** (31 s, comic suspense): `stories/parcel.json`, `src/film/`, `src/characters/`, `src/sets/`
 - **One for Every Child** (54 s, horror): `stories/attic.json`, `src/attic/`
 - **Under the Bed** (63 s, haunted doll horror): `stories/doll.json`, `src/doll/`
 - **Don't Wave Back** (65 s, scarecrow horror): `stories/scarecrow.json`, `src/crow/`
+- **A Little Slow** (59 s, mirror horror): `stories/mirror.json`, `src/mirror/`
 
 In each film `timeline.ts` holds the shots and line timing, and `acting.ts` holds the performances.
 The shared rig, faces, paper and camera are in `src/puppet/`.
@@ -23,6 +24,7 @@ npm run render:horizontal   # 1920 x 1080
 npm run render:attic        # the horror short (also render:attic-horizontal)
 npm run render:doll         # the haunted doll short (also render:doll-horizontal)
 npm run render:scarecrow    # the scarecrow short (also render:scarecrow-horizontal)
+npm run render:mirror       # the mirror short (also render:mirror-horizontal)
 node scripts/stills.mjs Sample-Vertical out 3.5 12.9   # spot-check frames
 ```
 

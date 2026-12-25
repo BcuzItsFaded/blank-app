@@ -5,7 +5,7 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "textures": "python3 scripts/make_textures.py",
-    "voice": "python3 scripts/make_voice.py stories/parcel.json && python3 scripts/make_voice.py stories/attic.json && python3 scripts/make_voice.py stories/doll.json && python3 scripts/make_voice.py stories/scarecrow.json",
+    "voice": "python3 scripts/make_voice.py stories/parcel.json && python3 scripts/make_voice.py stories/attic.json && python3 scripts/make_voice.py stories/doll.json && python3 scripts/make_voice.py stories/scarecrow.json && python3 scripts/make_voice.py stories/mirror.json",
     "typecheck": "tsc --noEmit",
     "render:vertical": "node scripts/render.mjs Sample-Vertical",
     "render:horizontal": "node scripts/render.mjs Sample-Horizontal",
@@ -14,7 +14,9 @@
     "render:doll": "node scripts/render.mjs Doll-Vertical",
     "render:doll-horizontal": "node scripts/render.mjs Doll-Horizontal",
     "render:scarecrow": "node scripts/render.mjs Scarecrow-Vertical",
-    "render:scarecrow-horizontal": "node scripts/render.mjs Scarecrow-Horizontal"
+    "render:scarecrow-horizontal": "node scripts/render.mjs Scarecrow-Horizontal",
+    "render:mirror": "node scripts/render.mjs Mirror-Vertical",
+    "render:mirror-horizontal": "node scripts/render.mjs Mirror-Horizontal"
   },
   "dependencies": {
     "@remotion/cli": "4.0.551",
