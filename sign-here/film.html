@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>SIGN HERE</title>
+<style>@font-face{font-family:Bangers;src:url(fonts/Bangers-Regular.ttf)}@font-face{font-family:Marker;src:url(fonts/PermanentMarker-Regular.ttf)}@font-face{font-family:Comic;src:url(fonts/ComicNeue-Bold.ttf)}html,body{margin:0;background:#111}canvas{height:100vh;display:block;margin:auto}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+await Promise.all(['Bangers','Marker','Comic'].map(f=>document.fonts.load('40px '+f)));
+const m=await import('./src/'+(new URLSearchParams(location.search).get('m')||'main')+'.js');window.film=m;window.ready=true;
+</script>
