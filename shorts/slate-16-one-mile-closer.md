@@ -1,4 +1,4 @@
-# One Mile Closer
+# Episode 1: One Mile Closer
 
 **Logline:** Bea never stops for anyone. Towing her friends home, she keeps passing the same man with his thumb out, always one mile closer, and learns too late what he was pointing at.
 
@@ -9,7 +9,7 @@ Runtime 2:00, 9:16 animated. 181 spoken words. Slate 16.
 | Time | Visual | Dialogue | SFX |
 |---|---|---|---|
 | 0:00.0-0:04.0 | Golden street. Bea pedals her bike with Roz standing on the back, towing Gus, Walt and Otis in a red wagon, past a pale man with his thumb out. ON-SCREEN: SAME MAN. EVERY MILE. | **GUS:** That guy again!<br>**WALT:** That's the third time. | Tires, low drone, whoosh |
-| 0:04.0-0:05.8 | Cut-paper title: ONE MILE CLOSER |  | Thud, four-note theme |
+| 0:04.0-0:05.8 | Cut-paper title: EPISODE 1, ONE MILE CLOSER |  | Thud, four-note theme |
 | 0:05.8-0:15.0 | Bright day in town. Gus squirms. Bea does not slow down. | **KEEPER (V.O.):** Bea never stops for anyone. No matter who asks.<br>**GUS:** Can we stop? I have to pee.<br>**BEA:** Nope.<br>**ROZ:** Faster! | Birds, walk-in tune |
 | 0:15.0-0:22.1 | HOME 5 sign. The man stands on the sidewalk. Bea gives him a bored look. | **KEEPER (V.O.):** Five miles from home, they saw a man with his thumb out.<br>**BEA:** Nope. No room. | Low note, whoosh |
 | 0:22.1-0:27.7 | The boys watch him go by. Otis is sure. Nobody listens. | **WALT:** He looks sad.<br>**OTIS:** Guys, that's a ghost.<br>**GUS:** You say that about everyone. | Birds |
