@@ -25,7 +25,7 @@ export const beats: Beat[] = [
   { id: "broken", line: "08_dez", lead: 0.6, tail: 0.6, shot: dez, sfx: [{ name: "pop", at: 0.1, vol: 0.4 }] },
   { id: "holdingIt", line: "09_walter", lead: 0.2, tail: 0.25, shot: two },
   { id: "smash", dur: 2.4, shot: { ...two, shake: { at: 1.55, for: 0.4, amount: 12 } }, sfx: [{ name: "whoosh", at: 1.0, vol: 1 }, { name: "crash", at: 1.5, vol: 0.8 }] },
-  { id: "whatThe", line: "09b_walter", lead: 0.17, tail: 0.17, shot: { ...walter, push: 1.1 } },
+  { id: "whatThe", line: "09b_walter", lead: 0.17, tail: 0.25, shot: { ...walter, push: 1.1 } },
   { id: "nowBroken", line: "10_dez", lead: 0.35, tail: 0.6, shot: dez },
   { id: "growOut", line: "11_gus", lead: 0.5, tail: 0.3, shot: { ...gus, push: 1.05 }, sfx: [{ name: "paper", at: 0.1, vol: 0.6 }] },
   { id: "gusLeaves", dur: 2.75, shot: { wide: { x: 725, y: 580, w: 1570 }, tall: { x: 290, y: 580, w: 640 } }, sfx: [0.17, 0.5, 0.83, 1.17, 1.5, 1.83].map((at) => ({ name: "step", at, vol: 0.5 })).concat([{ name: "bell", at: 1.35, vol: 0.55 }, { name: "step", at: 2.17, vol: 1 }]) },

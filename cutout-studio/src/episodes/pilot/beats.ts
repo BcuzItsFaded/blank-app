@@ -55,7 +55,7 @@ export const beats: Beat[] = [
   { id: "slowmo", scene: "shop2", line: "d04", lead: 0.75, tail: 1.6, shot: { ...cam(1130, 600, 900, 520), push: 1.2 }, sfx: [{ name: "slowmo", at: 0, vol: 0.8 }] },
   { id: "roll", scene: "shop2", dur: 1.9, shot: { ...shop.kid, snap: { at: 0.6, to: 1.12 } }, sfx: [{ name: "slam", at: 0.05, vol: 0.6 }, { name: "ding", at: 0.6, vol: 0.8 }, { name: "laugh_big", at: 0.7, vol: 0.45 }] },
   { id: "again", scene: "shop2", line: "k02", lead: 0.1, tail: 0.3, shot: shop.kid },
-  { id: "rant", scene: "shop2", line: "m02", lead: 0.3, tail: 0.5, shot: { ...shop.mom, push: 1.12 }, cuts: [
+  { id: "rant", scene: "shop2", line: "m02", lead: 0.3, tail: 0.42, shot: { ...shop.mom, push: 1.12 }, cuts: [
     { at: 1.25, shot: shop.dez }, { at: 1.92, shot: { ...cam(800, 580, 700, 390), push: 1.1 } }, { at: 2.9, shot: shop.kid }, { at: 4.25, shot: { ...cam(800, 570, 600, 360) } }, { at: 5.58, shot: shop.dez },
     { at: 6.25, shot: { ...cam(800, 570, 600, 360), push: 1.15, shake: { at: 0, for: 2.6, amount: 4 } } }, { at: 9.5, shot: shop.mom }] },
   { id: "sameTime", scene: "shop2", line: "d05", lead: 1.0, tail: 1.2, shot: shop.dez, sfx: [{ name: "bell", at: 0.2, vol: 0.5 }, { name: "slam", at: 0.45, vol: 0.7 }, { name: "laugh_big", at: 2.2, vol: 0.45 }] },
@@ -71,7 +71,7 @@ export const beats: Beat[] = [
   { id: "dive", scene: "chase", dur: 2.9, shot: { ...cam(1530, 600, 1200, 760), pan: [150, 0] }, sfx: [{ name: "slowmo", at: 0, vol: 0.9 }] },
   { id: "splat", scene: "chase", dur: 1.4, shot: { ...cam(1960, 700, 1100, 620), shake: { at: 0.17, for: 0.4, amount: 14 } }, sfx: [{ name: "slam", at: 0.17, vol: 1 }, { name: "coo", at: 0.7, vol: 0.6 }] },
   { id: "shutDown", scene: "bust", line: "i05", lead: 0.3, tail: 0.4, shot: cam(1995, 570, 1260, 640, 1990, 600), cuts: [{ at: 2.0, shot: cam(2130, 500, 960, 420, 2130, 540) }, { at: 3.1, shot: cam(1860, 600, 760, 420) }] },
-  { id: "vinceOh", scene: "bust", line: "v02", lead: 0.35, tail: 0.5, shot: cam(2130, 510, 960, 420, 2130, 560), sfx: [{ name: "coo", at: 1.0, vol: 0.6 }] },
+  { id: "vinceOh", scene: "bust", line: "v02", lead: 0.35, tail: 0.58, shot: cam(2130, 510, 960, 420, 2130, 560), sfx: [{ name: "coo", at: 1.0, vol: 0.6 }] },
   { id: "closed", scene: "bust", dur: 1.7, shot: { ...cam(2170, 500, 1300, 1040, 2190, 480), shake: { at: 0.5, for: 0.35, amount: 14 } }, sfx: [{ name: "slam", at: 0.5, vol: 1 }, { name: "laugh_big", at: 0.6, vol: 0.4 }, { name: "applause", at: 0.7, vol: 0.4 }] },
   // the winner
   { id: "best", scene: "winner", line: "n09", lead: 0.4, tail: 0.3, shot: { ...cam(960, 580, 1700, 1000, 960, 520), push: 1.15 } },
