@@ -18,12 +18,12 @@ const stiff=(i,x={})=>({pin:1,lid:0,eye:1.03,mouth:'smile',armL:STIFF[i%5][0],ar
 const dummy=(i,x,y,s,o={},live)=>{const p=puppet('d'+i,{x,y,s,...(live?{}:stiff(i)),...o}); return live?p:plas(`<ellipse cx="${x}" cy="${y+2}" rx="${100*s}" ry="${17*s}" fill="#8f8b82" ${st()}/>`+p)};
 const NAME={w:'walt',o:'otis',u:'gus',r:'roz',b:'bea'}, KIDS=['w','o','u','r','b'], RX={w:140,o:335,u:530,r:725,b:920};
 // the five kids. o: x (per kid), y, s, all (shared face), w/o/u/r/b, walk, frozen (how many have gone plastic)
-function kids(f,o={}){ const order={w:0,o:1,u:2,r:3,b:4,d:9,m:9,c:2.4,v:2.5,h:2.01,q:2.01}, n=(f>>1)%2;
+function kids(f,o={}){ const order={w:0,o:1,u:2,r:3,b:4,d:9,m:9,c:2.4,v:2.5,h:2.01,q:2.01,l:9,e:9,y:9}, n=(f>>1)%2;
   return KIDS.map((k,i)=>{ let a={mouth:M(k),...(k==='w'?{lid:.36,holdL:'can',armL:12}:{}),...(k==='u'?{holdR:'sock',armR:14}:{}),...o.all,...o[k]};
     const fz=(o.frozen||[]).includes(k);
     if(fz) a={...stiff(i,{pupil:[0,0]}),...(k==='w'?{holdL:'can'}:{}),...(k==='u'?{holdR:'sock'}:{}),...o['z'+k]};
     else { act(k,a,f,order); if(!a.pin&&(f+[20,12,33,26,5][i])%43<2)a.blink=1; if(o.walk){const m=(n+i)%2; a.tilt=m?5:-5; a.hop=(a.hop||0)+(m?o.walk:0)} }
-    const p=puppet(NAME[k],{x:(o.x||RX)[k],y:o.y||1330,s:o.s||.68,...a}); return fz?plas(p):p }).join('')}
+    const p=puppet(NAME[k],{x:(o.x||RX)[k],y:(o.ys||{})[k]||o.y||1330,s:o.s||.68,...a}); return fz?plas(p):p }).join('')}
 const at=(k,z=2.4)=>[RX[k],1150,z];
 const who=(list,def)=>{let r=def; for(const [n,k] of list) if(NOW>SP[n][0]-.14) r=at(k); return r};
 

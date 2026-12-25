@@ -3,7 +3,7 @@ let TL=null, SH={}, SP={}, NOW=0;
 Object.assign(STYLE,{line:.62,shadow:0,eye:1.07,mouth:1.14});
 // TV-cutout acting: the talker's head jerks on every syllable and an arm flaps; everyone else turns to look.
 const SPOT={u:0,w:1,o:2,r:3,b:4}, OPEN={open:-9,wide:-14,oh:-10,ee:-7,small:-3};
-const talker=()=>['b','w','u','o','r','d','c','m','v','h','q'].find(k=>Object.keys(TL.lines).some(n=>TL.lines[n][0]===k&&NOW>=SP[n][0]-.05&&NOW<SP[n][1]+.05));
+const talker=()=>['b','w','u','o','r','d','c','m','v','h','q','l','e','y'].find(k=>Object.keys(TL.lines).some(n=>TL.lines[n][0]===k&&NOW>=SP[n][0]-.05&&NOW<SP[n][1]+.05));
 // everyone has a resting face, so nobody ever stands there blank
 const REST={b:{lid:.2,lidA:9},o:{brow:[10,-16]},u:{brow:[7,0]},r:{brow:[8,-4]}};
 const shout=()=>Object.keys(TL.lines).some(n=>TL.lines[n][1].includes('!')&&NOW>=SP[n][0]-.05&&NOW<SP[n][1]+.05);
@@ -189,7 +189,7 @@ CAST.chip={...base,skin:'#eab07e',coat:'#3d4f86',mitt:'#eab07e',front:()=>`<path
 const NEWS={head:'MAN STANDS',tick:'MAN STILL STANDING  *  SOUP PRICES UP  *  LOCAL DOG "FINE"  *  ',pic:()=>puppet('man',{x:0,y:150,s:.72,front:[-1,86,'thumbL'],mouth:'frown'})};
 SCENES.news=(f,t)=>{ const T=M('n')!=='rest', b=Math.floor(f/3), tx=-(f*13%1500);
   let s=`<rect width="1080" height="1920" fill="#27406e"/>`+[...Array(7)].map((_,i)=>`<rect x="${i*170-((f*3)%170)}" y="0" width="70" height="1920" fill="#2e4b80"/>`).join('')+'<g transform="translate(0 -190)">'+`<rect x="560" y="500" width="440" height="400" fill="#8fc4e4" ${st(9)}/><clipPath id="npic"><rect x="560" y="500" width="440" height="400"/></clipPath><g clip-path="url(#npic)"><rect x="560" y="770" width="440" height="140" fill="#8a9a4a" ${st()}/>${g('translate(780 700)',NEWS.pic(f))}</g><rect x="560" y="500" width="440" height="400" fill="none" ${st(18,'#e8b32a')}/>`;
-  s+=puppet('chip',{x:330,y:1096,s:1.35,mouth:T?M('n'):'ee',brow:[[4,-4],[14,0],[2,8]][Math.floor(f/6)%3],headTilt:T?[-5,3,5,-3][b%4]:0,headY:T?-6:0,tilt:T?[-2,0,2,0][b%4]:0,armL:T?[20,58,34,76][b%4]:14,armR:14,blink:f%45<2});
+  s+=(NEWS.under?NEWS.under(f):'')+puppet('chip',{x:330,y:1096-(NEWS.up||0),s:1.35,mouth:T?M('n'):'ee',brow:[[4,-4],[14,0],[2,8]][Math.floor(f/6)%3],headTilt:T?[-5,3,5,-3][b%4]:0,headY:T?-6:0,tilt:T?[-2,0,2,0][b%4]:0,armL:T?[20,58,34,76][b%4]:14,armR:14,blink:f%45<2})+(NEWS.over?NEWS.over(f):'');
   s+=`<path d="M-20 1080H1100V2200H-20Z" fill="#8d3a32" ${st(8)}/><rect x="-20" y="1060" width="1120" height="40" fill="#c98f5a" ${st(8)}/><circle cx="880" cy="1160" r="54" fill="#e8b32a" ${st(6)}/><text x="880" y="1186" text-anchor="middle" font-family="Lilita" font-size="76" fill="${INK}">6</text><rect x="40" y="1130" width="690" height="92" fill="#f6efd9" ${st()}/><text x="385" y="1198" text-anchor="middle" font-family="Lilita" font-size="64" fill="${P.red}">${NEWS.head}</text><rect x="-20" y="1252" width="1120" height="62" fill="#e8b32a" ${st()}/><text x="${tx}" y="1298" font-family="Lilita" font-size="44" fill="${INK}" xml:space="preserve">${(NEWS.tick).repeat(5)}</text></g>`;
   return {raw:s}};
 const wrap=(s,n=26)=>{const w=s.split(' '),k=Math.ceil(s.length/n);let best=null;for(let m=Math.ceil(s.length/k)-2;m<60;m++){const o=[''];for(const x of w){const l=(o.at(-1)+' '+x).trim();l.length>m&&o.at(-1)?o.push(x):o[o.length-1]=l}if(o.length<=k){best=o;break}}return best||[s]};
@@ -200,5 +200,5 @@ function frame(f){ uid=0; const t=NOW=f/12+1e-6, sh=TL.shots.find(([n,a,b])=>t>=
   let s=r.raw||g(`translate(540 960) scale(${r.cam[2]}) translate(${-r.cam[0]} ${-r.cam[1]})`,r.art); s+=r.over||'';
   if(r.text) wrap(r.text,17).forEach((l,i)=>s+=outline(540,440+i*92,86,'#ff5a48',l,22));
   const c=Object.entries(SP).filter(([n,[a,b]])=>t>=a-.05&&t<Math.min(b+(n[0]==='p'?1.1:.3),sh[2])&&a>=sh[1]-.1).at(-1);
-  if(c){const [w,x]=TL.lines[c[0]], L=wrap(x.replace(/'/g,'’')), next=Object.values(SP).some(([a])=>a>c[1][0]&&t>=a-.05); if(!next||1) L.forEach((l,i)=>s+=outline(540,1410-(L.length-1-i)*66,60,{w:'#fff',b:'#fff',u:'#fff',o:'#fff',r:'#fff',k:'#ffe39a',g:'#bfe6f7',p:'#ff6a5a',n:'#fff',h:'#ffb04a',q:'#d9b8ff',a:'#9be8e0',d:'#ffc9a8',c:'#8df0a0',m:'#ffd27a',v:'#fff'}[w],l))}
+  if(c){const [w,x]=TL.lines[c[0]], L=wrap(x.replace(/'/g,'’')), next=Object.values(SP).some(([a])=>a>c[1][0]&&t>=a-.05); if(!next||1) L.forEach((l,i)=>s+=outline(540,1410-(L.length-1-i)*66,60,{w:'#fff',b:'#fff',u:'#fff',o:'#fff',r:'#fff',k:'#ffe39a',g:'#bfe6f7',p:'#ff6a5a',n:'#fff',h:'#ffb04a',q:'#d9b8ff',l:'#ffb3a0',e:'#b8f0c0',y:'#ffe0a0',a:'#9be8e0',d:'#ffc9a8',c:'#8df0a0',m:'#ffd27a',v:'#fff'}[w],l))}
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">${DEFS}${s}</svg>`}
