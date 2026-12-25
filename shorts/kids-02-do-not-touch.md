@@ -1,32 +1,29 @@
 # Episode 2: Do Not Touch
 
-**Logline:** A comic so valuable that nobody is allowed to read it goes missing, and Roz is eating lunch on it.
+**Logline:** Gus ruins the rarest comic in the world, and the repair makes it worth a house.
 
-Runtime 2:00, 9:16 animated. 230 spoken words. For kids.
+Runtime 2:00, 9:16 animated. 195 spoken words. No intro, no theme, no music. For kids.
 
 ## Timed script
 
 | Time | Visual | Dialogue | SFX |
 |---|---|---|---|
-| 0:00.0-0:06.9 | Dot's Comics. One comic in a glass case: THE AMAZING MOP. Gus stares at it. | **DOT:** Do not touch it. Do not look at it. Do not think about it.<br>**GUS:** I'm thinking about it!<br>**DOT:** Stop! | Choir, boing |
-| 0:06.9-0:13.8 | Show intro, one kid per bar, then the ODDSOCK town sign. | **GUS:** Welcome to Oddsock! | Theme |
-| 0:13.8-0:15.6 | Title card. |  | Thud |
-| 0:15.6-0:30.4 | Dot explains the rules of the comic. | **WALT:** What's it about?<br>**DOT:** Nobody knows. Reading it would ruin it.<br>**OTIS:** So it's a book nobody can read?<br>**DOT:** Yes. It's my favorite.<br>**WALT:** I only read soup labels.<br>**DOT:** Any good?<br>**WALT:** The ending is salty. | Shop bell |
-| 0:30.4-0:42.3 | Each kid as a superhero, in a cape. ON-SCREEN: each hero name. | **BEA:** If I had powers, I'd be The Clipboard!<br>**ROZ:** Snack Attack!<br>**WALT:** I am The Broth.<br>**GUS:** Captain Hold It!<br>**OTIS:** Told You So Boy. Nobody ever calls. | Whoosh, fanfare |
-| 0:42.3-0:49.1 | The case is empty. Bea takes over. | **DOT:** My comic! It's gone!<br>**BEA:** Nobody leave! I've always wanted to say that. | Gasp, dun dun dun |
-| 0:49.1-1:08.3 | A police line-up: Mister Honk, the crying pizza mascot and Mr. Dibble. | **BEA:** Where were you today?<br>**MISTER HONK:** Honk.<br>**GUS:** He wants a lawyer.<br>**BEA:** And you, pizza?<br>**WALT:** He's always like that.<br>**MR. DIBBLE:** I thought this was the bank.<br>**BEA:** What's in your pocket?<br>**MR. DIBBLE:** Pizza.<br>**BEA:** And the other pocket?<br>**MR. DIBBLE:** Backup pizza. | Detective music |
-| 1:08.3-1:14.2 | Headline: COMIC GONE. Chip is weeping. | **CHIP DUNKLEY:** Breaking news. A comic book is missing. Grown men are crying. One of them is me. | News jingle |
-| 1:14.2-1:31.6 | Roz is eating a sandwich. Her placemat is the comic. | **OTIS:** Roz. What's under your sandwich?<br>**ROZ:** A placemat.<br>**DOT:** That placemat is worth a million dollars!<br>**ROZ:** Now it has jam.<br>**OTIS:** Didn't you see the signs?<br>**ROZ:** What signs?<br>**DOT:** There were nine signs!<br>**ROZ:** Oh. I ate those. | Splat, sad trombone |
-| 1:31.6-1:38.0 | Mr. Dibble and Principal Plum bid with paddles. | **MR. DIBBLE:** The only one with jam? Two million!<br>**PRINCIPAL PLUM:** Three million!<br>**DOT:** Everybody! Get more jam! | Gavel |
-| 1:38.0-1:40.4 | Everyone covers everything in jam. ON-SCREEN: JAM! |  | Splats |
-| 1:40.4-1:49.8 | Otis finally opens the comic. It is all jam. | **OTIS:** You can read it now. It's all sticky pages and no words.<br>**DOT:** Then it's perfect.<br>**ROZ:** Can I lick it?<br>**DOT:** Fine. One corner. | Choir |
-| 1:49.8-2:00.0 | Gus finds the bathroom, behind a velvet rope. The door says NEVER USED. ON-SCREEN: TO BE CONTINUED, DO NOT TOUCH. | **GUS:** Excuse me. Where's the bathroom?<br>**DOT:** Do not touch it. Do not look at it. Do not think about it.<br>**GUS:** I'm thinking about it! | Sad trombone |
+| 0:00.0-0:13.0 | Dot's Comics. SOUP MAN #1 on a stand. Gus's hand is already on it. Dot's sleeping bag is on the floor. | **DOT:** This is the rarest comic in the world.<br>**DOT:** I sold my house to buy it.<br>**OTIS:** Where do you live now?<br>**DOT:** Here.<br>**DOT:** I'm going to lunch. Don't touch it. | Shop hum, door bell |
+| 0:13.0-0:21.2 | Dot has left. Nobody moves. | **GUS:** I'm touching it.<br>**OTIS:** Since when?<br>**GUS:** Since we got here. | Clock |
+| 0:21.2-0:42.4 | The cover is covered in jam. Bea wipes it. Now Soup Man has no face. | **WALT:** There's jam on it.<br>**BEA:** It's fine. We just wipe it off.<br>**BEA:** It's fine. That was only his face.<br>**OTIS:** His face came off?<br>**BEA:** We'll draw him a new one. Who can draw?<br>**ROZ:** I can draw a horse.<br>**BEA:** He's not a horse.<br>**ROZ:** He is now. | Splat, wiping |
+| 0:42.4-0:52.3 | Held shot of the new cover: a brown lump with legs. | **OTIS:** That's a potato.<br>**ROZ:** He's sitting down.<br>**BEA:** Okay. Nobody say anything. | Clock |
+| 0:52.3-1:17.3 | Dot comes back and looks at it for a very long time. Then she hugs it. | **DOT:** I'm back!<br>**GUS:** It was jam!<br>**BEA:** He means hello.<br>**DOT:** Why is he a horse?<br>**BEA:** He was always a horse.<br>**DOT:** No, he wasn't.<br>**WALT:** Maybe you've changed.<br>**DOT:** I have been really tired.<br>**DOT:** Look at him. He's so brave.<br>**ROZ:** He's sitting down. | Door bell, clock |
+| 1:17.3-1:30.4 | Mr. Dibble offers his house. Dot leaves at top speed. | **MR. DIBBLE:** How much for the horse?<br>**DOT:** He's not for sale.<br>**MR. DIBBLE:** I'll give you my house.<br>**DOT:** How many bathrooms?<br>**MR. DIBBLE:** Two.<br>**DOT:** He's all yours. | Fast footsteps |
+| 1:30.4-1:39.0 | Mr. Dibble rocks the comic like a baby. The kids whisper. | **OTIS:** We have to tell him.<br>**BEA:** Tell him what?<br>**OTIS:** That it's a potato.<br>**WALT:** He's happy, Otis. | Shop hum |
+| 1:39.0-1:40.4 | Black screen. ON-SCREEN: ONE WEEK LATER. |  | Thud |
+| 1:40.4-1:54.3 | The first scene again, shot for shot, with Mr. Dibble in Dot's place. | **MR. DIBBLE:** This is the rarest comic in the world.<br>**MR. DIBBLE:** I gave up my house for it.<br>**OTIS:** Where do you live now?<br>**MR. DIBBLE:** Here.<br>**MR. DIBBLE:** I'm going to lunch. Don't touch it. | Shop hum, door bell |
+| 1:54.3-2:00.0 | Nobody moves. Gus has his hand on it. | **GUS:** I'm touching it. | Clock |
 
 ## Metadata
 
-- **Title:** Nobody Is Allowed to Read This Comic
-- **Caption:** The ending is salty. #cartoon #funny #shorts
-- **Pinned comment:** What's your superhero name?
+- **Title:** He Touched the Rarest Comic in the World
+- **Caption:** He's sitting down. #cartoon #funny #shorts
+- **Pinned comment:** Horse or potato?
 
 ## Rebuild
 

@@ -1,30 +1,21 @@
-"""Single source for dialogue, voices and shot timing."""
-# name: (speaker, text)   b=Bea w=Walt u=Gus o=Otis r=Roz h=Mister Honk q=Principal Plum m=Mr. Dibble n=Chip Dunkley
+"""Dialogue and shot timing. b=Bea w=Walt u=Gus o=Otis r=Roz h=the goose q=Principal Plum t=the real substitute
+One situation: a goose walks into class, and it would be rude to say so."""
 LINES = {
- 'h1':('h',"Honk."), 'o1':('o',"Guys. Our teacher is a goose."), 'w1':('w',"And you're late. So who's the problem?"),
- 'u1':('u',"Welcome to Oddsock!"),
- 'q1':('q',"Class, this is Mister Honk. He comes highly recommended."), 'o2':('o',"By who?"), 'q2':('q',"Other geese."),
- 'h2':('h',"Honk."), 'b1':('b',"Will this be on the test?"), 'h3':('h',"Honk honk."), 'b2':('b',"Oh no. He said yes."),
- 'u2':('u',"Mister Honk, may I go to the bathroom?"), 'h4':('h',"Honk."), 'u3':('u',"He said, I don't know, can I?"), 'o3':('o',"You speak goose?"), 'u4':('u',"It was this or French."),
- 'w2':('w',"I got an A plus. I just wrote honk."), 'b3':('b',"I got a B! I wrote honk in cursive!"), 'r1':('r',"I ate mine."),
- 'o4':('o',"He's a goose! He bit the mailman!"), 'q3':('q',"He's very passionate."), 'o5':('o',"He laid an egg!"), 'q4':('q',"We call that a pop quiz."),
- 'n1':('n',"Breaking news. A goose is teacher of the year. I went to college for nine years."),
- 'm1':('m',"My son won't eat vegetables. What do I do?"), 'h5':('h',"Honk."), 'm2':('m',"You're right. I should call my brother."),
- 'o6':('o',"Look at him! Feathers! A beak! He's standing in a pond!"), 'b4':('b',"Otis. We know."), 'w3':('w',"We were being polite."), 'h6':('h',"Honk."), 'r2':('r',"You made a goose cry!"),
- 'o7':('o',"Wait! You're the best teacher I ever had!"), 'h7':('h',"Honk. Honk honk."), 'o8':('o',"What did he say?"), 'u5':('u',"He said, you still have homework."),
- 'h8':('h',"Honk!"),
- 'q5':('q',"Class, meet your new teacher."), 'w4':('w',"Finally. Someone I can talk to."),
- 'u6':('u',"Finally! A bathroom!"), 'h9':('h',"Honk!"), 'u7':('u',"Sorry, sir!"),
+ 'b1':('b',"The substitute's late."), 'h1':('h',"Honk."), 'o1':('o',"That's a goose."), 'b2':('b',"Otis! You can't just say that."), 'o2':('o',"Why not?"), 'b3':('b',"What if he's the substitute?"), 'w1':('w',"Geese don't wear ties, Otis."),
+ 'q1':('q',"There you are. I've been calling you all morning."), 'h2':('h',"Honk."), 'q2':('q',"That's more than we agreed on."), 'h3':('h',"Honk."), 'q3':('q',"Fine. And dental."), 'o3':('o',"He doesn't have teeth!"), 'q4':('q',"That is between him and his dentist."),
+ 'b4':('b',"So, what are we learning today?"), 'h6':('h',"Honk."), 'b5':('b',"Is that going to be on the test?"), 'h7':('h',"Honk."), 'b6':('b',"It's on the test."),
+ 'o4':('o',"This is crazy! He can't teach us! He's a bird!"), 'h4':('h',"Honk."), 'w2':('w',"Oh. You got detention."),
+ 'o5':('o',"I know you're a goose."), 'o6':('o',"Nobody ever listens to me. I'm always right, and nobody cares."), 'h5':('h',"Honk."), 'o7':('o',"Wow."), 'o8':('o',"I never thought of it like that."),
+ 't1':('t',"Hi! Sorry I'm late. I'm the substitute."), 'o9':('o',"We already have one."), 't2':('t',"That's a goose."), 'o10':('o',"You can't just say that."), 't3':('t',"But he's a goose."), 'o11':('o',"He has a name."), 't4':('t',"What is it?"), 'o12':('o',"Goose."),
+ 'q5':('q',"Is there a problem?"), 't5':('t',"There's a goose teaching this class!"), 'q6':('q',"And you're a day late."),
+ 't6':('t',"So, can I have the job?"), 'o13':('o',"He's coming back."), 'w3':('w',"He has dental."),
 }
-VOICE = {'b':('af_nova',1.20,.78),'w':('am_adam',1.30,.72),'u':('am_puck',1.25,.68),'r':('af_sky',1.34,.76),'o':('am_eric',1.38,.72),
- 'q':('af_sarah',.97,.92),'m':('am_michael',.93,.92),'n':('am_fenrir',1.02,1.0)}  # voice, pitch, speed. The goose is synthesised.
-# shot: ([(line, pause before it)], tail)
+SPEED = {'b1':.9,'o1':.8,'b2':.95,'o2':.95,'b3':.88,'w1':.8,'q1':.95,'q2':.85,'q3':.85,'q4':.85,'o4':1.05,'w2':.78,'o5':.8,'o6':.82,'o7':.75,'o8':.78,'t1':1.0,'o9':.85,'t2':.85,'o10':.82,'t3':.9,'o11':.85,'t4':.9,'o12':.75,'q5':.9,'q6':.85,'t6':.9,'o13':.78,'w3':.75,'b4':.92,'b5':.9,'b6':.85}
 SHOTS = [
- ('hook',[('h1',.9),('o1',.6),('w1',.4)],.8), ('intro',[('u1',4.6)],.6), ('title',[],1.8),
- ('meet',[('q1',.5),('o2',.4),('q2',.4)],1.1), ('math',[('h2',.7),('b1',.4),('h3',.5),('b2',.4)],1.0),
- ('pee',[('u2',.4),('h4',.5),('u3',.5),('o3',.5),('u4',.35)],1.1), ('grades',[('w2',.5),('b3',.4),('r1',.4)],1.5),
- ('office',[('o4',.4),('q3',.4),('o5',.4),('q4',.4)],1.1), ('news',[('n1',.5)],.7), ('parents',[('m1',.7),('h5',.6),('m2',1.2)],1.3),
- ('reveal',[('o6',.4),('b4',2.0),('w3',.4),('h6',.8),('r2',.8)],.6), ('bye',[('o7',.9),('h7',.5),('o8',.5),('u5',.35)],1.0),
- ('fly',[('h8',.3)],2.4), ('soup',[('q5',.6),('w4',1.2)],1.3), ('tag',[('u6',.8),('h9',.8),('u7',.35)],2.6),
+ ('late',[('b1',1.2)],.6), ('enter',[('h1',2.6),('o1',1.4),('b2',.3),('o2',.4),('b3',.4),('w1',.7)],.8),
+ ('plum',[('q1',1.0),('h2',.5),('q2',.8),('h3',.8),('q3',1.0),('o3',.15),('q4',.7)],.8), ('bird',[('b4',.4),('h6',1.0),('b5',.5),('h7',.8),('b6',.7),('o4',.5),('h4',1.8),('w2',.9)],.9),
+ ('detention',[('o5',3.0),('o6',1.8),('h5',1.6),('o7',1.5),('o8',.8)],1.3), ('later',[],1.2),
+ ('real',[('t1',.9),('o9',1.1),('t2',.7),('o10',1.0),('t3',.4),('o11',.4),('t4',.5),('o12',1.6)],.5),
+ ('problem',[('q5',.8),('t5',.2),('q6',1.0)],.5), ('fly',[],3.4), ('tag',[('t6',1.8),('o13',1.0),('w3',1.4)],1.6),
 ]
 TOTAL = 120.0

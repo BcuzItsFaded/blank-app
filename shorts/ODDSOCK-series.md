@@ -28,7 +28,17 @@ Never mean, never helpful. **Principal Plum** has an answer for everything. **Mr
 6. Use only the characters the story needs. No catchphrases or cameos for their own sake.
 7. Whatever the kid wanted turns out not to be worth it, or she becomes the thing she was fighting.
 
-Episode 5 is the first one made this way. Episodes 1 to 4 still use the old format, with an intro, music and more one-liners.
+All five episodes follow these rules.
+
+## How it moves
+
+Episodes 1 to 4 share `kids-shared/stage.js`, which keeps the animation limited on purpose:
+
+- The camera never drifts, zooms or shakes. It only cuts.
+- Only the person talking moves: the mouth flaps, the head nods, one arm snaps up, holds and drops.
+- Everyone else snaps their eyes to the speaker and stands still.
+- Walking is a stiff side-to-side waddle.
+- After a strange line, hold the shot and let nobody move.
 
 ## Kid rules
 
@@ -42,10 +52,10 @@ Episode 5 is the first one made this way. Episodes 1 to 4 still use the old form
 
 | # | Title | Idea |
 |---|---|---|
-| 1 | **The Floor Is Lava** (made) | Gus's house, then the street. Roz starts a game and the whole town believes it. |
-| 2 | **Do Not Touch** (made) | The comic book store. Nobody may read the most valuable comic. |
-| 3 | **The Cookie Knows** (made) | Golden Noodle restaurant. The fortune cookies know too much. |
-| 4 | **Substitute Goose** (made) | School. The new teacher is a goose. |
+| 1 | **The Floor Is Lava** (made) | Gus's couch. Only Roz can end the game, and Roz went home. |
+| 2 | **Do Not Touch** (made) | The comic book store. Gus ruins the rarest comic, and the repair makes it worth a house. |
+| 3 | **The Cookie Knows** (made) | Golden Noodle restaurant. A cookie warns Bea, so she refuses to do anything. |
+| 4 | **Substitute Goose** (made) | School. The new teacher is a goose, and it is rude to say so. |
 | 5 | **Free Sample** (made) | The supermarket. A fake mustache gets Roz more cheese, a job and a best friend. |
 | 6 | Mayor Soup | Walt's can of soup runs for mayor and is ahead in the polls. |
 | 7 | The Snow Day | Bea organises a snow day so well that it becomes school. |
