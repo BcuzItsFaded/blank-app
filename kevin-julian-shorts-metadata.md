@@ -1074,3 +1074,30 @@ Video: `the-last-snow-globe-shorts.mp4` (2:59, use for YouTube Shorts) or `the-l
 **Facebook caption:** On Christmas Eve, a visitor came for the woman who forgot everyone. 🎄 One person still remembers her kindness. Is that enough to save her? Watch to the very end.
 
 **Pinned comment:** Did Greta escape, or is she still inside the globe? ❄️ Tell me what you think.
+
+---
+
+# The Last Present Under the Tree (vertical Short, 2:41)
+
+**Title:** He Didn't Put This Present Under the Tree 🎁😨 #shorts
+
+**Alternate titles:** DON'T Open the Last Present 🎄 | His Grandma Called… 11 Years After She Died 📞
+
+**Description:**
+On Christmas Eve, Daniel finds a present under his tree that he never put there. Inside is an old photograph, and someone is standing behind him who shouldn't be. Then the bells start ringing upstairs, in his grandmother's locked bedroom.
+
+She has been dead for eleven years.
+
+🎄 An original animated Christmas horror story.
+💬 Would you have opened it?
+🔔 Follow for more scary animated stories.
+
+**Hashtags:** #shorts #horrorstories #christmashorror #animatedhorror #scarystories
+
+**Tags:** christmas horror story, scary christmas story, animated horror story, horror animation, the last present under the tree, scary stories animated, christmas eve horror, haunted house story, ghost grandmother story, creepy christmas, horror shorts, scary shorts, original horror story, paranormal story, plot twist horror, dont open the door, haunted present, holiday horror
+
+**TikTok caption:** He didn't put that present there… 🎁😨 Wait for the last line. #horrortok #christmashorror #scarystories #animation #fyp
+
+**Facebook caption:** On Christmas Eve, Daniel found one present he never put under the tree. Then his grandmother called. She'd been gone for eleven years. 🎄📞 Would you have opened it?
+
+**Pinned comment:** Who was really in that window: Grandma, or the thing behind her? 👀🎄
