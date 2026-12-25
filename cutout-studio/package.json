@@ -1,0 +1,26 @@
+{
+  "name": "cutout-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paper-cutout animated sitcom engine: Remotion, React, TypeScript and SVG character rigs",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "audio": "python3 tools/analyze_audio.py",
+    "render:wide": "node tools/render.mjs Wide",
+    "render:tall": "node tools/render.mjs Tall",
+    "render": "npm run render:wide && npm run render:tall"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.551",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/renderer": "^4.0.551",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,161 @@
+import React from "react";
+import { blinking, clamp, rnd } from "../engine/motion";
+import { Cut, oval, rect } from "./Paper";
+
+export type Mood = "happy" | "smug" | "neutral" | "shock" | "nervous" | "suspicious" | "deadpan" | "angry" | "sad" | "bliss" | "proud";
+type MoodDef = { browY: number; browA: number; browSkew?: number; lid: number; lidA?: number; low: number; pupil: number; rest: "smile" | "flat" | "frown" | "grin" | "grit" | "tiny" | "smirk"; eye?: number };
+/** lid: how much of the eye the top lid covers. low: the same for the bottom lid. */
+const MOODS: Record<Mood, MoodDef> = {
+  neutral: { browY: 0, browA: 0, lid: 0.12, low: 0, pupil: 1, rest: "flat" },
+  happy: { browY: -8, browA: -6, lid: 0.05, low: 0.14, pupil: 1.1, rest: "smile" },
+  smug: { browY: -2, browA: 4, browSkew: 12, lid: 0.4, low: 0.1, pupil: 1, rest: "smirk" },
+  shock: { browY: -26, browA: -10, lid: 0, low: 0, pupil: 0.42, rest: "tiny", eye: 1.22 },
+  nervous: { browY: -12, browA: -20, lid: 0.02, low: 0.1, pupil: 0.62, rest: "grit", eye: 1.08 },
+  suspicious: { browY: 4, browA: 8, browSkew: 26, lid: 0.42, low: 0.22, pupil: 0.9, rest: "flat" },
+  deadpan: { browY: 6, browA: 0, lid: 0.5, low: 0, pupil: 0.95, rest: "flat" },
+  angry: { browY: 12, browA: 22, lid: 0.3, lidA: 16, low: 0.1, pupil: 0.8, rest: "frown" },
+  sad: { browY: -8, browA: -24, lid: 0.22, lidA: -14, low: 0, pupil: 1.2, rest: "frown", eye: 1.05 },
+  bliss: { browY: -12, browA: -8, lid: 1, low: 0, pupil: 1, rest: "smile" },
+  proud: { browY: -14, browA: -4, lid: 0.18, low: 0.16, pupil: 1, rest: "grin" },
+};
+
+export type Arm = { shoulder: number; elbow: number; prop?: React.ReactNode; propAngle?: number; hidden?: boolean };
+export type Pose = {
+  x: number; y: number; scale?: number;
+  /** -1 faces screen left, 1 faces screen right */
+  turn?: number; look?: [number, number];
+  mood?: Mood; mouth?: string; armL?: Arm; armR?: Arm;
+  /** steps taken so far; undefined = standing */
+  walk?: number;
+  lean?: number; tilt?: number; headY?: number; squash?: number; seated?: boolean;
+  /** state the costume can react to, e.g. haircut or hat */
+  flags?: Record<string, number | boolean | undefined>;
+};
+export type Spec = {
+  id: string; seed: number; skin: string; lid: string; ear: string;
+  head: string; earY?: number; brow: { fill: string; w: number; h: number };
+  iris: string; eyeGap: number; eye: [number, number]; eyeY: number; mouthY: number; mouthScale?: number;
+  nose: { d: string; fill: string };
+  body: string; bodyFill: string; shoulder: [number, number]; sleeve: string; cuff?: string; pants: string; shoes: string;
+  behindHead?: (p: Pose) => React.ReactNode; hair?: (p: Pose) => React.ReactNode; face?: (p: Pose) => React.ReactNode; costume?: (p: Pose) => React.ReactNode;
+};
+
+const DARK = "#3d121c";
+const Mouth: React.FC<{ k: string; rest: MoodDef["rest"]; id: string }> = ({ k, rest, id }) => {
+  const open = (d: string, teeth: number, tongue: number) => (
+    <g>
+      <clipPath id={`m-${id}`}><path d={d} /></clipPath>
+      <path d={d} fill={DARK} />
+      <g clipPath={`url(#m-${id})`}>
+        {teeth > 0 && <rect x={-60} y={-40} width={120} height={40 - 22 + teeth} fill="#fbf6e9" />}
+        {tongue > 0 && <path d={oval(4, 34, 24, tongue)} fill="#d9596a" />}
+      </g>
+    </g>
+  );
+  const line = (d: string) => <path d={d} fill="none" stroke={DARK} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />;
+  switch (k) {
+    case "A": return open("M-34,-20 Q0,-28 34,-20 Q38,30 0,34 Q-38,30 -34,-20z", 10, 18);
+    case "B": return open("M-26,-12 Q0,-18 26,-12 Q26,16 0,18 Q-26,16 -26,-12z", 14, 0);
+    case "E": return open("M-42,-14 Q0,-20 42,-14 Q38,14 0,15 Q-38,14 -42,-14z", 21, 0);
+    case "O": return open(oval(0, 2, 17, 21), 0, 0);
+    case "M": return open("M-20,-5 Q0,-9 20,-5 Q18,6 0,7 Q-18,6 -20,-5z", 0, 0);
+    case "F": return <g>{open("M-24,-8 Q0,-13 24,-8 Q22,9 0,10 Q-22,9 -24,-8z", 0, 0)}<rect x={-15} y={-9} width={30} height={12} rx={3} fill="#fbf6e9" /></g>;
+  }
+  switch (rest) {
+    case "smile": return line("M-34,-8 Q0,20 34,-8");
+    case "smirk": return line("M-26,4 Q8,12 32,-12");
+    case "frown": return line("M-28,12 Q0,-12 28,12");
+    case "tiny": return open(oval(0, 4, 9, 11), 0, 0);
+    case "grin": return open("M-46,-16 Q0,-6 46,-16 Q38,24 0,26 Q-38,24 -46,-16z", 34, 0);
+    case "grit": return <g><path d={rect(-40, -13, 80, 27, 11)} fill={DARK} /><path d={rect(-35, -8, 70, 17, 6)} fill="#fbf6e9" /><path d="M-22,-8v17M-8,-8v17M7,-8v17M21,-8v17M-35,0h70" stroke={DARK} strokeWidth={2.4} /></g>;
+    default: return line("M-24,2 L24,2");
+  }
+};
+
+const Eye: React.FC<{ s: Spec; m: MoodDef; side: number; turn: number; look: [number, number]; shut: boolean }> = ({ s, m, side, turn, look, shut }) => {
+  const k = m.eye ?? 1, far = side * turn < 0 ? 1 - Math.abs(turn) * 0.22 : 1;
+  const rx = s.eye[0] * k * far, ry = s.eye[1] * k, id = `e-${s.id}-${side}`;
+  const lid = shut ? 1 : m.lid, tilt = (m.lidA ?? 0) * side * -1;
+  const px = clamp(look[0], -1, 1) * rx * 0.48, py = clamp(look[1], -1, 1) * ry * 0.45;
+  return (
+    <g transform={`translate(${side * s.eyeGap * Math.max(1, k * 1.04) * (1 - Math.abs(turn) * 0.12)} ${s.eyeY})`}>
+      <clipPath id={id}><path d={oval(0, 0, rx, ry)} /></clipPath>
+      <Cut d={oval(0, 0, rx, ry)} fill="#fdfaf0" lift={3} grain={false} />
+      <g clipPath={`url(#${id})`}>
+        <circle cx={px} cy={py} r={16 * Math.max(m.pupil, 0.5)} fill={s.iris} />
+        <circle cx={px} cy={py} r={9.5 * m.pupil} fill="#17111a" />
+        <rect x={-80} y={-ry - 60} width={160} height={60 + 2 * ry * lid} fill={s.lid} transform={`rotate(${tilt})`} />
+        {m.low > 0 && !shut && <rect x={-80} y={ry - 2 * ry * m.low} width={160} height={80} fill={s.lid} />}
+      </g>
+      {lid >= 1 && <path d={`M${-rx * 0.86},${ry * 0.35} Q0,${ry * 1.05} ${rx * 0.86},${ry * 0.35}`} fill="none" stroke="#17111a" strokeWidth={5} strokeLinecap="round" />}
+    </g>
+  );
+};
+
+const ArmPiece: React.FC<{ s: Spec; a: Arm; side: number }> = ({ s, a, side }) => a.hidden ? null : (
+  <g transform={`translate(${side * s.shoulder[0]} ${s.shoulder[1]}) scale(${side} 1) rotate(${-a.shoulder})`}>
+    <g transform={`translate(0 56) rotate(${-a.elbow})`}>
+      <g transform="translate(0 66)">
+        {a.prop && <g transform={`rotate(${a.shoulder + a.elbow + (a.propAngle ?? 0)})`}>{a.prop}</g>}
+        <Cut d={`${oval(0, 0, 23, 24)}`} fill={s.skin} lift={3} />
+        <Cut d={oval(-16, -8, 9, 13)} fill={s.skin} lift={2} />
+      </g>
+      <Cut d="M-22,-16 Q0,-26 22,-16 L25,50 L-25,50z" fill={s.sleeve} lift={4} />
+      {s.cuff && <Cut d={rect(-27, 40, 54, 14, 5)} fill={s.cuff} lift={2} />}
+    </g>
+    <Cut d="M-25,-8 Q0,-32 25,-8 L23,62 Q0,76 -23,62z" fill={s.sleeve} lift={4} />
+  </g>
+);
+
+/** The puppet. Origin is the floor between the feet; about 470 units tall. */
+export const Character: React.FC<{ s: Spec; p: Pose; time: number }> = ({ s, p, time }) => {
+  const turn = p.turn ?? 0, m = MOODS[p.mood ?? "neutral"], look = p.look ?? [turn * 0.6, 0];
+  const w = p.walk, step = w === undefined ? 0 : Math.sin(w * Math.PI);
+  const hop = Math.abs(step) * -16, sway = step * 7;
+  // hand-placed paper never lands twice in quite the same spot
+  const n = Math.floor(time * 12 / 5), jx = (rnd(n + s.seed) - 0.5) * 1.8, jr = (rnd(n * 3 + s.seed) - 0.5) * 0.7;
+  const talk = p.mouth && p.mouth !== "X" ? (p.mouth === "A" ? -7 : p.mouth === "E" || p.mouth === "O" ? -4 : -1) : 0;
+  const sq = p.squash ?? 1, fx = turn * 36;
+  const leg = (side: number) => {
+    const up = w === undefined ? 0 : Math.max(0, side * step) * 26;
+    return (
+      <g key={side} transform={`translate(${side * 34 + (w === undefined ? 0 : turn * up * 0.7)} ${-up})`}>
+        <Cut d={rect(-27, -86, 54, 76)} fill={s.pants} lift={3} />
+        <Cut d={`M-30,0 Q-32,-26 ${turn * 8},-28 Q32,-26 ${34 + Math.max(0, turn) * 12},0z`} fill={s.shoes} lift={3} transform={turn < 0 ? "scale(-1 1)" : undefined} />
+      </g>
+    );
+  };
+  return (
+    <g transform={`translate(${p.x} ${p.y}) scale(${p.scale ?? 1})`}>
+      {!p.seated && <ellipse cx={0} cy={2} rx={98} ry={13} fill="#1a1020" opacity={0.2} />}
+      <g>{leg(-1)}{leg(1)}</g>
+      <g transform={`translate(0 ${hop - 66}) rotate(${sway + (p.lean ?? 0)}) translate(0 66) translate(0 -66) scale(${2 - sq} ${sq}) translate(0 66)`}>
+        <Cut d={s.body} fill={s.bodyFill} />
+        {s.costume?.(p)}
+        <g transform={`translate(${jx + turn * 6} ${-338 + (p.headY ?? 0) + talk}) translate(0 90) rotate(${(p.tilt ?? 0) + jr - sway * 0.5}) translate(0 -90)`}>
+          {s.behindHead?.(p)}
+          {[-1, 1].map((side) => side * turn < 0.75 && (
+            <Cut key={side} d={oval(side * 116 - turn * 20, s.earY ?? 6, 21, 27)} fill={s.ear} lift={3} />
+          ))}
+          <Cut d={s.head} fill={s.skin} lift={8} />
+          <g transform={`translate(${fx} 0)`}>
+            {[-1, 1].map((side) => <Eye key={side} s={s} m={m} side={side} turn={turn} look={look} shut={p.mood !== "shock" && blinking(time, s.seed)} />)}
+          </g>
+          {s.hair?.(p)}
+          <g transform={`translate(${fx} 0)`}>
+            {[-1, 1].map((side) => (
+              <g key={side} transform={`translate(${side * (s.eyeGap + 2)} ${s.eyeY - s.eye[1] - 15 + m.browY + (side > 0 ? -(m.browSkew ?? 0) : (m.browSkew ?? 0) * 0.35)}) rotate(${side * -m.browA})`}>
+                <Cut d={rect(-s.brow.w / 2, -s.brow.h / 2, s.brow.w, s.brow.h, s.brow.h * 0.42)} fill={s.brow.fill} lift={3} />
+              </g>
+            ))}
+            <g transform={`translate(${turn * 6} ${s.mouthY}) scale(${(s.mouthScale ?? 1) * (1 - Math.abs(turn) * 0.1)} ${s.mouthScale ?? 1})`}><Mouth k={p.mouth ?? "X"} rest={m.rest} id={s.id} /></g>
+            {s.face?.(p)}
+            <Cut d={s.nose.d} fill={s.nose.fill} lift={3} transform={`translate(${turn * 14} 0) scale(${turn < -0.3 ? -1 : 1} 1)`} />
+          </g>
+        </g>
+        {p.armL && <ArmPiece s={s} a={p.armL} side={-1} />}
+        {p.armR && <ArmPiece s={s} a={p.armR} side={1} />}
+      </g>
+    </g>
+  );
+};
