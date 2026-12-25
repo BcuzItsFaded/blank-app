@@ -145,7 +145,7 @@ def s05(s, t, u):
     seat_pip(P, t, w, (24 * (1 - up) - 3 * up - m * 3 - 3 * tilt, 13 * tilt, 12 * (1 - up) - 4 * up + lk * .35), 9 * (1 - up) - 2 * tilt)
     P.look(jaw=m, blink=max(lids, blink(q, 1.55, 2.45, 4.05)), yaw=lk - 6 * w, pitch=8 * up + 5 * tilt, brow=.9 * up - .3 * tilt, worry=.7 * tilt); P.set("uaR", rx=-6 * up - 22 * tilt, ry=16); P.set("faR", rx=-34 - 38 * tilt)
     stand_alder(A, t, 14, 0, (8, 0, 0)); A.look(pitch=-12); upd(); strings_up(A); strings_up(P); interior(s, t); e = ez(u, 0, 1)
-    s.cam.shoot(lerp((-.10, -1.10, 1.29), (-.06, -.92, 1.27), e), lerp((.18, -.17, 1.205), (.205, -.17, 1.215), e), (.155, -.24, 1.23), lens=50, fstop=1.7)
+    s.cam.shoot(lerp((-.10, -1.10, 1.29), (-.06, -.92, 1.27), e), lerp((.18 + .045 * tilt, -.17, 1.205), (.205 + .045 * tilt, -.17, 1.215), e), (.155, -.24, 1.23), lens=50, fstop=1.7)
 def s06(s, t, u):
     A, P = s.A, s.P; rest_hands(s); m = mouth(t, "c2a", "c2b"); L = K(t, (18.05, 0), (18.25, 1), (19.4, 1), (19.7, 0)); j = math.sin(t * 6.283 * 3.3) * L; dn = ez(t, 19.65, 20.0); sh = K(t, (19.9, 0), (20.15, -11), (20.45, 11), (20.75, -8), (21.05, 0))
     seat_pip(P, t, 1, (-6, 9, -5), 0); P.look(pitch=10, yaw=-6); stand_alder(A, t, 8 - 9 * L + 3 * j + 5 * dn, 0, (2 - 13 * L + 4 * j + 4 * dn - m * 2, 4 * j - 4 * dn, -9 + sh))
