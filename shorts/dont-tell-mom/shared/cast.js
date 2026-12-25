@@ -1,5 +1,5 @@
 // The cast of Don't Tell Mom. Every head has its own shape.
-const SHAPE={milo:[1.0,.98,1],benny:[.86,1.10,2],sofia:[.97,1.02,3],gusto:[1.14,.93,4]};
+const SHAPE={milo:[1.0,.98,1],benny:[.86,1.10,2],sofia:[.97,1.02,3],gusto:[1.14,.93,4], princ:[.92,1.04,5], stuA:[1.05,.94,2], stuB:[.93,1.03,3]};
 const base2={shoe:'#2a2430'};
 Object.assign(CAST,{
  // Milo: overconfident. Hair by nobody. A lightning bolt he drew himself.
@@ -21,9 +21,18 @@ Object.assign(CAST,{
   front:()=>`<path d="M-150 6C-176 -60 -160 -140 -96 -140C-70 -180 -10 -170 6 -150C50 -186 110 -160 116 -122C160 -110 168 -40 150 6L132 -26Q112 -14 100 -52Q74 -30 56 -66Q24 -38 -2 -72Q-30 -40 -56 -66Q-78 -28 -104 -50Q-116 -12 -132 -24Z" fill="#d8b06a" ${st()}/><circle cx="-62" cy="92" r="4" fill="#a8703f"/><circle cx="54" cy="98" r="5" fill="#a8703f"/><circle cx="70" cy="84" r="3" fill="#a8703f"/>`,
   deco:`<path d="M-54 -122L-62 -30Q0 -8 62 -30L54 -122Z" fill="#f6efd9" ${st(4)}/><path d="M-58 -88H58M-60 -58H60M-28 -120V-22M0 -120V-18M28 -120V-22" ${st(5,'#d98a80')}/><circle cx="18" cy="-46" r="10" fill="#c5412f"/>`}
 });
+// school people
+Object.assign(CAST,{
+ princ:{...base2,skin:'#b98a66',coat:'#7a4a68',leg:'#4a4458',mitt:'#b98a66',
+  back:()=>`<path d="M-120 -60C-150 -230 -70 -330 10 -326C96 -326 150 -230 122 -60Z" fill="#8f8a92" ${st()}/><path d="M-96 -170Q0 -220 104 -176M-84 -246Q6 -284 92 -250" fill="none" ${st(5,'#6f6a74')}/><path d="M60 -300L132 -352" ${st(16)}/><path d="M60 -300L132 -352" ${st(9,'#e8b32a')}/>`,
+  front:()=>`<path d="M-150 -6C-160 -150 160 -150 150 -6Q120 -84 0 -92T-150 -6Z" fill="#8f8a92" ${st()}/><circle cx="-146" cy="46" r="13" fill="#e8b32a" ${st(4)}/><circle cx="146" cy="46" r="13" fill="#e8b32a" ${st(4)}/>`,
+  deco:`<path d="M-40 -122L0 -60L40 -122Z" fill="#f1ead6" ${st(4)}/><path d="M0 -60V0" ${st(4)}/><path d="M-30 -118Q-10 -20 34 -52" fill="none" ${st(4,'#c9ced2')}/><rect x="24" y="-62" width="34" height="22" rx="8" fill="#c9ced2" ${st(3)}/>`},
+ stuA:{...base2,skin:'#e8bf98',coat:'#5f8f5a',leg:'#4a4a58',mitt:'#e8bf98',front:()=>`<path d="M-154 60C-176 -170 176 -170 154 60L118 56L112 -40H-108L-116 58Z" fill="#241d28" ${st()}/>`,deco:`<path d="M-100 -70H100V-44H-100Z" fill="#f1ead6" ${st(3)}/>`},
+ stuB:{...base2,skin:'#8a5a3c',coat:'#c9a13a',leg:'#3d4f86',mitt:'#8a5a3c',front:()=>`<path d="${scallop(11,150,60,34)}" transform="translate(0 -86)" fill="#1f181b" ${st()}/>`,hat:()=>`<path d="M-140 -74Q-130 -190 0 -190T140 -74Q0 -112 -140 -74Z" fill="#4f7f9c" ${st()}/><path d="M-140 -74Q-210 -80 -214 -52Q-170 -40 -128 -60Z" fill="#3a627a" ${st()}/>`}
+});
 let LAMP=0;
 const mouth0=mouthShape; mouthShape=(m,gap)=>m==='kiss'?`<path d="M-22 0Q-12 -20 0 -10Q12 -20 22 0Q12 20 0 20T-22 0Z" fill="#d0566a" ${st(4)}/><circle cy="3" r="5" fill="#2a0d12"/>`:m==='yell'?`<ellipse cy="-6" rx="52" ry="${40+(Math.floor(NOW*12)%2)*6}" fill="#2a0d12"/><path d="M-34 -34Q0 -48 34 -34L30 -22H-30Z" fill="#fff"/><ellipse cy="18" rx="30" ry="14" fill="#d0566a"/>`:mouth0(m,gap);
-Object.assign(VK,{milo:'i',benny:'b',sofia:'s',gusto:'g'}); Object.assign(FACE,{milo:{lid:.22},benny:{lid:0,brow:[12,-18]},sofia:{lid:.24},gusto:{lid:.3}});
+Object.assign(VK,{milo:'i',benny:'b',sofia:'s',gusto:'g',princ:'p'}); BIG.push('princ'); Object.assign(FACE,{milo:{lid:.22},benny:{lid:0,brow:[12,-18]},sofia:{lid:.24},gusto:{lid:.3},princ:{lid:.42}});
 const head0=head; head=(who,o)=>{const q=SHAPE[who]; return q?`<g transform="scale(${q[0]} ${q[1]})">${head0(who,o)}</g>`:head0(who,o)};
 const puppet0=puppet; puppet=(who,a)=>(a.sit||a.noShadow?'':`<ellipse cx="${a.x}" cy="${a.y+2}" rx="${92*(a.s||1)}" ry="${13*(a.s||1)}" fill="#000" opacity=".22"/>`)+g(`translate(${a.x} ${a.y-(a.hop||0)}) rotate(${a.tilt||0}) scale(${a.s||1})`,cutp((SHAPE[who]||[0,0,6])[2],puppet0(who,{...a,x:0,y:0,s:1,hop:0,tilt:0})));
 // a kid from behind
@@ -48,6 +57,9 @@ const gnome=(x,y,s,o={})=>{ const T=M('z')!=='rest', e=o.glow, [px,py]=o.pupil||
 const DOTS=[...Array(9)].map((_,i)=>`<circle cx="${-80+(i*47)%165}" cy="${-104+(i*31)%92}" r="7" fill="#e8d38a"/>`).join('');   // pyjamas
 const pj=fn=>{ const c=CAST.milo,a=[c.coat,c.deco,c.leg]; [c.coat,c.deco,c.leg]=['#6f8fb8',DOTS+`<path d="M-30 -120L0 -84L30 -120" fill="none" ${st(4)}/>`,'#6f8fb8']; const r=fn(); [c.coat,c.deco,c.leg]=a; return r};
 Object.assign(PROPS,{
+ burrito:`<path d="M-26 -50Q0 -70 26 -50L22 44Q0 60 -22 44Z" fill="#e6cf9c" ${st(4)}/><path d="M-28 -6L28 -14L24 46Q0 62 -24 46Z" fill="#c9ced2" ${st(4)}/><path d="M-18 -52q8 -12 16 -2t18 -2" fill="none" ${st(7,'#7d9a4a')}/><path d="M-12 -30l8 6M8 -34l6 6" ${st(4,'#a8622e')}/>`,
+ nugget:`<path d="M-26 -8Q-24 -32 2 -28Q34 -30 32 0Q30 26 0 24Q-32 26 -26 -8Z" fill="#c98a3a" ${st(4)}/><path d="M-10 -12l6 4M10 -14l6 4M0 6l6 4M-14 8l5 3" ${st(4,'#8f5a20')}/>`,
+ plunger:`<path d="M0 30V-70" ${st(16)}/><path d="M0 30V-70" ${st(10,'#c9a26a')}/><path d="M-38 -70H38Q34 -112 0 -114T-38 -70Z" fill="#a63d33" ${st(4)}/>`,
  burger:`<path d="M-44 14H44Q46 36 26 36H-26Q-46 36 -44 14Z" fill="#c98a4a" ${st(4)}/><path d="M-50 4H50V16H-50Z" fill="#6b3a24" ${st(4)}/><path d="M-52 4L-30 14L-8 2L18 14L40 2L54 6L50 -6H-50Z" fill="#f2c230" ${st(3)}/><path d="M-52 -6q14 -10 26 0t26 0t26 0t26 0v-6h-104z" fill="#7da04a" ${st(3)}/><path d="M-48 -12Q-44 -48 0 -48T48 -12Z" fill="#d99a52" ${st(4)}/><path d="M-20 -34l6 4M4 -38l6 4M22 -28l6 4" ${st(4,'#f3e0b4')}/>`,
  corndog:`<path d="M0 20V70" ${st(11)}/><path d="M0 20V70" ${st(6,'#e6d3a0')}/><rect x="-19" y="-66" width="38" height="92" rx="19" fill="#c98a3a" ${st(4)}/><path d="M-6 -52q14 10 0 20t0 20t0 20" fill="none" ${st(6,'#f2c230')}/>`,
  drum:`<path d="M6 20L22 64" ${st(18)}/><path d="M6 20L22 64" ${st(11,'#f3ead0')}/><path d="M-34 -6Q-36 -58 4 -56Q42 -48 34 0Q28 32 8 34Q-28 34 -34 -6Z" fill="#a8622e" ${st(4)}/>`,

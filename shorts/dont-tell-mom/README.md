@@ -14,13 +14,14 @@ An original animated horror-comedy sitcom for kids aged 8 to 12. Four neighborho
 | Benny | Nervous, believes every urban legend | Blue bike helmet he never takes off, orange safety vest |
 | Sofia | Smartest and bravest | Side ponytail, headlamp, teal jacket with pockets |
 | Gus | Always hungry | Fluffy blond hair, picnic-cloth bib, a new food in nearly every scene |
+| The principal | Tired. Has seen everything | Tall gray hair with a pencil in it, plum suit, whistle |
 
 ## Look
 
 - Hand-cut paper: crooked edges, thin uneven ink, a hard paper shadow, dull walls so the kids stand out
 - Every head has its own shape
 - Stiff puppet movement on twos, mouth flaps, hard cuts, no drifting camera
-- The show title is chalk on the ground, never a title sequence. No theme song, no music: only sounds from the scene
+- The show title is something the kids wrote inside the scene (chalk on the ground, pen on a stall door), never a title sequence. No theme song, no music: only sounds from the scene
 - Hide the episode's monster in the backgrounds before the twist
 
 ## Seasons
@@ -37,6 +38,7 @@ An original animated horror-comedy sitcom for kids aged 8 to 12. Four neighborho
 | Episode | Folder | Runtime |
 |---|---|---|
 | S1 E1 The Kiss Curse | `s01e01-the-kiss-curse/` | 2:40 |
+| S1 E2 The Haunted Toilet | `s01e02-the-haunted-toilet/` | 2:30 |
 
 ## Making an episode
 

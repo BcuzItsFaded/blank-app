@@ -1,13 +1,5 @@
 // "The Kiss Curse". Keep an eye on the background: the gnome is in every scene after the kiss.
 {
-const U=n=>NOW-SH[n][0], u2=(t,a,b)=>Math.max(0,Math.min(1,(Math.floor(t*6)/6-a)/(b-a))), mix=(a,b,k)=>a+(b-a)*k, sq=(a,b,z)=>[a,b,z];
-const T0=(t,v,...L)=>{ for(const [q,x] of L) if(t>=q) v=x; return v };                      // last value whose time has come
-const FULL=[540,960,1], WIDE=[540,850,1], DUSK=[.86,.70,.78], NIGHT=[.50,.58,.84], ROOM=[.60,.62,.86], X=[-300,1700];
-const rc=(y,h,c,w=5)=>`<rect x="-300" y="${y}" width="1700" height="${h}" fill="${c}" ${st(w)}/>`;
-const bush=(x,y,k,c='#6f8a45',r=1)=>g(`translate(${x} ${y}) scale(${k})`,`<path d="${scallop(11,150,86,40)}" fill="${c}" ${st()} transform="rotate(${r*7})"/>`+ln('M-70 -20q12 -14 24 0M10 -40q12 -14 24 0M50 14q12 -14 24 0M-30 26q12 -14 24 0',4,'#55703a'));
-const treeT=(x,y,k,c)=>g(`translate(${x} ${y}) scale(${k})`,poly('-20 0L-14 -150L-50 -210L-8 -176L4 -240L16 -170L52 -200L16 -140L24 0','#6b4a30')+`<path d="${scallop(9,110,100,46)}" transform="translate(4 -270)" fill="${c}" ${st()}/>`);
-const chew=(f,k=5)=>(Math.floor(f/k)%2?'small':'rest');
-const house=(x,y,w,h,c,rf,lit=[])=>poly(`${x} ${y}L${x+6} ${y-h}L${x+w-4} ${y-h-6}L${x+w} ${y}`,c)+poly(`${x-26} ${y-h+4}L${x+w*.46} ${y-h-w*.42}L${x+w+24} ${y-h-4}`,rf)+[[.16,.72],[.62,.70],[.18,.30]].map(([a,b],i)=>box(x+w*a,y-h*b,w*.2,h*.2,lit.includes(i)?'#ffd873':'#5c6f7c',4)+ln(`M${x+w*(a+.1)} ${y-h*b}v${h*.2}`,3)).join('')+box(x+w*.6,y-h*.36,w*.22,h*.36,'#6e3f2c',4);
 
 // ===== scene 1: playground =====
 const slide=()=>poly('812 1010L826 560H850L842 1010','#c9b050')+poly('980 1010L968 560H992L1004 1010','#c9b050')+[620,710,800,890].map((y,i)=>ln(`M846 ${y}L974 ${y+(i%2?5:-3)}`,10,'#8f7a30')).join('')+poly('790 560H1010V590H790','#b5432f')+ln('M806 560V470M996 560V474M806 474H996',12)+ln('M806 560V470M996 560V474M806 474H996',7,'#c9b050')
@@ -35,7 +27,7 @@ SCENES.play=(f,t)=>{ const lead=B0('b1')-SH.play[0], A={...PL};
   const gus=bef('b1')?{front:[1,Math.floor(f/14)%2?-108:-60,'burger'],mouth:Math.floor(f/14)%2?'small':chew(f)}:bef('g1')&&aft('i1',.4)?{pin:1,front:[1,-50,'burger'],lid:.3,pupil:NOW<g1-1.1?[0,0]:[.1,.7],mouth:'rest'}:T>0?{pin:1,front:[1,kiss?-112:-60,'burger'],lid:kiss?1:.3,blink:kiss,mouth:kiss?'kiss':T>2.35?'smile':'rest',headTilt:kiss?7:0,pupil:T<.5?[0,0]:T<.95?[-.8,0]:T<1.35?[.8,0]:[.1,.6]}:{front:[1,-50,'burger']};
   const stare=(aft('i1',.4)&&bef('g1'))||T>0, all=stare?{pin:1,look:-.6,pupil:[-.8,0],mouth:'rest'}:{};
   const L=[milo,['gusto',...PL.gusto,gus],['sofia',...PL.sofia,{lid:.36,...all}],benny]; if(down&&stare) L[0][4]=all; if(!first||NOW>b) L[3][4]={...L[3][4],...all};
-  return {art:play()+stage(f,L),cam:cams(WIDE,['b1',[830,1020,1.5]],['i1',[665,940,1.75]],[E0('i1')+.4,WIDE],[g1-1.2,[190+90,1050,1.75]],[e+.35,WIDE],[e+1.0,[280,1050,1.75]])}};
+  return {art:play()+stage(f,L),cam:cams(LOW,['b1',[830,1020,1.5]],['i1',[665,940,1.75]],[E0('i1')+.4,LOW],[g1-1.2,[190+90,1050,1.75]],[e+.35,LOW],[e+1.0,[280,1050,1.75]])}};
 
 // ===== scene 2: the house, the dare =====
 const weeds=(x,y,n,c='#7d8a4a')=>[...Array(n)].map((_,i)=>ln(`M${x+i*13} ${y}q${(i*7)%11-5} -${22+(i*17)%30} ${(i*13)%19-9} -${40+(i*23)%38}`,5,c)).join('');
@@ -53,8 +45,8 @@ SCENES.house=(f,t)=>{ const E=E0('i2'), z=NOW-E, k=u2(t,1.2,1.6);
     const H={...HB}; if(scared) H.milo=[610,1270,1.2];
     const all={pin:1,lid:.42,look:scared?.1:-.3,pupil:scared?[0,0]:[-.6,0],mouth:'rest'};
     const L=put({benny:H.benny,gusto:H.gusto,milo:H.milo,sofia:H.sofia},{milo:scared?{pin:1,mouth:'wobble',lid:0,eye:1.18,brow:[18,-16],headTilt:-14,hop:(f>>1)%2*4,armL:80}:{pin:1,lid:.2,mouth:'smile',look:0,pupil:z>.6?[0,-.8]:[0,0]},sofia:all,benny:{...all,lid:0,mouth:'wobble'},gusto:{...all,holdR:'corndog'}});
-    return {art:dim(street()+stage(f,L)+leaf(scared?390:360+Math.sin(z*9)*30,scared?mix(968,1300,u2(z,.95,1.5)):fy,z*150),DUSK),cam:z<.95?[430,1040,1.5]:WIDE} }
-  return {art:dim(street()+stage(f,put(HB,o)),DUSK),cam:cams(WIDE,['s1',[700,1090,1.7]],['i2',[400,1090,1.7]])}};
+    return {art:dim(street()+stage(f,L)+leaf(scared?390:360+Math.sin(z*9)*30,scared?mix(968,1300,u2(z,.95,1.5)):fy,z*150),DUSK),cam:z<.95?[430,1040,1.5]:LOW} }
+  return {art:dim(street()+stage(f,put(HB,o)),DUSK),cam:cams(LOW,['s1',[700,1090,1.7]],['i2',[400,1090,1.7]])}};
 
 // ===== the kiss =====
 const close=()=>sett(4,rc(-300,1400,'#7f7a82')+[340,470,600,730,860].map((y,i)=>ln(`M-300 ${y}Q400 ${y+(i%2?14:-10)} 1400 ${y+4}`,4,'#5f5964')).join('')+box(120,330,240,290,'#39333f')+ln('M240 330v290M120 470h240',9,'#a59c8c')+ln('M90 380l300 130M96 580l290 -110',30,'#8a6a4a')+ln('M840 300q30 200 -10 330t30 330',14,'#6f7a40')+[[826,420],[846,560],[820,690],[850,800]].map(([x,y],i)=>`<path d="M${x} ${y}q${i%2?50:-50} -40 ${i%2?64:-64} 6q${i%2?-30:30} 24 ${i%2?-64:64} -6z" fill="#7d8a4a" ${st(4)}/>`).join('')+rc(960,1400,'#87874c')+weeds(-20,1010,18)+weeds(880,1010,14)+weeds(420,1000,10)+`<ellipse cx="180" cy="1370" rx="60" ry="22" fill="#8d9088" ${st(4)}/><path d="M930 1330q-30 -60 0 -70t30 74z" fill="#a63d33" ${st(4)}/><rect x="934" y="1330" width="20" height="34" fill="#e6dcc0" ${st(3)}/>`);
@@ -99,16 +91,9 @@ SCENES.walk=(f,t)=>{ const b=B0('x1'), e=E0('x1'), sw=SH.walk[0], u=Math.min(NOW
   const lipsUp=lp?g(`translate(${gx} ${NOW>b-.1?1180-lp*420:1110-lp*290})`,NOW>b-.1?phantom(0,0,.8,f,{lid:.35}):lips('rest',.9)):'';
   const bg=dim(night(sc),NIGHT)+dim(lipsUp,[.78,.82,.98])+(q>-1.4||(NOW>B0('b2')-.2)?dim(gnome(535,965,.56,{}),NIGHT):'')+dim(hedge(sc),NIGHT);
   const L=put(A,O); return {art:bg+dim(stage(f,q>1.35?[L[0],L[1],L[2],L[3]]:L),[.72,.76,.94])+g(`translate(${-sc} 0)`,[90,1050,2000].map(glowP).join('')),
-   cam:cams(WIDE,[e+1.9,[165+100,1080,1.9]],[e+2.9,WIDE],['b2',[800,1100,1.6]],['i4',[675,1130,1.75]],[E0('i4')+.1,WIDE])}};
+   cam:cams(LOW,[e+1.9,[165+100,1080,1.9]],[e+2.9,LOW],['b2',[800,1100,1.6]],['i4',[675,1130,1.75]],[E0('i4')+.1,LOW])}};
 
 // ===== scene 4: bedroom =====
-const pillow=(x,y,r)=>g(`translate(${x} ${y}) rotate(${r})`,cutp(6,paper(`<path d="M-110 -50Q-124 -70 -96 -66Q0 -84 96 -66Q124 -70 110 -50Q122 0 110 50Q124 72 96 64Q0 82 -96 64Q-124 72 -110 50Q-122 0 -110 -50Z" fill="#ece6d4" ${st()}/>`+ln('M-70 -40q20 14 6 34M60 40q-20 -14 -6 -30',4,'#b9b09a'))));
-const room=(o={})=>sett(7,rc(-300,1500,'#7f93b8')+[...Array(12)].map((_,i)=>poly(`${-280+i*140} -300L${-272+i*140} 1000H${-232+i*140}L${-236+i*140} -300`,'#8b9fc4',0)).join('')
-  +box(700,330,280,330,'#2f4470',8)+`<circle cx="900" cy="420" r="34" fill="#fff6d0"/>`+ln('M840 330V660M700 500H980',12,'#e6dcc0')+poly('650 320L690 300L740 310Q730 480 670 640L640 640','#a8553f')+poly('1000 304L1040 320L1050 650L1000 640Q960 470 950 312','#a8553f')
-  +g(`rotate(${o.pic||0} 300 360)`,poly('150 330L420 318L428 560L156 566','#f2e6b0')+hand(176,392,54,'MILO #1',INK,-2)+`<circle cx="290" cy="470" r="50" fill="#e2ab7c" ${st(4)}/><path d="M236 460l10 -60l26 24l20 -34l20 34l28 -20l4 56z" fill="#7a3524" ${st(4)}/>`+ln('M272 476h2M306 476h2M268 496q20 14 42 0',6))
-  +hand(480,420,34,'to do:','#f2e6b0',-4)+hand(480,462,34,'be awesome','#f2e6b0',-2)+rc(1010,1300,'#8a6a4e')+rc(985,30,'#e6dcc0',4)
-  +poly('40 1010L52 820H190L200 1010','#8d5a3a')+ln('M50 912h146',4)+`<path d="M90 820l-12 -14h70l-12 14z" fill="#5a4a3a" ${st(4)}/><path d="M76 806L92 720H136L152 806Z" fill="#e8c860" ${st(4)}/>`
-  +`<path d="${scallop(3,1,1,2)}" fill="none"/>`+poly('380 1130L372 800Q640 700 930 800L926 1130','#8d5a3a')+poly('420 1100L414 838Q650 756 890 838L886 1100','#a8724a',4));
 const lump=(x,h,sh)=>sett(8,poly(`330 1700L320 1120Q340 1080 ${x-230} 1086Q${x-190} ${1086-h} ${x+sh} ${1080-h}Q${x+190} ${1086-h} ${x+230} 1086Q940 1080 966 1120L980 1700`,'#a63d33')+[[430,1210],[600,1300],[800,1190],[880,1400],[480,1440],[690,1500],[570,1130]].map(([a,b],i)=>`<path d="M${a} ${b-26}l8 17l19 2l-14 13l4 19l-17 -9l-17 9l4 -19l-14 -13l19 -2z" fill="#f2c230" ${st(3)}/>`).join('')+ln('M330 1180Q640 1140 970 1184',5,'#7a2822'));
 const peep=(x,y,px,py,bl)=>`<path d="M${x-120} ${y+44}Q${x-110} ${y-66} ${x} ${y-70}T${x+120} ${y+44}Q${x} ${y+74} ${x-120} ${y+44}Z" fill="#2a1418" ${st()}/>`+[-1,1].map(d=>bl?ln(`M${x+d*42-34} ${y}q34 14 68 0`,5,'#e2ab7c'):`<ellipse cx="${x+d*42}" cy="${y}" rx="40" ry="44" fill="#fff" ${st(3)}/><circle cx="${x+d*42+px*22-d*8}" cy="${y+py*24}" r="7" fill="${INK}"/>`).join('');
 SCENES.bed=(f,t)=>{ const b=B0('x2'), e=E0('i5'), z=NOW-e, sh=(f>>1)%2?5:-5, out=NOW>b-1.1;
