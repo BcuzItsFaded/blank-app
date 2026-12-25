@@ -20,9 +20,9 @@ const Sound: React.FC = () => (
     <Cue at={7.35} src="d-lid" v={0.25} /><Cue at={10.2} src="d-lid" v={0.3} /><Cue at={17.35} src="d-lid" v={0.45} />
     <Cue at={11.4} src="d-cloth" v={0.4} /><Cue at={14.65} src="d-cloth" v={0.4} /><Cue at={20.7} src="d-cloth" v={0.35} /><Cue at={21.6} src="d-thump" v={0.6} /><Cue at={22.45} src="d-lock" v={0.8} />
     <Cue at={OFF - 0.02} src="d-click" v={0.9} /><Cue at={26.95} src="d-cloth" v={0.45} /><Cue at={27.2} src="d-bedcreak" v={0.25} /><Cue at={32.0} src="d-cloth" v={0.45} /><Cue at={40.95} src="d-cloth" v={0.3} />
-    <Cue at={43.5} src="d-breath" v={0.75} /><Cue at={47.35} src="d-cloth" v={0.5} /><Cue at={48.3} src="d-bedcreak" v={0.6} /><Cue at={49.5} src="d-bedcreak" v={0.75} /><Cue at={51.1} src="d-bedcreak" v={0.9} />
+    <Cue at={43.5} src="d-breath" v={0.75} /><Cue at={47.35} src="d-cloth" v={0.5} /><Cue at={48.3} src="d-bedcreak" v={0.6} /><Cue at={49.5} src="d-bedcreak" v={0.45} /><Cue at={51.1} src="d-bedcreak" v={0.9} />
     {HEART.map((t, i) => <Cue key={t} at={t} src="a-heart" v={0.3 + i * 0.035} />)}
-    <Cue at={46.3} src="a-riser" v={0.42} /><Cue at={JUMP} src="d-sting" v={1} />
+    <Cue at={46.3} src="a-riser" v={0.3} /><Cue at={JUMP} src="d-sting" v={1} />
     <Audio src={staticFile("audio/d-rain.wav")} volume={vol([[0, 0], [0.8, 0.42], [1, 0.3], [26, 0.28], [40.7, 0.28], [41.2, 0.08], [47, 0.1], [52.1, 0.12], [52.8, 0.1], [54.4, 0.16], [61.6, 0.14], [62.6, 0]])} />
     <Audio src={staticFile("audio/d-drone.wav")} volume={vol([[0, 0], [2, 0.16], [27, 0.22], [38, 0.4], [44, 0.55], [52.1, 0.8], [52.7, 0], [54.4, 0], [57, 0.25], [61.8, 0.5], [61.95, 0]])} />
     {/* a wrong-footed waltz. It stops when she looks down, and for good when the lamp goes out */}

@@ -2,7 +2,7 @@
 
 python3 scripts/make_voice.py stories/<story>.json
 Writes public/audio/<id>.wav and the mouth timing file the story names.
-Per line: speed, pitch (1.1 = higher, smaller voice) whisper (0..1 breath and room), muffle (low-pass in Hz).
+Per line: speed, pitch (1.1 = higher, smaller voice) whisper (0..1 breath and room), muffle (low-pass in Hz), drive (compression).
 The stock Kokoro ONNX graph computes per-phoneme durations internally but does
 not return them; the first run patches the graph so it does (1 unit = 600
 samples at 24 kHz = 25 ms). Pass --audition to also write a voice comparison.
@@ -69,7 +69,7 @@ def speak(sess, k, text, voice, speed):
     return audio, track
 
 
-def shape(a, track, pitch, whisper, muffle=0):
+def shape(a, track, pitch, whisper, muffle=0, drive=0):
     if pitch != 1:                      # resample: pitch and size of the speaker move together, so timing scales too
         a = resample_poly(a, 1000, int(round(1000 * pitch)))
         track = [{**v, "s": round(v["s"] / pitch, 3), "e": round(v["e"] / pitch, 3)} for v in track]
@@ -85,6 +85,8 @@ def shape(a, track, pitch, whisper, muffle=0):
         a = np.pad(dry, (0, n)) + 0.22 * whisper * wet / np.abs(wet).max()
     if muffle:                          # heard through a closed lid
         a = sosfilt(butter(3, muffle, fs=SR, output="sos"), a)
+    if drive:                           # squash the peaks so quiet words carry
+        a = np.tanh(a / np.abs(a).max() * drive)
     return a, track
 
 
@@ -96,7 +98,7 @@ if __name__ == "__main__":
     out = {}
     for l in script["lines"]:
         a, tr = speak(sess, k, l["text"], script["voices"][l["speaker"]], l.get("speed", 1))
-        a, tr = shape(a, tr, l.get("pitch", 1), l.get("whisper", 0), l.get("muffle", 0))
+        a, tr = shape(a, tr, l.get("pitch", 1), l.get("whisper", 0), l.get("muffle", 0), l.get("drive", 0))
         a = a / np.abs(a).max() * 0.85
         sf.write(AUDIO / f"{l['id']}.wav", a, SR)
         out[l["id"]] = {"speaker": l["speaker"], "text": l["text"], "duration": round(len(a) / SR, 3), "visemes": tr}

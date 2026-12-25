@@ -92,7 +92,8 @@
       "speed": 0.74,
       "pitch": 0.68,
       "whisper": 0.4,
-      "text": "Thank you, Owen."
+      "text": "Thank you, Owen.",
+      "drive": 5
     },
     {
       "id": "d-last",
