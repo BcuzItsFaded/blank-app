@@ -1,11 +1,14 @@
 import React from "react";
 import { Composition } from "remotion";
 import { Film, FRAMES } from "./film/Film";
+import { Attic, ATTIC_FRAMES } from "./attic/Film";
 import { FPS } from "./lib/motion";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="Sample-Vertical" component={Film} durationInFrames={FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="Sample-Horizontal" component={Film} durationInFrames={FRAMES} fps={FPS} width={1920} height={1080} />
+    <Composition id="Attic-Vertical" component={Attic} durationInFrames={ATTIC_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="Attic-Horizontal" component={Attic} durationInFrames={ATTIC_FRAMES} fps={FPS} width={1920} height={1080} />
   </>
 );

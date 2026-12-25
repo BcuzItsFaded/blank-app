@@ -31,7 +31,7 @@ def hexrgb(h): return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255
 
 PAPER = dict(navy="#34507c", navydk="#26395c", sky="#2a3c66", skyfar="#3a5080", red="#b8443a", mustard="#d99a34", teal="#3f8a84",
              plum="#77446a", cream="#efe1c2", white="#f4f1ea", grey="#b9b4b0", slate="#5c6577", brick="#a75b43", brickdk="#7d4236",
-             green="#3f6249", black="#2a2627", pink="#dc8f80", glow="#ffd27a", stone="#8a8a96", brown="#6b4630", maroon="#5a1f24")
+             green="#3f6249", black="#2a2627", pink="#dc8f80", glow="#ffd27a", stone="#8a8a96", brown="#6b4630", maroon="#5a1f24", umber="#54392c")
 for n, h in PAPER.items():
     m = 1 + grain + light * .13 - dark * .13
     save(n, hexrgb(h) * m[..., None])

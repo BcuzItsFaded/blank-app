@@ -29,5 +29,8 @@ writeFileSync(`${seg}/list.txt`, parts.map((p) => `file '${p}'`).join("\n"));
 const out = `out/${id.toLowerCase()}.mp4`;
 execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-i", `${seg}/list.txt`, "-i", `${seg}/audio.wav`, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], { stdio: "inherit" });
 rmSync(seg, { recursive: true });
-console.log("wrote", out);
+// The grain makes the master very large, so also write a copy sized and levelled for sharing.
+const share = out.replace(".mp4", "-share.mp4");
+execFileSync("ffmpeg", ["-v", "error", "-y", "-i", out, "-c:v", "libx264", "-crf", "22", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", share], { stdio: "inherit" });
+console.log("wrote", out, share);
 process.exit(0);

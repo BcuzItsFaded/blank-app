@@ -70,8 +70,8 @@ export const Face: React.FC<{ f: FaceState; skin: Tex; nose: React.ReactNode; gl
   );
 };
 
-/** Brows sit in front of hair and hats, so big reactions are never hidden. */
+/** browR above 0 is a scowl, below 0 is worry. Brows sit in front of hair and hats, so big reactions are never hidden. */
 export const Brows: React.FC<{ f: FaceState; d: string; tex: Tex }> = ({ f, d, tex }) => {
   const x = f.yaw * 25, y = f.pitch * 13 - 43 - f.browY, gap = 29 - Math.abs(f.yaw) * 2, asym = f.browAsym ?? 0;
-  return <><Joint x={x - gap} y={y - asym} r={-f.browR}><Piece d={d} tex={tex} t={3} /></Joint><Joint x={x + gap} y={y + asym} r={f.browR} sx={1 - 0.2 * Math.max(0, f.yaw)}><Piece d={d} tex={tex} t={3} /></Joint></>;
+  return <><Joint x={x - gap} y={y - asym} r={f.browR}><Piece d={d} tex={tex} t={3} /></Joint><Joint x={x + gap} y={y + asym} r={-f.browR} sx={1 - 0.2 * Math.max(0, f.yaw)}><Piece d={d} tex={tex} t={3} /></Joint></>;
 };

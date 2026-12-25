@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { continueRender, delayRender, staticFile } from "remotion";
 
 export const TEX = ["navy", "navydk", "sky", "skyfar", "red", "mustard", "teal", "plum", "cream", "white", "grey", "slate", "brick", "brickdk",
-  "green", "black", "pink", "glow", "stone", "brown", "maroon", "kraft", "kraftdk", "skinA", "skinB"] as const;
+  "green", "black", "pink", "glow", "stone", "brown", "maroon", "umber", "kraft", "kraftdk", "skinA", "skinB"] as const;
 export type Tex = (typeof TEX)[number];
 
 const urls: Record<string, string> = {};

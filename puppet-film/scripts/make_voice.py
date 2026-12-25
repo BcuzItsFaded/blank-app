@@ -1,6 +1,8 @@
 """Kokoro narration + exact mouth-shape timing.
 
-Reads script.json, writes public/audio/<id>.wav and src/film/voice.json.
+python3 scripts/make_voice.py stories/<story>.json
+Writes public/audio/<id>.wav and the mouth timing file the story names.
+Per line: speed, pitch (1.1 = higher, smaller voice) and whisper (0..1 breath and room).
 The stock Kokoro ONNX graph computes per-phoneme durations internally but does
 not return them; the first run patches the graph so it does (1 unit = 600
 samples at 24 kHz = 25 ms). Pass --audition to also write a voice comparison.
@@ -9,6 +11,8 @@ import json, sys, urllib.request
 from pathlib import Path
 import numpy as np, onnxruntime as ort, soundfile as sf
 from kokoro_onnx import Kokoro
+from scipy.ndimage import gaussian_filter1d
+from scipy.signal import fftconvolve, istft, resample_poly, stft
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE, AUDIO = ROOT / ".cache", ROOT / "public/audio"
@@ -65,18 +69,37 @@ def speak(sess, k, text, voice, speed):
     return audio, track
 
 
+def shape(a, track, pitch, whisper):
+    if pitch != 1:                      # resample: pitch and size of the speaker move together, so timing scales too
+        a = resample_poly(a, 1000, int(round(1000 * pitch)))
+        track = [{**v, "s": round(v["s"] / pitch, 3), "e": round(v["e"] / pitch, 3)} for v in track]
+    if whisper:                         # same articulation driven by breath instead of vocal cords
+        f, _, z = stft(a, SR, nperseg=512)
+        env = gaussian_filter1d(np.abs(z), 5, axis=0)
+        noise = np.exp(2j * np.pi * np.random.default_rng(3).random(z.shape))
+        breath = istft(env * noise * np.clip(f / 900, .15, 1.6)[:, None], SR, nperseg=512)[1][: len(a)]
+        a = np.pad(a, (0, max(0, len(breath) - len(a))))[: len(breath)]
+        dry = (1 - whisper) * a / np.abs(a).max() + whisper * breath / np.abs(breath).max()
+        n = int(SR * 0.9); ir = np.random.default_rng(5).normal(size=n) * np.exp(-np.arange(n) / SR * 6.5)
+        wet = fftconvolve(np.pad(dry, (0, n)), ir)[: len(dry) + n]
+        a = np.pad(dry, (0, n)) + 0.22 * whisper * wet / np.abs(wet).max()
+    return a, track
+
+
 if __name__ == "__main__":
     AUDIO.mkdir(parents=True, exist_ok=True)
-    script = json.loads((ROOT / "script.json").read_text())
+    story = next((a for a in sys.argv[1:] if a.endswith(".json")), "stories/parcel.json")
+    script = json.loads((ROOT / story).read_text())
     sess, k = model()
     out = {}
     for l in script["lines"]:
         a, tr = speak(sess, k, l["text"], script["voices"][l["speaker"]], l.get("speed", 1))
+        a, tr = shape(a, tr, l.get("pitch", 1), l.get("whisper", 0))
         a = a / np.abs(a).max() * 0.85
         sf.write(AUDIO / f"{l['id']}.wav", a, SR)
         out[l["id"]] = {"speaker": l["speaker"], "text": l["text"], "duration": round(len(a) / SR, 3), "visemes": tr}
         print(l["id"], out[l["id"]]["duration"], [x["v"] for x in tr])
-    (ROOT / "src/film/voice.json").write_text(json.dumps(out, indent=1, default=float))
+    (ROOT / script["timing"]).write_text(json.dumps(out, indent=1, default=float))
     if "--audition" in sys.argv:
         parts = []
         for name, v in [("George", "bm_george"), ("Onyx", "am_onyx"), ("Michael", "am_michael"), ("Fenrir", "am_fenrir"),

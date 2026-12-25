@@ -1,5 +1,6 @@
 import voice from "./voice.json";
 import type { Mouth } from "../puppet/Face";
+import type { Cam } from "../puppet/Stage";
 
 export type LineId = keyof typeof voice;
 /** Where each Kokoro line starts, in seconds. Everything below is cut around these. */
@@ -18,7 +19,7 @@ export const mouthAt = (t: number, who: string, idle: Mouth): Mouth => {
 export const speaking = (t: number, who: string) => (Object.keys(LINES) as LineId[]).some((id) => voice[id].speaker === who && t > LINES[id] + 0.3 && t < LINES[id] + voice[id].duration - 0.2);
 
 /** Camera: world point in the middle of frame, and zoom. Framed separately for each orientation. */
-export type Cam = [x: number, y: number, zoom: number];
+export type { Cam } from "../puppet/Stage";
 export type Shot = { at: number; v: [Cam, Cam]; h: [Cam, Cam]; focus?: number; ease?: "slow" };
 export const SHOTS: Shot[] = [
   { at: 0, v: [[520, 330, 0.98], [470, 1130, 1.12]], h: [[560, 400, 0.94], [470, 1190, 1.12]], ease: "slow" },

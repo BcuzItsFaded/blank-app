@@ -1,0 +1,87 @@
+{
+  "title": "One for Every Child",
+  "timing": "src/attic/voice.json",
+  "voices": {
+    "narrator": "bm_george",
+    "nell": "bf_lily",
+    "cutter": "bf_emma"
+  },
+  "lines": [
+    {
+      "id": "a-n1",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "In the attic of the old house, Nell found a chain of paper children."
+    },
+    {
+      "id": "a-one",
+      "speaker": "nell",
+      "speed": 0.8,
+      "pitch": 1.13,
+      "text": "One."
+    },
+    {
+      "id": "a-two",
+      "speaker": "nell",
+      "speed": 0.8,
+      "pitch": 1.13,
+      "text": "Two."
+    },
+    {
+      "id": "a-three",
+      "speaker": "nell",
+      "speed": 0.8,
+      "pitch": 1.13,
+      "text": "Three."
+    },
+    {
+      "id": "a-four",
+      "speaker": "nell",
+      "speed": 0.8,
+      "pitch": 1.13,
+      "text": "Four."
+    },
+    {
+      "id": "a-n2",
+      "speaker": "narrator",
+      "speed": 0.84,
+      "text": "One for every child who had ever lived there."
+    },
+    {
+      "id": "a-space",
+      "speaker": "nell",
+      "speed": 0.8,
+      "pitch": 1.13,
+      "text": "There's a space at the end."
+    },
+    {
+      "id": "a-hello",
+      "speaker": "nell",
+      "speed": 0.75,
+      "pitch": 1.13,
+      "text": "Hello?"
+    },
+    {
+      "id": "a-still",
+      "speaker": "cutter",
+      "speed": 0.8,
+      "pitch": 0.84,
+      "whisper": 0.45,
+      "text": "Hold still, dear."
+    },
+    {
+      "id": "a-n3",
+      "speaker": "narrator",
+      "speed": 0.8,
+      "text": "In the attic of the old house, there is a chain of paper children."
+    },
+    {
+      "id": "a-five",
+      "speaker": "nell",
+      "speed": 0.75,
+      "pitch": 1.08,
+      "whisper": 0.6,
+      "text": "Five."
+    }
+  ]
+}

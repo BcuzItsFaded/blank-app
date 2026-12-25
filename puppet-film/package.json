@@ -5,10 +5,12 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "textures": "python3 scripts/make_textures.py",
-    "voice": "python3 scripts/make_voice.py",
+    "voice": "python3 scripts/make_voice.py stories/parcel.json && python3 scripts/make_voice.py stories/attic.json",
     "typecheck": "tsc --noEmit",
     "render:vertical": "node scripts/render.mjs Sample-Vertical",
-    "render:horizontal": "node scripts/render.mjs Sample-Horizontal"
+    "render:horizontal": "node scripts/render.mjs Sample-Horizontal",
+    "render:attic": "node scripts/render.mjs Attic-Vertical",
+    "render:attic-horizontal": "node scripts/render.mjs Attic-Horizontal"
   },
   "dependencies": {
     "@remotion/cli": "4.0.551",
