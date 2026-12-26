@@ -21,14 +21,16 @@ You are writing scripts for **Don't Tell Mom!**, an original animated horror-com
 | **The Gnome** | 1 | Old garden gnome. Thinks he and Milo are dating |
 | **The Toilet Monster** | 2 | Purple blob with yellow eyes and toilet-paper hair. Eats homework. Now lives in Milo's backpack |
 | **The Principal** | 2 | Very tall gray hair with a pencil in it. Completely out of patience |
+| **The Sock Monster** | 3 | Milo's dirty white sock with green eyes. Grumpy and booming. Only wanted a bath. Now an ordinary clean sock |
+| **The Underwear Monster** | 3 | Blue boxer shorts with stars, a bow tie and tiny glowing eyes. Extremely polite. Still waiting for his turn |
 
-Mom has never been seen or heard. Benny has a brother who tells him scary stories.
+Mom has never been seen or heard, but she leaves notes. Benny has a brother who tells him scary stories.
 
 ## The humor
 
 - The kids take silly things seriously. Nobody explains a joke or laughs at their own.
 - Best pattern: something scary happens, then someone gives a very ordinary answer. *"I've been hungry for fifty years!" "Have you tried the cafeteria?"*
-- Monsters want something small and silly: a pizza, homework, a second date.
+- Monsters want something small and silly: a pizza, homework, a bath, a second date.
 - Leave room for jokes with no words: a long stare, everyone slowly turning to Gus, someone running off the wrong way.
 - Kid-safe: no swearing, blood, weapons or mean jokes about how people look. Mild gross-out is fine.
 - Original characters and jokes only. Never use South Park's characters, names, catchphrases or plots.
@@ -46,7 +48,7 @@ Mom has never been seen or heard. Benny has a brother who tells him scary storie
 Also include in every episode:
 - a food for Gus
 - a **hidden clue** in the background that sets up the twist
-- a place for the handwritten title inside the scene (Episode 1: chalk on the playground. Episode 2: pen on a stall door)
+- a place for the handwritten title inside the scene (Episode 1: chalk on the playground. Episode 2: pen on a stall door. Episode 3: marker on a laundry reminder)
 
 ## Length and format
 
@@ -61,7 +63,7 @@ Write each script like this:
 
 ```
 DON'T TELL MOM!
-Season 1, Episode 3: "TITLE"
+Season 1, Episode 4: "TITLE"
 Runtime: 2:30 | Vertical 9:16
 
 SCENE 1: PLACE, TIME OF DAY
@@ -117,8 +119,16 @@ NEW CHARACTERS: name, look, voice
 
 > **Sofia:** Algebra. Works every time.
 
-Both monsters so far were hungry. **Give the next one a different problem.**
+**S1 E3, The Curse of the Stinky Socks.** Milo hasn't washed his sock in 28 days, so it comes alive and grows huge. It only wants a bath, but Milo sprays it with air freshener and makes it worse. Sofia puts it in the washing machine. Twist: his underwear politely asks for its turn.
+
+> **Benny:** Your sock just breathed.
+> **Milo:** That's called ventilation.
+> **Gus:** Mine does that after gym.
+
+> **Underwear Monster:** Excuse me. It's my turn.
+
+Two monsters were hungry and one was dirty. **Give the next one a different problem.** Three episodes in a row have had a monster chasing or following the kids home, so a new kind of trouble would be welcome.
 
 ## Start here
 
-Give me 5 ideas for Season 1, Episode 3, each with a title, the legend, what the monster wants and the twist. I'll pick one. Then write the full script in the format above, count the spoken words and check that the total is between 85 and 115.
+Give me 5 ideas for Season 1, Episode 4, each with a title, the legend, what the monster wants and the twist. I'll pick one. Then write the full script in the format above, count the spoken words and check that the total is between 85 and 115.

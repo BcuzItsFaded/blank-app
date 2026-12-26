@@ -41,6 +41,7 @@ Writing a new episode? Paste `Writers Guide.md` into a new session.
 |---|---|---|
 | S1 E1 The Kiss Curse | `s01e01-the-kiss-curse/` | 2:40 |
 | S1 E2 The Haunted Toilet | `s01e02-the-haunted-toilet/` | 2:30 |
+| S1 E3 The Curse of the Stinky Socks | `s01e03-the-curse-of-the-stinky-socks/` | 2:30 |
 
 ## Making an episode
 
