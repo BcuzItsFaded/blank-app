@@ -35,6 +35,7 @@ async def one(l):
     bleeps.pop(l["id"], None)
     if hits:
         bleeps[l["id"]] = hits
+    bleeps_file.write_text(json.dumps(bleeps, indent=1, sort_keys=True) + "\n")  # after every line, so a dropped connection loses nothing
     print("voiced", l["id"])
 
 async def main():

@@ -1,10 +1,10 @@
-// node tools/extras.mjs [pilot|ep2]      thumbnails, plus short clips cut from the finished vertical episode
+// node tools/extras.mjs [pilot|ep2|ep3]      thumbnails, plus short clips cut from the finished vertical episode
 import { build } from "esbuild";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync } from "node:fs";
 const ff = (...a) => execFileSync("ffmpeg", ["-v", "error", "-y", ...a], { stdio: "inherit" });
 mkdirSync("out/clips", { recursive: true });
-const ep = process.argv[2] ?? "pilot", film = { pilot: "shear-luck", ep2: "the-new-guy" }[ep], still = { pilot: "Thumb", ep2: "Thumb2" }[ep];
+const ep = process.argv[2] ?? "pilot", film = { pilot: "shear-luck", ep2: "the-new-guy", ep3: "bcuz-on-point" }[ep], still = { pilot: "Thumb", ep2: "Thumb2", ep3: "Thumb3" }[ep];
 const tmp = `out/.beats-${ep}.mjs`;
 await build({ entryPoints: [`src/episodes/${ep}/beats.ts`], bundle: true, format: "esm", platform: "node", outfile: tmp, logLevel: "error" });
 const { placed, clips } = await import(new URL(`../${tmp}`, import.meta.url)); rmSync(tmp);
