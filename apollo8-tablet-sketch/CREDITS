@@ -1,0 +1,9 @@
+The Christmas NASA Heard "There Is a Santa Claus" (WAIT RG… WHAT?! FACTS), Tablet Sketch Explainer style
+Script: supplied by the channel owner. Facts: see FACTS.md. No NASA recording is used: Lovell's line is read by the narrator.
+Picture: drawn by code in this folder. The pencil brush, grain threshold and lettering method follow the "Tablet Sketch Explainer" demo of the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar; see its LICENSE); glyphs.json (letter centre lines made from Caveat) comes from that demo.
+Photograph: "Earthrise", AS08-14-2383, taken by Bill Anders aboard Apollo 8, December 24, 1968. Credit: NASA (images-assets.nasa.gov). NASA photographs are generally not under copyright; use does not mean NASA endorses this film.
+Font: Caveat (Impallari Type), SIL Open Font License 1.1, text in fonts/.
+Voice: Kokoro TTS (Apache-2.0), voice am_michael. A synthetic voice.
+Music: original score (music/score.py), with a passage of "Silent Night" (F. X. Gruber, 1818, public domain), rendered with sampled instruments:
+Samples (CC0): FreePats project (freepats.zenvoid.org), Karoryfer Samples / sfzinstruments, Versilian Community Sample Library (Versilian Studios)
+Sound effects: synthesised in mix.py.

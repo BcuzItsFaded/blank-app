@@ -1,0 +1,534 @@
+[
+ {
+  "id": "a1",
+  "text": "On Christmas morning in nineteen sixty-eight, NASA was waiting to hear whether three astronauts were on their way home.",
+  "cut": [
+   "On Christmas morning in 1968,",
+   "NASA was waiting to hear",
+   "whether three astronauts",
+   "were on their way home."
+  ],
+  "n": [
+   7,
+   5,
+   3,
+   5
+  ],
+  "caption": "On Christmas morning in 1968, NASA was waiting to hear whether three astronauts were on their way home.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "a2",
+  "text": "Their spacecraft had just fired its engine behind the Moon, where Houston couldn't hear them.",
+  "cut": [
+   "Their spacecraft had just fired",
+   "its engine behind the Moon,",
+   "where Houston couldn’t hear them."
+  ],
+  "n": [
+   5,
+   5,
+   5
+  ],
+  "caption": "Their spacecraft had just fired its engine behind the Moon, where Houston couldn’t hear them.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "a3",
+  "text": "Then astronaut Jim Lovell came over the radio.",
+  "cut": [
+   "Then astronaut Jim Lovell",
+   "came over the radio."
+  ],
+  "n": [
+   4,
+   4
+  ],
+  "caption": "Then astronaut Jim Lovell came over the radio.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "a4",
+  "text": "Please be informed there is a Santa Claus.",
+  "cut": [
+   "“Please be informed",
+   "there is a Santa Claus.”"
+  ],
+  "n": [
+   3,
+   5
+  ],
+  "caption": "“Please be informed there is a Santa Claus.”",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "a5",
+  "text": "Houston finally knew the engine had worked.",
+  "cut": [
+   "Houston finally knew",
+   "the engine had worked."
+  ],
+  "n": [
+   3,
+   4
+  ],
+  "caption": "Houston finally knew the engine had worked.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "b1",
+  "text": "Four days earlier, Frank Borman, Jim Lovell and Bill Anders had launched aboard Apollo eight.",
+  "cut": [
+   "Four days earlier, Frank Borman,",
+   "Jim Lovell and Bill Anders",
+   "had launched aboard Apollo 8."
+  ],
+  "n": [
+   5,
+   5,
+   5
+  ],
+  "caption": "Four days earlier, Frank Borman, Jim Lovell and Bill Anders had launched aboard Apollo 8.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "b2",
+  "text": "On Christmas Eve, they became the first humans to orbit the Moon.",
+  "cut": [
+   "On Christmas Eve, they became",
+   "the first humans to orbit the Moon."
+  ],
+  "n": [
+   5,
+   7
+  ],
+  "caption": "On Christmas Eve, they became the first humans to orbit the Moon.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "b3",
+  "text": "Every time they flew behind it, the Moon itself blocked their radio signals.",
+  "cut": [
+   "Every time they flew behind it,",
+   "the Moon itself blocked",
+   "their radio signals."
+  ],
+  "n": [
+   6,
+   4,
+   3
+  ],
+  "caption": "Every time they flew behind it, the Moon itself blocked their radio signals.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "b4",
+  "text": "They could be looking out the window at terrain no human had ever seen directly, while back in Houston, the people tracking them had to wait for their voices to return.",
+  "cut": [
+   "They could be looking out the window",
+   "at terrain no human had",
+   "ever seen directly,",
+   "while back in Houston,",
+   "the people tracking them had to wait",
+   "for their voices to return."
+  ],
+  "n": [
+   7,
+   5,
+   3,
+   4,
+   7,
+   5
+  ],
+  "caption": "They could be looking out the window at terrain no human had ever seen directly, while back in Houston, the people tracking them had to wait for their voices to return.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "c1",
+  "text": "During their fourth orbit, the crew spotted something they hadn't expected to see right then.",
+  "cut": [
+   "During their fourth orbit,",
+   "the crew spotted something",
+   "they hadn’t expected",
+   "to see right then."
+  ],
+  "n": [
+   4,
+   4,
+   3,
+   4
+  ],
+  "caption": "During their fourth orbit, the crew spotted something they hadn’t expected to see right then.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "c2",
+  "text": "A blue Earth was coming into view above the gray lunar horizon.",
+  "cut": [
+   "A blue Earth was coming into view",
+   "above the gray lunar horizon."
+  ],
+  "n": [
+   7,
+   5
+  ],
+  "caption": "A blue Earth was coming into view above the gray lunar horizon.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "c3",
+  "text": "Bill Anders caught it in color.",
+  "cut": [
+   "Bill Anders caught it in color."
+  ],
+  "n": [
+   6
+  ],
+  "caption": "Bill Anders caught it in color.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "c4",
+  "text": "Think about how familiar a sunrise looks from your window.",
+  "cut": [
+   "Think about how familiar",
+   "a sunrise looks from your window."
+  ],
+  "n": [
+   4,
+   6
+  ],
+  "caption": "Think about how familiar a sunrise looks from your window.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "c5",
+  "text": "From theirs, the thing rising over the horizon was home.",
+  "cut": [
+   "From theirs, the thing rising",
+   "over the horizon was home."
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "caption": "From theirs, the thing rising over the horizon was home.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "c6",
+  "text": "The motion of the spacecraft brought Earth into view, and the photograph became known as Earthrise.",
+  "cut": [
+   "The motion of the spacecraft",
+   "brought Earth into view,",
+   "and the photograph",
+   "became known as Earthrise."
+  ],
+  "n": [
+   5,
+   4,
+   3,
+   4
+  ],
+  "caption": "The motion of the spacecraft brought Earth into view, and the photograph became known as Earthrise.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d1",
+  "text": "Later on Christmas Eve, the crew turned on a television camera.",
+  "cut": [
+   "Later on Christmas Eve, the crew",
+   "turned on a television camera."
+  ],
+  "n": [
+   6,
+   5
+  ],
+  "caption": "Later on Christmas Eve, the crew turned on a television camera.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d2",
+  "text": "People on Earth watched images beamed back from lunar orbit.",
+  "cut": [
+   "People on Earth watched images",
+   "beamed back from lunar orbit."
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "caption": "People on Earth watched images beamed back from lunar orbit.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d3",
+  "text": "The astronauts showed them the Moon's surface, described what they were seeing, and took turns reading the opening verses of Genesis.",
+  "cut": [
+   "The astronauts showed them",
+   "the Moon’s surface,",
+   "described what they were seeing,",
+   "and took turns reading",
+   "the opening verses of Genesis."
+  ],
+  "n": [
+   4,
+   3,
+   5,
+   4,
+   5
+  ],
+  "caption": "The astronauts showed them the Moon’s surface, described what they were seeing, and took turns reading the opening verses of Genesis.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d4",
+  "text": "Frank Borman closed the broadcast by wishing everyone on Earth a Merry Christmas.",
+  "cut": [
+   "Frank Borman closed the broadcast",
+   "by wishing everyone on Earth",
+   "a Merry Christmas."
+  ],
+  "n": [
+   5,
+   5,
+   3
+  ],
+  "caption": "Frank Borman closed the broadcast by wishing everyone on Earth a Merry Christmas.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d5",
+  "text": "There was still one major maneuver between that sign-off and the trip home.",
+  "cut": [
+   "There was still one major maneuver",
+   "between that sign-off",
+   "and the trip home."
+  ],
+  "n": [
+   6,
+   4,
+   4
+  ],
+  "caption": "There was still one major maneuver between that sign-off and the trip home.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e1",
+  "text": "At the end of their tenth orbit, Apollo eight passed behind the Moon again.",
+  "cut": [
+   "At the end of their tenth orbit,",
+   "Apollo 8 passed",
+   "behind the Moon again."
+  ],
+  "n": [
+   7,
+   3,
+   4
+  ],
+  "caption": "At the end of their tenth orbit, Apollo 8 passed behind the Moon again.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e2",
+  "text": "That was where the crew had to fire the main engine to leave lunar orbit.",
+  "cut": [
+   "That was where the crew had to",
+   "fire the main engine",
+   "to leave lunar orbit."
+  ],
+  "n": [
+   7,
+   4,
+   4
+  ],
+  "caption": "That was where the crew had to fire the main engine to leave lunar orbit.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e3",
+  "text": "The burn lasted three minutes and twenty-three seconds.",
+  "cut": [
+   "The burn lasted three minutes",
+   "and twenty-three seconds."
+  ],
+  "n": [
+   5,
+   4
+  ],
+  "caption": "The burn lasted three minutes and twenty-three seconds.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e4",
+  "text": "During those minutes, Mission Control had no live radio contact.",
+  "cut": [
+   "During those minutes, Mission Control",
+   "had no live radio contact."
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "caption": "During those minutes, Mission Control had no live radio contact.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e5",
+  "text": "Houston had to wait for Apollo eight to come back into range to learn whether the maneuver had worked.",
+  "cut": [
+   "Houston had to wait for Apollo 8",
+   "to come back into range",
+   "to learn whether",
+   "the maneuver had worked."
+  ],
+  "n": [
+   7,
+   5,
+   3,
+   4
+  ],
+  "caption": "Houston had to wait for Apollo 8 to come back into range to learn whether the maneuver had worked.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e6",
+  "text": "Contact returned on schedule.",
+  "cut": [
+   "Contact returned on schedule."
+  ],
+  "n": [
+   4
+  ],
+  "caption": "Contact returned on schedule.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e7",
+  "text": "It was already Christmas Day in Houston when Lovell made his Santa Claus joke.",
+  "cut": [
+   "It was already Christmas Day",
+   "in Houston when Lovell made",
+   "his Santa Claus joke."
+  ],
+  "n": [
+   5,
+   5,
+   4
+  ],
+  "caption": "It was already Christmas Day in Houston when Lovell made his Santa Claus joke.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f1",
+  "text": "Two days later, Apollo eight splashed down safely in the Pacific Ocean.",
+  "cut": [
+   "Two days later, Apollo 8",
+   "splashed down safely",
+   "in the Pacific Ocean."
+  ],
+  "n": [
+   5,
+   3,
+   4
+  ],
+  "caption": "Two days later, Apollo 8 splashed down safely in the Pacific Ocean.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f2",
+  "text": "Seven months later, Apollo eleven would land on the Moon.",
+  "cut": [
+   "Seven months later, Apollo 11",
+   "would land on the Moon."
+  ],
+  "n": [
+   5,
+   5
+  ],
+  "caption": "Seven months later, Apollo 11 would land on the Moon.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f3",
+  "text": "That Christmas, people on Earth saw a live broadcast from lunar orbit.",
+  "cut": [
+   "That Christmas, people on Earth",
+   "saw a live broadcast",
+   "from lunar orbit."
+  ],
+  "n": [
+   5,
+   4,
+   3
+  ],
+  "caption": "That Christmas, people on Earth saw a live broadcast from lunar orbit.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f4",
+  "text": "And the most memorable line of the trip came at the moment Houston learned those three men were coming home.",
+  "cut": [
+   "And the most memorable line",
+   "of the trip came at the moment",
+   "Houston learned those three men",
+   "were coming home."
+  ],
+  "n": [
+   5,
+   7,
+   5,
+   3
+  ],
+  "caption": "And the most memorable line of the trip came at the moment Houston learned those three men were coming home.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f5",
+  "text": "Follow Wait, R G, What? Facts, for more true stories that sound impossible.",
+  "cut": [
+   "Follow WAIT RG… WHAT?! FACTS",
+   "for more true stories",
+   "that sound impossible."
+  ],
+  "n": [
+   6,
+   4,
+   3
+  ],
+  "caption": "Follow WAIT RG… WHAT?! FACTS for more true stories that sound impossible.",
+  "voice": "am_michael",
+  "speed": 1.04
+ }
+]
