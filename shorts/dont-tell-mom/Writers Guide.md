@@ -23,6 +23,7 @@ You are writing scripts for **Don't Tell Mom!**, an original animated horror-com
 | **The Principal** | 2 | Very tall gray hair with a pencil in it. Completely out of patience |
 | **The Sock Monster** | 3 | Milo's dirty white sock with green eyes. Grumpy and booming. Only wanted a bath. Now an ordinary clean sock |
 | **The Underwear Monster** | 3 | Blue boxer shorts with stars, a bow tie and tiny glowing eyes. Extremely polite. Still waiting for his turn |
+| **Santa** | 4 | We only see his boots and one arm. Never speaks. Loves spaghetti, wants more garlic |
 
 Mom has never been seen or heard, but she leaves notes. Benny has a brother who tells him scary stories.
 
@@ -48,7 +49,7 @@ Mom has never been seen or heard, but she leaves notes. Benny has a brother who 
 Also include in every episode:
 - a food for Gus
 - a **hidden clue** in the background that sets up the twist
-- a place for the handwritten title inside the scene (Episode 1: chalk on the playground. Episode 2: pen on a stall door. Episode 3: marker on a laundry reminder)
+- a place for the handwritten title inside the scene (Episode 1: chalk on the playground. Episode 2: pen on a stall door. Episode 3: marker on a laundry reminder. Episode 4: a gift tag on the tree)
 
 ## Length and format
 
@@ -63,7 +64,7 @@ Write each script like this:
 
 ```
 DON'T TELL MOM!
-Season 1, Episode 4: "TITLE"
+Season 1, Episode 5: "TITLE"
 Runtime: 2:30 | Vertical 9:16
 
 SCENE 1: PLACE, TIME OF DAY
@@ -127,8 +128,16 @@ NEW CHARACTERS: name, look, voice
 
 > **Underwear Monster:** Excuse me. It's my turn.
 
-Two monsters were hungry and one was dirty. **Give the next one a different problem.** Three episodes in a row have had a monster chasing or following the kids home, so a new kind of trouble would be welcome.
+**S1 E4, Santa's Missing Cookies (Christmas special, no monster).** The kids wait up to catch Santa, but Gus eats all twelve cookies. They leave leftover spaghetti instead. Santa eats it and leaves a note: needs more garlic. Twist: Gus gets a giant box of cookies, and Milo gets flour so he can make more.
+
+> **Milo:** Gus! Where are Santa's cookies?!
+> **Gus:** They were getting lonely.
+> **Sofia:** All twelve of them?
+
+> **Milo:** Needs more garlic.
+
+Two monsters were hungry, one was dirty, and Santa was hungry too. **Give the next one a different problem that isn't food.** Episode 4 had no monster, so Episode 5 can bring one back.
 
 ## Start here
 
-Give me 5 ideas for Season 1, Episode 4, each with a title, the legend, what the monster wants and the twist. I'll pick one. Then write the full script in the format above, count the spoken words and check that the total is between 85 and 115.
+Give me 5 ideas for Season 1, Episode 5, each with a title, the legend, what the monster wants and the twist. I'll pick one. Then write the full script in the format above, count the spoken words and check that the total is between 85 and 115.
