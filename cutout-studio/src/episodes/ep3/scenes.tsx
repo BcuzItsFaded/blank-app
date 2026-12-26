@@ -12,7 +12,7 @@ import { DEZ, WALTER } from "../demo/cast";
 import { VINCE, WALTER_WORK } from "../pilot/cast";
 import { Broom, DEZ_APRON, GUS_RUN, Scissors, Sparkle, VINCE_APRON } from "../ep2/cast";
 import { arm, Ctx, REST, scenes as pilot } from "../pilot/scenes";
-import { voices } from "./beats";
+import { POP, voices } from "./beats";
 import { Comb, DEZ_CAPE, DEZ_FRESH, DEZ_NOCOMB_CAPE, DEZ_SPY, RASMID, Suitcase, VINCE_FRESH, VINCE_SPY, WALTER_FRESH } from "./cast";
 
 const HIPS = { armL: arm(46, -92), armR: arm(46, -92) };
@@ -50,13 +50,13 @@ const ride = (c: Ctx) => {
 const meet = (c: Ctx) => {
   const { b, t, T } = c, id = b.id;
   const r: Pose = { x: 2050, y: 938, turn: -0.5, mood: "neutral", ...REST, ...say(c, "rasmid") }, v: Pose = { x: 1720, y: 938, turn: 0.6, mood: "suspicious", ...REST, ...say(c, "vince") }, d: Pose = { x: 1460, y: 938, turn: 0.6, mood: "suspicious", ...REST, ...say(c, "dez") };
-  if (id === "myName") { r.mood = pick(t, [[0, "happy"], [1.2, "smug"]]); r.armL = arm(56, 100); r.turn = -0.35; }
+  if (id === "myName") { r.mood = pick(t, [[0, "happy"], [2.2, "smug"]]); r.armL = t < 1.1 ? arm(128 + Math.sin(t * 14) * 14, 22) : arm(56, 100); r.turn = -0.35; }
   if (id === "because") { v.armR = arm(60, 80); v.mood = t > 1.4 ? "angry" : "suspicious"; }
   if (id === "onPoint") { r.turn = t > 0.5 ? 0 : -0.5; r.mood = "smug"; r.armR = arm(t > 1.3 ? 74 : 14, t > 1.3 ? 100 : 8); }
   if (id === "goodOne") { d.mood = pick(t, [[0, "deadpan"], [0.6, "neutral"], [2.0, "smug"]]); d.turn = t > 0.4 ? 0.3 : 0.6; v.mood = t > 2 ? "angry" : "deadpan"; v.turn = t > 2 ? -0.7 : 0.6; if (t > 0.6) d.armL = arm(30, -100); }
   return <Exterior t={9} car={false}><VinceShop /><BcuzFront t={T} drop={1} />
     <Character s={DEZ_APRON} time={T} p={d} /><Character s={VINCE_APRON} time={T} p={v} /><Character s={RASMID} time={T} p={r} />
-    {id === "onPoint" && t > 1.35 && <Glints t={t} at={[[2230, 480], [1890, 520]]} />}
+    {id === "onPoint" && t > 1.95 && <Glints t={t} at={[[2230, 480], [1890, 520]]} />}
   </Exterior>;
 };
 const title = (c: Ctx) => {
@@ -139,15 +139,15 @@ const reveal = (c: Ctx) => {
   return <BcuzShop t={T}><Rays t={t} x={1065} y={560} /><Character s={VINCE_FRESH} time={T} p={v} /><Character s={DEZ_FRESH} time={T} p={d} />{id === "beautiful" && t > 0.5 && <Tears t={t} x={1240} y={630} />}<Glints t={t} at={[[720, 420], [1070, 380], [1420, 430], [1060, 640]]} /></BcuzShop>;
 };
 const train = (c: Ctx) => {
-  const { b, t, T } = c, id = b.id, popped = id === "dayOne" || (id === "easy" && t > 2.6), near = id === "easy" ? ramp(t, 1.0, 2.5) : 0;
+  const { b, t, T } = c, id = b.id, popped = id === "dayOne" || (id === "easy" && t > POP), near = id === "easy" ? ramp(t, 1.0, POP - 0.1) : 0;
   const r: Pose = { x: 850, y: 932, turn: id === "learn" ? 0.45 : 0.6, mood: id === "learn" ? "happy" : popped ? "deadpan" : t > 1.6 ? "nervous" : "neutral", ...REST, ...say(c, "rasmid") };
   const d: Pose = { x: 1420, y: 932, turn: -0.6, mood: popped ? (id === "dayOne" && t > 0.9 ? "nervous" : "shock") : "nervous", ...REST, ...say(c, "dez") }, v: Pose = { x: 1690, y: 932, turn: -0.6, mood: popped ? "shock" : "neutral", ...REST };
   if (id === "easy") { r.armR = arm(60, 50); if (!popped) d.armL = arm(lerp(70, 112, near), lerp(40, 0, near), <Clippers on t={t} />, -70); else d.armL = arm(110, 0, <Clippers />, -70); }
   if (id === "learn") { r.armR = arm(60, 90); d.mood = v.mood = "proud"; }
-  if (id === "dayOne") { d.armL = arm(20, 20, <Clippers />); r.turn = t > 1.4 ? 0 : 0.6; if (t > 1.5) { r.look = [0, 0]; } if (t > 3) r.mood = "bliss"; }
+  if (id === "dayOne") { d.armL = arm(20, 20, <Clippers />); r.turn = t > 1.4 ? 0 : 0.6; if (t > 1.5) { r.look = [0, 0]; } if (t > 1.6 && t < 2.9) { r.mood = "sad"; r.look = [0, -1]; r.headY = -8; } if (t > 4.7) r.mood = "bliss"; }
   return <BcuzShop t={T}><GoldChair x={1160} />{!popped && <g transform={`translate(1160 ${590 + Math.sin(T * 3) * 3}) scale(1.15)`}><BalloonHead foam /></g>}
     <Character s={VINCE_FRESH} time={T} p={v} /><Character s={DEZ_FRESH} time={T} p={d} /><Character s={RASMID} time={T} p={r} />
-    {id === "easy" && popped && t < 3.1 && [...Array(18)].map((_, i) => { const p = t - 2.6, a = i * 0.35; return <Cut key={i} d={i % 3 ? oval(0, 0, 14 + rnd(i) * 16) : "M-18,-10 L20,-4 L4,16z"} fill={i % 3 ? "#fbfaf4" : "#e0564c"} lift={3} transform={`translate(${1160 + Math.cos(a) * p * 900} ${560 + Math.sin(a) * p * 700 + p * p * 500}) rotate(${p * 500})`} />; })}
+    {id === "easy" && popped && t < POP + 0.5 && [...Array(18)].map((_, i) => { const p = t - POP, a = i * 0.35; return <Cut key={i} d={i % 3 ? oval(0, 0, 14 + rnd(i) * 16) : "M-18,-10 L20,-4 L4,16z"} fill={i % 3 ? "#fbfaf4" : "#e0564c"} lift={3} transform={`translate(${1160 + Math.cos(a) * p * 900} ${560 + Math.sin(a) * p * 700 + p * p * 500}) rotate(${p * 500})`} />; })}
     {popped && [[800, 590, 26], [905, 660, 32], [840, 790, 28], [1400, 560, 30], [1480, 640, 34], [1420, 800, 26], [1690, 560, 28], [1650, 650, 24]].map(([x, y, s], i) => <Cut key={i} d={`${oval(x, y, s, s * 0.8)}${oval(x + s * 0.7, y + s * 0.5, s * 0.6)}`} fill="#fbfaf4" lift={4} />)}
     {popped && <path d="M1160,650 q-10,40 6,76" stroke="#5a5563" strokeWidth={6} fill="none" />}
   </BcuzShop>;
