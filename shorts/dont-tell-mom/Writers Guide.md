@@ -18,12 +18,13 @@ You are writing scripts for **Don't Tell Mom!**, an original animated horror-com
 | Name | Episode | Details |
 |---|---|---|
 | **The Ghost** | 1 | Bride-like ghost with giant pink lips. Hungry since 1892 |
-| **The Gnome** | 1 | Old garden gnome. Thinks he and Milo are dating |
+| **The Gnome** | 1, 5 | Old garden gnome. Thinks he and Milo are dating. Back in Episode 5 as the daytime babysitter |
 | **The Toilet Monster** | 2 | Purple blob with yellow eyes and toilet-paper hair. Eats homework. Now lives in Milo's backpack |
 | **The Principal** | 2 | Very tall gray hair with a pencil in it. Completely out of patience |
 | **The Sock Monster** | 3 | Milo's dirty white sock with green eyes. Grumpy and booming. Only wanted a bath. Now an ordinary clean sock |
 | **The Underwear Monster** | 3 | Blue boxer shorts with stars, a bow tie and tiny glowing eyes. Extremely polite. Still waiting for his turn |
 | **Santa** | 4 | We only see his boots and one arm. Never speaks. Loves spaghetti, wants more garlic |
+| **Miss Vesper** | 5 | The vampire babysitter. Very tall, huge eye bags, tan cardigan. Polite, flat and exhausted after 400 years of babysitting. Has to be invited in |
 
 Mom has never been seen or heard, but she leaves notes. Benny has a brother who tells him scary stories.
 
@@ -49,12 +50,12 @@ Mom has never been seen or heard, but she leaves notes. Benny has a brother who 
 Also include in every episode:
 - a food for Gus
 - a **hidden clue** in the background that sets up the twist
-- a place for the handwritten title inside the scene (Episode 1: chalk on the playground. Episode 2: pen on a stall door. Episode 3: marker on a laundry reminder. Episode 4: a gift tag on the tree)
+- a place for the handwritten title inside the scene (Episode 1: chalk on the playground. Episode 2: pen on a stall door. Episode 3: marker on a laundry reminder. Episode 4: a gift tag on the tree. Episode 5: Mom's rules on the fridge)
 
 ## Length and format
 
 - 2:00 to 2:50, vertical 9:16
-- **18 to 23 spoken lines, 85 to 115 words in total.** Pictures fill the rest
+- **28 to 35 spoken lines, 130 to 170 words in total.** The talk is quick, so fewer lines make a shorter episode (33 lines ran 2:00). Pictures fill the rest
 - Most lines are under 10 words. One speaker at a time
 - 6 to 8 scenes, in 3 to 5 places
 - No more than 2 new characters per episode
@@ -64,7 +65,7 @@ Write each script like this:
 
 ```
 DON'T TELL MOM!
-Season 1, Episode 5: "TITLE"
+Season 1, Episode 6: "TITLE"
 Runtime: 2:30 | Vertical 9:16
 
 SCENE 1: PLACE, TIME OF DAY
@@ -136,8 +137,17 @@ NEW CHARACTERS: name, look, voice
 
 > **Milo:** Needs more garlic.
 
-Two monsters were hungry, one was dirty, and Santa was hungry too. **Give the next one a different problem that isn't food.** Episode 4 had no monster, so Episode 5 can bring one back.
+**S1 E5, The Vampire Babysitter.** The new babysitter has fangs, no reflection and has to be invited in, so Gus invites her in. The kids try a flashlight, a spray bottle and Gus's garlic breath. All she wants is for them to go to bed, because she's exhausted. They read her a story and she's asleep in four words. Twist: the gnome is the day shift.
+
+> **Benny:** That toothbrush is floating!
+> **Milo:** It's probably electric.
+
+> **Miss Vesper:** I'm going to need somebody to say it.
+> **Benny:** Nobody say it.
+> **Gus:** Come in!
+
+Two monsters were hungry, one was dirty, Santa was hungry and the vampire was tired. **Give the next one a different problem.** Episodes 3, 4 and 5 were all at Milo's house, so go somewhere else.
 
 ## Start here
 
-Give me 5 ideas for Season 1, Episode 5, each with a title, the legend, what the monster wants and the twist. I'll pick one. Then write the full script in the format above, count the spoken words and check that the total is between 85 and 115.
+Give me 5 ideas for Season 1, Episode 6, each with a title, the legend, what the monster wants and the twist. I'll pick one. Then write the full script in the format above, count the spoken words and check that the total is between 130 and 170.

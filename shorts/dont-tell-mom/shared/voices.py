@@ -8,10 +8,10 @@ from scipy.signal import resample, butter, sosfilt
 from kokoro_onnx import Kokoro
 sys.path.insert(0,os.getcwd())
 import script; from script import LINES
-ACT,TAKES,PHON,EXTRA=[getattr(script,k,{}) for k in ('ACT','TAKES','PHON','EXTRA')]
+ACT,TAKES,PHON,EXTRA,CLIP,HUSH=[getattr(script,k,{}) for k in ('ACT','TAKES','PHON','EXTRA','CLIP','HUSH')]   # CLIP: seconds of stray breath to cut from the front of a line; HUSH: seconds of stray puff to fade out at the end
 # who: Kokoro voices blended, pitch, pace
 VOICE={'i':({'am_puck':.5,'af_sky':.5},1.27,1.08),'b':({'am_echo':.4,'af_jessica':.6},1.22,1.17),'s':({'af_heart':.65,'af_kore':.35},1.12,1.0),'g':({'am_eric':.5,'af_alloy':.5},1.06,.86),
- 'x':({'bf_lily':.6,'af_aoede':.4},1.0,.92),'z':({'bm_george':1},.84,.92),'v':({'am_fenrir':.7,'am_michael':.3},.80,.98),'p':({'bf_emma':.7,'bf_isabella':.3},.96,1.0),'k':({'am_michael':.5,'am_adam':.5},.80,1.0),'u':({'bm_fable':1},1.12,.94)}
+ 'x':({'bf_lily':.6,'af_aoede':.4},1.0,.92),'z':({'bm_george':1},.84,.92),'v':({'am_fenrir':.7,'am_michael':.3},.80,.98),'p':({'bf_emma':.7,'bf_isabella':.3},.96,1.0),'k':({'am_michael':.5,'am_adam':.5},.80,1.0),'u':({'bm_fable':1},1.12,.94),'n':({'bf_isabella':.55,'bf_emma':.45},.90,.92)}
 ROWS=(0,70,150); PACE=(1.,.93)   # takes: how long a speech the voice thinks it is giving, and how fast
 md,out=sys.argv[1:3]; so=ort.SessionOptions(); so.intra_op_num_threads=1; k=Kokoro.from_session(ort.InferenceSession(md+'/kokoro-v1.0.onnx',so,providers=['CPUExecutionProvider']),md+'/voices-v1.0.bin'); SR=24000
 blend={w:sum(k.get_voice_style(v)*q for v,q in b.items()) for w,(b,_,_) in VOICE.items()}
@@ -38,7 +38,7 @@ def big(a,g=.26):   # a second, deeper throat underneath
 FX={'x':lambda a:room(np.interp(np.arange(len(a))+6*np.sin(2*np.pi*4.6*np.arange(len(a))/SR),np.arange(len(a)),a),((.13,.13),(.24,.08)),.3),'z':lambda a:a+low(a,260)*.3,
  'v':lambda a:room(big(a),((.045,.13),),.1),'k':lambda a:big(a,.2)}
 def say(w,text,pace,semi,live,stretch,row,q):
-    _,p,s=VOICE[w]; ph=text[1:-1] if text[0]=='/' else k.tokenizer.phonemize(text,'en-gb' if w in 'xzpu' else 'en-us')
+    _,p,s=VOICE[w]; ph=text[1:-1] if text[0]=='/' else k.tokenizer.phonemize(text,'en-gb' if w in 'xzpun' else 'en-us')
     st=blend[w]; st=np.repeat(st[row:row+1],len(st),0) if row>len(ph) else st
     a,_=k.create(ph,is_phonemes=True,voice=st,speed=float(np.clip(s*pace*q/p,.5,2)),lang='en-us'); a=trim(resample(a,int(len(a)/p)))
     if text.lower().startswith(('aa','waa')): h=480; e=[(a[i:i+h]**2).mean()**.5 for i in range(0,len(a)-h,h)]; i=next(i for i,v in enumerate(e) if v>.6*max(e))*h; a=a[i:].copy(); a[:360]*=np.linspace(0,1,360)   # a scream starts at full tilt, with no mumble in front
@@ -51,7 +51,9 @@ def record(n,take):
     w,t=LINES[n] if n in LINES else EXTRA[n]; row,q=ROWS[take//len(PACE)],PACE[take%len(PACE)]; L=[]
     for piece in ACT.get(n,[(t,)]):
         text,pace,semi,live,gap,stretch=(tuple(piece)+(1,0,1,0,1)[len(piece)-1:])[:6]; L+=[say(w,text,pace,semi,live,stretch,row,q),np.zeros(int(gap*SR))]
-    a=np.concatenate(L); a=FX[w](a) if w in FX else a; a=np.tanh(a/np.sqrt((a[abs(a)>.02]**2).mean())*.24)   # even loudness
+    a=np.concatenate(L)[int(CLIP.get(n,0)*SR):]; a[:240]*=np.linspace(0,1,240);
+    if n in HUSH: q,e=int(HUSH[n]*SR),int(.16*SR); a[-q:]=0; a[-q-e:-q]*=np.cos(np.linspace(0,np.pi/2,e))
+    a=FX[w](a) if w in FX else a; a=np.tanh(a/np.sqrt((a[abs(a)>.02]**2).mean())*.24)   # even loudness
     return a/abs(a).max()*.8
 names=[*LINES,*EXTRA]
 if len(sys.argv)>3:
