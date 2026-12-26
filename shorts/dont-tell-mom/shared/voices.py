@@ -1,46 +1,63 @@
-"""Kokoro voices for Don't Tell Mom. Run from an episode folder. usage: ../shared/voices.py <kokoro_model_dir> <out_dir>"""
-import os, sys, numpy as np, soundfile as sf
+"""Kokoro voices for Don't Tell Mom. Run from an episode folder.
+usage: ../shared/voices.py <kokoro_model_dir> <out_dir> [takes_dir part/of]
+Each line in script.py can be directed in ACT as pieces: (words, pace, semitones, liveliness, pause after, stretch).
+With takes_dir, records every take of every line there, to be compared. Otherwise records the take named in TAKES."""
+import os, sys, numpy as np, soundfile as sf, parselmouth, onnxruntime as ort
+from parselmouth.praat import call
 from scipy.signal import resample, butter, sosfilt
 from kokoro_onnx import Kokoro
 sys.path.insert(0,os.getcwd())
-import script; from script import LINES, SAY, SPEED
-CUT,PHON,HOLD=[getattr(script,k,{}) for k in ('CUT','PHON','HOLD')]   # silenced bits, spelled-out sounds, seconds to hold a yell
-def hush(a,n):   # silence the stray hums, keep the length so lip-sync stays put
-    m=int(.012*SR)
-    for x,y in CUT.get(n,[]):
-        i,j=int(x*SR),min(int(y*SR),len(a)); a[i:j]=0; q=a[j:j+m]; q*=np.linspace(0,1,m)[:len(q)]
-        if i>m: a[i-m:i]*=np.linspace(1,0,m)
-    return a
-VOICE={'i':('am_puck',1.36,.76),'b':('am_echo',1.46,.72),'s':('af_bella',1.20,.82),'g':('am_onyx',1.50,.66),'x':('bf_isabella',.97,.92),'z':('bm_george',.80,1.12),'v':('am_fenrir',.80,1.12),'p':('bf_emma',.94,.96),'k':('am_michael',.78,1.14),'u':('bm_fable',1.22,.84)}   # voice, pitch, speed
-md,out=sys.argv[1:3]; k=Kokoro(md+'/kokoro-v1.0.onnx',md+'/voices-v1.0.bin'); SR=24000
-def ghost(a):   # wobble plus a hollow echo
-    t=np.arange(len(a))/SR; a=np.interp(np.arange(len(a))+38*np.sin(2*np.pi*4.6*t),np.arange(len(a)),a); a=np.concatenate([a,np.zeros(int(.45*SR))]); o=a.copy()
-    for d,g in ((.09,.42),(.17,.30),(.29,.20),(.40,.12)): n=int(d*SR); o[n:]+=a[:-n]*g
+import script; from script import LINES
+ACT,TAKES,PHON,EXTRA=[getattr(script,k,{}) for k in ('ACT','TAKES','PHON','EXTRA')]
+# who: Kokoro voices blended, pitch, pace
+VOICE={'i':({'am_puck':.5,'af_sky':.5},1.27,1.08),'b':({'am_echo':.4,'af_jessica':.6},1.22,1.17),'s':({'af_heart':.65,'af_kore':.35},1.12,1.0),'g':({'am_eric':.5,'af_alloy':.5},1.06,.86),
+ 'x':({'bf_lily':.6,'af_aoede':.4},1.0,.92),'z':({'bm_george':1},.84,.92),'v':({'am_fenrir':.7,'am_michael':.3},.80,.98),'p':({'bf_emma':.7,'bf_isabella':.3},.96,1.0),'k':({'am_michael':.5,'am_adam':.5},.80,1.0),'u':({'bm_fable':1},1.12,.94)}
+ROWS=(0,70,150); PACE=(1.,.93)   # takes: how long a speech the voice thinks it is giving, and how fast
+md,out=sys.argv[1:3]; so=ort.SessionOptions(); so.intra_op_num_threads=1; k=Kokoro.from_session(ort.InferenceSession(md+'/kokoro-v1.0.onnx',so,providers=['CPUExecutionProvider']),md+'/voices-v1.0.bin'); SR=24000
+blend={w:sum(k.get_voice_style(v)*q for v,q in b.items()) for w,(b,_,_) in VOICE.items()}
+low=lambda a,f:sosfilt(butter(2,f,'lp',fs=SR,output='sos'),a)
+def trim(a): i=np.where(abs(a)>.03*abs(a).max())[0]; a=a[max(0,i[0]-360):i[-1]+1400].copy(); n=min(300,len(a)//4); a[:n]*=np.linspace(0,1,n); a[-n:]*=np.linspace(1,0,n); return a
+def room(a,L,tail):
+    a=np.concatenate([a,np.zeros(int(tail*SR))]); o=a.copy()
+    for d,g in L: n=int(d*SR); o[n:]+=a[:-n]*g
     return o
-def stone(a): t=np.arange(len(a))/SR; return np.tanh((a+sosfilt(butter(2,260,'lp',fs=SR,output='sos'),a)*.8)*(1+.25*np.sign(np.sin(2*np.pi*31*t)))*1.6)
-def drain(a):   # a big wet voice at the bottom of a pipe
-    t=np.arange(len(a))/SR; a=np.interp(np.arange(len(a))+22*np.sin(2*np.pi*7.3*t),np.arange(len(a)),a); a=np.tanh((a+sosfilt(butter(2,240,'lp',fs=SR,output='sos'),a)*.9)*(1+.22*np.sin(2*np.pi*21*t+3*np.sin(2*np.pi*3*t)))*1.5)
-    a=np.concatenate([a,np.zeros(int(.22*SR))]); o=a.copy()
-    for d,g in ((.031,.38),(.067,.24),(.13,.13)): n=int(d*SR); o[n:]+=a[:-n]*g
-    return o
-def hold(a,d):   # MOM becomes MOOOOOM: repeat a steady slice of the loudest vowel, with a little rise and fall
-    h=int(.02*SR); e=[np.sqrt((a[i:i+h]**2).mean()) for i in range(0,len(a)-h,h)]; c=int(np.argmax(e))*h; w=int(.09*SR); hop=w//2; W=np.hanning(w); need=int(d*SR); mid=np.zeros(need+w); base=a[max(0,c-w):c+w]
-    for i in range(0,need,hop):
-        j=max(range(0,len(base)-w,6),key=lambda j:(mid[i:i+hop]*(base[j:j+hop]*W[:hop])).sum()) if i else len(base)//2-w//2
-        mid[i:i+w]+=base[j:j+w]*W
-    f=int(.03*SR); L=a[:c]; R=a[c:]; x=np.linspace(0,1,f); m=mid[hop:need]
-    o=np.concatenate([L[:-f],L[-f:]*(1-x)+m[:f]*x,m[f:-f],m[-f:]*(1-x)+R[:f]*x,R[f:]]); n=np.arange(len(o)); q=np.cumsum(1+.05*np.sin(np.pi*n/len(o))+.008*np.sin(2*np.pi*6*n/SR))
-    return np.interp(q[q<len(o)-1],n,o)
-def wool(a):   # a grump talking through a very thick sock
-    t=np.arange(len(a))/SR; a=a*.62+sosfilt(butter(2,300,'lp',fs=SR,output='sos'),a)*1.1; return np.tanh(a*(1+.16*np.sin(2*np.pi*24*t))*1.6)
-for n,(w,t) in LINES.items():
-    if os.path.exists(f'{out}/{n}.wav'): continue   # delete a line's wav to record it again
-    v,p,s=VOICE[w]; a,sr=k.create(PHON.get(n) or SAY.get(n,t),is_phonemes=n in PHON,voice=v,speed=s*SPEED.get(n,1),lang='en-gb' if v[0]=='b' else 'en-us'); a=resample(a,int(len(a)/p))
-    i=np.where(abs(a)>.012)[0]; a=a[max(0,i[0]-500):i[-1]+1500]
-    if n in HOLD: a=hold(a/abs(a).max()*.8,HOLD[n])
-    if w=='x': a=ghost(a)
-    if w=='z': a=stone(a)
-    if w=='v': a=drain(a)
-    if w=='k': a=wool(a)
-    if w=='u': a=np.tanh(a/np.sqrt((a**2).mean())*.27)   # soft-spoken, so even it out
-    a=hush(a/abs(a).max()*.8,n); sf.write(f'{out}/{n}.wav',a,sr); print(n,round(len(a)/sr,2),flush=True)
+def held(a,k):   # hold the vowels, not the whole word; the note swells up, wavers and falls like a real yell
+    S=parselmouth.Sound(a.astype(float),SR); P=S.to_pitch(.01,60,600); f=P.selected_array['frequency']; x=P.xs(); runs=[]; i=0
+    while i<len(f):
+        j=i
+        while j<len(f) and f[j]>0: j+=1
+        if j-i>7: runs.append((x[i],x[j-1]))
+        i=j+1
+    M=call(S,'To Manipulation',.01,60,600); D=call('Create DurationTier','d',0,S.duration); call(D,'Add point',0,1)
+    for b,e in runs: q=(e-b)*.3; [call(D,'Add point',float(t),v) for t,v in ((b+q,1),(b+q+.004,k),(e-q*.7-.004,k),(e-q*.7,1))]
+    call([M,D],'Replace duration tier'); a=call(M,'Get resynthesis (overlap-add)').values[0]; n=np.arange(len(a)); u=n/len(a)
+    y=np.cumsum(1+.07*np.sin(np.pi*u**.8)-.05*u**3+.006*np.sin(2*np.pi*5.5*n/SR)*np.minimum(1,u*2)); return np.interp(y[y<len(a)-1],n,a)
+def big(a,g=.26):   # a second, deeper throat underneath
+    S=parselmouth.Sound(a.astype(float),SR); f=[v for v in S.to_pitch(.01,50,500).selected_array['frequency'] if v>0] or [100]
+    d=call(S,'Change gender',50,500,.86,float(np.median(f))*.5,1,1).values[0][:len(a)]; o=a.copy(); o[:len(d)]+=d*g; return o+low(o,240)*.25
+FX={'x':lambda a:room(np.interp(np.arange(len(a))+6*np.sin(2*np.pi*4.6*np.arange(len(a))/SR),np.arange(len(a)),a),((.13,.13),(.24,.08)),.3),'z':lambda a:a+low(a,260)*.3,
+ 'v':lambda a:room(big(a),((.045,.13),),.1),'k':lambda a:big(a,.2)}
+def say(w,text,pace,semi,live,stretch,row,q):
+    _,p,s=VOICE[w]; ph=text[1:-1] if text[0]=='/' else k.tokenizer.phonemize(text,'en-gb' if w in 'xzpu' else 'en-us')
+    st=blend[w]; st=np.repeat(st[row:row+1],len(st),0) if row>len(ph) else st
+    a,_=k.create(ph,is_phonemes=True,voice=st,speed=float(np.clip(s*pace*q/p,.5,2)),lang='en-us'); a=trim(resample(a,int(len(a)/p)))
+    if text.lower().startswith(('aa','waa')): h=480; e=[(a[i:i+h]**2).mean()**.5 for i in range(0,len(a)-h,h)]; i=next(i for i,v in enumerate(e) if v>.6*max(e))*h; a=a[i:].copy(); a[:360]*=np.linspace(0,1,360)   # a scream starts at full tilt, with no mumble in front
+    if stretch!=1: a=held(a,stretch); n=int(min(.22*SR,len(a)*.3)); a[-n:]*=np.linspace(1,0,n)**1.3   # a yell runs out of breath
+    if semi or live!=1:
+        S=parselmouth.Sound(a.astype(float),SR); f=[v for v in S.to_pitch(.01,60,600).selected_array['frequency'] if v>0]
+        if f: a=call(S,'Change gender',60,600,1.,float(np.median(f))*2**(semi/12),live,1).values[0]
+    return a/abs(a).max()*.8
+def record(n,take):
+    w,t=LINES[n] if n in LINES else EXTRA[n]; row,q=ROWS[take//len(PACE)],PACE[take%len(PACE)]; L=[]
+    for piece in ACT.get(n,[(t,)]):
+        text,pace,semi,live,gap,stretch=(tuple(piece)+(1,0,1,0,1)[len(piece)-1:])[:6]; L+=[say(w,text,pace,semi,live,stretch,row,q),np.zeros(int(gap*SR))]
+    a=np.concatenate(L); a=FX[w](a) if w in FX else a; a=np.tanh(a/np.sqrt((a[abs(a)>.02]**2).mean())*.24)   # even loudness
+    return a/abs(a).max()*.8
+names=[*LINES,*EXTRA]
+if len(sys.argv)>3:
+    a,b=map(int,sys.argv[4].split('/'))
+    for i,(n,t) in enumerate((n,t) for n in names for t in range(len(ROWS)*len(PACE))):
+        if i%b==a and not os.path.exists(f'{sys.argv[3]}/{n}_{t}.wav'): sf.write(f'{sys.argv[3]}/{n}_{t}.wav',record(n,t),SR)
+else:
+    for n in names:
+        if not os.path.exists(f'{out}/{n}.wav'): a=record(n,TAKES.get(n,0)); sf.write(f'{out}/{n}.wav',a,SR); print(n,round(len(a)/SR,2),flush=True)   # delete a wav to record it again

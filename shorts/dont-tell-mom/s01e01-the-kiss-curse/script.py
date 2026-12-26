@@ -8,9 +8,17 @@ LINES = {
  'x3':('x',"Finally! I've been hungry since 1892!"), 'i6':('i',"Wait. You wanted food?"), 'x4':('x',"No. But this is better."),
  'z1':('z',"What about our second date?"), 'i7':('i',"AAAAAAH!"), 'g3':('g',"Aw. They're adorable."),
 }
-SAY = {'x1':"Kiss me.", 'i4':"I'm too young for responsibilities!", 'i5':"Ask my parents first!", 'x3':"Finally! I've been hungry since eighteen ninety-two!", 'i7':"Aaaaaaah!"}   # what the voice is given when spelling matters
-SPEED = {'b1':1.08,'i1':.92,'g1':.8,'s1':.82,'i2':1.0,'i3':.82,'x1':.674,'b2':.88,'i4':1.05,'x2':.8,'i5':1.05,'s2':.88,'g2':.85,'b3':.9,'x3':.9,'i6':.88,'x4':.8,'z1':.78,'i7':.8,'g3':.78}
-CUT = {'x1':[(0,.16)],'b2':[(0,.08)],'g1':[(0,.12)],'g2':[(1.12,1.40)],'g3':[(0,.10)]}   # seconds to silence: the voice sometimes hums before a word
+ACT = {   # how each line is played: (words, pace, semitones, liveliness, pause after, stretch)
+ 'b1':[("Guys!",.95,2,1.2,.06),("My brother said, if you kiss someone at midnight,",1.08,0,1.15,.14),("a ghost follows you forever!",.92,1,1.35)],
+ 'i1':[("That's ridiculous. Who would believe that?",1,0,1.2)], 'g1':[("Does kissing a cheeseburger count?",.98,0,1.2)],
+ 's1':[("Unless,",.85,0,1.1,.16),("you're scared.",.88,-1,1.1)], 'i2':[("I'm not scared of anything!",1,1.5,1.3)], 'i3':[("Why does it taste like onions?",.94,0,1.25)],
+ 'x1':[("Kiss me.",.9,1,1.3,0,3)], 'b2':[("Congratulations, Milo.",.93,0,1.1,.28),("You're officially haunted by a girlfriend.",.95,0,1.25)],
+ 'i4':[("I'm too young for responsibilities!",1.02,3,1.4)], 'x2':[("Give me a kiss!",.95,1,1.4)], 'i5':[("Ask my parents first!",1,4,1.35)],
+ 's2':[("Maybe the ghost just needs someone to love.",.95,0,1.2)], 'g2':[("I love pizza.",.95,0,1.25,.38),("Give it a pizza.",.95,0,1.2)], 'b3':[("That's the dumbest idea I've ever heard.",.86,-1,1.2)],
+ 'x3':[("Finally! I've been hungry since eighteen ninety-two!",.95,1,1.35)], 'i6':[("Wait.",.9,0,1.1,.4),("You wanted food?",.95,2,1.4)], 'x4':[("No. But this is better.",.85,0,1.35)],
+ 'z1':[("What about our second date?",.92,0,1.3)], 'i7':[("Aah!",.9,6,1.2,0,7)], 'g3':[("Aww, they're adorable.",.95,0,1.35)],
+}
+TAKES = {'b1': 2, 'i1': 2, 'g1': 2, 's1': 0, 'i2': 2, 'i3': 4, 'x1': 0, 'b2': 1, 'i4': 2, 'x2': 0, 'i5': 4, 's2': 4, 'g2': 0, 'b3': 4, 'x3': 3, 'i6': 0, 'x4': 2, 'z1': 1, 'i7': 2, 'g3': 0}   # the take that sounded best
 SHOTS = [
  ('title',[],2.2), ('play',[('b1',5.2),('i1',1.5),('g1',2.8)],3.2),
  ('house',[('s1',7.2),('i2',.7)],2.6), ('gnome',[('i3',12.5)],3.0),

@@ -4,7 +4,7 @@ from kit import *
 _put=put; FX=.55
 def put(a,t,g=1.): _put(a,t,g*FX)   # effects stay under the voices
 import kit; kit.put=put
-for n,q in (('g3',1.3),('g2',1.6),('k1',1.2),('i2',1.2),('s1',1.2),('g1',1.2),('i4',1.2),('i1',1.2),('b1',1.2),('b2',1.15),('b3',1.15),('s2',1.15),('s3',1.2),('i5',1.2),('i3',1.1),('i6',1.1)): i0,i1=[int(x*SR) for x in spans[n]]; mix[i0:i1]*=q   # lift the quieter lines
+cry=lambda n,t,g=.55:_put(sf.read(f'{src}/{n}.wav')[0],t,g)   # screams from EXTRA in script.py
 A=lambda n:S[n][0]; s0=lambda n:spans[n][0]; s1=lambda n:spans[n][1]
 walk=lambda a,b,g=.35,r=6:[step(q,g) for q in np.arange(a,b,1/r)]
 munch=lambda a,b,g=.12,d=.45:[put(rng.normal(size=600)*np.exp(-T(600/SR)*130),q,g) for q in np.arange(a,b,d)]
@@ -39,7 +39,7 @@ b=A('basket'); [(squeak(b+q,.06,.12,500),clunk(b+q+.05,.25)) for q in (.5,1.0)];
 w=A('awake'); birds(w,w+.7,.03); thunder(w+.72,.5); rain(w+.7,s0('k1')-.2,.04); rain(s0('k1')-.2,S['awake'][1],.012); thunder(w+3.0,.35); thunder(w+5.6,.4); [stretch(w+q,.2) for q in (3.1,3.7,4.3,4.9)]; rumble(w+2.4,w+5.3,.2); [boing(w+q,.2) for q in (3.35,3.95,4.55,5.15)]; roar(w+6.6,.9,.22)
 z=s0('k1'); noise(s1('k1')+.15,s1('k1')+1.1,.3,30); roar(s1('k1')+.25,.8,.28); z=s1('g2'); whoosh(z+.7,.4); clunk(z+1.05,.8); boing(z+1.1,.25); clunk(z+1.65,.4); roar(z+3.1,1.5,.38); walk(z+3.9,z+4.8,.5,12)
 g=A('garage'); walk(g+.1,g+1.7,.5,10); clunk(g+1.75,1.2); [breath(g+q,.1,.5) for q in (2.2,2.8,3.4)]; z=s1('i4'); [clunk(z+q,.6) for q in (.6,.85,1.1,1.35)]; roar(z+1.5,1.2,.3); z=s1('b3'); hiss(z+.25,z+2.3,.17); [cricket(z+q) for q in (3.3,4.7,6.9)]; pop(z+3.1,.22); drip(z+4.2,.1); pop(z+5.8,.2); pop(z+6.4,.2); [squeak(z+q,.05,.15,300) for q in (6.75,7.1,7.4)]
-c=A('chase'); rumble(c,c+2.9,.25); [stretch(c+q,.2) for q in (.4,1.0,1.7)]; [boing(c+q,.22) for q in (.65,1.25,1.95)]; gurgle(c+.2,c+2.9,.16); z=s1('i5'); y=s0('g3'); walk(z+.1,y,.45,12); [clunk(q,.55) for q in np.arange(z+.3,y,.5)]; roar(z+.5,1.0,.3); roar(z+2.4,1.0,.3); squeak(y-.35,.12,.3,900)
+c=A('chase'); rumble(c,c+2.9,.25); [stretch(c+q,.2) for q in (.4,1.0,1.7)]; [boing(c+q,.22) for q in (.65,1.25,1.95)]; gurgle(c+.2,c+2.9,.16); z=s1('i5'); y=s0('g3'); walk(z+.1,y,.45,12); [clunk(q,.55) for q in np.arange(z+.3,y,.5)]; roar(z+.5,1.0,.3); roar(z+2.4,1.0,.3); [cry(n,z+q) for n,q in (('q1',.2),('q2',.95),('q3',1.8),('q1',2.6))]; squeak(y-.35,.12,.3,900)
 z=s1('g3'); walk(z+.1,z+.95,.4,10); roar(z+.3,1.0,.3); squeak(z+1.2,.12,.35,700); clunk(z+1.6,.4); munch(z+2.4,z+3.3,.2,.2); put(np.sin(2*np.pi*(190-60*T(1.))*T(1.))*np.sin(np.pi*T(1.))*(1+.3*sin(6,T(1.))),z+3.7,.22); gurgle(z+3.5,z+5.6,.2); munch(z+5.95,z+6.8,.15,.17); walk(z+5.9,z+6.8,.5,12); roar(z+6.0,.9,.28)
 l=A('laundry'); walk(l+.1,l+1.6,.5,10); z=s0('s3'); clunk(z+.7,.5); creak(z+.7,z+.95,.05); z=s1('s3'); [clunk(z+q,.6) for q in (.35,.6,.85,1.1)]; roar(z+.3,.9,.28); shine(z+1.9)
 z=s1('k3'); whoosh(z+.3,.35); splash(z+1.15,.5); clunk(z+1.3,.7); wash(z+1.35,s0('b4')-.05,.09); z=s1('b4'); click(z+.1,.4); wash(z+.15,z+3.6,.1,3); spin(z+.5,z+3.6,.13); ding(z+3.75,.12); clunk(z+4.2,.4); boing(z+4.35,.3); whoosh(z+4.3,.3); clunk(z+4.95,.3); shine(z+5.0); sniff(z+5.85); whoosh(z+6.3,.3); clunk(z+6.9,.35); munch(z+7.3,z+7.9,.18,.18); gurgle(z+7.9,z+8.2,.15); pop(z+8.75,.35)

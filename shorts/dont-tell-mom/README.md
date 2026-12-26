@@ -5,6 +5,7 @@ An original animated horror-comedy sitcom for kids aged 8 to 12. Four neighborho
 - **Format:** vertical 9:16, 2 to 3 minutes per episode, four seasons
 - **Tone:** spooky, silly, sarcastic, family-friendly. No profanity, no graphic violence
 - **Voices:** Kokoro (runs offline). Voice settings are in `shared/voices.py`
+- **Acting:** each line is directed in the episode's `script.py` under `ACT` (pace, pitch, liveliness, a pause before the punchline). `TAKES` says which of six takes is used
 
 Writing a new episode? Paste `Writers Guide.md` into a new session.
 
@@ -48,7 +49,8 @@ Writing a new episode? Paste `Writers Guide.md` into a new session.
 From the episode folder (`script.py`, `scenes.js`, `audio.py`):
 
 ```
-python ../shared/voices.py <kokoro_model_dir> <voices_dir>
+python ../shared/voices.py <kokoro_model_dir> <voices_dir>                      # the chosen takes
+python ../shared/voices.py <kokoro_model_dir> x <takes_dir> 0/1          # every take, to compare
 python audio.py <voices_dir> <out_dir>
 node ../shared/render.js <out_dir>/timeline.json <frames_dir> <frame numbers, comma separated>
 ```

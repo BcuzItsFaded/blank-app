@@ -4,7 +4,8 @@ from kit import *
 _put=put; FX=.55
 def put(a,t,g=1.): _put(a,t,g*FX)   # effects stay under the voices
 import kit; kit.put=put
-mix-=0; i0,i1=[int(q*SR) for q in spans['z1']]; mix[i0:i1]*=.6   # the gnome booms
+
+i0,i1=[int(q*SR) for q in spans['z1']]; mix[i0:i1]*=.7   # the gnome booms
 A=lambda n:S[n][0]; s0=lambda n:spans[n][0]; s1=lambda n:spans[n][1]
 walk=lambda a,b,g=.35:[step(q,g) for q in np.arange(a,b,1/6)]
 munch=lambda a,b,g=.12,d=.45:[put(rng.normal(size=600)*np.exp(-T(600/SR)*130),q,g) for q in np.arange(a,b,d)]

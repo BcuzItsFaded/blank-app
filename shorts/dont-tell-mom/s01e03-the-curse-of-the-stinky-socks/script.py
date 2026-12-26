@@ -8,11 +8,18 @@ LINES = {
  's3':('s',"Into the washing machine."), 'k3':('k',"Finally! Warm water!"), 'b4':('b',"Is it safe now?"),
  'i6':('i',"My laundry problems are officially over."), 'u1':('u',"Excuse me. It's my turn."), 'i7':('i',"MOOOOOM!"),
 }
-SAY = {'k1':"Free me, from this stink!", 'k2':"Now I smell like rotten flowers!", 'i5':"Everybody run!"}
-PHON = {'i7':'mˈɑm!'}
-HOLD = {'i7':.75}
-SPEED = {'b1':.92,'i1':.86,'g1':.94,'b2':1.0,'s1':.84,'i2':.86,'k1':.79,'i3':.88,'g2':.97,'s2':.82,'i4':.95,'b3':1.04,'k2':.92,'i5':1.0,'g3':.92,'s3':.82,'k3':.86,'b4':.92,'i6':.9,'u1':.86,'i7':.79}
-CUT = {'g2':[(0,.13)]}   # seconds to silence: the voice sometimes hums before a word
+ACT = {   # how each line is played: (words, pace, semitones, liveliness, pause after, stretch)
+ 'b1':[("Your sock just breathed.",.86,1,1.25)], 'i1':[("That's called ventilation.",.95,0,1.2)], 'g1':[("Mine does that after gym.",.95,0,1.2)],
+ 'b2':[("Seven days without washing,",.95,0,1.15,.12),("summons the laundry monster.",.9,1,1.35)], 's1':[("How many days, Milo?",.92,-.5,1.15)], 'i2':[("Does today count?",.92,1,1.3)],
+ 'k1':[("Free me from this stink!",.9,1,1.35)], 'i3':[("Even my socks are complaining.",.95,-.5,1.15)], 'g2':[("Want a pretzel?",.95,1,1.35)],
+ 's2':[("It wants a bath.",.9,0,1.15)], 'i4':[("Relax.",.85,-1,1.1,.22),("I'll fix this disgusting situation.",.98,0,1.2)], 'b3':[("That's air freshener, not soap!",1.05,4,1.35)],
+ 'k2':[("Now I smell like rotten flowers!",.92,1.5,1.4)], 'i5':[("Everybody run!",.98,5,1.3,0,1.1)], 'g3':[("Wait!",.95,3,1.2,.08),("My pretzel!",.95,3,1.4)],
+ 's3':[("Into the washing machine.",.95,0,1.15)], 'k3':[("Finally. Warm water.",.95,2,1.35)], 'b4':[("Is it safe now?",.9,1,1.25)],
+ 'i6':[("My laundry problems,",.95,0,1.2,.1),("are officially over.",.86,-1,1.15)], 'u1':[("Excuse me.",.92,1,1.3,.3),("It's my turn.",.92,0,1.3)], 'i7':[("Mom.",1.1,5,1.15,0,4.5)],
+ 'q1':[('Aaaah!',1.1,5,1.2)], 'q2':[('Waaah!',1.1,5,1.2)], 'q3':[('Aah!',.95,4,1.2)],
+}
+EXTRA = {'q1': ('b', 'Aaaah!'), 'q2': ('i', 'Waaah!'), 'q3': ('s', 'Aah!')}   # sounds without words, placed in audio.py
+TAKES = {'b1': 3, 'i1': 2, 'g1': 0, 'b2': 5, 's1': 0, 'i2': 1, 'k1': 4, 'i3': 5, 'g2': 1, 's2': 3, 'i4': 2, 'b3': 1, 'k2': 3, 'i5': 3, 'g3': 3, 's3': 3, 'k3': 0, 'b4': 0, 'i6': 0, 'u1': 2, 'i7': 2, 'q1': 2, 'q2': 2, 'q3': 2}   # the take that sounded best
 SHOTS = [
  ('sock',[('b1',8.2),('i1',1.2),('g1',1.2)],4.2), ('basket',[('b2',6.2),('s1',1.0),('i2',4.2)],5.0),
  ('awake',[('k1',7.6),('i3',2.6),('g2',1.3)],5.4), ('garage',[('s2',4.0),('i4',1.2),('b3',3.0)],8.0),
