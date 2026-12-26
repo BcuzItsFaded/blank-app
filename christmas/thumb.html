@@ -12,7 +12,7 @@ function title(s, y, f, wide, cx, top, bot){
 function frame(n){
   const T = 4.02, tall = n < 2, w = tall ? 1080 : 1920, h = tall ? 1920 : 1080; cv.width = w; cv.height = h; x = main;
   fill(grad(0, h, [[0, '#0a0616'], [.42, '#5a1834'], [.6, '#a8341f'], [.78, '#3c0f18'], [1, '#14060c']]), 0, 0, w, h); x.save(); x.scale(w / 1080, h / 1920); stars(T, 80, 900, 4); x.restore();
-  const F = { g: () => grylaFace(T, { open: .35, look: [.4, .2], glow: '255,200,70' }), c: () => catFace(T, { open: .6, look: [-.2, .2] }), k: () => krampusFace(T, { open: .75 }), t: () => trappFace(T, { open: .75 }), p: () => perchtaFace(3.5, { split: 0, open: .35 }) };
+  const F = { g: () => grylaFace(T, { open: .35, look: [.4, .2], glow: '255,200,70' }), c: () => catFace(T, { open: .6, look: [-.2, .2] }), k: () => krampusFace(T, { open: .75 }), t: () => trappFace(T, { open: .75 }), p: () => perchtaFace(4.6, { split: 0, open: .35 }) };
   if (tall){ moon(540, 760, 230, .35); for (let i = 0; i < 7; i++) pine(i * 180, 1500, 700 + hs(i) * 300, '#1a0a1c', null, T, i);
     fill(grad(960, 1130, [[0, 'rgba(30,10,24,0)'], [1, '#1e0a18']]), 0, 960, w, 960);
     put(194, 860, .68, -.08, F.g); put(892, 860, .66, .08, F.c); put(540, 1190, .74, 0, F.k, '255,110,40'); put(208, 1440, .66, -.06, F.t); put(880, 1440, .62, .05, F.p);
