@@ -25,6 +25,9 @@ Writing a new episode? Paste `Writers Guide.md` into a new session.
 - Every head has its own shape
 - Stiff puppet movement on twos, mouth flaps, hard cuts, no drifting camera
 - The show title is something the kids wrote inside the scene (chalk on the ground, pen on a stall door), never a title sequence. No theme song, no music: only sounds from the scene
+- Stage it like a conversation: two or three kids in frame, looking at whoever is talking, seen over a shoulder, with something close to the camera (`shot`, `bgz`, `cutlist` in Episode 4's `scenes.js`). Avoid one kid alone in the middle of the picture for every line
+- Pauses between lines of the same exchange are 0.2 to 0.6 seconds. Longer gaps need a joke in them
+- `WOB` in `shared/look.js` sets how crooked the cut edges are. Episode 4 uses 6 so walls and faces stay crisp
 - Hide the episode's monster in the backgrounds before the twist
 
 ## Seasons
@@ -43,7 +46,7 @@ Writing a new episode? Paste `Writers Guide.md` into a new session.
 | S1 E1 The Kiss Curse | `s01e01-the-kiss-curse/` | 2:40 |
 | S1 E2 The Haunted Toilet | `s01e02-the-haunted-toilet/` | 2:30 |
 | S1 E3 The Curse of the Stinky Socks | `s01e03-the-curse-of-the-stinky-socks/` | 2:30 |
-| S1 E4 Santa's Missing Cookies (Christmas special) | `s01e04-santas-missing-cookies/` | 2:30 |
+| S1 E4 Santa's Missing Cookies (Christmas special) | `s01e04-santas-missing-cookies/` | 1:53 |
 
 ## Making an episode
 

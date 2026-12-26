@@ -9,19 +9,20 @@ LINES = {
  'g5':('g',"Santa understands me."), 'i7':('i',"WHAT AM I SUPPOSED TO DO WITH THIS?!"), 's5':('s',"Make more cookies."),
 }
 ACT = {   # how each line is played: (words, pace, semitones, liveliness, pause after, stretch)
- 'i1':[("Nobody touches these.",.92,0,1.2,.24),("They're for Santa.",.92,.5,1.25)], 'g1':[("Even the broken ones?",.95,.5,1.35)], 's1':[("You broke them yourself.",.93,-.5,1.15)],
- 'b1':[("We should catch Santa delivering presents!",1.04,2.5,1.35)], 'i2':[("Tonight, we're becoming famous.",.88,-.5,1.3)], 'g2':[("/kˈæn fˈeɪməs pˈipəl ˈit kˈʊkiz/?",.92,.5,1.3)],
- 'i3':[("Behold!",.8,2,1.4,.3),("The real Santa Claus!",.9,1,1.4)], 's2':[("Santa shops in the wrong size.",.95,-.5,1.15)], 'b2':[("Your beard is falling off.",.95,.5,1.25)],
- 'i4':[("Gus!",.9,3,1.2,.18),("Where are Santa's cookies?!",1,3,1.4)], 'g3':[("They were getting lonely.",.86,0,1.3)], 's3':[("All twelve of them?",.88,0,1.3)],
- 'b3':[("Santa's going to cancel Christmas!",1.04,4,1.4)], 'i5':[("Quick!",.95,3,1.2,.08),("Find something edible!",1.02,3,1.4)], 'g4':[("We have leftover spaghetti.",.92,0,1.25)],
- 's4':[("He actually ate it.",.9,0,1.3)], 'b4':[("What does the note say?",.95,1,1.3)], 'i6':[("Needs more garlic.",.85,-.5,1.2)],
- 'g5':[("Santa understands me.",.86,.5,1.35)], 'i7':[("What am I supposed to do with this?!",.98,4,1.4)], 's5':[("Make more cookies.",.88,-.5,1.2)],
+ 'i1':[("Nobody touches these!",1.06,1.5,1.35,.1),("They're for Santa.",1.0,0,1.25)], 'g1':[("Even the broken ones?",1.06,.5,1.4)], 's1':[("You broke them yourself.",1.04,-.5,1.25)],
+ 'b1':[("We should catch Santa delivering presents!",1.12,3,1.45)], 'i2':[("Tonight, we're becoming famous.",.98,-.5,1.4)], 'g2':[("/kˈæn fˈeɪməs pˈipəl ˈit kˈʊkiz/?",1.04,.5,1.4)],
+ 'i3':[("Behold!",.9,2,1.5,.16),("The real Santa Claus!",1.0,1,1.5)], 's2':[("Santa shops in the wrong size.",1.06,-.5,1.25)], 'b2':[("Your beard is falling off.",1.05,1,1.35)],
+ 'i4':[("Gus!",1.0,3,1.2,.08),("Where are Santa's cookies?!",1.1,3,1.45)], 'g3':[("They were getting lonely.",.96,0,1.4)], 's3':[("All twelve of them?",.96,.5,1.4)],
+ 'b3':[("Santa's going to cancel Christmas!",1.12,4,1.45)], 'i5':[("Quick!",1.05,3,1.2,.04),("Find something edible!",1.12,3,1.45)], 'g4':[("We have leftover spaghetti.",1.02,0,1.35)],
+ 's4':[("He actually ate it.",.98,.5,1.4)], 'b4':[("What does the note say?",1.06,1.5,1.4)], 'i6':[("Needs more garlic.",.94,-.5,1.3)],
+ 'g5':[("Santa understands me.",.94,.5,1.45)], 'i7':[("What am I supposed to do with this?!",1.08,4,1.45)], 's5':[("Make more cookies.",.95,-.5,1.3)],
 }
-TAKES = {'i1': 4, 'g1': 2, 's1': 2, 'b1': 1, 'i2': 2, 'g2': 0, 'i3': 1, 's2': 4, 'b2': 0, 'i4': 0, 'g3': 0, 's3': 0, 'b3': 0, 'i5': 1, 'g4': 1, 's4': 1, 'b4': 1, 'i6': 2, 'g5': 4, 'i7': 5, 's5': 2}
+EXTRA = {'q1':('b',"Waaah!"),'q2':('i',"Waah!")}   # wordless yelps: the tree, the trap
+TAKES = {'i1': 4, 'g1': 0, 's1': 3, 'b1': 2, 'i2': 4, 'g2': 2, 'i3': 1, 's2': 5, 'b2': 1, 'i4': 0, 'g3': 2, 's3': 4, 'b3': 1, 'i5': 2, 'g4': 4, 's4': 2, 'b4': 1, 'i6': 4, 'g5': 0, 'i7': 5, 's5': 2, 'q1': 2, 'q2': 3}
 SHOTS = [
- ('plate',[('i1',6.6),('g1',.9),('s1',.9)],4.8), ('plan',[('b1',3.4),('i2',1.0),('g2',.9)],3.2),
- ('santa',[('i3',2.0),('s2',2.6),('b2',1.3)],5.2), ('wait',[('i4',9.6),('g3',.8),('s3',.8)],3.4),
- ('kitchen',[('b3',3.6),('i5',.6),('g4',3.6)],7.0), ('night',[],10.5),
- ('morning',[('s4',4.6),('b4',.9),('i6',2.2)],3.6), ('gifts',[('g5',5.4),('i7',5.4),('s5',1.0)],5.6), ('black',[],1.5),
+ ('plate',[('i1',2.75),('g1',.3),('s1',.25)],5.6), ('plan',[('b1',2.5),('i2',1.0),('g2',.6)],2.9),
+ ('santa',[('i3',1.3),('s2',2.15),('b2',.3)],4.7), ('wait',[('i4',8.7),('g3',.3),('s3',.5)],2.0),
+ ('kitchen',[('b3',1.1),('i5',.4),('g4',2.7)],3.4), ('night',[],8.0),
+ ('morning',[('s4',5.3),('b4',.25),('i6',1.5)],2.9), ('gifts',[('g5',3.0),('i7',4.9),('s5',.6)],4.65), ('black',[],1.4),
 ]
-TOTAL = 150.0
+TOTAL = 113.4

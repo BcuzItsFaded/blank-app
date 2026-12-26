@@ -6,5 +6,6 @@ const fs=require('fs'),path=require('path'),{chromium}=require('playwright'),Q=p
  for(const f of [Q+'/../samples/cutout-style/rig.js',...['slate-16-one-mile-closer/episode.js','slate-34-final-sale/episode.js','kids-shared/kids.js','kids-shared/stage.js','dont-tell-mom/shared/look.js','dont-tell-mom/shared/cast.js'].map(x=>Q+'/'+x)])await p.addScriptTag({path:f});
  await p.addScriptTag({content:'{'+fs.readFileSync(__dirname+'/tools.js')+'\n'+fs.readFileSync(process.cwd()+'/scenes.js')+'\n}'});   // one private scope per episode
  await p.evaluate(t=>{setup(t);return document.fonts.ready},T);
- for(const f of sel.split(',').map(Number)){await p.evaluate(f=>{r.innerHTML=frame(f)},f).catch(e=>{console.error('frame',f,e.message);process.exit(1)});await p.screenshot({path:`${out}/f${String(f).padStart(4,'0')}.png`})}
+ let last='';const name=f=>`${out}/f${String(f).padStart(4,'0')}.png`;
+ for(const f of sel.split(',').map(Number)){const same=await p.evaluate(f=>{const h=frame(f);if(h===window.held)return 1;window.held=h;r.innerHTML=h;return 0},f).catch(e=>{console.error('frame',f,e.message);process.exit(1)});same?fs.copyFileSync(last,name(f)):await p.screenshot({path:name(f)});last=name(f)}   // a held drawing is copied, not photographed again
  await b.close()})();
