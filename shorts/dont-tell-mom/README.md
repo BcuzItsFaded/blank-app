@@ -6,6 +6,8 @@ An original animated horror-comedy sitcom for kids aged 8 to 12. Four neighborho
 - **Tone:** spooky, silly, sarcastic, family-friendly. No profanity, no graphic violence
 - **Voices:** Kokoro (runs offline). Voice settings are in `shared/voices.py`
 
+Writing a new episode? Paste `Writers Guide.md` into a new session.
+
 ## Cast
 
 | Character | Who they are | How to spot them |
