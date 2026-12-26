@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../havana/engine.js"></script>
+<script src="../havana/shots.js"></script>
+<script src="creatures.js"></script>
+<script src="places.js"></script>
+<script src="shots.js"></script>
+<script>
+const CARDS = [['1', 'KRAMPUS', 'Austria'], ['2', 'GRÝLA', 'Iceland'], ['3', 'THE YULE CAT', 'Jólakötturinn · Iceland'], ['4', 'HANS TRAPP', 'Alsace, France'], ['5', 'FRAU PERCHTA', 'Alpine Europe']];
+let END = 120, CUES = [], CUTS = [], SHOTS = [], CAPS = [];
+function setTiming(tm){
+  END = tm.dur; CUES = tm.cues; CUTS = tm.cuts;
+  SHOTS = tm.shots.map(([name, start]) => [start, XM[name]]);
+  CAPS = [];
+  CUES.forEach(c => {
+    const words = c.text.split(' '), chunks = [], n = Math.ceil(words.length / 9); let from = 0;
+    for (let i = 1; i < n; i++){                       // even-sized chunks, breaking at punctuation when one is near
+      const ideal = Math.round(words.length * i / n); let cut = ideal;
+      for (const d of [0, -1, 1, -2, 2]) if (/[,.]$/.test(words[ideal + d - 1] || '')){ cut = ideal + d; break; }
+      chunks.push(words.slice(from, cut).join(' ')); from = cut;
+    }
+    chunks.push(words.slice(from).join(' '));
+    const total = chunks.join('').length; let t = c.t;
+    chunks.forEach((text, i) => { const d = (c.end - c.t) * text.length / total; CAPS.push({ t, end: t + d + (i === chunks.length - 1 ? .25 : 0), text }); t += d; });
+  });
+}
+const grain = document.createElement('canvas'); grain.width = grain.height = 256;
+{ const g = grain.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4){ const v = hs(i) * 255; d.data.set([v, v, v, 255], i); } g.putImageData(d, 0, 0); }
+function balance(text, max){          // one line, or two of similar width: never a lone trailing word
+  if (x.measureText(text).width <= max) return [text];
+  const w = text.split(' '); let best, score = Infinity;
+  for (let i = 1; i < w.length; i++){ const l = [w.slice(0, i).join(' '), w.slice(i).join(' ')], m = Math.max(...l.map(v => x.measureText(v).width)); if (m < score){ score = m; best = l; } }
+  return best;
+}
+function render(T){
+  const XF = 0.5;
+  let i = 0; while (i < SHOTS.length - 1 && T >= SHOTS[i + 1][0]) i++;
+  const draw = (n, alpha) => {
+    const a = SHOTS[n][0], b = n + 1 < SHOTS.length ? SHOTS[n + 1][0] : END;
+    x.save(); x.globalAlpha = 1; SHOTS[n][1](T, clamp((T - a) / (b - a + XF)), T - a); x.restore();
+  };
+  const since = T - SHOTS[i][0];
+  if (i > 0 && since < XF){
+    draw(i - 1); const prev = draw.buf || (draw.buf = Object.assign(document.createElement('canvas'), { width: W, height: H }));
+    const p = prev.getContext('2d'); p.globalAlpha = 1; p.drawImage(cv, 0, 0);
+    draw(i); x.globalAlpha = 1 - ease(since / XF); x.drawImage(prev, 0, 0); x.globalAlpha = 1;
+  } else draw(i);
+  const dip = Math.min(...CUTS.slice(1, -1).map(c => Math.abs(T - c - .2))); if (dip < .35) fill(`rgba(0,0,0,${1 - dip / .35})`);
+  const v = x.createRadialGradient(540, 960, 500, 540, 960, 1200); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); fill(v);
+  x.save(); x.globalAlpha = .035; x.fillStyle = x.createPattern(grain, 'repeat'); const f = Math.floor(T * 12); x.translate(-hs(f) * 256, -hs(f + 5) * 256); x.fillRect(0, 0, W + 256, H + 256); x.restore();
+  x.textAlign = 'center'; x.lineJoin = 'round';
+  CARDS.forEach(([no, name, place], n) => { const t = T - CUTS[n + 1]; if (t > 0 && t < 4) card(t, no, name, place); });
+  const tt = clamp(Math.min((T - .15) / .6, (4.5 - T) / .6));
+  if (tt > 0){
+    x.save(); x.globalAlpha = ease(tt); fill(grad(0, 560, [[0, 'rgba(4,3,12,.8)'], [.65, 'rgba(4,3,12,.45)'], [1, 'rgba(4,3,12,0)']]), 0, 0, W, 560);
+    const big = (s, y, f, g) => { x.font = `bold ${f}px Georgia, serif`; const w = x.measureText(s).width; if (w > 980) x.font = `bold ${f * 980 / w}px Georgia, serif`; x.strokeStyle = '#12030a'; x.lineWidth = 20; x.strokeText(s, 540, y); x.fillStyle = g; x.fillText(s, 540, y); };
+    big('5 TERRIFYING', 200, 128, grad(110, 210, [[0, '#ff8a6a'], [1, '#b3121c']])); big('CHRISTMAS LEGENDS', 316, 104, grad(236, 326, [[0, '#ffffff'], [1, '#b9cdea']]));
+    x.font = 'italic 50px Georgia, serif'; x.lineWidth = 9; x.strokeText('from around the world', 540, 396); x.fillStyle = '#ffe3b0'; x.fillText('from around the world', 540, 396); x.restore();
+  }
+  const c = CAPS.find(c => T >= c.t && T < c.end);
+  fill(grad(1400, H, [[0, 'rgba(0,0,0,0)'], [.4, 'rgba(0,0,0,.45)'], [1, 'rgba(0,0,0,.6)']]), 0, 1400, W, H - 1400);
+  if (c){
+    x.font = 'bold 52px Georgia, serif'; const lines = balance(c.text, 900), rise = ease(clamp((T - c.t) / .18));
+    x.save(); x.globalAlpha = .25 + .75 * rise;
+    lines.forEach((l, n) => { const y = 1600 + (n - (lines.length - 1) / 2) * 68 + (1 - rise) * 20; x.strokeStyle = 'rgba(0,0,0,.85)'; x.lineWidth = 12; x.strokeText(l, 540, y); x.fillStyle = '#fbf3df'; x.fillText(l, 540, y); });
+    x.restore();
+  }
+  const black = Math.max(clamp(1 - T / .5), clamp((T - 122.75) / .45)); if (black > 0) fill(`rgba(0,0,0,${black})`);
+  const note = ease(clamp(Math.min((T - 123.1) / .5, (END - .15 - T) / .5)));
+  if (note > 0){ x.save(); x.globalAlpha = note; x.fillStyle = '#e9e2d2'; x.font = 'italic 46px Georgia, serif'; ['These are traditional folklore figures,', 'not documented supernatural events.', 'Their stories vary across', 'regions and generations.'].forEach((l, i) => x.fillText(l, 540, 850 + i * 72 + (i > 1 ? 34 : 0))); x.restore(); }
+}
+function frame(T){ render(T); return cv.toDataURL('image/jpeg', .9); }
+</script></body></html>

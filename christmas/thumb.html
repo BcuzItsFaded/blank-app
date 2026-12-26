@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../havana/engine.js"></script><script src="../havana/shots.js"></script><script src="creatures.js"></script><script src="places.js"></script>
+<script>
+// thumbnails: frame(1) = 1080x1920 cover, frame(2) = 1920x1080
+function setTiming(){}
+function put(a, b, s, r, fn, back){ x.save(); x.translate(a, b); x.rotate(r); x.scale(s, s); if (back) glow(0, 0, 640, back, .42); fn(); x.restore(); }
+function title(s, y, f, wide, cx, top, bot){
+  x.textAlign = 'center'; x.lineJoin = 'round'; x.font = `bold ${f}px Georgia, serif`; const m = x.measureText(s).width; if (m > wide) f *= wide / m; x.font = `bold ${f}px Georgia, serif`;
+  x.save(); x.shadowColor = 'rgba(255,40,20,.8)'; x.shadowBlur = 50; x.strokeStyle = '#14020a'; x.lineWidth = f * .2; x.strokeText(s, cx, y); x.restore(); x.strokeText(s, cx, y); x.strokeStyle = '#14020a'; x.lineWidth = f * .17; x.strokeText(s, cx, y);
+  x.fillStyle = grad(y - f * .7, y, [[0, top], [.5, mixc(top, bot, .45)], [1, bot]]); x.fillText(s, cx, y);
+}
+function frame(n){
+  const T = 4.02, tall = n < 2, w = tall ? 1080 : 1920, h = tall ? 1920 : 1080; cv.width = w; cv.height = h; x = main;
+  fill(grad(0, h, [[0, '#0a0616'], [.42, '#5a1834'], [.6, '#a8341f'], [.78, '#3c0f18'], [1, '#14060c']]), 0, 0, w, h); x.save(); x.scale(w / 1080, h / 1920); stars(T, 80, 900, 4); x.restore();
+  const F = { g: () => grylaFace(T, { open: .35, look: [.4, .2], glow: '255,200,70' }), c: () => catFace(T, { open: .6, look: [-.2, .2] }), k: () => krampusFace(T, { open: .75 }), t: () => trappFace(T, { open: .75 }), p: () => perchtaFace(3.5, { split: 0, open: .35 }) };
+  if (tall){ moon(540, 760, 230, .35); for (let i = 0; i < 7; i++) pine(i * 180, 1500, 700 + hs(i) * 300, '#1a0a1c', null, T, i);
+    fill(grad(960, 1130, [[0, 'rgba(30,10,24,0)'], [1, '#1e0a18']]), 0, 960, w, 960);
+    put(194, 860, .68, -.08, F.g); put(892, 860, .66, .08, F.c); put(540, 1190, .74, 0, F.k, '255,110,40'); put(208, 1440, .66, -.06, F.t); put(880, 1440, .62, .05, F.p);
+    fill(grad(1560, h, [[0, 'rgba(8,2,8,0)'], [1, 'rgba(8,2,8,.9)']]), 0, 1560, w, 360); fill(grad(0, 640, [[0, 'rgba(8,3,14,.85)'], [.7, 'rgba(8,3,14,.5)'], [1, 'rgba(8,3,14,0)']]), 0, 0, w, 640); title('CHRISTMAS', 370, 190, 960, 540, '#ffffff', '#a9cdf0'); title('MONSTERS', 545, 220, 980, 540, '#ffb35a', '#d0141c'); snow(T, 130, 5, { near: 7 }); }
+  else { moon(960, 330, 230, .35); for (let i = 0; i < 12; i++) pine(i * 175, 960, 560 + hs(i) * 300, '#1a0a1c', null, T, i);
+    fill(grad(520, 660, [[0, 'rgba(30,10,24,0)'], [1, '#1e0a18']]), 0, 520, w, 560);
+    put(270, 420, .92, -.08, F.g); put(1650, 420, .92, .08, F.c); put(960, 520, .72, 0, F.k, '255,110,40'); put(620, 640, .66, -.05, F.t); put(1300, 640, .66, .05, F.p);
+    fill(grad(730, h, [[0, 'rgba(8,2,8,0)'], [.5, 'rgba(8,2,8,.75)'], [1, 'rgba(8,2,8,.95)']]), 0, 730, w, 350); title('CHRISTMAS MONSTERS', 1000, 200, 1780, 960, '#ffcf8a', '#d0141c'); for (let i = 0; i < 130; i++){ const r = 1.5 + hs(i + 2) * 4.5; oval(hs(i) * w, hs(i + 1) * h, r, r, `rgba(240,246,255,${.3 + hs(i + 4) * .5})`); } }
+  return cv.toDataURL('image/jpeg', .94);
+}
+</script></body>
