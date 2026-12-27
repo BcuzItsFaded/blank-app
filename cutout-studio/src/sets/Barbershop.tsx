@@ -55,8 +55,8 @@ const Style: React.FC<{ x: number; name: string; hair: string; skin: string; fil
   </g>
 );
 
-export type ShopProps = { t: number; doorOpen?: number; weather?: Weather; bird?: "street" | "sill" | "none"; atWindow?: React.ReactNode; children?: React.ReactNode };
-export const Barbershop: React.FC<ShopProps> = ({ t, doorOpen = 0, weather, bird = "street", atWindow, children }) => {
+export type ShopProps = { t: number; doorOpen?: number; weather?: Weather; bird?: "street" | "sill" | "none"; atWindow?: React.ReactNode; /** time on the wall clock, in hours */ clock?: number; /** what the door sign says */ sign?: string; children?: React.ReactNode };
+export const Barbershop: React.FC<ShopProps> = ({ t, doorOpen = 0, weather, bird = "street", atWindow, clock, sign = "OPEN", children }) => {
   const fan = [1, 0.62, 0.1, -0.5, -0.92, -0.5, 0.1, 0.62][Math.floor(t * 12) % 8];
   return (
     <g>
@@ -77,7 +77,7 @@ export const Barbershop: React.FC<ShopProps> = ({ t, doorOpen = 0, weather, bird
       {doorOpen > 0 && <path d="M-38,640h206v170h-206z" fill="#9a96a0" />}
       <g transform={`translate(-38 0) scale(${1 - doorOpen * 0.78} 1)`}>
         <Cut d={rect(0, 234, 206, 576)} fill="#b8352b" lift={4} /><Cut d={rect(28, 266, 150, 270, 6)} fill="#bfe6f2" lift={0} />
-        <g transform={`translate(103 380) rotate(${Math.sin(Math.floor(t * 12) / 5) * 3 - doorOpen * 14})`}><Cut d={rect(-54, -28, 108, 56, 8)} fill="#fbf3de" lift={4} /><Letters x={0} y={13} size={34} fill="#3b6f8c" lift={0}>OPEN</Letters></g>
+        <g transform={`translate(103 380) rotate(${Math.sin(Math.floor(t * 12) / 5) * 3 - doorOpen * 14})`}><Cut d={rect(-54, -28, 108, 56, 8)} fill="#fbf3de" lift={4} /><Letters x={0} y={13} size={sign.length > 4 ? 25 : 34} fill={sign === "OPEN" ? "#3b6f8c" : "#b8352b"} lift={0}>{sign}</Letters></g>
         <Cut d={oval(184, 580, 12)} fill="#f2c53d" lift={3} />
       </g>
       {/* window */}
@@ -88,7 +88,8 @@ export const Barbershop: React.FC<ShopProps> = ({ t, doorOpen = 0, weather, bird
       <g transform="translate(470 292) scale(-1 1)"><Letters x={0} y={0} size={42} fill="#d8402f" rot={2}>{SHOW_NAME}</Letters></g>
       {/* clock */}
       <Cut d={oval(824, 210, 62)} fill="#38405e" lift={7} /><Cut d={oval(824, 210, 50)} fill="#fdfaf0" lift={0} />
-      <path d="M824,210 L824,178 M824,210 L848,222" stroke="#2c2833" strokeWidth={8} strokeLinecap="round" />
+      {clock === undefined ? <path d="M824,210 L824,178 M824,210 L848,222" stroke="#2c2833" strokeWidth={8} strokeLinecap="round" /> : <g transform="translate(824 210)" stroke="#2c2833" strokeLinecap="round">
+        {[...Array(12)].map((_, i) => <path key={i} d={`M0,-44 V${i % 3 ? -40 : -36}`} strokeWidth={i % 3 ? 2.5 : 4} transform={`rotate(${i * 30})`} />)}<path d="M0,0 V-21" strokeWidth={7} transform={`rotate(${clock * 30})`} /><path d="M0,0 V-33" strokeWidth={5} transform={`rotate(${clock * 360})`} /></g>}
       <path d="M824,218 L824,170" stroke="#d8402f" strokeWidth={4} transform={`rotate(${Math.floor(t) * 6 + 40} 824 210)`} />
       <g transform="translate(824 452) rotate(-3)"><Cut d={rect(-74, -92, 148, 184)} fill="#f2c53d" lift={6} />
         <Letters x={0} y={-42} size={34} fill="#b8352b">NO</Letters><Letters x={0} y={-6} size={34} fill="#b8352b">REFUNDS</Letters><Letters x={0} y={32} size={24} fill="#2c2833" lift={0}>NO MIRRORS</Letters><Letters x={0} y={64} size={24} fill="#2c2833" lift={0}>NO CRYING</Letters></g>
