@@ -9,11 +9,11 @@ const INK = "#1d181d", GOLD = "#e8bf3a";
 const CAP = "#28252d";
 export const Cap: React.FC<{ turn: number }> = ({ turn }) => (
   <g>
-    <Cut d="M-114,-58 C-124,-150 -70,-206 0,-206 C70,-206 124,-150 114,-58 Q0,-82 -114,-58z" fill={CAP} lift={7} />
-    <path d={`M${turn * 26},-204 Q${turn * 60},-140 ${turn * 44},-76 M${-56 + turn * 10},-186 Q${-82 + turn * 14},-130 ${-78 + turn * 16},-72 M${56 + turn * 10},-186 Q${82 + turn * 14},-130 ${78 + turn * 16},-72`} stroke="#4a4652" strokeWidth={4} fill="none" />
-    <Cut d={oval(turn * 14, -206, 13, 9)} fill={CAP} lift={3} />
-    <Letters x={turn * 42} y={-100} size={76} fill="#fbf6e9" lift={3}>LA</Letters>
-    <Cut d={`M${-112 + turn * 34},-64 Q${turn * 40},-96 ${112 + turn * 34},-64 L${124 + turn * 46},-52 Q${turn * 48},-74 ${-124 + turn * 46},-52z`} fill="#37333e" lift={9} />
+    <Cut d="M-108,-60 C-114,-124 -66,-160 0,-160 C66,-160 114,-124 108,-60 Q0,-82 -108,-60z" fill={CAP} lift={6} />
+    <path d={`M${turn * 24},-158 Q${turn * 54},-116 ${turn * 42},-76 M${-50 + turn * 10},-148 Q${-74 + turn * 14},-112 ${-73 + turn * 16},-72 M${50 + turn * 10},-148 Q${74 + turn * 14},-112 ${73 + turn * 16},-72`} stroke="#4a4652" strokeWidth={4} fill="none" />
+    <Cut d={oval(turn * 12, -160, 10, 7)} fill={CAP} lift={3} />
+    <Letters x={turn * 38} y={-92} size={56} fill="#fbf6e9" lift={3}>LA</Letters>
+    <Cut d={`M${-106 + turn * 28},-65 Q${turn * 36},-92 ${106 + turn * 28},-65 L${115 + turn * 36},-54 Q${turn * 42},-74 ${-115 + turn * 36},-54z`} fill="#37333e" lift={7} />
   </g>
 );
 const BEARD = "#2c2224", JERSEY = "#2352b8", JACKET = "#26232b";
