@@ -36,17 +36,18 @@ export type Pose = {
 export type Spec = {
   id: string; seed: number; skin: string; lid: string; /** bottom lid, when the top one wears makeup */ lowLid?: string; ear: string;
   head: string; earY?: number; brow: { fill: string; w: number; h: number };
-  iris: string; eyeGap: number; eye: [number, number]; eyeY: number; mouthY: number; mouthScale?: number;
+  iris: string; eyeGap: number; eye: [number, number]; eyeY: number; mouthY: number; mouthScale?: number; /** lipstick */ lips?: string;
   nose: { d: string; fill: string };
   body: string; bodyFill: string; shoulder: [number, number]; sleeve: string; cuff?: string; /** bare forearms; the value colours the sleeve trim */ shortSleeve?: string; pants: string; shoes: string;
   behindHead?: (p: Pose) => React.ReactNode; hair?: (p: Pose) => React.ReactNode; face?: (p: Pose) => React.ReactNode; costume?: (p: Pose) => React.ReactNode;
 };
 
 const DARK = "#3d121c";
-const Mouth: React.FC<{ k: string; rest: MoodDef["rest"]; id: string }> = ({ k, rest, id }) => {
+const Mouth: React.FC<{ k: string; rest: MoodDef["rest"]; id: string; lips?: string }> = ({ k, rest, id, lips }) => {
   const open = (d: string, teeth: number, tongue: number) => (
     <g>
       <clipPath id={`m-${id}`}><path d={d} /></clipPath>
+      {lips && <path d={d} fill={lips} stroke={lips} strokeWidth={17} strokeLinejoin="round" />}
       <path d={d} fill={DARK} />
       <g clipPath={`url(#m-${id})`}>
         {teeth > 0 && <rect x={-60} y={-40} width={120} height={40 - 22 + teeth} fill="#fbf6e9" />}
@@ -54,7 +55,7 @@ const Mouth: React.FC<{ k: string; rest: MoodDef["rest"]; id: string }> = ({ k, 
       </g>
     </g>
   );
-  const line = (d: string) => <path d={d} fill="none" stroke={DARK} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />;
+  const line = (d: string) => lips ? <g>{(() => { const t = rest === "smile" || rest === "smirk" ? 0 : 4; return <g transform={rest === "smirk" ? "rotate(-9)" : undefined}><Cut d={`M-42,${t - 6} Q-24,-19 -10,-19 Q-4,-19 0,-14 Q4,-19 10,-19 Q24,-19 42,${t - 6} Q24,25 0,26 Q-24,25 -42,${t - 6}z`} fill={lips} lift={2} /><path d={`M-38,${t - 6} Q-16,6 0,3 Q16,6 38,${t - 6}`} fill="none" stroke="#6b0f1c" strokeWidth={5} strokeLinecap="round" /><path d="M-10,17 h18" stroke="#f0707c" strokeWidth={5} strokeLinecap="round" /></g>; })()}</g> : <path d={d} fill="none" stroke={DARK} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />;
   switch (k) {
     case "A": return open("M-34,-20 Q0,-28 34,-20 Q38,30 0,34 Q-38,30 -34,-20z", 10, 18);
     case "B": return open("M-26,-12 Q0,-18 26,-12 Q26,16 0,18 Q-26,16 -26,-12z", 14, 0);
@@ -157,7 +158,7 @@ export const Character: React.FC<{ s: Spec; p: Pose; time: number }> = ({ s, p, 
                 <Cut d={rect(-s.brow.w / 2, -s.brow.h / 2, s.brow.w, s.brow.h, s.brow.h * 0.42)} fill={s.brow.fill} lift={3} />
               </g>
             ))}
-            <g transform={`translate(${turn * 6} ${s.mouthY}) scale(${(s.mouthScale ?? 1) * (1 - Math.abs(turn) * 0.1)} ${s.mouthScale ?? 1})`}><Mouth k={p.mouth ?? "X"} rest={m.rest} id={s.id} /></g>
+            <g transform={`translate(${turn * 6} ${s.mouthY}) scale(${(s.mouthScale ?? 1) * (1 - Math.abs(turn) * 0.1)} ${s.mouthScale ?? 1})`}><Mouth k={p.mouth ?? "X"} rest={m.rest} id={s.id} lips={s.lips} /></g>
             {s.face?.(p)}
             {p.censored && <g transform={`translate(${turn * 6} ${s.mouthY + 2})`}><Mosaic s={s} time={time} /></g>}
             <Cut d={s.nose.d} fill={s.nose.fill} lift={3} transform={`translate(${turn * 14} 0) scale(${turn < -0.3 ? -1 : 1} 1)`} />

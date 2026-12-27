@@ -24,16 +24,23 @@ export const TASHA: Spec = { ...base, id: "tasha", seed: 193, skin: "#8a5335", l
   behindHead: () => <g>{[[-128, -70, 74], [128, -70, 74], [-94, -160, 78], [94, -160, 78], [0, -196, 84], [-140, 10, 50], [140, 10, 50]].map(([x, y, r], i) => <Cut key={i} d={oval(x, y, r, r)} fill="#241a1e" lift={4} />)}</g>,
   hair: (p) => shift(p, <g><Cut d="M-112,-30 Q-110,-130 0,-134 Q110,-130 112,-30 Q70,-84 0,-84 Q-70,-84 -112,-30z" fill="#241a1e" lift={3} /><Cut d="M-116,-58 Q-90,-120 0,-122 Q90,-120 116,-58 L108,-34 Q74,-92 0,-94 Q-74,-92 -108,-34z" fill="#f2c53d" lift={5} /><Hoops y={66} /></g>),
   face: () => <Lashes />, costume: () => <g><Cut d="M-40,-242 L0,-176 L40,-242z" fill="#8a5335" lift={0} /><path d="M-44,-240 L0,-170 L44,-240" fill="none" stroke="#f2c53d" strokeWidth={9} /><Cut d="M-128,-140 Q0,-114 128,-140 L132,-116 Q0,-90 -132,-116z" fill="#5f2a6c" lift={3} /><Cut d={rect(-20, -136, 40, 34, 6)} fill="#f2c53d" lift={3} /></g> };
-/** Rasmid's wife. Sets off car alarms. */
-export const WIFE: Spec = { ...base, id: "wife", seed: 197, skin: "#d59a6e", lid: "#b8433f", lowLid: "#bd8258", ear: "#c4895f", brow: { fill: "#1f1517", w: 58, h: 10 }, iris: "#4a2814", nose: nose("#bf8259"),
-  head: "M-98,-40 Q-94,-110 0,-110 Q94,-110 98,-40 Q100,48 50,98 Q0,124 -50,98 Q-100,48 -98,-40z",
-  body: "M-58,-228 Q0,-246 58,-228 Q66,-180 46,-148 Q88,-104 84,-54 Q0,-40 -84,-54 Q-88,-104 -46,-148 Q-66,-180 -58,-228z", shoulder: [64, -202],
-  bodyFill: "#c22f3a", sleeve: "#d59a6e", pants: "#d59a6e", shoes: "#c22f3a",
-  behindHead: () => <Cut d="M-146,176 C-184,60 -176,-176 0,-178 C176,-176 184,60 146,176 Q120,192 100,172 L104,96 H-104 L-100,172 Q-120,192 -146,176z" fill="#1f1517" lift={6} />,
-  hair: (p) => shift(p, <g><Cut d="M-128,60 C-150,-50 -128,-168 10,-166 C130,-164 150,-50 128,60 L108,40 Q116,-40 60,-92 Q-20,-34 -100,-40 Q-112,0 -108,40z" fill="#1f1517" lift={7} /><path d="M-90,-80 Q-50,-138 20,-140 M60,-120 Q104,-90 112,-30" stroke="#5b4348" strokeWidth={8} fill="none" strokeLinecap="round" />
-    <g transform="translate(-92 -96)">{[0, 72, 144, 216, 288].map((a) => <Cut key={a} d={oval(0, -17, 14, 18)} fill="#e8404c" lift={2} transform={`rotate(${a})`} />)}<circle r={9} fill="#f2c53d" /></g><Hoops y={66} /></g>),
-  face: () => <g><Lashes /><circle cx={44} cy={58} r={5} fill="#5a2c1c" /></g>,
-  costume: () => <g><Cut d="M-60,-232 Q0,-250 60,-232 L64,-206 Q0,-176 -64,-206z" fill="#d59a6e" lift={0} /><path d="M-44,-234 L-52,-196 M44,-234 L52,-196" stroke="#8f1f2b" strokeWidth={11} strokeLinecap="round" /><path d="M-26,-238 Q0,-198 26,-238" fill="none" stroke="#f2c53d" strokeWidth={6} /><Cut d="M-50,-158 Q0,-146 50,-158 L52,-138 Q0,-124 -52,-138z" fill="#f2c53d" lift={3} /></g> };
+/** Alma, Rasmid's wife. Sets off car alarms. Brown hair parted in the middle, caramel in the curls, red lips. */
+const BROWN = "#5a3626", DEEP = "#432519", CARAMEL = "#b87a42";
+export const WIFE: Spec = { ...base, id: "wife", seed: 197, skin: "#eebf98", lid: "#c98f6a", lowLid: "#dba883", ear: "#dfae87", brow: { fill: "none", w: 0, h: 0 }, iris: "#4a2a1a", nose: { d: "M-19,40 Q-22,28 -12,20 Q-7,8 0,8 Q7,8 12,20 Q22,28 19,40 Q0,50 -19,40z", fill: "#dca47c" }, lips: "#c4182c", mouthY: 76, mouthScale: 0.95, eye: [35, 35],
+  head: "M-104,-40 Q-100,-112 0,-112 Q100,-112 104,-40 Q112,52 58,100 Q0,126 -58,100 Q-112,52 -104,-40z",
+  body: "M-72,-228 Q0,-248 72,-228 Q88,-180 66,-144 Q112,-102 106,-54 Q0,-38 -106,-54 Q-112,-102 -66,-144 Q-88,-180 -72,-228z", shoulder: [78, -202],
+  bodyFill: "#25222b", sleeve: "#eebf98", pants: "#eebf98", shoes: "#c4182c",
+  behindHead: () => <g><Cut d="M-118,96 C-160,40 -150,-172 0,-176 C150,-172 160,40 130,104 Q146,132 112,142 Q92,136 88,96z" fill={DEEP} lift={6} />
+    <Cut d="M-128,-20 C-172,60 -176,120 -160,168 C-178,206 -158,250 -124,262 Q-134,240 -112,232 Q-70,214 -76,170 Q-62,130 -84,96z" fill={DEEP} lift={5} />
+    <path d="M-148,120 Q-150,160 -112,168 M-150,176 Q-150,214 -112,216" stroke={CARAMEL} strokeWidth={11} fill="none" strokeLinecap="round" /><path d="M-136,90 Q-140,130 -100,140 M-136,232 Q-112,238 -98,204" stroke="#7a4c30" strokeWidth={8} fill="none" strokeLinecap="round" /></g>,
+  hair: (p) => shift(p, <g><Cut d="M4,-150 C-90,-168 -146,-90 -138,40 C-142,96 -128,130 -112,150 Q-84,130 -92,92 C-104,40 -104,-20 -78,-60 C-56,-92 -18,-104 4,-116z" fill={BROWN} lift={6} />
+    <Cut d="M-4,-150 C90,-168 146,-90 134,30 C142,70 142,104 128,122 Q104,132 92,104 C104,50 108,-16 84,-58 C62,-92 20,-104 -4,-116z" fill={BROWN} lift={6} /><path d="M0,-150 V-118" stroke={DEEP} strokeWidth={4} />
+    <path d="M-34,-132 Q-104,-108 -114,-10 M34,-132 Q100,-106 112,-14" stroke="#855538" strokeWidth={8} fill="none" strokeLinecap="round" /><path d="M-118,30 Q-126,84 -106,124 M-104,44 Q-110,84 -100,108 M114,40 Q124,84 112,112" stroke={CARAMEL} strokeWidth={10} fill="none" strokeLinecap="round" /></g>),
+  face: (p) => { const up = p.mood === "shock" ? -16 : p.mood === "happy" || p.mood === "proud" || p.mood === "bliss" ? -7 : 0; return <g>
+    <g transform={`translate(0 ${up})`} fill="#2e1d18"><path d="M-84,-46 Q-62,-70 -16,-56 L-16,-43 Q-58,-54 -84,-46z" /><path d="M84,-46 Q62,-70 16,-56 L16,-43 Q58,-54 84,-46z" /></g>
+    <path d="M-76,-14 Q-70,-36 -42,-39 M-78,-12 l-20,-12 M76,-14 Q70,-36 42,-39 M78,-12 l20,-12" fill="none" stroke="#17111a" strokeWidth={8} strokeLinecap="round" />
+    <path d={oval(-74, 44, 19, 11)} fill="#e79a80" opacity={0.6} /><path d={oval(74, 44, 19, 11)} fill="#e79a80" opacity={0.6} /><circle cx={40} cy={50} r={3.4} fill="#7a4630" /></g>; },
+  costume: () => <g><Cut d="M-72,-230 Q0,-250 72,-230 L76,-206 Q0,-178 -76,-206z" fill="#eebf98" lift={0} /><path d="M52,-238 Q44,-192 -4,-186 Q-44,-182 -70,-196" fill="none" stroke="#25222b" strokeWidth={15} strokeLinecap="round" /><path d="M-60,-150 Q0,-136 60,-150" fill="none" stroke="#4a4552" strokeWidth={7} strokeLinecap="round" /></g> };
 /** Rasmid, letting you in on it. flags.wink shuts one eye. */
 export const RASMID_WINK: Spec = { ...RASMID, face: (p) => <g>{RASMID.face?.(p)}{p.flags?.wink && <g transform="translate(42 -6)"><Cut d={oval(0, 0, 37, 36)} fill="#f3caa6" lift={0} /><path d="M-30,2 Q0,26 30,2" fill="none" stroke="#35282a" strokeWidth={9} strokeLinecap="round" /></g>}</g> };
 /** Gus, given a whistle and a little power. */
