@@ -15,16 +15,16 @@ export const Cap: React.FC<{ turn: number }> = ({ turn }) => (
     <Cut d={`M${-112 + turn * 34},-64 Q${turn * 40},-96 ${112 + turn * 34},-64 L${124 + turn * 46},-52 Q${turn * 48},-74 ${-124 + turn * 46},-52z`} fill="#1f58b0" lift={9} />
   </g>
 );
-const BEARD = "#2c2224", JERSEY = "#2352b8";
+const BEARD = "#2c2224", JERSEY = "#2352b8", JACKET = "#26232b";
 const HEAD = "M-106,-50 Q-100,-116 0,-118 Q100,-116 106,-50 L111,16 Q108,84 54,112 Q0,130 -54,112 Q-108,84 -111,16z";
 const FADE = ["#e3b795", "#c99c7f", "#a67c67", "#7d5b4e", "#543c38", "#37292a"];
-/** Drawn from Rasmid himself: buzz cut with a mid skin fade, full goatee, blue jersey over a white tee. flags.cap adds the LA cap. */
+/** Drawn from Rasmid himself: buzz cut with a mid skin fade, full goatee, open black barber jacket over a blue jersey and white tee. flags.cap adds the LA cap. */
 export const RASMID: Spec = {
   id: "rasmid", seed: 83, skin: "#f3caa6", lid: "#d9a981", ear: "#e7b892",
   head: HEAD,
   brow: { fill: "#35282a", w: 62, h: 14 }, iris: "#5f371c", eyeGap: 42, eye: [34, 33], eyeY: -6, mouthY: 80, mouthScale: 0.8,
   nose: { d: "M-23,44 Q-27,28 -13,20 Q-9,8 0,8 Q9,8 13,20 Q27,28 23,44 Q0,53 -23,44z", fill: "#dfaa84" },
-  body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: JERSEY, shoulder: [82, -200], sleeve: JERSEY, shortSleeve: "#fbf6e9", pants: "#6e6250", shoes: "#fbf6e9",
+  body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: JERSEY, shoulder: [82, -200], sleeve: JACKET, shortSleeve: GOLD, pants: "#6e6250", shoes: "#fbf6e9",
   hair: (p) => { const t = p.turn ?? 0; return <g>
     {/* mid skin fade: bare to the temple, then a shade darker every step up to the buzz */}
     <clipPath id="rasmid-head"><path d={HEAD} /></clipPath>
@@ -37,7 +37,10 @@ export const RASMID: Spec = {
   costume: () => <g>
     <Cut d="M-46,-238 Q0,-250 46,-238 L4,-164 L-4,-164z" fill="#fbf6e9" lift={0} /><path d="M-34,-226 Q0,-206 34,-226" fill="none" stroke="#d9d2c0" strokeWidth={4} />
     <path d="M-52,-236 L0,-154 L52,-236" fill="none" stroke={JERSEY} strokeWidth={18} strokeLinejoin="round" /><path d="M-50,-234 L0,-156 L50,-234" fill="none" stroke="#fbf6e9" strokeWidth={7} strokeLinejoin="round" />
-    <Letters x={0} y={-96} size={50} fill="#fbf6e9" lift={3} rot={-5}>BCUZ</Letters><path d="M-50,-78 Q0,-92 52,-88" fill="none" stroke="#fbf6e9" strokeWidth={6} strokeLinecap="round" />
+    <Letters x={0} y={-100} size={41} fill="#fbf6e9" lift={3} rot={-5}>BCUZ</Letters><path d="M-40,-84 Q0,-96 42,-92" fill="none" stroke="#fbf6e9" strokeWidth={5} strokeLinecap="round" />
+    {/* barber jacket, worn open */}
+    {[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}><Cut d="M40,-240 Q62,-236 81,-226 L100,-60 Q78,-53 56,-52 L52,-150z" fill={JACKET} lift={5} /><path d="M50,-166 L55,-54" stroke={GOLD} strokeWidth={5} /><Cut d="M34,-243 L54,-240 L76,-206 L62,-196 L70,-184 L51,-150z" fill="#3b3742" lift={3} /></g>)}
+    <Cut d={rect(63, -134, 29, 34, 4)} fill="#3b3742" lift={2} /><g transform="translate(76 -134) rotate(6)"><Cut d={rect(-4, -20, 8, 24, 2)} fill="#c9ced6" lift={2} /></g>
   </g>,
 };
 
