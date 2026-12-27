@@ -39,7 +39,7 @@ export const WIFE: Spec = { ...base, id: "wife", seed: 197, skin: "#eebf98", lid
   face: (p) => { const up = p.mood === "shock" ? -16 : p.mood === "happy" || p.mood === "proud" || p.mood === "bliss" ? -7 : 0; return <g>
     <g transform={`translate(0 ${up})`} fill="#2e1d18"><path d="M-84,-46 Q-62,-70 -16,-56 L-16,-43 Q-58,-54 -84,-46z" /><path d="M84,-46 Q62,-70 16,-56 L16,-43 Q58,-54 84,-46z" /></g>
     <path d="M-76,-14 Q-70,-36 -42,-39 M-78,-12 l-20,-12 M76,-14 Q70,-36 42,-39 M78,-12 l20,-12" fill="none" stroke="#17111a" strokeWidth={8} strokeLinecap="round" />
-    <path d={oval(-74, 44, 19, 11)} fill="#e79a80" opacity={0.6} /><path d={oval(74, 44, 19, 11)} fill="#e79a80" opacity={0.6} /><circle cx={40} cy={50} r={3.4} fill="#7a4630" /></g>; },
+    <path d={oval(-62, 44, 17, 10)} fill="#e79a80" opacity={0.6} /><path d={oval(60, 44, 17, 10)} fill="#e79a80" opacity={0.6} /><circle cx={36} cy={56} r={3.4} fill="#7a4630" /></g>; },
   costume: () => <g><Cut d="M-72,-230 Q0,-250 72,-230 L76,-206 Q0,-178 -76,-206z" fill="#eebf98" lift={0} /><path d="M52,-238 Q44,-192 -4,-186 Q-44,-182 -70,-196" fill="none" stroke="#25222b" strokeWidth={15} strokeLinecap="round" /><path d="M-60,-150 Q0,-136 60,-150" fill="none" stroke="#4a4552" strokeWidth={7} strokeLinecap="round" /></g> };
 /** Rasmid, letting you in on it. flags.wink shuts one eye. */
 export const RASMID_WINK: Spec = { ...RASMID, face: (p) => <g>{RASMID.face?.(p)}{p.flags?.wink && <g transform="translate(42 -6)"><Cut d={oval(0, 0, 37, 36)} fill="#f3caa6" lift={0} /><path d="M-30,2 Q0,26 30,2" fill="none" stroke="#35282a" strokeWidth={9} strokeLinecap="round" /></g>}</g> };
