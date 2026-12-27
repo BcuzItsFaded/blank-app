@@ -15,25 +15,24 @@ export const Cap: React.FC<{ turn: number }> = ({ turn }) => (
     <Cut d={`M${-112 + turn * 34},-64 Q${turn * 40},-96 ${112 + turn * 34},-64 L${124 + turn * 46},-52 Q${turn * 48},-74 ${-124 + turn * 46},-52z`} fill="#1f58b0" lift={9} />
   </g>
 );
+const BEARD = "#2c2224", JERSEY = "#2352b8";
+/** Drawn from Rasmid himself: LA cap over a buzz fade, goatee, blue jersey over a white tee. */
 export const RASMID: Spec = {
-  id: "rasmid", seed: 83, skin: "#f4d0ad", lid: "#dcb08a", ear: "#e8c09c",
-  head: "M-102,-70 Q-60,-114 0,-114 Q60,-114 102,-70 L112,20 Q100,96 44,118 Q0,126 -44,118 Q-100,96 -112,20z",
-  brow: { fill: INK, w: 60, h: 14 }, iris: "#5a3418", eyeGap: 42, eye: [34, 36], eyeY: -6, mouthY: 80, mouthScale: 0.82,
-  nose: { d: "M-17,42 Q-21,18 0,13 Q21,18 17,42 Q0,50 -17,42z", fill: "#e0b08a" },
-  body: "M-78,-226 Q0,-250 78,-226 L95,-62 Q0,-48 -95,-62z", bodyFill: "#2b2830", shoulder: [80, -200], sleeve: "#2b2830", cuff: GOLD, pants: "#6e6250", shoes: "#fbf6e9",
+  id: "rasmid", seed: 83, skin: "#f3caa6", lid: "#d9a981", ear: "#e7b892",
+  head: "M-106,-50 Q-100,-116 0,-118 Q100,-116 106,-50 L111,16 Q108,84 54,112 Q0,130 -54,112 Q-108,84 -111,16z",
+  brow: { fill: "#35282a", w: 62, h: 14 }, iris: "#5f371c", eyeGap: 42, eye: [34, 33], eyeY: -6, mouthY: 80, mouthScale: 0.8,
+  nose: { d: "M-23,44 Q-27,28 -13,20 Q-9,8 0,8 Q9,8 13,20 Q27,28 23,44 Q0,53 -23,44z", fill: "#dfaa84" },
+  body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: JERSEY, shoulder: [82, -200], sleeve: JERSEY, shortSleeve: "#fbf6e9", pants: "#6e6250", shoes: "#fbf6e9",
   hair: (p) => { const t = p.turn ?? 0; return <g transform={`translate(${t * 10} 0)`}>
-    {/* the fade: three strips, light at the bottom, black by the cap */}
-    {[-1, 1].map((k) => <g key={k}><path d={`M${k * 110},4 L${k * 107},-26 L${k * 88},-26 L${k * 94},4z`} fill="#c79f82" /><path d={`M${k * 107},-24 L${k * 105},-46 L${k * 84},-46 L${k * 88},-24z`} fill="#86695c" /><path d={`M${k * 105},-44 L${k * 104},-78 L${k * 80},-78 L${k * 84},-44z`} fill={INK} /></g>)}
-    {/* jaw line, sharp along the top edge */}
-    <Cut d="M-112,12 L-98,8 L-88,56 Q-70,90 -34,100 L34,100 Q70,90 88,56 L98,8 L112,12 Q104,100 46,122 Q0,130 -46,122 Q-104,100 -112,12z" fill={INK} lift={2} />
+    {/* the fade: skin at the ear, dark by the cap */}
+    {[-1, 1].map((k) => <g key={k}><path d={`M${k * 111},-4 L${k * 109},-28 L${k * 96},-28 L${k * 101},-4z`} fill="#c9977a" /><path d={`M${k * 109},-26 L${k * 107},-50 L${k * 91},-50 L${k * 96},-26z`} fill="#8a6354" /><path d={`M${k * 107},-48 L${k * 104},-82 L${k * 80},-82 L${k * 91},-48z`} fill="#3d2d2c" /></g>)}
     <Cap turn={t} /></g>; },
-  face: () => <path fillRule="evenodd" d="M-54,56 Q-28,42 0,52 Q28,42 54,56 L54,100 Q40,126 0,128 Q-40,126 -54,100z M-39,76 Q-38,100 0,102 Q38,100 39,76 Q36,62 0,62 Q-36,62 -39,76z" fill={INK} />,
+  /* goatee: a mustache that parts in the middle, thin down the sides, full at the chin */
+  face: () => <g><path fillRule="evenodd" d="M-3,55 Q-26,46 -46,60 Q-56,74 -53,98 Q-42,126 0,129 Q42,126 53,98 Q56,74 46,60 Q26,46 3,55 L0,60z M-39,80 Q-40,100 -22,107 Q0,111 22,107 Q40,100 39,80 Q36,66 0,65 Q-36,66 -39,80z" fill={BEARD} /><path d="M-13,105 Q0,99 13,105 L9,114 H-9z" fill={BEARD} /></g>,
   costume: () => <g>
-    <Cut d="M-30,-240 L0,-190 L30,-240z" fill="#fbf6e9" lift={0} /><Cut d="M-30,-242 L0,-192 L30,-242 L46,-230 L8,-172 L-8,-172 L-46,-230z" fill="#3b3742" lift={3} />
-    <path d="M-30,-230 Q0,-140 30,-230" fill="none" stroke={GOLD} strokeWidth={8} strokeLinecap="round" />
-    <Cut d={rect(-3, -172, 6, 112)} fill={GOLD} lift={0} />
-    <Letters x={-36} y={-124} size={23} fill={GOLD} lift={2}>BCUZ</Letters>
-    <Cut d={rect(24, -150, 48, 44, 5)} fill="#3b3742" lift={2} /><g transform="translate(40 -150) rotate(8)"><Cut d={rect(-5, -30, 10, 34, 3)} fill="#c9ced6" lift={2} /></g>
+    <Cut d="M-46,-238 Q0,-250 46,-238 L4,-164 L-4,-164z" fill="#fbf6e9" lift={0} /><path d="M-34,-226 Q0,-206 34,-226" fill="none" stroke="#d9d2c0" strokeWidth={4} />
+    <path d="M-52,-236 L0,-154 L52,-236" fill="none" stroke={JERSEY} strokeWidth={18} strokeLinejoin="round" /><path d="M-50,-234 L0,-156 L50,-234" fill="none" stroke="#fbf6e9" strokeWidth={7} strokeLinejoin="round" />
+    <Letters x={0} y={-96} size={50} fill="#fbf6e9" lift={3} rot={-5}>BCUZ</Letters><path d="M-50,-78 Q0,-92 52,-88" fill="none" stroke="#fbf6e9" strokeWidth={6} strokeLinecap="round" />
   </g>,
 };
 

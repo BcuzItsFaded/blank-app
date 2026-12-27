@@ -38,7 +38,7 @@ export type Spec = {
   head: string; earY?: number; brow: { fill: string; w: number; h: number };
   iris: string; eyeGap: number; eye: [number, number]; eyeY: number; mouthY: number; mouthScale?: number;
   nose: { d: string; fill: string };
-  body: string; bodyFill: string; shoulder: [number, number]; sleeve: string; cuff?: string; pants: string; shoes: string;
+  body: string; bodyFill: string; shoulder: [number, number]; sleeve: string; cuff?: string; /** bare forearms; the value colours the sleeve trim */ shortSleeve?: string; pants: string; shoes: string;
   behindHead?: (p: Pose) => React.ReactNode; hair?: (p: Pose) => React.ReactNode; face?: (p: Pose) => React.ReactNode; costume?: (p: Pose) => React.ReactNode;
 };
 
@@ -108,10 +108,11 @@ const ArmPiece: React.FC<{ s: Spec; a: Arm; side: number }> = ({ s, a, side }) =
         <Cut d={`${oval(0, 0, 23, 24)}`} fill={s.skin} lift={3} />
         <Cut d={oval(-16, -8, 9, 13)} fill={s.skin} lift={2} />
       </g>
-      <Cut d="M-22,-16 Q0,-26 22,-16 L25,50 L-25,50z" fill={s.sleeve} lift={4} />
-      {s.cuff && <Cut d={rect(-27, 40, 54, 14, 5)} fill={s.cuff} lift={2} />}
+      <Cut d={s.shortSleeve ? "M-18,-16 Q0,-24 18,-16 L17,56 L-17,56z" : "M-22,-16 Q0,-26 22,-16 L25,50 L-25,50z"} fill={s.shortSleeve ? s.skin : s.sleeve} lift={4} />
+      {s.cuff && !s.shortSleeve && <Cut d={rect(-27, 40, 54, 14, 5)} fill={s.cuff} lift={2} />}
     </g>
-    <Cut d="M-25,-8 Q0,-32 25,-8 L23,62 Q0,76 -23,62z" fill={s.sleeve} lift={4} />
+    <Cut d={s.shortSleeve ? "M-26,-8 Q0,-32 26,-8 L29,62 Q0,70 -29,62z" : "M-25,-8 Q0,-32 25,-8 L23,62 Q0,76 -23,62z"} fill={s.sleeve} lift={4} />
+    {s.shortSleeve && <path d="M-28,46 Q0,54 28,46 M-29,56 Q0,64 29,56" fill="none" stroke={s.shortSleeve} strokeWidth={4} />}
   </g>
 );
 
