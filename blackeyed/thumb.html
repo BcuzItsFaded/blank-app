@@ -1,11 +1,26 @@
 <!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="1080" height="1920"></canvas>
 <script src="../havana/engine.js"></script><script src="../havana/shots.js"></script><script src="../christmas/creatures.js"></script><script src="../christmas/places.js"></script><script src="kids.js"></script>
 <script>
-// thumbnails: frame(1) = 1080x1920 cover, frame(2) = 1920x1080
+// thumbnails: frame(1) = 1080x1920, frame(2) = 1920x1080, frame(3) = Instagram cover
 function setTiming(){}
 function kid(a, b, s, r, who){ x.save(); x.translate(a, b); x.rotate(r); x.scale(s, s); blob([[-380, 900], [-330, 360], [-120, 230], [120, 230], [330, 360], [380, 900]], LOOK[who].hood); glow(0, 330, 220, '0,0,0', .5); childFace(.6, { who, hood: 1, black: 1 }); x.restore(); }
 function title(s, y, f, wide, cx, col){ x.textAlign = 'center'; x.lineJoin = 'round'; x.font = `bold ${f}px Georgia, serif`; const m = x.measureText(s).width; if (m > wide) f *= wide / m; x.font = `bold ${f}px Georgia, serif`; x.save(); x.shadowColor = 'rgba(255,20,20,.85)'; x.shadowBlur = 55; x.strokeStyle = '#0c0206'; x.lineWidth = f * .2; x.strokeText(s, cx, y); x.restore(); x.strokeStyle = '#0c0206'; x.lineWidth = f * .17; x.strokeText(s, cx, y); x.fillStyle = col; x.fillText(s, cx, y); }
+// 3 = Instagram cover: a door opened on the two of them; everything that matters sits inside y 285..1635 (the feed crop)
+function cover(){
+  cv.width = 1080; cv.height = 1920; x = main;
+  fill(grad(0, 1920, [[0, '#070512'], [.45, '#3a0d1c'], [.75, '#1a0a1e'], [1, '#050308']]), 0, 0, 1080, 1920); glow(560, 930, 760, '215,30,40', .55); moon(850, 800, 90, .35);
+  kid(790, 1020, 1.04, .07, 1); kid(440, 1150, 1.42, -.05, 0);
+  [[360, 1134], [520, 1121], [735, 1008], [850, 1017]].forEach(([a, b]) => glow(a, b, 46, '255,30,30', .32));
+  // the doorway we are looking out of
+  poly([[0, 0], [150, 120], [150, 1800], [0, 1920]], '#1c1012'); poly([[1080, 0], [990, 120], [990, 1800], [1080, 1920]], '#120a0c'); line([[150, 120], [150, 1800]], 'rgba(255,150,90,.55)', 7); line([[990, 120], [990, 1800]], 'rgba(255,90,90,.35)', 5);
+  oval(92, 1300, 34, 34, '#b8904a'); glow(92, 1300, 100, '255,205,130', .4);
+  smallHand(150, 1420, 3.1, -.2, '#d8cbc8'); taper([[-60, 1560], [60, 1470], [150, 1420]], 150, 70, '#2a303d');          // small fingers curling round the frame
+  fill(grad(230, 860, [[0, 'rgba(3,2,8,.9)'], [.75, 'rgba(3,2,8,.75)'], [1, 'rgba(3,2,8,0)']]), 0, 0, 1080, 860); fill(grad(1430, 1920, [[0, 'rgba(3,2,8,0)'], [.4, 'rgba(3,2,8,.92)'], [1, '#030208']]), 0, 1430, 1080, 490);
+  title('NEVER LET', 475, 220, 930, 540, '#fbfbff'); title('THEM IN', 710, 250, 930, 540, '#ff2a20');
+  x.font = 'bold 62px Georgia, serif'; x.lineWidth = 11; x.strokeStyle = '#0c0206'; x.strokeText('Would you open the door?', 540, 1590); x.fillStyle = '#ffffff'; x.fillText('Would you open the door?', 540, 1590);
+}
 function frame(n){
+  if (n === 3){ cover(); return cv.toDataURL('image/jpeg', .95); }
   const tall = n < 2, w = tall ? 1080 : 1920, h = tall ? 1920 : 1080; cv.width = w; cv.height = h; x = main;
   fill(grad(0, h, [[0, '#03040c'], [.5, '#17204a'], [1, '#06060e']]), 0, 0, w, h); glow(w / 2, h * .45, h * .55, '150,30,45', .45);
   if (tall){ kid(770, 900, 1.12, .05, 1); kid(430, 1110, 1.5, -.04, 0); fill(grad(0, 640, [[0, 'rgba(3,2,8,.92)'], [.72, 'rgba(3,2,8,.55)'], [1, 'rgba(3,2,8,0)']]), 0, 0, w, 640); fill(grad(1480, h, [[0, 'rgba(3,2,8,0)'], [1, 'rgba(3,2,8,.95)']]), 0, 1480, w, 440);
