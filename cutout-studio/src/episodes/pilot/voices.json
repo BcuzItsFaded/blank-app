@@ -168,9 +168,9 @@
   "file": "pilot/vo/n01.mp3",
   "bleeps": [],
   "start": 0.167,
-  "end": 4.083,
-  "gain": 1.351,
-  "mouth": "XXOFOFEOBOBMXXXXXXXXXXXXXOEAEAOAAFXAAOEBBMBOBFEBMXXXXXXXXXXXXX"
+  "end": 4.417,
+  "gain": 1.306,
+  "mouth": "XXOFOFBABOOAABMFEXXXXXXXXXXXXOEAEBOBAFEAAOBEBBMOBFEMMXXXXXXXXXXXXX"
  },
  "n02": {
   "file": "pilot/vo/n02.mp3",
@@ -232,9 +232,9 @@
   "file": "pilot/vo/n09.mp3",
   "bleeps": [],
   "start": 0.167,
-  "end": 3.5,
-  "gain": 1.402,
-  "mouth": "XXBOAABFBABFAAOAXOEBOOMBAFXAABEBMBMOEFEMMFXXXXXXXXXXX"
+  "end": 3.583,
+  "gain": 1.405,
+  "mouth": "XXBOABOFBAOAAOOAAOBBOOEOBMAFXAABEBMBOOBFMMMXXXXXXXXXXXX"
  },
  "n10": {
   "file": "pilot/vo/n10.mp3",

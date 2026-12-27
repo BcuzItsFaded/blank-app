@@ -100,7 +100,7 @@ const peek = (c: Ctx) => {
     <g>{[[1530, 790, 24], [1562, 776, 30], [1594, 792, 22], [1554, 806, 24]].map(([x, y, r], i) => <Cut key={i} d={oval(x + (flip(t + i * 0.1, 6) ? 3 : -3), y, r, r * 0.8)} fill="#fbfaf4" lift={3} />)}{[...Array(6)].map((_, i) => { const p = (t * 0.6 + rnd(i)) % 1; return <g key={i} transform={`translate(${1500 + rnd(i + 4) * 130 + Math.sin(p * 6 + i) * 16} ${780 - p * 260})`}><path d={oval(0, 0, 9 + rnd(i) * 9)} fill="#fff" opacity={0.45} /><path d={oval(0, 0, 9 + rnd(i) * 9)} fill="none" stroke="#fff" strokeWidth={3} /></g>; })}</g>
   </BcuzShop>;
 };
-/** Shear Luck, without a single customer. */
+/** The shop, without a single customer. */
 const dump = (c: Ctx) => {
   const { b, t, T } = c, id = b.id, wx = id === "noon" ? lerp(1040, 800, ramp(t, 1.2, 3.5)) : id === "bossGo" ? (t < 1.9 ? lerp(800, 420, ramp(t, 0, 1.6)) : t < 2.9 ? 330 : lerp(330, -10, ramp(t, 2.9, 3.4))) : -400;
   const stop = id === "bossGo" && t > 1.9 && t < 2.9, v: Pose = { x: 1230, y: 932, turn: -0.5, mood: "sad", ...REST, ...say(c, "vince") }, d: Pose = { x: 980, y: 932, turn: -0.6, mood: "nervous", ...REST, ...say(c, "dez") };

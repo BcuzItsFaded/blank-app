@@ -9,6 +9,7 @@ import { Clippers, Tuft } from "../../rig/props";
 import { Barbershop, BarberChair, Exterior, WaitingChair } from "../../sets/Barbershop";
 import { BalloonHead, Classroom, Desk, Office, Room, Sunburst, VinceShop } from "../../sets/Places";
 import { DEZ, GUS, WALTER } from "../demo/cast";
+import { DEZ_FRESH, RASMID, VINCE_FRESH } from "../ep3/cast";
 import { ShopScene } from "../demo/Demo";
 import { direct } from "../demo/direction";
 import { voices } from "./beats";
@@ -40,17 +41,19 @@ const openStreet = (c: Ctx) => {
   </Exterior>;
 };
 
+/** The same three barbers open every episode. */
+const CREW = [VINCE_FRESH, RASMID, DEZ_FRESH];
 const title = ({ t, T, tall }: Ctx) => {
   const beat = 60 / 168, a = pop(t, 0.05, 0.3), z = pop(t, beat * 4, 0.3), up = (n: number) => (1 - pop(t, beat * n, 0.3)) * 700, stomp = t > beat * 13;
-  const y = tall ? -420 : -190, bob = Math.floor(t / beat) % 2 ? -14 : 0, base = tall ? 760 : 560, gap = tall ? 250 : 400;
+  const y = tall ? -420 : -190, bob = Math.floor(t / beat) % 2 ? -14 : 0, base = tall ? 760 : 560, gap = tall ? 325 : 400;
   const snip = Math.floor(t / beat) % 2 ? 30 : 9;
   return <g><Sunburst t={T} a="#1f8a8a" b="#2a9d97" />
-    <g transform={`translate(${tall ? 40 : 8} ${tall ? -790 : -225}) rotate(${tall ? 90 : 0}) scale(${tall ? 0.95 : 0.74})`}>{[-1, 1].map((k) => <g key={k} transform={`rotate(${k * snip})`}><Cut d={`M-10,0 L-16,-230 Q0,-270 16,-230 L10,0z`} fill="#c9ced6" lift={5} /><Cut d={oval(k * -40, 92, 42, 56)} fill="#d8402f" lift={5} /><path d={oval(k * -40, 92, 21, 32)} fill="#1f8a8a" /></g>)}<Cut d={oval(0, 0, 14)} fill="#f2c53d" /></g>
-    {tall ? <><g transform={`translate(0 ${y}) scale(${a})`}><Letters x={0} y={60} size={320} fill="#f2c53d" lift={16} rot={-3}>{SHOW.first}</Letters></g><g transform={`translate(0 ${y + 300}) scale(${z})`}><Letters x={0} y={60} size={325} fill="#fbf3de" lift={16} rot={2}>{SHOW.second}</Letters></g></>
-      : <><g transform={`translate(-445 ${y}) scale(${a})`}><Letters x={0} y={90} size={235} fill="#f2c53d" lift={14} rot={-3}>{SHOW.first}</Letters></g><g transform={`translate(475 ${y}) scale(${z})`}><Letters x={0} y={90} size={250} fill="#fbf3de" lift={14} rot={2}>{SHOW.second}</Letters></g></>}
-    <Character s={GUS} time={T} p={{ x: -gap, y: base + up(6) + bob, turn: 0.3, mood: stomp ? "shock" : "deadpan", ...REST, flags: { tuft: 0 }, scale: 1.05 }} />
-    <Character s={WALTER} time={T} p={{ x: gap, y: base + up(8) - bob, turn: -0.3, mood: stomp ? "shock" : "happy", seated: true, flags: { mowed: stomp }, scale: 1.05 }} />
-    <Character s={DEZ} time={T} p={{ x: 0, y: base + up(10) + bob, mood: stomp ? "nervous" : "proud", armL: arm(46, -92), armR: arm(60, 90, <Clippers on={t > beat * 11} t={t} />), scale: 1.15 }} />
+    <g transform={`translate(${tall ? 40 : SHOW.wide.scissors} ${tall ? -790 : -225}) rotate(${tall ? 90 : 0}) scale(${tall ? 0.95 : 0.74})`}>{[-1, 1].map((k) => <g key={k} transform={`rotate(${k * snip})`}><Cut d={`M-10,0 L-16,-230 Q0,-270 16,-230 L10,0z`} fill="#c9ced6" lift={5} /><Cut d={oval(k * -40, 92, 42, 56)} fill="#d8402f" lift={5} /><path d={oval(k * -40, 92, 21, 32)} fill="#1f8a8a" /></g>)}<Cut d={oval(0, 0, 14)} fill="#f2c53d" /></g>
+    {tall ? <><g transform={`translate(0 ${y}) scale(${a})`}><Letters x={0} y={60} size={SHOW.tall.first.size} fill="#f2c53d" lift={16} rot={-3}>{SHOW.first}</Letters></g><g transform={`translate(0 ${y + 300}) scale(${z})`}><Letters x={0} y={60} size={SHOW.tall.second.size} fill="#fbf3de" lift={16} rot={2}>{SHOW.second}</Letters></g></>
+      : <><g transform={`translate(${SHOW.wide.first.x} ${y}) scale(${a})`}><Letters x={0} y={90} size={SHOW.wide.first.size} fill="#f2c53d" lift={14} rot={-3}>{SHOW.first}</Letters></g><g transform={`translate(${SHOW.wide.second.x} ${y}) scale(${z})`}><Letters x={0} y={90} size={SHOW.wide.second.size} fill="#fbf3de" lift={14} rot={2}>{SHOW.second}</Letters></g></>}
+    <Character s={CREW[0]} time={T} p={{ x: -gap, y: base + up(6) + bob, turn: 0.3, mood: stomp ? "shock" : "deadpan", ...REST, scale: 1.05 }} />
+    <Character s={CREW[2]} time={T} p={{ x: gap, y: base + up(8) - bob, turn: -0.3, mood: stomp ? "shock" : "happy", ...REST, scale: 1.05 }} />
+    <Character s={CREW[1]} time={T} p={{ x: 0, y: base + up(10) + bob, mood: "smug", armL: arm(46, -92), armR: arm(tall ? 34 : 60, tall ? 112 : 90, <Clippers on={t > beat * 11} t={t} />), scale: 1.15 }} />
     {t > beat * 12 && <Pigeon x={tall ? 0 : 750} y={base - (tall ? 575 : 20)} scale={tall ? 1.3 : 1.9} dir={-1} t={T} />}
   </g>;
 };

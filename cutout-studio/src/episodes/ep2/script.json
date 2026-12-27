@@ -1,4 +1,4 @@
-{"title": "Shear Luck 2: The New Guy", "lines": [
+{"title": "Barely Barbers 2: The New Guy", "lines": [
  {"id": "n01", "speaker": "narrator", "text": "One week ago, Vince owned the best barbershop on this street.", "voice": "en-GB-OliverNeural", "rate": "-4%", "pitch": "-14Hz"},
  {"id": "n02", "speaker": "narrator", "text": "Now, he owns a box.", "voice": "en-GB-OliverNeural", "rate": "-4%", "pitch": "-14Hz"},
  {"id": "v01", "speaker": "vince", "text": "It's a nice box.", "voice": "en-US-SteffanNeural", "rate": "-4%", "pitch": "-6Hz"},

@@ -53,7 +53,7 @@ export const Room: React.FC<{ wall: string; stripe: string; t: number; weather: 
     {children}
   </g>
 );
-/** Next door. Drawn over the row of buildings beside Shear Luck. */
+/** Next door. Drawn over the row of buildings beside the shop. */
 export const VinceShop: React.FC<{ closed?: number; snow?: boolean }> = ({ closed, snow }) => (
   <g>
     <Cut d={rect(1660, 60, 940, 800)} fill="#3a3550" lift={10} /><Cut d={rect(1636, 36, 988, 40)} fill="#e8bf3a" lift={8} />

@@ -1,10 +1,10 @@
 {
- "title": "Shear Luck",
+ "title": "Barely Barbers",
  "lines": [
   {
    "id": "n01",
    "speaker": "narrator",
-   "text": "This is Shear Luck. The second best barbershop on this street.",
+   "text": "This is Barely Barbers. The second best barbershop on this street.",
    "voice": "en-GB-OliverNeural",
    "rate": "-4%",
    "pitch": "-14Hz"
@@ -228,7 +228,7 @@
   {
    "id": "n09",
    "speaker": "narrator",
-   "text": "And that is how Shear Luck became the best barbershop on this street.",
+   "text": "And that is how Barely Barbers became the best barbershop on this street.",
    "voice": "en-GB-OliverNeural",
    "rate": "-4%",
    "pitch": "-14Hz"

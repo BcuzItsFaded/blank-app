@@ -1,4 +1,4 @@
-{"title": "Shear Luck 4: The Newest Guy", "lines": [
+{"title": "Barely Barbers 4: The Newest Guy", "lines": [
  {"id": "n01", "speaker": "narrator", "text": "Because On Point was the best barbershop on the street.", "voice": "en-GB-OliverNeural", "rate": "-4%", "pitch": "-14Hz"},
  {"id": "r01", "speaker": "rasmid", "text": "Dez. How many things did you plug in, vato?", "voice": "en-US-AndrewMultilingualNeural", "rate": "+0%", "pitch": "-6Hz"},
  {"id": "d01", "speaker": "dez", "text": "All of them.", "voice": "en-US-BrianNeural", "rate": "+8%", "pitch": "+30Hz"},
