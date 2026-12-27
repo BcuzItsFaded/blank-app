@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../havana/engine.js"></script><script src="../havana/shots.js"></script><script src="../christmas/creatures.js"></script><script src="../christmas/places.js"></script><script src="people.js"></script>
+<script>
+// thumbnails: frame(1) = 9:16 (title and face sit inside y 285..1635, the Instagram feed crop), frame(2) = 1920x1080
+function setTiming(){}
+function title(s, px, y, f, wide, fillStyle){ x.font = `bold ${f}px Georgia, serif`; const w = x.measureText(s).width; if (w > wide) x.font = `bold ${f * wide / w}px Georgia, serif`; x.textAlign = 'center'; x.lineJoin = 'round'; x.save(); x.shadowColor = 'rgba(255,40,20,.85)'; x.shadowBlur = 46; x.strokeStyle = '#0d0305'; x.lineWidth = f * .17; x.strokeText(s, px, y); x.restore(); x.strokeStyle = '#0d0305'; x.lineWidth = f * .11; x.strokeText(s, px, y); x.fillStyle = fillStyle; x.fillText(s, px, y); }
+const gold = (a, b) => grad(a, b, [[0, '#fff6d8'], [.5, '#ffb02e'], [1, '#e0311f']]);
+function backdrop(w, h, gx, gy){ x.fillStyle = '#0a0612'; x.fillRect(0, 0, w, h); const g = x.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * .62); g.addColorStop(0, 'rgba(200,50,25,.75)'); g.addColorStop(1, 'rgba(200,50,25,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }
+function beast(px, py, s){ x.save(); x.translate(px, py); x.scale(s, s); taper([[-190, 470], [-150, 250], [-60, 190]], 130, 90, '#5d3a1f'); taper([[190, 470], [150, 250], [60, 190]], 130, 90, '#5d3a1f'); chichiHead(1.3, { glow: 1, mouth: .72 }); x.restore(); }
+function frame(n){
+  x = main;
+  if (n === 1){
+    cv.width = 1080; cv.height = 1920; backdrop(1080, 1920, 540, 1090); moon(900, 250, 70, .3); palm(30, 1500, 900, 1, '#07040c', 3); palm(1060, 1450, 760, 1, '#07040c', 7);
+    beast(540, 1085, 2.55);
+    fill(grad(280, 800, [[0, 'rgba(6,3,10,.94)'], [.7, 'rgba(6,3,10,.6)'], [1, 'rgba(6,3,10,0)']]), 0, 0, 1080, 800); fill(grad(1420, 1920, [[0, 'rgba(6,3,10,0)'], [.35, 'rgba(6,3,10,.9)'], [1, '#05030a']]), 0, 1420, 1080, 500);
+    title('NEVER FEED IT', 540, 440, 140, 940, '#ffffff'); title('AFTER MIDNIGHT', 540, 600, 130, 960, gold(490, 610));
+    title('EL CHICHIRICÚ', 540, 1590, 92, 940, gold(1520, 1600));
+  } else {
+    cv.width = 1920; cv.height = 1080; backdrop(1920, 1080, 1440, 560); moon(1010, 170, 56, .3); palm(980, 1120, 620, 1, '#07040c', 3); palm(1900, 1100, 780, 1, '#07040c', 7);
+    beast(1450, 620, 2.05);
+    title('NEVER', 560, 300, 210, 900, '#ffffff'); title('FEED IT', 560, 520, 210, 900, '#ffffff'); title('AFTER', 560, 745, 190, 900, gold(580, 760)); title('MIDNIGHT', 560, 945, 190, 940, gold(780, 960));
+    title('El Chichiricú', 1450, 1040, 72, 700, '#ffe9c0');
+  }
+  return cv.toDataURL('image/jpeg', .95);
+}
+</script></body></html>
