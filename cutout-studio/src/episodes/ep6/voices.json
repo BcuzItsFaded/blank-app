@@ -1,0 +1,321 @@
+{
+ "d01": {
+  "file": "ep6/vo/d01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.667,
+  "gain": 0.899,
+  "mouth": "XXBAABAAXXXXXXXXXXXXXXX"
+ },
+ "d02": {
+  "file": "ep6/vo/d02.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 1.083,
+  "gain": 0.847,
+  "mouth": "XXXBEOOAOBBMMXXXXXXXXXX"
+ },
+ "d03": {
+  "file": "ep6/vo/d03.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 1.333,
+  "gain": 0.827,
+  "mouth": "XXXAAOXXXXXAABOMXXXXXXX"
+ },
+ "d04": {
+  "file": "ep6/vo/d04.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 0.833,
+  "gain": 0.947,
+  "mouth": "XXXBAAMAAOXXXXXXXXXXXXX"
+ },
+ "d05": {
+  "file": "ep6/vo/d05.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 0.833,
+  "gain": 0.974,
+  "mouth": "XXXOABEOBMXXXXXXXXXXXXX"
+ },
+ "d06": {
+  "file": "ep6/vo/d06.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.583,
+  "gain": 1.022,
+  "mouth": "XXOABBMOOMOOMOOBOOMXXXX"
+ },
+ "d07": {
+  "file": "ep6/vo/d07.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.417,
+  "gain": 0.771,
+  "mouth": "XXMABAOXXXXXAOEOOXXXXXX"
+ },
+ "d08": {
+  "file": "ep6/vo/d08.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.25,
+  "gain": 0.802,
+  "mouth": "XXOABAOAAFAOMXXXXXBEAABOOMOXXXXX"
+ },
+ "d09": {
+  "file": "ep6/censored/d09.wav",
+  "bleeps": [
+   [
+    0.679,
+    1.003
+   ]
+  ],
+  "start": 0.167,
+  "end": 1.417,
+  "gain": 0.867,
+  "mouth": "XXMEOOAAOAAOOMEBMXXXXXX"
+ },
+ "d10": {
+  "file": "ep6/vo/d10.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 0.75,
+  "gain": 0.901,
+  "mouth": "XXXOEAEOOXXXXXXXXXXXXXX"
+ },
+ "g01": {
+  "file": "ep6/vo/g01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.833,
+  "gain": 1.052,
+  "mouth": "XXMAOAOABMXXXXXXXXXXXXBOOFEOOMOOMMXXXXXXXXXXXX"
+ },
+ "h01": {
+  "file": "ep6/vo/h01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 3.25,
+  "gain": 1.329,
+  "mouth": "XXAEEBMAABEBAAEFEXXXXXXXXXXBOAEEBBMAEMEXXXXXXXXXXX"
+ },
+ "m01": {
+  "file": "ep6/vo/m01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.167,
+  "gain": 1.25,
+  "mouth": "XXAMAOABBMXMOAOOAOAAOAOBEMXXXXXXXXXXX"
+ },
+ "n01": {
+  "file": "ep6/vo/n01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.5,
+  "gain": 1.249,
+  "mouth": "XXAOEAAOXXMABAAOAFOBAOOFBMEMXFXXXXXXXXXXXX"
+ },
+ "r01": {
+  "file": "ep6/vo/r01.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.667,
+  "gain": 1.313,
+  "mouth": "XOAFEAAOXXXXXXXXXXXXXXX"
+ },
+ "r02": {
+  "file": "ep6/censored/r02.wav",
+  "bleeps": [
+   [
+    4.112,
+    4.675
+   ]
+  ],
+  "start": 0.083,
+  "end": 5.083,
+  "gain": 1.316,
+  "mouth": "XOAOOMXXOFOFEBAFOEEABMXXXXXBAOMFEFXXXXXOAOEFAAOOEFXXOAOOMOEMMXXXXXX"
+ },
+ "r03": {
+  "file": "ep6/vo/r03.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 2.0,
+  "gain": 1.02,
+  "mouth": "XMBEBXXXXXXAABAOOBABMBMMXXXXXX"
+ },
+ "r04": {
+  "file": "ep6/vo/r04.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.917,
+  "gain": 1.323,
+  "mouth": "XEOOAAMOOFEXXXXXXXXXXXX"
+ },
+ "r05": {
+  "file": "ep6/vo/r05.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.583,
+  "gain": 1.23,
+  "mouth": "XBBMMOOEOMXXXXBAOOMXXXXX"
+ },
+ "r06": {
+  "file": "ep6/vo/r06.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 2.0,
+  "gain": 1.123,
+  "mouth": "XOOAOAOEMFEXXXXXOOAOOBXMXXXXXX"
+ },
+ "r07": {
+  "file": "ep6/vo/r07.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.75,
+  "gain": 1.111,
+  "mouth": "XXAOABXXXXXOOAMOOMBBMXXXXX"
+ },
+ "r08": {
+  "file": "ep6/vo/r08.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.667,
+  "gain": 1.549,
+  "mouth": "XAOAEABMXXXXXXXXXXXXXXX"
+ },
+ "r09": {
+  "file": "ep6/vo/r09.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.5,
+  "gain": 1.147,
+  "mouth": "XOOMOAOEAAMABFAABMXXXXX"
+ },
+ "r10": {
+  "file": "ep6/vo/r10.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.167,
+  "gain": 1.178,
+  "mouth": "XXEOAABOMXMAAOXXXXXXAABMMMXXXX"
+ },
+ "r11": {
+  "file": "ep6/censored/r11.wav",
+  "bleeps": [
+   [
+    1.425,
+    1.863
+   ]
+  ],
+  "start": 0.083,
+  "end": 2.5,
+  "gain": 1.167,
+  "mouth": "XBAABBABMXXXXXXOEOXBAOOMBFXBBMXXXXX"
+ },
+ "r12": {
+  "file": "ep6/vo/r12.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.667,
+  "gain": 1.492,
+  "mouth": "XEOAAOEFXXXXXXXXXXXXXXX"
+ },
+ "r13": {
+  "file": "ep6/vo/r13.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.5,
+  "gain": 1.254,
+  "mouth": "XBAAOXXXXMOOAOOMMMXXXXX"
+ },
+ "r14": {
+  "file": "ep6/vo/r14.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.75,
+  "gain": 1.163,
+  "mouth": "XXAEMXXXXMOOABOBEXBBMXXXXXX"
+ },
+ "v01": {
+  "file": "ep6/vo/v01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.167,
+  "gain": 0.847,
+  "mouth": "XXMAOOMXXXXXXXXXOOAABOOMOOXXXXXXXXXXXX"
+ },
+ "v02": {
+  "file": "ep6/vo/v02.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.833,
+  "gain": 1.283,
+  "mouth": "XXOAOFAABMXXXXXXXXXXXXX"
+ },
+ "v03": {
+  "file": "ep6/vo/v03.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 3.25,
+  "gain": 1.177,
+  "mouth": "XXOAOFEAMBOOMBOBBXXXXXXXXXXXBOAAOOMBABMXXXXXXXXXXXX"
+ },
+ "v04": {
+  "file": "ep6/vo/v04.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.083,
+  "gain": 0.924,
+  "mouth": "XXOOAAMOOMMAOXXXXXXXXXXXXX"
+ },
+ "v05": {
+  "file": "ep6/vo/v05.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.25,
+  "gain": 1.015,
+  "mouth": "XXEOEMOOMMXXXXXXXXXOAOOMABMXXXXXXXXXXX"
+ },
+ "v06": {
+  "file": "ep6/vo/v06.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.167,
+  "gain": 1.115,
+  "mouth": "XXOAEOMXXXXXXXXXXAOBMOOEOMXXXXXXXXXXX"
+ },
+ "v07": {
+  "file": "ep6/vo/v07.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 3.667,
+  "gain": 1.114,
+  "mouth": "XXAAEFAOMAOOBBOAMXXXXXXXXXXXOOAABOOMOOAXMBABXXXXXXXXXXXX"
+ },
+ "v08": {
+  "file": "ep6/vo/v08.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.417,
+  "gain": 0.86,
+  "mouth": "XXOOAAOAAOOMOOMFEXXXXXXXXXXX"
+ },
+ "v09": {
+  "file": "ep6/vo/v09.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 3.167,
+  "gain": 1.079,
+  "mouth": "XXOAOFBABMXXXXXXXXXOOMOAOAAOOMBOXBOFEFXXXXXXXXXXX"
+ },
+ "w01": {
+  "file": "ep6/vo/w01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.5,
+  "gain": 1.434,
+  "mouth": "XXOAABMMXXXXXXXXAAMEEBEOOXAABMXXXXXXXXXXXXX"
+ }
+}
