@@ -10,6 +10,7 @@ A paper-cutout sitcom engine: Remotion, React, TypeScript and SVG puppets. All c
 - `src/episodes/ep5`: "Five Minutes to Close", episode 5. A dad wants "just a quick one" and brings his four kids. Sounds from `tools/make_closing.py`.
 - `src/episodes/ep6`: "The One-Star Review", episode 6. The barbers turn detective. The interview room, phone and corkboard are in `src/sets/Precinct.tsx`.
 - `src/episodes/ep7`: "The Naughty List", the Christmas special. Decorations, tree and sleigh are in `src/sets/Christmas.tsx`; music and sounds come from `tools/make_christmas.py`.
+- `src/episodes/ep8`: "The Edgars Takeover". Published as episode 7, because folder `ep7` is the Christmas special.
 - `src/episodes/demo`: "Little Off The Top", the original haircut sketch, which the pilot reuses.
 
 ## Run it
