@@ -63,6 +63,7 @@ a, b = span["wrong"]; [heart(x, .22) for x in np.arange(a, b, .91)]; swell(b, 1.
 x, gap = 46.4, .92
 while x < 56.6: heart(x, .26 + (x - 46) * .012); x += gap; gap = max(.46, gap * .945)
 for k in TAPS: knock(k, .30)
+knock(4.45, .07); [hit(4.42 + i * .07, burst(.025, 1500, 5000), .05, .3) for i in range(5)]                   # the handle turns
 whisper(51.9, 1, .11, -.55); whisper(54.4, 0, .12, .55)
 swell(EYES, 1.3, .17); sting(EYES, .28, 330)
 for x in (59.6, 61.0, 63.1): hit(x, note(46, 1.2, 3.2, ((1, 1), (2.01, .3))), .26)
@@ -83,9 +84,9 @@ a, b = span["demons"]; u = np.arange(int(SR * 2.3)) / SR; g = np.tanh(sum(np.sin
 a, b = span["ghosts"]; u = np.arange(int(SR * 1.5)) / SR; hit(a, np.sin(TAU * np.cumsum(520 + 90 * np.sin(TAU * 1.1 * u)) / SR) * np.hanning(len(u)), .035, -.3)
 a, b = span["aliens"]; u = np.arange(int(SR * 1.45)) / SR; hit(a, np.sin(TAU * np.cumsum(700 + 260 * np.sin(TAU * 2.2 * u)) / SR + 2 * np.sin(TAU * 7 * u)) * np.minimum(1, u * 8) * np.minimum(1, (1.45 - u) * 8), .04, .3)
 a, b = span["mask"]; [hit(a + .25 + i * .12, burst(.07, 700, 5000), .10 * (1 - i * .05), rng.uniform(-.4, .4)) for i in range(11)]; hit(a + 1.1, note(50, 1.4, 2.4), .25)
-a, b = span["skeptic"]; [hit(x, burst(.35, 2000, 7000), .03, .3) for x in (a + .3, a + 2.1, a + 3.9)]
+a, b = span["skeptic"]; [hit(x, burst(.22, 1500, 6000), .045, -.4) for x in np.arange(a + .5, b - .5, .8)]; [hit(x, burst(.35, 2000, 7000), .03, .3) for x in (a + .3, a + 2.1, a + 3.9)]
 for x in np.arange(a, b, 1.0): hit(x, note(1900, .04, 80), .035, -.4)
-a, b = span["evidence"]; hit(a + 1.6, burst(.25, 60, 2500), .40); hit(a + 1.6, note(75, .7, 7), .3)
+a, b = span["evidence"]; [hit(a + .12 + i * .17, burst(.09, 200, 2500), .09) for i in range(4)]; hit(a + 1.6, burst(.25, 60, 2500), .40); hit(a + 1.6, note(75, .7, 7), .3)
 # the ending
 a, b = span["bed"]
 for k in SLOW: knock(k, .60)

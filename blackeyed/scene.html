@@ -34,7 +34,7 @@ function balance(text, max){          // one line, or two of similar width: neve
   return best;
 }
 function render(T){
-  const XF = 0.5;
+  const XF = 0.3;                                  // short, so two big faces never sit on top of each other
   let i = 0; while (i < SHOTS.length - 1 && T >= SHOTS[i + 1][0]) i++;
   const draw = (n, alpha) => {
     const a = SHOTS[n][0], b = n + 1 < SHOTS.length ? SHOTS[n + 1][0] : END;
