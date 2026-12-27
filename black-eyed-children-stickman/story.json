@@ -1,0 +1,315 @@
+{
+ "dur": 135.05,
+ "vo": [
+  {
+   "id": "N01",
+   "t": 2.0,
+   "dur": 3.854,
+   "text": "Imagine hearing a knock at your front door in the middle of the night.",
+   "spk": "N"
+  },
+  {
+   "id": "N02",
+   "t": 6.3,
+   "dur": 5.709,
+   "text": "Two children are standing outside. They’re pale, strangely calm and asking to come inside.",
+   "spk": "N"
+  },
+  {
+   "id": "N03",
+   "t": 12.41,
+   "dur": 3.404,
+   "text": "But when they finally look up, you notice something horrifying.",
+   "spk": "N"
+  },
+  {
+   "id": "N04",
+   "t": 16.52,
+   "dur": 2.077,
+   "text": "Their eyes are completely black.",
+   "spk": "N"
+  },
+  {
+   "id": "N05",
+   "t": 19.59,
+   "dur": 10.8,
+   "text": "One of the earliest widely circulated accounts of the Black-Eyed Children came from journalist Brian Bethel, who shared his alleged encounter online in 1998.",
+   "spk": "N"
+  },
+  {
+   "id": "N06",
+   "t": 30.79,
+   "dur": 6.985,
+   "text": "In Abilene, Texas, Bethel claimed he was sitting inside his parked car when two young boys approached his window.",
+   "spk": "N"
+  },
+  {
+   "id": "N07",
+   "t": 38.13,
+   "dur": 5.579,
+   "text": "They said they wanted to watch a movie but had forgotten their money. They asked him for a ride home.",
+   "spk": "N"
+  },
+  {
+   "id": "N08",
+   "t": 44.11,
+   "dur": 2.628,
+   "text": "Something about them felt terribly wrong.",
+   "spk": "N"
+  },
+  {
+   "id": "N09",
+   "t": 47.34,
+   "dur": 4.018,
+   "text": "Bethel described experiencing an overwhelming sense of fear.",
+   "spk": "N"
+  },
+  {
+   "id": "N10",
+   "t": 51.7,
+   "dur": 5.771,
+   "text": "The boys insisted that he let them inside his car, reassuring him that they were just children.",
+   "spk": "N"
+  },
+  {
+   "id": "N11",
+   "t": 57.98,
+   "dur": 1.665,
+   "text": "Then he noticed their eyes.",
+   "spk": "N"
+  },
+  {
+   "id": "N12",
+   "t": 60.14,
+   "dur": 4.074,
+   "text": "No pupils. No white surrounding them. Just complete darkness.",
+   "spk": "N"
+  },
+  {
+   "id": "N13",
+   "t": 64.71,
+   "dur": 2.148,
+   "text": "Terrified, Bethel drove away.",
+   "spk": "N"
+  },
+  {
+   "id": "N14",
+   "t": 67.21,
+   "dur": 2.388,
+   "text": "But his story was only the beginning.",
+   "spk": "N"
+  },
+  {
+   "id": "N15",
+   "t": 70.2,
+   "dur": 3.97,
+   "text": "Over the years, similar stories appeared across internet forums.",
+   "spk": "N"
+  },
+  {
+   "id": "N16",
+   "t": 74.52,
+   "dur": 8.094,
+   "text": "People claimed mysterious children visited their homes, asking to use the telephone, escape the cold or wait for their parents.",
+   "spk": "N"
+  },
+  {
+   "id": "N17",
+   "t": 83.06,
+   "dur": 5.343,
+   "text": "Despite their innocent requests, many of these stories shared one disturbing detail.",
+   "spk": "N"
+  },
+  {
+   "id": "N18",
+   "t": 88.71,
+   "dur": 3.635,
+   "text": "The children supposedly needed permission before entering.",
+   "spk": "N"
+  },
+  {
+   "id": "N19",
+   "t": 93.14,
+   "dur": 7.486,
+   "text": "Some believe they’re demons. Others suggest they’re ghosts, extraterrestrial beings or something pretending to be human.",
+   "spk": "N"
+  },
+  {
+   "id": "N20",
+   "t": 101.13,
+   "dur": 6.215,
+   "text": "Skeptics believe the encounters are fictional stories influenced by earlier supernatural legends.",
+   "spk": "N"
+  },
+  {
+   "id": "N21",
+   "t": 107.74,
+   "dur": 4.885,
+   "text": "To this day, no credible evidence has established that these creatures exist.",
+   "spk": "N"
+  },
+  {
+   "id": "N22",
+   "t": 113.53,
+   "dur": 3.261,
+   "text": "But imagine waking up tonight to three slow knocks.",
+   "spk": "N"
+  },
+  {
+   "id": "N23",
+   "t": 118.89,
+   "dur": 3.766,
+   "text": "You open your curtains and see two children staring back at you.",
+   "spk": "N"
+  },
+  {
+   "id": "N24",
+   "t": 123.06,
+   "dur": 1.153,
+   "text": "One whispers…",
+   "spk": "N"
+  },
+  {
+   "id": "N25",
+   "t": 124.56,
+   "dur": 3.69,
+   "text": "“We can’t come inside unless you say yes.”",
+   "spk": "F"
+  },
+  {
+   "id": "N26",
+   "t": 130.15,
+   "dur": 1.599,
+   "text": "Would you open the door?",
+   "spk": "N"
+  }
+ ],
+ "scenes": [
+  [
+   "hall",
+   0
+  ],
+  [
+   "porch",
+   6.05
+  ],
+  [
+   "lookup",
+   12.16
+  ],
+  [
+   "online",
+   19.09
+  ],
+  [
+   "car",
+   30.54
+  ],
+  [
+   "movie",
+   37.93
+  ],
+  [
+   "wrong",
+   43.86
+  ],
+  [
+   "eyes",
+   57.68
+  ],
+  [
+   "drive",
+   64.51
+  ],
+  [
+   "forums",
+   69.85
+  ],
+  [
+   "homes",
+   74.32
+  ],
+  [
+   "permit",
+   82.81
+  ],
+  [
+   "what",
+   92.69
+  ],
+  [
+   "skeptic",
+   100.83
+  ],
+  [
+   "bed",
+   112.83
+  ],
+  [
+   "window",
+   118.59
+  ],
+  [
+   "final",
+   128.6
+  ]
+ ],
+ "T": {
+  "title": 0.5,
+  "knock1": 0.55,
+  "imagine": 2.0,
+  "two": 6.3,
+  "pale": 8.93,
+  "calm": 9.31,
+  "ask": 10.51,
+  "look": 13.4,
+  "black": 16.47,
+  "blackw": 18.06,
+  "early": 19.59,
+  "bethel": 25.98,
+  "y98": 29.85,
+  "alleged": 28.02,
+  "abilene": 30.84,
+  "sitting": 33.22,
+  "boys": 35.29,
+  "movie": 39.41,
+  "money": 40.63,
+  "ride": 42.86,
+  "wrong": 45.68,
+  "fear": 49.45,
+  "insist": 51.8,
+  "just": 56.42,
+  "noticed": 57.98,
+  "pupils": 60.14,
+  "white": 60.82,
+  "dark": 62.63,
+  "drove": 64.71,
+  "beginning": 67.21,
+  "forums": 70.2,
+  "phone": 78.94,
+  "cold": 79.84,
+  "parents": 81.05,
+  "homes": 76.65,
+  "shared": 87.16,
+  "permission": 90.5,
+  "demons": 94.3,
+  "ghosts": 96.23,
+  "aliens": 96.78,
+  "human": 98.47,
+  "skeptics": 101.13,
+  "earlier": 105.39,
+  "evidence": 108.46,
+  "knock3": 116.89,
+  "waking": 114.2,
+  "curtains": 119.03,
+  "see": 120.28,
+  "whisper": 123.06,
+  "say": 124.56,
+  "yes": 127.71,
+  "hush": 128.55,
+  "ask2": 130.15,
+  "handle": 132.1,
+  "fade": 133.65,
+  "end": 134.25
+ }
+}
