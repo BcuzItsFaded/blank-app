@@ -401,33 +401,33 @@
  "w01": {
   "file": "ep9/vo/w01.mp3",
   "bleeps": [],
-  "start": 0.167,
-  "end": 1.917,
-  "gain": 1.137,
-  "mouth": "XXAABOXXAAOAEMOMOOEOEOOXXXXXXXXXXX"
+  "start": 0.083,
+  "end": 3.417,
+  "gain": 1.092,
+  "mouth": "XMOOAMXXXOAAMXXXXXXXXXXMAABAAFOOMFAOOFBOOXXXXXXXXXX"
  },
  "w02": {
   "file": "ep9/vo/w02.mp3",
   "bleeps": [],
   "start": 0.167,
-  "end": 2.167,
-  "gain": 1.031,
-  "mouth": "XXABEAOABAAMBFOOMBOAAOBFAMXXXXXXXXXXX"
+  "end": 2.25,
+  "gain": 1.046,
+  "mouth": "XXOOABOAOAOAAMOOBOAOBAAOOFAXXXXXXXXXXX"
  },
  "w03": {
   "file": "ep9/vo/w03.mp3",
   "bleeps": [],
   "start": 0.167,
-  "end": 1.0,
-  "gain": 0.962,
-  "mouth": "XXOOXOOMOABOXXXXXXXXXXX"
+  "end": 1.583,
+  "gain": 1.001,
+  "mouth": "XXOOAOBMXXMOMAOOBOMXXXXXXXXXX"
  },
  "w04": {
   "file": "ep9/vo/w04.mp3",
   "bleeps": [],
   "start": 0.167,
-  "end": 2.083,
-  "gain": 1.084,
-  "mouth": "XXAAOOXXXBAABAOFOAOOAOBOMXXXXXXXXXXX"
+  "end": 3.333,
+  "gain": 1.023,
+  "mouth": "XXOAAFEOOMAOOMOXXXXXXXXXXAAFEAOOBOMXMOOMXXXXXXXXXX"
  }
 }
