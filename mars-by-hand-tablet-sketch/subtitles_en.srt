@@ -1,0 +1,391 @@
+1
+00:00:00,440 --> 00:00:02,888
+In 1965, NASA got
+
+2
+00:00:02,888 --> 00:00:05,314
+its first close-up picture of Mars.
+
+3
+00:00:05,314 --> 00:00:07,919
+And before the official photo was ready,
+
+4
+00:00:07,919 --> 00:00:09,521
+engineers were already looking
+
+5
+00:00:09,521 --> 00:00:11,924
+at a version they’d colored by hand.
+
+6
+00:00:11,924 --> 00:00:14,256
+They used paper strips, pastels,
+
+7
+00:00:14,256 --> 00:00:15,342
+and numbers sent back
+
+8
+00:00:15,342 --> 00:00:16,837
+by a spacecraft.
+
+9
+00:00:16,837 --> 00:00:18,820
+The wild part is how closely
+
+10
+00:00:18,820 --> 00:00:19,902
+their picture matched
+
+11
+00:00:19,902 --> 00:00:21,553
+the real thing.
+
+12
+00:00:21,553 --> 00:00:23,100
+Mariner 4 launched
+
+13
+00:00:23,100 --> 00:00:25,367
+in November 1964.
+
+14
+00:00:25,367 --> 00:00:27,152
+More than seven months later,
+
+15
+00:00:27,152 --> 00:00:30,420
+on July 14, 1965,
+
+16
+00:00:30,420 --> 00:00:32,105
+it flew past Mars
+
+17
+00:00:32,105 --> 00:00:33,689
+and aimed its television camera
+
+18
+00:00:33,689 --> 00:00:34,650
+at the planet.
+
+19
+00:00:34,650 --> 00:00:36,157
+At its closest point,
+
+20
+00:00:36,157 --> 00:00:37,542
+the spacecraft was still
+
+21
+00:00:37,542 --> 00:00:39,269
+more than six thousand miles
+
+22
+00:00:39,269 --> 00:00:40,653
+above the surface.
+
+23
+00:00:40,653 --> 00:00:42,889
+The camera’s pictures were recorded
+
+24
+00:00:42,889 --> 00:00:44,196
+as digital data.
+
+25
+00:00:44,196 --> 00:00:46,800
+To see Mars, the team back on Earth
+
+26
+00:00:46,800 --> 00:00:48,102
+had to turn those numbers
+
+27
+00:00:48,102 --> 00:00:49,703
+into an image.
+
+28
+00:00:49,703 --> 00:00:51,621
+Here’s what they were working with.
+
+29
+00:00:51,621 --> 00:00:52,584
+Each image was
+
+30
+00:00:52,584 --> 00:00:54,510
+two hundred pixels across
+
+31
+00:00:54,510 --> 00:00:56,494
+and two hundred pixels down.
+
+32
+00:00:56,494 --> 00:00:58,162
+Every pixel had a value
+
+33
+00:00:58,162 --> 00:00:59,247
+representing one of
+
+34
+00:00:59,247 --> 00:01:01,414
+sixty-four shades of gray.
+
+35
+00:01:01,414 --> 00:01:03,637
+And the spacecraft was sending data
+
+36
+00:01:03,637 --> 00:01:05,860
+at just over eight bits per second.
+
+37
+00:01:05,860 --> 00:01:08,224
+At that speed, the brightness numbers
+
+38
+00:01:08,224 --> 00:01:09,867
+for a single full frame
+
+39
+00:01:09,867 --> 00:01:12,772
+take roughly eight hours to transmit,
+
+40
+00:01:12,772 --> 00:01:13,974
+even before you count
+
+41
+00:01:13,974 --> 00:01:15,096
+the other information
+
+42
+00:01:15,096 --> 00:01:16,717
+traveling with them.
+
+43
+00:01:16,717 --> 00:01:18,701
+At the Jet Propulsion Laboratory
+
+44
+00:01:18,701 --> 00:01:20,064
+in Pasadena,
+
+45
+00:01:20,064 --> 00:01:21,827
+a machine printed out the numbers
+
+46
+00:01:21,827 --> 00:01:23,169
+as they came through.
+
+47
+00:01:23,169 --> 00:01:24,832
+The telecommunications team
+
+48
+00:01:24,832 --> 00:01:26,775
+cut the printout into strips
+
+49
+00:01:26,775 --> 00:01:29,088
+and mounted them side by side.
+
+50
+00:01:29,088 --> 00:01:31,163
+Then they made a color key.
+
+51
+00:01:31,163 --> 00:01:32,649
+A number in one range
+
+52
+00:01:32,649 --> 00:01:34,173
+got a light pastel.
+
+53
+00:01:34,173 --> 00:01:35,839
+A number in another range
+
+54
+00:01:35,839 --> 00:01:37,222
+got a darker one.
+
+55
+00:01:37,222 --> 00:01:39,450
+Follow that rule across the strips
+
+56
+00:01:39,450 --> 00:01:40,714
+and, little by little,
+
+57
+00:01:40,714 --> 00:01:42,939
+a picture starts to appear.
+
+58
+00:01:42,939 --> 00:01:44,891
+It was a paint-by-numbers kit
+
+59
+00:01:44,891 --> 00:01:45,615
+where the numbers
+
+60
+00:01:45,615 --> 00:01:47,602
+had come from Mars.
+
+61
+00:01:47,602 --> 00:01:48,693
+Look at the two versions
+
+62
+00:01:48,693 --> 00:01:50,103
+side by side.
+
+63
+00:01:50,103 --> 00:01:51,849
+In the hand-colored image,
+
+64
+00:01:51,849 --> 00:01:52,551
+you can pick out
+
+65
+00:01:52,551 --> 00:01:54,597
+the same curved edge of Mars
+
+66
+00:01:54,597 --> 00:01:56,402
+and the dark space beyond it.
+
+67
+00:01:56,402 --> 00:01:58,975
+The colors were chosen in Pasadena,
+
+68
+00:01:58,975 --> 00:01:59,779
+but that curve
+
+69
+00:01:59,779 --> 00:02:01,444
+came from the camera.
+
+70
+00:02:01,444 --> 00:02:03,409
+The official image was released
+
+71
+00:02:03,409 --> 00:02:04,931
+on July fifteenth.
+
+72
+00:02:04,931 --> 00:02:06,918
+Other frames from the flyby
+
+73
+00:02:06,918 --> 00:02:09,226
+revealed craters that resembled
+
+74
+00:02:09,226 --> 00:02:10,449
+ones on the Moon,
+
+75
+00:02:10,449 --> 00:02:12,796
+giving scientists their first close look
+
+76
+00:02:12,796 --> 00:02:13,999
+at a landscape
+
+77
+00:02:13,999 --> 00:02:15,463
+we’d only been able to study
+
+78
+00:02:15,463 --> 00:02:17,447
+from much farther away.
+
+79
+00:02:17,447 --> 00:02:19,470
+Today, you can put both versions
+
+80
+00:02:19,470 --> 00:02:20,771
+on your phone and swipe
+
+81
+00:02:20,771 --> 00:02:22,233
+between them in a second.
+
+82
+00:02:22,233 --> 00:02:23,722
+Watch the edge of the planet
+
+83
+00:02:23,722 --> 00:02:24,826
+as you switch.
+
+84
+00:02:24,826 --> 00:02:25,991
+The colors change,
+
+85
+00:02:25,991 --> 00:02:27,795
+but the shape stays put.
+
+86
+00:02:27,795 --> 00:02:29,425
+That’s what makes the paper version
+
+87
+00:02:29,425 --> 00:02:30,368
+so good.
+
+88
+00:02:30,368 --> 00:02:32,694
+Before the official picture was ready,
+
+89
+00:02:32,694 --> 00:02:34,097
+the team could take a list
+
+90
+00:02:34,097 --> 00:02:35,841
+of brightness measurements,
+
+91
+00:02:35,841 --> 00:02:37,665
+give each range a color,
+
+92
+00:02:37,665 --> 00:02:39,469
+and see the shape of another planet
+
+93
+00:02:39,469 --> 00:02:41,081
+emerge on a wall.
+
+94
+00:02:41,081 --> 00:02:42,465
+JPL still has
+
+95
+00:02:42,465 --> 00:02:45,230
+that hand-colored picture on display.
+
+96
+00:02:45,230 --> 00:02:47,880
+Follow WAIT RG… WHAT?! FACTS
+
+97
+00:02:47,880 --> 00:02:49,104
+for more true stories
+
+98
+00:02:49,104 --> 00:02:51,128
+that sound impossible.
