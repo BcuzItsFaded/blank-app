@@ -16,19 +16,24 @@ export const Cap: React.FC<{ turn: number }> = ({ turn }) => (
   </g>
 );
 const BEARD = "#2c2224", JERSEY = "#2352b8";
-/** Drawn from Rasmid himself: LA cap over a buzz fade, goatee, blue jersey over a white tee. */
+const HEAD = "M-106,-50 Q-100,-116 0,-118 Q100,-116 106,-50 L111,16 Q108,84 54,112 Q0,130 -54,112 Q-108,84 -111,16z";
+const FADE = ["#e3b795", "#c99c7f", "#a67c67", "#7d5b4e", "#543c38", "#37292a"];
+/** Drawn from Rasmid himself: buzz cut with a mid skin fade, full goatee, blue jersey over a white tee. flags.cap adds the LA cap. */
 export const RASMID: Spec = {
   id: "rasmid", seed: 83, skin: "#f3caa6", lid: "#d9a981", ear: "#e7b892",
-  head: "M-106,-50 Q-100,-116 0,-118 Q100,-116 106,-50 L111,16 Q108,84 54,112 Q0,130 -54,112 Q-108,84 -111,16z",
+  head: HEAD,
   brow: { fill: "#35282a", w: 62, h: 14 }, iris: "#5f371c", eyeGap: 42, eye: [34, 33], eyeY: -6, mouthY: 80, mouthScale: 0.8,
   nose: { d: "M-23,44 Q-27,28 -13,20 Q-9,8 0,8 Q9,8 13,20 Q27,28 23,44 Q0,53 -23,44z", fill: "#dfaa84" },
   body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: JERSEY, shoulder: [82, -200], sleeve: JERSEY, shortSleeve: "#fbf6e9", pants: "#6e6250", shoes: "#fbf6e9",
-  hair: (p) => { const t = p.turn ?? 0; return <g transform={`translate(${t * 10} 0)`}>
-    {/* the fade: skin at the ear, dark by the cap */}
-    {[-1, 1].map((k) => <g key={k}><path d={`M${k * 111},-4 L${k * 109},-28 L${k * 96},-28 L${k * 101},-4z`} fill="#c9977a" /><path d={`M${k * 109},-26 L${k * 107},-50 L${k * 91},-50 L${k * 96},-26z`} fill="#8a6354" /><path d={`M${k * 107},-48 L${k * 104},-82 L${k * 80},-82 L${k * 91},-48z`} fill="#3d2d2c" /></g>)}
-    <Cap turn={t} /></g>; },
-  /* goatee: a mustache that parts in the middle, thin down the sides, full at the chin */
-  face: () => <g><path fillRule="evenodd" d="M-3,55 Q-26,46 -46,60 Q-56,74 -53,98 Q-42,126 0,129 Q42,126 53,98 Q56,74 46,60 Q26,46 3,55 L0,60z M-39,80 Q-40,100 -22,107 Q0,111 22,107 Q40,100 39,80 Q36,66 0,65 Q-36,66 -39,80z" fill={BEARD} /><path d="M-13,105 Q0,99 13,105 L9,114 H-9z" fill={BEARD} /></g>,
+  hair: (p) => { const t = p.turn ?? 0; return <g>
+    {/* mid skin fade: bare to the temple, then a shade darker every step up to the buzz */}
+    <clipPath id="rasmid-head"><path d={HEAD} /></clipPath>
+    <g clipPath="url(#rasmid-head)"><g transform={`translate(${t * 10} 0)`}>{[-1, 1].map((k) => FADE.map((c, i) => <path key={`${k}${i}`} d={`M${k * 130},${-22 - i * 9} L${k * (99 - i * 2.6)},${-22 - i * 9} L${k * (95.5 - i * 2.6)},${-32 - i * 9} L${k * 130},${-32 - i * 9}z`} fill={c} />))}</g></g>
+    <g transform={`translate(${t * 10} 0)`}>{p.flags?.cap ? <Cap turn={t} /> : <g>
+      <Cut d="M-104,-70 C-104,-118 -58,-139 0,-139 C58,-139 104,-118 104,-70 L82,-70 L78,-86 Q70,-94 56,-96 Q0,-103 -56,-96 Q-70,-94 -78,-86 L-82,-70z" fill="#2b2124" lift={3} />
+      <path d={[...Array(44)].map((_, i) => `M${-84 + (i * 37) % 168},${-104 - ((i * 13) % 27) * (1 - Math.abs(-84 + (i * 37) % 168) / 130)} l1.5,-6`).join(" ")} stroke="#66514f" strokeWidth={2.6} strokeLinecap="round" /></g>}</g></g>; },
+  /* full goatee: a thick mustache that dips in the middle, joined to a heavy chin */
+  face: () => <path fillRule="evenodd" d="M0,54 Q-28,40 -52,55 Q-67,72 -64,102 Q-50,134 0,138 Q50,134 64,102 Q67,72 52,55 Q28,40 0,54z M-37,80 Q-38,98 -20,103 Q0,100 20,103 Q38,98 37,80 Q34,69 0,68 Q-34,69 -37,80z" fill={BEARD} />,
   costume: () => <g>
     <Cut d="M-46,-238 Q0,-250 46,-238 L4,-164 L-4,-164z" fill="#fbf6e9" lift={0} /><path d="M-34,-226 Q0,-206 34,-226" fill="none" stroke="#d9d2c0" strokeWidth={4} />
     <path d="M-52,-236 L0,-154 L52,-236" fill="none" stroke={JERSEY} strokeWidth={18} strokeLinejoin="round" /><path d="M-50,-234 L0,-156 L50,-234" fill="none" stroke="#fbf6e9" strokeWidth={7} strokeLinejoin="round" />
