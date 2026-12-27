@@ -22,7 +22,7 @@ export const BcuzShop: React.FC<{ t: number; doorOpen?: number; atWindow?: React
     <Cut d={rect(226, 206, 488, 388)} fill={GOLD} lift={8} /><clipPath id="bpane"><path d={rect(250, 230, 440, 340)} /></clipPath>
     <g clipPath="url(#bpane)"><rect x={250} y={230} width={440} height={340} fill="#a9dcec" /><path d="M250,470 V380 h100 v-60 h110 v90 h90 v-70 h140 v130z" fill="#d99a72" /><rect x={250} y={470} width={440} height={100} fill="#76727e" />{atWindow}<path d="M300,570 L400,230 h50 L350,570z" fill="#fff" opacity={0.16} /></g>
     {/* sign, big mirror, spotless station */}
-    <g transform="translate(850 300) rotate(-2)"><Cut d={rect(-104, -78, 208, 156, 10)} fill={INK} lift={7} /><Letters x={0} y={-22} size={38} fill={GOLD}>ASK</Letters><Letters x={0} y={18} size={38} fill="#fbf3de">FOR WHAT</Letters><Letters x={0} y={58} size={38} fill="#fbf3de">YOU WANT</Letters></g>
+    <g transform="translate(850 300) rotate(-2)"><Cut d={rect(-104, -78, 208, 156, 10)} fill="#fbf3de" lift={7} /><Letters x={0} y={-22} size={38} fill="#d8402f">ASK</Letters><Letters x={0} y={18} size={38} fill={INK}>FOR WHAT</Letters><Letters x={0} y={58} size={38} fill={INK}>YOU WANT</Letters></g>
     <Cut d={rect(1310, 196, 560, 380, 40)} fill={GOLD} lift={9} /><Cut d={rect(1334, 220, 512, 332, 24)} fill="#cfeaf0" lift={0} /><path d="M1420,552 L1540,220 h70 L1490,552z M1560,552 L1680,220 h24 L1584,552z" fill="#fff" opacity={0.5} />
     {[...Array(6)].map((_, i) => <Cut key={i} d={oval(1360 + i * 92, 208, 13)} fill="#fff3b8" lift={2} />)}
     <Letters x={1590} y={176} size={80} fill="#d8402f" lift={6} rot={-2}>ON POINT</Letters>

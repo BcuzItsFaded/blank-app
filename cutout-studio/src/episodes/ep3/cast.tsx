@@ -4,21 +4,22 @@ import { Cut, Letters, oval, rect } from "../../rig/Paper";
 import { DEZ, WALTER } from "../demo/cast";
 import { VINCE, WALTER_WORK } from "../pilot/cast";
 
-const BLUE = "#2467c9", INK = "#1d181d", GOLD = "#e8bf3a";
+const INK = "#1d181d", GOLD = "#e8bf3a";
 /** A plain blue ball cap, lettered in the show's own type. */
+const CAP = "#28252d";
 export const Cap: React.FC<{ turn: number }> = ({ turn }) => (
   <g>
-    <Cut d="M-114,-58 C-124,-150 -70,-206 0,-206 C70,-206 124,-150 114,-58 Q0,-82 -114,-58z" fill={BLUE} lift={7} />
-    <path d={`M${turn * 26},-204 Q${turn * 60},-140 ${turn * 44},-76 M${-56 + turn * 10},-186 Q${-82 + turn * 14},-130 ${-78 + turn * 16},-72 M${56 + turn * 10},-186 Q${82 + turn * 14},-130 ${78 + turn * 16},-72`} stroke="#1b51a3" strokeWidth={4} fill="none" />
-    <Cut d={oval(turn * 14, -206, 13, 9)} fill={BLUE} lift={3} />
+    <Cut d="M-114,-58 C-124,-150 -70,-206 0,-206 C70,-206 124,-150 114,-58 Q0,-82 -114,-58z" fill={CAP} lift={7} />
+    <path d={`M${turn * 26},-204 Q${turn * 60},-140 ${turn * 44},-76 M${-56 + turn * 10},-186 Q${-82 + turn * 14},-130 ${-78 + turn * 16},-72 M${56 + turn * 10},-186 Q${82 + turn * 14},-130 ${78 + turn * 16},-72`} stroke="#4a4652" strokeWidth={4} fill="none" />
+    <Cut d={oval(turn * 14, -206, 13, 9)} fill={CAP} lift={3} />
     <Letters x={turn * 42} y={-100} size={76} fill="#fbf6e9" lift={3}>LA</Letters>
-    <Cut d={`M${-112 + turn * 34},-64 Q${turn * 40},-96 ${112 + turn * 34},-64 L${124 + turn * 46},-52 Q${turn * 48},-74 ${-124 + turn * 46},-52z`} fill="#1f58b0" lift={9} />
+    <Cut d={`M${-112 + turn * 34},-64 Q${turn * 40},-96 ${112 + turn * 34},-64 L${124 + turn * 46},-52 Q${turn * 48},-74 ${-124 + turn * 46},-52z`} fill="#37333e" lift={9} />
   </g>
 );
 const BEARD = "#2c2224", JERSEY = "#2352b8", JACKET = "#26232b";
 const HEAD = "M-106,-50 Q-100,-116 0,-118 Q100,-116 106,-50 L111,16 Q108,84 54,112 Q0,130 -54,112 Q-108,84 -111,16z";
 const FADE = ["#e3b795", "#c99c7f", "#a67c67", "#7d5b4e", "#543c38", "#37292a"];
-/** Drawn from Rasmid himself: number 3 on top with a line up and mid skin fade, full goatee, open black barber jacket over a blue jersey and white tee. flags.cap adds the LA cap. */
+/** Drawn from Rasmid himself: number 3 on top with a line up and mid skin fade, full goatee, open black barber jacket over a blue jersey and white tee. He wears a black LA cap; flags.bare takes it off. */
 export const RASMID: Spec = {
   id: "rasmid", seed: 83, skin: "#f3caa6", lid: "#d9a981", ear: "#e7b892",
   head: HEAD,
@@ -29,7 +30,7 @@ export const RASMID: Spec = {
     {/* mid skin fade: bare to the temple, then a shade darker every step up to the buzz */}
     <clipPath id="rasmid-head"><path d={HEAD} /></clipPath>
     <g clipPath="url(#rasmid-head)"><g transform={`translate(${t * 10} 0)`}>{[-1, 1].map((k) => FADE.map((c, i) => <path key={`${k}${i}`} d={`M${k * 130},${-22 - i * 9} L${k * (99 - i * 2.6)},${-22 - i * 9} L${k * (95.5 - i * 2.6)},${-32 - i * 9} L${k * 130},${-32 - i * 9}z`} fill={c} />))}</g></g>
-    <g transform={`translate(${t * 10} 0)`}>{p.flags?.cap ? <Cap turn={t} /> : <g>
+    <g transform={`translate(${t * 10} 0)`}>{!p.flags?.bare ? <g transform="translate(0 -25)"><Cap turn={t} /></g> : <g>
       {/* a number 3 on top, lined up: straight across the front, square at the temples */}
       <Cut d="M-105,-66 L-105,-78 C-101,-116 -62,-130 0,-130 C62,-130 101,-116 105,-78 L105,-66 L83,-62 L80,-95 L-80,-95 L-83,-62z" fill="#2b2124" lift={3} />
       <path d={[...Array(110)].map((_, i) => { const x = -88 + ((i * 0.7549) % 1) * 176, top = 122 - 27 * (x / 100) ** 4, y = 98 + ((i * 0.5698) % 1) * (top - 102); return `M${x.toFixed(1)},${(-y).toFixed(1)} l${(x * 0.03).toFixed(1)},-3.5`; }).join(" ")} stroke="#5d4a49" strokeWidth={2.4} strokeLinecap="round" /></g>}</g></g>; },
