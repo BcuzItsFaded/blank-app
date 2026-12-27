@@ -2,6 +2,7 @@ import React from "react";
 import { Pose, Spec } from "../../rig/Character";
 import { Cut, Letters, oval, rect } from "../../rig/Paper";
 import { GUS } from "../demo/cast";
+import { RASMID } from "../ep3/cast";
 
 const shift = (p: Pose, node: React.ReactNode) => <g transform={`translate(${(p.turn ?? 0) * 10} 0)`}>{node}</g>;
 const nose = (fill: string) => ({ d: "M-14,34 Q-18,16 0,12 Q18,16 14,34 Q0,42 -14,34z", fill });
@@ -23,14 +24,18 @@ export const TASHA: Spec = { ...base, id: "tasha", seed: 193, skin: "#8a5335", l
   behindHead: () => <g>{[[-128, -70, 74], [128, -70, 74], [-94, -160, 78], [94, -160, 78], [0, -196, 84], [-140, 10, 50], [140, 10, 50]].map(([x, y, r], i) => <Cut key={i} d={oval(x, y, r, r)} fill="#241a1e" lift={4} />)}</g>,
   hair: (p) => shift(p, <g><Cut d="M-112,-30 Q-110,-130 0,-134 Q110,-130 112,-30 Q70,-84 0,-84 Q-70,-84 -112,-30z" fill="#241a1e" lift={3} /><Cut d="M-116,-58 Q-90,-120 0,-122 Q90,-120 116,-58 L108,-34 Q74,-92 0,-94 Q-74,-92 -108,-34z" fill="#f2c53d" lift={5} /><Hoops y={66} /></g>),
   face: () => <Lashes />, costume: () => <g><Cut d="M-40,-242 L0,-176 L40,-242z" fill="#8a5335" lift={0} /><path d="M-44,-240 L0,-170 L44,-240" fill="none" stroke="#f2c53d" strokeWidth={9} /><Cut d="M-128,-140 Q0,-114 128,-140 L132,-116 Q0,-90 -132,-116z" fill="#5f2a6c" lift={3} /><Cut d={rect(-20, -136, 40, 34, 6)} fill="#f2c53d" lift={3} /></g> };
-/** The one that got away. Hers is the laugh. */
-export const LUPITA: Spec = { ...base, id: "lupita", seed: 197, skin: "#d59a6e", lid: "#b8433f", lowLid: "#bd8258", ear: "#c4895f", brow: { fill: "#1f1517", w: 58, h: 10 }, iris: "#4a2814", nose: nose("#bf8259"),
-  bodyFill: "#c22f3a", sleeve: "#d59a6e", shoes: "#1f1517",
+/** Rasmid's wife. Sets off car alarms. */
+export const WIFE: Spec = { ...base, id: "wife", seed: 197, skin: "#d59a6e", lid: "#b8433f", lowLid: "#bd8258", ear: "#c4895f", brow: { fill: "#1f1517", w: 58, h: 10 }, iris: "#4a2814", nose: nose("#bf8259"),
+  head: "M-98,-40 Q-94,-110 0,-110 Q94,-110 98,-40 Q100,48 50,98 Q0,124 -50,98 Q-100,48 -98,-40z",
+  body: "M-58,-228 Q0,-246 58,-228 Q66,-180 46,-148 Q88,-104 84,-54 Q0,-40 -84,-54 Q-88,-104 -46,-148 Q-66,-180 -58,-228z", shoulder: [64, -202],
+  bodyFill: "#c22f3a", sleeve: "#d59a6e", pants: "#d59a6e", shoes: "#c22f3a",
   behindHead: () => <Cut d="M-146,176 C-184,60 -176,-176 0,-178 C176,-176 184,60 146,176 Q120,192 100,172 L104,96 H-104 L-100,172 Q-120,192 -146,176z" fill="#1f1517" lift={6} />,
   hair: (p) => shift(p, <g><Cut d="M-128,60 C-150,-50 -128,-168 10,-166 C130,-164 150,-50 128,60 L108,40 Q116,-40 60,-92 Q-20,-34 -100,-40 Q-112,0 -108,40z" fill="#1f1517" lift={7} /><path d="M-90,-80 Q-50,-138 20,-140 M60,-120 Q104,-90 112,-30" stroke="#5b4348" strokeWidth={8} fill="none" strokeLinecap="round" />
     <g transform="translate(-92 -96)">{[0, 72, 144, 216, 288].map((a) => <Cut key={a} d={oval(0, -17, 14, 18)} fill="#e8404c" lift={2} transform={`rotate(${a})`} />)}<circle r={9} fill="#f2c53d" /></g><Hoops y={66} /></g>),
   face: () => <g><Lashes /><circle cx={44} cy={58} r={5} fill="#5a2c1c" /></g>,
-  costume: () => <g><Cut d="M-100,-232 Q0,-254 100,-232 L118,-196 Q0,-158 -118,-196z" fill="#d59a6e" lift={0} /><Cut d="M-126,-206 Q-60,-160 0,-176 Q60,-160 126,-206 L134,-168 Q70,-128 0,-146 Q-70,-128 -134,-168z" fill="#8f1f2b" lift={4} /></g> };
+  costume: () => <g><Cut d="M-60,-232 Q0,-250 60,-232 L64,-206 Q0,-176 -64,-206z" fill="#d59a6e" lift={0} /><path d="M-44,-234 L-52,-196 M44,-234 L52,-196" stroke="#8f1f2b" strokeWidth={11} strokeLinecap="round" /><path d="M-26,-238 Q0,-198 26,-238" fill="none" stroke="#f2c53d" strokeWidth={6} /><Cut d="M-50,-158 Q0,-146 50,-158 L52,-138 Q0,-124 -52,-138z" fill="#f2c53d" lift={3} /></g> };
+/** Rasmid, letting you in on it. flags.wink shuts one eye. */
+export const RASMID_WINK: Spec = { ...RASMID, face: (p) => <g>{RASMID.face?.(p)}{p.flags?.wink && <g transform="translate(42 -6)"><Cut d={oval(0, 0, 37, 36)} fill="#f3caa6" lift={0} /><path d="M-30,2 Q0,26 30,2" fill="none" stroke="#35282a" strokeWidth={9} strokeLinecap="round" /></g>}</g> };
 /** Gus, given a whistle and a little power. */
 export const GUS_REF: Spec = { ...GUS, bodyFill: "#fbf6e9", sleeve: "#fbf6e9", cuff: "#25212b", costume: () => <g>{[-78, -40, 0, 40, 78].map((x) => <path key={x} d={`M${x * 0.85 - 8},-232 h16 L${x * 1.15 + 9},-52 h-18z`} fill="#25212b" />)}<path d="M-28,-236 Q0,-140 28,-236" fill="none" stroke="#c22f3a" strokeWidth={6} /><Cut d={oval(0, -178, 15, 11)} fill="#c9ced6" lift={3} /></g> };
 
