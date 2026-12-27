@@ -31,8 +31,8 @@ export const RASMID: Spec = {
     <g clipPath="url(#rasmid-head)"><g transform={`translate(${t * 10} 0)`}>{[-1, 1].map((k) => FADE.map((c, i) => <path key={`${k}${i}`} d={`M${k * 130},${-22 - i * 9} L${k * (99 - i * 2.6)},${-22 - i * 9} L${k * (95.5 - i * 2.6)},${-32 - i * 9} L${k * 130},${-32 - i * 9}z`} fill={c} />))}</g></g>
     <g transform={`translate(${t * 10} 0)`}>{p.flags?.cap ? <Cap turn={t} /> : <g>
       {/* a number 3 on top, lined up: straight across the front, square at the temples */}
-      <Cut d="M-105,-66 L-106,-88 C-104,-128 -66,-150 0,-150 C66,-150 104,-128 106,-88 L105,-66 L83,-62 L80,-91 L-80,-91 L-83,-62z" fill="#2b2124" lift={3} />
-      <path d={[...Array(120)].map((_, i) => { const x = -92 + (i * 71) % 185, top = 144 - 40 * (x / 100) ** 4, y = 97 + ((i * 31) % 53) / 53 * (top - 104); return `M${x},${-y} l${(x * 0.03).toFixed(1)},-6`; }).join(" ")} stroke="#5d4a49" strokeWidth={2.4} strokeLinecap="round" /></g>}</g></g>; },
+      <Cut d="M-105,-66 L-105,-78 C-101,-116 -62,-130 0,-130 C62,-130 101,-116 105,-78 L105,-66 L83,-62 L80,-95 L-80,-95 L-83,-62z" fill="#2b2124" lift={3} />
+      <path d={[...Array(110)].map((_, i) => { const x = -88 + ((i * 0.7549) % 1) * 176, top = 122 - 27 * (x / 100) ** 4, y = 98 + ((i * 0.5698) % 1) * (top - 102); return `M${x.toFixed(1)},${(-y).toFixed(1)} l${(x * 0.03).toFixed(1)},-3.5`; }).join(" ")} stroke="#5d4a49" strokeWidth={2.4} strokeLinecap="round" /></g>}</g></g>; },
   /* full goatee: a thick mustache that dips in the middle, joined to a heavy chin */
   face: () => <path fillRule="evenodd" d="M0,54 Q-28,40 -52,55 Q-67,72 -64,102 Q-50,134 0,138 Q50,134 64,102 Q67,72 52,55 Q28,40 0,54z M-37,80 Q-38,98 -20,103 Q0,100 20,103 Q38,98 37,80 Q34,69 0,68 Q-34,69 -37,80z" fill={BEARD} />,
   costume: () => <g>
