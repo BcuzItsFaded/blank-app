@@ -1,4 +1,5 @@
 import React from "react";
+import { SHOW } from "../../show";
 import { lerp, pick, pop, ramp, rnd } from "../../engine/motion";
 import { bleepAt, mouthAt, Placed } from "../../engine/timeline";
 import { Arm, Character, Pose } from "../../rig/Character";
@@ -44,9 +45,9 @@ const title = ({ t, T, tall }: Ctx) => {
   const y = tall ? -420 : -190, bob = Math.floor(t / beat) % 2 ? -14 : 0, base = tall ? 760 : 560, gap = tall ? 250 : 400;
   const snip = Math.floor(t / beat) % 2 ? 30 : 9;
   return <g><Sunburst t={T} a="#1f8a8a" b="#2a9d97" />
-    <g transform={`translate(${tall ? 40 : 72} ${tall ? -790 : -225}) rotate(${tall ? 90 : 0}) scale(${tall ? 0.95 : 0.74})`}>{[-1, 1].map((k) => <g key={k} transform={`rotate(${k * snip})`}><Cut d={`M-10,0 L-16,-230 Q0,-270 16,-230 L10,0z`} fill="#c9ced6" lift={5} /><Cut d={oval(k * -40, 92, 42, 56)} fill="#d8402f" lift={5} /><path d={oval(k * -40, 92, 21, 32)} fill="#1f8a8a" /></g>)}<Cut d={oval(0, 0, 14)} fill="#f2c53d" /></g>
-    {tall ? <><g transform={`translate(0 ${y}) scale(${a})`}><Letters x={0} y={60} size={330} fill="#f2c53d" lift={16} rot={-3}>SHEAR</Letters></g><g transform={`translate(0 ${y + 300}) scale(${z})`}><Letters x={0} y={60} size={370} fill="#fbf3de" lift={16} rot={2}>LUCK</Letters></g></>
-      : <><g transform={`translate(-390 ${y}) scale(${a})`}><Letters x={0} y={90} size={270} fill="#f2c53d" lift={14} rot={-3}>SHEAR</Letters></g><g transform={`translate(480 ${y}) scale(${z})`}><Letters x={0} y={90} size={290} fill="#fbf3de" lift={14} rot={2}>LUCK</Letters></g></>}
+    <g transform={`translate(${tall ? 40 : 8} ${tall ? -790 : -225}) rotate(${tall ? 90 : 0}) scale(${tall ? 0.95 : 0.74})`}>{[-1, 1].map((k) => <g key={k} transform={`rotate(${k * snip})`}><Cut d={`M-10,0 L-16,-230 Q0,-270 16,-230 L10,0z`} fill="#c9ced6" lift={5} /><Cut d={oval(k * -40, 92, 42, 56)} fill="#d8402f" lift={5} /><path d={oval(k * -40, 92, 21, 32)} fill="#1f8a8a" /></g>)}<Cut d={oval(0, 0, 14)} fill="#f2c53d" /></g>
+    {tall ? <><g transform={`translate(0 ${y}) scale(${a})`}><Letters x={0} y={60} size={320} fill="#f2c53d" lift={16} rot={-3}>{SHOW.first}</Letters></g><g transform={`translate(0 ${y + 300}) scale(${z})`}><Letters x={0} y={60} size={325} fill="#fbf3de" lift={16} rot={2}>{SHOW.second}</Letters></g></>
+      : <><g transform={`translate(-445 ${y}) scale(${a})`}><Letters x={0} y={90} size={235} fill="#f2c53d" lift={14} rot={-3}>{SHOW.first}</Letters></g><g transform={`translate(475 ${y}) scale(${z})`}><Letters x={0} y={90} size={250} fill="#fbf3de" lift={14} rot={2}>{SHOW.second}</Letters></g></>}
     <Character s={GUS} time={T} p={{ x: -gap, y: base + up(6) + bob, turn: 0.3, mood: stomp ? "shock" : "deadpan", ...REST, flags: { tuft: 0 }, scale: 1.05 }} />
     <Character s={WALTER} time={T} p={{ x: gap, y: base + up(8) - bob, turn: -0.3, mood: stomp ? "shock" : "happy", seated: true, flags: { mowed: stomp }, scale: 1.05 }} />
     <Character s={DEZ} time={T} p={{ x: 0, y: base + up(10) + bob, mood: stomp ? "nervous" : "proud", armL: arm(46, -92), armR: arm(60, 90, <Clippers on={t > beat * 11} t={t} />), scale: 1.15 }} />

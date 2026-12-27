@@ -1,4 +1,5 @@
 import React from "react";
+import { SHOW_NAME } from "../show";
 import { rnd } from "../engine/motion";
 import { Cut, Letters, oval, rect } from "../rig/Paper";
 import { Pigeon } from "../rig/Pigeon";
@@ -84,7 +85,7 @@ export const Barbershop: React.FC<ShopProps> = ({ t, doorOpen = 0, weather, bird
       <clipPath id="pane"><path d={rect(250, 230, 440, 340)} /></clipPath>
       <g clipPath="url(#pane)"><Street t={t} bird={bird === "street"} weather={weather} />{bird === "sill" && <Pigeon x={575} y={574} scale={1.45} dir={1} t={t} />}{atWindow}</g>
       <Cut d={rect(462, 226, 16, 348)} fill="#f4ead2" lift={3} />
-      <g transform="translate(470 292) scale(-1 1)"><Letters x={0} y={0} size={42} fill="#d8402f" rot={2}>SHEAR LUCK</Letters></g>
+      <g transform="translate(470 292) scale(-1 1)"><Letters x={0} y={0} size={42} fill="#d8402f" rot={2}>{SHOW_NAME}</Letters></g>
       {/* clock */}
       <Cut d={oval(824, 210, 62)} fill="#38405e" lift={7} /><Cut d={oval(824, 210, 50)} fill="#fdfaf0" lift={0} />
       <path d="M824,210 L824,178 M824,210 L848,222" stroke="#2c2833" strokeWidth={8} strokeLinecap="round" />
@@ -132,7 +133,7 @@ export const Exterior: React.FC<{ t: number; snow?: boolean; car?: boolean; chil
     {[...Array(12)].map((_, i) => <Cut key={i} d={rect(i < 5 ? -420 + i * 140 : 1620 + ((i - 5) % 4) * 140, i < 5 ? 270 : 180 + Math.floor((i - 5) / 4) * 190, 78, 104)} fill={rnd(i + 3) > 0.5 ? "#fbe9a8" : "#5c5f7c"} lift={4} />)}
     <Cut d={rect(400, 150, 1120, 710)} fill="#e8a25a" lift={10} /><Cut d={rect(376, 128, 1168, 42)} fill="#f4ead2" lift={8} />
     <Cut d={rect(500, 206, 920, 142, 14)} fill="#b8352b" lift={10} /><Cut d={rect(516, 222, 888, 110, 8)} fill="#c94438" lift={0} />
-    <Letters x={960} y={310} size={96} fill="#fbf3de" lift={6}>SHEAR LUCK</Letters>
+    <Letters x={960} y={310} size={96} fill="#fbf3de" lift={6}>{SHOW_NAME}</Letters>
     <Cut d={rect(560, 420, 520, 330)} fill="#f4ead2" lift={7} /><Cut d={rect(582, 442, 476, 286)} fill="#4b5f7a" lift={0} />
     <path d="M620,728 L720,442 H790 L690,728z" fill="#fff" opacity={0.13} />
     <Letters x={820} y={560} size={48} fill="#f2c53d">HAIRCUTS $9</Letters><Letters x={820} y={618} size={38} fill="#fbf3de">GOOD ONES $30</Letters>
