@@ -18,20 +18,21 @@ export const Cap: React.FC<{ turn: number }> = ({ turn }) => (
 const BEARD = "#2c2224", JERSEY = "#2352b8", JACKET = "#26232b";
 const HEAD = "M-106,-50 Q-100,-116 0,-118 Q100,-116 106,-50 L111,16 Q108,84 54,112 Q0,130 -54,112 Q-108,84 -111,16z";
 const FADE = ["#e3b795", "#c99c7f", "#a67c67", "#7d5b4e", "#543c38", "#37292a"];
-/** Drawn from Rasmid himself: buzz cut with a mid skin fade, full goatee, open black barber jacket over a blue jersey and white tee. flags.cap adds the LA cap. */
+/** Drawn from Rasmid himself: number 3 on top with a line up and mid skin fade, full goatee, open black barber jacket over a blue jersey and white tee. flags.cap adds the LA cap. */
 export const RASMID: Spec = {
   id: "rasmid", seed: 83, skin: "#f3caa6", lid: "#d9a981", ear: "#e7b892",
   head: HEAD,
   brow: { fill: "#35282a", w: 62, h: 14 }, iris: "#5f371c", eyeGap: 42, eye: [34, 33], eyeY: -6, mouthY: 80, mouthScale: 0.8,
   nose: { d: "M-23,44 Q-27,28 -13,20 Q-9,8 0,8 Q9,8 13,20 Q27,28 23,44 Q0,53 -23,44z", fill: "#dfaa84" },
-  body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: JERSEY, shoulder: [82, -200], sleeve: JACKET, shortSleeve: GOLD, pants: "#6e6250", shoes: "#fbf6e9",
+  body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: JERSEY, shoulder: [82, -200], sleeve: JACKET, shortSleeve: JACKET, pants: "#6e6250", shoes: "#fbf6e9",
   hair: (p) => { const t = p.turn ?? 0; return <g>
     {/* mid skin fade: bare to the temple, then a shade darker every step up to the buzz */}
     <clipPath id="rasmid-head"><path d={HEAD} /></clipPath>
     <g clipPath="url(#rasmid-head)"><g transform={`translate(${t * 10} 0)`}>{[-1, 1].map((k) => FADE.map((c, i) => <path key={`${k}${i}`} d={`M${k * 130},${-22 - i * 9} L${k * (99 - i * 2.6)},${-22 - i * 9} L${k * (95.5 - i * 2.6)},${-32 - i * 9} L${k * 130},${-32 - i * 9}z`} fill={c} />))}</g></g>
     <g transform={`translate(${t * 10} 0)`}>{p.flags?.cap ? <Cap turn={t} /> : <g>
-      <Cut d="M-104,-70 C-104,-118 -58,-139 0,-139 C58,-139 104,-118 104,-70 L82,-70 L78,-86 Q70,-94 56,-96 Q0,-103 -56,-96 Q-70,-94 -78,-86 L-82,-70z" fill="#2b2124" lift={3} />
-      <path d={[...Array(44)].map((_, i) => `M${-84 + (i * 37) % 168},${-104 - ((i * 13) % 27) * (1 - Math.abs(-84 + (i * 37) % 168) / 130)} l1.5,-6`).join(" ")} stroke="#66514f" strokeWidth={2.6} strokeLinecap="round" /></g>}</g></g>; },
+      {/* a number 3 on top, lined up: straight across the front, square at the temples */}
+      <Cut d="M-105,-66 L-106,-88 C-104,-128 -66,-150 0,-150 C66,-150 104,-128 106,-88 L105,-66 L83,-62 L80,-91 L-80,-91 L-83,-62z" fill="#2b2124" lift={3} />
+      <path d={[...Array(120)].map((_, i) => { const x = -92 + (i * 71) % 185, top = 144 - 40 * (x / 100) ** 4, y = 97 + ((i * 31) % 53) / 53 * (top - 104); return `M${x},${-y} l${(x * 0.03).toFixed(1)},-6`; }).join(" ")} stroke="#5d4a49" strokeWidth={2.4} strokeLinecap="round" /></g>}</g></g>; },
   /* full goatee: a thick mustache that dips in the middle, joined to a heavy chin */
   face: () => <path fillRule="evenodd" d="M0,54 Q-28,40 -52,55 Q-67,72 -64,102 Q-50,134 0,138 Q50,134 64,102 Q67,72 52,55 Q28,40 0,54z M-37,80 Q-38,98 -20,103 Q0,100 20,103 Q38,98 37,80 Q34,69 0,68 Q-34,69 -37,80z" fill={BEARD} />,
   costume: () => <g>
@@ -39,7 +40,7 @@ export const RASMID: Spec = {
     <path d="M-52,-236 L0,-154 L52,-236" fill="none" stroke={JERSEY} strokeWidth={18} strokeLinejoin="round" /><path d="M-50,-234 L0,-156 L50,-234" fill="none" stroke="#fbf6e9" strokeWidth={7} strokeLinejoin="round" />
     <Letters x={0} y={-100} size={41} fill="#fbf6e9" lift={3} rot={-5}>BCUZ</Letters><path d="M-40,-84 Q0,-96 42,-92" fill="none" stroke="#fbf6e9" strokeWidth={5} strokeLinecap="round" />
     {/* barber jacket, worn open */}
-    {[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}><Cut d="M40,-240 Q62,-236 81,-226 L100,-60 Q78,-53 56,-52 L52,-150z" fill={JACKET} lift={5} /><path d="M50,-166 L55,-54" stroke={GOLD} strokeWidth={5} /><Cut d="M34,-243 L54,-240 L76,-206 L62,-196 L70,-184 L51,-150z" fill="#3b3742" lift={3} /></g>)}
+    {[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}><Cut d="M40,-240 Q62,-236 81,-226 L100,-60 Q78,-53 56,-52 L52,-150z" fill={JACKET} lift={5} /><Cut d="M34,-243 L54,-240 L76,-206 L62,-196 L70,-184 L51,-150z" fill="#3b3742" lift={3} /></g>)}
     <Cut d={rect(63, -134, 29, 34, 4)} fill="#3b3742" lift={2} /><g transform="translate(76 -134) rotate(6)"><Cut d={rect(-4, -20, 8, 24, 2)} fill="#c9ced6" lift={2} /></g>
   </g>,
 };
