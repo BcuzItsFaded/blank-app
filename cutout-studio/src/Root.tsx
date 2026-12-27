@@ -7,6 +7,7 @@ import { totalFrames as ep2Frames } from "./episodes/ep2/beats";
 import { totalFrames as ep3Frames } from "./episodes/ep3/beats";
 import { totalFrames as ep4Frames } from "./episodes/ep4/beats";
 import { totalFrames as ep5Frames } from "./episodes/ep5/beats";
+import { Profile } from "./Profile";
 import { totalFrames as ep6Frames } from "./episodes/ep6/beats";
 import { Ep6, Thumbnail6 } from "./episodes/ep6/Ep6";
 import { Ep5, Thumbnail5 } from "./episodes/ep5/Ep5";
@@ -33,6 +34,8 @@ export const Root: React.FC = () => (
     <Composition id="PilotTall" component={Pilot} durationInFrames={pilotFrames} fps={FPS} {...tall} />
     <Composition id="Wide" component={Demo} durationInFrames={totalFrames} fps={FPS} {...wide} />
     <Composition id="Tall" component={Demo} durationInFrames={totalFrames} fps={FPS} {...tall} />
+    <Still id="ProfileFace" component={Profile} width={1600} height={1600} />
+    <Still id="ProfileCrew" component={Profile} defaultProps={{ crew: true }} width={1600} height={1600} />
     <Still id="Thumb6Wide" component={Thumbnail6} width={1280} height={720} />
     <Still id="Thumb6Tall" component={Thumbnail6} {...tall} />
     <Still id="Thumb5Wide" component={Thumbnail5} width={1280} height={720} />
