@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../havana/engine.js"></script><script src="../havana/shots.js"></script><script src="../christmas/creatures.js"></script><script src="../christmas/places.js"></script><script src="kids.js"></script>
+<script>
+// thumbnails: frame(1) = 1080x1920 cover, frame(2) = 1920x1080
+function setTiming(){}
+function kid(a, b, s, r, who){ x.save(); x.translate(a, b); x.rotate(r); x.scale(s, s); blob([[-380, 900], [-330, 360], [-120, 230], [120, 230], [330, 360], [380, 900]], LOOK[who].hood); glow(0, 330, 220, '0,0,0', .5); childFace(.6, { who, hood: 1, black: 1 }); x.restore(); }
+function title(s, y, f, wide, cx, col){ x.textAlign = 'center'; x.lineJoin = 'round'; x.font = `bold ${f}px Georgia, serif`; const m = x.measureText(s).width; if (m > wide) f *= wide / m; x.font = `bold ${f}px Georgia, serif`; x.save(); x.shadowColor = 'rgba(255,20,20,.85)'; x.shadowBlur = 55; x.strokeStyle = '#0c0206'; x.lineWidth = f * .2; x.strokeText(s, cx, y); x.restore(); x.strokeStyle = '#0c0206'; x.lineWidth = f * .17; x.strokeText(s, cx, y); x.fillStyle = col; x.fillText(s, cx, y); }
+function frame(n){
+  const tall = n < 2, w = tall ? 1080 : 1920, h = tall ? 1920 : 1080; cv.width = w; cv.height = h; x = main;
+  fill(grad(0, h, [[0, '#03040c'], [.5, '#17204a'], [1, '#06060e']]), 0, 0, w, h); glow(w / 2, h * .45, h * .55, '150,30,45', .45);
+  if (tall){ kid(770, 900, 1.12, .05, 1); kid(430, 1110, 1.5, -.04, 0); fill(grad(0, 640, [[0, 'rgba(3,2,8,.92)'], [.72, 'rgba(3,2,8,.55)'], [1, 'rgba(3,2,8,0)']]), 0, 0, w, 640); fill(grad(1480, h, [[0, 'rgba(3,2,8,0)'], [1, 'rgba(3,2,8,.95)']]), 0, 1480, w, 440);
+    title('NEVER LET', 300, 210, 940, 540, '#f7f7fb'); title('THEM IN', 520, 230, 940, 540, '#f0201c'); x.font = 'italic bold 54px Georgia, serif'; x.fillStyle = '#d8dcee'; x.lineWidth = 9; x.strokeText('The Black-Eyed Children', 540, 1740); x.fillText('The Black-Eyed Children', 540, 1740); }
+  else { kid(285, 500, 1.24, -.05, 0); kid(1640, 520, 1.18, .05, 1); fill(grad(0, h, [[0, 'rgba(3,2,8,0)'], [.75, 'rgba(3,2,8,.2)'], [1, 'rgba(3,2,8,.85)']]), 0, 0, w, h);
+    title('NEVER', 300, 190, 660, 960, '#f7f7fb'); title('LET', 500, 190, 660, 960, '#f7f7fb'); title('THEM', 720, 230, 740, 960, '#f0201c'); title('IN', 930, 230, 740, 960, '#f0201c'); x.font = 'italic bold 44px Georgia, serif'; x.fillStyle = '#d8dcee'; x.lineWidth = 8; x.strokeText('The Black-Eyed Children', 960, 1040); x.fillText('The Black-Eyed Children', 960, 1040); }
+  return cv.toDataURL('image/jpeg', .94);
+}
+</script></body>
