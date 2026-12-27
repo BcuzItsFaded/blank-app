@@ -1101,3 +1101,32 @@ She has been dead for eleven years.
 **Facebook caption:** On Christmas Eve, Daniel found one present he never put under the tree. Then his grandmother called. She'd been gone for eleven years. 🎄📞 Would you have opened it?
 
 **Pinned comment:** Who was really in that window: Grandma, or the thing behind her? 👀🎄
+
+---
+
+# The Last Ride: Carnival of Smiles (vertical Short, 2:57)
+
+Video: `the-last-ride-carnival-of-smiles.mp4` · Thumbnails: `thumbnails/the-last-ride-carnival-of-smiles-vertical.jpg`, `thumbnails/the-last-ride-carnival-of-smiles.jpg`
+
+**Title:** NEVER Enter This Carnival After Midnight 🤡🎡 #shorts
+
+**Alternate titles:** The Clowns Are the Missing Visitors 😨 | They Escaped the Carnival… Or Did They? 🎟️
+
+**Description:**
+Chris and Vanessa are given two free tickets to an abandoned carnival. At midnight the lights come on, Mr. Giggles welcomes them in, and the gates disappear.
+
+Every clown in the park used to be a visitor. The only way out is the last ride.
+
+🎡 An original animated horror story.
+💬 Would you have used the ticket?
+🔔 Follow for more scary animated stories.
+
+**Hashtags:** #shorts #horrorstories #scaryclown #animatedhorror #scarystories
+
+**Tags:** scary clown story, carnival horror story, animated horror story, horror animation, the last ride, carnival of smiles, mr giggles, abandoned theme park, haunted carnival, creepy clown, clown horror, hall of mirrors, scary stories animated, never enter after midnight, horror shorts, scary shorts, original horror story, plot twist horror, haunted roller coaster, creepy carnival
+
+**TikTok caption:** Two free tickets. One rule: never enter after midnight. 🤡🎟️ Watch the mirror at the end. #horrortok #scaryclown #scarystories #animation #fyp
+
+**Facebook caption:** Two free tickets to an abandoned carnival. The gates vanished behind them, and every clown in the park used to be a visitor. 🎡🤡 Would you have gone in?
+
+**Pinned comment:** Did Chris ever really leave the carnival? 🤡👇
