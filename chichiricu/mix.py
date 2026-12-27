@@ -40,7 +40,7 @@ def giggle(when, g, pan=0.0): hit(when, echo(clip("giggle"), .42, .15, 5), g, pa
 def laugh(when, g, pan=0.0, low=True):                     # two voices an octave apart, pushed into distortion
     c = clip("laugh"); x = c.copy()
     if low: deep = np.interp(np.arange(0, len(c), .55), np.arange(len(c)), c); x = deep.copy(); x[:len(c)] += c * .7
-    hit(when, echo(np.tanh(x * 2.4), .4, .19, 4), g * .7, pan)
+    hit(when, echo(np.tanh(x * 2.4), .4, .19, 4)[:int(SR * 2.6)] * np.minimum(1, (2.6 - secs(2.6)) * 3)[:len(echo(np.tanh(x * 2.4), .4, .19, 4)[:int(SR * 2.6)])], g * .7, pan)
 def thunder(when, g, pan=0.0):
     u = secs(3.2); x = band(rng.standard_normal(len(u)), 25, 190); x = x / np.abs(x).max() * np.exp(-u * 1.1) * np.minimum(1, u * 14) * (1 + .7 * np.sin(TAU * 5.3 * u) * np.exp(-u * 1.5)); hit(when, x, g, pan); hit(when, burst(.3, 600, 5000), g * .35, pan)
 def creak(when, dur, g, f=210, pan=0.0):                   # a dry hinge: a slow train of clicks with a woody ring
@@ -82,7 +82,7 @@ a = at["cleaning"]; steps(a + .1, a + 2.1, .5, .05, -.4)
 for x in np.arange(a + 2.3, at["cabinet"] - .2, .45): hit(x, burst(.3, 1500, 6500), .025, .2)
 a = at["cabinet"]; clink(a + .4, 1900, .07); thud(a + .85, .14, 130); creak(a + .85, 1.0, .16, 190); hit(a + 1.2, note(65, 1.8, 2.0, ((1, 1), (1.5, .5))), .14)
 a = at["note"]; hit(a + .05, burst(.45, 1200, 7000), .06); hit(a + .25, burst(.3, 1500, 7000), .04); hit(a + 4.2, note(58, 2.4, 1.3, ((1, 1), (1.414, .5))), .16)
-a = at["laugh"]; hit(a + .1, clip("chuckle"), .16, -.2); steps(a + 2.5, a + 3.5, .4, .06, -.5); thud(a + 1.9, .12, 120, .3); creak(a + 2.9, .5, .15, 330, .3)
+a = at["laugh"]; hit(a - .05, clip("chuckle")[:int(SR * .9)], .07, -.2); steps(a + 2.5, a + 3.5, .4, .06, -.5); thud(a + 1.9, .12, 120, .3); creak(a + 2.9, .5, .15, 330, .3)
 # 3: something moving - scratching, then a child's giggle
 a = at["bed"]; [scratch(a + h, .13 + i * .03, -.3) for i, h in enumerate((1.3, 1.9, 2.5, 3.0))]; giggle(a + 3.6, .15, .5)
 clink(at["light"] + .45, 2400, .07); thud(at["light"] + .45, .06, 200); [creak(at["light"] + .8, .9, .07, 150)]
@@ -99,7 +99,7 @@ a = at["well"]; steps(a + .05, a + 1.3, .26, .09, -.5); hit(a + 1.4, clip("chuck
 hit(a + 3.3, echo(burst(.55, 200, 2600), .5, .21, 6), .22, .3); thud(a + 3.3, .14, 75, .3); giggle(a + 4.0, .07, .4)
 a = at["phone"]; ringing(a + .2, .8, .055); ringing(a + 1.45, .8, .06); clink(a + 4.15, 1500, .06); thud(a + 4.15, .05, 250)
 a = at["granny"]; static = noise(1800, 5200) * (.6 + .4 * np.sin(TAU * 7.3 * t)) * env(a, at["behind"], .08); add(static, .008); add(np.sin(TAU * 400 * t) * env(a, at["behind"], .08), .006); sting(a, .13, 260)
-a = at["behind"]; laugh(a + .25, .15, -.5); [heart(x, .24) for x in np.arange(a + .2, 74.4, .62)]; hit(74.5, note(46, 1.6, 2.2, ((1, 1), (1.5, .7))), .3); swell(75.0, .6, .12)
+a = at["behind"]; laugh(a + .25, .13, -.5); [heart(x, .2) for x in np.arange(a + .2, 73.6, .62)]; hit(75.2, note(46, 1.6, 2.2, ((1, 1), (1.5, .7))), .3)
 # 6: the escape
 a = at["slam"]; [slam(a + h, .34, p) for h, p in ((.35, -.7), (.85, .7), (1.3, 0))]; clink(a + 2.0, 3600, .09); hit(a + 2.0, burst(.3, 1500, 8000), .14); thud(a + 2.02, .2, 50)
 [heart(x, .3) for x in np.arange(a + 2.3, at["ceiling"], .5)]
@@ -122,6 +122,7 @@ thud(at["girl"] + 3.3, .07, 180, .3); creak(at["girl"] + 3.5, .6, .09, 280, .3)
 swell(STING, .9, .2); sting(STING, .5, 330); giggle(STING + .05, .22); thunder(STING, .22)
 
 talk = (np.abs(voice) > .02).astype(float); w = int(SR * .5); c = np.cumsum(np.pad(talk, (w // 2 + 1, w - w // 2))); talk = np.minimum(1, (c[w:w + N] - c[:N]) / w * 3); mix *= (1.2 * (1 - .4 * talk))[:, None]
+mix *= (1 - .75 * env(74.45, 75.2, .12))[:, None]                                    # room for the creature to say his name
 mix *= (1 - np.clip((t - (at["forgotten"] - .08)) / .08, 0, 1) * np.clip((FORGET + .05 - t) / .05, 0, 1))[:, None]   # cut to black: silence
 for i, f in enumerate((110, 130.8, 164.8)): add(np.sin(TAU * f * t + i) * env(FORGET + 1.2, DUR - 1.2, 2.0), .008, (i - 1) * .4)          # a last low chord under the note
 mix *= np.clip((DUR - .05 - t) / .8, 0, 1)[:, None]; mix += (voice * .85 / np.abs(voice).max())[:, None]

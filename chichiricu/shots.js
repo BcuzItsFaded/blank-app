@@ -87,9 +87,11 @@ function grandmaRoom(T){
 function cloth(cx, base, w, h){ blob([[cx - w / 2 - 20, base], [cx - w / 2, base - h * .6], [cx - w * .26, base - h], [cx + w * .24, base - h * .92], [cx + w / 2, base - h * .55], [cx + w / 2 + 24, base]], '#d9d4c6'); [-.3, -.08, .16, .34].forEach(a => curve([[cx + a * w, base - h * .86], [cx + a * w * 1.14, base - h * .42], [cx + a * w * 1.05, base - 6]], 'rgba(90,90,110,.28)', 9)); }
 BK.cleaning = (T, k, t) => {
   cam(1.02 + k * .1, 500, 1150); grandmaRoom(T); cabinet(850, 1420, .52, T, 0, null, 0); cloth(150, 1470, 300, 260);
-  const walkK = up(t, 0, 2.2), wipe = Math.sin(T * 7) * 30 * up(t, 2.2, .3);
-  human(lerp(160, 440, walkK), 1640, .86, T, 'miguel', { walk: walkK < .98, look: [.9, t > 2.6 ? -.1 : .2], smile: .2, hands: [[-170, -390], [walkK > .9 ? 226 + wipe : 170, walkK > .9 ? -560 + Math.abs(wipe) * .4 : -380]] });
-  if (walkK > .9){ x.save(); const px = lerp(160, 440, walkK) + (226 + wipe) * .86, py = 1640 + (-560 + Math.abs(wipe) * .4) * .86; taper([[px, py], [px + 56, py - 92]], 12, 10, '#5a3418'); for (let i = 0; i < 16; i++) leaf(px + 56, py - 92, 76, -2.4 + i * .13 + Math.sin(T * 8 + i) * .08, '#d8b060'); x.restore(); for (let i = 0; i < 8; i++){ const p = fr(T * .9 + i / 8); glow(px + 60 + p * 150, py - 90 - p * 90 + hs(i) * 60, 26 + p * 50, '235,215,170', .3 * (1 - p)); } }
+  const walkK = up(t, 0, 2.2), busy = up(t, 1.9, .5), wipe = Math.sin(T * 7) * 30 * up(t, 2.2, .3), mx = lerp(160, 440, walkK);
+  const hx = lerp(170, 226 + wipe, busy), hy = lerp(-380, -560 + Math.abs(wipe) * .4, busy);
+  human(mx, 1640, .86, T, 'miguel', { walk: walkK < .98, look: [.9, t > 2.6 ? -.1 : .2], smile: .2, hands: [[-170, -390], [hx, hy]] });
+  const px = mx + hx * .86, py = 1640 + hy * .86; taper([[px, py], [px + 56, py - 92]], 12, 10, '#5a3418'); for (let i = 0; i < 16; i++) leaf(px + 56, py - 92, 76, -2.4 + i * .13 + Math.sin(T * 8 + i) * .08, '#d8b060');
+  if (busy > .5) for (let i = 0; i < 8; i++){ const p = fr(T * .9 + i / 8); glow(px + 60 + p * 150, py - 90 - p * 90 + hs(i) * 60, 26 + p * 50, '235,215,170', .3 * (1 - p) * up(t, 2.1, .4)); }
   motes(T, 60, 11); vig(.5);
 };
 BK.cabinet = (T, k, t) => {
