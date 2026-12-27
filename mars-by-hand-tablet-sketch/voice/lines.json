@@ -1,0 +1,572 @@
+[
+ {
+  "id": "a1",
+  "text": "In nineteen sixty-five, NASA got its first close-up picture of Mars.",
+  "cut": [
+   "In 1965, NASA got",
+   "its first close-up picture of Mars."
+  ],
+  "n": [
+   6,
+   7
+  ],
+  "caption": "In 1965, NASA got its first close-up picture of Mars.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "a2",
+  "text": "And before the official photo was ready, engineers were already looking at a version they'd colored by hand.",
+  "cut": [
+   "And before the official photo was ready,",
+   "engineers were already looking",
+   "at a version they’d colored by hand."
+  ],
+  "n": [
+   7,
+   4,
+   7
+  ],
+  "caption": "And before the official photo was ready, engineers were already looking at a version they’d colored by hand.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "a3",
+  "text": "They used paper strips, pastels, and numbers sent back by a spacecraft.",
+  "cut": [
+   "They used paper strips, pastels,",
+   "and numbers sent back",
+   "by a spacecraft."
+  ],
+  "n": [
+   5,
+   4,
+   3
+  ],
+  "caption": "They used paper strips, pastels, and numbers sent back by a spacecraft.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "a4",
+  "text": "The wild part is how closely their picture matched the real thing.",
+  "cut": [
+   "The wild part is how closely",
+   "their picture matched",
+   "the real thing."
+  ],
+  "n": [
+   6,
+   3,
+   3
+  ],
+  "caption": "The wild part is how closely their picture matched the real thing.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "b1",
+  "text": "Mariner four launched in November nineteen sixty-four.",
+  "cut": [
+   "Mariner 4 launched",
+   "in November 1964."
+  ],
+  "n": [
+   3,
+   5
+  ],
+  "caption": "Mariner 4 launched in November 1964.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "b2",
+  "text": "More than seven months later, on July fourteenth, nineteen sixty-five, it flew past Mars and aimed its television camera at the planet.",
+  "cut": [
+   "More than seven months later,",
+   "on July 14, 1965,",
+   "it flew past Mars",
+   "and aimed its television camera",
+   "at the planet."
+  ],
+  "n": [
+   5,
+   6,
+   4,
+   5,
+   3
+  ],
+  "caption": "More than seven months later, on July 14, 1965, it flew past Mars and aimed its television camera at the planet.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "b3",
+  "text": "At its closest point, the spacecraft was still more than six thousand miles above the surface.",
+  "cut": [
+   "At its closest point,",
+   "the spacecraft was still",
+   "more than six thousand miles",
+   "above the surface."
+  ],
+  "n": [
+   4,
+   4,
+   5,
+   3
+  ],
+  "caption": "At its closest point, the spacecraft was still more than six thousand miles above the surface.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "b4",
+  "text": "The camera's pictures were recorded as digital data.",
+  "cut": [
+   "The camera’s pictures were recorded",
+   "as digital data."
+  ],
+  "n": [
+   5,
+   3
+  ],
+  "caption": "The camera’s pictures were recorded as digital data.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "b5",
+  "text": "To see Mars, the team back on Earth had to turn those numbers into an image.",
+  "cut": [
+   "To see Mars, the team back on Earth",
+   "had to turn those numbers",
+   "into an image."
+  ],
+  "n": [
+   8,
+   5,
+   3
+  ],
+  "caption": "To see Mars, the team back on Earth had to turn those numbers into an image.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "c1",
+  "text": "Here's what they were working with.",
+  "cut": [
+   "Here’s what they were working with."
+  ],
+  "n": [
+   6
+  ],
+  "caption": "Here’s what they were working with.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "c2",
+  "text": "Each image was two hundred pixels across and two hundred pixels down.",
+  "cut": [
+   "Each image was",
+   "two hundred pixels across",
+   "and two hundred pixels down."
+  ],
+  "n": [
+   3,
+   4,
+   5
+  ],
+  "caption": "Each image was two hundred pixels across and two hundred pixels down.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "c3",
+  "text": "Every pixel had a value representing one of sixty-four shades of gray.",
+  "cut": [
+   "Every pixel had a value",
+   "representing one of",
+   "sixty-four shades of gray."
+  ],
+  "n": [
+   5,
+   3,
+   5
+  ],
+  "caption": "Every pixel had a value representing one of sixty-four shades of gray.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "c4",
+  "text": "And the spacecraft was sending data at just over eight bits per second.",
+  "cut": [
+   "And the spacecraft was sending data",
+   "at just over eight bits per second."
+  ],
+  "n": [
+   6,
+   7
+  ],
+  "caption": "And the spacecraft was sending data at just over eight bits per second.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "c5",
+  "text": "At that speed, the brightness numbers for a single full frame take roughly eight hours to transmit, even before you count the other information traveling with them.",
+  "cut": [
+   "At that speed, the brightness numbers",
+   "for a single full frame",
+   "take roughly eight hours to transmit,",
+   "even before you count",
+   "the other information",
+   "traveling with them."
+  ],
+  "n": [
+   6,
+   5,
+   6,
+   4,
+   3,
+   3
+  ],
+  "caption": "At that speed, the brightness numbers for a single full frame take roughly eight hours to transmit, even before you count the other information traveling with them.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d1",
+  "text": "At the Jet Propulsion Laboratory in Pasadena, a machine printed out the numbers as they came through.",
+  "cut": [
+   "At the Jet Propulsion Laboratory",
+   "in Pasadena,",
+   "a machine printed out the numbers",
+   "as they came through."
+  ],
+  "n": [
+   5,
+   2,
+   6,
+   4
+  ],
+  "caption": "At the Jet Propulsion Laboratory in Pasadena, a machine printed out the numbers as they came through.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d2",
+  "text": "The telecommunications team cut the printout into strips and mounted them side by side.",
+  "cut": [
+   "The telecommunications team",
+   "cut the printout into strips",
+   "and mounted them side by side."
+  ],
+  "n": [
+   3,
+   5,
+   6
+  ],
+  "caption": "The telecommunications team cut the printout into strips and mounted them side by side.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d3",
+  "text": "Then they made a color key.",
+  "cut": [
+   "Then they made a color key."
+  ],
+  "n": [
+   6
+  ],
+  "caption": "Then they made a color key.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d4",
+  "text": "A number in one range got a light pastel.",
+  "cut": [
+   "A number in one range",
+   "got a light pastel."
+  ],
+  "n": [
+   5,
+   4
+  ],
+  "caption": "A number in one range got a light pastel.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d5",
+  "text": "A number in another range got a darker one.",
+  "cut": [
+   "A number in another range",
+   "got a darker one."
+  ],
+  "n": [
+   5,
+   4
+  ],
+  "caption": "A number in another range got a darker one.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d6",
+  "text": "Follow that rule across the strips and, little by little, a picture starts to appear.",
+  "cut": [
+   "Follow that rule across the strips",
+   "and, little by little,",
+   "a picture starts to appear."
+  ],
+  "n": [
+   6,
+   4,
+   5
+  ],
+  "caption": "Follow that rule across the strips and, little by little, a picture starts to appear.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "d7",
+  "text": "It was a paint-by-numbers kit where the numbers had come from Mars.",
+  "cut": [
+   "It was a paint-by-numbers kit",
+   "where the numbers",
+   "had come from Mars."
+  ],
+  "n": [
+   7,
+   3,
+   4
+  ],
+  "caption": "It was a paint-by-numbers kit where the numbers had come from Mars.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e1",
+  "text": "Look at the two versions side by side.",
+  "cut": [
+   "Look at the two versions",
+   "side by side."
+  ],
+  "n": [
+   5,
+   3
+  ],
+  "caption": "Look at the two versions side by side.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e2",
+  "text": "In the hand-colored image, you can pick out the same curved edge of Mars and the dark space beyond it.",
+  "cut": [
+   "In the hand-colored image,",
+   "you can pick out",
+   "the same curved edge of Mars",
+   "and the dark space beyond it."
+  ],
+  "n": [
+   5,
+   4,
+   6,
+   6
+  ],
+  "caption": "In the hand-colored image, you can pick out the same curved edge of Mars and the dark space beyond it.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e3",
+  "text": "The colors were chosen in Pasadena, but that curve came from the camera.",
+  "cut": [
+   "The colors were chosen in Pasadena,",
+   "but that curve",
+   "came from the camera."
+  ],
+  "n": [
+   6,
+   3,
+   4
+  ],
+  "caption": "The colors were chosen in Pasadena, but that curve came from the camera.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e4",
+  "text": "The official image was released on July fifteenth.",
+  "cut": [
+   "The official image was released",
+   "on July fifteenth."
+  ],
+  "n": [
+   5,
+   3
+  ],
+  "caption": "The official image was released on July fifteenth.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e5",
+  "text": "Other frames from the flyby revealed craters that resembled ones on the Moon,",
+  "cut": [
+   "Other frames from the flyby",
+   "revealed craters that resembled",
+   "ones on the Moon,"
+  ],
+  "n": [
+   5,
+   4,
+   4
+  ],
+  "caption": "Other frames from the flyby revealed craters that resembled ones on the Moon,",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "e6",
+  "text": "giving scientists their first close look at a landscape we'd only been able to study from much farther away.",
+  "cut": [
+   "giving scientists their first close look",
+   "at a landscape",
+   "we’d only been able to study",
+   "from much farther away."
+  ],
+  "n": [
+   6,
+   3,
+   6,
+   4
+  ],
+  "caption": "giving scientists their first close look at a landscape we’d only been able to study from much farther away.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f1",
+  "text": "Today, you can put both versions on your phone and swipe between them in a second.",
+  "cut": [
+   "Today, you can put both versions",
+   "on your phone and swipe",
+   "between them in a second."
+  ],
+  "n": [
+   6,
+   5,
+   5
+  ],
+  "caption": "Today, you can put both versions on your phone and swipe between them in a second.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f2",
+  "text": "Watch the edge of the planet as you switch.",
+  "cut": [
+   "Watch the edge of the planet",
+   "as you switch."
+  ],
+  "n": [
+   6,
+   3
+  ],
+  "caption": "Watch the edge of the planet as you switch.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f3",
+  "text": "The colors change, but the shape stays put.",
+  "cut": [
+   "The colors change,",
+   "but the shape stays put."
+  ],
+  "n": [
+   3,
+   5
+  ],
+  "caption": "The colors change, but the shape stays put.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f4",
+  "text": "That's what makes the paper version so good.",
+  "cut": [
+   "That’s what makes the paper version",
+   "so good."
+  ],
+  "n": [
+   6,
+   2
+  ],
+  "caption": "That’s what makes the paper version so good.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f5",
+  "text": "Before the official picture was ready, the team could take a list of brightness measurements, give each range a color, and see the shape of another planet emerge on a wall.",
+  "cut": [
+   "Before the official picture was ready,",
+   "the team could take a list",
+   "of brightness measurements,",
+   "give each range a color,",
+   "and see the shape of another planet",
+   "emerge on a wall."
+  ],
+  "n": [
+   6,
+   6,
+   3,
+   5,
+   7,
+   4
+  ],
+  "caption": "Before the official picture was ready, the team could take a list of brightness measurements, give each range a color, and see the shape of another planet emerge on a wall.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f6",
+  "text": "J P L still has that hand-colored picture on display.",
+  "cut": [
+   "JPL still has",
+   "that hand-colored picture on display."
+  ],
+  "n": [
+   5,
+   6
+  ],
+  "caption": "JPL still has that hand-colored picture on display.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "f7",
+  "text": "Follow Wait, R G, What? Facts, for more true stories that sound impossible.",
+  "cut": [
+   "Follow WAIT RG… WHAT?! FACTS",
+   "for more true stories",
+   "that sound impossible."
+  ],
+  "n": [
+   6,
+   4,
+   3
+  ],
+  "caption": "Follow WAIT RG… WHAT?! FACTS for more true stories that sound impossible.",
+  "voice": "am_michael",
+  "speed": 1.04
+ }
+]

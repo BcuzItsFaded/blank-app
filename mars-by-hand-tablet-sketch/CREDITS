@@ -1,0 +1,9 @@
+The First Close-Up of Mars Was Colored by Hand (WAIT RG… WHAT?! FACTS), Tablet Sketch Explainer style
+Script: supplied by the channel owner. Facts: see FACTS.md.
+Picture: drawn by code in this folder. The pencil brush, grain threshold and lettering method follow the "Tablet Sketch Explainer" demo of the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar; see its LICENSE); glyphs.json (letter centre lines made from Caveat) comes from that demo.
+Pictures from the archive: "First TV Image of Mars (Hand Colored)", PIA14033; "First TV Image of Mars", PIA14032; "Mariner Crater", PIA02979. Credit: NASA/JPL. Use does not mean NASA endorses this film.
+Font: Caveat (Impallari Type), SIL Open Font License 1.1, text in fonts/.
+Voice: Kokoro TTS (Apache-2.0), voice am_michael. A synthetic voice.
+Music: original score (music/score.py). The marimba plays the brightness numbers of the first Mars photograph. Rendered with sampled instruments:
+Samples (CC0): FreePats project (freepats.zenvoid.org), Karoryfer Samples / sfzinstruments, Versilian Community Sample Library (Versilian Studios)
+Sound effects: synthesised in mix.py.
