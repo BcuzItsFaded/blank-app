@@ -9,6 +9,7 @@ A paper-cutout sitcom engine: Remotion, React, TypeScript and SVG puppets. All c
 - `src/episodes/ep4`: "The Newest Guy", episode 4, about 2 minutes. Rasmid's shop burns down and he joins Dez and Vince. Render with `node tools/render.mjs Ep4Wide` and `Ep4Tall`, then `node tools/extras.mjs ep4`.
 - `src/episodes/ep5`: "Five Minutes to Close", episode 5. A dad wants "just a quick one" and brings his four kids. Sounds from `tools/make_closing.py`.
 - `src/episodes/ep6`: "The One-Star Review", episode 6. The barbers turn detective. The interview room, phone and corkboard are in `src/sets/Precinct.tsx`.
+- `src/episodes/ep7`: "The Naughty List", the Christmas special. Decorations, tree and sleigh are in `src/sets/Christmas.tsx`; music and sounds come from `tools/make_christmas.py`.
 - `src/episodes/demo`: "Little Off The Top", the original haircut sketch, which the pilot reuses.
 
 ## Run it
