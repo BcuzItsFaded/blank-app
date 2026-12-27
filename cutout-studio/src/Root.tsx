@@ -5,6 +5,8 @@ import { Demo, totalFrames } from "./episodes/demo/Demo";
 import { totalFrames as pilotFrames } from "./episodes/pilot/beats";
 import { totalFrames as ep2Frames } from "./episodes/ep2/beats";
 import { totalFrames as ep3Frames } from "./episodes/ep3/beats";
+import { totalFrames as ep4Frames } from "./episodes/ep4/beats";
+import { Ep4, Thumbnail4 } from "./episodes/ep4/Ep4";
 import { Ep3, Thumbnail3 } from "./episodes/ep3/Ep3";
 import { RasmidSheet } from "./episodes/ep3/Sheet";
 import { Ep2, Thumbnail2 } from "./episodes/ep2/Ep2";
@@ -13,6 +15,8 @@ import { Pilot, Thumbnail } from "./episodes/pilot/Pilot";
 const wide = { width: 1920, height: 1080 }, tall = { width: 1080, height: 1920 };
 export const Root: React.FC = () => (
   <>
+    <Composition id="Ep4Wide" component={Ep4} durationInFrames={ep4Frames} fps={FPS} {...wide} />
+    <Composition id="Ep4Tall" component={Ep4} durationInFrames={ep4Frames} fps={FPS} {...tall} />
     <Composition id="Ep3Wide" component={Ep3} durationInFrames={ep3Frames} fps={FPS} {...wide} />
     <Composition id="Ep3Tall" component={Ep3} durationInFrames={ep3Frames} fps={FPS} {...tall} />
     <Composition id="Ep2Wide" component={Ep2} durationInFrames={ep2Frames} fps={FPS} {...wide} />
@@ -21,6 +25,8 @@ export const Root: React.FC = () => (
     <Composition id="PilotTall" component={Pilot} durationInFrames={pilotFrames} fps={FPS} {...tall} />
     <Composition id="Wide" component={Demo} durationInFrames={totalFrames} fps={FPS} {...wide} />
     <Composition id="Tall" component={Demo} durationInFrames={totalFrames} fps={FPS} {...tall} />
+    <Still id="Thumb4Wide" component={Thumbnail4} width={1280} height={720} />
+    <Still id="Thumb4Tall" component={Thumbnail4} {...tall} />
     <Still id="Thumb3Wide" component={Thumbnail3} width={1280} height={720} />
     <Still id="Thumb3Tall" component={Thumbnail3} {...tall} />
     <Still id="RasmidSheet" component={RasmidSheet} {...wide} />

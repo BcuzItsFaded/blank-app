@@ -7,12 +7,12 @@ import { DEZ, GUS, WALTER } from "../demo/cast";
 import { VINCE, WALTER_WORK } from "../pilot/cast";
 
 /** The sweeping apron. Nobody looks good in it. */
-const Apron: React.FC<{ tag: string }> = ({ tag }) => (
+export const Apron: React.FC<{ tag: string }> = ({ tag }) => (
   <g>
     <path d="M-40,-232 L-34,-196 M40,-232 L34,-196" stroke="#d94f8e" strokeWidth={10} />
     <Cut d="M-46,-204 Q0,-190 46,-204 L56,-150 L88,-132 L92,-46 Q0,-28 -92,-46 L-88,-132 L-56,-150z" fill="#ef6aa5" lift={6} />
     <path d="M-92,-52 q15,16 30,4 q15,16 31,5 q15,15 31,4 q15,14 31,-4 q15,10 31,-5 q15,6 30,-4" fill="none" stroke="#fbf3de" strokeWidth={9} strokeLinecap="round" />
-    <Cut d={rect(-44, -176, 88, 36, 5)} fill="#fbf6e9" lift={3} /><Letters x={0} y={-150} size={tag.length > 6 ? 21 : 25} fill="#b8352b" lift={0}>{tag}</Letters>
+    <Cut d={rect(-44, -176, 88, 36, 5)} fill="#fbf6e9" lift={3} /><Letters x={0} y={-150} size={tag.length > 9 ? 18 : tag.length > 6 ? 21 : 25} fill="#b8352b" lift={0}>{tag}</Letters>
   </g>
 );
 export const VINCE_APRON: Spec = { ...VINCE, costume: () => <Apron tag="NEW GUY" /> };
