@@ -140,18 +140,18 @@
  "r10": {
   "file": "ep12/vo/r10.mp3",
   "bleeps": [],
-  "start": 0.25,
-  "end": 0.917,
-  "gain": 0.908,
-  "mouth": "XXXOOMOOMOOXXXXXXXXXXXXXXX"
+  "start": 0.333,
+  "end": 1.5,
+  "gain": 0.867,
+  "mouth": "XXXXOMOOMOOMOOMOOMXXXXXXXXXXXXXXXXXXXX"
  },
  "r11": {
   "file": "ep12/vo/r11.mp3",
   "bleeps": [],
-  "start": 0.25,
-  "end": 0.917,
-  "gain": 0.906,
-  "mouth": "XXXOOMOOMOOXXXXXXXXXXXXXXX"
+  "start": 0.333,
+  "end": 1.5,
+  "gain": 0.868,
+  "mouth": "XXXXOMOOMOOMOOMOOMXXXXXXXXXXXXXXXXXXXX"
  },
  "v01": {
   "file": "ep12/censored/v01.wav",

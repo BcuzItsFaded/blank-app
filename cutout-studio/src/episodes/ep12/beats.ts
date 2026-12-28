@@ -3,7 +3,9 @@ import { Beat, Line, place, Shot, Voices } from "../../engine/timeline";
 import script from "./script.json";
 import voicesJson from "./voices.json";
 
-export const voices = voicesJson as Voices;
+const recorded = voicesJson as Voices;
+/** The two "Doom"s are the punchline, so they play louder than a normal line. */
+export const voices: Voices = { ...recorded, r10: { ...recorded.r10, gain: recorded.r10.gain * 1.35 }, r11: { ...recorded.r11, gain: recorded.r11.gain * 1.35 } };
 const lines: Line[] = script.lines;
 /** Speech length of a line, so jokes land after it however it is recorded. */
 export const len = (id: string) => voices[id].end - voices[id].start;
@@ -41,13 +43,13 @@ export const beats: Beat[] = [
   { id: "doom", scene: "hood", line: "r10", lead: 0.9, tail: 0.9, shot: { ...cam(960, 560, 640, 430), push: 1.14 }, sfx: [{ name: "ding", at: after("r10", 0.9), vol: 0.7 }] },
   { id: "voice", scene: "hood", line: "v05", lead: 0.3, tail: 0.3, shot: one(AT.v) },
   { id: "answer", scene: "hood", line: "d07", lead: 0.3, tail: 0.3, shot: one(AT.d) },
-  { id: "lastDoom", scene: "hood", line: "r11", lead: 0.5, tail: 1.5, shot: { ...cam(960, 550, 620, 430), push: 1.2 }, sfx: [{ name: "crash", at: 0, vol: 0.5 }, ha("r11", 0.5)] },
+  { id: "lastDoom", scene: "hood", line: "r11", lead: 0.5, tail: 1.5, shot: { ...cam(960, 550, 620, 430), push: 1.2 }, sfx: [ha("r11", 0.5)] },
   { id: "endCard", scene: "endCard", dur: 5.4, shot: flat, sfx: [{ name: "slam", at: 1.4, vol: 0.7 }, { name: "applause", at: 3.2, vol: 0.45 }] },
   { id: "black", scene: "black", dur: 1.0, shot: cam(0, 0, 100, 100) },
 ];
 export const music: Music[] = [
   { name: "bed", from: "why", to: "saw", vol: 0.13, loop: true }, { name: "theme", from: "title", to: "title", vol: 0.75 }, { name: "bed", from: "tooMany", to: "soGood", vol: 0.13, loop: true },
-  { name: "night", from: "doomFoo", to: "chills", vol: 0.26, loop: true }, { name: "bed", from: "joke", to: "getIt", vol: 0.12, loop: true }, { name: "night", from: "doom", to: "lastDoom", vol: 0.24, loop: true }, { name: "theme", from: "endCard", to: "endCard", vol: 0.7 },
+  { name: "night", from: "doomFoo", to: "chills", vol: 0.26, loop: true }, { name: "bed", from: "joke", to: "getIt", vol: 0.12, loop: true }, { name: "theme", from: "endCard", to: "endCard", vol: 0.7 },
 ];
 export const wipes = ["title", "tooMany", "critic", "endCard"];
 export const placed = place(beats, lines, voices);

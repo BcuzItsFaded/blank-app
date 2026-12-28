@@ -20,8 +20,8 @@
  {"id": "d04", "speaker": "dez", "text": "Hey, I got a joke. Why did the bald man paint rabbits on his head?", "voice": "en-US-BrianNeural", "rate": "+8%", "pitch": "+30Hz"},
  {"id": "d05", "speaker": "dez", "text": "Because from far away, they look like hares!", "voice": "en-US-BrianNeural", "rate": "+8%", "pitch": "+30Hz"},
  {"id": "d06", "speaker": "dez", "text": "Get it? Hares?", "voice": "en-US-BrianNeural", "rate": "+8%", "pitch": "+30Hz"},
- {"id": "r10", "speaker": "rasmid", "text": "Duuum.", "voice": "ro-RO-EmilNeural", "rate": "-25%", "pitch": "-20Hz"},
+ {"id": "r10", "speaker": "rasmid", "text": "Duuuum.", "voice": "ro-RO-EmilNeural", "rate": "-45%", "pitch": "-8Hz"},
  {"id": "v05", "speaker": "vince", "text": "Oh no. He's doing the voice.", "voice": "en-US-SteffanNeural", "rate": "-4%", "pitch": "-6Hz"},
  {"id": "d07", "speaker": "dez", "text": "That's not even a [forking] answer!", "voice": "en-US-BrianNeural", "rate": "+8%", "pitch": "+30Hz"},
- {"id": "r11", "speaker": "rasmid", "text": "Duuum.", "voice": "ro-RO-EmilNeural", "rate": "-25%", "pitch": "-20Hz"}
+ {"id": "r11", "speaker": "rasmid", "text": "Duuuum.", "voice": "ro-RO-EmilNeural", "rate": "-45%", "pitch": "-8Hz"}
 ]}
