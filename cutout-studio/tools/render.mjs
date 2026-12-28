@@ -51,6 +51,14 @@ if (stills) {
       ff("-i", raw, "-vf", GRADE, "-q:v", "2", `out/stills/${id}-${String(n).padStart(2, "0")}.jpg`); rmSync(raw);
     }
   }));
+} else if (process.env.PATCH) {
+  // PATCH=46: redraw only the first 46 frames of a finished film and rebuild its sound. Everything after must be unchanged.
+  const n = Number(process.env.PATCH), out = `out/${NAMES[id]}.mp4`, head = `out/.head-${id}.mp4`, wav = `out/.sound-${id}.wav`, tmp = `out/.patched-${id}.mp4`;
+  await renderMedia({ ...base, codec: "h264", crf: 12, muted: true, imageFormat: "jpeg", jpegQuality: 95, frameRange: [0, n - 1], concurrency: 1, outputLocation: head });
+  await mix(id, wav, composition.durationInFrames / composition.fps);
+  ff("-i", head, "-i", out, "-i", wav, "-filter_complex", `[0:v]fps=24,${GRADE},format=yuv420p,trim=end_frame=${n * 2},setpts=PTS-STARTPTS[h];[1:v]trim=start_frame=${n * 2},setpts=PTS-STARTPTS,format=yuv420p[r];[h][r]concat=n=2:v=1[v]`, "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
+    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp);
+  renameSync(tmp, out); rmSync(head); rmSync(wav); console.log(id, "patched");
 } else {
   const total = composition.durationInFrames, size = 240, t0 = Date.now(), dir = `out/parts-${id}${scale === 1 ? "" : "-draft"}`;
   // sections are only reused if nothing they were drawn from has changed

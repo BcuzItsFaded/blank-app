@@ -17,7 +17,7 @@ export const AT = { w: 300, v: 640, r: 960, d: 1280 };
 export const F = { v: 90, r: 360, w: 670, g: 1190, b: 1500, d: 1800 };
 
 export const beats: Beat[] = [
-  { id: "opened", scene: "street", line: "n01", lead: 0.3, tail: 1.1, shot: cam(960, 560, 1700, 1300), sfx: [{ name: "whoosh", at: after("n01", 0.3, 0), vol: 0.5 }, { name: "slam", at: after("n01", 0.3, 0.35), vol: 0.9 }] },
+  { id: "opened", scene: "street", line: "n01", lead: 1.0, tail: 0.4, shot: { ...cam(960, 560, 1700, 1300), push: 1.08 }, sfx: [{ name: "whoosh", at: 0, vol: 0.5 }, { name: "slam", at: 0.3, vol: 1 }, { name: "crash", at: 0.32, vol: 0.45 }, { name: "ding", at: 1.6, vol: 0.4 }] },
   { id: "welcome", scene: "robot", line: "b01", lead: 0.5, tail: 0.4, shot: { ...cam(960, 600, 900, 620), push: 1.1 }, sfx: [{ name: "ding", at: 0.1, vol: 0.6 }] },
   { id: "sandwich", scene: "shop", line: "r01", lead: 0.3, tail: 0.6, shot: one(AT.r), sfx: [ha("r01", 0.3, false)] },
   { id: "relax", scene: "shop", line: "v01", lead: 0.2, tail: 0.3, shot: one(AT.v) },

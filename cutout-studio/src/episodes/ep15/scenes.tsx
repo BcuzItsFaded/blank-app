@@ -20,7 +20,12 @@ const talk = (t: number) => arm(60 + Math.sin(t * 6) * 14, 52), wild = (t: numbe
 const is = (id: string, ...x: string[]) => x.includes(id);
 const Clipper: React.FC = () => <g><Cut d="M-15,-62 h30 l5,80 h-40z" fill="#2c2833" lift={4} /><path d="M-15,-62 v-14 h5 v8 h5 v-8 h5 v8 h5 v-8 h5 v8 h5 v-8 v14z" fill="#8a94a4" /></g>;
 
-const street = (c: Ctx) => { const at = 0.3 + len("n01"), k = ramp(c.t, at, at + 0.38); return <g transform={k >= 1 && c.t < at + 0.7 ? `translate(0 ${Math.sin(c.t * 60) * 12})` : undefined}><RobotFront t={c.T} drop={k * k} /></g>; };
+/** It lands in the first third of a second. Then somebody steps out. */
+const street = (c: Ctx) => { const { t, T } = c, k = lerp(0.45, 1, ramp(t, 0, 0.33)), hit = t - 0.33, out = ramp(t, 1.6, 2.1);
+  return <g transform={hit >= 0 && hit < 0.6 ? `translate(0 ${(Math.floor(t * 12) % 2 ? 1 : -1) * 26 * (1 - hit / 0.6)})` : undefined}><RobotFront t={T} drop={k}>
+    {hit >= 0 && hit < 1 && [...Array(14)].map((_, i) => { const s = i % 2 ? 1 : -1, r = Math.floor(i / 2); return <g key={i} opacity={1 - hit * 0.6}><Cut d="M-60,20 Q-80,-20 -34,-32 Q0,-66 36,-30 Q80,-20 60,20z" fill={i % 3 ? "#e8dfcc" : "#cfc4ae"} lift={5} transform={`translate(${960 + s * (420 + r * 60 + hit * (260 + r * 60))} ${890 - (r % 3) * 46 * (1 + hit)}) scale(${(1 + (r % 3) * 0.4) * (1 - hit * 0.45)})`} /></g>; })}
+    {out > 0 && <P s={ROBOT} T={T} p={{ x: lerp(1040, 960, out), y: 900 + out * 40, scale: 0.86 + out * 0.14, mood: "happy", walk: out < 1 ? t * 5 : undefined, armL: arm(14, 10), armR: out < 1 ? arm(14, 10) : arm(130 + (Math.floor(t * 4) % 2) * 26, 20) }} />}
+  </RobotFront></g>; };
 const robot = (c: Ctx) => { const { t, T } = c; return <RobotFront t={T} drop={1}><P s={ROBOT} T={T} p={{ x: 960, y: 940, mood: "happy", ...say(c, "robot"), armL: arm(40, 90), armR: arm(130 + (Math.floor(t * 4) % 2) * 26, 20) }} /></RobotFront>; };
 
 /** Four scenes, one room. */
