@@ -13,6 +13,8 @@ import { totalFrames as ep6Frames } from "./episodes/ep6/beats";
 import { totalFrames as ep7Frames } from "./episodes/ep7/beats";
 import { totalFrames as ep8Frames } from "./episodes/ep8/beats";
 import { totalFrames as ep9Frames } from "./episodes/ep9/beats";
+import { totalFrames as snapFrames } from "./episodes/snap/beats";
+import { Snap } from "./episodes/snap/Snap";
 import { totalFrames as ep16Frames } from "./episodes/ep16/beats";
 import { Ep16, Thumbnail16 } from "./episodes/ep16/Ep16";
 import { totalFrames as ep15Frames } from "./episodes/ep15/beats";
@@ -41,6 +43,7 @@ import { Pilot, Thumbnail } from "./episodes/pilot/Pilot";
 const wide = { width: 1920, height: 1080 }, tall = { width: 1080, height: 1920 };
 export const Root: React.FC = () => (
   <>
+    <Composition id="SnapTall" component={Snap} durationInFrames={snapFrames} fps={FPS} {...tall} />
     <Composition id="Ep16Wide" component={Ep16} durationInFrames={ep16Frames} fps={FPS} {...wide} />
     <Composition id="Ep16Tall" component={Ep16} durationInFrames={ep16Frames} fps={FPS} {...tall} />
     <Composition id="Ep15Wide" component={Ep15} durationInFrames={ep15Frames} fps={FPS} {...wide} />

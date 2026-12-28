@@ -23,7 +23,7 @@ const ff = (...a) => execFileSync("ffmpeg", ["-v", "error", "-y", ...a], { stdio
 /** Place every cue with ffmpeg: no browser involved. */
 const mix = async (id, out, seconds) => {
   const tmp = `out/.cues-${id}.mjs`;
-  await build({ entryPoints: [`src/episodes/${id.startsWith("Ep") ? "ep" + id.match(/\d+/)[0] : id.startsWith("Pilot") ? "pilot" : "demo"}/beats.ts`], bundle: true, format: "esm", platform: "node", outfile: tmp, logLevel: "error" });
+  await build({ entryPoints: [`src/episodes/${id.startsWith("Ep") ? "ep" + id.match(/\d+/)[0] : id.startsWith("Snap") ? "snap" : id.startsWith("Pilot") ? "pilot" : "demo"}/beats.ts`], bundle: true, format: "esm", platform: "node", outfile: tmp, logLevel: "error" });
   const { cues } = await import(new URL(`../${tmp}`, import.meta.url)); rmSync(tmp);
   const inputs = [], chains = cues.map((c, i) => {
     inputs.push(...(c.loop ? ["-stream_loop", "-1"] : []), "-i", `public/${c.file}`);
