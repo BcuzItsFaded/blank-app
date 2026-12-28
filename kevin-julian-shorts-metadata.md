@@ -1188,3 +1188,32 @@ David and Jessica think the giant came for them. But he keeps staring at the sky
 **Facebook caption:** A giant stopped outside their window and stared. They thought he came for them. They were wrong. 🌩️👁️ Guardian or monster?
 
 **Pinned comment:** So what's under the house? 👁️👁️ Part 2?
+
+---
+
+# Escape From the Town (vertical Short, 2:58, original spiked dinosaur Dreadspine)
+
+Video: `escape-from-the-town.mp4` · Thumbnails: `thumbnails/escape-from-the-town-vertical.jpg`, `thumbnails/escape-from-the-town.jpg`
+
+**Title:** A Giant Spiked Dinosaur Is Destroying Our Town 😱🔥 #shorts
+
+**Alternate titles:** They Sent Him Away… Then the EGGS Woke Up 🥚😨 | OUR TOWN IS NEXT 🔥 Giant Monster Escape
+
+**Description:**
+The power dies. The horizon explodes. And something covered in spikes walks out of the ocean.
+
+Michael and Elena have one way out: help a scientist lure the monster back to the sea. The plan works. That's when the real nightmare wakes up beneath the town.
+
+🔥 An original animated giant monster survival story.
+💬 Would you run or hide? Tell me below.
+🔔 Follow for more scary animated stories.
+
+**Hashtags:** #shorts #kaiju #giantmonster #dinosaur #animatedhorror
+
+**Tags:** giant monster, kaiju, spiked dinosaur, giant dinosaur, dinosaur attack, monster attack city, kaiju animation, kaiju horror, giant monster horror, city destruction animation, disaster animation, animated horror story, horror animation, emergency alert horror, survival story animated, monster eggs, plot twist horror, horror shorts, scary shorts, original horror story
+
+**TikTok caption:** We got the monster to leave. We should have asked what he was looking for. 🥚🔥 #kaiju #giantmonster #dinosaur #horrortok #animation
+
+**Facebook caption:** They tricked a giant monster into leaving their town. Then the ground started to crack. 🔥🥚 Would you run or hide?
+
+**Pinned comment:** How many eggs did you count? 🥚👀 Part 2?
