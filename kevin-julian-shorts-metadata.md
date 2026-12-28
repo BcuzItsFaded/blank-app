@@ -1130,3 +1130,32 @@ Every clown in the park used to be a visitor. The only way out is the last ride.
 **Facebook caption:** Two free tickets to an abandoned carnival. The gates vanished behind them, and every clown in the park used to be a visitor. 🎡🤡 Would you have gone in?
 
 **Pinned comment:** Did Chris ever really leave the carnival? 🤡👇
+
+---
+
+# The Midnight Mascot (vertical Short, 2:41, original character Mr. Nibbles)
+
+Video: `the-midnight-mascot.mp4` · Thumbnails: `thumbnails/the-midnight-mascot-vertical.jpg`, `thumbnails/the-midnight-mascot.jpg`
+
+**Title:** The Mascot Is MISSING From the Cereal Box 🥣😨 #shorts
+
+**Alternate titles:** DON'T Eat This Cereal After Midnight 🌙 | He Was Standing Outside EVERY House 🐐
+
+**Description:**
+Eric pours a late-night bowl of Moon Munch and notices something wrong: the mascot is gone from the box. Then something knocks on the kitchen window.
+
+Mr. Nibbles is outside. He is outside every house. And breakfast is almost ready.
+
+🥣 An original animated horror story.
+💬 Would you have opened the last box?
+🔔 Follow for more scary animated stories.
+
+**Hashtags:** #shorts #horrorstories #scarystories #animatedhorror #creepymascot
+
+**Tags:** scary mascot, mascot horror, cereal horror story, animated horror story, horror animation, the midnight mascot, mr nibbles, moon munch, creepy commercial, emergency broadcast horror, analog horror, 3:33 am, suburban horror, scary stories animated, horror shorts, scary shorts, original horror story, plot twist horror, dont eat after midnight, creepy neighbors
+
+**TikTok caption:** The mascot is missing from the box… so who's at the window? 🥣🐐 Wait for the delivery. #horrortok #scarystories #mascothorror #animation #fyp
+
+**Facebook caption:** Eric noticed the mascot was missing from his cereal box. Then came three knocks at the window. 🥣🌙 Would you have opened that delivery?
+
+**Pinned comment:** Who sent the last box? 🥣👀 And would you look in the window?
