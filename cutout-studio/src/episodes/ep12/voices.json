@@ -140,10 +140,10 @@
  "r10": {
   "file": "ep12/vo/r10.mp3",
   "bleeps": [],
-  "start": 0.333,
-  "end": 1.5,
-  "gain": 0.867,
-  "mouth": "XXXXOMOOMOOMOOMOOMXXXXXXXXXXXXXXXXXXXX"
+  "start": 0.25,
+  "end": 1.75,
+  "gain": 0.938,
+  "mouth": "XXXOOMOOMOBFOAAOOMOOMXXXXXXXXXXXXX"
  },
  "r11": {
   "file": "ep12/vo/r11.mp3",

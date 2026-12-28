@@ -4,7 +4,7 @@ import script from "./script.json";
 import voicesJson from "./voices.json";
 
 const recorded = voicesJson as Voices;
-/** The two "Doom"s are the punchline, so they play louder than a normal line. */
+/** "Doom is smiling" and the last "Doom" are the punchline, so they play louder than a normal line. */
 export const voices: Voices = { ...recorded, r10: { ...recorded.r10, gain: recorded.r10.gain * 1.35 }, r11: { ...recorded.r11, gain: recorded.r11.gain * 1.35 } };
 const lines: Line[] = script.lines;
 /** Speech length of a line, so jokes land after it however it is recorded. */
