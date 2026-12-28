@@ -14,7 +14,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, w
 
 /** The deep-colour grade: darker midtones, richer colour, whites left white. */
 const GRADE = "eq=gamma=0.76:saturation=1.34:contrast=1.05";
-const NAMES = { ...Object.fromEntries([["Pilot", 1], ["Ep2", 2], ["Ep3", 3], ["Ep4", 4], ["Ep5", 5], ["Ep6", 6], ["Ep7", 7], ["Ep8", 8], ["Ep9", 9], ["Ep10", 10], ["Ep11", 11]].flatMap(([k, n]) => ["Wide", "Tall"].map((f) => [k + f, `barely-barbers-ep${n}-${f.toLowerCase()}`]))), Wide: "little-off-the-top-wide", Tall: "little-off-the-top-tall" };
+const NAMES = { ...Object.fromEntries([["Pilot", 1], ["Ep2", 2], ["Ep3", 3], ["Ep4", 4], ["Ep5", 5], ["Ep6", 6], ["Ep7", 7], ["Ep8", 8], ["Ep9", 9], ["Ep10", 10], ["Ep11", 11], ["Ep12", 12]].flatMap(([k, n]) => ["Wide", "Tall"].map((f) => [k + f, `barely-barbers-ep${n}-${f.toLowerCase()}`]))), Wide: "little-off-the-top-wide", Tall: "little-off-the-top-tall" };
 const local = process.env.REMOTION_BROWSER ?? "/opt/pw-browsers/headless_shell_as_downloaded/chrome-headless-shell";
 const browserExecutable = existsSync(local) ? local : null;
 if (!browserExecutable) await ensureBrowser();
