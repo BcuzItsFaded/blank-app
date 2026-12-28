@@ -263,6 +263,23 @@ piano(69,S(46),.22,3); piano(64,S(46)+.7,.2,3); piano(60,S(46)+1.4,.18,3); strg(
 steps(S(47),E(47),.4,.24); strg((41,48,57,60,64),S(47),S(48)-.1,.21); violin(76,S(47),1.2,.18); violin(74,S(47)+1.1,1.2,.18)
 piano(57,S(48),.26,3.4); piano(52,S(48)+.8,.24,3.4); piano(45,S(48)+1.5,.3,3.4); breath(S(48),DUR-.3,.3,1.4); put(boom(),E(48)+.1,2.0); howl(E(48)+.25,.32,DUR-E(48)-.35,.3,300)
 for tm,d,g in [(bm+.3,.7,.6),(S(2)+.3,.6,.6),(w0+.15,.7,.6),(tr,.8,.6),(en_,.9,.5),(pw+.5,.8,.6),(S(22)+1.0,.8,.6),(yg+.6,.8,.5),(S(29)+.4,.8,.6),(sv+.5,.6,.6),(bd+1.2,1.0,.6),(rt+.1,.8,.6),(S(45)+1.7,1.0,.6)]: put(riser(d),tm-d,g)
+# v2 extra shots
+growl(at(1,'humanity')+.05,.9,.6); put(whoosh(.5),at(6,'about his')+.2,.8); growl(at(6,'about his')+.4,.8,.5)
+put(whoosh(.7),at(6,'exclusively')+.3,1.0); steps(at(6,'exclusively'),S(7)-.1,.5,.13)
+thunder(at(10,'inside')+.1,.8); rain_(at(10,'inside'),S(11)-.1,.2); put(whoosh(.35),at(11,'and killing')+.2,1.0); thud(at(11,'and killing')+.6,1.3,60,.6); clink(at(11,'and killing')+.9,.3)
+steps(at(11,'by villagers'),E(11)+.2,.6,.17); put(whoosh(.8),at(12,'disguised')+.1,1.0); put(boom(),at(12,'disguised')+.55,1.3)
+put(boom(),at(14,'into a were')+.45,1.4); howl(at(14,'into a were')+.4,.22,1.0); spark(at(18,'and children')+.3,.1,10)
+put(boom(),at(21,'the creature')+.35,1.3); growl(at(21,'the creature')+.3,1.0,.7)
+for d in (.2,.35,.5,.8): thud(ms+.95+d,.5,110,.15)
+bubbles(S(25)+.85,S(25)+1.8,.25); laugh(S(25)+1.1,.22,300,5,.13)
+wood(hu+.6,5,.4); put(whoosh(.6),at(28,'prepare')+.5,.9); clash(at(28,'prepare')+1.29,.55); thud(at(28,'prepare')+1.29,1.2,80,.3)
+for d in range(9): put(whoosh(.16),at(29,'several')+.05+d*.09,.7,(-1)**d*.6); thud(at(29,'several')+.35+d*.09,.3,150,.1)
+put(whoosh(1.0),at(30,'the man returns'),.6); spark(at(35,'the curse')+.2,.14,20); chains(at(35,'the curse')+.2,at(35,'the curse')+.8,.3); claps(at(35,'finally'),E(35)+.3,.2)
+bones(at(36,'transforming'),10,1.0,.08); wood(rt-.2,3,.4); x=tt(.7); put(filt(2*((np.cumsum(140+60*np.sin(2*np.pi*3*x))/SR)%1)-1,[400,1800],'band')*np.sin(np.pi*x/.7)*(rng.random(len(x))>.4),rt-.25,.25)
+spark(at(41,'still loves'),.12,12); flames(at(42,'everything'),E(42)+.5,.5)
+whisper(at(44,'cannot'),E(44)+.2,.25,.4)
+for d in (.4,.8,1.2): put(whoosh(.25),at(46,'entire')+d,.5)
+put(boom(),emb+1.2,1.8); put(roar(.9),emb+1.0,.25); drum(at(47,'trying')+.1,1.1); drum(at(47,'trying')+.6,1.1); drum(at(47,'trying')+1.1,1.2)
 cb=DUR; mus*=1
 evs=json.load(open('ev.json')); last={}
 for e in evs:
