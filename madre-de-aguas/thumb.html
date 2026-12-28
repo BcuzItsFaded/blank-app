@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../havana/engine.js"></script><script src="../havana/shots.js"></script><script src="../christmas/creatures.js"></script><script src="../christmas/places.js"></script><script src="../chichiricu/people.js"></script><script src="../chichiricu/shots.js"></script><script src="../llorona/shots.js"></script><script src="shots.js"></script>
+<script>
+// thumbnails: frame(1) = 9:16 (title and face sit inside y 285..1635, the Instagram feed crop), frame(2) = 1920x1080
+function setTiming(){}
+function title(s, px, y, f, wide, fillStyle){ x.font = `bold ${f}px Georgia, serif`; const w = x.measureText(s).width; if (w > wide) x.font = `bold ${f * wide / w}px Georgia, serif`; x.textAlign = 'center'; x.lineJoin = 'round'; x.save(); x.shadowColor = 'rgba(60,200,120,.85)'; x.shadowBlur = 46; x.strokeStyle = '#0d0305'; x.lineWidth = f * .17; x.strokeText(s, px, y); x.restore(); x.strokeStyle = '#0d0305'; x.lineWidth = f * .11; x.strokeText(s, px, y); x.fillStyle = fillStyle; x.fillText(s, px, y); }
+const lime = (a, b) => grad(a, b, [[0, '#f8ffe0'], [.5, '#b8f04a'], [1, '#2f9a5a']]);
+function backdrop(w, h, gx, gy){ x.fillStyle = '#03100e'; x.fillRect(0, 0, w, h); const g = x.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * .62); g.addColorStop(0, 'rgba(60,160,130,.75)'); g.addColorStop(1, 'rgba(60,160,130,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }
+function beast(px, py, s){ x.save(); x.translate(px, py); x.scale(s, s); coil([[0, 620], [90, 400], [-40, 230], [0, 60]], 280, 200, 1); serpentHead(.9, { eyes: 1, mouth: .62 }); x.restore(); }
+function frame(n){
+  x = main;
+  if (n === 1){
+    cv.width = 1080; cv.height = 1920; backdrop(1080, 1920, 540, 1100); moon(900, 250, 72, .3); palm(20, 1500, 900, 1, '#020908', 3); palm(1070, 1450, 760, 1, '#020908', 7);
+    beast(540, 1120, 1.75);
+    fill(grad(280, 760, [[0, 'rgba(2,10,9,.95)'], [.7, 'rgba(2,10,9,.6)'], [1, 'rgba(2,10,9,0)']]), 0, 0, 1080, 760); fill(grad(1520, 1920, [[0, 'rgba(2,10,9,0)'], [.3, 'rgba(2,10,9,.9)'], [1, '#010605']]), 0, 1520, 1080, 400);
+    title("DON'T LOOK", 540, 440, 160, 940, '#ffffff'); title('BENEATH THE BOAT', 540, 590, 130, 960, lime(490, 600));
+    title('LA MADRE DE AGUAS', 540, 1610, 90, 960, lime(1540, 1620));
+  } else {
+    cv.width = 1920; cv.height = 1080; backdrop(1920, 1080, 1430, 560); moon(1010, 170, 56, .3); palm(960, 1120, 620, 1, '#020908', 3); palm(1900, 1100, 780, 1, '#020908', 7);
+    beast(1450, 610, 1.45);
+    title("DON'T", 540, 300, 220, 900, '#ffffff'); title('LOOK', 540, 525, 220, 900, '#ffffff'); title('BENEATH', 540, 750, 200, 920, lime(590, 760)); title('THE BOAT', 540, 960, 200, 940, lime(790, 970));
+    title('La Madre de Aguas', 1450, 1040, 72, 760, '#eaffd8');
+  }
+  return cv.toDataURL('image/jpeg', .95);
+}
+</script></body></html>
