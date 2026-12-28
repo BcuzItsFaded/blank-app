@@ -61,15 +61,15 @@ const flashD = (c: Ctx) => { const { t, T, tall } = c, up = pop(t, 0.3, 0.25), b
     <P s={TASHA} T={T} p={{ x: -60, y: 0, scale: BIG, turn: 0.1, look: [0.4, -0.6], mood: "smug", armL: arm(46, -92), armR: up > 0.3 ? arm(122, 34) : arm(90, 0) }} />
     <g transform={`translate(${lerp(300, 196, up)} ${lerp(0, -372, up) + b})`}><P s={DEZ_FRESH} T={T} p={{ x: 0, y: 0, scale: 0.98, turn: -0.2, mood: up > 0.5 ? "bliss" : "happy", armL: arm(100, 30), armR: arm(100, 30) }} /></g>
 </g></Pink>; };
-const flashR = (c: Ctx) => { const { t, T, tall } = c, on = t > 1.7, f = on && Math.floor(t * 8) % 2 === 0, g = tall ? 640 : 480, w = tall ? 1080 : 1920;
+const flashR = (c: Ctx) => { const { t, T, tall } = c, on = t > 4.9, f = on && Math.floor(t * 8) % 2 === 0, g = tall ? 640 : 480, w = tall ? 1080 : 1920;
   return <Pink c={c}>{[-1, 1].map((k) => <g key={k}>{f && <path d={oval(k * w * 0.33, g - 250, 260, 170)} fill="#fff0a0" opacity={0.6} />}<Lowrider x={k * w * 0.33} y={g - 130} s={tall ? 1.15 : 1.5} hop={f ? 1 : 0} t={T} /></g>)}
-    <g transform={`translate(${lerp(-w * 0.34, w * 0.2, Math.min(1, t / 4.4))} ${g}) scale(${tall ? 1.6 : 1.55})`}><P s={WIFE} T={T} p={{ x: 0, y: 0, walk: t * 2, turn: 0.3, look: [0, 0], mood: "smug", tilt: Math.sin(t * 6) * 5, armL: HIPS.armL, armR: arm(30 + Math.sin(t * 6) * 16, 20) }} /></g>
+    <g transform={`translate(${lerp(-w * 0.34, w * 0.2, Math.min(1, t / 6.6))} ${g}) scale(${tall ? 1.6 : 1.55})`}><P s={WIFE} T={T} p={{ x: 0, y: 0, walk: t * 2, turn: 0.3, look: [0, 0], mood: "smug", tilt: Math.sin(t * 6) * 5, armL: HIPS.armL, armR: arm(30 + Math.sin(t * 6) * 16, 20) }} /></g>
     {[[-300, -260], [280, -330], [380, 40], [-420, 80]].map(([x, y], i) => <Sparkle key={i} x={x * (tall ? 1 : 1.6)} y={y} s={Math.abs(Math.sin((t + i * 0.4) * 3)) * 1.6} r={t * 50} />)}</Pink>; };
 const pomona = (c: Ctx) => { const { t, T, tall } = c, f = Math.floor(t * 8) % 2, g = tall ? 560 : 300;
   return <g><path d={rect(-1200, -1200, 2400, 2400)} fill="#26305c" />{[...Array(16)].map((_, i) => <circle key={i} cx={((i * 397) % 1900) - 950} cy={((i * 211) % 700) - (tall ? 900 : 520)} r={5} fill="#fbf3de" />)}
     {[-820, -560, -300, 220, 500, 800].map((x, i) => <g key={x}><Cut d={rect(x - 120, g - 330 - (i % 3) * 70, 240, 700, 4)} fill={["#3d4678", "#4a3f70", "#354a74"][i % 3]} lift={5} />{[0, 1, 2, 3].map((j) => <rect key={j} x={x - 70 + (j % 2) * 90} y={g - 270 + Math.floor(j / 2) * 90} width={44} height={50} fill={(i + j + f) % 3 ? "#f6d77a" : "#2b3260"} />)}</g>)}
     <Cut d={rect(-1200, g, 2400, 1400)} fill="#4a4656" lift={0} />
-    <g transform={`translate(${tall ? 0 : -560} ${tall ? -330 : -40})`}><Cut d={rect(-10, 60, 20, 600)} fill="#9aa0ac" lift={3} /><Cut d={rect(-230, -110, 460, 190, 18)} fill="#2f7d4f" lift={8} /><Letters x={0} y={-22} size={86} fill="#fbf3de" lift={0}>POMONA</Letters><Letters x={0} y={48} size={46} fill="#fbf3de" lift={0}>CITY LIMIT</Letters></g>
+    <g transform={`translate(${tall ? 0 : -560} ${tall ? -330 : -40})`}><Cut d={rect(-10, 60, 20, 600)} fill="#9aa0ac" lift={3} /><Cut d={rect(-230, -110, 460, 190, 18)} fill="#2f7d4f" lift={8} /><Letters x={0} y={-22} size={86} fill="#fbf3de" lift={0}>LYNWOOD</Letters><Letters x={0} y={48} size={46} fill="#fbf3de" lift={0}>CITY LIMIT</Letters></g>
     {f === 0 && [[-1, 0], [1, 0]].map(([k], i) => <path key={i} d={oval((tall ? 0 : 260) + k * 360, g - 20, 150, 110)} fill="#ffcf4a" opacity={0.45} />)}
     <Lowrider x={tall ? 0 : 260} y={g + 110} s={tall ? 1.6 : 1.9} hop={f ? 1 : 0} t={T} /></g>; };
 

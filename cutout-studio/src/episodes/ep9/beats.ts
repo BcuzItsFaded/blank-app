@@ -14,7 +14,7 @@ const ha = (id: string, lead: number, big = true) => ({ name: big ? "laugh_big" 
 /** Marks on the floor. */
 export const RING = { v: 660, r: 960, d: 1260, g: 1580 }, WOMEN = { b: 260, t: 570, w: 870 }, MEN = { r: 1150, v: 1450, d: 1700 };
 const three = cam(960, 580, 1300, 980), flat = cam(0, 0, 1920, 1080);
-const one = (x: number) => cam(x, 575, 760, 440), ladies = cam(560, 560, 1200, 1000), men = cam(1440, 575, 1020, 800), pair = cam(1575, 575, 860, 640), us = cam(1010, 575, 800, 620);
+const belt = (x: number) => cam(x, 622, 900, 440, x, 575), one = (x: number) => cam(x, 575, 760, 440), ladies = cam(560, 560, 1200, 1000), men = cam(1440, 575, 1020, 800), pair = cam(1575, 575, 860, 640), us = cam(1010, 575, 800, 620);
 const all = cam(960, 580, 1880, 1300);
 
 export const beats: Beat[] = [
@@ -38,7 +38,7 @@ export const beats: Beat[] = [
   { id: "pickedUp", scene: "ring", line: "d03", lead: 0.4, tail: 0.3, shot: one(1260) },
   { id: "normal", scene: "ring", line: "v03", lead: 0.3, tail: 0.3, shot: one(660) },
   { id: "oneArm", scene: "flashD", line: "d04", lead: 0.6, tail: 1.4, shot: { ...flat, push: 1.05 }, sfx: [{ name: "sproing", at: 0.3, vol: 0.6 }, ha("d04", 0.6)] },
-  { id: "laughed", scene: "flashR", line: "r04", lead: 0.6, tail: 0.6, shot: flat, sfx: [{ name: "siren", at: 1.8, vol: 0.16 }, ...[0.3, 0.8, 1.3, 1.8, 2.3, 2.8].map((at) => ({ name: "step", at, vol: 0.5 }))] },
+  { id: "laughed", scene: "flashR", line: "r04", lead: 0.6, tail: 0.6, shot: flat, sfx: [{ name: "siren", at: 4.9, vol: 0.16 }, ...[0.3, 1.1, 1.9, 2.7, 3.5, 4.3, 5.1, 5.9].map((at) => ({ name: "step", at, vol: 0.5 }))] },
   { id: "notBad", scene: "ring", line: "d05", lead: 0.3, tail: 0.3, shot: one(1260) },
   { id: "pomona", scene: "pomona", line: "r05", lead: 0.7, tail: 1.4, shot: flat, sfx: [{ name: "siren", at: 0, vol: 0.2 }, { name: "crash", at: 0.2, vol: 0.25 }, ha("r05", 0.7)] },
   { id: "mineV", scene: "fight", line: "v04", lead: 0.5, tail: 0.1, shot: cam(960, 575, 1100, 820), sfx: [{ name: "bell", at: 0, vol: 0.8 }] },
@@ -68,15 +68,15 @@ export const beats: Beat[] = [
   { id: "burned", scene: "judge", line: "w03", lead: 0.3, tail: 0.3, shot: { ...one(WOMEN.w), push: 1.08 } },
   { id: "barely", scene: "judge", line: "r09", lead: 0.2, tail: 0.9, shot: { ...one(MEN.r), push: 1.1 }, sfx: [ha("r09", 0.2)] },
   { id: "stillMarried", scene: "judge", line: "w04", lead: 0.3, tail: 1.0, shot: { ...us, push: 1.08 }, sfx: [{ name: "applause", at: after("w04", 0.3, 0.1), vol: 0.4 }] },
-  { id: "tie", scene: "award", line: "g02", lead: 0.7, tail: 1.6, shot: { ...cam(1620, 570, 1000, 800), push: 1.04 }, sfx: [{ name: "bell", at: 0, vol: 0.9 }, { name: "slam", at: after("g02", 0.7, 0.1), vol: 0.7 }, { name: "applause", at: after("g02", 0.7, 0.2), vol: 0.5 }] },
+  { id: "tie", scene: "award", line: "g02", lead: 0.7, tail: 1.6, shot: { ...cam(1620, 605, 1000, 800, 1620, 570), push: 1.04 }, sfx: [{ name: "bell", at: 0, vol: 0.9 }, { name: "slam", at: after("g02", 0.7, 0.1), vol: 0.7 }, { name: "applause", at: after("g02", 0.7, 0.2), vol: 0.5 }] },
   { id: "bestThing", scene: "take", line: "b04", lead: 0.5, tail: 0.3, shot: cam(1390, 570, 1000, 720) },
   { id: "relation", scene: "take", line: "v07", lead: 0.4, tail: 0.3, shot: one(1570) },
   { id: "theTorta", scene: "take", line: "b05", lead: 0.7, tail: 1.1, shot: { ...cam(1390, 570, 1000, 720), push: 1.08 }, sfx: [{ name: "whoosh", at: 0.3, vol: 0.6 }, ha("b05", 0.7)] },
-  { id: "missHer", scene: "alone", line: "v08", lead: 1.0, tail: 0.3, shot: one(MEN.v), sfx: [{ name: "slam", at: 0.1, vol: 0.5 }] },
-  { id: "missSand", scene: "alone", line: "d10", lead: 0.4, tail: 0.9, shot: one(MEN.d), sfx: [ha("d10", 0.4)] },
+  { id: "missHer", scene: "alone", line: "v08", lead: 1.0, tail: 0.3, shot: belt(MEN.v), sfx: [{ name: "slam", at: 0.1, vol: 0.5 }] },
+  { id: "missSand", scene: "alone", line: "d10", lead: 0.4, tail: 0.9, shot: belt(MEN.d), sfx: [ha("d10", 0.4)] },
   { id: "goHome", scene: "alone", line: "r10", lead: 0.4, tail: 0.9, shot: { ...us, push: 1.08 }, sfx: [ha("r10", 0.4)] },
   { id: "endCard", scene: "endCard", dur: 6, shot: flat, sfx: [{ name: "slam", at: 2.4, vol: 0.7 }, { name: "applause", at: 4.2, vol: 0.5 }] },
-  { id: "notGus", scene: "window", line: "v11", lead: 0.8, tail: 0.3, shot: { ...pair, push: 1.06 } },
+  { id: "notGus", scene: "window", line: "v11", lead: 0.8, tail: 0.3, shot: { ...cam(1575, 625, 900, 640, 1575, 575), push: 1.03 } },
   { id: "forty", scene: "street", line: "g03", lead: 1.0, tail: 1.8, shot: { ...cam(960, 570, 1560, 1240), push: 1.08 }, sfx: [{ name: "coo", at: 0.2, vol: 0.6 }, ha("g03", 1.0)] },
   { id: "black", scene: "black", dur: 1.2, shot: cam(0, 0, 100, 100) },
 ];

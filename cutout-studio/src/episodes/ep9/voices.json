@@ -197,9 +197,9 @@
   "file": "ep9/vo/r02.mp3",
   "bleeps": [],
   "start": 0.167,
-  "end": 5.917,
-  "gain": 1.049,
-  "mouth": "XXOOBMXXXXOOXXXXXXXXXXXXMAXOOMMXXXXXXXXXXXXOOAOXXXXBMOOMXXXXOOMOOAEOMMMXXXXXXXXXXX"
+  "end": 5.417,
+  "gain": 0.969,
+  "mouth": "XXOOBXXXXXOOXXXXXXXXXXXXMAXOOMMXXXXXXXXXXXXOOFBOOMMXXXMOOMOOBFOXMXXXXXXXXXXXX"
  },
  "r03": {
   "file": "ep9/vo/r03.mp3",
@@ -213,25 +213,25 @@
   "file": "ep9/vo/r04.mp3",
   "bleeps": [],
   "start": 0.167,
-  "end": 3.167,
-  "gain": 1.004,
-  "mouth": "XXMOOABABBAOABAFMABXXXBOOMBAOOAOOFOABMXXXXXXXXXXXXX"
+  "end": 6.25,
+  "gain": 0.994,
+  "mouth": "XXOAAOAAXXXXXXXXXXXXXXXOOMOOMFAAOMMXXXXXXXXXXXMOOEOOAFEAAMXXBBOOBAOOAOOMOBBXXXXXXXXXXXXX"
  },
  "r05": {
   "file": "ep9/vo/r05.mp3",
   "bleeps": [],
   "start": 0.167,
   "end": 1.75,
-  "gain": 1.022,
-  "mouth": "XXAAOOMOOMOOMOOMXXXBOXXXXXXXXXXXX"
+  "gain": 0.968,
+  "mouth": "XXAAOOMOOMOOMOMXXXEOMXXXXXXXXXXX"
  },
  "r06": {
   "file": "ep9/vo/r06.mp3",
   "bleeps": [],
   "start": 0.167,
-  "end": 3.75,
-  "gain": 1.028,
-  "mouth": "XXBAEFOAOABXXXXAOMMXXXXXXXXXXXXXEOOMXXXOOAOBMXXXXXXXXXXXX"
+  "end": 3.917,
+  "gain": 1.026,
+  "mouth": "XXBAMFOABAAOXXXAAOMMXXXXXXXXXXXXXMOOMXXXXOOBOBMXXXXXXXXXXXXX"
  },
  "r08": {
   "file": "ep9/vo/r08.mp3",
