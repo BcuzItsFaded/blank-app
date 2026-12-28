@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../havana/engine.js"></script><script src="../havana/shots.js"></script><script src="../christmas/creatures.js"></script><script src="../christmas/places.js"></script><script src="../chichiricu/people.js"></script><script src="../chichiricu/shots.js"></script><script src="../llorona/shots.js"></script><script src="shots.js"></script>
+<script>
+// thumbnails: frame(1) = 9:16 (title and face sit inside y 285..1635, the Instagram feed crop), frame(2) = 1920x1080
+function setTiming(){}
+function title(s, px, y, f, wide, fillStyle){ x.font = `bold ${f}px Georgia, serif`; const w = x.measureText(s).width; if (w > wide) x.font = `bold ${f * wide / w}px Georgia, serif`; x.textAlign = 'center'; x.lineJoin = 'round'; x.save(); x.shadowColor = 'rgba(255,150,60,.8)'; x.shadowBlur = 46; x.strokeStyle = '#0d0305'; x.lineWidth = f * .17; x.strokeText(s, px, y); x.restore(); x.strokeStyle = '#0d0305'; x.lineWidth = f * .11; x.strokeText(s, px, y); x.fillStyle = fillStyle; x.fillText(s, px, y); }
+const gold = (a, b) => grad(a, b, [[0, '#fff6d8'], [.5, '#ffc44a'], [1, '#d06a26']]);
+function girlFace(px, py, s){ x.save(); x.translate(px, py); x.scale(s, s); blob([[-280, 760], [-200, 260], [-60, 185], [60, 185], [200, 260], [280, 760]], '#d8d2c8'); const face = () => head(.9, 'nina', { wide: .5, brow: .5, look: [0, 0], mouth: .04, lid: 1 }); if (cv.width > W) face(); else lit(face, .3, '50,70,170'); [-1, 1].forEach(d => { oval(d * 62, -8, 20, 24, '#0a0610'); oval(d * 56, -16, 7, 7, '#eef4ff'); }); x.restore(); }
+function backdrop(w, h){ x.fillStyle = '#07060f'; x.fillRect(0, 0, w, h); }
+function frame(n){
+  x = main;
+  if (n === 1){
+    cv.width = 1080; cv.height = 1920; backdrop(1080, 1920); city(2); x.save(); x.translate(0, -60); facade(2); x.restore(); fill('rgba(8,6,20,.55)', 0, 0, 1080, 1920); glow(540, 1050, 750, '120,150,255', .4);
+    girlFace(540, 1060, 1.9); teddy(190, 1640, 1.3); candle(960, 1650, 190, 42, false, 1, 2);
+    fill(grad(260, 760, [[0, 'rgba(7,5,14,.95)'], [.7, 'rgba(7,5,14,.6)'], [1, 'rgba(7,5,14,0)']]), 0, 0, 1080, 760); fill(grad(1500, 1920, [[0, 'rgba(7,5,14,0)'], [.3, 'rgba(7,5,14,.9)'], [1, '#040309']]), 0, 1500, 1080, 420);
+    title('THE GIRL WHO', 540, 440, 140, 950, '#ffffff'); title('NEVER LEFT', 540, 610, 170, 960, gold(490, 620));
+    title('LA POSADA DEL SOL', 540, 1615, 92, 960, gold(1545, 1625));
+  } else {
+    cv.width = 1920; cv.height = 1080; backdrop(1920, 1080); x.save(); x.translate(960, -250); city(2); facade(2); x.restore(); fill('rgba(8,6,20,.5)', 0, 0, 1920, 1080); glow(1430, 560, 700, '120,150,255', .4);
+    girlFace(1440, 560, 1.75); teddy(1070, 1030, .95); candle(1840, 1040, 170, 38, false, 1, 2);
+    fill((() => { const g = x.createLinearGradient(0, 0, 1150, 0); g.addColorStop(0, 'rgba(7,5,14,.95)'); g.addColorStop(.7, 'rgba(7,5,14,.75)'); g.addColorStop(1, 'rgba(7,5,14,0)'); return g; })(), 0, 0, 1150, 1080);
+    title('THE GIRL', 510, 310, 200, 900, '#ffffff'); title('WHO NEVER', 510, 530, 190, 920, '#ffffff'); title('LEFT', 510, 810, 300, 920, gold(580, 830));
+    title('La Posada del Sol', 510, 990, 80, 820, '#ffe4b0');
+  }
+  return cv.toDataURL('image/jpeg', .95);
+}
+</script></body></html>
