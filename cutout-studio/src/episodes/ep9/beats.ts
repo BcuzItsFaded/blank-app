@@ -18,10 +18,6 @@ const belt = (x: number) => cam(x, 622, 900, 440, x, 575), one = (x: number) => 
 const all = cam(960, 580, 1880, 1300);
 
 export const beats: Beat[] = [
-  { id: "heyVatos", scene: "wink", line: "r12", lead: 0.7, tail: 1.5, shot: { ...one(960), push: 1.12 }, sfx: [0.25, 0.8].map((at) => ({ name: "ding", at: after("r12", 0.7, at), vol: 0.7 })) },
-  { id: "realVoice", scene: "wink", line: "r13", lead: 0.7, tail: 0.5, shot: { ...one(960), push: 1.06 }, sfx: [{ name: "slam", at: 0, vol: 0.7 }, { name: "applause", at: 0.2, vol: 0.4 }] },
-  { id: "faking", scene: "wink", line: "d11", lead: 0.3, tail: 0.3, shot: one(1260) },
-  { id: "wholeTime", scene: "wink", line: "r14", lead: 0.3, tail: 0.7, shot: one(960), sfx: [ha("r14", 0.3)] },
   // lunch
   { id: "bigTorta", scene: "lunch", line: "r01", lead: 1.6, tail: 0.3, shot: { ...three, push: 1.05 }, cuts: [{ at: 1.5, shot: one(960) }], sfx: [{ name: "chomp", at: 0.4, vol: 0.8 }, { name: "chomp", at: 1.0, vol: 0.7 }] },
   { id: "bigger", scene: "lunch", line: "v01", lead: 0.6, tail: 0.6, shot: { ...one(660), push: 1.08 } },
@@ -38,7 +34,7 @@ export const beats: Beat[] = [
   { id: "pickedUp", scene: "ring", line: "d03", lead: 0.4, tail: 0.3, shot: one(1260) },
   { id: "normal", scene: "ring", line: "v03", lead: 0.3, tail: 0.3, shot: one(660) },
   { id: "oneArm", scene: "flashD", line: "d04", lead: 0.6, tail: 1.4, shot: { ...flat, push: 1.05 }, sfx: [{ name: "sproing", at: 0.3, vol: 0.6 }, ha("d04", 0.6)] },
-  { id: "laughed", scene: "flashR", line: "r04", lead: 0.6, tail: 0.6, shot: flat, sfx: [{ name: "siren", at: 4.9, vol: 0.16 }, ...[0.3, 1.1, 1.9, 2.7, 3.5, 4.3, 5.1, 5.9].map((at) => ({ name: "step", at, vol: 0.5 }))] },
+  { id: "laughed", scene: "flashR", line: "r04", lead: 0.6, tail: 0.6, shot: flat, sfx: [{ name: "siren", at: 3.8, vol: 0.16 }, ...[0.3, 1.1, 1.9, 2.7, 3.5, 4.3, 5.1].map((at) => ({ name: "step", at, vol: 0.5 }))] },
   { id: "notBad", scene: "ring", line: "d05", lead: 0.3, tail: 0.3, shot: one(1260) },
   { id: "pomona", scene: "pomona", line: "r05", lead: 0.7, tail: 1.4, shot: flat, sfx: [{ name: "siren", at: 0, vol: 0.2 }, { name: "crash", at: 0.2, vol: 0.25 }, ha("r05", 0.7)] },
   { id: "mineV", scene: "fight", line: "v04", lead: 0.5, tail: 0.1, shot: cam(960, 575, 1100, 820), sfx: [{ name: "bell", at: 0, vol: 0.8 }] },
@@ -81,13 +77,13 @@ export const beats: Beat[] = [
   { id: "black", scene: "black", dur: 1.2, shot: cam(0, 0, 100, 100) },
 ];
 export const music: Music[] = [
-  { name: "bed", from: "realVoice", to: "hotWife", vol: 0.13, loop: true }, { name: "theme", from: "title", to: "title", vol: 0.75 }, { name: "chase", from: "contest", to: "mineD", vol: 0.13, loop: true },
+  { name: "bed", from: "bigTorta", to: "hotWife", vol: 0.13, loop: true }, { name: "theme", from: "title", to: "title", vol: 0.75 }, { name: "chase", from: "contest", to: "mineD", vol: 0.13, loop: true },
   { name: "night", from: "arrive", to: "isT", vol: 0.2, loop: true }, { name: "bed", from: "knowEach", to: "smallest", vol: 0.13, loop: true }, { name: "chase", from: "twoDollars", to: "tie", vol: 0.13, loop: true },
   { name: "bed", from: "bestThing", to: "theTorta", vol: 0.13, loop: true }, { name: "theme", from: "endCard", to: "endCard", vol: 0.7 }, { name: "bed", from: "notGus", to: "forty", vol: 0.15, loop: true },
 ];
-export const wipes = ["bigTorta", "title", "contest", "hugged", "pickedUp", "oneArm", "laughed", "notBad", "pomona", "mineV", "twoDollars", "missHer", "endCard", "notGus"];
+export const wipes = ["title", "contest", "hugged", "pickedUp", "oneArm", "laughed", "notBad", "pomona", "mineV", "twoDollars", "missHer", "endCard", "notGus"];
 export const placed = place(beats, lines, voices);
 export const totalFrames = placed.reduce((n, b) => n + b.frames, 0);
 /** Stand-alone moments for posting: [name, first beat, last beat] */
-export const clips = [["my-real-voice", "heyVatos", "wholeTime"], ["you-dated-a-sandwich", "bigTorta", "hotWife"], ["with-one-arm", "roundOne", "pomona"], ["never-again", "mineV", "thankGod"], ["the-smallest", "twoDollars", "missSand"]] as const;
+export const clips = [["you-dated-a-sandwich", "bigTorta", "hotWife"], ["with-one-arm", "roundOne", "pomona"], ["never-again", "mineV", "thankGod"], ["the-smallest", "twoDollars", "missSand"]] as const;
 export const cues = cueList(placed, voices, music);

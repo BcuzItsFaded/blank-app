@@ -13,7 +13,7 @@ import { Sparkle } from "../ep2/cast";
 import { DEZ_FRESH, RASMID, VINCE_FRESH } from "../ep3/cast";
 import { arm, Ctx, HIPS, REST, scenes as pilot } from "../pilot/scenes";
 import { len, MEN, RING, voices, WOMEN } from "./beats";
-import { Bell, Belt, BRENDA, GUS_REF, Hearts, Mic, RASMID_WINK, TASHA, Torta, WIFE } from "./cast";
+import { Bell, Belt, BRENDA, GUS_REF, Hearts, Mic, TASHA, Torta, WIFE } from "./cast";
 
 const say = ({ b, t }: Ctx, who: string): Partial<Pose> => ({ mouth: mouthAt(b, who, t, voices), censored: bleepAt(b, who, t, voices), tilt: b.speaker === who ? Math.sin(t * 7) * 2.5 : 0 });
 const P: React.FC<{ s: Spec; T: number; p: Pose }> = ({ s, T, p }) => <Character s={s} time={T} p={p} />;
@@ -24,10 +24,6 @@ const guys = (c: Ctx, at: Record<string, number>, p: (k: string) => Partial<Pose
 const LADY: Record<string, [Spec, string]> = { w: [WIFE, "wife"], b: [BRENDA, "brenda"], t: [TASHA, "tasha"] };
 const ladies = (c: Ctx, p: (k: string) => Partial<Pose>, skip = "") => ["t", "b", "w"].filter((k) => !skip.includes(k)).map((k) => <P key={k} s={LADY[k][0]} T={c.T} p={{ x: WOMEN[k as "b"], y: 932, scale: k === "w" ? 1 : BIG, turn: 0.35, look: [0.6, 0], mood: "smug", ...HIPS, ...say(c, LADY[k][1]), ...p(k) }} />);
 
-const wink = (c: Ctx) => { const { b, t, T } = c, id = b.id, w = id === "heyVatos" ? t - 0.7 - len("r12") : -1, shut = (w > 0.25 && w < 0.55) || (w > 0.8 && w < 1.1);
-  return <Barbershop t={T} bird="sill">{id === "realVoice" && <g transform={`translate(960 560) rotate(${Math.floor(T * 12) * 1.4})`} opacity={0.55}>{[...Array(12)].map((_, i) => <path key={i} d="M0,0 L-100,-1500 L100,-1500z" fill="#ffe89a" transform={`rotate(${i * 30})`} />)}</g>}
-    {guys(c, RING, (k) => k === "r" ? { x: 960 } : { turn: k === "v" ? 0.5 : -0.5, look: [k === "v" ? 0.8 : -0.8, 0], mood: id === "heyVatos" ? "neutral" : id === "faking" && k === "d" ? "suspicious" : "shock", armR: k === "v" ? torta() : REST.armR }).filter((e) => e.key !== "r")}
-    <P s={RASMID_WINK} T={T} p={{ x: 960, y: 932, turn: id === "faking" || id === "wholeTime" ? 0.4 : 0, look: id === "faking" || id === "wholeTime" ? [0.7, 0] : [0, 0], mood: id === "heyVatos" ? "happy" : id === "realVoice" ? "proud" : "smug", ...REST, ...say(c, "rasmid"), flags: { wink: shut }, ...(shut ? { tilt: 7 } : {}), ...(id === "realVoice" ? { armL: arm(70 + Math.sin(t * 5) * 8, 40), armR: arm(70 + Math.sin(t * 5) * 8, 40) } : id === "heyVatos" ? { armR: arm(36, 108 + (w < 0 ? Math.sin(t * 8) * 8 : 0)) } : {}) }} /></Barbershop>; };
 const lunch = (c: Ctx) => { const { b, t, T } = c, id = b.id, eat = id === "bigTorta" && t < 1.4;
   return <Barbershop t={T} bird="sill">{guys(c, RING, (k) => k === "v" ? { turn: id === "bigger" ? 0 : 0.3, mood: id === "bigger" ? "smug" : id === "nobody" ? "proud" : eat ? "bliss" : "happy", armR: eat ? arm(20, 132 + Math.sin(t * 10) * 6, <g transform="translate(-30 -10)"><Torta s={0.8} /></g>) : torta(), ...(eat ? { mouth: Math.floor(t * 6) % 2 ? "A" : "M" } : {}) }
     : k === "d" ? { turn: -0.4, mood: id === "sandwich" ? "suspicious" : id === "thenI" ? "proud" : "neutral", ...(id === "thenI" ? { armL: arm(80, 40), armR: arm(80, 40) } : {}) }
@@ -61,9 +57,9 @@ const flashD = (c: Ctx) => { const { t, T, tall } = c, up = pop(t, 0.3, 0.25), b
     <P s={TASHA} T={T} p={{ x: -60, y: 0, scale: BIG, turn: 0.1, look: [0.4, -0.6], mood: "smug", armL: arm(46, -92), armR: up > 0.3 ? arm(122, 34) : arm(90, 0) }} />
     <g transform={`translate(${lerp(300, 196, up)} ${lerp(0, -372, up) + b})`}><P s={DEZ_FRESH} T={T} p={{ x: 0, y: 0, scale: 0.98, turn: -0.2, mood: up > 0.5 ? "bliss" : "happy", armL: arm(100, 30), armR: arm(100, 30) }} /></g>
 </g></Pink>; };
-const flashR = (c: Ctx) => { const { t, T, tall } = c, on = t > 4.9, f = on && Math.floor(t * 8) % 2 === 0, g = tall ? 640 : 480, w = tall ? 1080 : 1920;
+const flashR = (c: Ctx) => { const { t, T, tall } = c, on = t > 3.8, f = on && Math.floor(t * 8) % 2 === 0, g = tall ? 640 : 480, w = tall ? 1080 : 1920;
   return <Pink c={c}>{[-1, 1].map((k) => <g key={k}>{f && <path d={oval(k * w * 0.33, g - 250, 260, 170)} fill="#fff0a0" opacity={0.6} />}<Lowrider x={k * w * 0.33} y={g - 130} s={tall ? 1.15 : 1.5} hop={f ? 1 : 0} t={T} /></g>)}
-    <g transform={`translate(${lerp(-w * 0.34, w * 0.2, Math.min(1, t / 6.6))} ${g}) scale(${tall ? 1.6 : 1.55})`}><P s={WIFE} T={T} p={{ x: 0, y: 0, walk: t * 2, turn: 0.3, look: [0, 0], mood: "smug", tilt: Math.sin(t * 6) * 5, armL: HIPS.armL, armR: arm(30 + Math.sin(t * 6) * 16, 20) }} /></g>
+    <g transform={`translate(${lerp(-w * 0.34, w * 0.2, Math.min(1, t / 5.4))} ${g}) scale(${tall ? 1.6 : 1.55})`}><P s={WIFE} T={T} p={{ x: 0, y: 0, walk: t * 2, turn: 0.3, look: [0, 0], mood: "smug", tilt: Math.sin(t * 6) * 5, armL: HIPS.armL, armR: arm(30 + Math.sin(t * 6) * 16, 20) }} /></g>
     {[[-300, -260], [280, -330], [380, 40], [-420, 80]].map(([x, y], i) => <Sparkle key={i} x={x * (tall ? 1 : 1.6)} y={y} s={Math.abs(Math.sin((t + i * 0.4) * 3)) * 1.6} r={t * 50} />)}</Pink>; };
 const pomona = (c: Ctx) => { const { t, T, tall } = c, f = Math.floor(t * 8) % 2, g = tall ? 560 : 300;
   return <g><path d={rect(-1200, -1200, 2400, 2400)} fill="#26305c" />{[...Array(16)].map((_, i) => <circle key={i} cx={((i * 397) % 1900) - 950} cy={((i * 211) % 700) - (tall ? 900 : 520)} r={5} fill="#fbf3de" />)}
@@ -108,4 +104,4 @@ const endCard = ({ t, T, tall }: Ctx) => {
     {swap > 0 && <g transform={`translate(0 ${tall ? -430 : -180}) rotate(-2) scale(${swap})`}><Letters x={0} y={0} size={tall ? 104 : 104} fill="#ffd84a" lift={8}>{tall ? "ACTUALLY, DON'T" : "ACTUALLY, DON'T"}</Letters></g>}
     {[BRENDA, GUS, TASHA].map((s, i) => <P key={s.id} s={s} T={T} p={{ x: (i - 1) * (tall ? 340 : 470), y: (tall ? 330 : 520) + hop, scale: tall ? 0.98 : 1.1, ...dance(i) }} />)}
     {tall && [VINCE_FRESH, DEZ_FRESH, RASMID, WIFE].map((s, i) => <P key={s.id} s={s} T={T} p={{ x: (i - 1.5) * 255, y: 860 - hop / 2, scale: 0.82, ...dance(i + 1), mood: i < 2 ? "sad" : "proud" }} />)}</g>; };
-export const scenes: Record<string, (c: Ctx) => React.ReactNode> = { wink, lunch, title, ring, fight, flashV, flashD, flashR, pomona, arrive, face, gulp, judge, award, take, alone, window: windowS, street, endCard, black: () => null };
+export const scenes: Record<string, (c: Ctx) => React.ReactNode> = { lunch, title, ring, fight, flashV, flashD, flashR, pomona, arrive, face, gulp, judge, award, take, alone, window: windowS, street, endCard, black: () => null };

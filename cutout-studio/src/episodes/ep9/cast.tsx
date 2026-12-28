@@ -41,8 +41,6 @@ export const WIFE: Spec = { ...base, id: "wife", seed: 197, skin: "#eebf98", lid
     <path d="M-76,-14 Q-70,-36 -42,-39 M-78,-12 l-20,-12 M76,-14 Q70,-36 42,-39 M78,-12 l20,-12" fill="none" stroke="#17111a" strokeWidth={8} strokeLinecap="round" />
     <path d={oval(-62, 44, 17, 10)} fill="#e79a80" opacity={0.6} /><path d={oval(60, 44, 17, 10)} fill="#e79a80" opacity={0.6} /><circle cx={36} cy={56} r={3.4} fill="#7a4630" /></g>; },
   costume: () => <g><Cut d="M-72,-230 Q0,-250 72,-230 L76,-206 Q0,-178 -76,-206z" fill="#eebf98" lift={0} /><path d="M52,-238 Q44,-192 -4,-186 Q-44,-182 -70,-196" fill="none" stroke="#25222b" strokeWidth={15} strokeLinecap="round" /><path d="M-60,-150 Q0,-136 60,-150" fill="none" stroke="#4a4552" strokeWidth={7} strokeLinecap="round" /></g> };
-/** Rasmid, letting you in on it. flags.wink shuts one eye. */
-export const RASMID_WINK: Spec = { ...RASMID, face: (p) => <g>{RASMID.face?.(p)}{p.flags?.wink && <g transform="translate(42 -6)"><Cut d={oval(0, 0, 37, 36)} fill="#f3caa6" lift={0} /><path d="M-30,2 Q0,26 30,2" fill="none" stroke="#35282a" strokeWidth={9} strokeLinecap="round" /></g>}</g> };
 /** Gus, given a whistle and a little power. */
 export const GUS_REF: Spec = { ...GUS, bodyFill: "#fbf6e9", sleeve: "#fbf6e9", cuff: "#25212b", costume: () => <g>{[-78, -40, 0, 40, 78].map((x) => <path key={x} d={`M${x * 0.85 - 8},-232 h16 L${x * 1.15 + 9},-52 h-18z`} fill="#25212b" />)}<path d="M-28,-236 Q0,-140 28,-236" fill="none" stroke="#c22f3a" strokeWidth={6} /><Cut d={oval(0, -178, 15, 11)} fill="#c9ced6" lift={3} /></g> };
 
