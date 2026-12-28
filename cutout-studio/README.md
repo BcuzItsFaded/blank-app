@@ -14,7 +14,7 @@ A paper-cutout sitcom engine: Remotion, React, TypeScript and SVG puppets. All c
 - `src/episodes/ep9`: "The Torta Championship". Published as episode 8.
 - `src/episodes/ep12`: "Critics vs. Doom". Published as episode 9.
 - `src/episodes/ep11`: "The Grand Reopening". The five-minute widescreen special.
-- `src/episodes/ep10`: "The Cousin Discount". Published as episode 9.
+- `src/episodes/ep10`: "The Cousin Discount". On hold, not published.
 - `src/episodes/demo`: "Little Off The Top", the original haircut sketch, which the pilot reuses.
 
 ## Run it
