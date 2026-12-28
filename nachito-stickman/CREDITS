@@ -1,0 +1,7 @@
+El Fantasma de Nachito
+
+Script: supplied by the producer.
+Picture: drawn entirely in code (HTML canvas); no photographs, footage or archive scans.
+Narrator: Kokoro TTS, voice bm_george (Apache-2.0).
+Music and sound: original music-box tune and foley synthesized in code; VSCO 2 CE strings (CC0).
+Tools: the lemo-opuscar library's voice and sound helpers, Playwright, ffmpeg.

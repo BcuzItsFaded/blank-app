@@ -1,0 +1,5 @@
+out/
+build/
+mix.wav
+voices/*.wav
+mix_base.py
