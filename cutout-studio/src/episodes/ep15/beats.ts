@@ -36,6 +36,9 @@ export const beats: Beat[] = [
   { id: "again", scene: "fight", line: "g01", lead: 0.3, tail: 0.4, shot: one(F.g) },
   { id: "found", scene: "fight", line: "b03", lead: 0.3, tail: 1.1, shot: cam(1340, 560, 900, 640), sfx: [{ name: "ding", at: 0, vol: 0.5 }, { name: "buzz_cut", at: after("b03", 0.3, 0.1), vol: 0.6 }] },
   { id: "brows", scene: "fight", line: "g02", lead: 0.3, tail: 0.8, shot: { ...cam(F.g, 560, 740, 440), snap: { at: 0.05, to: 1.12 } }, sfx: [ha("g02", 0.3)] },
+  { id: "taught", scene: "fight", line: "v03", lead: 0.2, tail: 0.3, shot: one(F.v + 60) },
+  { id: "learned", scene: "fight", line: "b11", lead: 0.4, tail: 0.3, shot: one(F.b, 1.06), sfx: [ha("b11", 0.4)] },
+  { id: "stare", scene: "fight", dur: 1.4, shot: { ...cam(F.r, 565, 780, 480), push: 1.1 }, sfx: [{ name: "crickets", at: 0, vol: 0.5 }] },
   { id: "knows", scene: "fight", line: "r05", lead: 0.2, tail: 0.2, shot: { ...cam(510, 565, 900, 620), push: 1.05 } },
   { id: "divorce", scene: "fight", line: "r06", lead: 0.2, tail: 0.3, shot: one(F.r, 1.06) },
   { id: "both", scene: "fight", line: "w05", lead: 0.4, tail: 0.9, shot: one(F.w), sfx: [ha("w05", 0.4)] },
@@ -60,12 +63,12 @@ export const beats: Beat[] = [
 ];
 export const music: Music[] = [
   { name: "bed", from: "welcome", to: "what", vol: 0.12, loop: true }, { name: "theme", from: "title", to: "title", vol: 0.75 }, { name: "bed", from: "feelings", to: "toaster", vol: 0.12, loop: true },
-  { name: "chase", from: "versus", to: "brows", vol: 0.13, loop: true }, { name: "bed", from: "knows", to: "blinked", vol: 0.12, loop: true }, { name: "night", from: "doIt", to: "goodbye", vol: 0.24, loop: true },
+  { name: "chase", from: "versus", to: "taught", vol: 0.13, loop: true }, { name: "bed", from: "knows", to: "blinked", vol: 0.12, loop: true }, { name: "night", from: "doIt", to: "goodbye", vol: 0.24, loop: true },
   { name: "bed", from: "back", to: "brought", vol: 0.13, loop: true }, { name: "theme", from: "endCard", to: "endCard", vol: 0.7 },
 ];
 export const wipes = ["sandwich", "title", "empty", "versus", "back", "endCard"];
 export const placed = place(beats, lines, voices);
 export const totalFrames = placed.reduce((n, b) => n + b.frames, 0);
 /** Stand-alone moments for posting: [name, first beat, last beat] */
-export const clips = [["hair-not-found", "versus", "brows"], ["you-blinked", "complete", "blinked"], ["i-am-the-newest-guy", "plug", "twoMore"]] as const;
+export const clips = [["hair-not-found", "versus", "stare"], ["you-blinked", "complete", "blinked"], ["i-am-the-newest-guy", "plug", "twoMore"]] as const;
 export const cues = cueList(placed, voices, music);
