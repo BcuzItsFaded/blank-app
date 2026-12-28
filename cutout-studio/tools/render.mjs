@@ -14,7 +14,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, w
 
 /** The deep-colour grade: darker midtones, richer colour, whites left white. */
 const GRADE = "eq=gamma=0.76:saturation=1.34:contrast=1.05";
-const NAMES = { ...Object.fromEntries([["Pilot", 1], ["Ep2", 2], ["Ep3", 3], ["Ep4", 4], ["Ep5", 5], ["Ep6", 6], ["Ep7", 7], ["Ep8", 8], ["Ep9", 9]].flatMap(([k, n]) => ["Wide", "Tall"].map((f) => [k + f, `barely-barbers-ep${n}-${f.toLowerCase()}`]))), Wide: "little-off-the-top-wide", Tall: "little-off-the-top-tall" };
+const NAMES = { ...Object.fromEntries([["Pilot", 1], ["Ep2", 2], ["Ep3", 3], ["Ep4", 4], ["Ep5", 5], ["Ep6", 6], ["Ep7", 7], ["Ep8", 8], ["Ep9", 9], ["Ep10", 10]].flatMap(([k, n]) => ["Wide", "Tall"].map((f) => [k + f, `barely-barbers-ep${n}-${f.toLowerCase()}`]))), Wide: "little-off-the-top-wide", Tall: "little-off-the-top-tall" };
 const local = process.env.REMOTION_BROWSER ?? "/opt/pw-browsers/headless_shell_as_downloaded/chrome-headless-shell";
 const browserExecutable = existsSync(local) ? local : null;
 if (!browserExecutable) await ensureBrowser();
@@ -23,7 +23,7 @@ const ff = (...a) => execFileSync("ffmpeg", ["-v", "error", "-y", ...a], { stdio
 /** Place every cue with ffmpeg: no browser involved. */
 const mix = async (id, out, seconds) => {
   const tmp = `out/.cues-${id}.mjs`;
-  await build({ entryPoints: [`src/episodes/${id.startsWith("Ep") ? "ep" + id[2] : id.startsWith("Pilot") ? "pilot" : "demo"}/beats.ts`], bundle: true, format: "esm", platform: "node", outfile: tmp, logLevel: "error" });
+  await build({ entryPoints: [`src/episodes/${id.startsWith("Ep") ? "ep" + id.match(/\d+/)[0] : id.startsWith("Pilot") ? "pilot" : "demo"}/beats.ts`], bundle: true, format: "esm", platform: "node", outfile: tmp, logLevel: "error" });
   const { cues } = await import(new URL(`../${tmp}`, import.meta.url)); rmSync(tmp);
   const inputs = [], chains = cues.map((c, i) => {
     inputs.push(...(c.loop ? ["-stream_loop", "-1"] : []), "-i", `public/${c.file}`);
