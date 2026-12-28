@@ -1,0 +1,12 @@
+const bg=id=>`<rect x="-400" y="-500" width="1700" height="2600" fill="url(#l_${id})"/>`,fil=(c,o)=>o<=.003?'':`<rect x="-400" y="-500" width="1700" height="2600" fill="${c}" opacity="${o.toFixed(3)}"/>`;
+const snow=(t,n=60,v=130,k=1)=>rep(n,i=>{const y=((rn(i+70)*1900+t*v*(.6+rn(i)*.8))%1900)-150;return `<circle cx="${rn(i+20)*1200-150+S(t*.8+i)*28}" cy="${y.toFixed(1)}" r="${((2+rn(i+5)*6)*k).toFixed(1)}" fill="#fff" opacity="${.45+rn(i+9)*.5}"/>`});
+const flr=(y,c,l=1)=>P(`M-300 ${y} H1300 V2100 H-300Z`,c,8)+(l?Ln(rep(9,i=>`M${450+(i-4)*150} ${y} L${450+(i-4)*300} 2000 `),K,5,'opacity=".3"'):'');
+const vig=(o=1)=>`<rect x="-10" y="-10" width="920" height="1620" fill="url(#vig)" opacity="${o}"/>`;
+const cam=(u,z0,z1,cx,cy,c,dx=0,dy=0)=>`<g transform="translate(${cx+dx},${cy+dy}) scale(${lerp(z0,z1,u).toFixed(4)}) translate(${-cx},${-cy})">${c}</g>`;
+const mth=(k,t)=>{const l=LN[k],i=Math.floor((t-l.t)*24);return i>=0&&i<l.e.length?l.e[i]:0},bl=(t,p)=>((t+p)%3.3)<.11;
+const HD=(w,x,y,s,o)=>person({who:w,x,y:y+366*s,s,noShadow:1,...o}),GH=(x,y,s,o)=>ghost({x,y:y+555*s,s,...o});
+const wall=(id,c)=>bg(id)+rep(9,i=>rep(9,j=>`<path d="M0 -26 Q16 -8 0 12 Q-16 -8 0 -26Z M0 14 V30" transform="translate(${i*130-60+(j%2)*65},${j*150-40})" fill="${c}" stroke="${c}" stroke-width="3" opacity=".3"/>`));
+const wains=(y,c1)=>P(`M-300 ${y-200} H1300 V${y} H-300Z`,c1,7)+Ln(rep(11,i=>`M${i*120-150} ${y-176} V${y-20} `),K,4,'opacity=".35"')+P(`M-300 ${y-214} H1300 V${y-190} H-300Z`,'#6a3a24',6);
+const TX=(x,y,z,s,o=1,f='#2a1420',a='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" fill="${f}" opacity="${o.toFixed(2)}" ${a}>${s}</text>`;
+const photo=(t,inn,r=0)=>G(450,760,1,P('M-370 -440 H370 V500 H-370Z','#f4ecd8',10)+(i=>`<clipPath id="${i}"><rect x="-325" y="-395" width="650" height="700"/></clipPath><g clip-path="url(#${i})">${inn}<rect x="-330" y="-400" width="660" height="710" fill="#c89048" opacity=".2"/></g>`)(cid())+`<rect x="-325" y="-395" width="650" height="700" fill="none" stroke="${K}" stroke-width="7"/>`+Ln('M-300 440 q120 -16 240 0 M180 430 l70 14','#c8b890',5),r);
+const thumbs=(y,sk,sl)=>[-1,1].map(s=>G(450+s*388,y,`${s*-3.6},3.6`,Ln('M6 34 V190',K,58)+Ln('M6 34 V190',sl,48)+P('M-10 36 Q-16 -2 -7 -18 Q2 -26 9 -16 Q18 6 26 36Z',sk,4)+P('M-5 -12 Q1 -20 6 -11 L5 -3 H-4Z','#ffe4d4',2),s*-14)).join('');

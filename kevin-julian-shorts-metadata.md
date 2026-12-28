@@ -1159,3 +1159,32 @@ Mr. Nibbles is outside. He is outside every house. And breakfast is almost ready
 **Facebook caption:** Eric noticed the mascot was missing from his cereal box. Then came three knocks at the window. 🥣🌙 Would you have opened that delivery?
 
 **Pinned comment:** Who sent the last box? 🥣👀 And would you look in the window?
+
+---
+
+# The Night Our Neighborhood Went Silent (vertical Short, 2:52, original giant Orrun, the Stone Warden)
+
+Video: `the-night-our-neighborhood-went-silent.mp4` · Thumbnails: `thumbnails/the-night-our-neighborhood-went-silent-vertical.jpg`, `thumbnails/the-night-our-neighborhood-went-silent.jpg`
+
+**Title:** A Giant Monster Came to Our Neighborhood… He Wasn't the Only One 😨 #shorts
+
+**Alternate titles:** It Looked Through Our Window. Then It Looked DOWN. 👁️ | DON'T Make a Sound 🤫 Giant Monster Horror
+
+**Description:**
+The ground shakes. The phones scream. Then three stone plates rise above the rooftops.
+
+David and Jessica think the giant came for them. But he keeps staring at the sky, and something up there is staring back. By morning, one question is left: what was he protecting them from?
+
+🌩️ An original animated giant monster horror story.
+💬 Guardian or monster? Tell me below.
+🔔 Follow for more scary animated stories.
+
+**Hashtags:** #shorts #kaiju #giantmonster #horrorstories #animatedhorror
+
+**Tags:** giant monster, kaiju, kaiju horror, giant monster horror, kaiju animation, monster in the neighborhood, animated horror story, horror animation, emergency alert horror, emergency broadcast, scary stories animated, security camera horror, guardian monster, he wasnt the only one, something under the house, plot twist horror, horror shorts, scary shorts, original horror story, suburban horror
+
+**TikTok caption:** He wasn't looking through the window. He was looking UNDER the house. 👁️🌩️ #kaiju #giantmonster #horrortok #scarystories #animation
+
+**Facebook caption:** A giant stopped outside their window and stared. They thought he came for them. They were wrong. 🌩️👁️ Guardian or monster?
+
+**Pinned comment:** So what's under the house? 👁️👁️ Part 2?
