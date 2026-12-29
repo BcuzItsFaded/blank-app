@@ -12,6 +12,7 @@ A paper-cutout sitcom engine: Remotion, React, TypeScript and SVG puppets. All c
 - `src/episodes/ep7`: "The Naughty List", the Christmas special. Decorations, tree and sleigh are in `src/sets/Christmas.tsx`; music and sounds come from `tools/make_christmas.py`.
 - `src/episodes/ep8`: "The Edgars Takeover". Published as episode 7, because folder `ep7` is the Christmas special.
 - `src/episodes/ep9`: "The Torta Championship". Published as episode 8.
+- `src/episodes/ep20`: "The Multiverse 2: Attack of the Bald". Published as episode 16.
 - `src/episodes/ep19`: "The Multiverse". Published as episode 15.
 - `src/episodes/ep18`: "The Last Chair", the five-minute horizontal film.
 - `src/episodes/ep17`: "Ozempic vs. Reta". Published as episode 14.
