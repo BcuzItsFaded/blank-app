@@ -19,3 +19,7 @@ ffmpeg -framerate 24 -i frames/f_%05d.jpg -i score.wav -vf pad=1920:1080:0:132 \
 `node render.mjs stills out 31.6 64.8` renders single frames at those seconds.
 
 The title font is IM Fell English SC (SIL Open Font License).
+
+## Episode 2: "Someone at the Door"
+
+Shots are in `src/shots2.js`, the score in `soundtrack2.py`. Render with `EP=2` in front of the `render.mjs` command and use `soundtrack2.py` for the audio.
