@@ -1,0 +1,1 @@
+{"name":"nightmare-creatures","private":true,"type":"module","dependencies":{"@napi-rs/canvas":"^0.1.65","@fontsource/luckiest-guy":"^5","@fontsource/press-start-2p":"^5"}}
