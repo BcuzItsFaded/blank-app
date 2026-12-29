@@ -1,5 +1,5 @@
 // KEEP IT LIT — seven shots, 24 fps. Every shot is a pure function of time.
-const DURATION=84,CUT={A:0,B:11,C:21,D:32,E:40,E2:46.5,F:54,F2:67,G:71.6};
+let DURATION=84,CUT={A:0,B:11,C:21,D:32,E:40,E2:46.5,F:54,F2:67,G:71.6};
 const flick=(t,b=1)=>b*(.88+.12*noise(t*7,1)+.10*noise(t*17,2));
 // a lantern that gutters out during each [start,end]
 const gutter=(t,w)=>{let k=1;for(const[a,b]of w)if(t>a-.7&&t<b+.4){const s=t<a?1-.55*ss(a-.7,a,t)*(.5+.5*Math.sign(noise(t*22,9))):t<b?0:ss(b,b+.4,t);k=Math.min(k,s)}return k};
@@ -208,5 +208,5 @@ function shotG(t){const cam={F:1500,x:lerp(.9,-1.0,ss(0,12,t)),y:lerp(-2.3,-2.0,
  {haze:0,fog:.32,blur:9,top:.7,par:.3,draw:c=>{tree(c,cam,-3.4,9.5,9,{t,s:.8});tree(c,cam,4.0,10,12,{t,s:.85});ground(c,cam,9,{t,g:.35,dy:.55})}}];
  S.fade=(t<1.9?.0+.10*ss(.8,1.9,t):1)*(t>10.7?0:1);return S}
 
-const ORDER=[['A',shotA],['B',shotB],['C',shotC],['D',shotD],['E',shotE],['E2',shotE2],['F',shotF],['F2',shotF2],['G',shotG]];
+let ORDER=[['A',shotA],['B',shotB],['C',shotC],['D',shotD],['E',shotE],['E2',shotE2],['F',shotF],['F2',shotF2],['G',shotG]];
 function renderFrame(t){let k=ORDER[0];for(const o of ORDER)if(t>=CUT[o[0]])k=o;const S=k[1](t-CUT[k[0]]);S.cam.x=S.cam.x;compose(t,S)}
