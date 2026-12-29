@@ -1,0 +1,21 @@
+# Keep It Lit
+
+An 84-second silhouette horror short, drawn entirely in code: no footage, image models or audio samples.
+
+- `src/engine.js`: 2.5D multiplane camera and WebGL compositor (backlight, fog, rim light, light shafts, grain)
+- `src/puppets.js`: jointed puppets (the traveller, the thing in the trees, close-up bust, trees, lantern)
+- `src/shots.js`: the nine setups; timing, acting, camera and light for each. Cut points are in `CUT`
+- `soundtrack.py`: synthesises the score and foley (needs `numpy`)
+
+## Render
+
+```sh
+for i in 0 1 2 3; do node render.mjs frames frames $i 4 & done; wait   # needs playwright + chromium
+python soundtrack.py score.wav
+ffmpeg -framerate 24 -i frames/f_%05d.jpg -i score.wav -vf pad=1920:1080:0:132 \
+  -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart keep-it-lit.mp4
+```
+
+`node render.mjs stills out 31.6 64.8` renders single frames at those seconds.
+
+The title font is IM Fell English SC (SIL Open Font License).
