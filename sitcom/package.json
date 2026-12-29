@@ -1,0 +1,1 @@
+{ "name": "just-a-trim", "private": true, "type": "module", "scripts": { "build": "./build.sh" }, "dependencies": { "@napi-rs/canvas": "*", "@fontsource/luckiest-guy": "*" } }
