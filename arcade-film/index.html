@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Last Credit</title>
+<meta name="claude:search" content="A two-and-a-half-minute retro arcade pixel-art animated film with sound, played in the browser. Watch it, jump between its eleven scenes, then open the sprite viewer to loop every character's idle, walk, run and attack animations and see the dialogue expressions. Neon city, mushroom jungle and boss-fight looks, like a 16-bit arcade cutscene.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root { --ink: #150c26; --plum: #2a1458; --violet: #47207f; --pink: #ff4f86; --gold: #ffd23c; --ice: #8ff0ff; --text: #f6eeff; --soft: #cdbcec; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; color-scheme: dark; background: var(--plum); color: var(--text); font: 16px/1.55 Outfit, system-ui, sans-serif; overflow-x: clip; }
+h1, h2 { font-family: "Jersey 10", Outfit, sans-serif; font-weight: 400; line-height: 1; margin: 0; }
+h1 { font-size: clamp(44px, 6vw, 64px); } h2 { font-size: clamp(36px, 5vw, 48px); }
+p { margin: 0; max-width: 62ch; color: var(--soft); }
+.in { width: min(1240px, 100%); margin: auto; padding-inline: 16px; }
+header { padding: 22px 0 16px; background: var(--ink); } header .in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 32px; }
+#cab { background: linear-gradient(var(--ink) 55%, var(--plum) 55%); }
+#stage { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 14px; background: #05030f; box-shadow: 0 0 0 6px #0a0516, 0 0 0 9px var(--pink); max-height: 82vh; max-width: calc(82vh * 16 / 9); margin: 9px auto; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#bloom { filter: blur(14px); mix-blend-mode: screen; opacity: .28; pointer-events: none; }
+#stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 3px, rgb(5 3 15 / .2) 3px 4px); }
+#stage:fullscreen { max-width: none; max-height: none; border-radius: 0; margin: 0; }
+#start { position: absolute; z-index: 2; inset: 0; display: grid; place-content: end center; padding-bottom: 7%; background: none; border: 0; cursor: pointer; }
+#start span { font: 400 clamp(24px, 3.4vw, 36px) "Jersey 10", sans-serif; color: var(--ink); background: var(--gold); padding: 10px 26px 12px; border-radius: 8px; box-shadow: 0 6px 0 #b8661a; }
+#start:hover span { translate: 0 2px; box-shadow: 0 4px 0 #b8661a; } #start[disabled] { cursor: progress; } #start[hidden] { display: none; }
+button { font: 500 16px Outfit, sans-serif; color: var(--text); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
+.ctl, .chips button, .acts button { min-height: 44px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--violet); cursor: pointer; }
+.ctl:hover, .chips button:hover, .acts button:hover { background: #5c2ca0; }
+#bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-block: 14px 10px; }
+#seek { flex: 1 1 200px; height: 44px; accent-color: var(--gold); margin: 0; } #clock { font-variant-numeric: tabular-nums; color: var(--soft); min-width: 92px; text-align: right; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 14px; } .chips button { flex: none; }
+[aria-pressed=true], .chips [aria-current=true] { background: var(--gold) !important; color: var(--ink) !important; }
+.note { font-size: 14px; padding-bottom: 28px; }
+#lab { background: var(--violet); padding-block: 40px 48px; } #lab .in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px 32px; align-items: start; } #lab h2, #lab .lead { grid-column: 1 / -1; }
+#lab .ctl, .acts button { background: var(--plum); }
+#view { width: 100%; aspect-ratio: 16/9; image-rendering: pixelated; border-radius: 10px; display: block; background: #05030f; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts + .acts, .acts + p, p + .acts { margin-top: 14px; }
+#faces { background: var(--ink); padding-block: 40px 52px; } #faces ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 16px; }
+#faces canvas { width: 100%; aspect-ratio: 64/60; image-rendering: pixelated; display: block; border-radius: 8px; } #faces li { font-size: 15px; } #faces li div { padding-top: 6px; }
+@media (max-width: 760px) { #lab .in { grid-template-columns: minmax(0, 1fr); } #stage { border-radius: 8px; } }
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Last Credit</h1><p>Kira and her robot Bit have one coin left to stop the Null King erasing every color. Runs 2:28, with sound.</p></div></header>
+<main>
+<section id="cab" aria-label="Film"><div class="in">
+  <div id="stage"><canvas id="film" width="384" height="216" role="img" aria-label="Last Credit, a pixel-art animated film"></canvas><canvas id="bloom" width="96" height="54" aria-hidden="true"></canvas><button id="start" disabled><span>Loading sound</span></button></div>
+</div></section>
+<div class="in">
+  <div id="bar"><button class="ctl" id="play">Play</button><input id="seek" type="range" min="0" max="148" step="0.01" value="0" aria-label="Position in the film"><span id="clock">0:00 / 2:28</span><button class="ctl" id="mute" aria-pressed="false">Mute</button><button class="ctl" id="full">Full screen</button></div>
+  <div class="chips" id="scenes" aria-label="Scenes"></div>
+  <p class="note">Contains bright flashes and screen shake during the fights.</p>
+</div>
+<section id="lab"><div class="in">
+  <h2>The sprites</h2><p class="lead">Pick a character and an animation to loop it. Poses step at 15 frames a second while the world scrolls at 60.</p>
+  <canvas id="view" width="224" height="126" role="img" aria-label="Looping sprite animation"></canvas>
+  <div><div class="acts" id="who"></div><div class="acts" id="anims"></div><div class="acts" id="rate"></div></div>
+</div></section>
+<section id="faces"><div class="in"><h2>Dialogue expressions</h2><ul id="grid"></ul></div></section>
+</main>
+<script type="module">
+import { Surf, W, H, text } from './src/engine.js';
+import { frame, SCENES, LEN } from './src/film.js';
+import * as A from './src/actors.js';
+import * as V from './src/worlds.js';
+const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const paint = (c, s) => c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(s.px.buffer), s.w, s.h), 0, 0);
+
+/* film: the audio clock drives the picture */
+const g = new Surf(W, H), SR = 44100; let ctx, gain, buf, src, pcm, playing = false, pos = 9.6, t0 = 0, started = false;
+const now = () => playing ? Math.min(LEN, ctx.currentTime - t0) : pos;
+const fmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+$('seek').max = LEN;
+$('scenes').innerHTML = SCENES.map((s, i) => `<button data-i="${i}">${s.name}</button>`).join('');
+function show(t) {
+  frame(g, t); paint($('film'), g); $('bloom').getContext('2d').drawImage($('film'), 0, 0, 96, 54);
+  const u = started ? t : 0; $('seek').value = u; $('clock').textContent = fmt(u) + ' / ' + fmt(LEN);
+  const k = SCENES.findLastIndex(s => u >= s.t0 - .001); if (show.k !== k) { show.k = k; [...$('scenes').children].forEach((b, i) => b.setAttribute('aria-current', i === k)); if (started) { const b = $('scenes').children[k]; $('scenes').scrollTo({ left: b.offsetLeft - $('scenes').offsetLeft - 60, behavior: still ? 'auto' : 'smooth' }); } }
+}
+function stop() { pos = now(); playing = false; if (src) { src.onended = null; src.stop(); src = null; } $('play').textContent = 'Play'; }
+async function play(from = pos) {
+  if (!pcm) return; if (playing) stop(); if (!started) from = from === 9.6 ? 0 : from; started = true; $('start').hidden = true;
+  if (!ctx) { ctx = new AudioContext(); gain = ctx.createGain(); gain.connect(ctx.destination); buf = ctx.createBuffer(2, pcm[0].length, SR); buf.copyToChannel(pcm[0], 0); buf.copyToChannel(pcm[1], 1); }
+  gain.gain.value = $('mute').getAttribute('aria-pressed') === 'true' ? 0 : .9; await ctx.resume(); if (from >= LEN - .1) from = 0;
+  src = ctx.createBufferSource(); src.buffer = buf; src.connect(gain); src.start(0, from); t0 = ctx.currentTime - from; playing = true; $('play').textContent = 'Pause'; requestAnimationFrame(tick);
+}
+function tick() { if (!playing) return; const t = now(); show(t); if (t >= LEN - .02) { stop(); pos = LEN; return; } requestAnimationFrame(tick); }
+const seek = t => { started = true; $('start').hidden = true; if (playing) play(t); else { pos = t; show(t); } };
+$('start').onclick = () => play(0); $('play').onclick = () => playing ? stop() : play(started ? pos : 0); $('seek').oninput = e => seek(+e.target.value);
+$('scenes').onclick = e => { const b = e.target.closest('button'); if (b) { pos = SCENES[b.dataset.i].t0 + .001; started = true; pcm ? play(pos) : seek(pos); } };
+$('mute').onclick = e => { const m = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', m); if (gain) gain.gain.value = m ? 0 : .9; };
+$('full').onclick = () => { const p = document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen?.(); p?.catch?.(() => {}); };
+$('film').onclick = () => playing ? stop() : play(started ? pos : 0);
+addEventListener('keydown', e => { if (e.target.closest('button, input')) return; if (e.code === 'Space') { e.preventDefault(); $('play').click(); } if (e.code === 'ArrowRight') seek(Math.min(LEN, now() + 5)); if (e.code === 'ArrowLeft') seek(Math.max(0, now() - 5)); });
+show(9.6);
+const ready = d => { pcm = d; $('start').disabled = false; $('start').firstElementChild.textContent = 'Insert coin'; };
+const here = () => setTimeout(async () => ready((await import('./src/audio.js')).render()), 60);
+try { const w = new Worker('./src/audio-worker.js', { type: 'module' }); w.onmessage = e => { ready(e.data); w.terminate(); }; w.onerror = () => { w.terminate(); here(); }; } catch { here(); }
+
+/* sprite viewer */
+const v = new Surf(224, 126), LOOP = { punch: .8, jab: .6, kick: .8, upper: .9, jump: .9, land: .7, hurt: .9, rise: 2.2, fistpump: 1.2, slam: 1.8, sweep: 1.5 };
+const LAB = {
+  kira: ['Kira', { idle: 'Idle', walk: 'Walk', run: 'Run', jump: 'Jump', roll: 'Roll', slide: 'Slide', jab: 'Jab', punch: 'Punch', kick: 'Kick', upper: 'Uppercut', spin: 'Spin', guard: 'Guard', charge: 'Charge', hurt: 'Hurt', rise: 'Get up', victory: 'Victory' }],
+  bit: ['Bit', { n: 'Hover', happy: 'Happy', worry: 'Worried', shock: 'Shocked', grit: 'Fierce', sad: 'Sad', off: 'Powered down' }],
+  nulling: ['Nulling', { hop: 'Hop', hit: 'Hit' }], null: ['Null King', { idle: 'Hover', slam: 'Slam', sweep: 'Sweep', beam: 'Beam', laugh: 'Laugh', hurt: 'Hurt' }],
+};
+let who = 'kira', anim = 'run', rate = still ? 0 : 1, lt = .3, last = 0, seen = false;
+const opts = (id, list, cur) => { $(id).innerHTML = list.map(([k, n]) => `<button data-k="${k}" aria-pressed="${k == cur}">${n}</button>`).join(''); };
+const menus = () => { opts('who', Object.entries(LAB).map(([k, d]) => [k, d[0]]), who); opts('anims', Object.entries(LAB[who][1]), anim); opts('rate', [[1, 'Full speed'], [.25, 'Quarter speed'], [0, 'Pause']], rate); };
+const pick = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { f(b.dataset.k); menus(); [...$(id).children].find(x => x.dataset.k === b.dataset.k)?.focus(); lab(); } });
+pick('who', k => { who = k; anim = Object.keys(LAB[k][1])[0]; }); pick('anims', k => { anim = k; lt = rate ? 0 : lt; }); pick('rate', k => { rate = +k; }); menus();
+function lab() {
+  const t = lt, go = who === 'kira' && ['run', 'roll', 'slide'].includes(anim) ? 175 : who === 'kira' && anim === 'walk' ? 50 : 0, at = LOOP[anim] ? t % LOOP[anim] : t, cam = go * t;
+  if (who === 'null') { V.throne(v, 0, t, -62); V.dais(v, 0, -58); A.nullking(v, 100, 114, { anim, at, t }); }
+  else if (who === 'nulling') { V.jungle(v, 0, t, -62); V.moss(v, 0, [[-99, 999, 108]]); A.nulling(v, 112, 108, { t, k: 0, S: 2.4, hit: anim === 'hit', still: anim === 'hit' }); }
+  else { V.city(v, cam * .5 + 90, t, 'dusk', -62, []); V.roofs(v, cam + 90, [[-400, 1e6, 172]], 'dusk', -64); if (who === 'kira') A.kira(v, 106, 108, { anim, at, t, S: 1.29, rim: 0xff9a6a }); else A.bit(v, 112, anim === 'off' ? 88 : 62 + Math.sin(t * 4) * 4, { e: anim, t, S: 2 }); }
+  paint($('view'), v);
+}
+/* expressions */
+const FACES = [['kira', 'n', 'Calm'], ['kira', 'grin', 'Confident'], ['kira', 'shock', 'Shocked'], ['kira', 'angry', 'Angry'], ['kira', 'yell', 'Battle cry'], ['kira', 'hurt', 'Hurt'], ['kira', 'sad', 'Tearful'], ['kira', 'happy', 'Overjoyed'], ['bit', 'n', 'Bit, talking'], ['bit', 'shock', 'Bit, panicking'], ['bit', 'sad', 'Bit, sad'], ['bit', 'grit', 'Bit, fierce'], ['bit', 'happy', 'Bit, happy'], ['null', 'n', 'Null King']];
+$('grid').innerHTML = FACES.map(f => `<li><canvas width="64" height="60" role="img" aria-label="${f[2]}"></canvas><div>${f[2]}</div></li>`).join('');
+const fc = [...$('grid').querySelectorAll('canvas')], fs = new Surf(64, 60); let fi = 0, faceSeen = false;
+const face = (i, t) => { const [w, e] = FACES[i]; A.portrait(fs, w, 0, 0, 64, 60, e, t, still ? 0 : (t * .5 + i * .3) % 1 < .55 ? [0, .6, 1, .4][Math.floor(t * 13) % 4] : 0); paint(fc[i], fs); };
+fc.forEach((_, i) => face(i, 1)); lab();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.target.id === 'view') seen = e.isIntersecting; else faceSeen = e.isIntersecting; })); io.observe($('view')); io.observe($('grid'));
+requestAnimationFrame(function loop(ms) { const dt = Math.min(.1, (ms - last) / 1000); last = ms; if (!playing || seen) { if (seen && rate) { lt += dt * rate; lab(); } if (faceSeen && !still) for (let k = 0; k < 3; k++) { fi = (fi + 1) % fc.length; face(fi, ms / 1000); } } requestAnimationFrame(loop); });
+</script>
+</body>
+</html>
