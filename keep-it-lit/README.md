@@ -23,3 +23,7 @@ The title font is IM Fell English SC (SIL Open Font License).
 ## Episode 2: "Someone at the Door"
 
 Shots are in `src/shots2.js`, the score in `soundtrack2.py`. Render with `EP=2` in front of the `render.mjs` command and use `soundtrack2.py` for the audio.
+
+## Episode 3: "Shadow for Sale"
+
+Shots are in `src/shots3.js`, the score in `soundtrack3.py`. Render with `EP=3`.

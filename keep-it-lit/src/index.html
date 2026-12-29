@@ -2,7 +2,7 @@
 <style>@font-face{font-family:Fell;src:url(title.woff2)}body{margin:0;background:#000}canvas{width:100vw}</style>
 <canvas id="out" width="1920" height="816"></canvas>
 <script src="engine.js"></script><script src="puppets.js"></script><script src="shots.js"></script>
-<script>if(location.search.includes("ep=2"))document.write('<script src="shots2.js"><\/script>')</script>
+<script>const ep=new URLSearchParams(location.search).get("ep");if(ep>1)document.write('<script src="shots'+(+ep)+'.js"><\/script>')</script>
 <script>
 // ?play previews in real time (slow without a GPU); otherwise render.mjs drives renderFrame(t)
 const ready=document.fonts.load('80px Fell').then(()=>{window.isReady=true;
