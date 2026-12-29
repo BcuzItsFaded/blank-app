@@ -1,0 +1,212 @@
+[
+{
+"text": "An enormous dragon destroys an entire kingdom, massacres its inhabitants and claims a mountain filled with treasure.",
+"s": 0.5,
+"e": 6.62,
+"sc": 0
+},
+{
+"text": "Years later, thirteen dwarves decide to reclaim their homeland.",
+"s": 6.75,
+"e": 9.78,
+"sc": 0
+},
+{
+"text": "And the person who could determine their success is a tiny Hobbit who has never experienced an adventure.",
+"s": 9.88,
+"e": 15.0,
+"sc": 0
+},
+{
+"text": "Bilbo Baggins enjoys a peaceful life in the Shire until a mysterious wizard named Gandalf arrives.",
+"s": 15.28,
+"e": 20.55,
+"sc": 1
+},
+{
+"text": "Soon, thirteen dwarves invade his home, led by Thorin Oakenshield, the rightful heir to the fallen kingdom of Erebor.",
+"s": 20.7,
+"e": 27.12,
+"sc": 1
+},
+{
+"text": "They need someone small and quiet enough to infiltrate the dragon's mountain.",
+"s": 27.22,
+"e": 30.76,
+"sc": 1
+},
+{
+"text": "A burglar.",
+"s": 30.89,
+"e": 31.53,
+"sc": 1
+},
+{
+"text": "Despite initially refusing, Bilbo joins the expedition.",
+"s": 31.81,
+"e": 34.92,
+"sc": 2
+},
+{
+"text": "Their journey quickly becomes dangerous when three enormous trolls capture the group.",
+"s": 35.02,
+"e": 39.09,
+"sc": 2
+},
+{
+"text": "Gandalf saves everyone by exposing the trolls to sunlight, transforming them into stone.",
+"s": 39.19,
+"e": 43.8,
+"sc": 2
+},
+{
+"text": "Inside their treasure cave, Bilbo discovers a small Elven blade that will eventually become known as Sting.",
+"s": 43.89,
+"e": 49.46,
+"sc": 2
+},
+{
+"text": "Meanwhile, a terrifying Orc named Azog is hunting Thorin.",
+"s": 49.74,
+"e": 52.86,
+"sc": 3
+},
+{
+"text": "Years earlier, Thorin severed Azog's arm during battle and believed him dead.",
+"s": 52.95,
+"e": 56.98,
+"sc": 3
+},
+{
+"text": "But Azog survived.",
+"s": 57.08,
+"e": 58.15,
+"sc": 3
+},
+{
+"text": "Now he intends to destroy Thorin's entire bloodline.",
+"s": 58.24,
+"e": 60.82,
+"sc": 3
+},
+{
+"text": "The company escapes to Rivendell, where Elrond discovers instructions revealing a secret entrance into Erebor.",
+"s": 60.92,
+"e": 66.66,
+"sc": 3
+},
+{
+"text": "While crossing the Misty Mountains, the company is captured by goblins.",
+"s": 66.94,
+"e": 70.44,
+"sc": 4
+},
+{
+"text": "Bilbo becomes separated from everyone and falls into an underground cavern.",
+"s": 70.53,
+"e": 74.5,
+"sc": 4
+},
+{
+"text": "There, he discovers a mysterious golden ring belonging to a disturbing creature named Gollum.",
+"s": 74.65,
+"e": 79.32,
+"sc": 4
+},
+{
+"text": "The two compete in a deadly game of riddles.",
+"s": 79.42,
+"e": 81.55,
+"sc": 4
+},
+{
+"text": "If Bilbo loses, Gollum will eat him.",
+"s": 81.65,
+"e": 83.65,
+"sc": 4
+},
+{
+"text": "Bilbo accidentally discovers that wearing the ring makes him invisible.",
+"s": 83.94,
+"e": 87.58,
+"sc": 5
+},
+{
+"text": "He escapes and has an opportunity to kill Gollum.",
+"s": 87.78,
+"e": 90.19,
+"sc": 5
+},
+{
+"text": "Instead, he chooses mercy.",
+"s": 90.28,
+"e": 91.65,
+"sc": 5
+},
+{
+"text": "Without realizing it, Bilbo has just spared the creature who will eventually play a crucial role in destroying the most dangerous object in Middle-earth.",
+"s": 91.75,
+"e": 99.47,
+"sc": 5
+},
+{
+"text": "Azog finally catches the company and nearly kills Thorin.",
+"s": 99.75,
+"e": 102.91,
+"sc": 6
+},
+{
+"text": "But Bilbo charges forward, risking his own life to protect him.",
+"s": 103.0,
+"e": 106.31,
+"sc": 6
+},
+{
+"text": "The Great Eagles arrive and rescue the survivors.",
+"s": 106.4,
+"e": 108.86,
+"sc": 6
+},
+{
+"text": "Thorin, who previously doubted Bilbo's courage, finally accepts him as a member of their company.",
+"s": 108.95,
+"e": 114.12,
+"sc": 6
+},
+{
+"text": "In the distance, the travelers finally see the Lonely Mountain.",
+"s": 114.4,
+"e": 117.38,
+"sc": 7
+},
+{
+"text": "But beneath an enormous mountain of gold, something begins moving.",
+"s": 117.6,
+"e": 120.97,
+"sc": 7
+},
+{
+"text": "A gigantic eye opens.",
+"s": 121.1,
+"e": 122.47,
+"sc": 7
+},
+{
+"text": "Smaug is awake.",
+"s": 122.56,
+"e": 123.48,
+"sc": 7
+},
+{
+"text": "And inside Bilbo's pocket lies something considerably more dangerous than any dragon.",
+"s": 123.83,
+"e": 128.2,
+"sc": 7
+},
+{
+"text": "The One Ring.",
+"s": 128.3,
+"e": 129.0,
+"sc": 7
+}
+]
