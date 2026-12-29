@@ -1,9 +1,9 @@
 import React from "react";
 import { Cut, oval } from "./Paper";
 
-export type PigeonProps = { x: number; y: number; t: number; scale?: number; dir?: 1 | -1; fly?: boolean; walk?: boolean; toupee?: boolean; cape?: boolean; rot?: number; /** sunglasses and a gold chain */ star?: boolean };
+export type PigeonProps = { x: number; y: number; t: number; scale?: number; dir?: 1 | -1; fly?: boolean; walk?: boolean; toupee?: boolean; cape?: boolean; rot?: number; /** sunglasses and a gold chain */ star?: boolean; /** beak open, mid-sentence */ talk?: boolean; /** chest out */ puff?: boolean };
 /** The other regular. Origin at the feet, about 115 units tall at scale 1. */
-export const Pigeon: React.FC<PigeonProps> = ({ x, y, t, scale = 1, dir = 1, fly, walk, toupee, cape, rot = 0, star }) => {
+export const Pigeon: React.FC<PigeonProps> = ({ x, y, t, scale = 1, dir = 1, fly, walk, toupee, cape, rot = 0, star, talk, puff }) => {
   const f = Math.floor(t * 12), bob = fly ? 0 : [0, 0, 7, 3, 0, 0, 0, 5][Math.floor(t * 5) % 8], blink = f % 31 === 0;
   return (
     <g transform={`translate(${x} ${y}) scale(${scale * dir} ${scale}) rotate(${rot})`}>
@@ -13,7 +13,8 @@ export const Pigeon: React.FC<PigeonProps> = ({ x, y, t, scale = 1, dir = 1, fly
       <g transform={`translate(${bob} 0)`}>
         <Cut d="M6,-60 Q14,-98 34,-104 L50,-76 Q46,-46 34,-34 Q10,-34 6,-60z" fill="#5f9c86" lift={2} />
         <Cut d={oval(32, -94, 21, 20)} fill="#6d7290" lift={3} />
-        <Cut d="M48,-98 L70,-88 L48,-84z" fill="#f0a63c" lift={2} />
+        {puff && <Cut d={oval(34, -56, 34, 30)} fill="#6fb39a" lift={3} />}
+        {talk ? <g><path d="M46,-94 L62,-90 L46,-76z" fill="#7a1f2c" /><Cut d="M46,-102 L74,-98 L48,-90z" fill="#f0a63c" lift={2} /><Cut d="M46,-82 L66,-74 L46,-74z" fill="#d98a2a" lift={2} /></g> : <Cut d="M48,-98 L70,-88 L48,-84z" fill="#f0a63c" lift={2} />}
         <circle cx={38} cy={-98} r={8} fill="#f6d04d" />{blink ? <path d="M30,-98h16" stroke="#17111a" strokeWidth={3} /> : <circle cx={39} cy={-98} r={4} fill="#17111a" />}
         {star && <g><path d="M8,-62 Q26,-40 46,-56" stroke="#f2c53d" strokeWidth={6} fill="none" /><Cut d={oval(28, -40, 9)} fill="#f2c53d" lift={2} /><Cut d="M22,-108 H54 Q54,-88 40,-88 Q24,-88 22,-108z" fill="#17111a" lift={2} /><path d="M24,-104 L8,-100" stroke="#17111a" strokeWidth={5} /><path d="M30,-103 l7,9" stroke="#fff" strokeWidth={3} opacity={0.6} /></g>}
         {toupee && <g transform="translate(30 -112) scale(.62)"><Cut d={TOUPEE} fill="#6b4226" lift={4} /></g>}
