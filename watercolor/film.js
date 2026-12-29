@@ -55,7 +55,7 @@ function sTitle(t, b) {
   const word = S('t1', () => P.still(1920, 1080, c => { c.textAlign = 'center'; c.font = '148px Mansalva'; const g = c.createLinearGradient(500, 0, 1420, 0); g.addColorStop(0, '#27517f'); g.addColorStop(.5, '#4a5f9c'); g.addColorStop(1, '#2f7a88'); c.fillStyle = g; c.fillText('The Rain Whale', 960, 940); }, { wob: 3, bleed: .35, edge: 1.1, pool: .9, dry: 1.2, run: .3 }, 9));
   const d = clamp((t - .45) / .68) ** 1.7;
   if (t < 1.2) P.live(c => { const y = lerp(-80, 440, d), k = 1 + (1 - d) * .4; shape(c, [[960, y - 46 * k], [976, y - 6], [972, y + 16], [960, y + 22], [948, y + 16], [944, y - 6]], '#27517f'); }, { wob: 2 });
-  const g = t < 1.12 ? 0 : .06 + .94 * Math.pow(clamp((t - 1.12) / 3.6), .85);
+  const g = t < 1.12 ? 0 : Math.pow(clamp((t - 1.12) / 3.6), .85);
   P.lay(wet, { reveal: g * .8, cx: 960, cy: 440 });
   P.live(c => whale(c, { x: 970 + (t - 3) * 14, y: 415, s: 1.02, ph: t * 1.7, rot: -.05 }), { wob: 5, bleed: .5, edge: .9, pool: .55, run: .2, reveal: g * .95, cx: 960, cy: 440, opaque: .5, ax: -t * 14, boil: b });
   P.lay(word, { reveal: .15 * ss(2.6, 2.7, t) + ss(2.6, 4.9, t) * 1.3, dir: 0 });
@@ -189,7 +189,7 @@ function sEnd(t, b) { // the painting dries back to paper, leaving the two frien
   P.live(c => { const post = finaleFigures(c, T, STOP, z, 3); post(); }, { ...FIG, boil: b, reveal: rv < .999 ? rv + .05 : 1, cx: 840, cy: 800, rag: .5 });
   P.live(c => { world(c, STOP, z); CAN(c); finaleCast(c, T, STOP, z); }, { ...FIG, boil: b });
   P.live(c => motes(c, T, 44, ['#e87fa0', '#f2b632', '#fff9ec', '#8a6fc4'], { vx: 90, vy: -30, size: 9, seed: 11 }), { bleed: .8, wob: 5, opaque: .7, alpha: 1 - ss(3, 6, t) * .5 });
-  if (rv > .5) at(V.fg, STOP, 1.45, z, 700, o);
+  at(V.fg, STOP, 1.45, z, 700, { ...o, alpha: 1 - ss(.6, 2.8, t) });
 }
 
 /* ---------- edit ---------- */
