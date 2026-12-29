@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Wet Paint</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Chango";src:url(assets/fonts/chango-latin-400-normal.woff2)}
+@font-face{font-family:"Bangers";src:url(assets/fonts/bangers-latin-400-normal.woff2)}
+@font-face{font-family:"Sedgwick Ave Display";src:url(assets/fonts/sedgwick-ave-display-latin-400-normal.woff2)}
+html,body{margin:0;background:#140b1f;overflow:hidden}#root{position:relative;width:1920px;height:1080px}canvas{display:block}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="52" data-width="1920" data-height="1080">
+  <canvas id="film" class="clip" width="1920" height="1080" data-start="0" data-duration="52" data-track-index="1"></canvas>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="52" data-track-index="2" data-volume="1"></audio>
+</div>
+<script src="data.js"></script><script src="art.js"></script><script src="cast.js"></script><script src="film.js"></script>
+<script>
+  C = document.getElementById('film').getContext('2d');
+  window.__timelines = window.__timelines || {};
+  Promise.all(['100px Chango', '100px Bangers', '100px "Sedgwick Ave Display"'].map((f) => document.fonts.load(f))).then(() => {
+    const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
+    tl.to(clock, { t: 52, duration: 52, ease: 'none', onUpdate: () => draw(clock.t) }, 0);
+    draw(0);
+    window.__timelines.main = tl;
+  });
+</script>
+</body>
+</html>
