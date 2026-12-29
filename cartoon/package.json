@@ -1,0 +1,28 @@
+{
+  "name": "ding-dong-dingle",
+  "version": "1.0.0",
+  "description": "Original 2D cartoon built with Remotion and SVG rigs",
+  "scripts": {
+    "audio": "python scripts/build_audio.py",
+    "studio": "remotion studio src/index.tsx",
+    "render": "node scripts/render.mjs Wide out/ding-dong-dingle_16x9.mp4 && node scripts/render.mjs Vertical out/ding-dong-dingle_9x16.mp4",
+    "typecheck": "tsc -p ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/bangers": "^6.0.1",
+    "@fontsource/fredoka": "^6.0.0",
+    "@remotion/bundler": "^4.0.552",
+    "@remotion/cli": "^4.0.552",
+    "@remotion/media-utils": "^4.0.552",
+    "@remotion/renderer": "^4.0.552",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.552",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}
