@@ -1,0 +1,134 @@
+[
+ {
+  "id": "a1",
+  "text": "Put a penny on the right spot inside London's most famous clock, and the clock runs faster.",
+  "start": 0.3,
+  "end": 5.714
+ },
+ {
+  "id": "a2",
+  "text": "Take the penny off, and it slows down.",
+  "start": 6.314,
+  "end": 8.492
+ },
+ {
+  "id": "a3",
+  "text": "That's how clockmakers fine-tune the Great Clock at Westminster.",
+  "start": 9.092,
+  "end": 12.522
+ },
+ {
+  "id": "a4",
+  "text": "And the penny sits on a pendulum that weighs more than six hundred pounds.",
+  "start": 13.222,
+  "end": 17.293
+ },
+ {
+  "id": "b1",
+  "text": "The tower was completed in eighteen fifty-nine.",
+  "start": 18.442,
+  "end": 21.136
+ },
+ {
+  "id": "b2",
+  "text": "Most of us call the whole thing Big Ben, but that's the name of the Great Bell inside.",
+  "start": 21.736,
+  "end": 26.477
+ },
+ {
+  "id": "b3",
+  "text": "The hands you see from the street belong to the Great Clock.",
+  "start": 27.077,
+  "end": 30.284
+ },
+ {
+  "id": "b4",
+  "text": "When it was designed, one of the requirements was that it keep time to within a second a day.",
+  "start": 31.284,
+  "end": 36.269
+ },
+ {
+  "id": "b5",
+  "text": "For a giant clock with hands exposed to the wind, that was an ambitious target.",
+  "start": 36.869,
+  "end": 41.731
+ },
+ {
+  "id": "c1",
+  "text": "Here's where the pennies come in.",
+  "start": 42.881,
+  "end": 44.441
+ },
+ {
+  "id": "c2",
+  "text": "Look behind the clock face and you'll find a long pendulum swinging back and forth.",
+  "start": 45.441,
+  "end": 50.039
+ },
+ {
+  "id": "c3",
+  "text": "There's a little shelf on its rod, above the heavy weight at the bottom.",
+  "start": 50.639,
+  "end": 54.354
+ },
+ {
+  "id": "c4",
+  "text": "When a clockmaker adds a penny to that shelf, it shifts the pendulum's balance slightly upward.",
+  "start": 55.254,
+  "end": 60.766
+ },
+ {
+  "id": "c5",
+  "text": "That tiny change makes the pendulum swing a little faster.",
+  "start": 61.366,
+  "end": 64.809
+ },
+ {
+  "id": "c6",
+  "text": "Each swing changes by so little you'd never spot it by just standing there and watching.",
+  "start": 65.509,
+  "end": 70.863
+ },
+ {
+  "id": "d1",
+  "text": "But let the clock run for a whole day and the difference adds up.",
+  "start": 72.013,
+  "end": 75.467
+ },
+ {
+  "id": "d2",
+  "text": "According to UK Parliament, adding one of those old British pennies makes the clock gain about four-tenths of a second every twenty-four hours.",
+  "start": 76.067,
+  "end": 85.23
+ },
+ {
+  "id": "d3",
+  "text": "Leave it there for a week and that's almost three seconds.",
+  "start": 86.23,
+  "end": 89.294
+ },
+ {
+  "id": "d4",
+  "text": "Take a penny off, and you get the same tiny adjustment in the other direction.",
+  "start": 90.394,
+  "end": 94.929
+ },
+ {
+  "id": "e1",
+  "text": "From the street, all you see is a minute hand more than thirteen feet long.",
+  "start": 96.079,
+  "end": 100.358
+ },
+ {
+  "id": "e2",
+  "text": "Inside, the adjustment can be one old penny placed on a shelf.",
+  "start": 100.958,
+  "end": 104.882
+ },
+ {
+  "id": "e3",
+  "text": "Follow Wait, R G, what?! Facts, for more true stories that sound impossible.",
+  "start": 105.882,
+  "end": 111.037
+ }
+]

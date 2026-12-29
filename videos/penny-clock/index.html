@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>The Clock That Runs Faster With a Penny</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/font.js"></script>
+    <script src="src/ink.js"></script>
+    <script src="src/cast.js"></script>
+    <script src="src/props.js"></script>
+    <script src="src/words.js"></script>
+    <script src="src/scenes.js"></script>
+    <script src="src/board.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fbfbf7; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #board { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="114.2" data-width="1080" data-height="1920">
+      <canvas id="board" width="1080" height="1920"></canvas>
+      <audio id="narration" class="clip" src="assets/audio/narration.wav" data-start="0" data-duration="114.2" data-track-index="1" data-volume="0.84"></audio>
+      <audio id="foley" class="clip" src="assets/audio/foley.wav" data-start="0" data-duration="114.2" data-track-index="2" data-volume="0.84"></audio>
+    </div>
+    <script>
+      const ctx = document.getElementById("board").getContext("2d");
+      const clock = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(clock, { t: 0 }, { t: 114.2, duration: 114.2, ease: "none", onUpdate: () => renderBoard(ctx, clock.t) }, 0);
+      renderBoard(ctx, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
