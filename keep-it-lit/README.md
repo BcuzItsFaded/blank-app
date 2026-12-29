@@ -26,4 +26,4 @@ Shots are in `src/shots2.js`, the score in `soundtrack2.py`. Render with `EP=2` 
 
 ## Episode 3: "Shadow for Sale"
 
-Shots are in `src/shots3.js`, the score in `soundtrack3.py`. Render with `EP=3`.
+It follows straight on from episode 2. Shots are in `src/shots3.js` (which also uses `shots2.js`), the score in `soundtrack3.py`. Render with `EP=3`.

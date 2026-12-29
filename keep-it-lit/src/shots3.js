@@ -1,5 +1,24 @@
-// EPISODE 3 — "Shadow for Sale". Gold and black.
-DURATION=68;CUT={A:0,B:11,C:22,D:34,E:46,F:56};
+// EPISODE 3 — "Shadow for Sale". Continues from episode 2 (needs shots2.js). Moonlight, then gold.
+DURATION=80;CUT={R:0,A:12,B:23,C:34,D:46,E:58,F:68};
+const KID=.75,carried={ra:1.0,re:.55,ls:1.25};
+// ---------- R: where episode 2 ended. The oil runs low; the folded thing gets up.
+function e3R(t){const cam={F:1500,x:lerp(-.4,-1.3,ss(6.5,11,t)),y:-1.55,z:lerp(-.4,1.0,ss(0,12,t)),hor:.55};
+ const S={cam,light:{x:.56,y:.38,i:.95-.25*ss(6,10,t),r:.22},rk:.85,fade:ss(0,1.2,t)};
+ const lan=flick(t)*(1-.55*ss(1.5,6,t))*gutter(t,[[2.6,2.8],[4.3,4.6]]),walk=Math.max(0,t-5.2),w=walkPose(walk*.75);
+ const K={...STAND,...(walk>0?w:{}),...carried,d:walk>0?1:-1,head:walk>0?.08:.35*ss(2.4,3,t),lan,swing:.15*Math.sin(walk*5),wind:.1};
+ const rise=ss(7.0,9.6,jerk(t,5,.35)),hat=ss(9.9,10.0,t);
+ const lie={...CR,hip:.55,lean:1.4,hunch:.5,neck:-1.4,tilt:2.2,fl:[-.8,0],fr:[.2,0],bend:[-1,1],al:[-1.8,-1.2],ar:[-1.4,-.6],br:1.3,sw:.2};
+ const up={...CR,hip:1.95,lean:.12,hunch:.2,neck:-.2,tilt:.3,br:.5,al:[-.3,.2],ar:[.9,1.4]};
+ const M={...STAND,d:1,lean:.12,head:.15*ss(10.6,11,t),ra:1.1,re:.5,wind:.12};
+ S.layers=[
+ {haze:.76,fog:.5,top:.4,draw:c=>{wood(c,cam,t,50,16,66,511,{s:1.2});ground(c,cam,48,{t})}},
+ {haze:.45,fog:.55,top:.45,draw:c=>{wood(c,cam,t,30,11,42,531,{gap:[-3,4]});ground(c,cam,30,{t})}},
+ {haze:.05,fog:.36,top:.6,rim:.9,draw:c=>{ground(c,cam,9.8,{t,g:.2});if(!hat){at(c,cam,-3.0,9.4);creature(c,mix(lie,up,rise),t);if(rise>.9){at(c,cam,-2.2,9.4,1.3,-lerp(.1,3.4,ss(9.3,9.9,t)));c.beginPath();c.ellipse(0,0,.46,.055,0,0,7);c.fill();c.fillRect(-.16,-.36,.32,.36)}}else{at(c,cam,-3.0,9.4,1.6);merchant(c,M,t)}}},
+ {rim:1.2,fog:.18,top:.7,draw:c=>{rooted(c,cam,1.6,8.6,{...planted,turn:kf(t,[[3.4,1],[3.7,-1]]),head:kf(t,[[3,-.3],[4,.2]])},t)}},
+ {rim:1.3,fog:.1,draw:c=>{place(c,cam,-.1+walk*.75,0,8.0);c.scale(KID,KID);human(c,K,t,S);ground(c,cam,7.7,{t,g:.25,dy:.08})}},
+ {blur:9,fog:.3,top:.7,draw:c=>{tree(c,cam,-5.6,9,9,{t,s:.8});tree(c,cam,5.6,10,12,{t,s:.85})}},
+ {draw:title('KEEP IT LIT  ·  III',.93,ss(1,2.2,t)*(1-ss(5.5,6.8,t)),t)}];
+ return S}
 const GOLD=[1,.70,.24],GAMB=[.022,.013,.003],GEMB=[1,.55,.12];
 const gold=o=>({amb:GAMB,emb:GEMB,...o,light:{c:GOLD,...o.light}});
 const banner=(s,y,a,t)=>c=>{if(a<=0)return;c.setTransform(1,0,0,1,0,0);c.font='82px Fell';c.letterSpacing=(14+t)+'px';c.textAlign='center';c.fillStyle=`rgba(${Math.round(170*a)},${Math.round(100*a)},${Math.round(14*a)},${a})`;c.fillText(s,W/2+10,H*y)};
@@ -25,6 +44,7 @@ function e3A(t){const X=-6+t*.62,cam={F:1500,x:lerp(-2.6,1.2,ss(0,11,t)),y:lerp(
  const w=walkPose(t*.62),P={...w,lean:.14,la:-.2*Math.sin(w.f),ra:1.1,re:.5,head:kf(t,[[8,0],[8.5,-.25]]),turn:1,wind:.14};
  S.layers=[...backdrop(cam,t),
  {haze:.1,fog:.3,top:.6,par:.2,rim:1,draw:c=>{ground(c,cam,13,{t,g:.12});cart(c,cam,X-1.9,12.6,t,t*1.9);at(c,cam,X,12.4,1.45);merchant(c,P,t)}},
+ {fog:.15,top:.7,rim:1.2,draw:c=>{const go=Math.min(t,8.5),w=walkPose(go*.8);at(c,cam,-7.6+go*.8,10.6,KID);human(c,{...STAND,...(t<8.5?w:{}),...carried,d:1,lan:.3*flick(t)*gutter(t,[[6,6.2],[9.4,9.6]]),swing:.12*Math.sin(go*5)},t,S)}},
  {haze:0,fog:.15,blur:11,top:.75,par:.35,draw:c=>{for(let i=0;i<2;i++)walker(c,cam,i,t,6.6,(i?-.5:.6),i?5.5:-8.5,1.1)}},
  {draw:banner('SHADOW  FOR  SALE',.2,ss(2,3.4,t)*(1-ss(7,8.4,t)),t)}];
  return S}
@@ -39,9 +59,9 @@ function e3B(t){const cam={F:1500,x:lerp(-.5,.3,ss(0,11,t)),y:-1.55,z:lerp(-.3,1
  const C={...seller,head:.05+.18*ss(4,4.6,t)+.2*nod,re:.15+1.1*ss(5.6,6.2,t),ra:.1+.6*ss(5.6,6.2,t),dx:0};
  const M={...STAND,d:-1,lean:lerp(.06,.34,offer),head:.15,ra:lerp(.3,1.35,offer),re:.2,la:-.5*ss(6,6.6,t),le:-.3,wind:.08,neck:.14*ss(9.6,10.1,jerk(t,8))};
  S.layers=[...backdrop(cam,t),
- cast(cam,-1.5,C,t),
- {haze:.0,fog:.16,top:.7,rim:1.2,draw:c=>{ground(c,cam,8.6,{t,g:.1});at(c,cam,-1.5,8.4);human(c,C,t,null);at(c,cam,1.2,8.4,1.5);merchant(c,M,t)}},
- {rim:1,draw:c=>{for(let i=0;i<7;i++){const a=t-3.4-i*.34;if(a<0)continue;const y=Math.min(a*a*3.2,.95);at(c,cam,-.62+.05*hash(i)+Math.max(0,a-.55)*0,8.3,1,-1.05+y);if(y<.95){c.fillStyle='rgba(255,190,60,.95)';c.beginPath();c.ellipse(0,0,.05*Math.abs(Math.cos(a*14))+.008,.05,0,0,7);c.fill();c.fillStyle='#000'}else{c.beginPath();c.ellipse((hash(i+3)-.5)*.5,-.03-.02*(i%3),.07,.025,0,0,7);c.fill()}}}}];
+ cast(cam,-1.5,C,t,1.2),
+ {haze:.0,fog:.16,top:.7,rim:1.2,draw:c=>{ground(c,cam,8.6,{t,g:.1});at(c,cam,-.7,8.4);lantern(c,[0,-.5],0,lerp(.2,1,ss(4,7,t))*flick(t),S,t,1.3);at(c,cam,-1.5,8.4,KID);human(c,C,t,null);at(c,cam,1.2,8.4,1.5);merchant(c,M,t)}},
+ {rim:1,draw:c=>{if(t<3.3||t>7.6)return;at(c,cam,-.52,8.25,1,-1.02);c.rotate(-.9*ss(3.3,3.9,t)*(1-ss(7,7.6,t)));c.beginPath();c.ellipse(.16,0,.17,.12,0,0,7);c.fill();c.fillRect(-.08,-.035,.12,.07);if(t>3.9&&t<7){at(c,cam,-.7,8.25);c.fillStyle='rgba(255,185,60,.9)';for(let i=0;i<9;i++){const a=(t*1.9+i/9)%1;c.beginPath();c.ellipse(.07*(1-a)+.008*noise(t*9+i,1),-1.0+.52*a*a,.012,.03,0,0,7);c.fill()}c.fillStyle='#000'}}}];
  return S}
 
 // ---------- C: the cut. It does not want to go.
@@ -53,9 +73,9 @@ function e3C(t){const cam={F:1500,x:lerp(.3,-.2,ss(0,12,t)),y:-1.45,z:lerp(.6,2.
  const M={...STAND,d:-1,lh:lerp(.1,1.4,kneel),lk:lerp(.06,2.3,kneel),rh:lerp(-.1,.3,kneel),rk:lerp(.04,1.9,kneel),lean:lerp(.1,.55,kneel),head:.3,ra:lerp(.3,.9,kneel),re:.3,la:lerp(0,1.0,ss(6,7,t)),le:.5,wind:.06};
  const snip=Math.max(0,Math.sin(t*9))*(t<4&&t>1.4?1:0);
  S.layers=[...backdrop(cam,t),
- {shadow:1,blur:5,draw:c=>{const k=1.55*(1-.82*drag);at(c,cam,lerp(-1.5,1.45,drag),8.45,k,lerp(0,-1.1,drag)-.35*free*(1-drag));c.transform(1,0,-.62*(1-drag),1,0,0);c.rotate(.8*drag+.15*Math.sin(t*11)*fight);human(c,Sh,t,null)}},
- {fog:.16,top:.7,rim:1.2,draw:c=>{ground(c,cam,8.6,{t,g:.1});c.globalAlpha=1;at(c,cam,-1.5,8.4);human(c,C,t,null);at(c,cam,.55,8.35,1.5);merchant(c,M,t)}},
- {rim:1.4,draw:c=>{if(t<1.2||t>6)return;at(c,cam,-1.02,8.2,1,-.12);const o=.12+.35*snip;c.lineWidth=.028;for(const s of[-1,1]){limb(c,[[0,0],[-.42*Math.cos(o),s*.42*Math.sin(o)]],[.03,.003]);limb(c,[[0,0],[.2*Math.cos(o),-s*.2*Math.sin(o)]],[.02,.016]);c.beginPath();c.arc(.26*Math.cos(o),-s*.26*Math.sin(o),.07,0,7);c.stroke()}}},
+ {shadow:1,blur:5,draw:c=>{const k=1.2*(1-.78*drag);at(c,cam,lerp(-1.35,1.45,drag),8.45,k,lerp(0,-1.1,drag)-.35*free*(1-drag));c.transform(1,0,-.62*(1-drag),1,0,0);c.rotate(.8*drag+.15*Math.sin(t*11)*fight);human(c,Sh,t,null)}},
+ {fog:.16,top:.7,rim:1.2,draw:c=>{ground(c,cam,8.6,{t,g:.1});c.globalAlpha=1;at(c,cam,-2.05,8.4);lantern(c,[0,-.5],0,flick(t),S,t,1.3);at(c,cam,-1.35,8.4,KID);human(c,C,t,null);at(c,cam,.55,8.35,1.5);merchant(c,M,t)}},
+ {rim:1.4,draw:c=>{if(t<1.2||t>6)return;at(c,cam,-.95,8.2,1,-.12);const o=.12+.35*snip;c.lineWidth=.028;for(const s of[-1,1]){limb(c,[[0,0],[-.42*Math.cos(o),s*.42*Math.sin(o)]],[.03,.003]);limb(c,[[0,0],[.2*Math.cos(o),-s*.2*Math.sin(o)]],[.02,.016]);c.beginPath();c.arc(.26*Math.cos(o),-s*.26*Math.sin(o),.07,0,7);c.stroke()}}},
  {rim:1,draw:c=>{const a=ss(8.6,9,t);if(t<5.6)return;at(c,cam,1.45,8.25,1,-1.0);jar(c,t,.36,false);if(t>9.1){c.fillRect(-.19,-.55,.38,.07)}}}];
  return S}
 function jar(c,t,glow,kid,i=0,kick=0){const g=c.createRadialGradient(0,-.22,.02,0,-.22,.34);g.addColorStop(0,`rgba(255,180,50,${glow})`);g.addColorStop(1,'rgba(255,150,30,0)');c.fillStyle=g;c.fillRect(-.34,-.56,.68,.68);c.fillStyle='#000';
@@ -70,7 +90,8 @@ function e3D(t){const cam={F:1500,x:lerp(-.6,.5,ss(0,12,t)),y:-1.55,z:lerp(.2,1.
  S.layers=[...backdrop(cam,t),
  {shadow:1,blur:6,draw:c=>{for(const[i,x,s]of[[0,-4,.7],[1,2,-.6],[2,6,-.8]]){const v=s,px=x+t*v,w=walkPose(Math.abs(t*v));at(c,cam,px,11.25,1.3);c.transform(1,0,-.62,1,0,0);human(c,{...w,d:Math.sign(v),wind:.05},t,null)}}},
  {haze:.12,fog:.2,top:.65,rim:.9,draw:c=>{ground(c,cam,11.6,{t,g:.1});crowd(11,4,3,1.05)(c)}},
- {haze:.62*fade,rim:1.2*(1-fade)+.3,draw:c=>{at(c,cam,.0,9);c.globalAlpha=1;human(c,C,t,null)}},
+ {haze:.62*fade,rim:1.2*(1-fade)+.3,draw:c=>{at(c,cam,.0,9,KID);human(c,C,t,null)}},
+ {rim:1.3,draw:c=>{at(c,cam,-.5,8.9);lantern(c,[0,-.5],0,flick(t),S,t,1.3)}},
  {fog:.15,top:.7,rim:1,draw:c=>{ground(c,cam,7.6,{t,g:.15,dy:.06});crowd(7.8,3,0,1.1)(c)}}];
  return S}
 
@@ -81,7 +102,7 @@ function e3E(t){const cam={F:1500,x:lerp(-1.0,.35,ss(0,7,t)),y:-1.55,z:lerp(.2,1
  const kick=ss(2.6,3.4,t),w=walkPose(Math.min(t,5)*.5),C={...STAND,...(t<5?w:{}),d:1,lean:.22,head:-.05,ra:lerp(.5,1.55,ss(5.2,6.2,t)),re:.4,la:-.1,wind:.04};
  S.layers=[
  {haze:0,rim:.9,draw:c=>{for(let r=0;r<3;r++){at(c,cam,0,9.6,1,-.55-r*.95);c.fillRect(-4.6,.06,9.2,.08);for(let i=0;i<10;i++){const x=-4.1+i*.9+.2*hash(r*7+i);c.save();c.translate(x,0);jar(c,t,.55,true,r*11+i,kick*(1-flood*.0));c.fillRect(-.14,-.55,.28,.06);c.restore()}}}},
- {rim:1.3,draw:c=>{const x=-3.6+Math.min(t,5)*.5*1.1;at(c,cam,x,7.4);human(c,C,t,null);at(c,cam,.0,7.3,1,-.8);c.fillRect(-.6,0,1.2,.08);c.fillRect(-.52,0,.08,.8);c.fillRect(.44,0,.08,.8);at(c,cam,.0,7.3,1.5,-.9);jar(c,t,.75,flood<.05,3,kick);c.save();c.translate(.02+.35*open,-.54-.5*open);c.rotate(1.4*open);c.fillRect(-.15,-.03,.3,.07);c.restore()}},
+ {rim:1.3,draw:c=>{const x=-3.6+Math.min(t,5)*.5*1.1;at(c,cam,x,7.4,KID);human(c,C,t,null);at(c,cam,x-.55,7.45);lantern(c,[0,-.45],0,.8*flick(t),null,t,1.2);at(c,cam,.0,7.3,1,-.8);c.fillRect(-.6,0,1.2,.08);c.fillRect(-.52,0,.08,.8);c.fillRect(.44,0,.08,.8);at(c,cam,.0,7.3,1.5,-.9);jar(c,t,.75,flood<.05,3,kick);c.save();c.translate(.02+.35*open,-.54-.5*open);c.rotate(1.4*open);c.fillRect(-.15,-.03,.3,.07);c.restore()}},
  {shadow:1,blur:4,draw:c=>{if(flood<=0)return;for(let i=0;i<16;i++){const a=clamp((t-7-i*.09)/2.2);if(a<=0)continue;const an=(hash(i)-.5)*3.6,x=Math.sin(an)*5*a,y=-1.6-Math.cos(an)*1.8*a-.3*Math.sin(t*3+i);at(c,cam,x,9.5,.25+1.0*a,y);c.rotate(an*.6*a+.2*Math.sin(t*4+i));doll(c,0,.5,1,i,t,1)}}}];
  S.fade=ss(0,.5,t);return S}
 
@@ -100,9 +121,9 @@ function e3F(t){const home=t>6.0;const cam={F:1500,x:home?lerp(-.2,.3,ss(6,12,t)
  const Sh={...C,ra:lerp(.1+2.5*late,2.5,own),re:.3,head:lerp(C.head,-.5,own),neck:.35*own,la:lerp(.05,-2.5,own),le:-.3*own,turn:1};
  const horns=c=>{if(own<=0)return;const h=headAt(Sh);for(const s of[-1,1])twig(c,[h[0]+s*.1,h[1]-.22],Math.PI-s*.5,.6*own,s>0?3:4)};
  S.layers=[...backdrop(cam,t),
- cast(cam,-.9,Sh,t,1.22+.1*own,8.45,horns),
- {fog:.16,top:.7,rim:1.2,draw:c=>{ground(c,cam,8.6,{t,g:.1});at(c,cam,-.9,8.4);human(c,C,t,null);at(c,cam,3.0,8.4,1,0);lantern(c,[0,-.5],0,.9,null,t,1.5)}},
+ cast(cam,-.9,Sh,t,.95+.12*own,8.45,horns),
+ {fog:.16,top:.7,rim:1.2,draw:c=>{ground(c,cam,8.6,{t,g:.1});at(c,cam,-.9,8.4,KID);human(c,C,t,null);at(c,cam,-2.5,8.4);lantern(c,[0,-.5],0,.95*flick(t),S,t,1.3)}},
  {draw:banner('NO  REFUNDS',.93,ss(4.2,4.8,u),u-3)}];
  S.fade=t>11.7?0:ss(6,6.5,t);return S}
 
-ORDER=[['A',e3A],['B',e3B],['C',e3C],['D',e3D],['E',e3E],['F',e3F]];
+ORDER=[['R',e3R],['A',e3A],['B',e3B],['C',e3C],['D',e3D],['E',e3E],['F',e3F]];
