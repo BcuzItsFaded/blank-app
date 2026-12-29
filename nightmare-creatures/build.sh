@@ -8,6 +8,6 @@ python3 audio.py "$SF2" & pids+=($!)
 for i in $(seq 0 $((P-1))); do node render.mjs video build/p$i.mp4 $i $P & pids+=($!); done
 for p in "${pids[@]}"; do wait $p; done
 for i in $(seq 0 $((P-1))); do echo "file p$i.mp4"; done > build/parts.txt
-ffmpeg -y -loglevel error -f concat -safe 0 -i build/parts.txt -i build/mix.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart dont-catch-them-all.mp4
+ffmpeg -y -loglevel error -f concat -safe 0 -i build/parts.txt -i build/mix.wav -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart dont-catch-them-all.mp4
 node render.mjs thumb thumbnail-catching-us.png
 ls -la dont-catch-them-all.mp4

@@ -137,5 +137,5 @@ w=int(.12*SR);duck=np.convolve(np.pad(duck,(w//2,w-w//2-1),'edge'),np.ones(w)/w,
 ir=np.stack([ns(.9)*dec(.9,6) for _ in 'LR'],1);ir/=np.sqrt((ir**2).sum(0));wet=np.stack([fftconvolve(.6*vox[:,i]+.8*fxb[:,i],ir[:,i])[:N] for i in (0,1)],1)
 mix=vox*1.15+wet*.10+mus*duck[:,None]+fxb*.9*(.6+.4*duck[:,None])
 sf.write(B+'/mix_raw.wav',np.tanh(mix*.95),SR)
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i',B+'/mix_raw.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=14','-ar',str(SR),B+'/mix.wav'],check=True)
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i',B+'/mix_raw.wav','-af','loudnorm=I=-14:TP=-2:LRA=14,lowpass=f=15000,aresample=192000,alimiter=limit=0.66:attack=2:release=60:level=0','-ar',str(SR),B+'/mix.wav'],check=True)
 m=(mus+fxb)*duck[:,None];on=duck<.45;print('voice %.1f dB, music and effects under speech %.1f dB'%(20*np.log10(np.sqrt((vox[on]**2).mean())),20*np.log10(np.sqrt((m[on]**2).mean()))))
