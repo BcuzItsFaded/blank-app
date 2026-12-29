@@ -1,0 +1,4 @@
+audio/vo/
+audio/mix.wav
+audio/__pycache__/
+*.mp4
