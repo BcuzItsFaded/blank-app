@@ -43,7 +43,11 @@ def one(L):
         if v.any(): m=np.exp(np.log(f0[v]).mean());f0[v]=m*o.get('up',1)*(f0[v]/m)**ex
         return f0
     xs=[];bleep=None;n=0
-    for part in re.split(r'(\[bleep\])',text):
+    if o.get('cover'): # say the whole sentence with a hissy stand-in word, then bleep that word: far more natural than fragments
+        x=k.create(phon(text.replace('[bleep]',o['cover']),None),voice=style,speed=sp*o.get('speed',1)/shift,is_phonemes=True)[0];x=trim(resample_poly(world(x,g),100,round(100*shift)))
+        x=np.tanh(x/np.sqrt(np.mean(x[np.abs(x)>.05*np.abs(x).max()]**2))*.17);hf=np.array([(np.abs(np.fft.rfft(x[i:i+480]*np.hanning(480)))**2)[80:].sum() for i in range(0,len(x)-480,240)]);i=np.where(hf>hf.max()*.06)[0]
+        i=[q for q in np.split(i,np.where(np.diff(i)>2)[0]+1) if len(q)>2];a,b=int(i[0][0]*240),int((i[-1][-1]+2)*240);t=np.arange(b-a)/SR;x[a:b]=np.sin(2*np.pi*1000*t)*.16*np.minimum(1,np.minimum(t*200,(t[-1]-t)*200));bleep=[a/SR,b/SR];xs=[x]
+    for part in re.split(r'(\[bleep\])','' if xs else text):
         if part=='[bleep]': t=np.arange(int(.42*SR))/SR;b=np.sin(2*np.pi*1000*t)*.16*np.minimum(1,np.minimum(t*200,(.42-t)*200));bleep=[n/SR,(n+len(b))/SR];xs.append(b);n+=len(b);continue
         if not part.strip(): continue
         short=bool(bleep) # a word or two after a bleep: slower, unaccented, so it still reads
@@ -63,6 +67,8 @@ def one(L):
     cmd=[RHUB,'-q','-f','json','--threads','1']+(['-r','phonetic'] if '{' in text else ['-d',f'{OUT}/{id}.txt'])
     cues=[[c['start'],c['value']] for c in json.loads(subprocess.run(cmd+[w+'.y.wav'],capture_output=True,text=True,check=True).stdout)['mouthCues']];os.remove(w+'.y.wav')
     h=SR//24;e=[float(np.sqrt(np.mean(y[i:i+h]**2))) for i in range(0,len(y),h)];m=max(e)
+    if o.get('cover'): # short vowels come back as one flat shape, so follow the loudness instead
+        cues=[[i/24,'X' if v/m<.1 else 'A' if v/m<.22 else 'B' if v/m<.6 else 'C'] for i,v in enumerate(e)]
     if bleep: # keep the mouth going under the blur
         a,b=bleep;after=[c[1] for c in cues if c[0]<=b][-1];cues=[c for c in cues if not a<=c[0]<=b]+[[a+i*.07,'DCFDBC'[i%6]] for i in range(6)]+[[b,after]];cues.sort()
         for i in range(int(a*24),min(len(e),int(b*24)+1)): e[i]=m*.8

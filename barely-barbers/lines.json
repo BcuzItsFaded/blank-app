@@ -43,7 +43,7 @@
 ["p9","bcuz","Nah, foo. We're both broke."],
 ["g1","porque","Go! And learn Spanish!"],
 ["g2","bcuz","{Gracias,} foo!"],
-["g3","vicente","He did it. The [bleep] did it!"],
+["g3","vicente","He did it. The [bleep] did it!",{"cover":"sausage","speed":0.85,"up":1.0}],
 ["f1","bcuz","You know, foos, I learned something today. It don't matter how you talk, or how you're drawn. We all come from somewhere. And somebody there, is better than you.",{"speed":1.06}],
 ["f2","vince","That's beautiful. Dez, cut my hair."],
 ["f3","bcuz","That's not Dez.",{"speed":0.9}],
