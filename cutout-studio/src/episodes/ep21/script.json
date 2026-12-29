@@ -14,7 +14,7 @@
  {"id": "v02", "speaker": "vince", "text": "What's your secret?", "voice": "en-US-SteffanNeural", "rate": "-4%", "pitch": "-6Hz"},
  {"id": "t06", "speaker": "tio", "text": "Never go to the doctor. Put some Vaporú on it.", "voice": "es-MX-JorgeNeural", "rate": "-5%", "pitch": "-12Hz"},
  {"id": "d03", "speaker": "dez", "text": "On what?", "voice": "en-US-BrianNeural", "rate": "+8%", "pitch": "+30Hz"},
- {"id": "t07", "speaker": "tio", "text": "Mijo, I had a rash. Now, I have a minty rash.", "voice": "es-MX-JorgeNeural", "rate": "-5%", "pitch": "-12Hz"},
+ {"id": "t07", "speaker": "tio", "text": "I had a rash. Now, I have a minty rash.", "voice": "es-MX-JorgeNeural", "rate": "-5%", "pitch": "-12Hz"},
  {"id": "t08", "speaker": "tio", "text": "Here, mijo. Don't tell your mom.", "voice": "es-MX-JorgeNeural", "rate": "-5%", "pitch": "-12Hz"},
  {"id": "d04", "speaker": "dez", "text": "He knows my mom!", "voice": "en-US-BrianNeural", "rate": "+8%", "pitch": "+30Hz"},
  {"id": "n01", "speaker": "reporter", "text": "I'm live with Rey Corazón! Rey, what's next for you?", "voice": "en-US-AvaNeural", "rate": "+6%", "pitch": "+0Hz"},
