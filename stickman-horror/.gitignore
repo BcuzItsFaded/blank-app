@@ -1,3 +1,7 @@
 node_modules
 out/stills
 .remotion
+
+# the repo root ignores lib/ (Python); this one is source
+!src/lib/
+!src/lib/**
