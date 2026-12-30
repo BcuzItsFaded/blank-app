@@ -1,6 +1,10 @@
-"""python render.py v|h out.mp4 [workdir]   -> silent 1080p, 24 fps H.264"""
+"""python render.py v|h out.mp4 [workdir] [film|bed_film]  -> silent 1080p, 24 fps H.264"""
 import sys,os,subprocess
 from multiprocessing import Pool
+import importlib
+MOD=sys.argv[4] if len(sys.argv)>4 else 'film'
+importlib.import_module(MOD)      # may install its own shot list into film
+import film
 from film import *
 def job(a):
     V,f0,f1,out=a
@@ -14,8 +18,8 @@ def job(a):
         p.stdin.write(im)
     p.stdin.close(); assert p.wait()==0; os.rename(tmp,out); return out
 if __name__=='__main__':
-    V=sys.argv[1]=='v'; out=sys.argv[2]; wd=sys.argv[3] if len(sys.argv)>3 else '.'; N=int(TOTAL*24); st=60
-    js=[(V,a,min(N,a+st),os.path.abspath(f'{wd}/{sys.argv[1]}_{a:05d}.mp4')) for a in range(0,N,st)]
+    V=sys.argv[1]=='v'; out=sys.argv[2]; wd=sys.argv[3] if len(sys.argv)>3 else '.'; N=int(round(film.TOTAL*24)); st=60
+    js=[(V,a,min(N,a+st),os.path.abspath(f'{wd}/{sys.argv[1]}_{MOD}_{a:05d}.mp4')) for a in range(0,N,st)]
     with Pool(4) as p: fs=p.map(job,js,chunksize=1)
     l=f'{wd}/{sys.argv[1]}.txt'; open(l,'w').write(''.join(f"file '{f}'\n" for f in fs))
     subprocess.check_call(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',l,'-an','-c:v','libx264','-preset','medium','-crf','24','-maxrate','14M','-bufsize','28M','-pix_fmt','yuv420p','-movflags','+faststart','-metadata','title=The Correction',out])

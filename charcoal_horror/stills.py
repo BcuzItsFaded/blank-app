@@ -1,4 +1,6 @@
-import sys; from film import *; import cv2
+import sys,importlib
+if len(sys.argv)>5: importlib.import_module(sys.argv[5])
+from film import *; import cv2
 from multiprocessing import Pool
 V=sys.argv[1]=='v'; ts=[float(x) for x in sys.argv[3].split(',')]; 
 def go(ts):

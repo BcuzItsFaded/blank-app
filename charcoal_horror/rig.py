@@ -106,7 +106,7 @@ def shadow(cv,c,x=-.05,lift=0.,turn=0.,reach=0.,dark=.10,s=1.55):
 
 # ---------------------------------------------------------------- Wren
 @stable(4)
-def head(cv,yaw=0,pitch=0,blink=0,gx=0,gy=0,brow=0,mouth=0,pupil=1,er=0,ld=(-.35,.3),detail=1,hair_t=0,fear=0,erL=None):
+def head(cv,yaw=0,pitch=0,blink=0,gx=0,gy=0,brow=0,mouth=0,pupil=1,er=0,ld=(-.35,.3),detail=1,hair_t=0,fear=0,erL=None,style=None,black=0,smile=0,hair=.12):
     """units: face half-width = 1. er: features erased 0..1; erL=(eyeL,eyeR,nose,mouth) overrides"""
     lt=A(ld); hs=lambda n,a:n*a
     er4=erL if erL is not None else (er,)*4
@@ -114,13 +114,19 @@ def head(cv,yaw=0,pitch=0,blink=0,gx=0,gy=0,brow=0,mouth=0,pupil=1,er=0,ld=(-.35
     # hair behind
     sw=.05*sin(hair_t*1.7)
     bk=sp([(-.55,-1.32),(0,-1.45),(.55,-1.32),(1.05,-.8),(1.2,.0),(1.24,1.0),(1.28+sw,2.1),(1.12+sw,2.6),(.98+sw,2.35),(.8+sw,2.75),(.6,2.2),(.3,1.9),(-.3,1.9),(-.6,2.2),(-.8+sw,2.75),(-.98+sw,2.35),(-1.12+sw,2.6),(-1.3+sw,2.1),(-1.24,1.0),(-1.2,0),(-1.05,-.8)],True,5)
-    cv.fill(bk,.10,wob=1.5)
+    short=style in('dan','ten')
+    if short:
+        k=1 if style=='dan' else 1.12
+        bk=sp([(-.6,-1.42),(0,-1.55),(.6,-1.42),(1.04,-.95),(1.13*k,-.2),(1.0*k,.1 if k==1 else 1.05),(.6,.3 if k==1 else 1.2),(-.6,.3 if k==1 else 1.2),(-1.0*k,.1 if k==1 else 1.05),(-1.13*k,-.2),(-1.04,-.95)],True,5)
+    cv.fill(bk,hair*.85,wob=1.5)
+    if style=='dan':
+        for s in(-1,1): cv.form(sp([(s*.92,-.12),(s*1.12,-.2),(s*1.16,.1),(s*1.02,.42),(s*.9,.4)],True,5),.9,.45,(-.05,.05),.06,2)
     # neck
-    if abs(yaw)<2: cv.form(sp([(-.36,.9),(-.34,1.8),(-.6,2.35),(.6,2.35),(.34,1.8),(.36,.9)],False,4),.62,.3,(-.1,.42),.12,1.6)
+    if abs(yaw)<2 or style in('dan','ten'): cv.form(sp([(-.36,.9),(-.34,1.8),(-.6,2.35),(.6,2.35),(.34,1.8),(.36,.9)],False,4),.62,.3,(-.1,.42),.12,1.6)
     if cos(yaw)>-.35:
         o=sin(yaw)*.16; ch=sin(yaw)*.28; py=pitch
         F=sp([(o-.62,-1.0),(o,-1.15),(o+.62,-1.0),(o+.96,-.35),(o+.95,.25),(o+.74+ch*.2,.82),(ch+.36,1.24),(ch,1.38),(ch-.36,1.24),(o-.74+ch*.2,.82),(o-.95,.25),(o-.96,-.35)],True,6)
-        cv.form(F,.96,.5,tuple(lt*.55),.28,2)
+        cv.form(F,1. if style=='ghost' else .96,.36 if style=='ghost' else .5,tuple(lt*.55),.28,2)
         vis=lambda a:max(0,(cos(a+yaw)-.12)/.88)
         # sockets, eyes
         for i,a in enumerate((-.43,.43)):
@@ -130,6 +136,7 @@ def head(cv,yaw=0,pitch=0,blink=0,gx=0,gy=0,brow=0,mouth=0,pupil=1,er=0,ld=(-.35
             if op>.02:
                 th=np.linspace(0,2*pi,17)[:-1]
                 cv.fill(np.c_[x+w*1.45*np.cos(th),y+.02+.33*np.sin(th)],.42,.55*op,.10,keep=True)
+                if style=='ghost': cv.fill(np.c_[x+w*1.5*np.cos(th),y+.05+.42*np.sin(th)],.22,.7*op,.12,keep=True)
                 b=blink; up=.2*(1+.35*fear)*(1-b)+.012; lo=.14*(1+.3*fear)*(1-b*.6)
                 eye=np.vstack([sp([(x-w,y+.03),(x-w*.4,y-up*.9),(x+w*.35,y-up),(x+w,y+.0)],n=5),sp([(x+w,y),(x+w*.3,y+lo),(x-w*.4,y+lo),(x-w,y+.03)],n=5)])
                 if b<.85:
@@ -140,7 +147,10 @@ def head(cv,yaw=0,pitch=0,blink=0,gx=0,gy=0,brow=0,mouth=0,pupil=1,er=0,ld=(-.35
                     for q in range(10): h=q*.63; cv.line([(ix+R*.45*cos(h),iy+R*.45*sin(h)),(ix+R*.95*cos(h),iy+R*.95*sin(h))],1.4,.8*op,1,.3)
                     cv.fill(I(.085*pupil),.0,op,wob=.3); cv.fill(np.c_[ix-.06+.034*np.cos(th),iy-.06+.034*np.sin(th)],1.,op,wob=0)
                     cv.fill([(x-w,y-up-.1),(x+w,y-up-.1),(x+w,y-up*.45),(x-w,y-up*.45)],.3,.45*op,.05,keep=True)
+                    if black>0: cv.fill([(x-w,y-.5),(x+w,y-.5),(x+w,y+.5),(x-w,y+.5)],0,black,wob=0)
                     for c in(cv.t,cv.l): c.restore()
+                if black>.5:
+                    for q in range(6): rr=cv.rng(False); xx=x+rr.uniform(-.7,.7)*w; cv.line(sp([(xx,y+lo*.8),(xx+.02,y+lo+.18),(xx-.01,y+lo+.25+.45*rr.random()*black)]),3,.8*black,1)
                 n=len(eye)//2; cv.line(eye[:n],5.2,op,4,1.2); cv.line(eye[n:],2,.75*op,2)
                 for q in range(6):   # lashes, tired creases
                     j=int((q+.8)*n/7); sg=(q-2.5)*.018; p0=eye[j]; cv.line([p0,(p0[0]+sg*1.6,p0[1]-.075*(1-1.9*b))],1.7,.75*op,1,.4)
@@ -155,6 +165,15 @@ def head(cv,yaw=0,pitch=0,blink=0,gx=0,gy=0,brow=0,mouth=0,pupil=1,er=0,ld=(-.35
             cv.fill(sp([(nx+s*.03,.05+y),(nx+s*.16,.55+y),(nx+s*.05,.62+y)],True,4),.4,.45*op,.05,keep=True)
             cv.line(sp([(nx+s*.07,.12+y),(nx+s*.09,.36+y),(nx+s*.15,.5+y),(nx+s*.12,.6+y)]),1.9,.7*op); cv.line(sp([(nx-.12,.575+y),(nx-.03,.62+y),(nx+.05,.62+y),(nx+.13,.57+y)]),2.4,.9*op)
         op=1-er4[3]
+        if smile>0:
+            op=0; mx=sin(yaw)*.95; w=lerp(.25,.80,smile); y=.9+py*.33; g=.03+.30*smile*(.35+mouth); u=np.linspace(-1,1,15)
+            T_=np.c_[mx+w*u,y-.42*smile*np.abs(u)**2.2]; B_=np.c_[mx+w*u,y+g*(1-u*u)**.6-.42*smile*np.abs(u)**2.2]
+            cv.fill(np.vstack([T_,B_[::-1]]),.02,wob=1); cv.line(T_,4,1,3); cv.line(B_,4,1,3)
+            for q in range(1,14):
+                a_,b_=T_[q],B_[q]; h_=b_[1]-a_[1]; e_=w*.055
+                if h_>.05: cv.fill([(a_[0]-e_,a_[1]+.01),(a_[0]+e_,a_[1]+.01),(a_[0]+e_*.7,a_[1]+h_*.43),(a_[0]-e_*.7,a_[1]+h_*.43)],.9,1,wob=.5); cv.fill([(b_[0]-e_*.8,b_[1]-h_*.38),(b_[0]+e_*.8,b_[1]-h_*.38),(b_[0]+e_,b_[1]-.01),(b_[0]-e_,b_[1]-.01)],.8,1,wob=.5)
+            for s in(-1,1):
+                for q in range(3): cv.line(sp([(mx+s*w*(1.02+.05*q),y-.42*smile-.12),(mx+s*w*(1.1+.06*q),y-.36*smile+.05),(mx+s*w*(.98+.05*q),y-.2*smile+.18)]),2,.7*smile,1)
         if op>.02 and cos(yaw)>.1:
             mx=sin(yaw)*.95; w=.25*max(.4,cos(yaw))*(1-.2*mouth); y=.9+py*.33; m=mouth*.19
             if mouth>.12: cv.fill(sp([(mx-w*.8,y),(mx-w*.35,y-.01-m*.42),(mx+w*.35,y-.01-m*.42),(mx+w*.8,y),(mx+w*.35,y+m),(mx-w*.35,y+m)],True,4),.03,op,wob=.5)
@@ -166,6 +185,26 @@ def head(cv,yaw=0,pitch=0,blink=0,gx=0,gy=0,brow=0,mouth=0,pupil=1,er=0,ld=(-.35
             if (xx-o)*s>.3: cv.line([(xx,yy),(xx-s*.26,yy+.17)],1.5,.5,1,.8)
     # hair curtains
     cv.n=4900
+    if short:
+        k=max(-1.57,min(1.57,yaw)); o=sin(k)*.55; bkv=ss(abs(yaw),1.3,2.1)
+        if bkv>0: cv.fill(bk,hair,1 if bkv>.5 else bkv*2)
+        n=6; e=[]
+        for q in range(n+1):
+            u=q/n*2-1; a=u*1.15+yaw; x=sin(max(-1.57,min(1.57,a)))*.98; hy=-.92+.42*abs(u)**3+(.0 if style=='dan' else .12)
+            e.append((x,hy-.12)); 
+            if q<n: a2=(u+1/n)*1.15+yaw; e.append((sin(max(-1.57,min(1.57,a2)))*.96+.10,hy+[.20,.34,.24,.30,.16,.22][q]))
+        cap=np.vstack([sp([(-1.12,-.2),(-1.06,-.95),(-.6,-1.44),(0,-1.58),(.6,-1.44),(1.06,-.95),(1.12,-.2)],n=6),A(e)[::-1]])
+        cv.fill(cap,hair,wob=2); cv.line(np.vstack([cap,cap[:1]]),2.6,.95)
+        for q in range(int(46*detail)):
+            rr=cv.rng(False); u=rr.uniform(-1,1); y0=-1.5+.35*abs(u)**2; L=rr.uniform(.25,.6)
+            cv.line(sp([(u*.85,y0-.03),(u*.95+o*.15,y0+L*.5),(u*1.02+o*.25+rr.normal(0,.05),y0+L)]),rr.uniform(1.6,3.4),.9 if hair<.4 else .6,1,1.5,white=(q%7==0 and hair<.4))
+        for q in range(int(14*detail)):
+            rr=cv.rng(False); u=rr.uniform(-1,1); x=u*.9; y0=-1.52+.4*u*u; cv.line(sp([(x,y0+.1),(x*1.08+.03,y0-.08),(x*1.2+rr.normal(0,.06),y0-.16-rr.random()*.1)]),3,1,1)
+        if style=='ten':
+            for s in(-1,1):
+                P=[(s*.98,-.75),(s*1.14,-.2),(s*1.2,.5),(s*1.12,1.12),(s*.86,1.18),(s*.88,.4),(s*.86,-.2)]; cv.fill(sp(P,True,5),hair)
+                for q in range(9): u=q/8; cv.line(sp([(s*(.92+.15*u),-.6),(s*(.9+.26*u),.3),(s*(.88+.24*u),1.12)]),2,.8,1)
+        return
     rows=np.linspace(0,1,9); ys=-1.2+rows*3.75
     ap=[-.02,.42,.74,.93,1.0,1.05,1.12,1.2,1.25]
     for sd in(-1,1):
@@ -272,7 +311,7 @@ def cface(cv,open_=.3,eyes=1.,tilt=0,t=0,look=(0,0),k=1.):
     for q in range(11): r=cv.rng(False); a=r.uniform(-.7,.7); yy=r.uniform(-1.3,1.6); cv.line([(a,yy),(a+.12,yy+.3)],1.5,.4,1)
     cv.pop()
 @stable(9)
-def bone_hand(cv,p,ang,sc,curl=0,t=0,spread=1.,edge=True,skin=False,ln=1.):
+def bone_hand(cv,p,ang,sc,curl=0,t=0,spread=1.,edge=True,skin=False,ln=1.,point=False):
     """long-fingered black hand at p pointing along ang"""
     cv.push(p[0],p[1],sc,ang)
     palm=sp([(-.1,-.10),(.18,-.17),(.34,-.12),(.36,.1),(.2,.17),(-.1,.1)],True,5)
@@ -281,7 +320,10 @@ def bone_hand(cv,p,ang,sc,curl=0,t=0,spread=1.,edge=True,skin=False,ln=1.):
     for i in range(5):
         a=(i-1.7)*.24*spread; j=.05*sin(t*7+i*2.1); b=A([.3,(i-1.8)*.07]) if i<4 else A([.08,.14])
         if i==4: a=(.75 if skin else 1.0)*spread
-        L=[.42,.5,.52,.44,.34][i]*ln*(.72 if skin and i==4 else 1); a1=a+j; a2=a1+curl*1.0; a3=a2+curl*1.1
+        L=[.42,.5,.52,.44,.34][i]*ln*(.72 if skin and i==4 else 1); a1=a+j
+        curl_=curl
+        if point: L*=1.1 if i==1 else .62; a1=(0 if i==1 else a1*.6); curl_=.02 if i==1 else 2.2
+        a2=a1+curl_; a3=a2+curl_*1.1
         p1=b+L*.5*A([cos(a1),sin(a1)]); p2=p1+L*.42*A([cos(a2),sin(a2)]); p3=p2+L*.4*A([cos(a3),sin(a3)])
         if skin: cv.form(cv.tube([b,(b+p1)/2,p1,(p1+p2)/2,p2,p3],[.05,.048,.045,.041,.038,.022],5),.96,.55,(-.015,-.015),.02,2.2); cv.line([p3+(p2-p3)*.35+[.0,-.02],p3+(p2-p3)*.35+[0,.02]],1.3,.6,1,.4); continue
         cv.fill(cv.tube([b,(b+p1)/2,p1,(p1+p2)/2,p2,p3],[.036,.027,.036,.023,.029,.004],5),.03,wob=1)
