@@ -33,7 +33,7 @@ export const Thumbnail27: React.FC = () => {
   return <AbsoluteFill><PaperProvider><svg width={W} height={H} viewBox={tall ? "-540 -960 1080 1920" : "-640 -360 1280 720"}>
     <Sunburst t={0} a="#2b57a0" b="#3464b4" />
     <g transform={tall ? "translate(-1800 -1080) scale(1.9)" : "translate(-990 -690) scale(1.24)"}><Coffin x={1080}><Character s={RAS_SOCKS} time={0} p={{ x: 1080, y: 930, turn: -0.2, mood: "suspicious", look: [-1, 0.1], ...REST, armL: arm(112, 24, <Clip />) }} /></Coffin></g>
-    <Character s={GERARDO_GROOM} time={0} p={{ x: [-270, -290][k], y: [880, 800][k], scale: [1.8, 1.75][k], mood: "smug", turn: 0.3, ...REST, armL: arm(50, 80) }} />
+    <Character s={GERARDO_GROOM} time={0} p={{ x: [-270, -290][k], y: [740, 800][k], scale: [1.8, 1.75][k], mood: "smug", turn: 0.3, ...REST, armL: arm(50, 80) }} />
     {tall ? <><Shout x={0} y={-760} size={170} fill="#fbf3de" rot={-3}>HE FAKED</Shout><Shout x={0} y={-580} size={170} fill="#ffd84a" rot={-3}>HIS DEATH</Shout></> : <Shout x={0} y={-262} size={108} fill="#ffd84a" rot={-2}>HE FAKED HIS DEATH</Shout>}
   </svg></PaperProvider></AbsoluteFill>;
 };
