@@ -12,6 +12,7 @@ A paper-cutout sitcom engine: Remotion, React, TypeScript and SVG puppets. All c
 - `src/episodes/ep7`: "The Naughty List", the Christmas special. Decorations, tree and sleigh are in `src/sets/Christmas.tsx`; music and sounds come from `tools/make_christmas.py`.
 - `src/episodes/ep8`: "The Edgars Takeover". Published as episode 7, because folder `ep7` is the Christmas special.
 - `src/episodes/ep9`: "The Torta Championship". Published as episode 8.
+- `src/episodes/ep27`: "The Legacy Client". Published as episode 21.
 - `src/episodes/ep26`: "The Vegas Trip", horizontal. Published as episode 20.
 - `src/episodes/ep25`: "The Vasectomy". Published as episode 19.
 - `src/episodes/ep24`: "One More Mission" (GTA 6). Published as episode 18.
