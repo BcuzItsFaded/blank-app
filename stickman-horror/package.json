@@ -1,0 +1,25 @@
+{
+  "name": "stickman-horror",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "stills": "node scripts/stills.mjs",
+    "render:16x9": "remotion render Film-16x9 out/the-last-light-on-16x9.mp4",
+    "render:9x16": "remotion render Film-9x16 out/the-last-light-on-9x16.mp4"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.552",
+    "@remotion/cli": "^4.0.552",
+    "@remotion/renderer": "^4.0.552",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.552"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,146 @@
+import {P, clamp, flicker, hash, kf, lerp, noise, rgb, rng, seg} from '../lib/math';
+import {Cam, Ctx, G, Lights, V, black, fog, layer, motes, put, shake, soft, withCam} from '../lib/stage';
+import {INK, boards, box, cobbles, crack, facade, grime, hatch, ink, lampPost, vgrad, windowHole} from '../lib/paint';
+import {blinkAt, castShadow, cower, crawl, drawHuman, drawScarf, idle, lerpPose, pose, walk} from '../lib/human';
+import {drawCrawler, jerk, reach, snap, twitch} from '../lib/creature';
+import {drawBackHead, drawHead, face0} from '../lib/head';
+import {hand, limb} from '../lib/ik';
+import {LAMP, doorAndSky} from './shared';
+import {doorLeaf} from './chase';
+import {arrival, deserter, skyL} from './street';
+
+const WIN = {x: -415, y: -430, w: 240, h: 290}, DOOR = {x: -775, y: -330, w: 150, h: 330}, HALL = {x: 720, y: -520, w: 210, h: 520}, BULB = {x: 150, y: -900, l: 270}, TB = {x: 135, w: 390, h: 190};
+const roomL = () => layer('room', -1300, -1700, 2700, 2500, 1.25, (c) => {
+  // wallpaper
+  const g = c.createLinearGradient(0, -900, 0, 0); g.addColorStop(0, '#5a5f68'); g.addColorStop(1, '#80858c'); c.fillStyle = g; c.fillRect(-1300, -900, 2700, 900);
+  for (let i = 0; i < 46; i++) { const x = -1300 + i * 60; c.fillStyle = i % 2 ? 'rgba(20,24,32,.16)' : 'rgba(190,196,204,.05)'; c.fillRect(x, -900, 30, 720); for (let j = 0; j < 9; j++) { c.strokeStyle = 'rgba(16,18,26,.38)'; c.lineWidth = 1.5; const y = -860 + j * 80 + (i % 2) * 40; c.beginPath(); c.moveTo(x + 15, y + 22); c.quadraticCurveTo(x + 2, y + 6, x + 15, y - 10); c.quadraticCurveTo(x + 28, y + 6, x + 15, y + 22); c.moveTo(x + 15, y + 22); c.lineTo(x + 15, y + 38); c.stroke(); } }
+  const r = rng(8); for (let i = 0; i < 15; i++) { const x = r(-1250, 1300), y = r(-890, -300), w = r(40, 130), h = r(70, 230); c.fillStyle = rgb([104, 100, 98]); c.beginPath(); c.moveTo(x, y); for (let k = 0; k <= 8; k++) c.lineTo(x + (w * k) / 8, y + noise(k, i) * 12); for (let k = 8; k >= 0; k--) c.lineTo(x + (w * k) / 8, y + h * (0.55 + 0.45 * hash(k, i + 30))); c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke(); for (let k = 0; k < 9; k++) ink(c, x + 4, y + 10 + k * 13, x + w - 6, y + 11 + k * 13, 1, k, 'rgba(30,28,30,.6)'); c.fillStyle = '#9a9ea5'; c.beginPath(); c.moveTo(x, y + h * 0.7); c.quadraticCurveTo(x + w * 0.5, y + h * 0.75, x + w * 0.55, y + h * 1.02); c.quadraticCurveTo(x + w * 0.2, y + h * 1.04, x - 6, y + h * 0.9); c.closePath(); c.fill(); c.stroke(); }
+  for (let i = 0; i < 13; i++) crack(c, r(-1250, 1300), r(-890, -500), r(120, 330), r(0.8, 2.3), i + 5, 3);
+  boards(c, -1300, -180, 2700, 180, [76, 76, 82], 4, 60); for (let i = 0; i < 28; i++) box(c, -1290 + i * 98, -160, 78, 126, 'rgba(8,9,14,.2)', 2.2, i); box(c, -1300, -192, 2700, 15, '#8a8c92', 3, 9); box(c, -1300, -24, 2700, 24, '#7a7c83', 3, 10); box(c, -1300, -900, 2700, 26, '#7a7c83', 3, 11);
+  // portraits with the eyes scratched out
+  for (const [x, y, w, h, a] of [[-90, -640, 130, 170, 0.07], [540, -560, 120, 156, -0.05], [330, -720, 100, 120, 0.02], [-560, -640, 104, 130, -0.09]]) { c.save(); c.translate(x, y); c.rotate(a); box(c, -w / 2, -h / 2, w, h, '#4b4744', 4, x); box(c, -w / 2 + 13, -h / 2 + 13, w - 26, h - 26, '#8b8983', 2.4, y); drawHead(c, 0, -h * 0.05, w * 0.2, 0, {...face0, mut: 0.35}, 3); c.fillStyle = '#26272d'; c.beginPath(); c.ellipse(0, h * 0.36, w * 0.28, h * 0.2, 0, Math.PI, 0); c.fill(); for (let i = 0; i < 9; i++) ink(c, -w * 0.18, -h * 0.07 + i * 2.2 - 8, w * 0.18, -h * 0.1 + i * 2.4, 2, i, '#0a0a0e'); c.restore(); }
+  // clock
+  box(c, -95, -430, 96, 430, '#4a4547', 4, 21); box(c, -108, -452, 122, 26, '#5c5759', 3.4, 22); box(c, -82, -270, 70, 220, '#15161b', 3, 23); c.beginPath(); c.arc(-47, -362, 37, 0, 7); c.fillStyle = '#a7a69e'; c.fill(); c.lineWidth = 4; c.strokeStyle = INK; c.stroke(); for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283; ink(c, -47 + Math.cos(a) * 28, -362 + Math.sin(a) * 28, -47 + Math.cos(a) * 34, -362 + Math.sin(a) * 34, 2.6, i); } ink(c, -47, -362, -47, -390, 3, 1); ink(c, -47, -362, -30, -372, 3.6, 2);
+  // corridor + door frames
+  box(c, HALL.x - 24, HALL.y - 26, HALL.w + 48, HALL.h + 26, '#6d6f76', 4, 31); box(c, DOOR.x - 20, DOOR.y - 22, DOOR.w + 40, DOOR.h + 22, '#6d6f76', 4, 33); c.save(); c.globalCompositeOperation = 'destination-out'; c.fillRect(HALL.x, HALL.y, HALL.w, HALL.h); c.fillRect(DOOR.x, DOOR.y, DOOR.w, DOOR.h); c.restore(); box(c, HALL.x, HALL.y, HALL.w, HALL.h, null, 4, 34); box(c, DOOR.x, DOOR.y, DOOR.w, DOOR.h, null, 4, 35);
+  windowHole(c, WIN, 3, 3, 50, [98, 100, 106]);
+  c.save(); c.globalAlpha = 0.95; for (const s of [-1, 1]) { const x0 = s < 0 ? WIN.x - 34 : WIN.x + WIN.w + 34; c.beginPath(); c.moveTo(x0, WIN.y - 36); c.lineTo(x0 - s * 66, WIN.y - 36); c.bezierCurveTo(x0 - s * 50, WIN.y + 120, x0 - s * 28, WIN.y + 190, x0 - s * 40, WIN.y + WIN.h + 90); for (let k = 0; k < 5; k++) c.lineTo(x0 - s * (32 - k * 9), WIN.y + WIN.h + 50 + (k % 2) * 46); c.lineTo(x0 + s * 6, WIN.y + WIN.h + 60); c.closePath(); c.fillStyle = '#4d3339'; c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); for (let k = 0; k < 6; k++) ink(c, x0 - s * k * 10, WIN.y - 30, x0 - s * k * 6, WIN.y + WIN.h + 40, 1.8, k); } box(c, WIN.x - 60, WIN.y - 46, WIN.w + 120, 9, '#6d6f76', 2.6, 40); c.restore();
+  hatch(c, -1300, -900, 2700, 900, 420, 0.3, 4);
+  // floor: boards converging on the back wall
+  c.fillStyle = '#5a5859'; c.fillRect(-1300, 0, 2700, 800); for (let i = -40; i < 44; i++) { const x0 = i * 62, x1 = i * 62 * 2.3, v = hash(i + 50, 3); c.fillStyle = rgb([82 + v * 28, 80 + v * 26, 82 + v * 24]); c.beginPath(); c.moveTo(x0, 0); c.lineTo(x0 + 62, 0); c.lineTo(x1 + 142, 800); c.lineTo(x1, 800); c.closePath(); c.fill(); ink(c, x0, 0, x1, 800, 2.8, i); for (let k = 0; k < 4; k++) { const q = hash(i * 5 + k + 300, 6), y = q * 740; ink(c, lerp(x0, x1, q) + 14, y, lerp(x0, x1, q + 0.1) + 18, y + 80, 1, k, 'rgba(12,12,18,.5)'); } const y = hash(i + 80, 7) * 700; ink(c, lerp(x0, x1, y / 800), y, lerp(x0 + 62, x1 + 142, y / 800), y, 2.4, i); }
+  for (let i = 0; i < 70; i++) { const x = r(-1200, 1200), y = r(10, 700), s = r(3, 9) * (0.6 + y / 500); c.save(); c.translate(x, y); c.rotate(r(6)); box(c, 0, 0, s * 2, s, i % 3 ? '#8a8c90' : '#4d4a4c', 1.4, i); c.restore(); }
+  grime(c, -1300, -900, 2700, 1700, 0.95, 1); vgrad(c, -1300, -900, 2700, 900, [[0, 'rgba(3,4,8,.62)'], [0.35, 'rgba(0,0,0,.12)'], [0.8, 'rgba(0,0,0,0)'], [1, 'rgba(2,3,6,.5)']]);
+  // ceiling joists seen from below
+  c.fillStyle = '#2c2d33'; c.fillRect(-1300, -1700, 2700, 800); for (let i = -14; i < 16; i++) { const a = i * 120, b = i * 120 * 2.1; c.fillStyle = '#45464d'; c.beginPath(); c.moveTo(a, -900); c.lineTo(a + 34, -900); c.lineTo(b + 74, -1700); c.lineTo(b, -1700); c.closePath(); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); } grime(c, -1300, -1700, 2700, 800, 0.9, 2);
+  // cobwebs
+  c.strokeStyle = 'rgba(190,198,208,.3)'; c.lineWidth = 1.1; for (const [x, y, s] of [[-1000, -872, 1], [700, -872, -1], [-600, -872, 1]]) for (let i = 0; i < 6; i++) { const a = 0.1 + i * 0.27; c.beginPath(); c.moveTo(x, y); c.lineTo(x + s * Math.cos(a) * 130, y + Math.sin(a) * 130); c.stroke(); if (i) for (let k = 1; k < 6; k++) { const q = a - 0.27, R = k * 23; c.beginPath(); c.moveTo(x + s * Math.cos(q) * R, y + Math.sin(q) * R); c.quadraticCurveTo(x + s * Math.cos(a - 0.13) * R * 0.86, y + Math.sin(a - 0.13) * R * 0.86, x + s * Math.cos(a) * R, y + Math.sin(a) * R); c.stroke(); } }
+});
+const acrossL = () => layer('across', -1000, -1100, 2000, 1110, 0.6, (c) => { facade(c, -1000, 480, 860, 0, 7); facade(c, -520, 520, 980, 0, 11); facade(c, 0, 460, 900, 0, 4); facade(c, 460, 540, 1000, 0, 5); }, 1);
+const roadL = () => layer('road', -900, 0, 1800, 500, 0.8, (c) => cobbles(c, -900, 900, 0, 500, 31));
+/** the street as seen from inside: left and right are swapped, so the walk is too */
+const outside = (c: Ctx, tt: number, lamp: number, act: boolean) => {
+  c.save(); c.beginPath(); c.rect(WIN.x, WIN.y, WIN.w, WIN.h); c.clip(); c.fillStyle = '#39434f'; c.fillRect(WIN.x, WIN.y, WIN.w, WIN.h); c.translate(WIN.x + WIN.w * 0.5, WIN.y + WIN.h * 0.68); c.scale(0.24, 0.24);
+  put(c, acrossL()); c.fillStyle = 'rgba(96,110,126,.62)'; c.fillRect(-900, -1100, 1800, 1110); put(c, roadL()); const q = c.createRadialGradient(-60, 110, 10, -60, 110, 520); q.addColorStop(0, `rgba(226,224,204,${0.5 * lamp})`); q.addColorStop(1, 'rgba(226,224,204,0)'); c.save(); c.translate(0, 80); c.scale(1, 0.4); c.fillStyle = q; c.fillRect(-900, -500, 1800, 1600); c.restore();
+  if (act) { const s = deserter(tt, 360), p = arrival(tt); c.save(); c.translate(-40, 120); c.scale(-1, 1); c.save(); c.globalAlpha = 0.85; c.transform(1, 0, s.skew * 0.7, 0.42, 0, 0); drawHuman(c, s.p, {seed: 1, sil: '#030305', t: tt}); c.restore(); drawHuman(c, p, {seed: 1, t: tt, wind: tt < 1.75 ? 0.6 : 0.2}); c.restore(); }
+  lampPost(c, -60, 210); const h = c.createRadialGradient(-60, -390, 5, -60, -390, 420); h.addColorStop(0, `rgba(250,246,224,${0.95 * lamp})`); h.addColorStop(0.12, `rgba(226,224,204,${0.5 * lamp})`); h.addColorStop(1, 'rgba(180,190,200,0)'); c.fillStyle = h; c.fillRect(-900, -1200, 1800, 1800); c.fillStyle = 'rgba(130,146,164,.2)'; c.fillRect(-900, -1100, 1800, 2000); c.restore();
+};
+const tableBack = (c: Ctx) => { for (const x of [TB.x + 34, TB.x + TB.w - 52]) box(c, x, -TB.h + 20, 14, TB.h - 26, '#3a383b', 3, x); };
+const tableFront = (c: Ctx, t: number) => { for (const x of [TB.x + 6, TB.x + TB.w - 24]) { box(c, x, -TB.h + 10, 18, TB.h + 28, '#57545a', 3.4, x); ink(c, x + 5, -TB.h + 20, x + 5, 30, 1.4, 3, 'rgba(210,216,224,.3)'); } boards(c, TB.x - 22, -TB.h - 12, TB.w + 44, 22, [92, 90, 94], 4, 22); box(c, TB.x - 22, -TB.h - 12, TB.w + 44, 22, null, 3.4, 5);
+  c.beginPath(); c.moveTo(TB.x - 26, -TB.h - 14); c.lineTo(TB.x + 170, -TB.h - 14); for (let i = 0; i <= 11; i++) c.lineTo(TB.x + 172 - i * 18, -TB.h + 34 + (i % 2) * 22 + noise(t * 0.9 + i, 6) * 3 + (i > 7 ? 22 : 0)); c.closePath(); c.fillStyle = '#74767c'; c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); for (let i = 1; i < 10; i++) ink(c, TB.x - 20 + i * 18, -TB.h - 8, TB.x - 18 + i * 18, -TB.h + 28, 1.3, i, 'rgba(8,9,14,.6)'); };
+
+type R = {bulb: number; amb?: number[]; swing: number; door?: number; lamp?: number; tt?: number; act?: boolean; behind?: (c: Ctx) => void; wall?: (c: Ctx) => void; mid?: (c: Ctx) => void; front?: (c: Ctx) => void; under?: (c: Ctx) => void; extra?: (l: Lights) => void; win?: number; burst?: boolean};
+const drawRoom = (g: G, cam: Cam, o: R) => {
+  const {t} = g, a = o.swing, bx = BULB.x + Math.sin(a) * BULB.l, by = BULB.y + Math.cos(a) * BULB.l, w = o.win ?? 0.8, door = o.door ?? 0;
+  g.ctx.fillStyle = '#030306'; g.ctx.fillRect(0, 0, g.W, g.H);
+  withCam(g, cam, 1, (c) => { outside(c, o.tt ?? 0, o.lamp ?? 1, !!o.act); if (door > 0.01) doorAndSky(c, DOOR, skyL()); o.behind?.(c); put(c, roomL()); });
+  if (o.wall) soft(g, 0.82, 4, (s) => withCam(g, cam, 1, () => { s.save(); s.beginPath(); s.rect(-1300, -900, 2700, 900); s.clip(); o.wall!(s); s.restore(); }, s));
+  soft(g, 0.6, 4, (s) => withCam(g, cam, 1, () => { s.fillStyle = '#000'; const sh = -Math.sin(a) * 160; s.beginPath(); s.moveTo(TB.x + sh * 0.2, 14); s.lineTo(TB.x + TB.w + sh * 0.2, 14); s.lineTo(TB.x + TB.w + 60 + sh, 96); s.lineTo(TB.x - 40 + sh, 96); s.fill(); }, s));
+  withCam(g, cam, 1, (c) => {
+    doorLeaf(c, DOOR.x, DOOR.y, DOOR.w, DOOR.h, door); o.mid?.(c); tableBack(c); o.under?.(c); tableFront(c, t); o.front?.(c);
+    ink(c, BULB.x, BULB.y, bx, by - 24, 3.4, 1); c.save(); c.translate(bx, by); c.rotate(-a); box(c, -8, -30, 16, 18, '#33343a', 2.4, 1); c.fillStyle = '#4b4e55'; c.beginPath(); c.moveTo(-9, -14); c.lineTo(-40, 6); c.lineTo(40, 6); c.lineTo(9, -14); c.closePath(); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); if (!o.burst) { c.beginPath(); c.arc(0, 12, 13, 0, 7); c.fillStyle = o.bulb > 0.4 ? '#fffbe6' : '#6a6a66'; c.fill(); c.stroke(); } c.restore();
+  });
+  fog(g, cam, 40, 300, 1.05, 0.17, 12, 1);
+  const L = new Lights(g, cam, o.amb ?? [30, 36, 50]), b = o.bulb, W = [212, 204, 178]; L.point(bx, by + 10, 1150, W, 0.95 * b).point(bx + Math.sin(a) * 500, 30, 760, W, 0.55 * b, 0.45).halo(bx, by + 12, 230, W, 0.6 * b).halo(bx, by + 12, 60, [255, 250, 230], 0.7 * b).beam([[bx - 36, by + 6], [bx + 36, by + 6], [bx + 430 + Math.sin(a) * 640, 60], [bx - 430 + Math.sin(a) * 640, 60]], W, 0.34 * b);
+  const q = w * (o.lamp ?? 1), sx = 150; L.beam([[WIN.x + 10, WIN.y + 20], [WIN.x + WIN.w - 10, WIN.y + 20], [WIN.x + WIN.w + sx + 110, 170], [WIN.x + sx - 60, 170]], [132, 152, 178], 0.75 * q).point(WIN.x + 120, WIN.y + 140, 340, [150, 168, 190], 0.85 * q).point(WIN.x + 120 + sx, 90, 330, [132, 152, 178], 0.6 * q, 0.45); if (door > 0) L.point(DOOR.x + 75, -150, 480 * door, [140, 158, 180], 0.7 * door); o.extra?.(L); L.multiply().add(); motes(g, cam, 80, 0.36);
+};
+
+/** SCENE 5: inside. He has no shadow here; the room has one to spare */
+export const scene5 = (g: G) => {
+  const {t, f} = g, jt = jerk(t, 9), fl = flicker(f, 12, 0.1);
+  const cues = [[5.45, 5.75], [8.15, 8.32], [8.55, 8.75], [9.0, 9.2], [9.45, 9.6]], dark = cues.some(([a, b]) => t > a && t < b), burst = t > 11.65, bulb = burst ? (t < 11.72 ? 1.7 : 0) : dark ? 0.02 : fl * (t < 0.3 ? 0.2 : 1), swing = (0.05 + 0.24 * Math.exp(-Math.abs(t - 1.35) * 0.5) * (t > 1.3 ? 1 : 0.1) + 0.12 * seg(t, 8.6, 9.6)) * Math.sin(t * 2.7);
+  const slam = t > 1.32 ? Math.exp(-(t - 1.32) * 6) * 12 : 0, rumble = seg(t, 9.6, 10.2) * (1 - seg(t, 11.6, 11.8)) * 3 + (burst ? Math.exp(-(t - 11.65) * 6) * 14 : 0);
+  const cam = shake({x: V(g, t < 5.6 ? kf(t, [[0, -470], [1.6, -490], [3.2, -250], [4.1, -20], [5.6, 0]]) : t < 8.23 ? kf(t, [[5.6, 520], [8.2, 590]]) : kf(t, [[8.2, 170], [12, 90]]), kf(t, [[0, -640], [1.5, -600], [3.1, -290], [4.2, -60], [5.55, 60], [5.62, 560], [8.18, 600], [8.24, 330], [9.3, 240], [10.4, 60], [12, 190]])), y: V(g, t < 5.6 ? kf(t, [[0, -215], [3, -240], [4.2, -420]]) : t < 8.23 ? -335 : kf(t, [[8.2, -440], [10, -440], [12, -420]]), t > 5.6 && t < 8.23 ? -330 : kf(t, [[0, -290], [12, -400]])), z: V(g, t < 5.6 ? kf(t, [[0, 1.72], [1.6, 1.62], [3.2, 1.6], [4.3, 1.04], [5.6, 1.08]]) : t < 8.23 ? kf(t, [[5.6, 1.7], [8.2, 1.95]]) : kf(t, [[8.2, 1.02], [12, 1.06]]), t < 5.6 ? kf(t, [[0, 1.45], [3.2, 1.35], [4.3, 1.05]]) : t < 8.23 ? kf(t, [[5.6, 1.5], [8.2, 1.7]]) : 1.02)}, t, 4, slam + rumble);
+  // him
+  const backX = kf(t, [[1.7, 0], [3.2, 300]], (k) => clamp(k)), seed = 1 + (Math.floor(f / 4) % 5); let p, un = false;
+  if (t < 1.0) { const d = kf(t, [[0, 0], [0.95, 75]]), w = walk(d * 1.6, t); p = pose(-712 + d, lerp(0, 22, seg(t, 0.1, 0.8)), 1, w.hip, {...w.l, lean: 0.2, look: {turn: 0.5, fear: 1, mouth: 0.9}}); }
+  else if (t < 8.2) {
+    const w = walk(-backX, t, {stride: 120, tremble: 1}), i = idle(t, 1), x = -637 + backX; const push = seg(t, 1.0, 1.2) * (1 - seg(t, 1.5, 1.8)), mv = seg(t, 1.7, 1.9) * (1 - seg(t, 3.0, 3.25)), face = t < 4.35 ? -1 : 1, see = seg(t, 4.35, 4.6), sees2 = seg(t, 6.6, 7.2);
+    p = lerpPose(pose(x, 22, face, i.hip, {...i.l, look: {turn: 0.62 * face, fear: 0.75 + 0.25 * see, mouth: 0.4 + 0.5 * see, blink: blinkAt(t, 3, 1.2) * (1 - see)}, tilt: -0.3 * see * (1 - sees2), lean: 0.05 - 0.2 * sees2, fr: {x: -9 - 20 * sees2, y: 0}, hl: {x: 20 + 18 * see, y: 66 - 24 * see}, hr: {x: 14 + 16 * see, y: 72 - 20 * see}}), pose(x, 22, -1, w.hip, {...w.l, lean: -0.05, look: {turn: -0.62, fear: 0.8, mouth: 0.6}, hl: {x: 34, y: 48}, hr: {x: 26, y: 54}}), mv);
+    if (push > 0) p = lerpPose(p, pose(x, 22, -1, 112, {...i.l, lean: 0.34, hl: {x: 66, y: 22}, hr: {x: 62, y: 36}, fr: {x: -40, y: 0}, look: {turn: -0.75, fear: 0.9, mouth: 0.8}}), push);
+  } else {
+    const cx = -337, fall = seg(t, 8.2, 8.55, (k) => clamp(k) ** 2), go = seg(t, 9.55, 9.9), d = kf(t, [[9.75, 0], [11.55, 655]], (k) => clamp(k)), i = idle(t, 1), c = crawl(d, t), scoot = -40 * seg(t, 8.7, 9.3), en = cower(t, 1);
+    const sit = pose(cx - 40 * fall + scoot, 26, 1, 17, {lean: -0.55, curve: 0.2, tilt: -0.25 * seg(t, 9.1, 9.4), hdx: noise(t * 24, 3) * 2, fl: {x: 88, y: 0}, fr: {x: 74 + 14 * Math.sin(t * 13), y: 0}, hl: {x: 6, y: 86}, hr: {x: 0, y: 86}, look: {turn: 0.6, fear: 1, mouth: 1, ly: -seg(t, 9.1, 9.4)}});
+    p = lerpPose(pose(cx, 22, 1, 118, {...i.l, look: {turn: 0.62, fear: 1, mouth: 1}}), sit, fall); p = lerpPose(p, pose(cx - 80 + d, 26, 1, c.hip, {...c.l, look: {turn: 0.75, fear: 1, mouth: 0.8}}), go); un = p.hx > TB.x - 120; const hide = seg(t, 11.35, 11.65); if (hide > 0) p = lerpPose(p, pose(cx - 80 + d + 40 * hide, 26, 1, en.hip, {...en.l, look: {turn: 0.62, fear: 1, mouth: 1}}), hide);
+  }
+  // the spare shadow
+  const wk = seg(jerk(t, 12), 3.2, 5.4), wall = t > 3.1 && t < 5.45 ? (c: Ctx) => { const w = walk(t * 60, t); c.save(); c.translate(lerp(980, 210, wk), 0); c.scale(1.72, 1.72); drawHuman(c, pose(0, 0, -1, 212, {...w.l, mut: 1, lean: 0.24, curve: 0.25, tilt: 0.3 + twitch(t, 3) * 0.4, hl: {x: lerp(30, 208, seg(wk, 0.35, 1)), y: lerp(180, 40, seg(wk, 0.35, 1))}, hr: {x: 20, y: 190}, fingers: 0.3, curl: 0.2}), {seed: 4, sil: '#010103', t}); c.restore(); } : undefined;
+  // the thing in the corridor
+  const grip = [0, 1, 2, 3].map((i) => seg(t, 5.95 + i * 0.27, 6.05 + i * 0.27)), lean = seg(jt, 7.05, 7.6), beastOn = t > 5.9 && t < 8.32;
+  const behind = (c: Ctx) => { if (!beastOn) return; const hx = lerp(HALL.x + 130, HALL.x - 6, lean), hy = -395 + lean * 22; limb(c, [{x: 850, y: -40}, {x: 860, y: -240}, {x: 838, y: -360}], 44, 54, {fill: rgb([30, 32, 38]), line: '#030305', lw: 3, seed: 4, hi: 'rgba(130,140,155,.35)'}, 0.4); limb(c, [{x: 838, y: -360}, {x: lerp(850, 790, lean), y: -430}, {x: hx + 24, y: hy + 14}], 24, 18, {fill: rgb([40, 42, 48]), line: '#030305', lw: 3, seed: 5}, 0.4, 0.3); };
+  const peek = (c: Ctx) => { if (!beastOn) return; const hx = lerp(HALL.x + 130, HALL.x - 6, lean), hy = -395 + lean * 22, rot = lean > 0.5 ? (t > 7.95 ? Math.PI : -0.55 + (t > 7.6 ? -0.75 : 0)) : 0; { c.save(); c.globalAlpha = lerp(0.2, 1, lean); if (lean < 0.55) { c.beginPath(); c.rect(HALL.x, -900, 600, 1000); c.clip(); } drawHead(c, hx, hy, 42, rot, {...face0, mut: 1, turn: -0.3, glint: 0.9, jaw: t > 7.95 ? 0.6 : 0.05}, seed); c.restore(); } const ik = {fill: rgb([58, 60, 68]), line: '#050507', lw: 2.2, hi: 'rgba(170,182,196,.5)', seed}; grip.forEach((k, i) => { if (k <= 0) return; const y = -330 + i * 24, r: P = {x: HALL.x + 6, y}, L = 78 * k; limb(c, [r, {x: r.x - L * 0.4, y: y - 9}, {x: r.x - L * 0.75, y: y + 3}, {x: r.x - L, y: y + 17}], 11, 4, ik, 0.2, 0.4); }); };
+  const crawlX = kf(jerk(t, 15), [[8.32, 800], [8.6, 760], [8.75, 610], [9.05, 560], [9.2, 560]], (k) => clamp(k)), ceil = t > 9.2, ceX = kf(jerk(t, 14), [[9.2, 700], [9.6, 640], [11.65, 240]], (k) => clamp(k));
+  const beast = (c: Ctx) => { if (t < 8.32) return; ceil ? drawCrawler(c, {x: ceX, y: -872, face: -1, up: -1, d: ceX * -1.7, t, s: 1.12, seed, headRot: -0.5 + twitch(t, 5) * 1.6, look: {turn: -0.2, glint: 1, jaw: 0.35 + 0.35 * seg(t, 10.4, 11.5)}}) : drawCrawler(c, {x: crawlX, y: -4, face: -1, up: 1, d: -crawlX * 1.5, t, s: 1.22, low: t < 8.75 ? 0.75 : 1.15, seed, headRot: t > 8.75 ? Math.PI * 0.9 : -0.4, look: {turn: -0.3, glint: 1, jaw: 0.5}}); };
+  const me = (c: Ctx) => drawHuman(c, p, {seed, t, wind: t < 1 ? 0.5 : 0.08, floor: 24});
+  drawRoom(g, cam, {bulb, swing, burst, door: t < 1 ? seg(t, 0, 0.25) : 1 - seg(t, 1.02, 1.32, (k) => clamp(k) ** 2), lamp: 0.95, behind, wall, mid: (c) => { peek(c); beast(c); if (!un) me(c); }, under: un ? me : undefined, extra: (L) => { L.point(p.hx + 30, -150, 420, [150, 164, 188], 0.5 * (dark ? 0.5 : 1)); if (dark && t > 8) L.point(crawlX, -160, 300, [70, 80, 100], 0.4); if (beastOn) L.point(HALL.x, -380, 260, [150, 160, 176], 0.4 * (dark ? 0 : 1)); if (ceil) L.point(ceX, -760, 420, [150, 70, 70], 0.5 * (burst ? 0 : 1)); }});
+  if (burst) { const c = g.ctx, k = t - 11.65; withCam(g, cam, 1, () => { for (let i = 0; i < 24; i++) { const a = hash(i, 3) * 6.28, v = 200 + hash(i, 4) * 420; c.fillStyle = `rgba(255,236,190,${clamp(1 - k * 3)})`; c.beginPath(); c.arc(BULB.x + Math.cos(a) * v * k, BULB.y + 280 + Math.sin(a) * v * k + 700 * k * k, 3, 0, 7); c.fill(); } }); black(g, seg(t, 11.75, 11.95)); }
+};
+
+/** SCENE 6: under the table */
+export const scene6 = (g: G) => {
+  const {t, f} = g, jt = jerk(t, 10), seed = 1 + (Math.floor(f / 4) % 5), calm = seg(t, 3.3, 4.2) * (1 - seg(t, 5.3, 5.5)), lunge = t > 6.25;
+  const cam = shake({x: V(g, kf(t, [[0, 300], [3, 340], [6, 372]]), kf(t, [[0, 318], [6, 366]])), y: V(g, -96, -108), z: V(g, kf(t, [[0, 2.35], [6.2, 2.75]]), kf(t, [[0, 2.35], [6.2, 2.75]]))}, t, 1.6, seg(t, 5.9, 6.2) * 1.2);
+  const bx = kf(jt, [[0, -420], [1.6, 260], [2.5, 330], [3.7, 1150]], (k) => clamp(k)), en = cower(t, 1 - calm * 0.75), see = seg(t, 5.35, 5.55), cl = kf(t, [[0, 0.5], [1.4, 1], [3.1, 1], [4, 0]]);
+  const p = pose(278, 26, 1, en.hip, {...en.l, lean: 0.42, curve: 0.42, hl: {x: lerp(50, 33, cl), y: lerp(36, -7, cl) + noise(t * 25, 3) * 1.5}, hr: {x: lerp(44, 36, cl), y: lerp(44, 0, cl)}, ha: cl > 0.5 ? -2.3 : 9, look: {turn: lerp(0.45, 0.9, see) - 0.6 * seg(t, 0.2, 0.5) * (1 - seg(t, 1.8, 2.8)), lx: kf(t, [[0, -1], [1.4, -0.6], [2.4, 0.8], [3.6, 1], [4, 0], [5.4, 0], [5.5, 1]]), ly: -0.3, fear: 1 - calm * 0.45, blink: Math.max(blinkAt(t, 6, 1.1) * (t > 5 ? 0 : 1), calm > 0.5 && t < 4.75 ? 0.85 * Math.sin(clamp((t - 3.95) / 0.8) * 3.14) : 0), mouth: cl > 0.6 ? 0 : calm * 0.4 + see}});
+  const drop = seg(jerk(t, 13), 4.35, 5.35), rot = t < 5.95 ? Math.PI + twitch(t, 6) * 0.25 * drop : 0, hx = 432 + noise(t * 2, 3) * 3, hy = lerp(-262, -112, drop);
+  drawRoom(g, cam, {bulb: 0, swing: 0.05 * Math.sin(t * 2.7), burst: true, lamp: flicker(f, 6, 0.05), amb: [46, 55, 74],
+    mid: (c) => { if (t < 3.8) drawCrawler(c, {x: bx, y: -10, face: 1, up: 1, d: bx * 0.9, t, s: 1.5, low: 1.7, seed, headRot: twitch(t, 3), look: {glint: 1}}); },
+    under: (c) => drawHuman(c, p, {seed, t, wind: 0.05}),
+    front: (c) => { if (drop <= 0 || lunge) return; limb(c, [{x: 470, y: -470}, {x: hx + 26, y: hy - 120}, {x: hx, y: hy - 26}], 22, 15, {fill: rgb([50, 52, 60]), line: '#050507', lw: 2.6, hi: 'rgba(150,162,176,.5)', seed}, 0.45, 0.3); drawScarf(c, {x: hx + 8, y: hy - 58}, 1, 0.1, t, 3, 1, undefined, 0.9); for (const [i, s] of [[0, 1], [1, -1]]) { const k = seg(t, 4.75 + i * 0.3, 4.95 + i * 0.3); if (k > 0) hand(c, {x: hx + s * 62 + 6, y: -TB.h - 14}, 1.57, 74 * k, 0.24, 0.06 * s, {fill: rgb([58, 60, 68]), line: '#050507', lw: 2, hi: 'rgba(170,182,196,.5)', seed}, 7); } drawHead(c, hx, hy, 33, rot, {...face0, mut: 1, turn: -0.25, lx: -1, glint: 1, jaw: t > 5.95 ? 0.35 + seg(t, 5.95, 6.25) * 0.5 : 0}, seed); },
+    extra: (L) => { L.point(330, -110, 330, [150, 166, 190], 0.75).point(p.hx + 40, -110, 170, [150, 160, 176], 0.2); L.point(hx, hy, 170, [200, 190, 186], 0.75 * drop); }});
+  if (lunge) { const k = seg(t, 6.25, 6.42, (q) => 1 - (1 - clamp(q)) ** 3), c = g.ctx, u = Math.min(g.W, g.H * 0.8), R = lerp(90, u * 0.4, k), sx = g.W / 2 + noise(t * 40, 1) * 26 * k, sy = g.H * V(g, 0.36, 0.42) + noise(t * 41, 2) * 26 * k; black(g, 0.55 * k); const h = c.createRadialGradient(sx, sy, 0, sx, sy, R * 2.4); h.addColorStop(0, 'rgba(110,12,18,.75)'); h.addColorStop(1, 'rgba(20,0,4,0)'); c.fillStyle = h; c.fillRect(0, 0, g.W, g.H);
+    for (const s of [-1, 1]) { const w = {x: sx + s * R * 1.45, y: sy + R * 1.5}; hand(c, w, -1.57 - s * 0.35, R * 1.9 * k, 0.3, -s * 0.22, {fill: rgb([58, 60, 68]), line: '#050507', lw: 5, hi: 'rgba(180,190,204,.45)', seed}, R * 0.15); } drawHead(c, sx, sy, R, noise(t * 30, 5) * 0.16, {...face0, mut: 1, jaw: 0.4 + 0.75 * k, glint: 1}, 1 + (f % 4)); if (Math.floor(f / 2) % 3 === 2) black(g, 0.6); black(g, t > 6.78 ? 1 : 0); }
+};
+
+const CROUCH = (t: number, m: number) => { const i = idle(t, 1 - m); return {hip: lerp(60, 78, m), l: {...i.l, mut: m, lean: 0.3, curve: 0.3, tilt: 0.35, fl: {x: 40, y: 0}, fr: {x: -48, y: 0}, fra: 1.1}}; };
+/** SCENE 7A: his own hand */
+export const scene7a = (g: G) => {
+  const {t, f} = g, m = seg(t, 0.9, 3.8) * 0.5, seed = 1 + (Math.floor(f / 4) % 5), c0 = CROUCH(t, 0), gr = m * 2;
+  const cam = shake({x: V(g, 505, 510), y: V(g, -168, -168), z: V(g, kf(t, [[0, 4.1], [4, 3.7]]), kf(t, [[0, 3.9], [4, 3.4]]))}, t, 1.2, gr * 0.6);
+  const hd = {x: 62, y: 4 + noise(t * 23, 3) * 1.6}, fr = noise(t * 23, 6);
+  drawRoom(g, cam, {bulb: 0, swing: 0.02, burst: true, lamp: flicker(f, 7, 0.12), amb: [44, 53, 72], front: (c) => {
+    const p = pose(580, 40, -1, c0.hip, {...c0.l, lean: 0.12, curve: 0.2, tilt: 0.12, mut: 0, hl: hd, hr: {x: 20, y: 80}, look: {turn: -0.55, lx: -0.7, ly: 0.35, fear: kf(t, [[0, 0.4], [1.2, 1]]), mouth: kf(t, [[1, 0.1], [2, 0.9]]), blink: blinkAt(t, 2, 1) * (t < 1 ? 1 : 0)}}); const j = drawHuman(c, p, {seed, t, wind: 0.05, hideNear: true, floor: 40});
+    if (gr > 0.3) drawHead(c, j.hd.x, j.hd.y, 30, -0.12, {...p.look, mut: gr * 0.42}, seed);
+    const w: P = {x: 506 + fr, y: -116 + noise(t * 21, 8) * 1.4}, col = [lerp(206, 96, gr), lerp(209, 98, gr), lerp(210, 106, gr)], ik = {fill: rgb(col), line: '#08080b', lw: 1.8, hi: 'rgba(240,245,250,.5)', seed}; limb(c, [{x: j.sh.x, y: j.sh.y + 7}, {x: 541, y: -58}, w], 11, 8, ik, 0.2, gr * 0.5);
+    for (let i = 0; i < 4; i++) { const k = seg(t, 0.9 + i * 0.3, 2.9 + i * 0.3), pop = (hash(Math.floor(t * 8), i + 3) > 0.7 ? 0.14 : 0) * k; hand(c, {x: w.x + (i - 1.5) * 2.6, y: w.y - 3}, -1.62 + (i - 1.5) * lerp(0.26, 0.3, k), lerp(17, 84, k), 0, (0.1 + 0.3 * k * Math.sin(t * 1.7 + i) + pop) * (i % 2 ? 1 : -0.7), ik, lerp(4.4, 5, k), 1); }
+  }, extra: (L) => L.point(520, -190, 230, [190, 202, 220], 0.95)}); black(g, 1 - seg(t, 0.25, 0.7));
+};
+/** SCENE 7B: he does not stop growing */
+export const scene7b = (g: G) => {
+  const {t, f} = g, m = kf(t, [[0, 0.4], [2.2, 1]]), jt = lerp(t, jerk(t, 8), m), up = seg(t, 0.2, 2), d = kf(jt, [[2.1, 0], [4.8, 740]], (k) => clamp(k)), seed = 1 + (Math.floor(f / 4) % 5), w = walk(d, t, {stride: 290}), i = CROUCH(t, m);
+  const cam = shake({x: V(g, kf(t, [[0, 400], [2.2, 330], [5, 20]]), kf(t, [[0, 540], [2.2, 500], [5, -60]])), y: V(g, kf(t, [[0, -230], [2.2, -330]]), -300), z: V(g, kf(t, [[0, 1.6], [2.4, 1.18]]), kf(t, [[0, 1.6], [2.4, 1.16]])), r: 0.02 * seg(t, 1, 3)}, t, 3);
+  const x = 580 - d, base = 34, tw = twitch(t, 8); let p = lerpPose(pose(x, base, -1, i.hip, {...i.l, hl: {x: 60, y: 20}, hr: {x: 30, y: 90}, look: {turn: -0.55, fear: 1, mouth: 1}}), pose(x, base, -1, 214, {mut: m, lean: 0.2 + tw * 0.06, curve: 0.22, tilt: 0.2 + tw * 0.5, fl: {x: 20, y: 0}, fr: {x: -26, y: 0}, hl: {x: 26, y: 214}, hr: {x: -14, y: 218}, look: {turn: -0.4, glint: 0, fear: 1}}), up);
+  if (d > 0) p = lerpPose(p, pose(x, base, -1, 212, {...w.l, mut: 1, lean: 0.27, curve: 0.25, tilt: 0.35 + tw * 0.6, hl: {x: (w.l.hl!.x) * 1.4, y: 208}, hr: {x: w.l.hr!.x * 1.4, y: 210}, look: {turn: -0.5}}), seg(t, 2.1, 2.4)); p.mut = m; p.look.mut = m;
+  const wallSh = (c: Ctx) => { c.save(); c.globalAlpha = 0.8; c.translate(120, 40); c.scale(1.12, 1.12); drawHuman(c, {...p, hx: p.hx}, {seed, sil: '#010103'}); c.restore(); };
+  drawRoom(g, cam, {bulb: 0, swing: 0.02, burst: true, lamp: flicker(f, 17, 0.14), amb: [48, 58, 78], wall: wallSh, front: (c) => drawHuman(c, p, {seed, t, wind: d > 0 ? 0.25 : 0.05, floor: base}), extra: (L) => L.point(x - 60, -260, 560, [150, 166, 192], 0.95)});
+};
+/** SCENE 7C: at the glass. Outside, a man stops under a streetlamp */
+export const scene7c = (g: G) => {
+  const {t, f} = g, seed = 1 + (Math.floor(f / 5) % 4), cam = shake({x: V(g, kf(t, [[0, -270], [5.5, -292]]), -292), y: V(g, -262, -275), z: V(g, kf(t, [[0, 2.35], [5.5, 2.85]]), kf(t, [[0, 2.05], [5.5, 2.4]]))}, t, 1), jt = jerk(t, 9), h = seg(jt, 1.0, 1.9), hx = V(g, -178, -196), hy = -238 + Math.sin(t * 1.3) * 1.5, tl = t > 4.6 ? -0.75 : -0.08;
+  drawRoom(g, cam, {bulb: 0, swing: 0.02, burst: true, lamp: flicker(f, 5, 0.07), tt: t - 0.6, act: true, amb: [52, 62, 82], extra: (L) => L.point(-295, -290, 420, [200, 212, 226], 0.95), front: () => {}});
+  withCam(g, cam, 1, (c) => { // reflection: still him, then not
+    c.save(); c.beginPath(); c.rect(WIN.x, WIN.y, WIN.w, WIN.h); c.clip(); const m = seg(t, 2.6, 4.2); c.globalAlpha = 0.34; drawHead(c, WIN.x + 48, -262, 27, tl * -0.5, {...face0, turn: 0.25, fear: 0.9, mut: m, mouth: 0.2, blink: blinkAt(t, 5, 1.2) * (1 - m)}, seed); c.restore();
+    const ik = {fill: '#17191f', line: '#020204', lw: 3, hi: 'rgba(170,186,206,.5)', seed}; limb(c, [{x: hx + 14, y: 620}, {x: hx + 4, y: -40}, {x: hx, y: -150}], 74, 82, ik, 0.4); limb(c, [{x: hx + 96, y: 330}, {x: hx + 116, y: 40}, {x: hx + 88, y: -90}, {x: hx + 12, y: -160}], 20, 26, ik, 0.25, 0.4);
+    const w = {x: lerp(-330, V(g, -238, -248), h), y: lerp(40, -312, h)}; reach(c, {x: hx - 14, y: -156}, w, [64, 60, 54], [-1, -0.6], 1.05, seed, {ang: lerp(0.4, -1.62, h), len: 88, spread: 0.36, curl: [0.03, 0.05 * Math.sin(t * 2), -0.04, -0.08 + 0.1 * Math.sin(t * 3.1)]});
+    limb(c, [{x: hx, y: -140}, {x: hx + 4, y: -180}, {x: hx + tl * 6, y: hy + 40}], 19, 16, ik, 0.4, 0.3); drawScarf(c, {x: hx + 2, y: -164}, -1, 0.15, t, 4, 0.4, undefined, 2); drawBackHead(c, hx + tl * -8, hy, 38, tl, seed); });
+  motes(g, cam, 40, 0.3);
+};
