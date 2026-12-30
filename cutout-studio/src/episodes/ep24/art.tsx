@@ -6,7 +6,7 @@ import { Pigeon } from "../../rig/Pigeon";
 import { Flames, Smoke } from "../../sets/Fire";
 import { DAD_FRESH } from "../ep5/cast";
 import { caped } from "../ep8/cast";
-import { DEZ_FRESH, RASMID } from "../ep3/cast";
+import { DEZ_FRESH, RASMID } from "../crew";
 import { Broom } from "../ep2/cast";
 import { arm, REST } from "../pilot/scenes";
 
@@ -40,3 +40,5 @@ export const Loot: React.FC<{ t: number }> = ({ t }) => <g><Cut d={rect(520, 340
 /** Bcuz's car, with somebody else in it. */
 export const BirdDriver: React.FC<{ t: number }> = ({ t }) => <g><Cut d={oval(-6, -196, 62, 44)} fill="#dff2f5" lift={0} /><Pigeon x={-24} y={-118} t={t} scale={1.3} star talk={Math.floor(t * 7) % 2 === 0} /></g>;
 export const Skid: React.FC<{ t: number }> = ({ t }) => <g transform="rotate(-90)"><Smoke t={t * 4} n={7} s={0.6} /></g>;
+/** Moved in on Wednesday. */
+export const Spider: React.FC<{ x: number; t: number }> = ({ x, t }) => { const y = 520 + Math.sin(t * 1.6) * 60; return <g><path d={`M${x},${430} V${y}`} stroke="#fff" strokeWidth={3} opacity={0.9} /><g transform={`translate(${x} ${y})`}><path d={[-1, 1].map((k) => [0, 1, 2, 3].map((i) => `M0,0 q${k * 20},${-22 + i * 9} ${k * (30 + Math.sin(t * 9 + i) * 3)},${-2 + i * 10}`).join(" ")).join(" ")} stroke="#17111a" strokeWidth={4} fill="none" /><Cut d={oval(0, 0, 16, 18)} fill="#2c2833" lift={3} /><circle cx={-6} cy={4} r={5} fill="#fff" /><circle cx={6} cy={4} r={5} fill="#fff" /><circle cx={-6} cy={5} r={2} /><circle cx={6} cy={5} r={2} /></g></g>; };

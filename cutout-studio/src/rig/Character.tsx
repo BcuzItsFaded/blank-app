@@ -42,7 +42,9 @@ export type Spec = {
   behindHead?: (p: Pose) => React.ReactNode; hair?: (p: Pose) => React.ReactNode; face?: (p: Pose) => React.ReactNode; costume?: (p: Pose) => React.ReactNode;
 };
 
-const DARK = "#3d121c";
+const DARK = "#3d121c", INKY = "#17111a";
+/** 0 to 1 and back, eased, for slow shifts of weight. */
+const drift = (time: number, seed: number, every: number) => { const k = time / every, i = Math.floor(k), u = Math.min(1, (k - i) * 4), e = u * u * (3 - 2 * u), at = (j: number) => rnd(j * 7 + seed) * 2 - 1; return at(i - 1) + (at(i) - at(i - 1)) * e; };
 const Mouth: React.FC<{ k: string; rest: MoodDef["rest"]; id: string; lips?: string }> = ({ k, rest, id, lips }) => {
   const open = (d: string, teeth: number, tongue: number) => (
     <g>
@@ -93,6 +95,7 @@ const Eye: React.FC<{ s: Spec; m: MoodDef; side: number; turn: number; look: [nu
       <g clipPath={`url(#${id})`}>
         <circle cx={px} cy={py} r={16 * Math.max(m.pupil, 0.5)} fill={s.iris} />
         <circle cx={px} cy={py} r={9.5 * m.pupil} fill="#17111a" />
+        <circle cx={px + 5 * m.pupil} cy={py - 5 * m.pupil} r={3.4 * Math.max(m.pupil, 0.6)} fill="#fff" />
         <rect x={-80} y={-ry - 60} width={160} height={60 + 2 * ry * lid} fill={s.lid} transform={`rotate(${tilt})`} />
         {m.low > 0 && !shut && <rect x={-80} y={ry - 2 * ry * m.low} width={160} height={80} fill={s.lowLid ?? s.lid} />}
       </g>
@@ -107,31 +110,42 @@ const ArmPiece: React.FC<{ s: Spec; a: Arm; side: number }> = ({ s, a, side }) =
       <g transform="translate(0 66)">
         {a.prop && <g transform={`rotate(${a.shoulder + a.elbow + (a.propAngle ?? 0)})`}>{a.prop}</g>}
         <Cut d={`${oval(0, 0, 23, 24)}`} fill={s.skin} lift={3} />
+        <path d="M-7,8 V22 M2,9 V24 M11,8 V21" stroke={INKY} strokeOpacity={0.3} strokeWidth={3} strokeLinecap="round" />
         <Cut d={oval(-16, -8, 9, 13)} fill={s.skin} lift={2} />
       </g>
       <Cut d={s.shortSleeve ? "M-18,-16 Q0,-24 18,-16 L17,56 L-17,56z" : "M-22,-16 Q0,-26 22,-16 L25,50 L-25,50z"} fill={s.shortSleeve ? s.skin : s.sleeve} lift={4} />
+      {s.sleeve !== s.skin && <path d={s.shortSleeve ? "M-9,30 q9,5 18,0" : "M-20,-2 Q-6,8 12,3 M-21,10 Q-10,17 2,14 M22,22 Q12,28 6,26"} stroke={INKY} strokeOpacity={0.24} strokeWidth={3.5} fill="none" strokeLinecap="round" />}
       {s.cuff && !s.shortSleeve && <Cut d={rect(-27, 40, 54, 14, 5)} fill={s.cuff} lift={2} />}
     </g>
     <Cut d={s.shortSleeve ? "M-26,-8 Q0,-32 26,-8 L29,62 Q0,70 -29,62z" : "M-25,-8 Q0,-32 25,-8 L23,62 Q0,76 -23,62z"} fill={s.sleeve} lift={4} />
+    {s.sleeve !== s.skin && <path d="M-20,8 Q-8,16 4,12 M22,30 Q12,38 2,36" stroke={INKY} strokeOpacity={0.22} strokeWidth={3.5} fill="none" strokeLinecap="round" />}
     {s.shortSleeve && <path d="M-28,46 Q0,54 28,46 M-29,56 Q0,64 29,56" fill="none" stroke={s.shortSleeve} strokeWidth={4} />}
   </g>
 );
 
 /** The puppet. Origin is the floor between the feet; about 470 units tall. */
 export const Character: React.FC<{ s: Spec; p: Pose; time: number }> = ({ s, p, time }) => {
-  const turn = p.turn ?? 0, m = MOODS[p.mood ?? "neutral"], look = p.look ?? [turn * 0.6, 0];
+  const turn = p.turn ?? 0, m = MOODS[p.mood ?? "neutral"], mood = p.mood ?? "neutral", glance = Math.floor(time / 0.9 + s.seed), wander = time > 0 && !p.look && mood !== "shock" && rnd(glance * 5 + s.seed) > 0.68;
+  const look: [number, number] = p.look ?? (wander ? [clamp(turn * 0.6 + (rnd(glance + s.seed) - 0.5) * 1.5, -1, 1), (rnd(glance * 3 + s.seed) - 0.5) * 0.7] : [turn * 0.6, 0]);
   const w = p.walk, step = w === undefined ? 0 : Math.sin(w * Math.PI);
-  const hop = Math.abs(step) * -16, sway = step * 7;
+  const hop = Math.abs(step) * -22, sway = step * 9.5;
   // hand-placed paper never lands twice in quite the same spot
   const n = Math.floor(time * 12 / 5), jx = (rnd(n + s.seed) - 0.5) * 1.8, jr = (rnd(n * 3 + s.seed) - 0.5) * 0.7;
-  const talk = p.mouth && p.mouth !== "X" ? (p.mouth === "A" ? -7 : p.mouth === "E" || p.mouth === "O" ? -4 : -1) : 0;
-  const sq = p.squash ?? 1, fx = turn * 36;
+  const voice = p.mouth && p.mouth !== "X" ? (p.mouth === "A" ? 1 : p.mouth === "E" || p.mouth === "O" ? 0.62 : 0.2) : 0, talk = voice * -12;
+  const still = w === undefined, breath = Math.sin(time * 2.3 + s.seed) * 0.007, weight = still ? drift(time, s.seed, 1.9) * 1.5 : 0, beat = Math.floor(time * 12);
+  // fear and fury both shake
+  const quake = mood === "nervous" ? 2.2 : mood === "angry" ? 1.8 : mood === "shock" ? 2.6 : 0, qx = quake * (beat % 2 ? 1 : -1) * (rnd(beat + s.seed) * 0.6 + 0.4);
+  const nod = voice ? drift(time, s.seed + 3, 0.42) * 4 : drift(time, s.seed + 5, 2.6) * 1.6;
+  const live = (a: Arm, k: number): Arm => ({ ...a, shoulder: a.shoulder + voice * 7 + (still ? Math.sin(time * 1.7 + s.seed + k) * 1.8 : -k * step * 24), elbow: a.elbow + (a.elbow >= 0 ? voice * 9 : 0) });
+  const sq = (p.squash ?? 1) + breath + voice * 0.016, fx = turn * 36;
   const leg = (side: number) => {
     const up = w === undefined ? 0 : Math.max(0, side * step) * 26;
     return (
       <g key={side} transform={`translate(${side * 34 + (w === undefined ? 0 : turn * up * 0.7)} ${-up})`}>
         <Cut d={rect(-27, -86, 54, 76)} fill={s.pants} lift={3} />
+        <path d="M6,-80 V-38 M-24,-34 H24 M-22,-58 q8,5 14,1" stroke={INKY} strokeOpacity={0.24} strokeWidth={3.5} fill="none" />
         <Cut d={`M-30,0 Q-32,-26 ${turn * 8},-28 Q32,-26 ${34 + Math.max(0, turn) * 12},0z`} fill={s.shoes} lift={3} transform={turn < 0 ? "scale(-1 1)" : undefined} />
+        <g transform={turn < 0 ? "scale(-1 1)" : undefined}><path d={`M-29,-4 H${31 + Math.max(0, turn) * 12}`} stroke={INKY} strokeOpacity={0.45} strokeWidth={6} /><path d="M2,-23 l14,4 M8,-26 l12,8" stroke={INKY} strokeOpacity={0.4} strokeWidth={3.2} strokeLinecap="round" /></g>
       </g>
     );
   };
@@ -139,33 +153,44 @@ export const Character: React.FC<{ s: Spec; p: Pose; time: number }> = ({ s, p, 
     <g transform={`translate(${p.x} ${p.y}) scale(${p.scale ?? 1})`}>
       {!p.seated && <ellipse cx={0} cy={2} rx={98} ry={13} fill="#1a1020" opacity={0.2} />}
       <g>{leg(-1)}{leg(1)}</g>
-      <g transform={`translate(0 ${hop - 66}) rotate(${sway + (p.lean ?? 0)}) translate(0 66) translate(0 -66) scale(${2 - sq} ${sq}) translate(0 66)`}>
+      <g transform={`translate(0 ${hop - 66}) rotate(${sway + (p.lean ?? 0) + weight}) translate(0 66) translate(0 -66) scale(${2 - sq} ${sq}) translate(0 66)`}>
         <Cut d={s.body} fill={s.bodyFill} />
         {s.costume?.(p)}
-        <g transform={`translate(${jx + turn * 6} ${-338 + (p.headY ?? 0) + talk}) translate(0 90) rotate(${(p.tilt ?? 0) + jr - sway * 0.5}) translate(0 -90)`}>
+        <path d="M-84,-108 Q-66,-98 -52,-104 M-86,-90 Q-72,-82 -62,-85 M84,-116 Q68,-104 54,-108 M87,-96 Q74,-88 64,-90" stroke={INKY} strokeOpacity={0.26} strokeWidth={4} fill="none" strokeLinecap="round" />
+        <path d="M-88,-70 Q0,-56 88,-70" stroke="#fff" strokeOpacity={0.3} strokeWidth={2.6} strokeDasharray="8 7" fill="none" />
+        <path d="M-66,-236 Q0,-196 66,-236 Q0,-252 -66,-236z" fill={INKY} opacity={0.24} />
+        <g transform={`translate(${jx + turn * 6 + qx} ${-338 + (p.headY ?? 0) + talk}) translate(0 90) rotate(${(p.tilt ?? 0) + jr + nod - sway * 0.5}) translate(0 -90)`}>
           {s.behindHead?.(p)}
           {[-1, 1].map((side) => side * turn < 0.75 && (
-            <Cut key={side} d={oval(side * 116 - turn * 20, s.earY ?? 6, 21, 27)} fill={s.ear} lift={3} />
+            <g key={side}><Cut d={oval(side * 116 - turn * 20, s.earY ?? 6, 21, 27)} fill={s.ear} lift={3} /><path d={`M${side * 126 - turn * 20},${(s.earY ?? 6) - 13} q${side * -13},8 ${side * -4},26`} stroke={INKY} strokeOpacity={0.3} strokeWidth={4} fill="none" strokeLinecap="round" /></g>
           ))}
           <Cut d={s.head} fill={s.skin} lift={8} />
+          <clipPath id={`h-${s.id}`}><path d={s.head} /></clipPath>
+          <g clipPath={`url(#h-${s.id})`}>
+            <path d="M-130,40 Q-86,104 0,106 Q86,104 130,40 V150 H-130z" fill={s.ear} opacity={0.55} />
+            {mood === "angry" && <path d={oval(0, 10, 130, 130)} fill="#d8302a" opacity={0.13 + 0.06 * Math.sin(time * 9)} />}
+            {[-1, 1].map((k) => <path key={k} d={oval(k * 66 + fx, 46, 20, 12)} fill="#e0605a" opacity={mood === "happy" || mood === "bliss" || mood === "proud" ? 0.3 : 0.15} />)}
+          </g>
           <g transform={`translate(${fx} 0)`}>
             {[-1, 1].map((side) => <Eye key={side} s={s} m={m} side={side} turn={turn} look={look} shut={p.mood !== "shock" && blinking(time, s.seed)} />)}
           </g>
           {s.hair?.(p)}
           <g transform={`translate(${fx} 0)`}>
             {[-1, 1].map((side) => (
-              <g key={side} transform={`translate(${side * (s.eyeGap + 2)} ${s.eyeY - s.eye[1] - 15 + m.browY + (side > 0 ? -(m.browSkew ?? 0) : (m.browSkew ?? 0) * 0.35)}) rotate(${side * -m.browA})`}>
+              <g key={side} transform={`translate(${side * (s.eyeGap + 2)} ${s.eyeY - s.eye[1] - 15 + m.browY - voice * 7 + (side > 0 ? -(m.browSkew ?? 0) : (m.browSkew ?? 0) * 0.35)}) rotate(${side * -m.browA})`}>
                 <Cut d={rect(-s.brow.w / 2, -s.brow.h / 2, s.brow.w, s.brow.h, s.brow.h * 0.42)} fill={s.brow.fill} lift={3} />
               </g>
             ))}
+            {[-1, 1].map((k) => <path key={k} d={`M${k * s.eyeGap - 22},${s.eyeY + s.eye[1] + 9} q22,${mood === "sad" || mood === "deadpan" ? 13 : 8} 44,0`} stroke={INKY} strokeOpacity={mood === "shock" ? 0.12 : 0.24} strokeWidth={3.4} fill="none" strokeLinecap="round" />)}
             <g transform={`translate(${turn * 6} ${s.mouthY}) scale(${(s.mouthScale ?? 1) * (1 - Math.abs(turn) * 0.1)} ${s.mouthScale ?? 1})`}><Mouth k={p.mouth ?? "X"} rest={m.rest} id={s.id} lips={s.lips} /></g>
             {s.face?.(p)}
+            {mood === "nervous" && [0, 1].map((k) => { const q = (time * 0.8 + k * 0.5) % 1; return <g key={k} transform={`translate(${(k ? 1 : -1) * (88 - fx * (k ? 1 : -1) * 0.5)} ${-34 + q * 96})`} opacity={q > 0.8 ? (1 - q) * 5 : 1}><Cut d="M0,-15 Q13,4 0,12 Q-13,4 0,-15z" fill="#8fd4f0" lift={2} grain={false} /></g>; })}
             {p.censored && <g transform={`translate(${turn * 6} ${s.mouthY + 2})`}><Mosaic s={s} time={time} /></g>}
             <Cut d={s.nose.d} fill={s.nose.fill} lift={3} transform={`translate(${turn * 14} 0) scale(${turn < -0.3 ? -1 : 1} 1)`} />
           </g>
         </g>
-        {p.armL && <ArmPiece s={s} a={p.armL} side={-1} />}
-        {p.armR && <ArmPiece s={s} a={p.armR} side={1} />}
+        {p.armL && <ArmPiece s={s} a={live(p.armL, -1)} side={-1} />}
+        {p.armR && <ArmPiece s={s} a={live(p.armR, 1)} side={1} />}
       </g>
     </g>
   );

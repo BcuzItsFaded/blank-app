@@ -7,7 +7,7 @@ import { Character } from "../../rig/Character";
 import { PaperProvider } from "../../rig/Paper";
 import { Wipe } from "../../rig/Wipe";
 import { Sunburst } from "../../sets/Places";
-import { WIFE } from "../ep9/cast";
+import { WIFE } from "../crew";
 import { Chancla } from "../ep10/cast";
 import { Shout } from "../pilot/Pilot";
 import { arm, REST } from "../pilot/scenes";

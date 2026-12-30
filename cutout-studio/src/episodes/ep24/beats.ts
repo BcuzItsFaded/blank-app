@@ -21,7 +21,8 @@ export const beats: Beat[] = [
   Q("title", "title", 5.4, flat, [fx("slam", 4.6, 0.6)]),
   L("d01", "couch", { ...one(AT.d), push: 1.1 }, 0.5, 0.2), L("v01", "couch", one(AT.v), 0.2, 0.5, 1), L("b01", "couch", bird, 0.2, 0.7, 2, [flap]),
   L("r02", "loot", game, 0.3, 0.4, 0, [fx("ding", 0, 0.5), fx("applause", 0.2, 0.2)]), L("d02", "couch", one(AT.d), 0.3, 0.3), Q("mop", "mop", 2.2, game, [fx("ding", 0.1, 0.5), fx("paper", 0.5, 0.6), fx("paper", 1.0, 0.6), fx("laugh_big", 0.7, 0.38)]), L("r03", "couch", { ...one(AT.r), snap: { at: 0.05, to: 1.15 } }, 0.1, 0.2), L("d03", "couch", one(AT.d, 1.1), 0.1, 0.7, 2),
-  L("v02", "couch", one(AT.v), 0.4, 0.4), L("r04", "couch", one(AT.r), 0.2, 0.7), L("v03", "couch", { ...one(AT.v), push: 1.12 }, 0.5, 0.9, 2),
+  L("v02", "couch", one(AT.v), 0.4, 0.4), L("r04", "couch", one(AT.r), 0.2, 0.7), L("v03", "couch", { ...one(AT.v), push: 1.12 }, 0.5, 0.2),
+  Q("stare", "couch", 2.3, { ...cam(900, 560, 1500, 860, 760), push: 1.1 }, [fx("crickets", 0, 0.7), fx("laugh_big", 0.9, 0.4)]),
   Q("drive", "drive", 2.4, game, [fx("tick", 0.4, 0.8), fx("tick", 1.0, 0.8), fx("tick", 1.6, 0.8), fx("crickets", 0.2, 0.3)]), L("d04", "couch", one(AT.d), 0.1, 0.2), L("g01", "couch", one(AT.g, 1.1), 0.3, 0.5, 1), L("r05", "couch", { ...one(AT.r), snap: { at: 0.05, to: 1.15 } }, 0.1, 0.2), Q("boom", "boom", 5.2, { ...game, shake: { at: 1.0, for: 3, amount: 14 } }, [fx("tick", 0.3, 0.8), fx("crash", 0.9, 0.8), fx("slam", 1.4, 0.8), fx("crash", 1.9, 0.8), fx("slam", 2.4, 0.8), fx("siren", 2.2, 0.5), fx("whir", 2.8, 0.5), fx("fire", 1.2, 0.4)]), L("g02", "couch", one(AT.g), 0.5, 0.9, 2),
   L("r06", "couch", one(AT.r), 0.4, 0.3), L("d05", "couch", one(AT.d), 0.1, 0.2), L("r07", "couch", one(AT.r, 1.1), 0.2, 0.8, 2),
   Q("empty", "street", 1.8, { ...cam(1000, 640, 1700, 820, 960), push: 1.08 }, [fx("bell", 0, 0.4), fx("crickets", 0.4, 0.5)]), L("r08", "street", { ...one(720), snap: { at: 0.05, to: 1.15 } }, 0.1, 0.3), L("d06", "street", one(430), 0.1, 0.2), L("r09", "street", one(720), 0.1, 0.2), L("b02", "drift", cam(960, 600, 1500, 900, 1000), 0.7, 0.9, 2, [fx("whir", 0, 0.6), fx("whoosh", 0.1, 0.8)]),
@@ -35,5 +36,5 @@ export const wipes = ["title", "d01", "v02", "r06", "empty", "enter", "c03", "en
 export const placed = place(beats, lines, voices);
 export const totalFrames = placed.reduce((n, b) => n + b.frames, 0);
 /** Stand-alone moments for posting: [name, first beat, last beat] */
-export const clips = [["gus-plays-gta", "drive", "g02"], ["alma-is-the-final-boss", "enter", "r10"], ["i-got-a-job", "r02", "v03"]] as const;
+export const clips = [["gus-plays-gta", "drive", "g02"], ["alma-is-the-final-boss", "enter", "r10"], ["i-got-a-job", "r02", "stare"]] as const;
 export const cues = cueList(placed, voices, music);

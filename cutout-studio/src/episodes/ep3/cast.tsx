@@ -35,7 +35,7 @@ export const RASMID: Spec = {
       <Cut d="M-105,-66 L-105,-78 C-101,-116 -62,-130 0,-130 C62,-130 101,-116 105,-78 L105,-66 L83,-62 L80,-95 L-80,-95 L-83,-62z" fill="#2b2124" lift={3} />
       <path d={[...Array(110)].map((_, i) => { const x = -88 + ((i * 0.7549) % 1) * 176, top = 122 - 27 * (x / 100) ** 4, y = 98 + ((i * 0.5698) % 1) * (top - 102); return `M${x.toFixed(1)},${(-y).toFixed(1)} l${(x * 0.03).toFixed(1)},-3.5`; }).join(" ")} stroke="#5d4a49" strokeWidth={2.4} strokeLinecap="round" /></g>}</g></g>; },
   /* full goatee: a thick mustache that dips in the middle, joined to a heavy chin */
-  face: () => <path fillRule="evenodd" d="M0,54 Q-28,40 -52,55 Q-67,72 -64,102 Q-50,134 0,138 Q50,134 64,102 Q67,72 52,55 Q28,40 0,54z M-37,80 Q-38,98 -20,103 Q0,100 20,103 Q38,98 37,80 Q34,69 0,68 Q-34,69 -37,80z" fill={BEARD} />,
+  face: () => <g><path fillRule="evenodd" d="M0,54 Q-28,40 -52,55 Q-67,72 -64,102 Q-50,134 0,138 Q50,134 64,102 Q67,72 52,55 Q28,40 0,54z M-37,80 Q-38,98 -20,103 Q0,100 20,103 Q38,98 37,80 Q34,69 0,68 Q-34,69 -37,80z" fill={BEARD} /><path d="M-46,64 l-8,10 M-55,84 l-3,12 M-44,110 l5,9 M-28,120 l4,9 M-8,124 l1,9 M12,124 l-1,9 M32,119 l-4,9 M47,108 l-5,9 M56,84 l3,12 M46,64 l8,10 M-22,54 l-6,8 M22,54 l6,8" stroke="#5d4a49" strokeWidth={2.6} strokeLinecap="round" /></g>,
   costume: () => <g>
     <Cut d="M-46,-238 Q0,-250 46,-238 L4,-164 L-4,-164z" fill="#fbf6e9" lift={0} /><path d="M-34,-226 Q0,-206 34,-226" fill="none" stroke="#d9d2c0" strokeWidth={4} />
     <path d="M-52,-236 L0,-154 L52,-236" fill="none" stroke={JERSEY} strokeWidth={18} strokeLinejoin="round" /><path d="M-50,-234 L0,-156 L50,-234" fill="none" stroke="#fbf6e9" strokeWidth={7} strokeLinejoin="round" />
