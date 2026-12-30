@@ -1,0 +1,260 @@
+[
+ {
+  "id": "a1",
+  "text": "This rock left a trail across Death Valley.",
+  "start": 0.3,
+  "end": 2.661
+ },
+ {
+  "id": "a2",
+  "text": "And when scientists finally caught rocks like it moving, more than sixty slid across the lakebed in a single event.",
+  "start": 3.111,
+  "end": 9.82
+ },
+ {
+  "id": "a3",
+  "text": "Look at those trails.",
+  "start": 10.42,
+  "end": 11.541
+ },
+ {
+  "id": "a4",
+  "text": "Some run alongside each other.",
+  "start": 11.891,
+  "end": 13.58
+ },
+ {
+  "id": "a5",
+  "text": "Some turn in almost the same place.",
+  "start": 13.93,
+  "end": 15.967
+ },
+ {
+  "id": "a6",
+  "text": "If you showed up after the ground dried, you could follow the marks all the way to the rocks.",
+  "start": 16.467,
+  "end": 21.34
+ },
+ {
+  "id": "a7",
+  "text": "But whatever pushed them was already gone.",
+  "start": 21.69,
+  "end": 23.716
+ },
+ {
+  "id": "b1",
+  "text": "The place is called Racetrack Playa, a flat lakebed that's usually dry.",
+  "start": 25.0,
+  "end": 29.289
+ },
+ {
+  "id": "b2",
+  "text": "Researchers had been trying to explain these tracks since the nineteen-forties.",
+  "start": 29.689,
+  "end": 33.766
+ },
+ {
+  "id": "b3",
+  "text": "One idea was that a powerful wind could shove the rocks across slippery mud.",
+  "start": 34.466,
+  "end": 39.02
+ },
+ {
+  "id": "b4",
+  "text": "Another was that thick ice might lift the rocks and carry them.",
+  "start": 39.42,
+  "end": 42.455
+ },
+ {
+  "id": "b5",
+  "text": "Both ideas had something going for them.",
+  "start": 42.955,
+  "end": 45.202
+ },
+ {
+  "id": "b6",
+  "text": "But a trail can only tell you where a rock went.",
+  "start": 45.552,
+  "end": 47.973
+ },
+ {
+  "id": "b7",
+  "text": "To find out what moved it, somebody had to catch it in the act.",
+  "start": 48.273,
+  "end": 51.665
+ },
+ {
+  "id": "c1",
+  "text": "So researchers set up time-lapse cameras and a weather station.",
+  "start": 53.0,
+  "end": 56.561
+ },
+ {
+  "id": "c2",
+  "text": "They also placed G P S units inside test rocks so they could record when those rocks moved and how far they went.",
+  "start": 56.911,
+  "end": 64.339
+ },
+ {
+  "id": "c3",
+  "text": "Then, in December twenty thirteen, the lakebed held a shallow pool of water.",
+  "start": 65.039,
+  "end": 69.534
+ },
+ {
+  "id": "c4",
+  "text": "It froze overnight.",
+  "start": 69.934,
+  "end": 71.121
+ },
+ {
+  "id": "c5",
+  "text": "As the late-morning sun warmed the surface, the ice started breaking into wide, floating sheets.",
+  "start": 71.571,
+  "end": 77.198
+ },
+ {
+  "id": "c6",
+  "text": "Here's the surprise.",
+  "start": 77.898,
+  "end": 79.089
+ },
+ {
+  "id": "c7",
+  "text": "That ice was only about three to six millimeters thick.",
+  "start": 79.589,
+  "end": 82.626
+ },
+ {
+  "id": "d1",
+  "text": "A light wind sent those sheets drifting across the pool.",
+  "start": 83.426,
+  "end": 86.497
+ },
+ {
+  "id": "d2",
+  "text": "When the edge of a sheet caught a rock sticking up through the water, it pushed.",
+  "start": 86.847,
+  "end": 90.576
+ },
+ {
+  "id": "d3",
+  "text": "The rock slid along the muddy bottom and left a groove behind it.",
+  "start": 91.376,
+  "end": 94.925
+ },
+ {
+  "id": "d4",
+  "text": "Think about the size of what was doing the pushing.",
+  "start": 95.525,
+  "end": 97.763
+ },
+ {
+  "id": "d5",
+  "text": "The ice was thin, but individual sheets stretched tens of meters across.",
+  "start": 98.113,
+  "end": 102.336
+ },
+ {
+  "id": "d6",
+  "text": "One sheet could catch several rocks at once.",
+  "start": 102.686,
+  "end": 105.015
+ },
+ {
+  "id": "d7",
+  "text": "And the rocks moved only a few meters per minute.",
+  "start": 105.465,
+  "end": 107.784
+ },
+ {
+  "id": "d8",
+  "text": "From far away, you could be looking straight at them and barely notice.",
+  "start": 108.134,
+  "end": 111.796
+ },
+ {
+  "id": "e1",
+  "text": "On December twentieth, the researchers documented more than sixty rocks moving in one event.",
+  "start": 115.0,
+  "end": 120.302
+ },
+ {
+  "id": "e2",
+  "text": "Their photos and G P S records gave them what the old trails couldn't.",
+  "start": 120.752,
+  "end": 125.14
+ },
+ {
+  "id": "e3",
+  "text": "They could see rocks sliding while the ice was moving.",
+  "start": 125.49,
+  "end": 128.336
+ },
+ {
+  "id": "e4",
+  "text": "That also explains why some trails look like copies of each other.",
+  "start": 129.036,
+  "end": 132.662
+ },
+ {
+  "id": "e5",
+  "text": "When a sheet shifts direction, several rocks can turn with it.",
+  "start": 133.012,
+  "end": 136.081
+ },
+ {
+  "id": "e6",
+  "text": "And a rock nearby can stay put while another slides right past.",
+  "start": 136.431,
+  "end": 140.177
+ },
+ {
+  "id": "f1",
+  "text": "The team published its findings in twenty fourteen.",
+  "start": 147.0,
+  "end": 149.81
+ },
+ {
+  "id": "f2",
+  "text": "They had documented a way the rocks move, though the older tracks alone can't tell us exactly what happened each time.",
+  "start": 150.16,
+  "end": 156.836
+ },
+ {
+  "id": "f3",
+  "text": "So imagine coming back after the ice melts and the water recedes.",
+  "start": 157.536,
+  "end": 161.373
+ },
+ {
+  "id": "f4",
+  "text": "Now it's just dry mud, a rock, and a long groove behind it.",
+  "start": 161.723,
+  "end": 165.334
+ },
+ {
+  "id": "f5",
+  "text": "The thing that pushed the rock had been right there at ground level.",
+  "start": 165.834,
+  "end": 168.841
+ },
+ {
+  "id": "f6",
+  "text": "It melted away.",
+  "start": 169.191,
+  "end": 170.268
+ },
+ {
+  "id": "f7",
+  "text": "The trail stayed.",
+  "start": 170.768,
+  "end": 171.74
+ },
+ {
+  "id": "f8",
+  "text": "Follow Wait, R G, what?! Facts, for more true stories that sound impossible.",
+  "start": 172.64,
+  "end": 177.664
+ }
+]
