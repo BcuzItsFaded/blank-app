@@ -1,0 +1,5 @@
+import { createCanvas } from '@napi-rs/canvas'; import fs from 'fs';
+import * as C from './cast.mjs'; const v = createCanvas(2400, 1500), c = v.getContext('2d'); c.fillStyle = '#6fa08a'; c.fillRect(0, 0, 2400, 1500);
+['daniel', 'sofia', 'marcus', 'p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'].forEach((w, i) => C.human(c, w, { ...C.REST, x: 110 + i * 190, y: 720, s: .82, smile: .5, turn: [0, 0, 0, .5, -.5][i % 5] }));
+C.human(c, 'p3', { ...C.REST, pal: 'stone', x: 2230, y: 720, s: .82, lid: 1 }); C.pawn(c, 'marcus', 100, 900, .22); C.pawn(c, 'sofia', 180, 900, .22, { glow: 1 }); C.pawn(c, 'daniel', 260, 900, .22);
+C.keeper(c, 620, 1480, .62, { t: 1, mouth: 'D', loud: 1, crack: .0 }); C.keeper(c, 1090, 1480, .5, { t: 2, arm: 1, crack: 1, turn: .8 }); C.croc(c, 1550, 860, .7, { t: 1, open: 1 }); C.paleOne(c, 1500, 1180, .8, { t: 1, mouth: 'C', wake: 1 }); C.mimic(c, 1960, 1420, .7, { t: 1, mouth: 'D' }); C.beast(c, 2260, 1450, .7, { t: 1, sd: 0 }); C.beast(c, 2260, 1150, .7, { t: 1, sd: 1, flip: 1 }); C.bug(c, 2000, 880, .5, 1.3, 1); C.die(c, 120, 1100, 60, 5); C.die(c, 280, 1100, 60, 3, 1.2, .3, .8); fs.writeFileSync(process.argv[2], v.toBuffer('image/png'));
