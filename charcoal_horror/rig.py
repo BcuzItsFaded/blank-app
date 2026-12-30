@@ -122,7 +122,7 @@ def head(cv,yaw=0,pitch=0,blink=0,gx=0,gy=0,brow=0,mouth=0,pupil=1,er=0,ld=(-.35
     if style=='dan':
         for s in(-1,1): cv.form(sp([(s*.92,-.12),(s*1.12,-.2),(s*1.16,.1),(s*1.02,.42),(s*.9,.4)],True,5),.9,.45,(-.05,.05),.06,2)
     # neck
-    if abs(yaw)<2 or style in('dan','ten'): cv.form(sp([(-.36,.9),(-.34,1.8),(-.6,2.35),(.6,2.35),(.34,1.8),(.36,.9)],False,4),.62,.3,(-.1,.42),.12,1.6)
+    if abs(yaw)<2 or style in('dan','ten'): ny=.9 if cos(yaw)>-.1 else .1; cv.form(sp([(-.36 if ny>.5 else -.5,ny),(-.34 if ny>.5 else -.44,1.8 if ny>.5 else 1.1),(-.6,2.35),(.6,2.35),(.34 if ny>.5 else .44,1.8 if ny>.5 else 1.1),(.36 if ny>.5 else .5,ny)],False,4),.62 if ny>.5 else .85,.3 if ny>.5 else .42,(-.1,.42),.12,1.6)
     if cos(yaw)>-.35:
         o=sin(yaw)*.16; ch=sin(yaw)*.28; py=pitch
         F=sp([(o-.62,-1.0),(o,-1.15),(o+.62,-1.0),(o+.96,-.35),(o+.95,.25),(o+.74+ch*.2,.82),(ch+.36,1.24),(ch,1.38),(ch-.36,1.24),(o-.74+ch*.2,.82),(o-.95,.25),(o-.96,-.35)],True,6)

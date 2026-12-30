@@ -68,7 +68,7 @@ def ulight(cv,t,I=.95,amb=.10,y=1010,R=430,ph=None):
 def s2a(cv,t,V):
     u=ss(t,.7,1.7)-ss(t,3.75,4.4); under(cv,t,sway=.4*pulse(t,1.2,.6)); g=kf(t,(1.9,0),(2.1,-.9),(2.7,-.9),(2.9,.9),(3.4,.9),(3.6,0))
     if u>0:
-        y=lerp(-900,-215,u)+5*sin(t*3); cv.push(-30,y,1,.06*sin(t*1.3)); k=165/HK
+        y=lerp(-900,-95,u)+5*sin(t*3); cv.push(-30,y,1,.06*sin(t*1.3)); k=165/HK
         cv.push(0,0,k,pi); torso(cv,'dan',(0,.235),(0,1.2),.22,2.6); arm(cv,'dan',(.18,.3),(.50,-.02),side=-1,ang=-1.6,hs=.2); arm(cv,'dan',(-.18,.3),(-.44,.0),side=1,ang=-1.5,hs=.2); hd(cv,(0,0),**DN,gx=-g,gy=-.1,yaw=-.14*g,brow=.8,fear=.6,mouth=.5,blink=max(pulse(t,2.4,.14),pulse(t,3.55,.12))); cv.pop(); cv.pop()
         P=[(x,-330+26*sin(x*.021+1)+14*sin(x*.05+t*.8)) for x in range(-620,640,40)]; cv.fill([(-620,-1200)]+P+[(620,-1200)],.13); cv.line(P,3,1); [cv.line([(-600,y),(600,y+4)],2,.6,1,white=True) for y in(-430,-560,-720)]
     ulight(cv,t)
