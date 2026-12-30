@@ -17,7 +17,8 @@ export const TOTAL = CUTS.reduce((a, c) => a + Math.round(c[1] * FPS), 0);
 
 const grain = () => once('grain', () => { const [c, k] = makeCanvas(512, 512), im = k.createImageData(512, 512); for (let i = 0; i < 512 * 512; i++) { const v = hash(i, 99) * 255; im.data.set([v, v, v, 255], i * 4); } k.putImageData(im, 0, 0); return c; });
 
-export const Film = () => {
+export type Cut = [string, number, (g: G) => void];
+export const Reel = ({cuts: CUTS}: {cuts: Cut[]}) => {
   const frame = useCurrentFrame(), {width: W, height: H} = useVideoConfig(), ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.fillStyle = '#020204'; ctx.fillRect(0, 0, W, H);
@@ -35,3 +36,5 @@ export const Film = () => {
     </AbsoluteFill>
   );
 };
+
+export const Film = () => <Reel cuts={CUTS} />;

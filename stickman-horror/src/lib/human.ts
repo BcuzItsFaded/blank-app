@@ -52,16 +52,17 @@ export const cower = (t: number, tremble = 1) => {
   return {hip: 17, l: {lean: 0.3 + b * 0.015, curve: 0.35, tilt: 0.12, hdx: 4 + n(1), hdy: b * 1.4 + n(2), fl: {x: 58, y: 0}, fr: {x: 46, y: 0}, hl: {x: 50 + n(3), y: 38 + n(5)}, hr: {x: 44 + n(4), y: 46 + n(6)}, elbow: 1} as Local};
 };
 
-export type DrawOpt = {seed: number; sil?: string; wind?: number; t?: number; back?: boolean; scarf?: boolean; floor?: number; hideNear?: boolean};
+export type DrawOpt = {seed: number; sil?: string; wind?: number; t?: number; back?: boolean; scarf?: boolean; floor?: number; hideNear?: boolean; skin?: number[]; shirt?: number[]; onHead?: (c: Ctx, x: number, y: number, r: number, rot: number, turn: number) => void; onHand?: (c: Ctx, w: P) => void};
 /** resolves IK and paints the figure; returns joints for attachments */
 export const drawHuman = (c: Ctx, p: Pose, o: DrawOpt) => {
-  const m = p.mut, B = bones(m), F = p.face, col = mix(SKIN, HIDE, smooth(m)), lw = 3, sil = o.sil, sd = o.seed;
+  const m = p.mut, B = bones(m), F = p.face, col = mix(o.skin ?? SKIN, HIDE, smooth(m)), lw = 3, sil = o.sil, sd = o.seed;
   const ink = (k: number, s: number): Ink => ({fill: rgb(mix(col, [10, 11, 16], k)), line: '#08080b', lw, hi: rgb(mix(col, [235, 242, 250], 0.45), 0.55 - k * 0.4), seed: sd * 17 + s, sil});
+  const cloth = (k: number, s: number): Ink => ({fill: rgb(mix(o.shirt ?? col, [10, 10, 16], k)), line: '#08080b', lw, hi: rgb(mix(o.shirt ?? col, [240, 240, 250], 0.35), 0.4), seed: sd * 13 + s, sil});
   const hip = {x: p.hx, y: p.hy}, a = p.lean, mid = {x: hip.x + Math.sin(a - p.curve) * F * B.torso * 0.5, y: hip.y - Math.cos(a - p.curve) * B.torso * 0.5};
   const sh = {x: mid.x + Math.sin(a + p.curve) * F * B.torso * 0.5, y: mid.y - Math.cos(a + p.curve) * B.torso * 0.5}, na = a * 0.55 + p.tilt * 0.5;
   const neck = {x: sh.x + Math.sin(na) * F * B.neck + p.hdx * F * 0.6, y: sh.y - Math.cos(na) * B.neck + p.hdy * 0.6}, ha = na + p.tilt * 0.5, hr = B.head * (1 + 0.12 * m), hd = {x: neck.x + Math.sin(ha) * F * hr * 0.92 + p.hdx * F * 0.4, y: neck.y - Math.cos(ha) * hr * lerp(0.92, 1.2, m) + p.hdy * 0.4};
   const arm = (h: P, k: number, s: number, ang: number) => {
-    const root = {x: sh.x, y: sh.y + 7}, t = {x: sh.x + h.x * F, y: sh.y + h.y}, [e, w] = ik2(root, t, B.up, B.fore, p.elbow * F); limb(c, [root, e, w], 9 + m * 1.5, 7, ink(k, s), 0.22, m * 0.5);
+    const root = {x: sh.x, y: sh.y + 7}, t = {x: sh.x + h.x * F, y: sh.y + h.y}, [e, w] = ik2(root, t, B.up, B.fore, p.elbow * F); limb(c, [root, e, w], 9 + m * 1.5, 7, ink(k, s), 0.22, m * 0.5); if (o.shirt && !sil) limb(c, [root, {x: lerp(root.x, e.x, 0.72), y: lerp(root.y, e.y, 0.72)}], 14, 13.5, cloth(k, s));
     const d = ang < 8 ? ang : Math.atan2(w.y - e.y, w.x - e.x); hand(c, w, d, B.fing, p.fingers, p.curl * F, {...ink(k, s + 3), lw: lerp(2.2, 1.8, m)}, lerp(4.6, 5.4, m), m > 0.1 ? 4 : 3); return w;
   };
   const leg = (f: P, k: number, s: number, fa: number) => {
@@ -70,13 +71,13 @@ export const drawHuman = (c: Ctx, p: Pose, o: DrawOpt) => {
   };
   if (o.floor !== undefined && !sil) for (const q of [p.fl, p.fr]) { const h = clamp(1 - (o.floor - q.y) / 60); c.fillStyle = `rgba(0,0,4,${0.5 * h})`; c.beginPath(); c.ellipse(q.x + 6 * F, o.floor + 3, 26 - 6 * (1 - h), 5.5, 0, 0, TAU); c.fill(); }
   arm(p.hr, 0.34, 1, p.hb); leg(p.fr, 0.34, 2, p.fra);
-  limb(c, [hip, mid, sh], 13, 19 + m * 5, ink(0, 3), 0.4);
+  limb(c, [hip, mid, sh], o.shirt ? 22 : 13, o.shirt ? 25 : 19 + m * 5, o.shirt ? cloth(0, 3) : ink(0, 3), 0.4);
   if (m > 0.4 && !sil) { c.strokeStyle = rgb([150, 156, 166], 0.4 * m); c.lineWidth = 1.8; for (let i = 0; i < 5; i++) { const k = 0.2 + i * 0.16, q = {x: lerp(mid.x, sh.x, k), y: lerp(mid.y, sh.y, k)}; c.beginPath(); c.moveTo(q.x - 8, q.y + 2); c.quadraticCurveTo(q.x, q.y - 4, q.x + 8, q.y + 2); c.stroke(); } }
   leg(p.fl, 0, 4, p.fla);
   limb(c, [sh, neck, {x: (neck.x + hd.x) / 2, y: (neck.y + hd.y) / 2}], 9 + m * 3, 8 + m * 2, ink(0, 6), 0.35, m * 0.25);
-  drawHead(c, hd.x, hd.y, hr, ha * F, {...p.look, back: o.back}, sd, sil);
+  drawHead(c, hd.x, hd.y, hr, ha * F, {...p.look, back: o.back, skin: o.skin}, sd, sil); if (!sil) o.onHead?.(c, hd.x, hd.y, hr, ha * F, p.look.turn);
   if (o.scarf !== false) drawScarf(c, {x: lerp(sh.x, neck.x, 0.35), y: lerp(sh.y, neck.y, 0.35) - 3}, F, o.wind ?? 0, o.t ?? 0, sd, m, sil);
-  if (!o.hideNear) arm(p.hl, 0, 8, p.ha);
+  if (!o.hideNear) { const w = arm(p.hl, 0, 8, p.ha); o.onHand?.(c, w); }
   return {hip, sh, hd, neck};
 };
 const RED = [150, 22, 32];

@@ -1,16 +1,21 @@
 # Distorted Stickman Horror (Remotion)
 
-Everything is drawn in code: no image, video or audio assets.
+Two films. Everything is drawn in code, and the sound is synthesised in code.
+
+- **The Last Light On** (silent, 16:9 and 9:16): `SCRIPT.md`
+- **Don't Look Under the Bed** (90 s, 9:16, with sound): `SCRIPT-BED.md`
 
 ```bash
 npm install
 npm run studio        # preview and scrub
 npm run render:16x9   # 1920x1080, 30 fps
 npm run render:9x16   # 1080x1920, 30 fps
+npm run render:bed    # Don't Look Under the Bed, 1080x1920 with sound
+npm run sound:bed     # rebuild public/bed.mp3 (needs numpy and scipy)
 ```
 
 Set `CHROME=/path/to/chrome-headless-shell` to use an existing browser.
-Review sheet: `npm run stills -- 16x9 26 38 12 4 640` (format, start s, end s, frames, columns, thumb width).
+Review sheet: `npm run stills -- 16x9 26 38 12 4 640` or `npm run stills -- Bed-9x16 0 90 24 8 270` (format, start s, end s, frames, columns, thumb width).
 
 | File | What it holds |
 |---|---|
@@ -22,6 +27,11 @@ Review sheet: `npm run stills -- 16x9 26 38 12 4 640` (format, start s, end s, f
 | `src/lib/head.ts` | Faces: turn, gaze, blink, fear, mouth, jaw, mutation |
 | `src/lib/stage.ts` | Camera, parallax, shake, light map, fog, dust, soft shadows |
 | `src/lib/paint.ts` | House, facades, trees, cobbles, windows, boards |
+| `src/Bed.tsx` | Scene order and lengths for Don't Look Under the Bed |
+| `src/bed/cast.ts` | Daniel, the woman, the tenant, the phone, pale arms and feet |
+| `src/bed/set.ts` | The one bedroom, and the view from beneath the bed |
+| `src/bed/first.ts`, `second.ts` | Scenes 1-4 and 5-8 |
+| `scripts/bed_sound.py` | Every sound cue, timed to the scenes; move a cue here if you retime a scene |
 | `src/scenes/*` | Blocking, camera and light cues per scene |
 
 Walk, run and crawl cycles are driven by distance travelled, so planted feet do not slide.

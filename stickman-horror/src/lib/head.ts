@@ -1,7 +1,7 @@
 import {TAU, clamp, hash, lerp, mix, noise, rgb} from './math';
 import type {Ctx} from './stage';
 
-export type Face = {turn: number; lx: number; ly: number; blink: number; fear: number; mouth: number; back?: boolean; mut: number; jaw?: number; glint?: number};
+export type Face = {turn: number; lx: number; ly: number; blink: number; fear: number; mouth: number; back?: boolean; mut: number; jaw?: number; glint?: number; black?: number; throat?: string; skin?: number[]};
 export const face0: Face = {turn: 0, lx: 0, ly: 0, blink: 0, fear: 0, mouth: 0, mut: 0};
 export const SKIN = [206, 209, 210], ASH = [122, 124, 126], HIDE = [50, 52, 60];
 
@@ -18,7 +18,7 @@ export const drawHead = (c: Ctx, x: number, y: number, r: number, rot: number, f
   c.closePath();
   if (sil) { c.fillStyle = sil; c.fill(); c.restore(); return; }
   c.strokeStyle = '#08080b'; c.lineWidth = lw * 2; c.stroke();
-  const base = mix(SKIN, ASH, m), g = c.createRadialGradient(-rx * 0.35, -top * 0.4, r * 0.1, 0, r * 0.1, r * lerp(1.35, 1.75, m) + jaw * r);
+  const base = mix(f.skin ?? SKIN, ASH, m), g = c.createRadialGradient(-rx * 0.35, -top * 0.4, r * 0.1, 0, r * 0.1, r * lerp(1.35, 1.75, m) + jaw * r);
   g.addColorStop(0, rgb(mix(base, [255, 255, 255], 0.22))); g.addColorStop(0.55, rgb(base)); g.addColorStop(1, rgb(mix(base, [18, 20, 30], 0.72)));
   c.fillStyle = g; c.fill(); c.save(); c.clip();
   // pencil hatching on the shaded side
@@ -44,6 +44,7 @@ export const drawHead = (c: Ctx, x: number, y: number, r: number, rot: number, f
         c.strokeStyle = 'rgba(20,20,30,.5)'; c.lineWidth = lw * 0.45; for (let i = 0; i < (big ? 3 : 1); i++) { c.beginPath(); c.ellipse(ex, ey + eh * 0.4 + i * r * 0.035, er * (1.05 + i * 0.08), eh * 0.92, 0, 0.55, Math.PI - 0.55); c.stroke(); } // tired eyes
         c.strokeStyle = '#0a0a0e'; c.lineWidth = lw * 0.95; c.beginPath(); c.moveTo(ex - s * er * 1.1, ey - eh - r * lerp(0.1, 0.2, f.fear)); c.quadraticCurveTo(ex, ey - eh - r * lerp(0.17, 0.2, f.fear), ex + s * er * 1.2, ey - eh - r * lerp(0.1, 0.03, f.fear)); c.stroke(); c.globalAlpha = 1;
       }
+      if (f.black) { c.globalAlpha = clamp(f.black); c.beginPath(); c.ellipse(ex, ey, er * 1.12, Math.max(eh, r * 0.2) * 1.08, 0, 0, TAU); c.fillStyle = '#010102'; c.fill(); c.globalAlpha = 1; }
       if (m > 0.05) { // hollow pit
         c.globalAlpha = clamp(m * 1.6); const pr = r * lerp(0.12, 0.3, m) * side, q = c.createRadialGradient(ex, ey, pr * 0.3, ex, ey, pr * 1.6); q.addColorStop(0, '#000'); q.addColorStop(0.55, 'rgba(2,2,5,.98)'); q.addColorStop(1, 'rgba(6,6,12,0)');
         c.fillStyle = q; c.beginPath(); c.ellipse(ex, ey, pr * 1.6, pr * 1.9, s * 0.16, 0, TAU); c.fill();
@@ -56,7 +57,7 @@ export const drawHead = (c: Ctx, x: number, y: number, r: number, rot: number, f
     if (mh > r * 0.03) {
       c.beginPath(); for (let i = 0; i <= 20; i++) { const a = (i / 20) * TAU, px = ox * 0.95 + Math.cos(a) * mw * (1 + jaw * 0.1), py = my + mh * 0.6 + Math.sin(a) * mh * (1 + (hash(i % 20, 51) - 0.5) * 0.12); i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath();
       c.fillStyle = '#040406'; c.fill(); c.strokeStyle = '#08080b'; c.lineWidth = lw * 0.8; c.stroke();
-      if (jaw > 0.15) { c.save(); c.clip(); const q = c.createRadialGradient(ox, my + mh, 0, ox, my + mh, mh); q.addColorStop(0, 'rgba(110,12,20,.75)'); q.addColorStop(1, 'rgba(20,0,4,0)'); c.fillStyle = q; c.fillRect(-r * 2, 0, r * 4, r * 4);
+      if (jaw > 0.15) { c.save(); c.clip(); const q = c.createRadialGradient(ox, my + mh, 0, ox, my + mh, mh); q.addColorStop(0, f.throat ?? 'rgba(110,12,20,.75)'); q.addColorStop(1, 'rgba(8,0,4,0)'); c.fillStyle = q; c.fillRect(-r * 2, 0, r * 4, r * 4);
         const teeth = big ? 13 : 6; for (let i = 0; i < teeth; i++) for (const s of [-1, 1]) { const k = (i + 0.5) / teeth * 2 - 1, tx = ox + k * mw * 1.02, e = Math.sqrt(1 - k * k), ty = my + mh * 0.6 + s * mh * e, l = mh * (0.24 + hash(i, 60 + s) * 0.3); c.beginPath(); c.moveTo(tx - mw * 0.05, ty); c.lineTo(tx + mw * 0.05, ty); c.lineTo(tx + (hash(i, 63) - 0.5) * mw * 0.06, ty - s * l); c.closePath(); c.fillStyle = '#a9a798'; c.fill(); }
         c.strokeStyle = 'rgba(150,148,146,.8)'; c.lineWidth = r * 0.016; for (let i = 0; i < 4; i++) { const k = hash(i, 71) * 1.6 - 0.8; c.beginPath(); c.moveTo(ox + k * mw, my - mh * 0.4); c.quadraticCurveTo(ox + k * mw * 0.8, my + mh * 0.6, ox + k * mw * 1.05, my + mh * 1.6); c.stroke(); } c.restore(); }
     } else {

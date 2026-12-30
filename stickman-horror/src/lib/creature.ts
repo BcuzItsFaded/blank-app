@@ -8,7 +8,7 @@ import type {Ctx} from './stage';
 export const jerk = (t: number, hz = 10) => { const k = Math.floor(t * hz); return (k + (hash(k, 3) > 0.72 ? 0.9 : 0)) / hz; };
 export const snap = (t: number, seed: number, hz = 2.6) => { const k = Math.floor(t * hz); return (hash(k, seed) - 0.5) * 2; };
 
-export type Crawl = {x: number; y: number; face: number; up: number; d: number; t: number; s?: number; seed: number; sil?: string; headRot?: number; look?: Partial<Face>; low?: number; hands?: (P | null)[]};
+export type Crawl = {x: number; y: number; face: number; up: number; d: number; t: number; s?: number; seed: number; sil?: string; headRot?: number; look?: Partial<Face>; low?: number; hands?: (P | null)[]; bare?: boolean};
 /** four-limbed crawler. up=+1 floor, -1 ceiling. Hands plant in world space, elbows ride above the spine */
 export const drawCrawler = (c: Ctx, o: Crawl) => {
   const s = o.s ?? 1, F = o.face, sil = o.sil, low = o.low ?? 1, ink = (k: number, i: number): Ink => ({fill: rgb(mix(HIDE, [8, 8, 12], k)), line: '#050507', lw: 2.6, hi: rgb([150, 162, 176], 0.5 - k * 0.4), seed: o.seed * 13 + i, sil});
@@ -26,7 +26,7 @@ export const drawCrawler = (c: Ctx, o: Crawl) => {
   if (!sil) { c.strokeStyle = 'rgba(150,160,172,.4)'; c.lineWidth = 2 * s; for (let i = 0; i < 7; i++) { const a = W(-52 + i * 18, 170 * low - Math.abs(i - 2.5) * 5 + bob * 0.4), b = W(-46 + i * 18, 136 * low); c.beginPath(); c.moveTo(a.x, a.y); c.quadraticCurveTo(a.x + 9 * F * s, (a.y + b.y) / 2, b.x, b.y); c.stroke(); } for (let i = 0; i < 9; i++) { const a = W(-70 + i * 16, 176 * low - Math.abs(i - 4) * 5 + bob * 0.4 + 8); c.beginPath(); c.arc(a.x, a.y, 4 * s, 0, 7); c.fillStyle = rgb(HIDE); c.fill(); c.stroke(); } }
   const nk = W(118, 122 * low + bob * 1.4), hd = W(150, 112 * low + bob * 1.6); limb(c, [chest, nk, hd], 17 * s, 13 * s, ink(0, 11), 0.35, 0.3);
   draw(0, 0); draw(2, 0);
-  drawScarf(c, W(100, 128 * low + bob), F, 0.55, o.t, o.seed, 1, sil, 0.95 * s);
+  if (!o.bare) drawScarf(c, W(100, 128 * low + bob), F, 0.55, o.t, o.seed, 1, sil, 0.95 * s);
   drawHead(c, hd.x, hd.y, 35 * s, (o.headRot ?? 0) + (o.up < 0 ? Math.PI : 0), {...face0, mut: 1, turn: F * 0.5, ...o.look}, o.seed, sil);
   return {hd, chest, hip};
 };
