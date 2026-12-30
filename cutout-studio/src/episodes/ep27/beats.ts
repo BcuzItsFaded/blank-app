@@ -12,7 +12,7 @@ type S = NonNullable<Beat["sfx"]>[number];
 const fx = (name: string, at = 0, vol = 0.5): S => ({ name, at, vol });
 const L = (line: string, scene: string, shot: Shot, lead = 0.2, tail = 0.35, laugh = 0, sfx: S[] = []): Beat => ({ id: line, scene, line, lead, tail, shot, sfx: laugh ? [...sfx, fx(laugh > 1 ? "laugh_big" : "laugh_small", lead + len(line) + 0.05, laugh > 1 ? 0.4 : 0.34)] : sfx });
 const Q = (id: string, scene: string, dur: number, shot: Shot, sfx: S[] = []): Beat => ({ id, scene, dur, shot, sfx });
-/** bird, Chris in the chair, Bcuz, Dez, Vince */
+/** bird, Gerardo in the chair, Bcuz, Dez, Vince */
 export const AT = { b: 330, c: 760, r: 1080, d: 1390, v: 1690 };
 const bird: Shot = { ...cam(AT.b, 545, 700, 400, AT.b, 560), push: 1.08 }, flap = fx("flap", 0, 0.4), snap = (x: number): Shot => ({ ...one(x), snap: { at: 0.05, to: 1.15 } });
 const pic: Shot = { ...cam(0, 0, 1900, 1000), push: 1.06 }, two: Shot = cam(920, 590, 1040, 640), room: Shot = cam(960, 560, 1700, 1000, 920);

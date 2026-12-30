@@ -15,7 +15,7 @@ import { totalFrames as ep8Frames } from "./episodes/ep8/beats";
 import { totalFrames as ep9Frames } from "./episodes/ep9/beats";
 import { totalFrames as snapFrames } from "./episodes/snap/beats";
 import { Snap } from "./episodes/snap/Snap";
-import { ChrisSheet } from "./episodes/ep27/cast";
+import { GerardoSheet } from "./episodes/ep27/cast";
 import { totalFrames as ep27Frames } from "./episodes/ep27/beats";
 import { Ep27, Thumbnail27 } from "./episodes/ep27/Ep27";
 import { totalFrames as ep26Frames } from "./episodes/ep26/beats";
@@ -125,7 +125,7 @@ export const Root: React.FC = () => (
     <Still id="Banner" component={Banner} width={2560} height={1440} />
     <Still id="ProfileFace" component={Profile} width={1600} height={1600} />
     <Still id="ProfileCrew" component={Profile} defaultProps={{ crew: true }} width={1600} height={1600} />
-    <Still id="ChrisSheet" component={ChrisSheet} width={1920} height={1080} />
+    <Still id="GerardoSheet" component={GerardoSheet} width={1920} height={1080} />
     <Still id="Thumb27Wide" component={Thumbnail27} width={1280} height={720} />
     <Still id="Thumb27Tall" component={Thumbnail27} {...tall} />
     <Still id="Thumb26Wide" component={Thumbnail26} width={1280} height={720} />
