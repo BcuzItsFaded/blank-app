@@ -1,7 +1,7 @@
 import {TAU, clamp, hash, lerp, mix, noise, rgb} from './math';
 import type {Ctx} from './stage';
 
-export type Face = {turn: number; lx: number; ly: number; blink: number; fear: number; mouth: number; back?: boolean; mut: number; jaw?: number; glint?: number; black?: number; throat?: string; skin?: number[]};
+export type Face = {turn: number; lx: number; ly: number; blink: number; fear: number; mouth: number; back?: boolean; mut: number; jaw?: number; glint?: number; black?: number; throat?: string; skin?: number[]; blank?: number};
 export const face0: Face = {turn: 0, lx: 0, ly: 0, blink: 0, fear: 0, mouth: 0, mut: 0};
 export const SKIN = [206, 209, 210], ASH = [122, 124, 126], HIDE = [50, 52, 60];
 

@@ -4,6 +4,7 @@ Two films. Everything is drawn in code, and the sound is synthesised in code.
 
 - **The Last Light On** (silent, 16:9 and 9:16): `SCRIPT.md`
 - **Don't Look Under the Bed** (90 s, 9:16, with sound): `SCRIPT-BED.md`
+- **The Empty Swing** (90 s, 9:16, with sound): `SCRIPT-SWING.md`
 
 ```bash
 npm install
@@ -12,6 +13,9 @@ npm run render:16x9   # 1920x1080, 30 fps
 npm run render:9x16   # 1080x1920, 30 fps
 npm run render:bed    # Don't Look Under the Bed, 1080x1920 with sound
 npm run sound:bed     # rebuild public/bed.mp3 (needs numpy and scipy)
+npm run render:swing  # The Empty Swing, 1080x1920 with sound
+npm run sound:swing   # rebuild public/swing.mp3
+npm run cover:swing   # the thumbnail
 ```
 
 Set `CHROME=/path/to/chrome-headless-shell` to use an existing browser.
@@ -31,6 +35,11 @@ Review sheet: `npm run stills -- 16x9 26 38 12 4 640` or `npm run stills -- Bed-
 | `src/bed/cast.ts` | Daniel, the woman, the tenant, the phone, pale arms and feet |
 | `src/bed/set.ts` | The one bedroom, and the view from beneath the bed |
 | `src/bed/first.ts`, `second.ts` | Scenes 1-4 and 5-8 |
+| `src/Swing.tsx` | Scene order, lengths and grade for The Empty Swing, plus its thumbnail |
+| `src/swing/cast.ts` | The man, the girl, the doll, the other children, the jogger |
+| `src/swing/set.ts` | The playground, the swings and the memorial |
+| `src/swing/scenes.ts` | Scenes 1-8 and the thumbnail shot |
+| `scripts/synth.py`, `swing_sound.py` | Shared sound kit, and the cues for The Empty Swing |
 | `scripts/bed_sound.py` | Every sound cue, timed to the scenes; move a cue here if you retime a scene |
 | `src/scenes/*` | Blocking, camera and light cues per scene |
 

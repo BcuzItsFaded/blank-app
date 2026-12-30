@@ -9,7 +9,10 @@
     "render:16x9": "remotion render Film-16x9 out/the-last-light-on-16x9.mp4 --muted",
     "render:9x16": "remotion render Film-9x16 out/the-last-light-on-9x16.mp4 --muted",
     "sound:bed": "python3 scripts/bed_sound.py",
-    "render:bed": "remotion render Bed-9x16 out/dont-look-under-the-bed.mp4"
+    "render:bed": "remotion render Bed-9x16 out/dont-look-under-the-bed.mp4",
+    "render:swing": "remotion render Swing-9x16 out/the-empty-swing.mp4",
+    "sound:swing": "python3 scripts/swing_sound.py",
+    "cover:swing": "remotion still src/index.ts SwingThumb out/the-empty-swing-cover.png"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.552",
