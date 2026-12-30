@@ -19,7 +19,7 @@ export const s1 = (g: G) => {
   const th = Math.sin(t * 5) > 0.5 ? 1 : 0, on = 0.85 + 0.15 * noise(t * 1.6, 4), p = lerpPose(inBed(t, sit, {look: {turn: lerp(0.45, 0.35, see), lx: lerp(0.5, 0.3, see), ly: lerp(0.5, 1, see), fear: see * 0.9, blink: blinkAt(t, 4, 2.1) * (1 - see), mouth: see * 0.5 * seg(t, 7.8, 8.2)}, hl: {x: 74, y: lerp(6, 34, see) - th * 1.5}, hr: {x: 70, y: lerp(14, 40, see)}}, see * 0.8), wary(t, 0.6), seg(t, 8.5, 9.7));
   drawBedroom(g, cam, {prop: 1 - seg(t, 8.5, 9.7), blanket: lerp(1.12, 0.92, seg(t, 7.9, 9.7)), sleeper: (c) => { drawHuman(c, p, as('dan', {seed: sd, t, onHand: (k, w) => phone(k, w.x - 2, w.y - 14, -0.35, 1.15, on, false)})); },
     front: (c) => { if (out <= 0) return; const k = out, w = {x: lerp(40, k > 0.5 ? -8 : 20, k), y: k < 0.5 ? lerp(-20, 78, k * 2) : lerp(78, -102, (k - 0.5) * 2)}, root = {x: lerp(66, 78, k), y: 2}; c.save(); const up = seg(k, 0.5, 1); paleArm(c, root, w, [lerp(40, 58, up), lerp(36, 54, up), lerp(30, 42, up)], [lerp(-0.7, 0.5, up), lerp(-0.3, 0.4, up)], 1.15, sd, {fade: true, ang: lerp(2.6, -1.8, up), len: 58, spread: 0.3, curl: [0.12, 0.2 + 0.2 * Math.sin(jt * 6), 0.1, 0.25 * Math.sin(jt * 5)].map((v) => v * (up > 0.5 ? -1 : 1))}); c.restore(); },
-    light: (l) => l.point(p.hx + 10, -235, 300, GLOW, 0.75 * on).halo(-140, -250, 90, GLOW, 0.2 * on).point(20, 20, 260, [150, 172, 204], 0.5 * seg(t, 2.6, 4.4) * (1 - see))}); black(g, 1 - seg(t, 0, 0.35));
+    light: (l) => { const e = seg(t, 8.5, 9.8); l.point(p.hx + lerp(10, 20, e), lerp(-235, -240, e), lerp(300, 260, e), GLOW, lerp(0.75 * on, 0.4, e)).halo(-140, -250, 90, GLOW, 0.2 * on * (1 - e)).point(20, 20, 260, [150, 172, 204], 0.5 * seg(t, 2.6, 4.4) * (1 - see)); }}); black(g, 1 - seg(t, 0, 0.35));
 };
 
 /** his face, dropping into the gap the wrong way up */
@@ -30,10 +30,11 @@ const peer = (g: G, t: number) => {
 /** SCENE 2: the ceiling */
 export const s2 = (g: G) => {
   const {t, f} = g, sd = seedOf(f); if (t > 1.45 && t < 5) return peer(g, t);
+  const T = t < 2 ? t + 10 : t; // the opening continues scene 1's shot, so fog, sway and breathing carry on
   const lean = t < 2 ? seg(t, 0.2, 1.4) : 1 - seg(t, 5, 5.9), jt = jerk(t, 11), cx = kf(jt, [[5.5, 640], [7.6, 40], [8, 40], [9.8, -640]], (k) => clamp(k)), hold = seg(t, 7.6, 7.7) * (1 - seg(t, 8.1, 8.2));
-  const cam = shake({x: kf(t, [[0, -180], [1.4, -90], [5, -90], [10, -60]]), y: kf(t, [[0, -225], [1.4, -130], [4.9, -300], [7, -560], [10, -580]]), z: kf(t, [[0, 2.35], [1.4, 2.3], [4.9, 1.45], [7, 1.1], [10, 1.14]])}, t, 2.6);
-  const sit = wary(t, t < 2 ? 0.6 : 0.2); if (t > 5) { sit.look.lx = kf(t, [[6, 0], [7, 0.4], [8.4, -0.3]]); sit.look.blink = blinkAt(t, 5, 1.2); } const over = inBed(t, 0.95, {lean: 1.72, curve: 0.3, tilt: 0.75, look: {turn: 0.5, ly: 1, fear: 0.5}, hl: {x: 46, y: 62}, hr: {x: 4, y: 40}}, 0.3), p = lerpPose(sit, over, lean);
-  drawBedroom(g, cam, {blanket: 0.92, behind: (c) => { if (t > 5.4) drawCrawler(c, {x: cx, y: -978, face: -1, up: -1, d: -cx * 1.3, t, s: 1.25, seed: sd, bare: true, headRot: hold ? 0.5 + twitch(t, 4) * 0.3 : twitch(t, 5), look: {glint: hold, throat: 'rgba(30,34,46,.8)', turn: hold ? 0 : -0.4, jaw: 0.1}}); },
+  const cam = shake({x: kf(t, [[0, -180], [1.4, -90], [5, -90], [10, -60]]), y: kf(t, [[0, -225], [1.4, -130], [4.9, -300], [7, -560], [10, -580]]), z: kf(t, [[0, 2.35], [1.4, 2.3], [4.9, 1.45], [7, 1.1], [10, 1.14]])}, T, t < 2 ? 2.4 : 2.6);
+  const sit = wary(T, t < 2 ? 0.6 : 0.2); if (t > 5) { sit.look.lx = kf(t, [[6, 0], [7, 0.4], [8.4, -0.3]]); sit.look.blink = blinkAt(t, 5, 1.2); } const over = inBed(t, 0.95, {lean: 1.72, curve: 0.3, tilt: 0.75, look: {turn: 0.5, ly: 1, fear: 0.5}, hl: {x: 46, y: 62}, hr: {x: 4, y: 40}}, 0.3), p = lerpPose(sit, over, lean);
+  drawBedroom({...g, t: T}, cam, {blanket: 0.92, behind: (c) => { if (t > 5.4) drawCrawler(c, {x: cx, y: -978, face: -1, up: -1, d: -cx * 1.3, t, s: 1.25, seed: sd, bare: true, headRot: hold ? 0.5 + twitch(t, 4) * 0.3 : twitch(t, 5), look: {glint: hold, throat: 'rgba(30,34,46,.8)', turn: hold ? 0 : -0.4, jaw: 0.1}}); },
     [lean > 0.3 ? 'front' : 'sleeper']: (c: Ctx) => drawHuman(c, p, as('dan', {seed: sd, t, legs: lean <= 0.3, onHand: (k, w) => phone(k, w.x, w.y - 12 + lean * 16, -0.3 + lean, 1.1, 0.5)})),
     light: (l) => { l.point(p.hx + 20, -240, 260, GLOW, 0.4); if (t > 5.4) l.point(cx, -880, 520, [160, 182, 216], 1.35); }, shadow: t > 5.4 ? (s) => { s.save(); s.translate(40, 70); drawCrawler(s, {x: cx, y: -978, face: -1, up: -1, d: -cx * 1.3, t, s: 1.3, seed: 2, sil: '#010103', bare: true}); s.restore(); } : undefined});
 };
