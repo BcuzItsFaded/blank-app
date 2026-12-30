@@ -12,8 +12,9 @@ pids=()
 for i in 0 1 2 3; do EP=$ep node render.mjs frames "$tmp/f" $i 4 & pids+=($!); done
 for p in "${pids[@]}"; do wait "$p"; done
 python3 "$score" "$tmp/score.wav"
+case $ep in *916) pad=;; *) pad=,pad=1920:1080:0:132;; esac
 ffmpeg -v error -y -framerate 24 -i "$tmp/f/f_%05d.jpg" -i "$tmp/score.wav" \
-  -vf "scale=out_color_matrix=bt709:out_range=tv,pad=1920:1080:0:132" \
+  -vf "scale=out_color_matrix=bt709:out_range=tv$pad" \
   -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
   -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -b:a 224k -shortest -movflags +faststart "$out"
 echo "wrote $out"

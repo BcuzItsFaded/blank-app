@@ -1,6 +1,8 @@
 // Multiplane compositor: each depth layer is drawn as a flat silhouette in canvas 2D,
 // then a WebGL pass stacks them with fog, rim light, light shafts, bloom and grain.
-const W=1920,H=816,ASP=W/H;
+// films whose name ends in 916 are vertical (1080x1920); everything else is 1920x816
+const TALL916=/916$/.test(new URLSearchParams(location.search).get('ep')||''),W=TALL916?1080:1920,H=TALL916?1920:816,ASP=W/H;
+{const o=document.getElementById('out');o.width=W;o.height=H}
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k;
 const ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
@@ -66,15 +68,15 @@ fog:COM+`uniform float uFog,uSeed,uFogTop,uFogSc;void main(){vec2 p=vec2(v.x*A,1
  q+=.9*vec2(fbm(q*.8+uT*.03),fbm(q*.8+9.));float n=fbm(q);
  float f=uFog*smoothstep(uFogTop,1.02,p.y)*smoothstep(.22,.78,n);
  o=vec4(f,0,0,1);}`,
-layer:COM+`uniform sampler2D uFogT;uniform float uHaze,uFog,uBlur,uRim,uShadow;
+layer:COM+`uniform sampler2D uFogT;uniform float uHaze,uFog,uBlur,uRim,uShadow,uGain,uLit;
 vec4 smp(vec2 u){if(uBlur<.5)return texture(uTex,u);vec4 s=vec4(0);float l=max(0.,log2(uBlur*.5));
- for(int i=0;i<20;i++){float r=sqrt((float(i)+.5)/20.),a=float(i)*2.39996;s+=textureLod(uTex,u+vec2(cos(a),sin(a))*r*uBlur/vec2(1920.,816.),l);}return s/20.;}
+ for(int i=0;i<20;i++){float r=sqrt((float(i)+.5)/20.),a=float(i)*2.39996;s+=textureLod(uTex,u+vec2(cos(a),sin(a))*r*uBlur/vec2(${W}.,${H}.),l);}return s/20.;}
 void main(){vec2 p=vec2(v.x*A,1.-v.y);vec3 c=texture(uPrev,v).rgb;vec4 s=smp(v);
  vec3 la=lightAt(p);vec3 sil=mix(vec3(.0012,.0016,.0018),la*.8,uHaze);sil=mix(sil,c*.10,uShadow);
  if(uRim>0.&&s.a>.01){vec2 d=uL-p,e=uLan.xy-p;float ld=length(d),le=length(e);d/=ld+.001;e/=le+.001;
-  float r1=1.-texture(uTex,v+vec2(d.x,-d.y)*vec2(3./1920.,3./816.)).a,r2=1.-texture(uTex,v+vec2(e.x,-e.y)*vec2(3.5/1920.,3.5/816.)).a;
+  float r1=1.-texture(uTex,v+vec2(d.x,-d.y)*vec2(3./${W}.,3./${H}.)).a,r2=1.-texture(uTex,v+vec2(e.x,-e.y)*vec2(3.5/${W}.,3.5/${H}.)).a;
   sil+=uRim*(uLc*uLi*r1*.75*exp(-ld*1.1)+uEmb*uLan.z*r2*1.1*exp(-le*3.2));}
- c=mix(c,sil,s.a)+s.rgb*3.;
+ c=mix(c,sil,s.a)+s.rgb*uGain*mix(vec3(1),la,uLit);
  float f=uFog>0.?texture(uFogT,v).r:0.;
  c=mix(c,la*1.0,clamp(f*.62,0.,.9));o=vec4(c,1);}`,
 rays:COM+`uniform vec2 uR;void main(){vec2 u=v,d=(vec2(uR.x/A,1.-uR.y)-v)/44.;float j=texture(uN,gl_FragCoord.xy/256.).g;u+=d*j;vec3 s=vec3(0);float w=1.,tw=0.;
@@ -94,7 +96,7 @@ const prog={};for(const k in FS){const p=gl.createProgram();for(const[t,s]of[[gl
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 const tex=(f)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,x]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,f||gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,x);return t};
 const fbo=(w,h,m)=>{const t=tex(m?gl.LINEAR_MIPMAP_LINEAR:0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);if(m)gl.generateMipmap(gl.TEXTURE_2D);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f,w,h}};
-let ping=fbo(W,H,1),pong=fbo(W,H,1);const ra=fbo(640,272),rb=fbo(640,272),ba=fbo(480,204),bb=fbo(480,204),fg=fbo(480,204);
+let ping=fbo(W,H,1),pong=fbo(W,H,1);const RW=W/3,RH=H/3,BW=W/4,BH=H/4,ra=fbo(RW,RH),rb=fbo(RW,RH),ba=fbo(BW,BH),bb=fbo(BW,BH),fg=fbo(BW,BH);
 const lay=tex(gl.LINEAR_MIPMAP_LINEAR),nt=tex();
 {const r=rng(77),d=new Uint8Array(256*256*4);for(let i=0;i<d.length;i++)d[i]=r()*256;gl.bindTexture(gl.TEXTURE_2D,nt);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,d);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT)}
 function pass(k,dst,texs,u){const P=prog[k];gl.useProgram(P.p);gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null);gl.viewport(0,0,dst?dst.w:W,dst?dst.h:H);
@@ -113,9 +115,9 @@ function compose(t,S){
  S.layers.forEach((L,i)=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,lay);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pool[i].e);gl.generateMipmap(gl.TEXTURE_2D);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
   const Fg={uFog:L.fog||0,uSeed:i+1,uFogTop:L.top??.35,uFogSc:L.par??.05};if(L.fog)pass('fog',fg,{uN:nt},{...G,...Fg});
-  pass('layer',pong,{uPrev:ping.t,uTex:lay,uN:nt,uFogT:fg.t},{...G,...Fg,uHaze:L.haze||0,uBlur:L.blur||0,uRim:L.rim??0,uShadow:L.shadow||0});[ping,pong]=[pong,ping]});
+  pass('layer',pong,{uPrev:ping.t,uTex:lay,uN:nt,uFogT:fg.t},{...G,...Fg,uHaze:L.haze||0,uBlur:L.blur||0,uRim:L.rim??0,uShadow:L.shadow||0,uGain:L.gain??3,uLit:L.lit||0});[ping,pong]=[pong,ping]});
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ping.t);gl.generateMipmap(gl.TEXTURE_2D);
- pass('rays',ra,{uPrev:ping.t,uN:nt},{...G,uR:S.ray||G.uL});pass('blur',rb,{uPrev:ra.t},{uD:[1.2/640,0]});pass('blur',ra,{uPrev:rb.t},{uD:[0,1.2/272]});
- pass('blur',ba,{uPrev:ping.t},{uD:[2.6/480,0]});pass('blur',bb,{uPrev:ba.t},{uD:[0,2.6/204]});
+ pass('rays',ra,{uPrev:ping.t,uN:nt},{...G,uR:S.ray||G.uL});pass('blur',rb,{uPrev:ra.t},{uD:[1.2/RW,0]});pass('blur',ra,{uPrev:rb.t},{uD:[0,1.2/RH]});
+ pass('blur',ba,{uPrev:ping.t},{uD:[2.6/BW,0]});pass('blur',bb,{uPrev:ba.t},{uD:[0,2.6/BH]});
  pass('fin',null,{uPrev:ping.t,uN:nt,uRay:ra.t,uBloom:bb.t},{...G,uFade:S.fade??1,uRk:(S.rk??.9)*(S.room?1:.42),uBk:S.room?.5:.2,uExp:S.exp??1.9});
 }
