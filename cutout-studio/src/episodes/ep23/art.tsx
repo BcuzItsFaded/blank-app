@@ -8,11 +8,11 @@ import { BRENDA } from "../ep9/cast";
 import { TIA } from "../ep22/art";
 
 /** The bird has an opinion. Origin at the foot of the stand; the bird sits about 330 up. */
-export const Cage: React.FC<{ t: number; talk?: boolean; open?: boolean; hop?: number }> = ({ t, talk, open, hop = 0 }) => <g>
+export const Cage: React.FC<{ t: number; talk?: boolean; open?: boolean; hop?: number; empty?: boolean }> = ({ t, talk, open, hop = 0, empty }) => <g>
   <Cut d={rect(-12, -240, 24, 236)} fill="#c98a4a" lift={5} /><Cut d={rect(-90, -14, 180, 20, 8)} fill="#a9714c" lift={5} />
   <path d="M-150,-250 V-480 Q-150,-620 0,-630 Q150,-620 150,-480 V-250z" fill="#fff1cf" opacity={0.88} /><path d="M0,-630 V-664 M-14,-664 h28" stroke="#c9942a" strokeWidth={10} />
   {open && <g><Cut d={rect(-128, -606, 256, 74, 12)} fill="#17111a" lift={5} /><Letters x={0} y={-548} size={62} fill={Math.floor(t * 4) % 2 ? "#ff5a8a" : "#ffb0c8"} lift={0}>OPEN</Letters></g>}
-  <g transform={`translate(0 ${-hop})`}><Pigeon x={0} y={-282} t={t} scale={open ? 2 : 1.95} talk={talk} puff={open} star={open} /></g><path d="M-140,-280 H140" stroke="#a9714c" strokeWidth={11} />
+  <g transform={`translate(0 ${-hop})`}>{!empty && <Pigeon x={0} y={-282} t={t} scale={open ? 2 : 1.95} talk={talk} puff={open} star={open} />}</g><path d="M-140,-280 H140" stroke="#a9714c" strokeWidth={11} />
   <g fill="none" stroke="#e0ab3a" strokeWidth={7}><path d="M-150,-250 V-480 Q-150,-620 0,-630 Q150,-620 150,-480 V-250" />{(open ? [-112] : [-112, 112]).map((x) => <path key={x} d={`M${x},-250 V-500 Q${x * 0.9},-600 0,-630`} />)}{!open && <path d="M-150,-470 H150" strokeWidth={5} />}</g>
   {open && <g transform="translate(150 -250)"><path d="M0,0 L96,-34 V-214 L0,-230 M32,-11 V-224 M64,-23 V-219" fill="none" stroke="#e0ab3a" strokeWidth={7} /></g>}<Cut d={rect(-164, -258, 328, 34, 10)} fill="#c9942a" lift={5} />
   <Cut d={rect(-60, -222, 120, 44, 5)} fill="#fbf3de" lift={3} /><Letters x={0} y={-190} size={28} fill="#b8352b" lift={0}>HE BITES</Letters></g>;
