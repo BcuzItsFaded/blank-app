@@ -110,6 +110,8 @@ export class Lights {
     }
     return this;
   }
+  /** paint into the light map: shadows that fall inside a beam */
+  mask(fn: (c: Ctx) => void) { const c = this.l; c.save(); c.globalCompositeOperation = 'source-over'; c.lineCap = 'round'; c.filter = 'blur(1.4px)'; withCam(this.g, this.cam, 1, fn, c, 1 / Q); c.restore(); return this; }
   multiply() { const c = this.g.ctx; c.save(); c.imageSmoothingQuality = 'high'; c.globalCompositeOperation = 'multiply'; c.drawImage(this.l.canvas, 0, 0, this.g.W, this.g.H); c.restore(); return this; }
   add() { const c = this.g.ctx; c.save(); c.imageSmoothingQuality = 'high'; c.globalCompositeOperation = 'lighter'; c.drawImage(this.b.canvas, 0, 0, this.g.W, this.g.H); c.restore(); return this; }
 }

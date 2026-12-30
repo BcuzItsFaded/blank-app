@@ -86,6 +86,21 @@ put(84.4, sum(strings(3, lambda x, m=m: 247 * m * 2 ** (x / 5), .3) for m in (1,
 d = 1.15; q = tm(d); scr = sum(strings(d, lambda x, m=m: 620 * m * (1 + .35 * np.minimum(1, x * 9)) * (1 + .03 * np.sin(2 * np.pi * 31 * x)), 1.2) for m in (1, 1.07, 1.49, 2.13)) / 4
 put(87.6, (scr + .8 * bp(nz(d), 700, 5000)) * env(d, .004, .2), .85, 0, .35); put(87.6, thud(36, 1.6, 1.5), 1.7, 0, .4)
 
+# ---- what only the audience hears
+def moan(d, f): t = tm(d); g = f * (1 - .16 * t / d) * (1 + .012 * np.sin(2 * np.pi * 4.3 * t)); ph = 2 * np.pi * np.cumsum(g) / SR; x = sum(np.sin(k * ph) / k for k in range(1, 9)) + 1.4 * R.standard_normal(len(t)); return (bp(x, 320, 620) + .6 * bp(x, 900, 1300)) * env(d, d * .45, d * .5)
+def rise(d): return bp(nz(d), 300, 5200) * (tm(d) / d) ** 3
+def bone(at, n, g, pan=0): [put(at + k * R.uniform(.03, .07), crack(), g * R.uniform(.4, 1), pan, .8) for k in range(n)]
+sub = np.sin(2 * np.pi * 31 * t + 2 * np.sin(2 * np.pi * .11 * t)) * (.6 + .4 * np.sin(2 * np.pi * .23 * t)); put(0, sub * curve(t, [(0, .5), (10, .7), (20, .6), (30, .8), (44, 1), (52, .6), (65, 1.1), (73.2, 1.2), (73.3, 0), (78, 0), (79, .6), (87, 1), (87.4, 0), (90, 0)]), .13, 0, .1)
+put(.9, moan(2.2, 118), .10, .6, 1.4); put(1.5, bp(nz(.7), 1500, 4200) * env(.7, .3, .3), .04, .7, .8)  # the window
+put(12.4, breath(1.3, 260, 900), .22, .6, .3); put(13.9, breath(1.2, 220, 800), .2, .6, .3)  # her, by the lens
+bone(17.6, 6, .3); put(17.85, moan(1.0, 92), .14, 0, 1.4)  # its head turns
+put(28.6, moan(1.6, 104), .16, -.6, 1.6)  # the shadow lets go of the wall
+put(35.8, moan(3.6, 74), .2, 0, 1.4); bone(37.4, 9, .22)
+bone(48.5, 7, .3, .3); put(48.62, moan(.75, 82), .34, .25, .8); put(48.62, thud(41, .7), .5, 0, .3)  # it bends down to look
+put(59.8, moan(1.2, 131), .13, 0, 1.6)  # the photograph
+for k, at in enumerate((81.0, 82.2)): put(at, moan(1.1, 88 - 6 * k), .1, -.2, 1.5)
+put(86.7, rise(.88), .5, 0, .2); put(87.7, sum(strings(.95, f, 1.4, 9) for f in (98, 104, 139)) / 3 * env(.95, .004, .15), .7, 0, .3)
+
 ir = R.standard_normal((int(2.4 * SR), 2)) * np.exp(-tm(2.4) * 3)[:, None]; ir = np.stack([lp(ir[:, i], 3200) for i in (0, 1)], 1); ir /= np.sqrt((ir ** 2).sum(0))
 rev = np.stack([fftconvolve(wet[:, i], ir[:, i])[:N] for i in (0, 1)], 1)
 gate = curve(tm(D), [(0, 1), (73.27, 1), (73.55, .5), (73.8, 0), (78, 0), (78.05, 1), (90, 1)])

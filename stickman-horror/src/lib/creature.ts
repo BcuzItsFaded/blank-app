@@ -8,10 +8,10 @@ import type {Ctx} from './stage';
 export const jerk = (t: number, hz = 10) => { const k = Math.floor(t * hz); return (k + (hash(k, 3) > 0.72 ? 0.9 : 0)) / hz; };
 export const snap = (t: number, seed: number, hz = 2.6) => { const k = Math.floor(t * hz); return (hash(k, seed) - 0.5) * 2; };
 
-export type Crawl = {x: number; y: number; face: number; up: number; d: number; t: number; s?: number; seed: number; sil?: string; headRot?: number; look?: Partial<Face>; low?: number; hands?: (P | null)[]; bare?: boolean};
+export type Crawl = {x: number; y: number; face: number; up: number; d: number; t: number; s?: number; seed: number; sil?: string; headRot?: number; look?: Partial<Face>; low?: number; hands?: (P | null)[]; bare?: boolean; hide?: number[]; headFn?: (c: Ctx, x: number, y: number, r: number, rot: number, sil?: string) => void};
 /** four-limbed crawler. up=+1 floor, -1 ceiling. Hands plant in world space, elbows ride above the spine */
 export const drawCrawler = (c: Ctx, o: Crawl) => {
-  const s = o.s ?? 1, F = o.face, sil = o.sil, low = o.low ?? 1, ink = (k: number, i: number): Ink => ({fill: rgb(mix(HIDE, [8, 8, 12], k)), line: '#050507', lw: 2.6, hi: rgb([150, 162, 176], 0.5 - k * 0.4), seed: o.seed * 13 + i, sil});
+  const s = o.s ?? 1, F = o.face, sil = o.sil, low = o.low ?? 1, ink = (k: number, i: number): Ink => ({fill: rgb(mix(o.hide ?? HIDE, [8, 8, 12], k)), line: '#050507', lw: 2.6, hi: rgb([150, 162, 176], 0.5 - k * 0.4), seed: o.seed * 13 + i, sil});
   const W = (x: number, y: number): P => ({x: o.x + x * F * s, y: o.y - y * o.up * s}), St = 250, bob = Math.sin((o.d / St) * 12.5) * 9;
   const chest = W(72, 128 * low + bob), hip = W(-84, 146 * low - bob), mid = W(-6, 176 * low + bob * 0.4);
   const legs = [{r: chest, h: 150, o: 0}, {r: chest, h: 78, o: 0.52}, {r: hip, h: -70, o: 0.74}, {r: hip, h: -160, o: 0.27}];
@@ -27,7 +27,7 @@ export const drawCrawler = (c: Ctx, o: Crawl) => {
   const nk = W(118, 122 * low + bob * 1.4), hd = W(150, 112 * low + bob * 1.6); limb(c, [chest, nk, hd], 17 * s, 13 * s, ink(0, 11), 0.35, 0.3);
   draw(0, 0); draw(2, 0);
   if (!o.bare) drawScarf(c, W(100, 128 * low + bob), F, 0.55, o.t, o.seed, 1, sil, 0.95 * s);
-  drawHead(c, hd.x, hd.y, 35 * s, (o.headRot ?? 0) + (o.up < 0 ? Math.PI : 0), {...face0, mut: 1, turn: F * 0.5, ...o.look}, o.seed, sil);
+  if (o.headFn) o.headFn(c, hd.x, hd.y, 35 * s, (o.headRot ?? 0) + (o.up < 0 ? Math.PI : 0), sil); else drawHead(c, hd.x, hd.y, 35 * s, (o.headRot ?? 0) + (o.up < 0 ? Math.PI : 0), {...face0, mut: 1, turn: F * 0.5, ...o.look}, o.seed, sil);
   return {hd, chest, hip};
 };
 /** free limb with n joints, for things that reach out of the dark */

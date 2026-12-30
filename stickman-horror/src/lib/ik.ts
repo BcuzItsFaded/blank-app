@@ -22,6 +22,8 @@ export const chain = (root: P, end: P, lens: number[], poles: number[]): P[] => 
   return p;
 };
 
+/** vol > 0 gives limbs a shaded underside */
+export const style = {vol: 0};
 export type Ink = {fill: string; line: string; lw: number; hi?: string; seed: number; sil?: string; rough?: number};
 const samplePath = (pts: P[], round: number) => {
   const o: P[] = []; const L = (a: P, b: P, k: number) => ({x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k});
@@ -48,6 +50,7 @@ export const limb = (c: Ctx, pts: P[], w0: number, w1: number, ink: Ink, round =
   c.arc(s[0].x, s[0].y, w0 / 2, Math.atan2(b[0].y - s[0].y, b[0].x - s[0].x), Math.atan2(a[0].y - s[0].y, a[0].x - s[0].x), true); c.closePath();
   if (ink.sil) { c.fillStyle = ink.sil; c.fill(); return; }
   c.strokeStyle = ink.line; c.lineWidth = ink.lw * 2; c.lineJoin = 'round'; c.stroke(); c.fillStyle = ink.fill; c.fill();
+  if (style.vol && w0 > 5.5 && w0 < 45) { c.beginPath(); for (let i = 0; i <= n; i++) { const w = (w0 + (w1 - w0) * (i / n)) / 2, x = s[i].x * 2 - m[i].x, y = s[i].y * 2 - m[i].y; i ? c.lineTo(x, y) : c.moveTo(x, y); void w; } c.strokeStyle = `rgba(5,6,18,${0.5 * style.vol})`; c.lineCap = 'butt'; c.lineWidth = Math.min(w0, w1) * 0.46; c.stroke(); c.lineCap = 'round'; }
   if (ink.hi) { c.beginPath(); m.forEach((p, i) => (i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y))); c.strokeStyle = ink.hi; c.lineWidth = clamp(w0 * 0.16, 0.8, 5); c.stroke(); }
 };
 /** long-fingered hand. ang = pointing direction, curl in radians per knuckle */
