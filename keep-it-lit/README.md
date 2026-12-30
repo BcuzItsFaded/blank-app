@@ -27,3 +27,12 @@ Shots are in `src/shots2.js`, the score in `soundtrack2.py`. Render with `EP=2` 
 ## Episode 3: "Shadow for Sale"
 
 It follows straight on from episode 2. Shots are in `src/shots3.js` (which also uses `shots2.js`), the score in `soundtrack3.py`. Render with `EP=3`.
+
+## Make a new short with the same monster
+
+1. Copy `src/shots_template.js` to `src/shots_<name>.js` and `soundtrack_template.py` to `soundtrack_<name>.py`.
+2. Write the shots and sounds. Set `DURATION` and `CUT` in the shot file and `LENGTH` in the score to match.
+3. Preview frames: `EP=_<name> node render.mjs stills out 1 3 5`
+4. Build: `./make.sh _<name>`
+
+Try the starter as it is: `./make.sh _template`.
