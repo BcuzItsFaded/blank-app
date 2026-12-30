@@ -52,7 +52,7 @@ export const cower = (t: number, tremble = 1) => {
   return {hip: 17, l: {lean: 0.3 + b * 0.015, curve: 0.35, tilt: 0.12, hdx: 4 + n(1), hdy: b * 1.4 + n(2), fl: {x: 58, y: 0}, fr: {x: 46, y: 0}, hl: {x: 50 + n(3), y: 38 + n(5)}, hr: {x: 44 + n(4), y: 46 + n(6)}, elbow: 1} as Local};
 };
 
-export type DrawOpt = {seed: number; sil?: string; wind?: number; t?: number; back?: boolean; scarf?: boolean; floor?: number; hideNear?: boolean; skin?: number[]; shirt?: number[]; onHead?: (c: Ctx, x: number, y: number, r: number, rot: number, turn: number) => void; onHand?: (c: Ctx, w: P) => void};
+export type DrawOpt = {seed: number; sil?: string; wind?: number; t?: number; back?: boolean; scarf?: boolean; floor?: number; hideNear?: boolean; legs?: boolean; skin?: number[]; shirt?: number[]; onHead?: (c: Ctx, x: number, y: number, r: number, rot: number, turn: number) => void; onHand?: (c: Ctx, w: P) => void};
 /** resolves IK and paints the figure; returns joints for attachments */
 export const drawHuman = (c: Ctx, p: Pose, o: DrawOpt) => {
   const m = p.mut, B = bones(m), F = p.face, col = mix(o.skin ?? SKIN, HIDE, smooth(m)), lw = 3, sil = o.sil, sd = o.seed;
@@ -70,10 +70,10 @@ export const drawHuman = (c: Ctx, p: Pose, o: DrawOpt) => {
     limb(c, [an, {x: an.x + Math.cos(fa) * F * (17 + m * 16), y: an.y + 2 + Math.sin(fa) * (17 + m * 16)}], 7.5, 5, ink(k, s + 5)); return kn;
   };
   if (o.floor !== undefined && !sil) for (const q of [p.fl, p.fr]) { const h = clamp(1 - (o.floor - q.y) / 60); c.fillStyle = `rgba(0,0,4,${0.5 * h})`; c.beginPath(); c.ellipse(q.x + 6 * F, o.floor + 3, 26 - 6 * (1 - h), 5.5, 0, 0, TAU); c.fill(); }
-  arm(p.hr, 0.34, 1, p.hb); leg(p.fr, 0.34, 2, p.fra);
+  arm(p.hr, 0.34, 1, p.hb); if (o.legs !== false) leg(p.fr, 0.34, 2, p.fra);
   limb(c, [hip, mid, sh], o.shirt ? 22 : 13, o.shirt ? 25 : 19 + m * 5, o.shirt ? cloth(0, 3) : ink(0, 3), 0.4);
   if (m > 0.4 && !sil) { c.strokeStyle = rgb([150, 156, 166], 0.4 * m); c.lineWidth = 1.8; for (let i = 0; i < 5; i++) { const k = 0.2 + i * 0.16, q = {x: lerp(mid.x, sh.x, k), y: lerp(mid.y, sh.y, k)}; c.beginPath(); c.moveTo(q.x - 8, q.y + 2); c.quadraticCurveTo(q.x, q.y - 4, q.x + 8, q.y + 2); c.stroke(); } }
-  leg(p.fl, 0, 4, p.fla);
+  if (o.legs !== false) leg(p.fl, 0, 4, p.fla);
   limb(c, [sh, neck, {x: (neck.x + hd.x) / 2, y: (neck.y + hd.y) / 2}], 9 + m * 3, 8 + m * 2, ink(0, 6), 0.35, m * 0.25);
   drawHead(c, hd.x, hd.y, hr, ha * F, {...p.look, back: o.back, skin: o.skin}, sd, sil); if (!sil) o.onHead?.(c, hd.x, hd.y, hr, ha * F, p.look.turn);
   if (o.scarf !== false) drawScarf(c, {x: lerp(sh.x, neck.x, 0.35), y: lerp(sh.y, neck.y, 0.35) - 3}, F, o.wind ?? 0, o.t ?? 0, sd, m, sil);
