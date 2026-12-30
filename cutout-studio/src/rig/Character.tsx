@@ -141,7 +141,7 @@ export const Character: React.FC<{ s: Spec; p: Pose; time: number }> = ({ s, p, 
   const leg = (side: number) => {
     const up = w === undefined ? 0 : Math.max(0, side * step) * 26;
     return (
-      <g key={side} transform={`translate(${side * 34 + (w === undefined ? 0 : turn * up * 0.7)} ${-up})`}>
+      <g key={side} transform={`translate(${side * (34 + Number(p.flags?.wide ?? 0) * 34) + (w === undefined ? 0 : turn * up * 0.7)} ${-up}) translate(0 -76) rotate(${-side * Number(p.flags?.wide ?? 0) * 15}) translate(0 76)`}>
         <Cut d={rect(-27, -86, 54, 76)} fill={s.pants} lift={3} />
         <path d="M6,-80 V-38 M-24,-34 H24 M-22,-58 q8,5 14,1" stroke={INKY} strokeOpacity={0.24} strokeWidth={3.5} fill="none" />
         <Cut d={`M-30,0 Q-32,-26 ${turn * 8},-28 Q32,-26 ${34 + Math.max(0, turn) * 12},0z`} fill={s.shoes} lift={3} transform={turn < 0 ? "scale(-1 1)" : undefined} />

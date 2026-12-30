@@ -15,6 +15,8 @@ import { totalFrames as ep8Frames } from "./episodes/ep8/beats";
 import { totalFrames as ep9Frames } from "./episodes/ep9/beats";
 import { totalFrames as snapFrames } from "./episodes/snap/beats";
 import { Snap } from "./episodes/snap/Snap";
+import { totalFrames as ep25Frames } from "./episodes/ep25/beats";
+import { Ep25, Thumbnail25 } from "./episodes/ep25/Ep25";
 import { totalFrames as ep24Frames } from "./episodes/ep24/beats";
 import { Ep24, Thumbnail24 } from "./episodes/ep24/Ep24";
 import { totalFrames as ep23Frames } from "./episodes/ep23/beats";
@@ -60,6 +62,8 @@ const wide = { width: 1920, height: 1080 }, tall = { width: 1080, height: 1920 }
 export const Root: React.FC = () => (
   <>
     <Composition id="SnapTall" component={Snap} durationInFrames={snapFrames} fps={FPS} {...tall} />
+    <Composition id="Ep25Wide" component={Ep25} durationInFrames={ep25Frames} fps={FPS} {...wide} />
+    <Composition id="Ep25Tall" component={Ep25} durationInFrames={ep25Frames} fps={FPS} {...tall} />
     <Composition id="Ep24Wide" component={Ep24} durationInFrames={ep24Frames} fps={FPS} {...wide} />
     <Composition id="Ep24Tall" component={Ep24} durationInFrames={ep24Frames} fps={FPS} {...tall} />
     <Composition id="Ep23Wide" component={Ep23} durationInFrames={ep23Frames} fps={FPS} {...wide} />
@@ -112,6 +116,8 @@ export const Root: React.FC = () => (
     <Still id="Banner" component={Banner} width={2560} height={1440} />
     <Still id="ProfileFace" component={Profile} width={1600} height={1600} />
     <Still id="ProfileCrew" component={Profile} defaultProps={{ crew: true }} width={1600} height={1600} />
+    <Still id="Thumb25Wide" component={Thumbnail25} width={1280} height={720} />
+    <Still id="Thumb25Tall" component={Thumbnail25} {...tall} />
     <Still id="Thumb24Wide" component={Thumbnail24} width={1280} height={720} />
     <Still id="Thumb24Tall" component={Thumbnail24} {...tall} />
     <Still id="Thumb23Wide" component={Thumbnail23} width={1280} height={720} />
