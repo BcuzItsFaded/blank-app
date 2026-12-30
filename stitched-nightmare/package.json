@@ -1,0 +1,27 @@
+{
+  "name": "stitched-nightmare",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "sheet": "node scripts/sheet.mjs",
+    "render": "node scripts/render.mjs StitchedNightmare-9x16 out/stitched-nightmare-9x16.mp4",
+    "render:wide": "node scripts/render.mjs StitchedNightmare-16x9 out/stitched-nightmare-16x9.mp4"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.552",
+    "@remotion/cli": "^4.0.552",
+    "@remotion/renderer": "^4.0.552",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.552",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.33",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2"
+  }
+}

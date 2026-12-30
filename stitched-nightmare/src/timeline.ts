@@ -1,0 +1,13 @@
+import { ShotDef } from './engine/shot';
+import { s1 } from './shots/s1_eye';
+import { s2 } from './shots/s2_bedroom';
+import { s3 } from './shots/s3_wrist';
+import { s4 } from './shots/s4_corridor';
+import { s5 } from './shots/s5_mender';
+import { s6 } from './shots/s6_run';
+import { s7 } from './shots/s7_chest';
+export const FPS = 24;
+export const SHOTS: ShotDef[] = [s1, s2, s3, s4, s5, s6, s7];
+export const STARTS = SHOTS.map((_, i) => SHOTS.slice(0, i).reduce((a, s) => a + s.steps, 0));
+export const TOTAL_STEPS = SHOTS.reduce((a, s) => a + s.steps, 0);
+export const locate = (step: number) => { let i = SHOTS.length - 1; while (i > 0 && step < STARTS[i]) i--; return { i, s: step - STARTS[i] }; };

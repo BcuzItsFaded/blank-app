@@ -1,0 +1,24 @@
+import * as THREE from 'three';
+import { Shot, mist, spot } from '../engine/shot';
+import { Thread, v } from '../engine/geo';
+import { h1, jit, key, n1, smooth } from '../engine/noise';
+import { Corridor } from '../rigs/Corridor';
+import { Girl, REST, gait } from '../rigs/Girl';
+import { Mender } from '../rigs/Mender';
+/** THE RUN */
+export const s6 = { id: 'run', steps: 42, build(): Shot {
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x030203); sc.fog = new THREE.FogExp2(0x0c0a0d, 0.07); const C = new Corridor(); sc.add(C.G); C.ps.forEach(({ p }, i) => p.set(0, -0.3, i, 1, 0)); const M = new Mender(v(0, 0, -6)); sc.add(M.G); const g = new Girl(); g.addTo(sc);
+  sc.add(new THREE.HemisphereLight(0x4a5a72, 0x2a120e, 0.55)); const f = spot(sc, 0xffbe84, 70, v(1.3, 2.6, 4.5), v(0, 1.2, 0), 0.6, 0.9), rim = spot(sc, 0x86a8dc, 90, v(0, 3.4, -9), v(0, 1.5, -1), 0.6, 1, false), red = spot(sc, 0xff3020, 40, v(0, 0.4, 0), v(0, 1.8, -4), 0.9, 1, false); const fog = mist(sc, 10, v(1.1, 0.3, 4), v(0, 0.3, -2), 2.2, 0xa09aa0, 0.08);
+  const faceL = spot(sc, 0xffd2a0, 30, v(0.4, 1.4, 1), v(0, 2.7, -3), 0.4, 1, false);
+  const th = new Thread(26, 2.4, 0.0125, 0xa01f24); th.g = -2; sc.add(th.mesh); let z = 0; const Z = (t: number) => key(t, [[-0.5, -4.4], [3.5, 0.9]]);
+  return { scene: sc, aoR: 0.18,
+    pose(s) { const t = s / 12, P = REST(); z = -3.6 + 1.25 * t - 0.5 * smooth(2.4, 3.2, t); const ph = t * 2.5, G = gait(ph, 0.3, 0.24, 0.7); const yk = smooth(2.45, 2.75, t);
+      P.z = z; P.fl = G.fl; P.fr = G.fr; P.fpl = G.fpl * 1.3; P.fpr = G.fpr * 1.3; P.hipY = G.hip + 0.04 * Math.abs(G.sw) - 0.03 * yk; P.lean = 0.32 - 0.5 * yk; P.side = 0.09 * G.sw; P.twist = 0.18 * G.sw + 0.35 * yk; P.skirt = v(0.1 * G.sw, -0.9, -0.45 + 0.5 * yk); P.hl = v(0.52, 1.2 + 0.05 * G.sw, -0.32).lerp(v(0.5, 1.42, -0.5), yk); P.pl = v(0.4, 1, 0.3); P.hr = v(-0.3, 0.98 + 0.16 * G.sw, 0.3 - 0.35 * G.sw).lerp(v(-0.5, 1.25, 0.5), yk); P.hPitch = -0.16 - 0.15 * yk; P.hYaw = 0.12 * Math.sin(t * 5) + key(t, [[0.9, 0], [1.15, 0.9], [1.5, 0.9], [1.75, 0]]); P.hRoll = 0.1 * G.sw; P.gx = 0.2 * Math.sin(t * 6); P.gy = 0.1; P.spinL = t * 2; P.open = 0.8 + 0.2 * Math.sin(t * 9); P.brow = 1.3; P.mw = 0.5; P.curve = -0.1; P.tremble = 1.4; P.breath = Math.sin(t * 12); P.cut = key(t, [[0.3, 0], [3.2, 0.62]]); g.pose(P, s);
+      // creature: hands and feet planted alternately on both walls, body slung between, head turned over
+      const mz = key(t, [[0, -6.4], [2.5, -3.4], [3.4, -2.3]]), rate = 0.95, W = 1.2; const pl = (o: number, off: number) => { const c = mz + off; const q = (c / rate + o) % 1, p = ((q % 1) + 1) % 1; return c + (p < 0.35 ? (p / 0.35 - 0.5) : (0.5 - (p - 0.35) / 0.65)) * rate * 0.8; }; const by = 2.98 + 0.12 * Math.sin(t * 9), ch = v(0.1 * Math.sin(t * 7), by, mz), hip = v(-0.12 * Math.sin(t * 7), by + 0.35, mz - 1.0), nk = v(0.12 * Math.sin(t * 7), by - 0.12, mz + 0.42);
+      const rc = smooth(2.5, 3.3, t); const arm = (k: number) => { const hz = pl(k > 0 ? 0 : 0.5, 0.75), hy = 1.5 + 0.9 * (k > 0 ? 1 : 0.4); const end = v(k * W, hy, hz).lerp(v(k * 0.55, 1.55, z + 0.05), rc); return [ch.clone().add(v(k * 0.2, 0.05, 0)), v(k * 0.75, by + 1.05, mz + 0.05), v(k * 1.15, hy + 0.55, (hz + mz) / 2 + 0.2), end]; }; const leg = (k: number) => { const fz = pl(k > 0 ? 0.5 : 0, -1.2); return [hip.clone().add(v(k * 0.12, 0, 0)), v(k * 0.6, by + 1.2, mz - 1.2), v(k * 1.0, 1.4, mz - 1.4), v(k * W, 0.9, fz)]; };
+      M.pose({ bones: [arm(1), arm(-1), leg(1), leg(-1), [nk, ch, hip]], head: nk.clone().add(v(0, 0.12, 0.28)), hq: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.1 + jit(s, 3, 0.05), 0.1 * Math.sin(t * 6), key(t, [[0, 2.6], [1.3, 2.9], [1.6, 0.6], [3.4, -0.3]]) + jit(s, 4, 0.06))), build: 1, open: 0.85 + 0.15 * Math.sin(t * 8), spin: t * 6, curl: 0.25, spread: 1.3, aim: [v(-0.5 * rc - 0.05, 0.3 - rc * 0.6, 1), v(0.5 * rc + 0.05, 0.3 - rc * 0.6, 1)] }, s);
+      th.pins.set(0, g.world(g.wristL.clone())); th.pins.set(26, v(0.2, by - 0.2, Math.max(mz + 0.4, z - 3.5))); f.position.z = z + 4.6; f.target.position.z = z; red.position.z = z - 0.5; faceL.position.z = z + 0.2; faceL.target.position.set(0, by, mz); red.target.position.z = mz; f.intensity = 70 * (h1(Math.floor(s / 1.5), 91) > 0.8 ? 0.5 : 1); fog(s); },
+    start() { g.start(); M.start(); th.init(th.pins.get(0)!, th.pins.get(26)!, 4); }, sim(s) { g.sim(s); M.sim(s); th.seg = 1; th.sim(s); }, draw() { g.draw(); M.draw(); th.draw(); },
+    camera(s, wide) { const t = s / 12; const q = z; return { pos: v(-0.3 + 0.2 * Math.sin(t * 1.5) + jit(s, 7, 0.02), 0.6 + jit(s, 8, 0.02), q + (wide ? 3.8 : 5.0) - 0.2 * t), at: v(0.02, wide ? 1.6 : 1.85, q - 0.6), fov: 42, roll: 0.05 * Math.sin(t * 3), look: { focus: (wide ? 3.8 : 5.0) - 0.2 * t, aperture: 20, exposure: 1.2 } }; } };
+} };
