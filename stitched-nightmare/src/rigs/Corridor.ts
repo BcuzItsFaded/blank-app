@@ -21,11 +21,11 @@ export class Portrait {
 /** long felt hand that inches along a wall */
 export class ShadowHand {
   G = new THREE.Group(); F: DynTube[] = []; arm: DynTube; palm: THREE.Mesh;
-  constructor(public x: number) { const m = cloth(tex.felt(6), 0x070606, { fuzz: 0.5 }); for (let i = 0; i < 7; i++) { const t = new DynTube(16, 8, m, 1, 3); this.F.push(t); this.G.add(t.mesh); } this.arm = new DynTube(30, 10, m, 1, 8); this.G.add(this.arm.mesh); this.palm = ball(0.05, 0.24, 0.27, m, 0.4, 0.1, 3); this.G.add(this.palm); }
+  constructor(public x: number) { const m = cloth(tex.felt(6), 0x070606, { fuzz: 0.5 }); for (let i = 0; i < 7; i++) { const t = new DynTube(16, 8, m, 1, 3); this.F.push(t); this.G.add(t.mesh); } this.arm = new DynTube(30, 10, m, 1, 8); this.G.add(this.arm.mesh); this.palm = ball(0.05, 0.3, 0.34, m, 0.4, 0.1, 3); this.G.add(this.palm); }
   set(z: number, y: number, step: number, k: number) {
     this.G.visible = k > 0.01; const x = this.x, c = v(x, y + 0.04 * n1(step * 0.4, 2), z); this.palm.position.copy(c);
     this.arm.set(soften([c, v(x, y + 0.45 + 0.1 * Math.sin(step * 0.3), z - 1.3), v(x, y - 0.2, z - 2.8), v(x, y + 0.5, z - 5)], 30, 6), (u) => 0.085 + 0.03 * u, v(1, 0, 0), 0.35);
-    this.F.forEach((t, i) => { const a = lerp(-1.75, 1.75, i / 6), st = 0.55, ph = z / st + i * 0.37, pl = (Math.floor(ph) - ph + Math.min(1, ((ph % 1) + 1) % 1 * 3) - 0.1) * st * 0.8, L = 0.85 - 0.22 * Math.abs(a) / 1.75; const tip = v(x, y + Math.sin(a) * L, z + Math.cos(a) * L + pl * 0.8), mid = c.clone().lerp(tip, 0.5).add(v(0, Math.sin(a + 0.9) * 0.2, 0.18 * Math.cos(a) + 0.08)); t.set(soften([c, mid, tip], 16, 2), (u) => 0.055 * (1 - 0.75 * u) + 0.012 * Math.exp(-(((u - 0.5) / 0.08) ** 2)), v(1, 0, 0), 0.4); });
+    this.F.forEach((t, i) => { const a = lerp(-1.75, 1.75, i / 6), st = 0.55, ph = z / st + i * 0.37, pl = (Math.floor(ph) - ph + Math.min(1, ((ph % 1) + 1) % 1 * 3) - 0.1) * st * 0.8, L = 1.15 - 0.22 * Math.abs(a) / 1.75; const tip = v(x, y + Math.sin(a) * L, z + Math.cos(a) * L + pl * 0.8), mid = c.clone().lerp(tip, 0.5).add(v(0, Math.sin(a + 0.9) * 0.2, 0.18 * Math.cos(a) + 0.08)); t.set(soften([c, mid, tip], 16, 2), (u) => 0.075 * (1 - 0.75 * u) + 0.012 * Math.exp(-(((u - 0.5) / 0.08) ** 2)), v(1, 0, 0), 0.4); });
   }
 }
 export class Corridor {

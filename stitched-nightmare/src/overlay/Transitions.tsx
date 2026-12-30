@@ -42,7 +42,7 @@ export const Transitions = ({ step }: { step: number }) => {
     <defs>
       <pattern id="ply" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="26" height="26" fill="#651a1e" /><rect width="7" height="26" fill="#2c080b" /><rect x="13" width="5" height="26" fill="#7d2a2a" /></pattern>
       {[-1, 1].map((k) => <pattern key={k} id={`burl${k}`} width="640" height="640" patternUnits="userSpaceOnUse" patternTransform={`rotate(${k * 2})`}><image href={T.burl} width="640" height="640" /><rect width="640" height="640" fill={k < 0 ? '#8f6248' : '#7a4c3a'} style={{ mixBlendMode: 'multiply' }} /></pattern>)}
-      <pattern id="felt" width="560" height="560" patternUnits="userSpaceOnUse"><image href={T.felt} width="560" height="560" /><rect width="560" height="560" fill="#1d1a1b" style={{ mixBlendMode: 'multiply' }} /></pattern>
+      <pattern id="felt" width="560" height="560" patternUnits="userSpaceOnUse"><image href={T.felt} width="560" height="560" /><rect width="560" height="560" fill="#4a4040" style={{ mixBlendMode: 'multiply' }} /></pattern>
       <linearGradient id="shL"><stop offset="0" stopColor="#000" stopOpacity="0.75" /><stop offset="0.8" stopColor="#000" stopOpacity="0.12" /><stop offset="1" stopColor="#000" stopOpacity="0.5" /></linearGradient>
       <linearGradient id="shR" x1="1" x2="0"><stop offset="0" stopColor="#000" stopOpacity="0.8" /><stop offset="0.8" stopColor="#000" stopOpacity="0.2" /><stop offset="1" stopColor="#000" stopOpacity="0.55" /></linearGradient>
       <filter id="sh" x="-10%" y="-5%" width="120%" height="110%"><feDropShadow dx="0" dy="6" stdDeviation="16" floodColor="#000" floodOpacity="0.85" /></filter>
