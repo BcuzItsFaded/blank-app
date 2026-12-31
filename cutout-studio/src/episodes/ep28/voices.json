@@ -12,8 +12,8 @@
   "bleeps": [],
   "start": 0.167,
   "end": 0.917,
-  "gain": 1.466,
-  "mouth": "XXOAOEOOEFMXXXXXXXXXXXX"
+  "gain": 1.483,
+  "mouth": "XXOAOFOOEFMXXXXXXXXXXXX"
  },
  "m02": {
   "file": "ep28/vo/m02.mp3",
@@ -21,7 +21,7 @@
   "start": 0.167,
   "end": 1.333,
   "gain": 1.25,
-  "mouth": "XXOOBFOAAOOAOFEFXXXXXXXXXXXX"
+  "mouth": "XXOOEFOAAOBAOFEFXXXXXXXXXXXX"
  },
  "r01": {
   "file": "ep28/vo/r01.mp3",
