@@ -426,10 +426,10 @@
  "r02": {
   "file": "ep32/vo/r02.mp3",
   "bleeps": [],
-  "start": 0.083,
-  "end": 0.583,
-  "gain": 1.239,
-  "mouth": "XOOAAFEXXXXXXXXXXXXXXXX"
+  "start": 0.167,
+  "end": 1.083,
+  "gain": 1.058,
+  "mouth": "XXAAEOAOOMAOMXXXXXXXXXX"
  },
  "r03": {
   "file": "ep32/vo/r03.mp3",
@@ -452,8 +452,8 @@
   "bleeps": [],
   "start": 0.083,
   "end": 4.167,
-  "gain": 1.287,
-  "mouth": "XOAABAAFOABMEXXXOOMOAABOOBEMMMOMMMXFEXXXXXOOAOOMAMXXXXXX"
+  "gain": 1.28,
+  "mouth": "XAABEAABEFABEFXXXOOMAABAOBBMBOOMOMXFEXXXXXOAOBOOABXXXXX"
  },
  "r06": {
   "file": "ep32/vo/r06.mp3",
