@@ -18,6 +18,7 @@ npm run render:swing  # The Empty Swing, 1080x1920 with sound
 npm run sound:swing   # rebuild public/swing.mp3
 npm run cover:swing   # the thumbnail
 npm run render:crow   # The Scarecrow Counts (also sound:crow, cover:crow)
+npm run vhs:crow      # the worn-VHS version of it (scripts/vhs.py; needs opencv-python-headless)
 ```
 
 Set `CHROME=/path/to/chrome-headless-shell` to use an existing browser.
