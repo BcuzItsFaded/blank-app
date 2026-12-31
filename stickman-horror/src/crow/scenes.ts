@@ -152,3 +152,13 @@ export const c8 = (g: G) => {
 export const thumb = (g: G) => { const h = {x: 40, y: -150}; field({...g, t: 2.2}, {x: 80, y: -250, z: 1.55}, {fore: false, amb: [38, 45, 62], crows: (c) => { pole(c, 270, PY - 40, PS * 1.05, 2.2); }, act: (c) => { crow(c, -120, RX - 4, 1.42, 2.2, 5, {tilt: 0.24, lean: 0.07, rip: 0.25, hands: [{x: -92, y: -176}, {x: 62, y: -232}], angs: [1.3, 0.9]}); drawHuman(c, stand(-10, 2.2, 1, 0.7, {lx: 0.4, ly: -0.3, mouth: 0.4}, {hl: {x: 52, y: 14}}), as('drv', {seed: 2, t: 2.2, floor: RX, onHand: (k, q) => { h.x = q.x; h.y = q.y; torch(k, q.x + 9, q.y, -0.75, 1, 1); }})); }, light: (l) => { l.point(-60, -260, 420, [196, 200, 210], 1.05).point(0, -100, 260, [196, 200, 210], 0.6); beam(l, {x: h.x + 26, y: h.y - 22}, 270, -400, 90, 1); }}); };
 void [STRAW, fog, motes, withCam, row];
 export type {Cam};
+
+/** viral thumbnail: its mouth opens behind the driver, whose white head sits in the dark of it. Everything that matters is inside the 3:4 grid crop */
+export const thumbViral = (g: G) => {
+  const c = g.ctx, X = 540, Y = 690, R = 400; c.fillStyle = '#07060a'; c.fillRect(0, 0, g.W, g.H); glow(c, X, Y, 1200, '150,24,26', 0.55); glow(c, X, Y - 60, 900, '196,160,108', 0.4);
+  sackHead(c, X, Y, R, 0.07, 1.3, 5, {rip: 1}); vig(g, 540, 860, 520, 1300, 0.85);
+  const q = c.createLinearGradient(0, 1250, 0, 1920); q.addColorStop(0, 'rgba(3,2,6,0)'); q.addColorStop(1, 'rgba(3,2,6,.9)'); glow(c, 540, 1180, 330, '190,210,240', 0.3);
+  bust(c, 'drv', 540, 1165, 172, {fear: 1, mouth: 1, turn: 0, lx: 0, ly: -0.75}, 4, -0.05);
+  for (const s of [-1, 1]) strawHand(c, {x: 540 + s * 470, y: 1500}, s < 0 ? -0.62 : Math.PI + 0.62, 400, 0.24, s * 0.16, 70 + s, 46);
+  c.fillStyle = q; c.fillRect(0, 1250, g.W, g.H - 1250);
+};
