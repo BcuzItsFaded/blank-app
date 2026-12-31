@@ -1,7 +1,7 @@
 """Shared sound kit: everything is synthesised, nothing is sampled. put(at, sound, gain, pan, reverb)."""
-import numpy as np, subprocess, sys, wave
+import numpy as np, os, subprocess, sys, wave
 from scipy.signal import butter, sosfilt, fftconvolve
-SR, D = 48000, 90.0; N = int(SR * D); R = np.random.default_rng(7)
+SR, D = 48000, float(os.environ.get('DUR', 90)); N = int(SR * D); R = np.random.default_rng(7)
 dry, wet = np.zeros((N, 2)), np.zeros((N, 2))
 tm = lambda d: np.arange(int(d * SR)) / SR
 nz = lambda d: R.standard_normal(int(d * SR))
@@ -49,4 +49,4 @@ def finish(out, mute=(), ends=90):
     mix = np.stack([sosfilt(butter(2, 28, 'high', fs=SR, output='sos'), mix[:, i]) for i in (0, 1)], 1); mix = np.tanh(mix * 1.7) * .89; mix[-int(.4 * SR):] *= np.linspace(1, 0, int(.4 * SR))[:, None]; tmp = out + '.wav'
     with wave.open(tmp, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-b:a', '256k', out], check=True); import os; os.remove(tmp)
-    for s in range(0, 90, 2): q = mix[s * SR:(s + 2) * SR]; print(s, '%.0f/%.2f' % (20 * np.log10(np.sqrt((q ** 2).mean()) + 1e-9), np.abs(q).max()), end=' ')
+    for s in range(0, int(D), 2): q = mix[s * SR:(s + 2) * SR]; print(s, '%.0f/%.2f' % (20 * np.log10(np.sqrt((q ** 2).mean()) + 1e-9), np.abs(q).max()), end=' ')

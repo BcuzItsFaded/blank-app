@@ -1,6 +1,6 @@
 import {P, TAU, clamp, hash, lerp, mix, noise, rgb, smooth} from './math';
 import {HIDE, SKIN, Face, drawHead, face0} from './head';
-import {Ink, hand, ik2, limb} from './ik';
+import {Ink, hand, ik2, limb, style} from './ik';
 import type {Ctx} from './stage';
 
 /** proportions never change, except through mut (the intentional transformation) */
@@ -106,6 +106,11 @@ export const drawHuman = (c: Ctx, p: Pose, o: DrawOpt) => {
     ln([at(0.1, R(0.1)), at(0.1, -R(0.1))], 1.5, dk(0.8)); for (let i = 0; i < 9; i++) ln([at(0.09, -7 + i * 1.8), at(0.01, -7 + i * 1.8)], 0.8, dk(0.6)); // ribbed hem
     ln([at(0.4, 3.4), at(0.38, -4), at(0.34, -4), at(0.36, 3.4), at(0.4, 3.4)], 1.3, dk(0.8)); ln([at(0.35, -3.6), at(0.2, -3.4), at(0.19, 3), at(0.35, 3.2)], 1.1, dk(0.65)); c.fillStyle = '#c9ccd2'; { const q = at(0.36, -0.4); c.beginPath(); c.arc(q.x, q.y, 1, 0, TAU); c.fill(); } // flap pocket
     for (const [k, w, l] of [[0.47, -9, 5], [0.56, -9, 7], [0.64, -9, 4], [0.5, 9, -2]]) ln([at(k, w), at(k - 0.03, w + l * 0.6), at(k - 0.02, w + l)], 1.1, dk(0.55));
+    if (style.rich) { // badge, drawstrings, side seam, folds, dirt
+      for (const w of [3, 8.4]) { const a0 = at(0.93, w), b0 = at(0.7 + w * 0.006, w + 0.6); ln([a0, b0], 1.7, dk(0.8)); ln([a0, b0], 0.8, '#d6d2c6'); c.fillStyle = '#d6d2c6'; c.beginPath(); c.arc(b0.x, b0.y, 1.1, 0, TAU); c.fill(); }
+      { const q = at(0.62, -3); c.beginPath(); c.arc(q.x, q.y, 3.3, 0, TAU); c.fillStyle = '#cfc6b2'; c.fill(); c.strokeStyle = '#08080b'; c.lineWidth = 0.9; c.stroke(); ln([{x: q.x - 1.6, y: q.y}, {x: q.x + 1.6, y: q.y}], 0.8, '#5a2226'); ln([{x: q.x, y: q.y - 1.6}, {x: q.x, y: q.y + 1.6}], 0.8, '#5a2226'); }
+      for (let i = 0; i < 7; i++) { const k = 0.14 + i * 0.12, s = i % 2 ? 1 : -1; ln([at(k, s * R(k) * 0.95), at(k + 0.035, s * R(k) * 0.45), at(k + 0.02, s * R(k) * 0.1)], 0.9, i % 3 ? dk(0.45) : st); } for (let i = 0; i < 12; i++) { const q = at(0.05 + hash(i, 21) * 0.5, (hash(i, 22) - 0.5) * 15); c.fillStyle = `rgba(52,38,24,${0.25 + hash(i, 23) * 0.35})`; c.beginPath(); c.ellipse(q.x, q.y, 0.6 + hash(i, 24) * 1.4, 0.5 + hash(i, 25), 0.4, 0, TAU); c.fill(); }
+    }
   } else if (o.pants && !sil) { limb(c, [{x: mid.x, y: mid.y}, {x: lerp(mid.x, sh.x, 0.8), y: lerp(mid.y, sh.y, 0.8)}], 25, 31, cloth(0, 3), 0.4); c.strokeStyle = 'rgba(6,4,12,.5)'; c.lineWidth = 1.5; for (let i = 0; i < 4; i++) { const k = 0.12 + i * 0.24, q = {x: lerp(hip.x, sh.x, k), y: lerp(hip.y, sh.y, k)}; c.beginPath(); c.moveTo(q.x - 9, q.y - 3 + hash(i, 5) * 5); c.quadraticCurveTo(q.x, q.y + 5, q.x + 8, q.y - 2); c.stroke(); } }
   if (m > 0.4 && !sil) { c.strokeStyle = rgb([150, 156, 166], 0.4 * m); c.lineWidth = 1.8; for (let i = 0; i < 5; i++) { const k = 0.2 + i * 0.16, q = {x: lerp(mid.x, sh.x, k), y: lerp(mid.y, sh.y, k)}; c.beginPath(); c.moveTo(q.x - 8, q.y + 2); c.quadraticCurveTo(q.x, q.y - 4, q.x + 8, q.y + 2); c.stroke(); } }
   if (o.legs !== false) leg(p.fl, 0, 4, p.fla);

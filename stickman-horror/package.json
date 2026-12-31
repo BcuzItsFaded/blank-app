@@ -14,6 +14,9 @@
     "sound:swing": "python3 scripts/swing_sound.py",
     "cover:swing": "remotion still src/index.ts SwingThumb out/the-empty-swing-cover.png",
     "vhs:crow": "python3 scripts/vhs.py out/the-scarecrow-counts.mp4 out/the-scarecrow-counts-vhs.mp4 16.6,26.75,28.45,42.72,64.6,77.85,86.45,87.75",
+    "sound:viral": "python3 scripts/viral_sound.py public/viral.mp3",
+    "render:viral": "remotion render src/index.ts CrowViral out/viral-clean.mp4 --crf=14",
+    "vhs:viral": "VHS_START=0.12 VHS_PEAK=0.6 python3 scripts/vhs.py out/viral-clean.mp4 out/the-scarecrow-counts-viral.mp4 1.00,1.88,11.75,19.55,21.25,27.03,37.67,45.55,51.46,52.70,56.35",
     "render:crow": "remotion render Crow-9x16 out/the-scarecrow-counts.mp4",
     "sound:crow": "python3 scripts/crow_sound.py",
     "cover:crow": "remotion still src/index.ts CrowThumb out/the-scarecrow-counts-cover.png"

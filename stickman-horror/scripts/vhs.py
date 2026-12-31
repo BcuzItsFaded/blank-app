@@ -12,7 +12,7 @@ SCAN = np.where(np.arange(FH) % 4 < 2, 1.03, .93).astype(np.float32)[:, None, No
 
 def tear(t, cues):
     """0..1: how badly the tape is tracking at time t."""
-    k = max(0, 1 - t / .7)                                        # the tape settling after PLAY
+    k = max(0, 1 - t / float(os.environ.get('VHS_START', .7)))                                        # the tape settling after PLAY
     for c in cues: k = max(k, 1 - abs(t - c - .06) / .22)
     return float(np.clip(k, 0, 1))
 
@@ -62,7 +62,7 @@ def sound(src, out, cues):
     for c in (0, *cues): h += z * .035 * np.exp(-((t - c - .1) / .12) ** 2)
     click = lambda at: np.where(t > at, np.exp(-np.clip(t - at, 0, 1) * 60) * np.sin(2 * np.pi * 140 * (t - at)), 0) * .35
     m = (m + (h + click(.03) + click(t[-1] - .12))[:, None]) * .93
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', 'alimiter=limit=0.82:level=0', out], input=m.astype(np.float32).tobytes(), check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', f"alimiter=limit={os.environ.get('VHS_PEAK', '0.82')}:level=0", out], input=m.astype(np.float32).tobytes(), check=True)
 
 def part(src, out, a, n, cues):
     p = reader(src, a, n); e = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{FW}x{FH}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'fast', '-crf', '20', '-maxrate', '6500k', '-bufsize', '13M', '-threads', '1', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out], stdin=subprocess.PIPE)

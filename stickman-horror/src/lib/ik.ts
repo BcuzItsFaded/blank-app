@@ -23,7 +23,7 @@ export const chain = (root: P, end: P, lens: number[], poles: number[]): P[] => 
 };
 
 /** vol > 0 gives limbs a shaded underside */
-export const style = {vol: 0};
+export const style = {/** rich: the plain white oval-headed stickman, in detailed clothes */ rich: false, vol: 0};
 export type Ink = {fill: string; line: string; lw: number; hi?: string; seed: number; sil?: string; rough?: number};
 const samplePath = (pts: P[], round: number) => {
   const o: P[] = []; const L = (a: P, b: P, k: number) => ({x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k});

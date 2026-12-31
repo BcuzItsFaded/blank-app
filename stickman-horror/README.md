@@ -18,6 +18,7 @@ npm run render:swing  # The Empty Swing, 1080x1920 with sound
 npm run sound:swing   # rebuild public/swing.mp3
 npm run cover:swing   # the thumbnail
 npm run render:crow   # The Scarecrow Counts (also sound:crow, cover:crow)
+npm run sound:viral && npm run render:viral && npm run vhs:viral   # the 57 s viral cut; its edit is src/crow/viral.json
 npm run vhs:crow      # the worn-VHS version of it (scripts/vhs.py; needs opencv-python-headless)
 ```
 
