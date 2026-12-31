@@ -11,6 +11,7 @@ outlines, flat colours, expressive faces. No narrator, captions, branding, blood
 | `show.mjs` | The ten scenes: shots, blocking, acting and timing, driven by the recorded lines |
 | `render.mjs` | Draws every frame; also stills and the thumbnail |
 | `audio.py` | Score (the board's music-box tune, drums, strings), sound effects and mix |
+| `shorts.mjs`, `shorts.py` | Four vertical teasers (1080x1920) with covers, redrawn from the film; `python3 shorts.py` after a build |
 | `build.sh`, `check.py` | Full build; checks format, loudness, black or frozen stretches and voice sync |
 
     npm install
