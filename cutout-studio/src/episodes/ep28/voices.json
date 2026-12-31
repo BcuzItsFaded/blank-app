@@ -3,56 +3,56 @@
   "file": "ep28/vo/b01.mp3",
   "bleeps": [],
   "start": 0.083,
-  "end": 0.75,
-  "gain": 1.206,
-  "mouth": "XEAOOMOOMXXXXXXXXXXXXXX"
+  "end": 0.667,
+  "gain": 1.21,
+  "mouth": "XOAOOMOMXXXXXXXXXXXXXXX"
  },
  "m01": {
   "file": "ep28/vo/m01.mp3",
   "bleeps": [],
   "start": 0.167,
-  "end": 0.917,
-  "gain": 1.483,
-  "mouth": "XXOAOFOOEFMXXXXXXXXXXXX"
+  "end": 0.75,
+  "gain": 1.468,
+  "mouth": "XXOAMOOFEXXXXXXXXXXXXXX"
  },
  "m02": {
   "file": "ep28/vo/m02.mp3",
   "bleeps": [],
   "start": 0.167,
-  "end": 1.333,
-  "gain": 1.25,
-  "mouth": "XXOOEFOAAOBAOFEFXXXXXXXXXXXX"
+  "end": 1.167,
+  "gain": 1.279,
+  "mouth": "XXOOEEAAOABFEFXXXXXXXXXX"
  },
  "r01": {
   "file": "ep28/vo/r01.mp3",
   "bleeps": [],
   "start": 0.083,
-  "end": 1.0,
-  "gain": 1.243,
-  "mouth": "XOOEEAEOOEBMXXXXXXXXXXX"
+  "end": 0.833,
+  "gain": 1.258,
+  "mouth": "XOEEAEOEEMXXXXXXXXXXXXX"
  },
  "r02": {
   "file": "ep28/vo/r02.mp3",
   "bleeps": [],
   "start": 0.083,
-  "end": 0.833,
-  "gain": 1.26,
-  "mouth": "XMEAEMXAOBXXXXXXXXXXXXX"
+  "end": 0.75,
+  "gain": 1.181,
+  "mouth": "XMEAOFOAMXXXXXXXXXXXXXX"
  },
  "r03": {
   "file": "ep28/vo/r03.mp3",
   "bleeps": [],
   "start": 0.083,
-  "end": 1.0,
-  "gain": 1.124,
-  "mouth": "XBAOEOOMOEMMXXXXXXXXXXX"
+  "end": 0.833,
+  "gain": 1.184,
+  "mouth": "XAOEOOBOBMXXXXXXXXXXXXX"
  },
  "r04": {
   "file": "ep28/vo/r04.mp3",
   "bleeps": [],
   "start": 0.083,
-  "end": 0.75,
-  "gain": 1.075,
-  "mouth": "XBOEAABBMXXXXXXXXXXXXXX"
+  "end": 0.667,
+  "gain": 1.092,
+  "mouth": "XOEEAAOBXXXXXXXXXXXXXXX"
  }
 }

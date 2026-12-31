@@ -10,7 +10,7 @@ const cam = (x: number, y: number, w: number, tw: number, tx = x, ty = y) => ({ 
 const one = (x: number, push = 1.05): Shot => ({ ...cam(x, 575, 800, 460), push }), flat = cam(0, 0, 1920, 1080);
 type S = NonNullable<Beat["sfx"]>[number];
 const fx = (name: string, at = 0, vol = 0.5): S => ({ name, at, vol });
-const L = (line: string, scene: string, shot: Shot, lead = 0.2, tail = 0.35, laugh = 0, sfx: S[] = []): Beat => ({ id: line, scene, line, lead, tail, shot, sfx: laugh ? [...sfx, fx(laugh > 1 ? "laugh_big" : "laugh_small", lead + len(line) + 0.05, laugh > 1 ? 0.4 : 0.34)] : sfx });
+const L = (line: string, scene: string, shot: Shot, lead0 = 0.2, tail0 = 0.35, laugh = 0, sfx: S[] = [], lead = lead0 > 0.45 ? lead0 * 0.85 : lead0 * 0.5, tail = tail0 * (laugh ? 0.75 : 0.45)): Beat => ({ id: line, scene, line, lead, tail, shot, sfx: laugh ? [...sfx, fx(laugh > 1 ? "laugh_big" : "laugh_small", lead + len(line) + 0.05, laugh > 1 ? 0.4 : 0.34)] : sfx });
 const Q = (id: string, scene: string, dur: number, shot: Shot, sfx: S[] = []): Beat => ({ id, scene, dur, shot, sfx });
 /** bird, Gerardo in the chair, Bcuz, Dez, Vince */
 export const AT = { b: 330, c: 760, r: 1080, d: 1390, v: 1690 };
