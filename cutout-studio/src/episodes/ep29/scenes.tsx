@@ -16,11 +16,12 @@ import { AT, len, MA, voices } from "./beats";
 
 const say = ({ b, t }: Ctx, who: string): Partial<Pose> => ({ mouth: mouthAt(b, who, t, voices), censored: bleepAt(b, who, t, voices), tilt: b.speaker === who ? Math.sin(t * 7) * 2.5 : 0 });
 const P: React.FC<{ s: Spec; T: number; p: Partial<Pose> }> = ({ s, T, p }) => <Character s={s} time={T} p={{ x: 0, y: 932, turn: 0, mood: "neutral", ...REST, ...p }} />;
-const talk = (t: number) => arm(60 + Math.sin(t * 6) * 14, 52), wild = (t: number) => ({ armL: arm(130 + Math.sin(t * 11) * 14, 30), armR: arm(130 - Math.sin(t * 11) * 14, 30) });
+/** Hits a pose, holds it, snaps to the next. */
+const POSES = [[60, 52], [104, 26], [38, 118], [82, 14], [52, 88], [118, 44]], talk = (t: number, k = 0) => { const n = Math.floor(t / 0.5), u = ramp(t - n * 0.5, 0, 0.17), a = POSES[(n + k + 5) % 6], b = POSES[(n + k) % 6], o = u > 0 && u < 1 ? 1.12 : 1; return arm(lerp(a[0], b[0], u * o), lerp(a[1], b[1], u * o)); }, wild = (t: number) => ({ armL: arm(130 + Math.sin(t * 11) * 14, 30), armR: arm(130 - Math.sin(t * 11) * 14, 30) });
 const is = (id: string, ...x: string[]) => x.includes(id);
 const HA = (T: number, i: number): Partial<Pose> => ({ mood: "bliss", mouth: Math.floor(T * 7 + i) % 2 ? "A" : "E", lean: Math.sin(T * 9 + i) * 5, headY: Math.abs(Math.sin(T * 10 + i)) * -9 });
 const over = ({ b, t }: Ctx) => !!b.line && t > b.lead + len(b.line);
-const tk = (c: Ctx, who: string): Partial<Pose> => ({ ...say(c, who), ...(c.b.speaker === who ? { armL: talk(c.t) } : {}) });
+const tk = (c: Ctx, who: string): Partial<Pose> => { const { b, t } = c, on = b.speaker === who, l = b.lead ?? 0, n = Math.floor(t / 0.5); return { ...say(c, who), ...(on ? { armL: talk(t, who.length), lean: over(c) ? 0 : (n % 2 ? 3.5 : -3), squash: t < l - 0.09 ? 0.95 : t < l + 0.09 ? 1.06 : 1 } : { headY: Math.abs(Math.sin(t * 2.4 + who.length)) * -4 }) }; };
 const cage = (c: Ctx, x = AT.b) => <g transform={`translate(${x} 940)`}><Cage t={c.T} talk={"AOEF".includes(mouthAt(c.b, "bird", c.t, voices))} hop={c.b.speaker === "bird" ? Math.abs(Math.sin(c.t * 9)) * 12 : 0} /></g>;
 const flick = (T: number) => Math.floor(T * 12) % 2 ? 1 : -1;
 const clip = arm(26, 70, <Clip />);

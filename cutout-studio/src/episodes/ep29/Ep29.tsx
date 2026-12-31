@@ -5,6 +5,7 @@ import { FPS } from "../../engine/motion";
 import { Soundtrack } from "../../engine/Soundtrack";
 import { Character } from "../../rig/Character";
 import { PaperProvider } from "../../rig/Paper";
+import { Finish } from "../../rig/Finish";
 import { Wipe } from "../../rig/Wipe";
 import { Sunburst } from "../../sets/Places";
 import { Shout } from "../pilot/Pilot";
@@ -21,7 +22,7 @@ const Picture: React.FC = () => {
 };
 export const Ep29: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
-    <PaperProvider><Picture />{wipes.map((id, i) => <Wipe key={id} at={placed.find((b) => b.id === id)!.from} back={["#b8352b", "#1f8a8a", "#7a4a86"][i % 3]} front={["#f2c53d", "#fbf3de", "#e8a25a"][i % 3]} />)}</PaperProvider>
+    <PaperProvider><Picture /><Finish />{wipes.map((id, i) => <Wipe key={id} at={placed.find((b) => b.id === id)!.from} back={["#b8352b", "#1f8a8a", "#7a4a86"][i % 3]} front={["#f2c53d", "#fbf3de", "#e8a25a"][i % 3]} />)}</PaperProvider>
     <Soundtrack placed={placed} voices={voices} music={music} />
   </AbsoluteFill>
 );

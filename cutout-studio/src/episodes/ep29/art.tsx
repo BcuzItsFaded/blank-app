@@ -3,6 +3,7 @@ import { rnd } from "../../engine/motion";
 import { Spec } from "../../rig/Character";
 import { Cut, Letters, oval, rect } from "../../rig/Paper";
 import { Pole } from "../../sets/Barbershop";
+import { Air, Clippings, Hung } from "../../sets/Detail";
 import { RASMID } from "../crew";
 import { C1, C2 } from "../ep26/art";
 
@@ -27,9 +28,12 @@ export const MannyShop: React.FC<{ t: number; bath?: number; stink?: boolean; in
   {/* coffee bar */}
   <Cut d={rect(1770, 220, 420, 230, 6)} fill="#17151b" lift={9} /><path d="M1800,430 L1930,240 h60 L1860,430z" fill="#fff" opacity={0.08} /><Cut d={rect(1740, 616, 520, 30)} fill={INK} lift={7} /><Cut d={rect(1760, 646, 480, 160)} fill="#33313b" lift={4} /><Cut d={rect(1770, 510, 180, 106, 8)} fill="#17151b" lift={5} /><Cut d={rect(1784, 524, 116, 78, 4)} fill="#45424f" lift={0} /><Cut d={rect(2080, 470, 110, 146, 10)} fill="#17151b" lift={5} /><Cut d="M2098,540 h74 l-8,62 h-58z" fill="#6b4630" lift={0} /><Cut d={rect(1968, 570, 92, 46, 4)} fill="#17151b" lift={4} /><Letters x={2014} y={602} size={24} fill="#fff" lift={0}>COFFEE</Letters>
   <path d={rect(-1300, 820, 4600, 1400)} fill="url(#grain)" />
+  <Hung x={1330} y={340} w={96} h={120} fill="#fbf6e9" foot="BEST FADE"><Cut d="M-16,-26 H16 L12,4 Q0,14 -12,4z M-4,8 h8 v12 h-8z M-14,20 h28 v7 h-28z" fill="#e8bf3a" lift={2} /></Hung>
+  <Cut d={rect(860, 690, 40, 58, 6)} fill="#ffffff" lift={2} /><path d="M873,704v9M887,704v9M873,726v9M887,726v9" stroke="#2c2833" strokeWidth={4} />
+  <path d={rect(-1300, 82, 4600, 170)} fill="url(#g-top)" opacity={0.7} /><path d={rect(-1300, 822, 4600, 100)} fill="url(#g-top)" />{[-300, 240, 780, 1320, 1860].map((x) => <path key={x} d={`M${x - 90},880 h180 l50,150 h-280z`} fill="#fff" opacity={0.11} />)}<Clippings x={260} w={760} />
   {/* shelf of pomade */}
   <Cut d={rect(-170, 250, 240, 556)} fill={INK} lift={5} /><rect x={-154} y={266} width={208} height={530} fill="#cfd0d6" />{[380, 510, 640, 770].map((y, r) => <g key={y}><Cut d={rect(-160, y, 220, 12)} fill={INK} lift={3} />{[0, 1, 2, 3].map((i) => <Cut key={i} d={rect(-146 + i * 50, y - 44, 42, 44, 5)} fill={r % 2 ? "#e8bf3a" : "#3aa0d8"} lift={3} />)}</g>)}
-  {children}</g>;
+  <Air t={t} />{children}</g>;
 export const Stink: React.FC<{ t: number; x: number; y: number }> = ({ t, x, y }) => <g transform={`translate(${x} ${y})`}>{[...Array(9)].map((_, i) => { const p = (t * 0.45 + i / 9) % 1; return <g key={i} opacity={(1 - p) * 0.8} transform={`translate(${(i % 3 - 1) * 90 + Math.sin(p * 7 + i) * 30} ${-p * 560}) scale(${0.6 + p})`}><Cut d="M-50,10 Q-70,-24 -30,-32 Q-10,-62 22,-38 Q62,-40 52,0 Q40,28 0,20 Q-30,30 -50,10z" fill={i % 2 ? "#9dbb4a" : "#7d9c38"} lift={2} /></g>; })}</g>;
 export const Chair2: React.FC<{ x: number }> = ({ x }) => <g transform={`translate(${x} 930)`}><ellipse cx={0} cy={8} rx={150} ry={18} fill="#1a1020" opacity={0.22} /><Cut d="M-112,8 Q-100,-22 -30,-24 H30 Q100,-22 112,8z" fill="#c9ced6" lift={4} /><Cut d={rect(-24, -110, 48, 92)} fill="#a9aeb9" lift={4} /><Cut d={rect(-64, -466, 128, 70, 26)} fill="#1c1a22" lift={6} /><Cut d={rect(-112, -430, 224, 300, 34)} fill="#2b2932" lift={8} /><Cut d={rect(-150, -262, 48, 130, 20)} fill="#c9ced6" lift={5} /><Cut d={rect(102, -262, 48, 130, 20)} fill="#c9ced6" lift={5} /><Cut d={rect(-134, -156, 268, 58, 22)} fill="#efe39a" lift={6} /><Cut d={rect(-84, -44, 168, 20, 9)} fill="#c9ced6" lift={5} /></g>;
 /** Down the block. */

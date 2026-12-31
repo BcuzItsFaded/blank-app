@@ -3,6 +3,7 @@ import { SHOW_NAME } from "../show";
 import { rnd } from "../engine/motion";
 import { Cut, Letters, oval, rect } from "../rig/Paper";
 import { Pigeon } from "../rig/Pigeon";
+import { Air, Clippings, Hung } from "./Detail";
 import { Precip, Weather } from "./Weather";
 
 export const FLOOR = 930;
@@ -101,10 +102,20 @@ export const Barbershop: React.FC<ShopProps> = ({ t, doorOpen = 0, weather, bird
       {[1440, 1610, 1780].map((x) => <g key={x}><Cut d={rect(x, 684, 150, 112, 5)} fill="#9d6847" lift={3} /><Cut d={oval(x + 75, 738, 9)} fill="#f2c53d" lift={2} /></g>)}
       <Bottle x={1450} c="#4fa6d8" h={92} kind={1} /><Bottle x={1504} c="#e85f8a" h={70} kind={0} /><Bottle x={1556} c="#6cc04a" h={106} kind={1} /><Bottle x={1816} c="#f2c53d" h={82} kind={0} /><Bottle x={1868} c="#8a4fbf" h={98} kind={1} />
       <g transform="translate(1690 640)"><Cut d={rect(-34, -92, 68, 92, 9)} fill="#7fd0de" lift={5} />{[-16, 2, 18].map((x, i) => <Cut key={x} d={rect(x - 5, -112 + i * 7, 10, 98, 4)} fill={["#2c2833", "#ef6aa5", "#2c2833"][i]} lift={0} />)}<Cut d={rect(-38, -98, 76, 14, 6)} fill="#c9ced6" lift={2} /></g>
+      {/* the wall of honour */}
+      <Hung x={985} y={300} w={150} h={176} fill="#9ed0c4" top="EMPLOYEE" foot="OF THE MONTH"><g transform="translate(-8 26) scale(.36)"><Pigeon x={0} y={24} scale={1.7} dir={1} t={0} /></g></Hung>
+      <Hung x={1165} y={270} w={164} h={104} fill="#dfe8c8" foot="1ST DOLLAR (OWED)" />
+      <Hung x={1165} y={424} w={150} h={118} fill="#fbf6e9" foot="PENDING"><Letters x={0} y={-10} size={26} fill="#2b57a0" lift={0}>LICENSE</Letters><path d="M-48,4 h96 M-48,14 h70" stroke="#9a94a8" strokeWidth={3} /></Hung>
+      <Hung x={1322} y={322} w={106} h={146} fill="#f0b9c6" foot="GUS, 1961"><path d="M-22,24 Q-26,-34 0,-34 Q26,-34 22,24z" fill="#f3c6a0" /><path d="M-26,-14 Q-24,-50 0,-48 Q26,-50 26,-14 Q10,-28 -26,-14z" fill="#5a3420" /><path d="M-12,2 h6 M8,2 h6 M-8,16 q9,6 18,0" stroke="#2c2833" strokeWidth={4} strokeLinecap="round" /></Hung>
+      <Cut d={rect(1210, 700, 44, 62, 6)} fill="#f4ead2" lift={2} /><path d="M1224,716v10M1240,716v10M1224,740v10M1240,740v10" stroke="#2c2833" strokeWidth={4} />
+      <path d={rect(-900, 66, 3800, 190)} fill="url(#g-top)" /><path d={rect(-900, 822, 3800, 90)} fill="url(#g-top)" />
+      {!weather && <path d="M250,240 H690 L1190,1240 H470z" fill="url(#g-beam)" />}
+      <Clippings x={300} w={1500} />
       {/* ceiling fan */}
       <Cut d={rect(1032, 34, 14, 66)} fill="#5a5563" lift={3} />
       <g transform={`translate(1039 106) scale(${fan} 1)`}><Cut d="M0,-9 L-230,-15 Q-250,0 -230,13 L0,9z" fill="#8c5a3c" lift={5} /><Cut d="M0,-9 L230,-15 Q250,0 230,13 L0,9z" fill="#8c5a3c" lift={5} /></g>
       <Cut d={oval(1039, 106, 28, 20)} fill="#5a5563" lift={4} />
+      <Air t={t} />
       {children}
     </g>
   );
