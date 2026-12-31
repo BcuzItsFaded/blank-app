@@ -1,0 +1,9 @@
+{"title": "Meet Manny", "lines": [
+ {"id": "r01", "speaker": "rasmid", "text": "Look straight, Manny.", "voice": "en-US-AndrewMultilingualNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "m01", "speaker": "manny", "text": "Like this?", "voice": "en-US-EricNeural", "rate": "-4%", "pitch": "-22Hz"},
+ {"id": "r02", "speaker": "rasmid", "text": "Straight, foo.", "voice": "en-US-AndrewMultilingualNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "r03", "speaker": "rasmid", "text": "Why do you keep looking at me?!", "voice": "en-US-AndrewMultilingualNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "m02", "speaker": "manny", "text": "You smell nice.", "voice": "en-US-EricNeural", "rate": "-8%", "pitch": "-22Hz"},
+ {"id": "r04", "speaker": "rasmid", "text": "It's coconut.", "voice": "en-US-AndrewMultilingualNeural", "rate": "-6%", "pitch": "-6Hz"},
+ {"id": "b01", "speaker": "bird", "text": "Get a room!", "voice": "en-US-BrianMultilingualNeural", "rate": "+8%", "pitch": "-12Hz"}
+]}
