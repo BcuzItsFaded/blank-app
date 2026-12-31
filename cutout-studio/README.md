@@ -12,6 +12,7 @@ A paper-cutout sitcom engine: Remotion, React, TypeScript and SVG puppets. All c
 - `src/episodes/ep7`: "The Naughty List", the Christmas special. Decorations, tree and sleigh are in `src/sets/Christmas.tsx`; music and sounds come from `tools/make_christmas.py`.
 - `src/episodes/ep8`: "The Edgars Takeover". Published as episode 7, because folder `ep7` is the Christmas special.
 - `src/episodes/ep9`: "The Torta Championship". Published as episode 8.
+- `src/episodes/ep31`: "The Side Chick Appointment", published as Episode 24.
 - `src/episodes/ep30`: "We Ate Gus's Brownies", published as Episode 23.
 - `src/episodes/ep29`: "The Side Job", published as Episode 22.
 - `src/episodes/ep28`: "Meet Manny", a short character test, not a published episode.
