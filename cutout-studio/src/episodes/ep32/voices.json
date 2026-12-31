@@ -1,0 +1,658 @@
+{
+ "b01": {
+  "file": "ep32/vo/b01.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.833,
+  "gain": 1.322,
+  "mouth": "XOAAOOMABBOAAXBBEOBBMMXXXXXX"
+ },
+ "b02": {
+  "file": "ep32/vo/b02.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.5,
+  "gain": 0.931,
+  "mouth": "XFOOMMXXXX"
+ },
+ "b03": {
+  "file": "ep32/vo/b03.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.333,
+  "gain": 1.162,
+  "mouth": "XBAAOAOFAABOAAOBXXXXXXX"
+ },
+ "b04": {
+  "file": "ep32/vo/b04.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.75,
+  "gain": 1.275,
+  "mouth": "XXAOAABFEXXXXXXXXXXXXXX"
+ },
+ "b05": {
+  "file": "ep32/vo/b05.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.417,
+  "gain": 1.123,
+  "mouth": "XBOOEEAAXOOEOOABBXXXXXX"
+ },
+ "b06": {
+  "file": "ep32/vo/b06.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.667,
+  "gain": 1.589,
+  "mouth": "XFOAOAOOXXXXXXXXXXXXXXX"
+ },
+ "b07": {
+  "file": "ep32/vo/b07.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.667,
+  "gain": 1.384,
+  "mouth": "XEAOOBAMEFXXXXAABOOMXXXX"
+ },
+ "b08": {
+  "file": "ep32/vo/b08.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.5,
+  "gain": 1.026,
+  "mouth": "XMAAOOXXXXX"
+ },
+ "c01": {
+  "file": "ep32/vo/c01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 3.333,
+  "gain": 1.912,
+  "mouth": "XXEAOOABEOXXXXXOOMOOAOAABMXXXXXXXXXOEOBMXXXXXXXXXXX"
+ },
+ "c02": {
+  "file": "ep32/vo/c02.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.167,
+  "gain": 1.995,
+  "mouth": "XXOOEOEBEEABABXXXXXXXXXXX"
+ },
+ "c03": {
+  "file": "ep32/vo/c03.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.667,
+  "gain": 1.376,
+  "mouth": "XXOAABBMXXXXXXXXXXXXXXX"
+ },
+ "c04": {
+  "file": "ep32/vo/c04.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.0,
+  "gain": 1.481,
+  "mouth": "XXAABOBEOOMFXXXXXXXXXXXX"
+ },
+ "c05": {
+  "file": "ep32/vo/c05.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.25,
+  "gain": 1.714,
+  "mouth": "XXAABFEEBMBAABMXXXXXXXXXX"
+ },
+ "c06": {
+  "file": "ep32/vo/c06.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.25,
+  "gain": 2.081,
+  "mouth": "XXOOMFAAOAOAOOMXXXXXXXXXXX"
+ },
+ "d01": {
+  "file": "ep32/vo/d01.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 0.833,
+  "gain": 0.89,
+  "mouth": "XXXAOAAFBBXXXXXXXXXXXXX"
+ },
+ "d02": {
+  "file": "ep32/vo/d02.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 0.667,
+  "gain": 0.776,
+  "mouth": "XXXFOAAMXXXXXXXXXXXXXXX"
+ },
+ "d03": {
+  "file": "ep32/vo/d03.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 0.75,
+  "gain": 1.218,
+  "mouth": "XXXFAAEEMXXXXXXXXXXXXXX"
+ },
+ "d04": {
+  "file": "ep32/vo/d04.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 0.583,
+  "gain": 0.882,
+  "mouth": "XXXAAOMXXXX"
+ },
+ "d05": {
+  "file": "ep32/vo/d05.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 0.917,
+  "gain": 1.014,
+  "mouth": "XXXAABBAOFEXXXXXXXXXXXX"
+ },
+ "d06": {
+  "file": "ep32/vo/d06.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.167,
+  "gain": 0.859,
+  "mouth": "XXMOOMBXOOMOXXXXXOAOAOAAMFXXXXX"
+ },
+ "d07": {
+  "file": "ep32/vo/d07.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 1.083,
+  "gain": 0.791,
+  "mouth": "XXXFAEOBOAABMXXXXXXXXXX"
+ },
+ "d08": {
+  "file": "ep32/vo/d08.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 2.25,
+  "gain": 1.024,
+  "mouth": "XXXFOFEBEOAABMEXXXXXXAABAOOXXXXX"
+ },
+ "d09": {
+  "file": "ep32/vo/d09.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 0.667,
+  "gain": 0.869,
+  "mouth": "XXXOAOAAXXXXXXXXXXXXXXX"
+ },
+ "d10": {
+  "file": "ep32/vo/d10.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 1.167,
+  "gain": 0.894,
+  "mouth": "XXXFAABMOAOBOBXXXXXXXXX"
+ },
+ "d11": {
+  "file": "ep32/vo/d11.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.833,
+  "gain": 1.057,
+  "mouth": "XXMABBAABMXXXXXXXXXXXXX"
+ },
+ "d12": {
+  "file": "ep32/vo/d12.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 1.25,
+  "gain": 1.021,
+  "mouth": "XXXABFEOOAOAEAOXXXXXXXX"
+ },
+ "d13": {
+  "file": "ep32/vo/d13.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 1.083,
+  "gain": 0.93,
+  "mouth": "XXXOOMOFEOAOMXXXXXXXXXX"
+ },
+ "g01": {
+  "file": "ep32/vo/g01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.667,
+  "gain": 1.121,
+  "mouth": "XXMABOAOOMEOAAOBBOBMXXXXXXXXXXXX"
+ },
+ "g02": {
+  "file": "ep32/vo/g02.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.833,
+  "gain": 1.315,
+  "mouth": "XXBAEAAXOOBOOBBOOMEFOMXXXXXXXXXXXX"
+ },
+ "g03": {
+  "file": "ep32/vo/g03.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.333,
+  "gain": 1.242,
+  "mouth": "XXOAOAMOEBOOMAOMXXXXXXXXXXXX"
+ },
+ "g04": {
+  "file": "ep32/vo/g04.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.75,
+  "gain": 0.974,
+  "mouth": "XXAOOFEAAXXXXXXXXXXXXXX"
+ },
+ "g05": {
+  "file": "ep32/vo/g05.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 1.25,
+  "gain": 1.016,
+  "mouth": "XXXFEAAXEOOMMFEXXXXXXXXXXXX"
+ },
+ "g06": {
+  "file": "ep32/vo/g06.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.75,
+  "gain": 1.253,
+  "mouth": "XXBAOOXXXOAOMMXXXXXXXXXXXBAOAOOABXXXXXXXXXXXXX"
+ },
+ "g07": {
+  "file": "ep32/vo/g07.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 4.0,
+  "gain": 1.074,
+  "mouth": "XXEFOOEOOMEOOFAOOMEOBMXXXXXXXXXXXXOBOFEOOMEOMBBMXXXXXXXXXXXX"
+ },
+ "g08": {
+  "file": "ep32/vo/g08.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.917,
+  "gain": 0.994,
+  "mouth": "XXOOMFEOOMMXXXXXXXXXXXX"
+ },
+ "g09": {
+  "file": "ep32/vo/g09.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.167,
+  "gain": 1.057,
+  "mouth": "XXOOMMAAOOMOOMXXXXXXXXXXXX"
+ },
+ "k01": {
+  "file": "ep32/vo/k01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.917,
+  "gain": 1.092,
+  "mouth": "XXBEOEAAMXXXXXXXXXXXXBEBAFEEABMBEEMXXXXXXXXXXXX"
+ },
+ "k02": {
+  "file": "ep32/vo/k02.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.333,
+  "gain": 1.167,
+  "mouth": "XXAAOEOAOOXAEMMBXXXXXXXXXXXX"
+ },
+ "k03": {
+  "file": "ep32/vo/k03.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.5,
+  "gain": 1.277,
+  "mouth": "XXAAOMEOEOBAABBMMMXXXXXXXXXX"
+ },
+ "k04": {
+  "file": "ep32/vo/k04.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.917,
+  "gain": 1.083,
+  "mouth": "XXEOEMAEOABXXXXXXXXXXXX"
+ },
+ "l01": {
+  "file": "ep32/vo/l01.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 5.167,
+  "gain": 1.368,
+  "mouth": "XXXFOOBAAFOEAOOFABOOMMMXXXXXXXXXXXXXAAOABFXXXOEOAFEOAOEOBEXFBBXXXXXXXXXXXX"
+ },
+ "l02": {
+  "file": "ep32/vo/l02.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 3.167,
+  "gain": 1.16,
+  "mouth": "XXOFOOMBBXXXXXXXXXXXXXOAOFBAOFOOMAAFMMXXXXXXXXXXXX"
+ },
+ "l03": {
+  "file": "ep32/vo/l03.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.333,
+  "gain": 1.517,
+  "mouth": "XXAAOOAMABEOBBMFXXXXXXXXXXXX"
+ },
+ "l04": {
+  "file": "ep32/vo/l04.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.667,
+  "gain": 1.368,
+  "mouth": "XXMAMOOMOOMEMXXXXXXXXXXXXXEOOMMFXXXXXXXXXXX"
+ },
+ "l05": {
+  "file": "ep32/vo/l05.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.917,
+  "gain": 1.727,
+  "mouth": "XXOFEOOMOEMXXXXXXXXXXXX"
+ },
+ "n01": {
+  "file": "ep32/vo/n01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.0,
+  "gain": 0.92,
+  "mouth": "XXBAOAOOABBFXXXXXXXXXXX"
+ },
+ "n02": {
+  "file": "ep32/vo/n02.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.583,
+  "gain": 0.741,
+  "mouth": "XOOAOOAOOAOOMBAOABMXXXXXXX"
+ },
+ "n03": {
+  "file": "ep32/vo/n03.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.917,
+  "gain": 0.71,
+  "mouth": "XXOOMOOMBOOBOFXOOMOOBMMXXXXX"
+ },
+ "o01": {
+  "file": "ep32/vo/o01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 3.417,
+  "gain": 1.168,
+  "mouth": "XXMAABEFXXXXXXXXXXXXMOOMABAFAAOOBMOEMBMFEXXXXXXXXXXX"
+ },
+ "o02": {
+  "file": "ep32/vo/o02.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 1.167,
+  "gain": 1.011,
+  "mouth": "XXXOOFEOOMEABMXXXXXXXXXXXX"
+ },
+ "o03": {
+  "file": "ep32/vo/o03.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 1.667,
+  "gain": 1.195,
+  "mouth": "XXXAOOAEOOMOEEBEBBEFXXXXXXXXXXXX"
+ },
+ "o04": {
+  "file": "ep32/vo/o04.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.167,
+  "gain": 1.318,
+  "mouth": "XXOOEFMOOMOMBMXXXXXXXXXXXXX"
+ },
+ "r01": {
+  "file": "ep32/vo/r01.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 2.0,
+  "gain": 1.113,
+  "mouth": "XOOAAMEFXXXXXOEAOAABOEMMXXXX"
+ },
+ "r02": {
+  "file": "ep32/vo/r02.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.583,
+  "gain": 1.239,
+  "mouth": "XOOAAFEXXXXXXXXXXXXXXXX"
+ },
+ "r03": {
+  "file": "ep32/vo/r03.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.5,
+  "gain": 0.872,
+  "mouth": "XBOOAMXXXX"
+ },
+ "r04": {
+  "file": "ep32/vo/r04.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.75,
+  "gain": 1.144,
+  "mouth": "XXOAOXXXXXBBEFOAAMOOMXXXXXOOAOAABXXXXX"
+ },
+ "r05": {
+  "file": "ep32/vo/r05.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 4.167,
+  "gain": 1.287,
+  "mouth": "XOAABAAFOABMEXXXOOMOAABOOBEMMMOMMMXFEXXXXXOOAOOMAMXXXXXX"
+ },
+ "r06": {
+  "file": "ep32/vo/r06.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.583,
+  "gain": 1.21,
+  "mouth": "XBOAABOOMMOBOFEXOOMXXXXX"
+ },
+ "r07": {
+  "file": "ep32/vo/r07.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.75,
+  "gain": 1.082,
+  "mouth": "XOAMOMXXXXOAOOMOOXBMMXXXXX"
+ },
+ "r08": {
+  "file": "ep32/vo/r08.mp3",
+  "bleeps": [],
+  "start": 0.25,
+  "end": 0.833,
+  "gain": 1.264,
+  "mouth": "XXXAAOBMEFXXXXXXXXXXXXX"
+ },
+ "r09": {
+  "file": "ep32/vo/r09.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.75,
+  "gain": 1.522,
+  "mouth": "XAAEOEBFEXXXXXXXXXXXXXX"
+ },
+ "r10": {
+  "file": "ep32/vo/r10.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.75,
+  "gain": 1.069,
+  "mouth": "XXAAEOOMEXXXXXXXXXXXXXX"
+ },
+ "r11": {
+  "file": "ep32/vo/r11.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 4.083,
+  "gain": 1.096,
+  "mouth": "XXAAOOBMEFEXXXXOAOAOOFBBMXXXXXXOAOOEOMEEXXXXBAOEAXXXXX"
+ },
+ "r12": {
+  "file": "ep32/vo/r12.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 2.083,
+  "gain": 1.081,
+  "mouth": "XMAOAAOEEBMMXXXXAOOABMXOOXXXXX"
+ },
+ "r13": {
+  "file": "ep32/vo/r13.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.917,
+  "gain": 1.284,
+  "mouth": "XOAAXAOAABBAABOOMMMMMFEXXXXXXX"
+ },
+ "r14": {
+  "file": "ep32/vo/r14.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.833,
+  "gain": 1.174,
+  "mouth": "XXEABXXXXXMOOMEOOMOMBMXXXXXX"
+ },
+ "r15": {
+  "file": "ep32/vo/r15.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 2.0,
+  "gain": 1.117,
+  "mouth": "XMAAMXXXXXOAOABOAOMEMMEFXXXXX"
+ },
+ "r16": {
+  "file": "ep32/vo/r16.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.75,
+  "gain": 1.012,
+  "mouth": "XMAOAABOMXXXXXXXXXXXXXX"
+ },
+ "r17": {
+  "file": "ep32/vo/r17.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.583,
+  "gain": 1.185,
+  "mouth": "XOOMAAMXXXXXXXXXXXXXXXX"
+ },
+ "r18": {
+  "file": "ep32/vo/r18.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 1.417,
+  "gain": 1.284,
+  "mouth": "XOABEXXXXXOMAABFMXXXXX"
+ },
+ "v01": {
+  "file": "ep32/vo/v01.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 2.833,
+  "gain": 1.05,
+  "mouth": "XXOOXAAOMAOMXXXXXXXXXBAMOABFOMABMMXXXXXXXXXXX"
+ },
+ "v02": {
+  "file": "ep32/vo/v02.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.25,
+  "gain": 1.028,
+  "mouth": "XXAABOMBOOMOMEMXXXXXXXXXXX"
+ },
+ "v03": {
+  "file": "ep32/vo/v03.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.667,
+  "gain": 1.186,
+  "mouth": "XXAAEEAMXXXXXXXXXXXXXXX"
+ },
+ "v04": {
+  "file": "ep32/vo/v04.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 3.5,
+  "gain": 1.116,
+  "mouth": "XXAOOMOFAAMOAOOAAOABOMMMXXXXXXXXMAOOMOOBBMXXXXXXXXXXX"
+ },
+ "v05": {
+  "file": "ep32/vo/v05.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.583,
+  "gain": 1.013,
+  "mouth": "XXOFOFEEOOMOOMXBAAMXXXXXXXXXXX"
+ },
+ "v06": {
+  "file": "ep32/vo/v06.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.917,
+  "gain": 0.99,
+  "mouth": "XXOAOOBMXXXBABOFMOOMXMMXXXXXXXXXXX"
+ },
+ "v07": {
+  "file": "ep32/vo/v07.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.667,
+  "gain": 1.174,
+  "mouth": "XXAAOEABXXXXXXXXXXXXXXX"
+ },
+ "v08": {
+  "file": "ep32/vo/v08.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.75,
+  "gain": 0.976,
+  "mouth": "XXAAOOEOOXXXXXXXXXXXXXX"
+ },
+ "x01": {
+  "file": "ep32/vo/x01.mp3",
+  "bleeps": [],
+  "start": 0.083,
+  "end": 0.667,
+  "gain": 0.988,
+  "mouth": "XMOAAFEFXXXXXXXXXXXXXXX"
+ },
+ "x02": {
+  "file": "ep32/vo/x02.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 5.167,
+  "gain": 1.617,
+  "mouth": "XXEAAOOXXXOBAAEOAABOEOBEAMXXEABMEABOMFBEEFEBABBFXXXXXXXXEFOMEFXXXXXXXXXXX"
+ },
+ "x03": {
+  "file": "ep32/vo/x03.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 1.0,
+  "gain": 0.766,
+  "mouth": "XXAAOOMOOMBMXXXXXXXXXXX"
+ },
+ "x04": {
+  "file": "ep32/vo/x04.mp3",
+  "bleeps": [],
+  "start": 0.167,
+  "end": 0.583,
+  "gain": 0.858,
+  "mouth": "XXOAABBXXXXXXXXXXXXXXXX"
+ }
+}
