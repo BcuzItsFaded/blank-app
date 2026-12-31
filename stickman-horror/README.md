@@ -1,10 +1,11 @@
 # Distorted Stickman Horror (Remotion)
 
-Two films. Everything is drawn in code, and the sound is synthesised in code.
+Four films. Everything is drawn in code, and the sound is synthesised in code.
 
 - **The Last Light On** (silent, 16:9 and 9:16): `SCRIPT.md`
 - **Don't Look Under the Bed** (90 s, 9:16, with sound): `SCRIPT-BED.md`
 - **The Empty Swing** (90 s, 9:16, with sound): `SCRIPT-SWING.md`
+- **The Scarecrow Counts** (90 s, 9:16, with sound): `SCRIPT-SCARECROW.md`
 
 ```bash
 npm install
@@ -16,6 +17,7 @@ npm run sound:bed     # rebuild public/bed.mp3 (needs numpy and scipy)
 npm run render:swing  # The Empty Swing, 1080x1920 with sound
 npm run sound:swing   # rebuild public/swing.mp3
 npm run cover:swing   # the thumbnail
+npm run render:crow   # The Scarecrow Counts (also sound:crow, cover:crow)
 ```
 
 Set `CHROME=/path/to/chrome-headless-shell` to use an existing browser.
@@ -37,6 +39,7 @@ Review sheet: `npm run stills -- 16x9 26 38 12 4 640` or `npm run stills -- Bed-
 | `src/bed/first.ts`, `second.ts` | Scenes 1-4 and 5-8 |
 | `src/Swing.tsx` | Scene order, lengths and grade for The Empty Swing, plus its thumbnail |
 | `src/swing/cast.ts` | The man, the girl, the doll, the other children, the jogger |
+| `src/Crow.tsx`, `src/crow/` | The Scarecrow Counts: scenes, the scarecrows and the driver, the field, car, maze and farmhouse |
 | `src/swing/set.ts` | The playground, the swings and the memorial |
 | `src/swing/scenes.ts` | Scenes 1-8 and the thumbnail shot |
 | `scripts/synth.py`, `swing_sound.py` | Shared sound kit, and the cues for The Empty Swing |

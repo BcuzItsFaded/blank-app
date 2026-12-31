@@ -12,7 +12,10 @@
     "render:bed": "remotion render Bed-9x16 out/dont-look-under-the-bed.mp4",
     "render:swing": "remotion render Swing-9x16 out/the-empty-swing.mp4",
     "sound:swing": "python3 scripts/swing_sound.py",
-    "cover:swing": "remotion still src/index.ts SwingThumb out/the-empty-swing-cover.png"
+    "cover:swing": "remotion still src/index.ts SwingThumb out/the-empty-swing-cover.png",
+    "render:crow": "remotion render Crow-9x16 out/the-scarecrow-counts.mp4",
+    "sound:crow": "python3 scripts/crow_sound.py",
+    "cover:crow": "remotion still src/index.ts CrowThumb out/the-scarecrow-counts-cover.png"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.552",

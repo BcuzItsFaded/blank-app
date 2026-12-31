@@ -2,10 +2,13 @@ import {Composition} from 'remotion';
 import {FPS, Film, TOTAL} from './Film';
 import {BED_TOTAL, Bed} from './Bed';
 import {SWING_TOTAL, Swing, SwingThumb} from './Swing';
+import {CROW_TOTAL, Crow, CrowThumb} from './Crow';
 export const Root = () => (<>
   <Composition id="Film-16x9" component={Film} durationInFrames={TOTAL} fps={FPS} width={1920} height={1080} />
   <Composition id="Film-9x16" component={Film} durationInFrames={TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Bed-9x16" component={Bed} durationInFrames={BED_TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="Swing-9x16" component={Swing} durationInFrames={SWING_TOTAL} fps={FPS} width={1080} height={1920} />
   <Composition id="SwingThumb" component={SwingThumb} durationInFrames={FPS} fps={FPS} width={1080} height={1920} />
+  <Composition id="Crow-9x16" component={Crow} durationInFrames={CROW_TOTAL} fps={FPS} width={1080} height={1920} />
+  <Composition id="CrowThumb" component={CrowThumb} durationInFrames={FPS} fps={FPS} width={1080} height={1920} />
 </>);
