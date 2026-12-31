@@ -34,6 +34,7 @@ export type Pose = {
   flags?: Record<string, number | boolean | undefined>;
 };
 export type Spec = {
+  /** extra height: legs and torso grow, the head stays the same size */ tall?: { legs: number; torso: number };
   id: string; seed: number; skin: string; lid: string; /** bottom lid, when the top one wears makeup */ lowLid?: string; ear: string;
   head: string; earY?: number; brow: { fill: string; w: number; h: number };
   iris: string; eyeGap: number; eye: [number, number]; eyeY: number; mouthY: number; mouthScale?: number; /** lipstick */ lips?: string;
@@ -138,11 +139,12 @@ export const Character: React.FC<{ s: Spec; p: Pose; time: number }> = ({ s, p, 
   const nod = voice ? drift(time, s.seed + 3, 0.42) * 4 : drift(time, s.seed + 5, 2.6) * 1.6;
   const live = (a: Arm, k: number): Arm => ({ ...a, shoulder: a.shoulder + voice * 7 + (still ? Math.sin(time * 1.7 + s.seed + k) * 1.8 : -k * step * 24), elbow: a.elbow + (a.elbow >= 0 ? voice * 9 : 0) });
   const sq = (p.squash ?? 1) + breath + voice * 0.016, fx = turn * 36;
+  const legUp = p.seated ? 0 : s.tall?.legs ?? 0, bodyUp = s.tall?.torso ?? 0, stretch = bodyUp ? `translate(0 -58) scale(1 ${1 + bodyUp / 190}) translate(0 58)` : undefined;
   const leg = (side: number) => {
     const up = w === undefined ? 0 : Math.max(0, side * step) * 26;
     return (
       <g key={side} transform={`translate(${side * (34 + Number(p.flags?.wide ?? 0) * 34) + (w === undefined ? 0 : turn * up * 0.7)} ${-up}) translate(0 -76) rotate(${-side * Number(p.flags?.wide ?? 0) * 15}) translate(0 76)`}>
-        <Cut d={rect(-27, -86, 54, 76)} fill={s.pants} lift={3} />
+        <Cut d={rect(-27, -86 - legUp, 54, 76 + legUp)} fill={s.pants} lift={3} />
         <path d="M6,-80 V-38 M-24,-34 H24 M-22,-58 q8,5 14,1" stroke={INKY} strokeOpacity={0.24} strokeWidth={3.5} fill="none" />
         <Cut d={`M-30,0 Q-32,-26 ${turn * 8},-28 Q32,-26 ${34 + Math.max(0, turn) * 12},0z`} fill={s.shoes} lift={3} transform={turn < 0 ? "scale(-1 1)" : undefined} />
         <g transform={turn < 0 ? "scale(-1 1)" : undefined}><path d={`M-29,-4 H${31 + Math.max(0, turn) * 12}`} stroke={INKY} strokeOpacity={0.45} strokeWidth={6} /><path d="M2,-23 l14,4 M8,-26 l12,8" stroke={INKY} strokeOpacity={0.4} strokeWidth={3.2} strokeLinecap="round" /></g>
@@ -153,12 +155,13 @@ export const Character: React.FC<{ s: Spec; p: Pose; time: number }> = ({ s, p, 
     <g transform={`translate(${p.x} ${p.y}) scale(${p.scale ?? 1})`}>
       {!p.seated && <ellipse cx={0} cy={2} rx={98} ry={13} fill="#1a1020" opacity={0.2} />}
       <g>{leg(-1)}{leg(1)}</g>
-      <g transform={`translate(0 ${hop - 66}) rotate(${sway + (p.lean ?? 0) + weight}) translate(0 66) translate(0 -66) scale(${2 - sq} ${sq}) translate(0 66)`}>
-        <Cut d={s.body} fill={s.bodyFill} />
+      <g transform={`translate(0 ${hop - 66 - legUp}) rotate(${sway + (p.lean ?? 0) + weight}) translate(0 66) translate(0 -66) scale(${2 - sq} ${sq}) translate(0 66)`}>
+        <g transform={stretch}><Cut d={s.body} fill={s.bodyFill} />
         {s.costume?.(p)}
         <path d="M-84,-108 Q-66,-98 -52,-104 M-86,-90 Q-72,-82 -62,-85 M84,-116 Q68,-104 54,-108 M87,-96 Q74,-88 64,-90" stroke={INKY} strokeOpacity={0.26} strokeWidth={4} fill="none" strokeLinecap="round" />
         <path d="M-88,-70 Q0,-56 88,-70" stroke="#fff" strokeOpacity={0.3} strokeWidth={2.6} strokeDasharray="8 7" fill="none" />
-        <path d="M-66,-236 Q0,-196 66,-236 Q0,-252 -66,-236z" fill={INKY} opacity={0.24} />
+        <path d="M-66,-236 Q0,-196 66,-236 Q0,-252 -66,-236z" fill={INKY} opacity={0.24} /></g>
+        <g transform={bodyUp ? `translate(0 ${-bodyUp})` : undefined}>
         <g transform={`translate(${jx + turn * 6 + qx} ${-338 + (p.headY ?? 0) + talk}) translate(0 90) rotate(${(p.tilt ?? 0) + jr + nod - sway * 0.5}) translate(0 -90)`}>
           {s.behindHead?.(p)}
           {[-1, 1].map((side) => side * turn < 0.75 && (
@@ -191,6 +194,7 @@ export const Character: React.FC<{ s: Spec; p: Pose; time: number }> = ({ s, p, 
         </g>
         {p.armL && <ArmPiece s={s} a={live(p.armL, -1)} side={-1} />}
         {p.armR && <ArmPiece s={s} a={live(p.armR, 1)} side={1} />}
+        </g>
       </g>
     </g>
   );
