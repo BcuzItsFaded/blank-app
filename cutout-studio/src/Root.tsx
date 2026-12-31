@@ -19,8 +19,10 @@ import { GerardoSheet } from "./episodes/ep27/cast";
 import { totalFrames as ep28Frames } from "./episodes/ep28/beats";
 import { Ep28 } from "./episodes/ep28/Ep28";
 import { MannySheet } from "./episodes/ep28/cast";
+import { totalFrames as ep30Frames } from "./episodes/ep30/beats";
 import { totalFrames as ep29Frames } from "./episodes/ep29/beats";
 import { totalFrames as ep27Frames } from "./episodes/ep27/beats";
+import { Ep30, Thumbnail30 } from "./episodes/ep30/Ep30";
 import { Ep29, Thumbnail29 } from "./episodes/ep29/Ep29";
 import { Ep27, Thumbnail27 } from "./episodes/ep27/Ep27";
 import { totalFrames as ep26Frames } from "./episodes/ep26/beats";
@@ -74,8 +76,10 @@ export const Root: React.FC = () => (
     <Composition id="SnapTall" component={Snap} durationInFrames={snapFrames} fps={FPS} {...tall} />
     <Composition id="Ep28Wide" component={Ep28} durationInFrames={ep28Frames} fps={FPS} {...wide} />
     <Composition id="Ep28Tall" component={Ep28} durationInFrames={ep28Frames} fps={FPS} {...tall} />
+    <Composition id="Ep30Wide" component={Ep30} durationInFrames={ep30Frames} fps={FPS} {...wide} />
     <Composition id="Ep29Wide" component={Ep29} durationInFrames={ep29Frames} fps={FPS} {...wide} />
     <Composition id="Ep27Wide" component={Ep27} durationInFrames={ep27Frames} fps={FPS} {...wide} />
+    <Composition id="Ep30Tall" component={Ep30} durationInFrames={ep30Frames} fps={FPS} {...tall} />
     <Composition id="Ep29Tall" component={Ep29} durationInFrames={ep29Frames} fps={FPS} {...tall} />
     <Composition id="Ep27Tall" component={Ep27} durationInFrames={ep27Frames} fps={FPS} {...tall} />
     <Composition id="Ep26Wide" component={Ep26} durationInFrames={ep26Frames} fps={FPS} {...wide} />
@@ -136,8 +140,10 @@ export const Root: React.FC = () => (
     <Still id="ProfileCrew" component={Profile} defaultProps={{ crew: true }} width={1600} height={1600} />
     <Still id="MannySheet" component={MannySheet} width={1920} height={1080} />
     <Still id="GerardoSheet" component={GerardoSheet} width={1920} height={1080} />
+    <Still id="Thumb30Wide" component={Thumbnail30} width={1280} height={720} />
     <Still id="Thumb29Wide" component={Thumbnail29} width={1280} height={720} />
     <Still id="Thumb27Wide" component={Thumbnail27} width={1280} height={720} />
+    <Still id="Thumb30Tall" component={Thumbnail30} {...tall} />
     <Still id="Thumb29Tall" component={Thumbnail29} {...tall} />
     <Still id="Thumb27Tall" component={Thumbnail27} {...tall} />
     <Still id="Thumb26Wide" component={Thumbnail26} width={1280} height={720} />

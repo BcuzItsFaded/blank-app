@@ -1,0 +1,66 @@
+import React from "react";
+import { lerp, pop, ramp } from "../../engine/motion";
+import { bleepAt, mouthAt } from "../../engine/timeline";
+import { Character, Pose, Spec } from "../../rig/Character";
+import { Cut, Letters, oval, rect } from "../../rig/Paper";
+import { BarberChair, Barbershop, Pole } from "../../sets/Barbershop";
+import { Sunburst } from "../../sets/Places";
+import { DEZ_FRESH, GUS, RASMID, VINCE_FRESH } from "../crew";
+import { Cage } from "../ep23/art";
+import { Clip, Fly } from "../ep26/art";
+import { MANNY } from "../ep28/cast";
+import { arm, Ctx, REST, scenes as pilot } from "../pilot/scenes";
+import { Bite, COP, Cuffs, Dish, Heart, Plunger, RAS_CHOC, Timer, Trip, VINCE_BOXERS, VINCE_STACHE } from "./art";
+import { AT, len, placed, voices } from "./beats";
+
+const say = ({ b, t }: Ctx, who: string): Partial<Pose> => ({ mouth: mouthAt(b, who, t, voices), censored: bleepAt(b, who, t, voices), tilt: b.speaker === who ? Math.sin(t * 7) * 2.5 : 0 });
+const P: React.FC<{ s: Spec; T: number; p: Partial<Pose> }> = ({ s, T, p }) => <Character s={s} time={T} p={{ x: 0, y: 932, turn: 0, mood: "neutral", ...REST, ...p }} />;
+/** Hits a pose, holds it, snaps to the next. */
+const POSES = [[60, 52], [104, 26], [38, 118], [82, 14], [52, 88], [118, 44]], talk = (t: number, k = 0) => { const n = Math.floor(t / 0.5), u = ramp(t - n * 0.5, 0, 0.17), a = POSES[(n + k + 5) % 6], b = POSES[(n + k) % 6], o = u > 0 && u < 1 ? 1.12 : 1; return arm(lerp(a[0], b[0], u * o), lerp(a[1], b[1], u * o)); }, wild = (t: number) => ({ armL: arm(130 + Math.sin(t * 11) * 14, 30), armR: arm(130 - Math.sin(t * 11) * 14, 30) });
+const is = (id: string, ...x: string[]) => x.includes(id);
+const HA = (T: number, i: number): Partial<Pose> => ({ mood: "bliss", mouth: Math.floor(T * 7 + i) % 2 ? "A" : "E", lean: Math.sin(T * 9 + i) * 5, headY: Math.abs(Math.sin(T * 10 + i)) * -9 });
+const over = ({ b, t }: Ctx) => !!b.line && t > b.lead + len(b.line);
+const tk = (c: Ctx, who: string): Partial<Pose> => { const { b, t } = c, on = b.speaker === who, l = b.lead ?? 0, n = Math.floor(t / 0.5); return { ...say(c, who), ...(on ? { armL: talk(t, who.length), lean: over(c) ? 0 : (n % 2 ? 3.5 : -3), squash: t < l - 0.09 ? 0.95 : t < l + 0.09 ? 1.06 : 1 } : { headY: Math.abs(Math.sin(t * 2.4 + who.length)) * -4 }) }; };
+const cage = (c: Ctx, x = AT.b) => <g transform={`translate(${x} 940)`}><Cage t={c.T} talk={"AOEF".includes(mouthAt(c.b, "bird", c.t, voices))} hop={c.b.speaker === "bird" ? Math.abs(Math.sin(c.t * 9)) * 12 : 0} /></g>;
+const flick = (T: number) => Math.floor(T * 12) % 2 ? 1 : -1;
+const sweat = (T: number, x: number, y: number) => <g>{[0, 1, 2, 3].map((i) => { const p = (T * 1.6 + i / 4) % 1; return <Cut key={i} d="M0,-13 Q11,4 0,11 Q-11,4 0,-13z" fill="#8fd4f0" lift={2} transform={`translate(${x + (i % 2 ? 1 : -1) * (120 + p * 70)} ${y - 40 + p * p * 130})`} />; })}</g>;
+const HI = { high: true }, clip = arm(26, 70, <Clip />);
+const who = (c: Ctx, s: Spec, x: number, name: string, o: Partial<Pose> = {}) => <P s={s} T={c.T} p={{ x, turn: -0.35, mood: "neutral", ...tk(c, name), ...o }} />;
+const flip = (n: React.ReactNode) => <g transform="scale(-1 1)">{n}</g>;
+const snack = (c: Ctx) => { const { b, t, T } = c, id = b.id, chew = (k: number) => (Math.floor(T * 9 + k) % 2 ? "M" : "O"), gus = is(id, "g01", "r02", "g02", "d01"), man = id !== "munch", x = id === "m01" ? lerp(300, AT.c, ramp(t, 0, 0.35)) : AT.c;
+  return <Barbershop t={T} bird="none">{cage(c)}<BarberChair x={AT.c} />{who(c, VINCE_FRESH, AT.v, "vince", { mood: gus ? "nervous" : "bliss", mouth: gus ? "X" : chew(1), armL: arm(40, 122, <Bite />) })}
+    {who(c, DEZ_FRESH, AT.d, "dez", { mood: id === "d01" ? "nervous" : gus ? "shock" : "bliss", ...(id === "d01" ? {} : { mouth: gus ? "M" : chew(0) }), armL: arm(gus ? 50 : 40, gus ? 70 : 122, <Bite />), armR: arm(44, 70, <g transform="translate(26 -32)"><Dish n={gus ? 3 : 5} /></g>) })}
+    {who(c, RAS_CHOC, AT.r, "rasmid", { mood: id === "munch" ? "bliss" : id === "r01" ? "angry" : id === "r02" ? "shock" : "nervous", ...(id === "munch" ? { mouth: chew(2), armL: arm(40, 122, <Bite />) } : id === "r01" ? wild(t) : {}) })}
+    {man && who(c, MANNY, x, "manny", { y: 936, turn: 0.35, mood: "deadpan", look: [0.6, 0.4], walk: id === "m01" && t < 0.35 ? t * 6 : undefined, armR: arm(74, 40, <Plunger />) })}{gus && who(c, GUS, AT.g, "gus", { turn: 0.35, mood: id === "g01" ? "suspicious" : "neutral", walk: id === "g01" && t < 0.3 ? t * 6 : undefined })}</Barbershop>; };
+const cop = (c: Ctx, o: Partial<Pose> = {}) => <P s={COP} T={c.T} p={{ x: AT.c, y: 892, scale: 1.14, seated: true, turn: 0.2, mood: "deadpan", ...say(c, "cop"), ...o }} />;
+const copIn = (c: Ctx) => { const { t, T } = c, sit = t > 1.65; return <Barbershop t={T} bird="none" doorOpen={t < 1 ? 1 : 0}>{cage(c)}<BarberChair x={AT.c} />{who(c, VINCE_FRESH, AT.v, "", { mood: "shock" })}{who(c, DEZ_FRESH, AT.d, "", { mood: "shock" })}{who(c, RAS_CHOC, AT.r, "", { mood: "shock" })}{sit ? cop(c, { squash: lerp(0.86, 1, ramp(t, 1.65, 1.95)) }) : <P s={COP} T={T} p={{ x: lerp(60, AT.c, ramp(t, 0.1, 1.55)), scale: 1.14, turn: 0.4, mood: "suspicious", walk: t * 4.5 }} />}</Barbershop>; };
+const order = (id: string) => placed.findIndex((b) => b.id === id);
+/** From "just a trim" to "I gotta turn myself in". */
+const cut = (c: Ctx) => { const { b, t, T } = c, id = b.id, n = order(id), hi = n >= order("kick"), k = id === "kick" ? ramp(t, 0.2, 1.6) : hi ? 1 : 0, f = hi ? HI : {}, ate = n >= order("r07"), eat = id === "eat", bites = eat ? [0.25, 0.7, 1.15].filter((a) => t > a).length : 0, chaos = id === "chaos", cuffed = chaos && t > 0.3, cop3 = is(id, "c02", "v03", "c03"), sway = hi ? Math.sin(T * 1.6) * 3 : 0;
+  return <g><Trip t={T} k={k}><Barbershop t={T} bird="none" /></Trip>{cage(c)}{id === "b01" && [0, 1, 2, 3].map((i) => { const p = (t * 0.7 + i / 4) % 1; return <Heart key={i} x={AT.b + (i % 2 ? 110 : -110) + Math.sin(p * 6 + i) * 20} y={620 - p * 330} s={0.8 * (1 - p * 0.5)} />; })}<BarberChair x={AT.c} />
+    {hi && who(c, MANNY, AT.m, "manny", { y: 936, mood: "deadpan", look: id === "m03" ? [-0.6, 0.3] : [-0.2, 0] })}
+    {who(c, is(id, "v01", "d03", "v02") ? VINCE_STACHE : chaos ? VINCE_BOXERS : VINCE_FRESH, AT.v, "vince", { flags: f, mood: id === "v01" ? "shock" : id === "v02" ? "sad" : id === "v03" ? "sad" : id === "r07" ? "shock" : chaos ? "bliss" : cop3 ? "nervous" : hi ? "suspicious" : "nervous", lean: sway, ...(id === "v03" || id === "r07" || chaos ? wild(t) : id === "v01" ? { armL: arm(40, 128) } : {}), ...(id === "r07" ? { mouth: "A" } : {}) })}{id === "v03" && sweat(T, AT.v, 560)}
+    {who(c, DEZ_FRESH, chaos ? AT.d - 60 : AT.d, "dez", { flags: f, turn: is(id, "d03", "v01", "v02") || chaos ? 0.35 : -0.35, mood: id === "r07" ? "shock" : chaos ? "bliss" : id === "d03" ? "shock" : hi ? "neutral" : "nervous", lean: chaos ? 7 : -sway, ...(id === "r07" ? { ...wild(t), mouth: "A" } : chaos ? { armL: arm(-70, -20), armR: arm(88, 14) } : {}) })}
+    {chaos && <g transform={`translate(${AT.d + 62} 540)`}><Pole t={T} h={370} /></g>}
+    {who(c, RAS_CHOC, AT.r, "rasmid", { flags: f, mood: is(id, "r03", "r06", "r07") ? "shock" : id === "r04" ? "nervous" : hi ? "suspicious" : "nervous", lean: sway, ...(is(id, "r03", "r06", "r07") ? wild(t) : id === "r04" ? { armR: clip } : { armL: arm(70, 60), armR: clip }) })}{is(id, "r03", "r04") && sweat(T, AT.r, 480)}
+    {cop(c, { flags: ate ? { ...HI, cut: true } : { cut: hi }, mood: eat ? (t > 1.5 ? "happy" : "bliss") : id === "c04" ? "shock" : id === "c05" ? "sad" : ate ? (chaos ? "sad" : "neutral") : id === "c02" ? "suspicious" : "deadpan", look: id === "c04" ? [0.2, 1] : undefined, ...(eat ? { mouth: Math.floor(T * 9) % 2 ? "A" : "M", armL: arm(38, 126, bites < 3 ? <Bite /> : undefined), armR: arm(44, 60, <g transform="translate(26 -32)"><Dish n={3 - bites} /></g>) } : is(id, "c03") ? { armR: arm(44, 60, <g transform="translate(26 -32)"><Dish n={3} /></g>), armL: arm(84, 40) } : id === "c04" ? { armL: arm(26, 130) } : id === "c05" ? wild(t) : cuffed ? { armL: arm(44, 20, flip(<Cuffs />)), armR: arm(44, 20, <Cuffs />) } : {}) })}
+    {is(id, "kick", "r04") && <Fly x={AT.c + 60} y={470} t={T} fill="#2a2022" n={10} w={200} />}</g>; };
+const clock = ({ t, T, tall }: Ctx) => <g><Sunburst t={T} a="#6a2f8a" b="#8a3fa8" /><g transform={`rotate(${Math.sin(T * 3) * 3}) scale(${(tall ? 1.02 : 1.2) * pop(t, 0, 0.2)})`}><Timer s={t < 1 ? "00:08" : "00:09"} /></g></g>;
+/** How tall Manny is, as experienced. */
+const giant = (c: Ctx) => { const { t, T, tall } = c, y = tall ? 1500 : 900, z = tall ? 3.1 : 2.1, cl = (x: number, yy: number, s: number, v: number) => <Cut d="M-120,30 Q-150,-14 -96,-26 Q-80,-76 -26,-58 Q10,-96 56,-58 Q112,-62 106,-20 Q150,-4 118,30z" fill="#fff" lift={10} transform={`translate(${x + Math.sin(T * 0.8 + v) * 50} ${yy}) scale(${s})`} />;
+  return <g><Sunburst t={T} a="#5aa9e0" b="#7cc3ee" />{cl(-500, tall ? -700 : -380, 2, 0)}{cl(520, tall ? -560 : -330, 2.2, 2)}<P s={MANNY} T={T} p={{ x: tall ? 130 : 160, y: y - (1 - ramp(t, 0, 0.5)) * -500, scale: z, turn: -0.2, mood: "deadpan", look: [-0.3, 1] }} />{cl(tall ? -330 : -420, tall ? -330 : -160, 2.2, 1)}{cl(tall ? 400 : 560, tall ? -230 : -90, 2.4, 3)}
+    <P s={RAS_CHOC} T={T} p={{ x: tall ? -290 : -560, y: tall ? 900 : 520, scale: tall ? 1.25 : 0.95, turn: 0.4, look: [0.5, -1], mood: "shock", flags: HI, ...tk(c, "rasmid"), armL: arm(150, 14), armR: arm(150, 14) }} /></g>; };
+const beside = (c: Ctx) => { const { t, T } = c; return <g><Trip t={T} k={1}><Barbershop t={T} bird="none" /></Trip>{who(c, MANNY, AT.m, "manny", { y: 936, mood: "deadpan", look: [-0.7, 0.6], armL: arm(12, 8) })}{who(c, RAS_CHOC, AT.m - 270, "rasmid", { turn: 0.4, look: [0.5, -1], flags: HI, mood: over(c) ? "nervous" : "shock", armL: arm(over(c) ? 20 : 150, 14), armR: arm(over(c) ? 20 : 150, 14), tilt: Math.sin(t * 3) * 3 })}</g>; };
+/** The truth. */
+const sober = (c: Ctx) => { const { b, t, T } = c, id = b.id, n = order(id), ha = id === "relief" || (id === "v04" && over(c)), gone = n >= order("g05"), end = id === "cuffed", first = id === "g03" && t < b.lead!;
+  return <Barbershop t={T} bird="none">{cage(c)}<BarberChair x={AT.c} />{who(c, MANNY, AT.m, "manny", { y: 936, mood: "deadpan", look: id === "v04" || id === "d04" ? [-0.7, 0.7] : [-0.3, 0] })}
+    {who(c, VINCE_BOXERS, AT.v, "vince", { mood: id === "v04" ? (t < b.lead! ? "shock" : "nervous") : "nervous", armL: arm(20, -60), armR: arm(20, -60), ...(ha && id === "relief" ? { ...HA(T, 1) } : {}) })}{who(c, DEZ_FRESH, AT.d, "dez", { turn: id === "d04" || id === "v04" ? 0.4 : -0.35, mood: id === "d04" ? "suspicious" : gone ? "shock" : "neutral", ...(ha ? HA(T, 2) : {}), ...(id === "d04" ? { armR: arm(84, 6) } : {}) })}
+    {who(c, RAS_CHOC, AT.r, "rasmid", { mood: id === "r08" ? (t < b.lead! ? "shock" : "neutral") : id === "r09" ? "angry" : gone ? "shock" : "deadpan", ...(id === "relief" ? HA(T, 3) : {}), ...(id === "r09" ? wild(t) : {}) })}
+    {cop(c, { flags: { cut: true, high: end }, mood: end ? (t < 0.5 ? "nervous" : "happy") : id === "relief" ? "bliss" : "nervous", armL: arm(44 + (end ? Math.sin(t * 12) * 5 : 0), 20, flip(<Cuffs />)), armR: arm(44 - (end ? Math.sin(t * 12) * 5 : 0), 20, <Cuffs />) })}
+    {who(c, GUS, AT.g, "gus", { turn: gone ? 0 : 0.35, x: first ? lerp(120, AT.g, ramp(t, 0.05, 0.6)) : id === "b02" ? 690 : AT.g, walk: first && t < 0.6 ? t * 6 : undefined, flags: gone ? HI : {}, mood: gone ? (id === "g06" && over(c) ? "happy" : "neutral") : id === "relief" ? "happy" : "neutral", look: gone ? [0, 0] : undefined, armR: arm(58, 50, <g transform="translate(26 -32)"><Dish n={gone ? 1 : 5} /></g>), ...(gone ? { armL: arm(12, 8), lean: Math.sin(T) * 4 } : {}) })}</Barbershop>; };
+const title = (c: Ctx) => { const { t, tall } = c, on = pop(t, (60 / 168) * 13, 0.22);
+  return <g>{pilot.title(c)}{on > 0 && <g transform={`translate(0 ${tall ? 862 : 452}) rotate(-2) scale(${on})`}><Cut d="M-510,-62 H510 L476,0 L510,62 H-510 L-476,0z" fill="#2b57b0" lift={14} /><Letters x={0} y={27} size={70} fill="#ffd84a" lift={5}>WE ATE GUS'S BROWNIES</Letters></g>}</g>; };
+const endCard = ({ t, T, tall }: Ctx) => { const n = Math.floor(t / (60 / 168)), swap = pop(t, 1.4, 0.25);
+  return <g><Sunburst t={T} a="#2b57a0" b="#3464b4" /><g transform={`scale(${pop(t, 0.05, 0.3)})`}><Letters x={0} y={tall ? -660 : -340} size={tall ? 150 : 150} fill="#fbf3de" lift={9} rot={-2}>IT WAS JUST</Letters></g>{swap > 0 && <g transform={`translate(0 ${tall ? -480 : -190}) rotate(-2) scale(${swap})`}><Letters x={0} y={0} size={tall ? 170 : 150} fill="#ffd84a" lift={8}>CHOCOLATE.</Letters></g>}
+    {([[MANNY, 0, 300], [RAS_CHOC, -330, 880], [COP, 0, 880], [DEZ_FRESH, 330, 880], [GUS, -340, 270], [VINCE_BOXERS, 340, 270]] as [Spec, number, number][]).map(([s, x, y], k) => <P key={k} s={s} T={T} p={{ x: tall ? x : [0, -290, -570, 290, -840, 570][k], y: (tall ? y : 540) + (k !== 4 && (n + k) % 2 ? -20 : 0), scale: tall ? 0.94 : 0.9, flags: k === 4 ? HI : k === 2 ? { cut: true } : {}, mood: k === 0 ? "deadpan" : k === 4 ? "neutral" : "happy" }} />)}</g>; };
+export const scenes: Record<string, (c: Ctx) => React.ReactNode> = { snack, copIn, cut, clock, giant, beside, sober, title, endCard, black: () => null };

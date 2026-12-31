@@ -3,7 +3,7 @@ import { blinking, clamp, rnd } from "../engine/motion";
 import { Cut, Ink, oval, rect } from "./Paper";
 
 export type Mood = "happy" | "smug" | "neutral" | "shock" | "nervous" | "suspicious" | "deadpan" | "angry" | "sad" | "bliss" | "proud";
-type MoodDef = { browY: number; browA: number; browSkew?: number; lid: number; lidA?: number; low: number; pupil: number; rest: "smile" | "flat" | "frown" | "grin" | "grit" | "tiny" | "smirk"; eye?: number };
+type MoodDef = { browY: number; browA: number; browSkew?: number; lid: number; lidA?: number; low: number; pupil: number; rest: "smile" | "flat" | "frown" | "grin" | "grit" | "tiny" | "smirk"; eye?: number; /** bloodshot, and enormous pupils */ high?: boolean };
 /** lid: how much of the eye the top lid covers. low: the same for the bottom lid. */
 const MOODS: Record<Mood, MoodDef> = {
   neutral: { browY: 0, browA: 0, lid: 0.12, low: 0, pupil: 1, rest: "flat" },
@@ -94,9 +94,9 @@ const Eye: React.FC<{ s: Spec; m: MoodDef; side: number; turn: number; look: [nu
   return (
     <g transform={`translate(${side * s.eyeGap * Math.max(1, k * 1.01) * (1 - Math.abs(turn) * 0.12)} ${s.eyeY}) rotate(${side * 7})`}>
       <clipPath id={id}><path d={oval(0, 0, rx, ry)} /></clipPath>
-      <Cut d={oval(0, 0, rx, ry)} fill="#fdfaf0" lift={3} grain={false} />
+      <Cut d={oval(0, 0, rx, ry)} fill={m.high ? "#ffd2c8" : "#fdfaf0"} lift={3} grain={false} />
       <g clipPath={`url(#${id})`}>
-        <path fillRule="evenodd" d={`${oval(0, 0, rx + 6, ry + 6)} ${oval(3, 8, rx, ry)}`} fill="#4a3a6a" opacity={0.2} />{(m.pupil < 0.7 || m.lidA === 16) && <path d={`M${side * rx},4 q${-side * 9},-3 ${-side * 15},2 M${side * rx * 0.86},${ry * 0.5} q${-side * 7},-1 ${-side * 11},-7 M${side * rx * 0.88},${-ry * 0.45} q${-side * 6},4 ${-side * 11},3`} stroke="#d8404a" strokeWidth={2} fill="none" opacity={0.75} />}
+        <path fillRule="evenodd" d={`${oval(0, 0, rx + 6, ry + 6)} ${oval(3, 8, rx, ry)}`} fill="#4a3a6a" opacity={0.2} />{(m.pupil < 0.7 || m.lidA === 16 || m.high) && <path d={`M${side * rx},4 q${-side * 9},-3 ${-side * 15},2 M${side * rx * 0.86},${ry * 0.5} q${-side * 7},-1 ${-side * 11},-7 M${side * rx * 0.88},${-ry * 0.45} q${-side * 6},4 ${-side * 11},3`} stroke="#d8404a" strokeWidth={2} fill="none" opacity={0.75} />}
         
         <circle cx={px} cy={py} r={8.6 * Math.max(m.pupil, 0.6)} fill="#17111a" />
         <circle cx={px + 3} cy={py - 3} r={2.4} fill="#fff" />
@@ -138,7 +138,7 @@ const ArmPiece: React.FC<{ s: Spec; a: Arm; side: number }> = ({ s, a, side }) =
 const face = (s: Spec): Spec => ({ ...s, eye: [40, 43], eyeGap: 38.5, eyeY: s.eyeY - 7, brow: { ...s.brow, w: s.brow.w * 0.94, h: s.brow.h * 0.78 } });
 export const Character: React.FC<{ s: Spec; p: Pose; time: number }> = ({ s: raw, p, time }) => {
   const s = face(raw);
-  const turn = p.turn ?? 0, m = MOODS[p.mood ?? "neutral"], mood = p.mood ?? "neutral", glance = Math.floor(time / 0.9 + s.seed), wander = time > 0 && !p.look && mood !== "shock" && rnd(glance * 5 + s.seed) > 0.68;
+  const turn = p.turn ?? 0, base = MOODS[p.mood ?? "neutral"], m: MoodDef = p.flags?.high ? { ...base, high: true, pupil: Math.max(1.9, base.pupil * 2.1), lid: base.lid >= 1 ? 1 : Math.max(base.lid, p.mood === "shock" ? 0 : 0.26) } : base, mood = p.mood ?? "neutral", glance = Math.floor(time / 0.9 + s.seed), wander = time > 0 && !p.look && mood !== "shock" && rnd(glance * 5 + s.seed) > 0.68;
   const look: [number, number] = p.look ?? (wander ? [clamp(turn * 0.6 + (rnd(glance + s.seed) - 0.5) * 1.5, -1, 1), (rnd(glance * 3 + s.seed) - 0.5) * 0.7] : [turn * 0.6, 0]);
   const w = p.walk, step = w === undefined ? 0 : Math.sin(w * Math.PI);
   const hop = Math.abs(step) * -22, sway = step * 9.5;
