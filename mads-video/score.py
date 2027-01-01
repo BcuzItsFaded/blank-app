@@ -255,6 +255,16 @@ beat_(S(37),S(38),.35,140); [put(boom(),at(38,w_),1.6) for w_ in ('no heroic','n
 strg((45,52,57,60),S(39),S(40)-.3,.2); sirenS(S(39),S(40)-.3,.05); flames(S(39),S(40)-.3,.14)
 put(boom(),S(40),2.6); hbeat(S(40),S(43),.8,.42); beat_(S(41),at(41,'nobody'),.35); growl(at(41,'already'),1.3,.45,80); growl(S(42),1.6,.5,60); whisper(S(42),S(43),.4,.3)
 put(boom(),S(43),2.0); strg((50,57,62,66),S(43),DUR-.2,.2,0); sirenS(S(43),DUR,.05)
+# chapter cards and the extra cutaways
+for i_ in (2,8,14,21,27,35,39): put(whoosh(.7),S(i_)-.14,.75); put(boom(1.4),S(i_)+.08,.9)
+water(A_(8,'cleans',.05),at(8,'and discovers'),.35)
+ra=A_(12,'organization',.05)
+for k_ in range(4): x=tt(.12); put(np.sin(2*np.pi*1250*x)*np.exp(-x*30),ra+k_*.38,.16)
+put(whoosh(1.0),S(14)+.15,.9); spark(A_(14,'to Ana',.25),.14,14)
+for i_ in range(4): clink(A_(33,'subsequent',.05)+i_*.24,.3)
+put(riser(1.2),A_(28,'throughout',.05),.3)
+x=tt(.08); clap_=filt(noise(.08),[900,4200],'band')*np.exp(-x*55); put(clap_,S(37)+.62,1.1)
+for k_ in range(8): clink(A_(41,"it's already",.05)+k_*.22,.18)
 for tm,d in [(at(0,'zombie'),.7),(at(3,'encounters')+.4,.6),(at(5,'violently'),.7),(at(11,'bites'),.8),(at(16,'impossible'),.6),(at(25,'kills'),.6),(at(30,'laughing'),.8),(S(40),.6)]: put(riser(d),tm-d,.6)
 cb=DUR; mus*=1
 cb=DUR; mus*=1
