@@ -1,9 +1,11 @@
 /** FLOOR 13. The man from THE EMPTY SWING (round white head, grey beanie, ochre jacket) takes a lift that stops where there is no button */
 import {TAU, clamp, hash, kf, lerp, mix, noise, rgb, seg} from '../lib/math';
 import {Ctx, G, black, grimeTex, motes} from '../lib/stage';
-import {blinkAt, drawHuman, idle, lerpPose, pose, walk} from '../lib/human';
+// the man is drawn with his original first-film code
+import {blinkAt, drawHuman, idle, lerpPose, pose, walk} from './original/lib/human';
 import {hand, limb} from '../lib/ik';
-import {as, face, hat} from '../swing/cast';
+import {as, face} from './original/swing/cast';
+import {hat} from './original/bed/face';
 
 const W = 1080, H = 1920, FLOOR = 1560, LINE = '#08080b', RED = '#c0202a';
 const box = (c: Ctx, x: number, y: number, w: number, h: number, fill: string | CanvasGradient, lw = 7, r = 0) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = fill; c.fill(); if (lw) { c.strokeStyle = LINE; c.lineWidth = lw; c.stroke(); } };
