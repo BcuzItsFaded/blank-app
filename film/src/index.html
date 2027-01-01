@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>The Lantern and the Tide</title>
+<style>html,body{margin:0;background:#111}canvas{width:100vw;height:auto;display:block}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="lib.js"></script><script src="actors.js"></script><script src="scenes.js"></script><script src="film.js"></script>
+<script>
+// render.js sets ?capture and drives renderAt() itself; opened normally, the film plays with its score.
+const cap=location.search.includes('capture');
+window.ready=(async()=>{
+  await Promise.all([['Yuji','../fonts/YujiSyuku-jp.woff2'],['Shippori','../fonts/ShipporiMincho-latin.woff2']].map(async([n,u])=>{const f=new FontFace(n,`url(${u})`);await f.load();document.fonts.add(f);}));
+  init(document.getElementById('c'));
+  if(!cap){let t0=performance.now();const tick=n=>{renderAt(((n-t0)/1000)%TOTAL);requestAnimationFrame(tick);};requestAnimationFrame(tick);}
+})();
+</script>
