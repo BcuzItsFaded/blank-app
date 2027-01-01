@@ -9,6 +9,8 @@ import {blob, glow, lock, skinFill} from '../bed/face';
 export const MAN = {skin: [212, 208, 202], shirt: [156, 108, 44], pants: [44, 50, 64]}, JOG = {skin: [172, 130, 104], shirt: [52, 112, 116], pants: [38, 40, 50]};
 /** drv: the driver of THE SCARECROW COUNTS, red jacket and red cap. bare: the same driver once the pole has taken both. lady: the next car */
 export const DRV = {skin: [214, 206, 198], shirt: [158, 30, 34], pants: [52, 58, 76]}, BARE = {...DRV, shirt: [142, 144, 140]}, LADY = {skin: [150, 108, 84], shirt: [186, 150, 62], pants: [44, 46, 58]};
+/** FLOOR 13 leaves his beanie on the lift floor */
+export const hat = {off: false};
 export type Who = 'man' | 'jog' | 'drv' | 'bare' | 'lady';
 const kit = (w: Who) => ({man: MAN, jog: JOG, drv: DRV, bare: BARE, lady: LADY})[w];
 export const PALE = [186, 196, 204], LINE = '#07070b';
@@ -36,7 +38,7 @@ export const face = (c: Ctx, who: Who, x: number, y: number, r: number, rot: num
     c.strokeStyle = 'rgba(16,16,28,.5)'; c.lineWidth = lw * 0.35; c.beginPath(); c.moveTo(ox - r * 0.13, r * 0.74); c.quadraticCurveTo(ox, r * 0.79, ox + r * 0.13, r * 0.74); c.stroke(); const rim = c.createRadialGradient(-r * 0.3, r * 0.05, r * 0.98, -r * 0.3, r * 0.05, r * 1.34); rim.addColorStop(0, 'rgba(225,236,250,0)'); rim.addColorStop(1, 'rgba(225,236,250,.4)'); c.fillStyle = rim; c.fillRect(-r, -r, r * 2, r * 2); c.restore();
   }
   const bow = r * 0.1, cx = T * r * 0.12;
-  if (who === 'man') { // ribbed beanie with a turned-up cuff
+  if (who === 'man' && hat.off) { /* bare-headed */ } else if (who === 'man') { // ribbed beanie with a turned-up cuff
     for (let i = 0; i < 13; i++) { const u = i / 6 - 1, bk = T > 0.3 ? u < 0.1 : T < -0.3 ? u > -0.1 : Math.abs(u) > 0.62; if (!bk) continue; const x0 = u * r * 0.95, y0 = -r * 0.52 - (1 - u * u) * r * 0.05, l = r * (0.16 + hash(i, 61) * 0.22 + Math.abs(u) * 0.12); c.beginPath(); c.moveTo(x0 - r * 0.07, y0); c.quadraticCurveTo(x0 + u * r * 0.05, y0 + l * 0.6, x0 + (hash(i, 62) - 0.6) * r * 0.14, y0 + l); c.quadraticCurveTo(x0 + r * 0.08, y0 + l * 0.5, x0 + r * 0.08, y0); c.closePath(); c.fillStyle = '#241d1c'; c.fill(); c.strokeStyle = LINE; c.lineWidth = lw * 0.3; c.stroke(); }
     c.beginPath(); c.moveTo(-r * 0.93, -r * 0.62); c.bezierCurveTo(-r * 0.98, -r * 1.62, r * 0.98, -r * 1.62, r * 0.93, -r * 0.62); c.closePath(); const g = c.createLinearGradient(-r, 0, r, 0); g.addColorStop(0, '#1a1d24'); g.addColorStop(0.65, '#4a505d'); g.addColorStop(1, '#626a78'); c.fillStyle = g; c.fill(); c.strokeStyle = LINE; c.lineWidth = lw; c.stroke();
     c.strokeStyle = 'rgba(8,8,14,.5)'; c.lineWidth = Math.max(0.9, r * 0.025); for (let i = 1; i < 10; i++) { const u = i / 5 - 1; c.beginPath(); c.moveTo(u * r * 0.93 + cx * 0.4, -r * 0.7); c.quadraticCurveTo(u * r * 0.84 + cx * 0.4, -r * 1.12, u * r * 0.26 + cx * 0.4, -r * 1.33); c.stroke(); }
