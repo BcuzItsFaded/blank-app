@@ -8,25 +8,25 @@ import {as, face} from './original/swing/cast';
 import {hat} from './original/bed/face';
 
 const W = 1080, H = 1920, FLOOR = 1560, LINE = '#08080b', RED = '#c0202a';
-const box = (c: Ctx, x: number, y: number, w: number, h: number, fill: string | CanvasGradient, lw = 7, r = 0) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = fill; c.fill(); if (lw) { c.strokeStyle = LINE; c.lineWidth = lw; c.stroke(); } };
-const ln = (c: Ctx, ps: number[][], w: number, col: string) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); ps.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
-const grad = (c: Ctx, x0: number, y0: number, x1: number, y1: number, ...cols: string[]) => { const g = c.createLinearGradient(x0, y0, x1, y1); cols.forEach((k, i) => g.addColorStop(i / (cols.length - 1), k)); return g; };
-const rad = (c: Ctx, x: number, y: number, r: number, col: string, a: number) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
-const vig = (c: Ctx, x: number, y: number, r0: number, r1: number, a: number) => { const g = c.createRadialGradient(x, y, r0, x, y, r1); g.addColorStop(0, 'rgba(2,3,8,0)'); g.addColorStop(1, `rgba(2,3,8,${a})`); c.fillStyle = g; c.fillRect(-200, -200, W + 400, H + 400); };
-const grime = (c: Ctx, x: number, y: number, w: number, h: number, a: number, seed = 2) => { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.globalAlpha = a; for (let i = x; i < x + w; i += 512) for (let j = y; j < y + h; j += 512) c.drawImage(grimeTex(seed), i, j); c.restore(); };
-const shk = (c: Ctx, t: number, a: number) => c.translate(noise(t * 23, 1) * a, noise(t * 27, 2) * a);
-const seed = (f: number) => 1 + (Math.floor(f / 5) % 4);
+export const box = (c: Ctx, x: number, y: number, w: number, h: number, fill: string | CanvasGradient, lw = 7, r = 0) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = fill; c.fill(); if (lw) { c.strokeStyle = LINE; c.lineWidth = lw; c.stroke(); } };
+export const ln = (c: Ctx, ps: number[][], w: number, col: string) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); ps.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
+export const grad = (c: Ctx, x0: number, y0: number, x1: number, y1: number, ...cols: string[]) => { const g = c.createLinearGradient(x0, y0, x1, y1); cols.forEach((k, i) => g.addColorStop(i / (cols.length - 1), k)); return g; };
+export const rad = (c: Ctx, x: number, y: number, r: number, col: string, a: number) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
+export const vig = (c: Ctx, x: number, y: number, r0: number, r1: number, a: number) => { const g = c.createRadialGradient(x, y, r0, x, y, r1); g.addColorStop(0, 'rgba(2,3,8,0)'); g.addColorStop(1, `rgba(2,3,8,${a})`); c.fillStyle = g; c.fillRect(-200, -200, W + 400, H + 400); };
+export const grime = (c: Ctx, x: number, y: number, w: number, h: number, a: number, seed = 2) => { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.globalAlpha = a; for (let i = x; i < x + w; i += 512) for (let j = y; j < y + h; j += 512) c.drawImage(grimeTex(seed), i, j); c.restore(); };
+export const shk = (c: Ctx, t: number, a: number) => c.translate(noise(t * 23, 1) * a, noise(t * 27, 2) * a);
+export const seed = (f: number) => 1 + (Math.floor(f / 5) % 4);
 
 /** the man, drawn at x on the floor line, s times life size */
 type L = {turn?: number; lx?: number; ly?: number; fear?: number; mouth?: number; blink?: number};
-const man = (c: Ctx, g: G, x: number, s: number, F: number, look: L, limbs: any = {}, d = -1, y = FLOOR) => {
+export const man = (c: Ctx, g: G, x: number, s: number, F: number, look: L, limbs: any = {}, d = -1, y = FLOOR) => {
   const fear = look.fear ?? 0.2, i = d < 0 ? idle(g.t, fear) : walk(d, g.t);
   c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = 'rgba(0,0,6,.55)'; c.beginPath(); c.ellipse(4, 2, 46, 8, 0, 0, TAU); c.fill();
   drawHuman(c, pose(0, 0, F, i.hip + 6, {...i.l, ...limbs, look: {turn: 0.6, blink: blinkAt(g.t, 4, 2) * (fear > 0.8 ? 0 : 1), ...look}}), as('man', {seed: seed(g.f), t: g.t}));
   c.restore();
 };
 /** his face, close */
-const close = (g: G, y: number, R: number, look: L) => {
+export const close = (g: G, y: number, R: number, look: L) => {
   const c = g.ctx, X = 540 + noise(g.t * 9, 4) * 5 * (look.fear ?? 0), ochre = grad(c, 240, 0, 840, 0, '#5a3a16', '#9c6c2c', '#b88a48');
   c.beginPath(); c.moveTo(X - 90, y + R * 1.2); c.quadraticCurveTo(X - R * 1.7, y + R * 1.35, X - R * 1.7, y + R * 2.4); c.lineTo(X - R * 1.8, H + 40); c.lineTo(X + R * 1.8, H + 40); c.lineTo(X + R * 1.7, y + R * 2.4); c.quadraticCurveTo(X + R * 1.7, y + R * 1.35, X + 90, y + R * 1.2); c.closePath(); c.fillStyle = ochre; c.strokeStyle = LINE; c.lineWidth = 16; c.stroke(); c.fill();
   box(c, X - 42, y + R * 0.8, 84, R * 0.6, '#d4d0ca', 10, 40); for (const s of [-1, 1]) { ln(c, [[X + s * 60, y + R * 1.18], [X + s * R * 0.75, y + R * 1.45], [X + s * 24, y + R * 1.9]], 34, LINE); ln(c, [[X + s * 60, y + R * 1.18], [X + s * R * 0.75, y + R * 1.45], [X + s * 24, y + R * 1.9]], 18, '#a87a38'); ln(c, [[X + s * R * 1.25, y + R * 2], [X + s * R * 1.3, H]], 5, 'rgba(20,10,4,.6)'); }
@@ -48,8 +48,8 @@ const porterHead = (c: Ctx, x: number, y: number, R: number, rot: number, t: num
   c.save(); c.translate(R * 0.08, -R * 1.08); c.rotate(0.22); box(c, -R * 0.52, -R * 0.5, R * 1.04, R * 0.52, grad(c, -R / 2, 0, R / 2, 0, '#5c0d14', RED, '#6e1018'), R * 0.06, R * 0.12); ln(c, [[-R * 0.5, -R * 0.12], [R * 0.5, -R * 0.12]], R * 0.08, '#c9a24a'); c.beginPath(); c.arc(0, -R * 0.31, R * 0.09, 0, TAU); c.fillStyle = '#d9b65c'; c.fill(); c.strokeStyle = LINE; c.lineWidth = R * 0.03; c.stroke(); ln(c, [[-R * 0.52, 0], [-R * 0.6, R * 0.7], [-R * 0.3, R * 1.2]], R * 0.025, '#c9a24a'); c.restore();
   c.restore();
 };
-const coat = (seed: number) => ({fill: '#15121c', line: LINE, lw: 5, hi: 'rgba(120,130,160,.35)', seed});
-const bone = (seed: number) => ({fill: '#8f8d86', line: LINE, lw: 3, hi: 'rgba(230,230,215,.4)', seed});
+export const coat = (seed: number) => ({fill: '#15121c', line: LINE, lw: 5, hi: 'rgba(120,130,160,.35)', seed});
+export const bone = (seed: number) => ({fill: '#8f8d86', line: LINE, lw: 3, hi: 'rgba(230,230,215,.4)', seed});
 /** standing, feet at (x,y), s = size; bow 0..1 drops its head to its chest */
 const porter = (c: Ctx, x: number, y: number, s: number, t: number, bow = 0, dim = 0) => {
   c.save(); c.translate(x, y); c.scale(s, s); const sway = noise(t * 0.8, 6) * 8;
