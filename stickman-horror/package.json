@@ -18,7 +18,7 @@
     "cover:viral": "remotion still src/index.ts CrowThumbViral out/viral-cover-clean.png --frame=10",
     "sound:meal": "python3 scripts/meal_sound.py public/meal.mp3",
     "render:meal": "remotion render src/index.ts FloorMeal out/meal-clean.mp4 --crf=14",
-    "vhs:meal": "VHS_START=0.12 VHS_PEAK=0.6 python3 scripts/vhs.py out/meal-clean.mp4 out/the-last-meal.mp4 14.65,26,43.2,61.2,75.1,88.05",
+    "vhs:meal": "VHS_START=0.12 VHS_PEAK=0.6 python3 scripts/vhs.py out/meal-clean.mp4 out/the-last-meal-scarier.mp4 14.65,19.4,26,34.1,41.45,43.2,58.75,61.2,75.1,88.6",
     "sound:bus": "python3 scripts/bus_sound.py public/bus.mp3",
     "render:bus": "remotion render src/index.ts FloorBus out/bus-clean.mp4 --crf=14",
     "vhs:bus": "VHS_START=0.12 VHS_PEAK=0.6 python3 scripts/vhs.py out/bus-clean.mp4 out/the-last-bus.mp4 0.6,23.5,41.3",

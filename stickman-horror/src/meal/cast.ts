@@ -31,12 +31,13 @@ export const skull = (c: Ctx, x: number, y: number, r: number, rot: number, open
   box(c, -r * 0.4, r * 0.62, r * 0.8, r * (0.22 + open * 0.35), '#0a0808', r * 0.03, r * 0.05); for (let i = -3; i <= 3; i++) ln(c, [[i * r * 0.11, r * 0.63], [i * r * 0.11, r * (0.72 + open * 0.05)]], r * 0.05, '#d6d0bc'); ln(c, [[r * 0.2, -r * 1.15], [r * 0.34, -r * 0.8], [r * 0.24, -r * 0.62], [r * 0.4, -r * 0.4]], r * 0.025, 'rgba(20,18,16,.6)'); c.restore(); };
 
 /** head and shoulders plus arms on the table: s = size (1 gives a head radius of 44). hands are offsets from the chest */
-export const sitter = (c: Ctx, k: Kind, x: number, table: number, s: number, o: {look?: Look; sd?: number; cut?: number; skel?: boolean; pale?: number; empty?: boolean; rot?: number; noArms?: boolean; breathe?: number; apron?: boolean; grin?: number} = {}) => {
+export const sitter = (c: Ctx, k: Kind, x: number, table: number, s: number, o: {look?: Look; sd?: number; cut?: number; skel?: boolean; pale?: number; empty?: boolean; rot?: number; hx?: number; hy?: number; noArms?: boolean; breathe?: number; apron?: boolean; grin?: number} = {}) => {
   const b = o.breathe ?? 0, sd = o.sd ?? 1, dark = (v: number[], q: number) => rgb(mix(v, [8, 8, 14], q)); c.save(); c.translate(x, table); c.scale(s, s); c.lineJoin = 'round';
   c.beginPath(); c.moveTo(-18, -152 + b); c.quadraticCurveTo(-78, -140, -80, -96); c.lineTo(-62, 40); c.lineTo(62, 40); c.lineTo(80, -96); c.quadraticCurveTo(78, -140, 18, -152 + b); c.closePath(); const g = c.createLinearGradient(-80, 0, 80, 0); g.addColorStop(0, dark(k.shirt, 0.55)); g.addColorStop(0.6, rgb(k.shirt)); g.addColorStop(1, dark(k.shirt, 0.2)); c.fillStyle = g; c.strokeStyle = LINE; c.lineWidth = 7; c.stroke(); c.fill();
   box(c, -11, -170 + b, 22, 30, dark(k.skin, 0.25), 5, 8); for (const q of [-1, 1]) ln(c, [[q * 14, -152 + b], [q * 30, -130], [q * 6, -108]], 7, LINE); ln(c, [[0, -108], [0, 30]], 3, 'rgba(6,4,8,.7)'); for (let i = 0; i < 4; i++) ln(c, [[-66 + i * 3, -70 + i * 22], [-46 + i * 3, -62 + i * 22]], 2.4, 'rgba(6,4,8,.5)');
   if (o.apron) { box(c, -46, -92, 92, 140, '#c9c4b4', 5, 8); for (const q of [-1, 1]) ln(c, [[q * 40, -90], [q * 22, -150]], 8, '#c9c4b4'); box(c, -26, -40, 52, 40, '#b8b2a0', 3, 6); }
-  const hy = -208 + b; if (o.skel) skull(c, 0, hy, 44, o.rot ?? 0, o.look?.mouth ?? 0); else { head(c, k, 0, hy, 44, o.look ?? {}, sd, o.rot ?? 0); if (o.grin) smile(c, 0, hy, 44, o.grin); }
+  const hx = o.hx ?? 0, hy = -208 + b + (o.hy ?? 0); if (o.hx || o.hy) limb(c, [{x: 0, y: -150 + b}, {x: hx * 0.25 - 8, y: (hy - 150) / 2 - 20}, {x: hx, y: hy + 24}], 30, 24, {fill: dark(k.skin, 0.2), line: LINE, lw: 5, seed: sd}, 0.6);
+  if (o.skel) skull(c, hx, hy, 44, o.rot ?? 0, o.look?.mouth ?? 0); else { head(c, k, hx, hy, 44, o.look ?? {}, sd, o.rot ?? 0); if (o.grin) { c.save(); c.translate(hx, hy); c.rotate(o.rot ?? 0); smile(c, 0, 0, 44, o.grin); c.restore(); } }
   if (!o.noArms) for (const q of [-1, 1]) { const lift = q > 0 ? (o.cut ?? 0) : (o.cut ?? 0) * 0.6, sh = {x: q * 66, y: -112}, el = {x: q * 98, y: -34}, w = {x: q * (48 - lift * 14), y: -14 - lift * 46}; limb(c, [sh, el, w], 30, 20, {fill: rgb(k.shirt), line: LINE, lw: 5, hi: 'rgba(240,220,200,.25)', seed: sd + q}, 0.25);
       if (!o.empty) { ln(c, [[w.x - q * 8, w.y - 30], [w.x - q * 20, w.y + 22]], 7, LINE); ln(c, [[w.x - q * 8, w.y - 30], [w.x - q * 20, w.y + 22]], 4, '#aeb4bd'); }
       hand(c, w, q > 0 ? Math.PI - 0.35 : 0.35, 24, 0.2, q * 0.35, {fill: o.skel ? '#cfc9b4' : rgb(k.skin), line: LINE, lw: 3, seed: sd}, 9, 4); }
@@ -50,5 +51,5 @@ export const mike = (c: Ctx, g: G, x: number, y: number, s: number, F: number, l
   c.restore();
 };
 /** head and shoulders filling the frame */
-export const closeUp = (g: G, k: Kind, y: number, R: number, look: Look, o: {grin?: number; sd?: number; apron?: boolean} = {}) => { const c = g.ctx; sitter(c, k, 540 + noise(g.t * 9, 4) * 4 * (look.fear ?? 0), y + 208 * (R / 44), R / 44, {look: {turn: 0.06, blink: blinkAt(g.t, 5, 1.4), ...look}, sd: o.sd ?? seed(g.f), noArms: true, grin: o.grin, apron: o.apron}); };
+export const closeUp = (g: G, k: Kind, y: number, R: number, look: Look, o: {grin?: number; sd?: number; apron?: boolean; rot?: number} = {}) => { const c = g.ctx; sitter(c, k, 540 + noise(g.t * 9, 4) * 4 * (look.fear ?? 0), y + 208 * (R / 44), R / 44, {look: {turn: 0.06, blink: blinkAt(g.t, 5, 1.4), ...look}, sd: o.sd ?? seed(g.f), noArms: true, grin: o.grin, apron: o.apron, rot: o.rot}); };
 export const clampK = clamp; export const h01 = hash;
