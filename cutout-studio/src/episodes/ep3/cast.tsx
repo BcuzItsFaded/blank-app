@@ -16,8 +16,8 @@ export const Cap: React.FC<{ turn: number }> = ({ turn }) => (
     <Cut d={`M${-106 + turn * 28},-65 Q${turn * 36},-92 ${106 + turn * 28},-65 L${115 + turn * 36},-54 Q${turn * 42},-74 ${-115 + turn * 36},-54z`} fill="#37333e" lift={7} />
   </g>
 );
-const BEARD = "#2c2224", JACKET = "#1f1d23";
-const GRAY = "#b9b2ad", TRIM = "#d4d6da";
+const BEARD = "#2c2224", TEE = "#1f1d23";
+const GRAY = "#b9b2ad";
 const HEAD2 = "M-100,-62 C-102,-128 -66,-148 0,-148 C66,-148 102,-128 100,-62 L110,18 Q112,82 58,112 Q0,134 -58,112 Q-112,82 -110,18z";
 /** Short on top, flat and lined up, melting into a mid fade. */
 const STEPS = ["#241b1c", "#33282a", "#4d3a37", "#70534a", "#936e5e", "#b48a73", "#cfa084", "#e2b08e"];
@@ -30,24 +30,31 @@ const Buzz: React.FC<{ t: number }> = ({ t }) => <g>
     <Cut d="M-101,-92 C-102,-132 -88,-152 -58,-155 L58,-155 C88,-152 102,-132 101,-92 L84,-82 L80,-94 Q0,-104 -80,-94 L-84,-82z" fill="#241b1c" lift={2} />
     <path d={[...Array(90)].map((_, i) => { const x = -80 + ((i * 0.7549) % 1) * 160, y = 108 + ((i * 0.5698) % 1) * 42 - 8 * (x / 80) ** 2; return `M${x.toFixed(1)},${(-y).toFixed(1)} l${(x * 0.02).toFixed(1)},-3`; }).join(" ")} stroke="#5d4a49" strokeWidth={2.2} strokeLinecap="round" />
   </g></g>;
-/** Drawn from Rasmid himself: short buzz with a line up and mid fade, goatee going gray at the chin, black barber jacket with gray trim over a white tee. */
+/** Tan cap with a burgundy edge and a tricolor M drawn for the show. */
+const TanCap: React.FC<{ turn: number }> = ({ turn }) => <g>
+  <Cut d="M-108,-64 C-114,-132 -70,-168 0,-168 C70,-168 114,-132 108,-64 Q0,-88 -108,-64z" fill="#cdb594" lift={6} />
+  <path d={`M${-52 + turn * 10},-156 Q${-76 + turn * 14},-120 ${-75 + turn * 16},-78 M${52 + turn * 10},-156 Q${76 + turn * 14},-120 ${75 + turn * 16},-78`} stroke="#b39c7c" strokeWidth={4} fill="none" />
+  <Cut d={oval(turn * 12, -168, 10, 7)} fill="#8a2432" lift={3} />
+  <g transform={`translate(${turn * 36} -94)`} fill="none" strokeLinejoin="round" strokeLinecap="round">{([["#8a2432", 25], ["#d8353f", 19], ["#fbf6e9", 12], ["#2f8f52", 5]] as const).map(([c, w]) => <path key={c} d="M-28,0 V-42 L0,-18 L28,-42 V0" stroke={c} strokeWidth={w} />)}</g>
+  <Cut d={`M${-118 + turn * 28},-62 Q${turn * 36},-104 ${118 + turn * 28},-62 Q${turn * 40},-70 ${-118 + turn * 28},-62z`} fill="#b9b4ae" lift={7} />
+  <path d={`M${-118 + turn * 28},-62 Q${turn * 36},-104 ${118 + turn * 28},-62`} fill="none" stroke="#8a2432" strokeWidth={9} strokeLinecap="round" />
+</g>;
+/** Drawn from Rasmid himself: tan cap over a mid fade, goatee going gray at the chin, plain black tee. flags.bare takes the cap off. */
 export const RASMID: Spec = {
   id: "rasmid", seed: 83, skin: "#f3caa6", lid: "#d9a981", ear: "#e7b892",
   head: HEAD2,
   brow: { fill: "#35282a", w: 62, h: 14 }, iris: "#5f371c", eyeGap: 42, eye: [34, 33], eyeY: -6, mouthY: 80, mouthScale: 0.8,
   nose: { d: "M-23,44 Q-27,28 -13,20 Q-9,8 0,8 Q9,8 13,20 Q27,28 23,44 Q0,53 -23,44z", fill: "#dfaa84" },
-  body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: JACKET, shoulder: [82, -200], sleeve: JACKET, shortSleeve: JACKET, pants: "#3b4a66", shoes: "#fbf6e9",
-  hair: (p) => <Buzz t={p.turn ?? 0} />,
+  body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: TEE, shoulder: [82, -200], sleeve: TEE, shortSleeve: TEE, pants: "#3b4a66", shoes: "#fbf6e9",
+  hair: (p) => <g><Buzz t={p.turn ?? 0} />{!p.flags?.bare && <g transform={`translate(${(p.turn ?? 0) * 10} -26)`}><TanCap turn={p.turn ?? 0} /></g>}</g>,
   face: () => <g>
     <path fillRule="evenodd" d="M0,56 Q-26,46 -46,58 Q-58,76 -52,102 Q-40,130 0,133 Q40,130 52,102 Q58,76 46,58 Q26,46 0,56z M-36,76 Q-38,98 -18,104 Q0,101 18,104 Q38,98 36,76 Q34,68 0,67 Q-34,68 -36,76z" fill={BEARD} />
     <path d="M-30,114 Q0,106 30,114 Q22,132 0,133 Q-22,132 -30,114z" fill="#6f6764" />
-    <path d="M-22,116 l3,10 M-12,112 l2,14 M-2,114 l0,15 M8,112 l-2,14 M18,116 l-3,10 M-30,108 l5,8 M30,108 l-5,8" stroke={GRAY} strokeWidth={2.6} strokeLinecap="round" /></g>,
+    <path d="M-22,116 l3,10 M-12,112 l2,14 M-2,114 l0,15 M8,112 l-2,14 M18,116 l-3,10 M-30,108 l5,8 M30,108 l-5,8" stroke={GRAY} strokeWidth={2.6} strokeLinecap="round" /><path d="M-40,60 l-5,8 M-26,55 l-3,7 M-12,56 l-1,6 M13,56 l1,6 M27,55 l3,7 M40,60 l5,8" stroke="#8d8581" strokeWidth={2.4} strokeLinecap="round" /></g>,
   costume: () => <g>
-    <Cut d="M-48,-238 Q0,-250 48,-238 Q36,-190 0,-180 Q-36,-190 -48,-238z" fill="#fbfaf6" lift={0} /><path d="M-32,-226 Q0,-206 32,-226" fill="none" stroke="#d9d6cc" strokeWidth={4} />
-    <path d="M-56,-238 Q-42,-180 0,-164 Q42,-180 56,-238" fill="none" stroke={TRIM} strokeWidth={17} strokeLinecap="round" />
-    <path d="M0,-164 Q10,-120 6,-60" fill="none" stroke={TRIM} strokeWidth={6} />
-    {[-140, -108, -76].map((y) => <Cut key={y} d={oval(-9, y, 7)} fill="#3d3a44" lift={2} />)}
-    <Letters x={46} y={-128} size={25} fill={TRIM} lift={1}>BCUZ</Letters></g>,
+    <path d="M-42,-236 Q0,-196 42,-236" fill="none" stroke="#fbfaf6" strokeWidth={8} strokeLinecap="round" />
+    <path d="M-52,-236 Q0,-182 52,-236" fill="none" stroke="#33313a" strokeWidth={13} strokeLinecap="round" />
+  </g>,
 };
 
 const Cape = WALTER.costume!;
