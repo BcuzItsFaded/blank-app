@@ -19,15 +19,19 @@ export const Cap: React.FC<{ turn: number }> = ({ turn }) => (
 const BEARD = "#2c2224", TEE = "#1f1d23";
 const GRAY = "#b9b2ad";
 const HEAD2 = "M-100,-62 C-101,-132 -68,-157 0,-157 C68,-157 101,-132 100,-62 L110,18 Q112,82 58,112 Q0,134 -58,112 Q-112,82 -110,18z";
-/** Short on top, flat and lined up, melting into a mid fade. */
 /** Cropped short so it follows the skull: straight line-up high on the forehead, corners at the temples, a smooth mid fade, and the design shaved into his right side. */
-const Buzz: React.FC<{ t: number; design?: boolean }> = ({ t, design }) => <g>
+const Buzz: React.FC<{ t: number; design?: boolean; beard?: boolean }> = ({ t, design, beard }) => <g>
   <clipPath id="h2"><path d={HEAD2} /></clipPath>
-  <linearGradient id="fade2" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="-18"><stop offset="0" stopColor="#2a2021" /><stop offset="0.3" stopColor="#5a433e" stopOpacity={0.75} /><stop offset="0.6" stopColor="#8a6455" stopOpacity={0.22} /><stop offset="1" stopColor="#a67c67" stopOpacity={0} /></linearGradient>
+  <linearGradient id="fade2" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="-18"><stop offset="0.04" stopColor="#221a1b" /><stop offset="0.3" stopColor="#4a3733" stopOpacity={0.82} /><stop offset="0.6" stopColor="#8a6455" stopOpacity={0.22} /><stop offset="1" stopColor="#a67c67" stopOpacity={0} /></linearGradient>
   <g clipPath="url(#h2)"><g transform={`translate(${t * 10} 0)`}>
-    {[-1, 1].map((k) => <path key={k} transform={`scale(${k} 1)`} d="M150,-100 H86 Q92,-52 98,-4 H150z" fill="url(#fade2)" />)}
-    <path d="M-150,-200 H150 V-98 L93,-76 L78,-80 L74,-113 Q0,-118 -74,-113 L-78,-80 L-93,-76 L-150,-98z" fill="#221a1b" />
-    <path d={[...Array(120)].map((_, i) => { const x = -86 + ((i * 0.7549) % 1) * 172, y = 120 + ((i * 0.5698) % 1) * 36 - 24 * (x / 90) ** 4; return `M${x.toFixed(1)},${(-y).toFixed(1)} l${(x * 0.03).toFixed(1)},-4`; }).join(" ")} stroke="#574444" strokeWidth={2} strokeLinecap="round" />
+    {[-1, 1].map((k) => <path key={k} transform={`scale(${k} 1)`} d="M150,-106 H75 L79,-84 Q92,-80 94,-60 Q97,-30 98,-4 H150z" fill="url(#fade2)" />)}
+    <path d="M-150,-200 H150 V-98 H76 L74,-113 Q0,-118 -74,-113 L-76,-98 H-150z" fill="#221a1b" />
+    <path d={[...Array(150)].map((_, i) => { const x = -88 + ((i * 0.618034) % 1) * 176, y = 119 + ((i * 0.754878) % 1) * 37 - 24 * (x / 90) ** 4; return `M${x.toFixed(1)},${(-y).toFixed(1)} l${(x * 0.045 + ((i * 7) % 5) * 0.4 - 0.8).toFixed(1)},${-4 - (i % 3)}`; }).join(" ")} stroke="#4c3b3b" strokeWidth={1.6} strokeLinecap="round" />
+    {beard && <g>
+      <linearGradient id="jaw2" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="40"><stop offset="0" stopColor="#4a3733" stopOpacity={0} /><stop offset="1" stopColor="#4a3733" stopOpacity={0.44} /></linearGradient>
+      <path d="M-120,-6 H-98 Q-97,36 -82,66 Q-66,92 -40,84 L-36,112 H36 L40,84 Q66,92 82,66 Q97,36 98,-6 H120 V150 H-120z" fill="url(#jaw2)" />
+      <path d={[...Array(230)].map((_, i) => { const u = ((i * 0.618034) % 1) * 2 - 1, v = (i * 0.754878) % 1, k = Math.sign(u), q = Math.abs(u), x = k * (q > 0.55 ? 110 - v * 15 - (1 - q) * 42 : 50 + q * 78 - v * 8), y = q > 0.55 ? 78 - (q - 0.55) * 170 + v * 8 : 92 + v * 34 - q * 34; return `M${x.toFixed(1)},${y.toFixed(1)} l${(-k * 2).toFixed(1)},5`; }).join(" ")} stroke="#2c2224" strokeWidth={1.7} strokeLinecap="round" opacity={0.75} />
+    </g>}
     {design && <g fill="none" stroke="#f3cfad" strokeLinecap="round" strokeLinejoin="round" opacity={0.9}><path d="M-88,-84 L-104,-66 Q-86,-68 -94,-52 Q-106,-40 -108,-50 Q-106,-58 -92,-40 L-110,-26" strokeWidth={2.8} /><path d="M-110,-80 Q-98,-70 -86,-68" strokeWidth={2} /></g>}
   </g></g>
   {/* the bristle along the crown */}
@@ -49,7 +53,7 @@ export const RASMID: Spec = {
   brow: { fill: "#35282a", w: 62, h: 14 }, iris: "#5f371c", eyeGap: 42, eye: [34, 33], eyeY: -6, mouthY: 80, mouthScale: 0.8,
   nose: { d: "M-23,44 Q-27,28 -13,20 Q-9,8 0,8 Q9,8 13,20 Q27,28 23,44 Q0,53 -23,44z", fill: "#dfaa84" },
   body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: TEE, shoulder: [82, -200], sleeve: TEE, shortSleeve: TEE, pants: "#3b4a66", shoes: "#fbf6e9",
-  hair: (p) => <g><Buzz t={p.turn ?? 0} design={!!p.flags?.design} />{!!p.flags?.cap && <g transform={`translate(${(p.turn ?? 0) * 10} -26)`}><TanCap turn={p.turn ?? 0} /></g>}</g>,
+  hair: (p) => <g><Buzz t={p.turn ?? 0} design={!!p.flags?.design} beard={!!p.flags?.beard} />{!!p.flags?.cap && <g transform={`translate(${(p.turn ?? 0) * 10} -26)`}><TanCap turn={p.turn ?? 0} /></g>}</g>,
   face: () => <g>
     <path fillRule="evenodd" d="M0,58 Q-24,48 -43,59 Q-54,78 -47,101 Q-34,126 0,129 Q34,126 47,101 Q54,78 43,59 Q24,48 0,58z M-37,76 Q-39,101 -18,108 Q0,104 18,108 Q39,101 37,76 Q35,68 0,67 Q-35,68 -37,76z" fill={BEARD} />
     <path d="M-9,105 Q0,102 9,105 L0,118z" fill={BEARD} />
@@ -130,4 +134,30 @@ export const RASMID_ART: Spec = { ...RASMID, id: "rasmid-art", bodyFill: "#e8701
     <Cut d="M-46,-238 Q0,-250 46,-238 L30,-62 L-30,-62z" fill="#1c1a20" lift={0} /><path d="M-34,-228 Q0,-200 34,-228" fill="none" stroke="#3a3842" strokeWidth={8} strokeLinecap="round" />
     {[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}><Cut d="M44,-240 L84,-226 L70,-196 L92,-186 L34,-110 L30,-176z" fill="#f4842f" lift={5} /></g>)}
     <path d="M62,-96 l3,4 M-66,-130 l5,2 M48,-150 l2,2" stroke="#fbfaf6" strokeWidth={5} strokeLinecap="round" /><path d="M-80,-92 Q-20,-120 40,-96 Q70,-80 20,-70" fill="none" stroke="#b81f1f" strokeWidth={3} />
+  </g> };
+
+const fuller: Spec["hair"] = (p) => RASMID.hair!({ ...p, flags: { ...p.flags, beard: true } });
+/** Black zip-up barber jacket with a barber pole and scissors stitched on the chest; fuller beard. */
+export const RASMID_ZIP: Spec = { ...RASMID, id: "rasmid-zip", bodyFill: "#23262e", sleeve: "#23262e", shortSleeve: "#23262e", hair: fuller,
+  costume: () => <g>
+    <Cut d="M-26,-238 H26 L2,-172z" fill="#7a4a3c" lift={0} />
+    {[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}><Cut d="M26,-242 L58,-236 L48,-204 L4,-166 L2,-180z" fill="#2f333d" lift={4} /></g>)}
+    <path d="M0,-170 V-58" stroke="#0d0e12" strokeWidth={8} /><path d="M0,-170 V-58" stroke="#8b8f99" strokeWidth={4} strokeDasharray="3 3" /><Cut d={rect(-4, -168, 8, 17, 3)} fill="#b9bcc4" lift={2} />
+    <g transform="translate(-33 -126)">
+      <path d="M-4,-24 A24,24 0 1 1 -4,22" fill="none" stroke="#e9e0cb" strokeWidth={3.5} strokeLinecap="round" />
+      <clipPath id="zpole"><path d={rect(-15, -17, 12, 34, 2)} /></clipPath><path d={rect(-15, -17, 12, 34, 2)} fill="#fbfaf6" />
+      <g clipPath="url(#zpole)" strokeWidth={4}>{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M-18,${-12 + i * 9} l18,-9`} stroke={i % 2 ? "#3558a8" : "#c8323c"} />)}</g>
+      <path d="M-18,-19 H0 M-18,19 H0" stroke="#e9e0cb" strokeWidth={5} strokeLinecap="round" /><path d={oval(-9, -26, 6)} fill="#e9e0cb" />
+      <path d="M5,-3 L21,-11 M5,-10 L21,-2" stroke="#e9e0cb" strokeWidth={2.6} strokeLinecap="round" /><path d={oval(3, -12, 3.2) + oval(3, 0, 3.2)} fill="none" stroke="#e9e0cb" strokeWidth={2.2} />
+    </g>
+  </g> };
+/** Brown plaid overshirt over a brown turtleneck; fuller beard. */
+export const RASMID_PLAID: Spec = { ...RASMID, id: "rasmid-plaid", bodyFill: "#5d5148", sleeve: "#5d5148", shortSleeve: undefined, cuff: "#40372f", pants: "#2a2a31", hair: fuller,
+  costume: () => <g>
+    <clipPath id="plaid2"><path d={RASMID.body} /></clipPath>
+    <g clipPath="url(#plaid2)" fill="none">{[-74, -40, 40, 74].map((x) => <g key={x}><path d={`M${x},-260 V-40`} stroke="#221e1c" strokeWidth={15} opacity={0.6} /><path d={`M${x + 14},-260 V-40`} stroke="#a39179" strokeWidth={2.2} strokeDasharray="4 2" /></g>)}{[-196, -148, -100].map((y) => <g key={y}><path d={`M-110,${y} H110`} stroke="#221e1c" strokeWidth={15} opacity={0.5} /><path d={`M-110,${y + 15} H110`} stroke="#a39179" strokeWidth={2.2} strokeDasharray="4 2" /></g>)}</g>
+    <Cut d="M-40,-238 H40 L4,-118z" fill="#5a4138" lift={0} />
+    <Cut d="M-44,-240 H44 L38,-194 Q0,-180 -38,-194z" fill="#6b4e43" lift={3} /><path d={[...Array(13)].map((_, i) => `M${-33 + i * 5.5},-216 V${-192 + Math.abs(i - 6) * -0.6}`).join(" ")} stroke="#4c362e" strokeWidth={1.8} />
+    {[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}><Cut d="M42,-242 L74,-230 L66,-188 L38,-178 L4,-116 L2,-128z" fill="#463d37" lift={4} /></g>)}
+    <path d="M3,-118 V-58" stroke="#2a2420" strokeWidth={4} />
   </g> };
