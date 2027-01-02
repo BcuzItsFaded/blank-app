@@ -20,6 +20,7 @@ import { totalFrames as ep28Frames } from "./episodes/ep28/beats";
 import { Ep28 } from "./episodes/ep28/Ep28";
 import { MannySheet } from "./episodes/ep28/cast";
 import { totalFrames as ep32Frames } from "./episodes/ep32/beats";
+import { totalFrames as ep34Frames } from "./episodes/ep34/beats";
 import { totalFrames as ep33Frames } from "./episodes/ep33/beats";
 import { totalFrames as ep31Frames } from "./episodes/ep31/beats";
 import { totalFrames as ep30Frames } from "./episodes/ep30/beats";
@@ -27,6 +28,7 @@ import { totalFrames as ep29Frames } from "./episodes/ep29/beats";
 import { totalFrames as ep27Frames } from "./episodes/ep27/beats";
 import { Ep32, Thumbnail32 } from "./episodes/ep32/Ep32";
 import { Ep33 } from "./episodes/ep33/Ep33";
+import { Ep34, Thumbnail34 } from "./episodes/ep34/Ep34";
 import { Ep31, Thumbnail31 } from "./episodes/ep31/Ep31";
 import { Ep30, Thumbnail30 } from "./episodes/ep30/Ep30";
 import { Ep29, Thumbnail29 } from "./episodes/ep29/Ep29";
@@ -82,11 +84,13 @@ export const Root: React.FC = () => (
     <Composition id="SnapTall" component={Snap} durationInFrames={snapFrames} fps={FPS} {...tall} />
     <Composition id="Ep28Wide" component={Ep28} durationInFrames={ep28Frames} fps={FPS} {...wide} />
     <Composition id="Ep28Tall" component={Ep28} durationInFrames={ep28Frames} fps={FPS} {...tall} />
+    <Composition id="Ep34Wide" component={Ep34} durationInFrames={ep34Frames} fps={FPS} {...wide} />
     <Composition id="Ep32Wide" component={Ep32} durationInFrames={ep32Frames} fps={FPS} {...wide} />
     <Composition id="Ep31Wide" component={Ep31} durationInFrames={ep31Frames} fps={FPS} {...wide} />
     <Composition id="Ep30Wide" component={Ep30} durationInFrames={ep30Frames} fps={FPS} {...wide} />
     <Composition id="Ep29Wide" component={Ep29} durationInFrames={ep29Frames} fps={FPS} {...wide} />
     <Composition id="Ep27Wide" component={Ep27} durationInFrames={ep27Frames} fps={FPS} {...wide} />
+    <Composition id="Ep34Tall" component={Ep34} durationInFrames={ep34Frames} fps={FPS} {...tall} />
     <Composition id="Ep32Tall" component={Ep32} durationInFrames={ep32Frames} fps={FPS} {...tall} />
     <Composition id="Ep33Tall" component={Ep33} durationInFrames={ep33Frames} fps={FPS} {...tall} />
     <Composition id="Ep31Tall" component={Ep31} durationInFrames={ep31Frames} fps={FPS} {...tall} />
@@ -152,11 +156,13 @@ export const Root: React.FC = () => (
     <Still id="MannySheet" component={MannySheet} width={1920} height={1080} />
     <Still id="GerardoSheet" component={GerardoSheet} width={1920} height={1080} />
     <Still id="Thumb32Wide" component={Thumbnail32} width={1280} height={720} />
+    <Still id="Thumb34Wide" component={Thumbnail34} width={1280} height={720} />
     <Still id="Thumb31Wide" component={Thumbnail31} width={1280} height={720} />
     <Still id="Thumb30Wide" component={Thumbnail30} width={1280} height={720} />
     <Still id="Thumb29Wide" component={Thumbnail29} width={1280} height={720} />
     <Still id="Thumb27Wide" component={Thumbnail27} width={1280} height={720} />
     <Still id="Thumb32Tall" component={Thumbnail32} {...tall} />
+    <Still id="Thumb34Tall" component={Thumbnail34} {...tall} />
     <Still id="Thumb31Tall" component={Thumbnail31} {...tall} />
     <Still id="Thumb30Tall" component={Thumbnail30} {...tall} />
     <Still id="Thumb29Tall" component={Thumbnail29} {...tall} />
