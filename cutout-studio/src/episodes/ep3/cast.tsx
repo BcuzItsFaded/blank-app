@@ -63,12 +63,14 @@ export const RASMID: Spec = {
     <Cut d="M-46,-238 Q0,-250 46,-238 Q36,-188 0,-180 Q-36,-188 -46,-238z" fill="#fbfaf6" lift={0} /><path d="M-30,-226 Q0,-204 30,-226" fill="none" stroke="#d9d6cc" strokeWidth={4} />
     <path d="M-56,-238 Q-40,-184 0,-160 Q40,-184 56,-238" fill="none" stroke="#9a9ca4" strokeWidth={18} strokeLinecap="round" />
     <path d="M0,-160 Q10,-118 6,-60" fill="none" stroke="#9a9ca4" strokeWidth={4} />
-    <g transform="translate(12 -104) rotate(-8)"><path d={oval(0, -5, 36, 17)} fill="#fff" opacity={0.14} /><Letters x={0} y={0} size={17} fill="#fbfaf6" lift={2}>R. Gonzalez</Letters><path d="M-32,7 Q0,2 33,1" fill="none" stroke="#fbfaf6" strokeWidth={3} strokeLinecap="round" /></g>
+    <g transform="translate(-37 -120) rotate(-9)"><path d={oval(0, -5, 36, 15)} fill="#fff" opacity={0.3} />{[[-34, -18, 4], [-26, -24, 2.5], [30, -19, 3], [36, -12, 2], [-36, 10, 3], [22, 13, 2.5], [-8, 15, 2]].map(([x, y, q]) => <circle key={x} cx={x} cy={y} r={q} fill="#fff" opacity={0.3} />)}<Letters x={0} y={0} size={14} fill="#fbfaf6" lift={2}>R. Gonzalez</Letters><path d="M-28,7 Q0,3 29,1" fill="none" stroke="#fbfaf6" strokeWidth={3} strokeLinecap="round" /></g>
   </g>,
 };
-/** The black FC jersey and gray jeans. */
-export const RASMID_JERSEY: Spec = { ...RASMID, id: "rasmid-jersey", pants: "#b9b5ac",
+const fuller: Spec["hair"] = (p) => RASMID.hair!({ ...p, flags: { ...p.flags, beard: true } });
+/** The black FC jersey and ripped gray jeans. */
+export const RASMID_JERSEY: Spec = { ...RASMID, id: "rasmid-jersey", pants: "url(#ripped)", hair: fuller,
   costume: () => <g>
+    <pattern id="ripped" patternUnits="userSpaceOnUse" width={60} height={60}><rect width={60} height={60} fill="#b9b5ac" /><path d="M10,10 h20 l-3,5 h-15z M32,30 h18 l-2,5 h-14z M8,46 h16 l-3,4 h-11z" fill="#f3e6d6" stroke="#8d8981" strokeWidth={1.5} /></pattern>
     <Cut d="M-96,-80 Q0,-64 96,-80 L98,-58 Q0,-42 -98,-58z" fill="#fbfaf6" lift={2} />
     <Cut d="M-42,-238 Q0,-250 42,-238 Q32,-204 0,-202 Q-32,-204 -42,-238z" fill="#fbfaf6" lift={0} />
     <path d="M-44,-238 Q0,-178 44,-238" fill="none" stroke="#3a3842" strokeWidth={9} strokeLinecap="round" />
@@ -78,8 +80,9 @@ export const RASMID_JERSEY: Spec = { ...RASMID, id: "rasmid-jersey", pants: "#b9
   </g>,
 };
 /** The same man in the yellow plaid flannel. */
-export const RASMID_FLANNEL: Spec = { ...RASMID, id: "rasmid-flannel", bodyFill: "#232017", sleeve: "#232017", shortSleeve: undefined, cuff: "#b8942a", pants: "#3b4a66",
+export const RASMID_FLANNEL: Spec = { ...RASMID, id: "rasmid-flannel", bodyFill: "#232017", sleeve: "url(#flannel3)", shortSleeve: undefined, hair: fuller, cuff: "#b8942a", pants: "#3b4a66",
   costume: () => <g>
+    <pattern id="flannel3" patternUnits="userSpaceOnUse" width={36} height={40}><rect width={36} height={40} fill="#232017" /><path d="M10,0 V40" stroke="#d9ae2b" strokeWidth={9} opacity={0.75} /><path d="M22,0 V40 M0,26 H36" stroke="#d9ae2b" strokeWidth={2.5} /><path d="M0,14 H36" stroke="#d9ae2b" strokeWidth={9} opacity={0.6} /></pattern>
     <clipPath id="flannel"><path d={RASMID.body} /></clipPath>
     <g clipPath="url(#flannel)" stroke="#d9ae2b" fill="none">{[-72, -36, 36, 72].map((x) => <g key={x}><path d={`M${x},-260 V-40`} strokeWidth={9} opacity={0.75} /><path d={`M${x + 12},-260 V-40`} strokeWidth={2.5} /></g>)}{[-200, -160, -120, -80].map((y) => <g key={y}><path d={`M-110,${y} H110`} strokeWidth={9} opacity={0.6} /><path d={`M-110,${y + 12} H110`} strokeWidth={2.5} /></g>)}</g>
     <Cut d="M-34,-238 Q0,-248 34,-238 L0,-188z" fill="#17151b" lift={0} />
@@ -136,7 +139,6 @@ export const RASMID_ART: Spec = { ...RASMID, id: "rasmid-art", bodyFill: "#e8701
     <path d="M62,-96 l3,4 M-66,-130 l5,2 M48,-150 l2,2" stroke="#fbfaf6" strokeWidth={5} strokeLinecap="round" /><path d="M-80,-92 Q-20,-120 40,-96 Q70,-80 20,-70" fill="none" stroke="#b81f1f" strokeWidth={3} />
   </g> };
 
-const fuller: Spec["hair"] = (p) => RASMID.hair!({ ...p, flags: { ...p.flags, beard: true } });
 /** Black zip-up barber jacket with a barber pole and scissors stitched on the chest; fuller beard. */
 export const RASMID_ZIP: Spec = { ...RASMID, id: "rasmid-zip", bodyFill: "#23262e", sleeve: "#23262e", shortSleeve: "#23262e", hair: fuller,
   costume: () => <g>
