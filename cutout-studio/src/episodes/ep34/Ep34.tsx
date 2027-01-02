@@ -32,7 +32,7 @@ export const Thumbnail34: React.FC = () => {
     <Sunburst t={0} a="#1f6a8a" b="#2a7d9d" />
     <Character s={MOM} time={0} p={{ x: [-440, -340][k], y: [430, 900][k], scale: [1, 1.25][k], mood: "shock", turn: 0.35, look: [0.9, 0], armL: arm(130, 30), armR: arm(12, 8) }} />
     <Character s={DAD} time={0} p={{ x: [440, 340][k], y: [430, 900][k], scale: [1, 1.25][k], mood: "angry", turn: -0.35, look: [-0.9, 0], armL: arm(12, 8), armR: arm(100, 40) }} />
-    <Character s={TYLER} time={0} p={{ x: 0, y: [500, 960][k], scale: [1.5, 2.3][k], mood: "bliss", mouth: "E", flags: { bad: true }, armL: arm(30, 50), armR: arm(30, 50) }} />
+    <Character s={TYLER} time={0} p={{ x: 0, y: [465, 960][k], scale: [1.18, 2.3][k], mood: "bliss", mouth: "E", flags: { bad: true }, armL: arm(30, 50), armR: arm(30, 50) }} />
     {tall ? <><Shout x={0} y={-770} size={124} fill="#fbf3de" rot={-3}>THE WORST</Shout><Shout x={0} y={-590} size={170} fill="#ffd84a" rot={-3}>HAIRCUT!</Shout></> : <Shout x={0} y={-262} size={112} fill="#ffd84a" rot={-2}>THE WORST HAIRCUT!</Shout>}
   </svg></PaperProvider></AbsoluteFill>;
 };
