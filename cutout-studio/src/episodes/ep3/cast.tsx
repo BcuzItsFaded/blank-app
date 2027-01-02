@@ -42,23 +42,38 @@ const TanCap: React.FC<{ turn: number }> = ({ turn }) => <g>
   <Cut d={`M${-118 + turn * 28},-62 Q${turn * 36},-104 ${118 + turn * 28},-62 Q${turn * 40},-70 ${-118 + turn * 28},-62z`} fill="#b9b4ae" lift={7} />
   <path d={`M${-118 + turn * 28},-62 Q${turn * 36},-104 ${118 + turn * 28},-62`} fill="none" stroke="#8a2432" strokeWidth={9} strokeLinecap="round" />
 </g>;
-/** Drawn from Rasmid himself: tan cap over a mid fade, goatee going gray at the chin, plain black tee. flags.bare takes the cap off. */
+/** Drawn from Rasmid himself: tan cap over a mid fade, goatee going gray at the chin, plain black tee. flags.bare takes the cap off. Black FC jersey, gray jeans. */
 export const RASMID: Spec = {
   id: "rasmid", openBrow: true, seed: 83, skin: "#f3caa6", lid: "#d9a981", ear: "#e7b892",
   head: HEAD2,
   brow: { fill: "#35282a", w: 62, h: 14 }, iris: "#5f371c", eyeGap: 42, eye: [34, 33], eyeY: -6, mouthY: 80, mouthScale: 0.8,
   nose: { d: "M-23,44 Q-27,28 -13,20 Q-9,8 0,8 Q9,8 13,20 Q27,28 23,44 Q0,53 -23,44z", fill: "#dfaa84" },
-  body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: TEE, shoulder: [82, -200], sleeve: TEE, shortSleeve: TEE, pants: "#3b4a66", shoes: "#fbf6e9",
+  body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: TEE, shoulder: [82, -200], sleeve: TEE, shortSleeve: TEE, pants: "#b9b5ac", shoes: "#fbf6e9",
   hair: (p) => <g><Buzz t={p.turn ?? 0} />{!p.flags?.bare && <g transform={`translate(${(p.turn ?? 0) * 10} -26)`}><TanCap turn={p.turn ?? 0} /></g>}</g>,
   face: () => <g>
     <path fillRule="evenodd" d="M0,56 Q-26,46 -46,58 Q-58,76 -52,102 Q-40,130 0,133 Q40,130 52,102 Q58,76 46,58 Q26,46 0,56z M-36,76 Q-38,98 -18,104 Q0,101 18,104 Q38,98 36,76 Q34,68 0,67 Q-34,68 -36,76z" fill={BEARD} />
     <path d="M-30,114 Q0,106 30,114 Q22,132 0,133 Q-22,132 -30,114z" fill="#6f6764" />
     <path d="M-22,116 l3,10 M-12,112 l2,14 M-2,114 l0,15 M8,112 l-2,14 M18,116 l-3,10 M-30,108 l5,8 M30,108 l-5,8" stroke={GRAY} strokeWidth={2.6} strokeLinecap="round" /><path d="M-40,60 l-5,8 M-26,55 l-3,7 M-12,56 l-1,6 M13,56 l1,6 M27,55 l3,7 M40,60 l5,8" stroke="#8d8581" strokeWidth={2.4} strokeLinecap="round" /></g>,
+  /* black button-up jersey with FC on the chest, white tee showing at the neck and hem */
   costume: () => <g>
-    <path d="M-42,-236 Q0,-196 42,-236" fill="none" stroke="#fbfaf6" strokeWidth={8} strokeLinecap="round" />
-    <path d="M-52,-236 Q0,-182 52,-236" fill="none" stroke="#33313a" strokeWidth={13} strokeLinecap="round" />
+    <Cut d="M-96,-80 Q0,-64 96,-80 L98,-58 Q0,-42 -98,-58z" fill="#fbfaf6" lift={2} />
+    <Cut d="M-42,-238 Q0,-250 42,-238 Q32,-204 0,-202 Q-32,-204 -42,-238z" fill="#fbfaf6" lift={0} />
+    <path d="M-44,-238 Q0,-178 44,-238" fill="none" stroke="#3a3842" strokeWidth={9} strokeLinecap="round" />
+    <path d="M0,-207 V-70" stroke="#3a3842" strokeWidth={5} />
+    {[-190, -160, -130, -100].map((y) => <Cut key={y} d={oval(0, y, 5)} fill="#55525e" lift={1} />)}
+    <g transform="translate(36 -148)"><Letters x={-8} y={0} size={38} fill="#fbfaf6" lift={2}>F</Letters><Letters x={8} y={15} size={38} fill="#fbfaf6" lift={2}>C</Letters></g>
   </g>,
 };
+/** The same man in the yellow plaid flannel. */
+export const RASMID_FLANNEL: Spec = { ...RASMID, id: "rasmid-flannel", bodyFill: "#232017", sleeve: "#232017", shortSleeve: undefined, cuff: "#b8942a", pants: "#3b4a66",
+  costume: () => <g>
+    <clipPath id="flannel"><path d={RASMID.body} /></clipPath>
+    <g clipPath="url(#flannel)" stroke="#d9ae2b" fill="none">{[-72, -36, 36, 72].map((x) => <g key={x}><path d={`M${x},-260 V-40`} strokeWidth={9} opacity={0.75} /><path d={`M${x + 12},-260 V-40`} strokeWidth={2.5} /></g>)}{[-200, -160, -120, -80].map((y) => <g key={y}><path d={`M-110,${y} H110`} strokeWidth={9} opacity={0.6} /><path d={`M-110,${y + 12} H110`} strokeWidth={2.5} /></g>)}</g>
+    <Cut d="M-34,-238 Q0,-248 34,-238 L0,-188z" fill="#17151b" lift={0} />
+    {[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}><Cut d="M30,-242 L62,-232 L46,-196 L4,-184z" fill="#33301f" lift={4} /></g>)}
+    <path d="M0,-186 V-62" stroke="#0f0e0a" strokeWidth={4} />
+    {[-166, -132, -98].map((y) => <Cut key={y} d={oval(-9, y, 5)} fill="#6a6450" lift={1} />)}
+  </g> };
 
 const Cape = WALTER.costume!;
 const GINGER = "#e0752d";
