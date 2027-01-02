@@ -18,20 +18,21 @@ export const Cap: React.FC<{ turn: number }> = ({ turn }) => (
 );
 const BEARD = "#2c2224", TEE = "#1f1d23";
 const GRAY = "#b9b2ad";
-const HEAD2 = "M-100,-62 C-102,-128 -66,-148 0,-148 C66,-148 102,-128 100,-62 L110,18 Q112,82 58,112 Q0,134 -58,112 Q-112,82 -110,18z";
+const HEAD2 = "M-100,-62 C-101,-132 -68,-157 0,-157 C68,-157 101,-132 100,-62 L110,18 Q112,82 58,112 Q0,134 -58,112 Q-112,82 -110,18z";
 /** Short on top, flat and lined up, melting into a mid fade. */
-const STEPS = ["#241b1c", "#33282a", "#4d3a37", "#70534a", "#936e5e", "#b48a73", "#cfa084", "#e2b08e"];
-/** Short spiky top, a sharp line-up with square corners, a mid fade, and the freestyle design shaved into his right side. */
+/** Cropped short so it follows the skull: straight line-up high on the forehead, corners at the temples, a smooth mid fade, and the design shaved into his right side. */
 const Buzz: React.FC<{ t: number }> = ({ t }) => <g>
   <clipPath id="h2"><path d={HEAD2} /></clipPath>
+  <linearGradient id="fade2" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="-4"><stop offset="0" stopColor="#2a2021" /><stop offset="0.35" stopColor="#5a433e" stopOpacity={0.85} /><stop offset="0.7" stopColor="#8a6455" stopOpacity={0.4} /><stop offset="1" stopColor="#a67c67" stopOpacity={0} /></linearGradient>
   <g clipPath="url(#h2)"><g transform={`translate(${t * 10} 0)`}>
-    {[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}>{STEPS.map((c, i) => { const y = -104 + i * 12.5, x = (k < 0 ? 72 : 80) + i * (k < 0 ? 1.4 : 2.2); return <path key={i} d={`M140,${y} L${x},${y} L${x + 2},${y + 13.5} L140,${y + 13.5}z`} fill={c} />; })}</g>)}
-    <g fill="none" stroke="#fbe0c2" strokeLinecap="round" strokeLinejoin="round"><path d="M-80,-92 L-106,-70 Q-70,-76 -84,-56 Q-104,-40 -108,-56 Q-108,-66 -86,-42 L-108,-24" strokeWidth={4.6} /><path d="M-108,-86 Q-92,-70 -76,-74 M-106,-36 L-82,-32 L-104,-10" strokeWidth={3.4} /></g>
+    {[-1, 1].map((k) => <path key={k} transform={`scale(${k} 1)`} d="M150,-100 H86 Q92,-52 98,-4 H150z" fill="url(#fade2)" />)}
+    <path d="M-150,-200 H150 V-98 L91,-80 L80,-112 Q0,-121 -80,-112 L-91,-80 L-150,-98z" fill="#221a1b" />
+    <path d={[...Array(120)].map((_, i) => { const x = -86 + ((i * 0.7549) % 1) * 172, y = 120 + ((i * 0.5698) % 1) * 36 - 24 * (x / 90) ** 4; return `M${x.toFixed(1)},${(-y).toFixed(1)} l${(x * 0.03).toFixed(1)},-4`; }).join(" ")} stroke="#574444" strokeWidth={2} strokeLinecap="round" />
+    <g fill="none" stroke="#f3cfad" strokeLinecap="round" strokeLinejoin="round" opacity={0.9}><path d="M-88,-84 L-104,-66 Q-86,-68 -94,-52 Q-106,-40 -108,-50 Q-106,-58 -92,-40 L-110,-26" strokeWidth={2.8} /><path d="M-110,-80 Q-98,-70 -86,-68" strokeWidth={2} /></g>
   </g></g>
-  <g transform={`translate(${t * 10} 0)`}>
-    <Cut d={`M-101,-92 C-102,-128 -92,-144 -74,-150 ${[...Array(16)].map((_, i) => `L${-68 + i * 9},${-162 - (i % 2) * 4 + Math.abs(i - 7.5) * 0.5} L${-63 + i * 9},${-153 + Math.abs(i - 7.5) * 0.4}`).join(" ")} L76,-150 C92,-144 102,-128 101,-92 L85,-80 L81,-95 Q0,-99 -81,-95 L-85,-80z`} fill="#241b1c" lift={2} />
-    <path d={[...Array(90)].map((_, i) => { const x = -80 + ((i * 0.7549) % 1) * 160, y = 106 + ((i * 0.5698) % 1) * 42 - 8 * (x / 80) ** 2; return `M${x.toFixed(1)},${(-y).toFixed(1)} l${(x * 0.03).toFixed(1)},-5`; }).join(" ")} stroke="#5d4a49" strokeWidth={2.2} strokeLinecap="round" />
-  </g></g>;
+  {/* the bristle along the crown */}
+  <path d={[...Array(27)].map((_, i) => { const a = (-142 + i * 4) * Math.PI / 180, x = Math.cos(a) * 112, y = -48 + Math.sin(a) * 109; return `M${x.toFixed(1)},${y.toFixed(1)} l${(Math.cos(a) * 6 + 1.5).toFixed(1)},${(Math.sin(a) * 6).toFixed(1)}`; }).join(" ")} transform={`translate(${t * 4} 0)`} stroke="#221a1b" strokeWidth={4} strokeLinecap="round" />
+</g>;
 /** Tan cap with a burgundy edge and a tricolor M drawn for the show. */
 const TanCap: React.FC<{ turn: number }> = ({ turn }) => <g>
   <Cut d="M-108,-64 C-114,-132 -70,-168 0,-168 C70,-168 114,-132 108,-64 Q0,-88 -108,-64z" fill="#cdb594" lift={6} />
@@ -43,7 +44,7 @@ const TanCap: React.FC<{ turn: number }> = ({ turn }) => <g>
 </g>;
 /** Drawn from Rasmid himself: tan cap over a mid fade, goatee going gray at the chin, plain black tee. flags.bare takes the cap off. */
 export const RASMID: Spec = {
-  id: "rasmid", seed: 83, skin: "#f3caa6", lid: "#d9a981", ear: "#e7b892",
+  id: "rasmid", openBrow: true, seed: 83, skin: "#f3caa6", lid: "#d9a981", ear: "#e7b892",
   head: HEAD2,
   brow: { fill: "#35282a", w: 62, h: 14 }, iris: "#5f371c", eyeGap: 42, eye: [34, 33], eyeY: -6, mouthY: 80, mouthScale: 0.8,
   nose: { d: "M-23,44 Q-27,28 -13,20 Q-9,8 0,8 Q9,8 13,20 Q27,28 23,44 Q0,53 -23,44z", fill: "#dfaa84" },

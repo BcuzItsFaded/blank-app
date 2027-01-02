@@ -40,6 +40,7 @@ export type Spec = {
   iris: string; eyeGap: number; eye: [number, number]; eyeY: number; mouthY: number; mouthScale?: number; /** lipstick */ lips?: string;
   nose: { d: string; fill: string };
   body: string; bodyFill: string; shoulder: [number, number]; sleeve: string; cuff?: string; /** bare forearms; the value colours the sleeve trim */ shortSleeve?: string; pants: string; shoes: string;
+  /** no hairline shadow across the forehead */ openBrow?: boolean;
   behindHead?: (p: Pose) => React.ReactNode; hair?: (p: Pose) => React.ReactNode; face?: (p: Pose) => React.ReactNode; costume?: (p: Pose) => React.ReactNode;
 };
 
@@ -187,7 +188,7 @@ export const Character: React.FC<{ s: Spec; p: Pose; time: number }> = ({ s: raw
           <clipPath id={`h-${s.id}`}><path d={s.head} /></clipPath>
           <g clipPath={`url(#h-${s.id})`}>
             <path d="M-130,40 Q-86,104 0,106 Q86,104 130,40 V150 H-130z" fill={s.ear} opacity={0.55} />
-            <path fillRule="evenodd" d={`M-220,-260 H220 V220 H-220z ${oval(-20 + turn * 12, -22, 126, 152)}`} fill="#5a1f2a" opacity={0.2} /><path d="M-120,-78 Q0,-104 120,-78 V-58 Q0,-84 -120,-58z" fill="#5a1f2a" opacity={0.16} />
+            <path fillRule="evenodd" d={`M-220,-260 H220 V220 H-220z ${oval(-20 + turn * 12, -22, 126, 152)}`} fill="#5a1f2a" opacity={0.2} />{!s.openBrow && <path d="M-120,-78 Q0,-104 120,-78 V-58 Q0,-84 -120,-58z" fill="#5a1f2a" opacity={0.16} />}
             {mood === "angry" && <path d={oval(0, 10, 130, 130)} fill="#d8302a" opacity={0.13 + 0.06 * Math.sin(time * 9)} />}
             {[-1, 1].map((k) => <path key={k} d={oval(k * 66 + fx, 46, 20, 12)} fill="#e0605a" opacity={mood === "happy" || mood === "bliss" || mood === "proud" ? 0.3 : 0.15} />)}
           </g>
