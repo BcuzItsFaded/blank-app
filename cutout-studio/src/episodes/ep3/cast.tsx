@@ -21,14 +21,14 @@ const GRAY = "#b9b2ad";
 const HEAD2 = "M-100,-62 C-101,-132 -68,-157 0,-157 C68,-157 101,-132 100,-62 L110,18 Q112,82 58,112 Q0,134 -58,112 Q-112,82 -110,18z";
 /** Short on top, flat and lined up, melting into a mid fade. */
 /** Cropped short so it follows the skull: straight line-up high on the forehead, corners at the temples, a smooth mid fade, and the design shaved into his right side. */
-const Buzz: React.FC<{ t: number }> = ({ t }) => <g>
+const Buzz: React.FC<{ t: number; design?: boolean }> = ({ t, design }) => <g>
   <clipPath id="h2"><path d={HEAD2} /></clipPath>
-  <linearGradient id="fade2" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="-4"><stop offset="0" stopColor="#2a2021" /><stop offset="0.35" stopColor="#5a433e" stopOpacity={0.85} /><stop offset="0.7" stopColor="#8a6455" stopOpacity={0.4} /><stop offset="1" stopColor="#a67c67" stopOpacity={0} /></linearGradient>
+  <linearGradient id="fade2" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="-18"><stop offset="0" stopColor="#2a2021" /><stop offset="0.3" stopColor="#5a433e" stopOpacity={0.75} /><stop offset="0.6" stopColor="#8a6455" stopOpacity={0.22} /><stop offset="1" stopColor="#a67c67" stopOpacity={0} /></linearGradient>
   <g clipPath="url(#h2)"><g transform={`translate(${t * 10} 0)`}>
     {[-1, 1].map((k) => <path key={k} transform={`scale(${k} 1)`} d="M150,-100 H86 Q92,-52 98,-4 H150z" fill="url(#fade2)" />)}
-    <path d="M-150,-200 H150 V-98 L91,-80 L80,-112 Q0,-121 -80,-112 L-91,-80 L-150,-98z" fill="#221a1b" />
+    <path d="M-150,-200 H150 V-98 L93,-76 L78,-80 L74,-113 Q0,-118 -74,-113 L-78,-80 L-93,-76 L-150,-98z" fill="#221a1b" />
     <path d={[...Array(120)].map((_, i) => { const x = -86 + ((i * 0.7549) % 1) * 172, y = 120 + ((i * 0.5698) % 1) * 36 - 24 * (x / 90) ** 4; return `M${x.toFixed(1)},${(-y).toFixed(1)} l${(x * 0.03).toFixed(1)},-4`; }).join(" ")} stroke="#574444" strokeWidth={2} strokeLinecap="round" />
-    <g fill="none" stroke="#f3cfad" strokeLinecap="round" strokeLinejoin="round" opacity={0.9}><path d="M-88,-84 L-104,-66 Q-86,-68 -94,-52 Q-106,-40 -108,-50 Q-106,-58 -92,-40 L-110,-26" strokeWidth={2.8} /><path d="M-110,-80 Q-98,-70 -86,-68" strokeWidth={2} /></g>
+    {design && <g fill="none" stroke="#f3cfad" strokeLinecap="round" strokeLinejoin="round" opacity={0.9}><path d="M-88,-84 L-104,-66 Q-86,-68 -94,-52 Q-106,-40 -108,-50 Q-106,-58 -92,-40 L-110,-26" strokeWidth={2.8} /><path d="M-110,-80 Q-98,-70 -86,-68" strokeWidth={2} /></g>}
   </g></g>
   {/* the bristle along the crown */}
   <path d={[...Array(27)].map((_, i) => { const a = (-142 + i * 4) * Math.PI / 180, x = Math.cos(a) * 112, y = -48 + Math.sin(a) * 109; return `M${x.toFixed(1)},${y.toFixed(1)} l${(Math.cos(a) * 6 + 1.5).toFixed(1)},${(Math.sin(a) * 6).toFixed(1)}`; }).join(" ")} transform={`translate(${t * 4} 0)`} stroke="#221a1b" strokeWidth={4} strokeLinecap="round" />
@@ -42,19 +42,28 @@ const TanCap: React.FC<{ turn: number }> = ({ turn }) => <g>
   <Cut d={`M${-118 + turn * 28},-62 Q${turn * 36},-104 ${118 + turn * 28},-62 Q${turn * 40},-70 ${-118 + turn * 28},-62z`} fill="#b9b4ae" lift={7} />
   <path d={`M${-118 + turn * 28},-62 Q${turn * 36},-104 ${118 + turn * 28},-62`} fill="none" stroke="#8a2432" strokeWidth={9} strokeLinecap="round" />
 </g>;
-/** Drawn from Rasmid himself: tan cap over a mid fade, goatee going gray at the chin, plain black tee. flags.bare takes the cap off. Black FC jersey, gray jeans. */
+/** Drawn from Rasmid himself: high line-up and clean fade, neat goatee, black barber jacket over a white tee. flags.cap puts the tan cap on; flags.design shaves in the side design. */
 export const RASMID: Spec = {
   id: "rasmid", openBrow: true, seed: 83, skin: "#f3caa6", lid: "#d9a981", ear: "#e7b892",
   head: HEAD2,
   brow: { fill: "#35282a", w: 62, h: 14 }, iris: "#5f371c", eyeGap: 42, eye: [34, 33], eyeY: -6, mouthY: 80, mouthScale: 0.8,
   nose: { d: "M-23,44 Q-27,28 -13,20 Q-9,8 0,8 Q9,8 13,20 Q27,28 23,44 Q0,53 -23,44z", fill: "#dfaa84" },
-  body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: TEE, shoulder: [82, -200], sleeve: TEE, shortSleeve: TEE, pants: "#b9b5ac", shoes: "#fbf6e9",
-  hair: (p) => <g><Buzz t={p.turn ?? 0} />{!p.flags?.bare && <g transform={`translate(${(p.turn ?? 0) * 10} -26)`}><TanCap turn={p.turn ?? 0} /></g>}</g>,
+  body: "M-80,-226 Q0,-250 80,-226 L98,-62 Q0,-48 -98,-62z", bodyFill: TEE, shoulder: [82, -200], sleeve: TEE, shortSleeve: TEE, pants: "#3b4a66", shoes: "#fbf6e9",
+  hair: (p) => <g><Buzz t={p.turn ?? 0} design={!!p.flags?.design} />{!!p.flags?.cap && <g transform={`translate(${(p.turn ?? 0) * 10} -26)`}><TanCap turn={p.turn ?? 0} /></g>}</g>,
   face: () => <g>
-    <path fillRule="evenodd" d="M0,56 Q-26,46 -46,58 Q-58,76 -52,102 Q-40,130 0,133 Q40,130 52,102 Q58,76 46,58 Q26,46 0,56z M-36,76 Q-38,98 -18,104 Q0,101 18,104 Q38,98 36,76 Q34,68 0,67 Q-34,68 -36,76z" fill={BEARD} />
-    <path d="M-30,114 Q0,106 30,114 Q22,132 0,133 Q-22,132 -30,114z" fill="#6f6764" />
-    <path d="M-22,116 l3,10 M-12,112 l2,14 M-2,114 l0,15 M8,112 l-2,14 M18,116 l-3,10 M-30,108 l5,8 M30,108 l-5,8" stroke={GRAY} strokeWidth={2.6} strokeLinecap="round" /><path d="M-40,60 l-5,8 M-26,55 l-3,7 M-12,56 l-1,6 M13,56 l1,6 M27,55 l3,7 M40,60 l5,8" stroke="#8d8581" strokeWidth={2.4} strokeLinecap="round" /></g>,
-  /* black button-up jersey with FC on the chest, white tee showing at the neck and hem */
+    <path fillRule="evenodd" d="M0,58 Q-24,48 -43,59 Q-54,78 -47,101 Q-34,126 0,129 Q34,126 47,101 Q54,78 43,59 Q24,48 0,58z M-37,76 Q-39,101 -18,108 Q0,104 18,108 Q39,101 37,76 Q35,68 0,67 Q-35,68 -37,76z" fill={BEARD} />
+    <path d="M-9,105 Q0,102 9,105 L0,118z" fill={BEARD} />
+    <path d="M-24,118 l3,6 M-12,119 l1,8 M12,119 l-1,8 M24,118 l-3,6 M-30,59 l-3,6 M30,59 l3,6" stroke={GRAY} strokeWidth={2.2} strokeLinecap="round" /></g>,
+  /* black barber jacket, gray collar, white tee, his name in script */
+  costume: () => <g>
+    <Cut d="M-46,-238 Q0,-250 46,-238 Q36,-188 0,-180 Q-36,-188 -46,-238z" fill="#fbfaf6" lift={0} /><path d="M-30,-226 Q0,-204 30,-226" fill="none" stroke="#d9d6cc" strokeWidth={4} />
+    <path d="M-56,-238 Q-40,-184 0,-160 Q40,-184 56,-238" fill="none" stroke="#9a9ca4" strokeWidth={18} strokeLinecap="round" />
+    <path d="M0,-160 Q10,-118 6,-60" fill="none" stroke="#9a9ca4" strokeWidth={4} />
+    <g transform="translate(12 -104) rotate(-8)"><path d={oval(0, -5, 36, 17)} fill="#fff" opacity={0.14} /><Letters x={0} y={0} size={17} fill="#fbfaf6" lift={2}>R. Gonzalez</Letters><path d="M-32,7 Q0,2 33,1" fill="none" stroke="#fbfaf6" strokeWidth={3} strokeLinecap="round" /></g>
+  </g>,
+};
+/** The black FC jersey and gray jeans. */
+export const RASMID_JERSEY: Spec = { ...RASMID, id: "rasmid-jersey", pants: "#b9b5ac",
   costume: () => <g>
     <Cut d="M-96,-80 Q0,-64 96,-80 L98,-58 Q0,-42 -98,-58z" fill="#fbfaf6" lift={2} />
     <Cut d="M-42,-238 Q0,-250 42,-238 Q32,-204 0,-202 Q-32,-204 -42,-238z" fill="#fbfaf6" lift={0} />
