@@ -58,12 +58,12 @@ export const RASMID: Spec = {
     <path fillRule="evenodd" d="M0,58 Q-24,48 -43,59 Q-54,78 -47,101 Q-34,126 0,129 Q34,126 47,101 Q54,78 43,59 Q24,48 0,58z M-37,76 Q-39,101 -18,108 Q0,104 18,108 Q39,101 37,76 Q35,68 0,67 Q-35,68 -37,76z" fill={BEARD} />
     <path d="M-9,105 Q0,102 9,105 L0,118z" fill={BEARD} />
     <path d="M-24,118 l3,6 M-12,119 l1,8 M12,119 l-1,8 M24,118 l-3,6 M-30,59 l-3,6 M30,59 l3,6" stroke={GRAY} strokeWidth={2.2} strokeLinecap="round" /></g>,
-  /* black barber jacket, gray collar, white tee, his name in script */
+  /* black barber jacket, gray collar, white tee, his barber name on the chest */
   costume: () => <g>
     <Cut d="M-46,-238 Q0,-250 46,-238 Q36,-188 0,-180 Q-36,-188 -46,-238z" fill="#fbfaf6" lift={0} /><path d="M-30,-226 Q0,-204 30,-226" fill="none" stroke="#d9d6cc" strokeWidth={4} />
     <path d="M-56,-238 Q-40,-184 0,-160 Q40,-184 56,-238" fill="none" stroke="#9a9ca4" strokeWidth={18} strokeLinecap="round" />
     <path d="M0,-160 Q10,-118 6,-60" fill="none" stroke="#9a9ca4" strokeWidth={4} />
-    <g transform="translate(-37 -120) rotate(-9)"><path d={oval(0, -5, 36, 15)} fill="#fff" opacity={0.3} />{[[-34, -18, 4], [-26, -24, 2.5], [30, -19, 3], [36, -12, 2], [-36, 10, 3], [22, 13, 2.5], [-8, 15, 2]].map(([x, y, q]) => <circle key={x} cx={x} cy={y} r={q} fill="#fff" opacity={0.3} />)}<Letters x={0} y={0} size={14} fill="#fbfaf6" lift={2}>R. Gonzalez</Letters><path d="M-28,7 Q0,3 29,1" fill="none" stroke="#fbfaf6" strokeWidth={3} strokeLinecap="round" /></g>
+    <g transform="translate(-37 -120) rotate(-9)"><path d={oval(0, -5, 36, 15)} fill="#fff" opacity={0.3} />{[[-34, -18, 4], [-26, -24, 2.5], [30, -19, 3], [36, -12, 2], [-36, 10, 3], [22, 13, 2.5], [-8, 15, 2]].map(([x, y, q]) => <circle key={x} cx={x} cy={y} r={q} fill="#fff" opacity={0.3} />)}<Letters x={0} y={1} size={27} fill="#fbfaf6" lift={2}>Bcuz</Letters><path d="M-27,9 Q0,5 28,3" fill="none" stroke="#fbfaf6" strokeWidth={3} strokeLinecap="round" /></g>
   </g>,
 };
 const fuller: Spec["hair"] = (p) => RASMID.hair!({ ...p, flags: { ...p.flags, beard: true } });
