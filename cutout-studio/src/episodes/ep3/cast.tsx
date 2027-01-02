@@ -117,3 +117,17 @@ const Coat: React.FC = () => <g><Cut d="M-34,-242 L0,-160 L34,-242 L64,-226 L12,
 
 export const Comb: React.FC = () => <Cut d="M-34,-20 h68 v18 h-5 v30 h-7 v-30 h-7 v30 h-7 v-30 h-7 v30 h-7 v-30 h-7 v30 h-7 v-30 h-7 v30 h-7z" fill="#ef6aa5" lift={4} />;
 export const Suitcase: React.FC = () => <g><path d="M-20,-46 v-16 h40 v16" stroke="#5b3a22" strokeWidth={8} fill="none" /><Cut d={rect(-48, -48, 96, 64, 8)} fill="#a9714c" lift={5} /><Cut d={rect(-32, -48, 10, 64)} fill="#5b3a22" lift={0} /><Cut d={rect(22, -48, 10, 64)} fill="#5b3a22" lift={0} /></g>;
+
+/** The sketch-art look: tan cap, round red shades, orange coat over a black tee. */
+export const RASMID_ART: Spec = { ...RASMID, id: "rasmid-art", bodyFill: "#e8701f", sleeve: "#e8701f", shortSleeve: undefined, cuff: "#c9581a", pants: "#24222a",
+  hair: (p) => <g>
+    {RASMID.hair!({ ...p, flags: { ...p.flags, cap: true } })}
+    <g transform={`translate(${(p.turn ?? 0) * 45} -2)`}>
+      <path d="M-9,-8 Q0,-20 9,-8 M-85,-10 L-108,-16 M85,-10 L108,-16" fill="none" stroke="#c9c4bc" strokeWidth={6} strokeLinecap="round" />
+      {[-47, 47].map((x) => <g key={x}><circle cx={x} cy={0} r={41} fill="#8f1118" stroke="#d8d3ca" strokeWidth={6} /><path d={`M${x - 37},8 Q${x},26 ${x + 37},4 Q${x + 28},38 ${x},39 Q${x - 28},38 ${x - 37},8z`} fill="#4d060c" /><path d={`M${x - 24},-18 Q${x - 8},-34 ${x + 14},-30`} fill="none" stroke="#ff9d9d" strokeWidth={8} strokeLinecap="round" /></g>)}
+    </g></g>,
+  costume: () => <g>
+    <Cut d="M-46,-238 Q0,-250 46,-238 L30,-62 L-30,-62z" fill="#1c1a20" lift={0} /><path d="M-34,-228 Q0,-200 34,-228" fill="none" stroke="#3a3842" strokeWidth={8} strokeLinecap="round" />
+    {[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}><Cut d="M44,-240 L84,-226 L70,-196 L92,-186 L34,-110 L30,-176z" fill="#f4842f" lift={5} /></g>)}
+    <path d="M62,-96 l3,4 M-66,-130 l5,2 M48,-150 l2,2" stroke="#fbfaf6" strokeWidth={5} strokeLinecap="round" /><path d="M-80,-92 Q-20,-120 40,-96 Q70,-80 20,-70" fill="none" stroke="#b81f1f" strokeWidth={3} />
+  </g> };
