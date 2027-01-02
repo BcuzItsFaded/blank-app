@@ -21,14 +21,16 @@ const GRAY = "#b9b2ad";
 const HEAD2 = "M-100,-62 C-102,-128 -66,-148 0,-148 C66,-148 102,-128 100,-62 L110,18 Q112,82 58,112 Q0,134 -58,112 Q-112,82 -110,18z";
 /** Short on top, flat and lined up, melting into a mid fade. */
 const STEPS = ["#241b1c", "#33282a", "#4d3a37", "#70534a", "#936e5e", "#b48a73", "#cfa084", "#e2b08e"];
+/** Short spiky top, a sharp line-up with square corners, a mid fade, and the freestyle design shaved into his right side. */
 const Buzz: React.FC<{ t: number }> = ({ t }) => <g>
   <clipPath id="h2"><path d={HEAD2} /></clipPath>
   <g clipPath="url(#h2)"><g transform={`translate(${t * 10} 0)`}>
-    {[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}>{STEPS.map((c, i) => <path key={i} d={`M140,${-104 + i * 9} L${84 + i * 2.4},${-104 + i * 9} L${86 + i * 2.4},${-94 + i * 9} L140,${-94 + i * 9}z`} fill={c} />)}</g>)}
+    {[-1, 1].map((k) => <g key={k} transform={`scale(${k} 1)`}>{STEPS.map((c, i) => { const y = -104 + i * 12.5, x = (k < 0 ? 72 : 80) + i * (k < 0 ? 1.4 : 2.2); return <path key={i} d={`M140,${y} L${x},${y} L${x + 2},${y + 13.5} L140,${y + 13.5}z`} fill={c} />; })}</g>)}
+    <g fill="none" stroke="#fbe0c2" strokeLinecap="round" strokeLinejoin="round"><path d="M-80,-92 L-106,-70 Q-70,-76 -84,-56 Q-104,-40 -108,-56 Q-108,-66 -86,-42 L-108,-24" strokeWidth={4.6} /><path d="M-108,-86 Q-92,-70 -76,-74 M-106,-36 L-82,-32 L-104,-10" strokeWidth={3.4} /></g>
   </g></g>
   <g transform={`translate(${t * 10} 0)`}>
-    <Cut d="M-101,-92 C-102,-132 -88,-152 -58,-155 L58,-155 C88,-152 102,-132 101,-92 L84,-82 L80,-94 Q0,-104 -80,-94 L-84,-82z" fill="#241b1c" lift={2} />
-    <path d={[...Array(90)].map((_, i) => { const x = -80 + ((i * 0.7549) % 1) * 160, y = 108 + ((i * 0.5698) % 1) * 42 - 8 * (x / 80) ** 2; return `M${x.toFixed(1)},${(-y).toFixed(1)} l${(x * 0.02).toFixed(1)},-3`; }).join(" ")} stroke="#5d4a49" strokeWidth={2.2} strokeLinecap="round" />
+    <Cut d={`M-101,-92 C-102,-128 -92,-144 -74,-150 ${[...Array(16)].map((_, i) => `L${-68 + i * 9},${-162 - (i % 2) * 4 + Math.abs(i - 7.5) * 0.5} L${-63 + i * 9},${-153 + Math.abs(i - 7.5) * 0.4}`).join(" ")} L76,-150 C92,-144 102,-128 101,-92 L85,-80 L81,-95 Q0,-99 -81,-95 L-85,-80z`} fill="#241b1c" lift={2} />
+    <path d={[...Array(90)].map((_, i) => { const x = -80 + ((i * 0.7549) % 1) * 160, y = 106 + ((i * 0.5698) % 1) * 42 - 8 * (x / 80) ** 2; return `M${x.toFixed(1)},${(-y).toFixed(1)} l${(x * 0.03).toFixed(1)},-5`; }).join(" ")} stroke="#5d4a49" strokeWidth={2.2} strokeLinecap="round" />
   </g></g>;
 /** Tan cap with a burgundy edge and a tricolor M drawn for the show. */
 const TanCap: React.FC<{ turn: number }> = ({ turn }) => <g>
